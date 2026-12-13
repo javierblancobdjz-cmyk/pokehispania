@@ -170,15 +170,22 @@ func _recolocar() -> void:
 	var alto_juego: float = JUEGO.y
 	if con_panel:
 		# El mapa se lleva casi toda la pantalla y los botones, una franja compacta abajo.
-		alto_juego = maxf(JUEGO.y, floorf(v.y - clampf(v.y * 0.27, 500.0, 700.0)))
+		alto_juego = maxf(JUEGO.y, floorf(v.y - clampf(v.y * 0.22, 420.0, 600.0)))
 	marco.size = Vector2(JUEGO.x, alto_juego)
 	marco.position = Vector2(max(0.0, sobra.x / 2.0), 0.0 if vertical else max(0.0, sobra.y / 2.0)).round()
 	telon.size = marco.size
 	# Acercamiento del mapa en el móvil en vertical: 1 = 20 casillas de ancho; 2 = 10.
 	var z: float = clampf(float(zoom_pedido if zoom_pedido > 0.0 else Datos.cfg("zoom_movil", 1.0)), 1.0, 3.0) if con_panel else 1.0
+	var f: float = get_viewport().get_stretch_transform().x.x
+	UI.factor = f if f > 0.0 else 1.0
+	if con_panel:
+		# Cada punto de las casillas (16 por casilla de 48) ocupa un número entero de píxeles de pantalla.
+		z = maxf(1.0, roundf(3.0 * z * UI.factor)) / (3.0 * UI.factor)
 	mundo.scale = Vector2(z, z)
 	mundo.pantalla = marco.size / z
 	mundo.queue_redraw()
+	for n in pila:
+		n.queue_redraw()
 	if boton_completa != null:
 		# Arriba a la derecha del juego; si está el botón de menú, a su izquierda.
 		boton_completa.position = marco.position + Vector2(JUEGO.x - (246 + 92 if con_panel else 92), 16)
@@ -198,17 +205,28 @@ func _process(_d: float) -> void:
 	# Pantallas completas (combate, equipo, Cuaderno, título): centradas sobre un telón liso.
 	# Textos y menús sueltos: pegados al borde de abajo del mapa.
 	var completa := false
+	var ultima = null
 	for n in pila:
 		if not (n is Dialogo or n is EntradaTexto or n is Espera):
 			completa = true
+			ultima = n
 	var hueco: float = marco.size.y - JUEGO.y
-	telon.visible = completa and hueco > 0.0
-	capa_ui.position.y = floorf(hueco / 2.0) if completa else hueco
+	# El combate en el móvil en vertical ocupa todo el alto: no va centrado ni lleva telón.
+	var combate_alto: bool = ultima is Combate and hueco_combate() >= 240.0
+	for n in pila:
+		if n is Combate:
+			n.visible = n == ultima or hueco <= 0.0
+	telon.visible = completa and hueco > 0.0 and not combate_alto
+	capa_ui.position.y = floorf(hueco / 2.0) if completa and not combate_alto else hueco
 	if boton_completa != null:
 		var en_titulo: bool = pila.size() == 1 and pila[0] is Titulo
 		boton_completa.visible = en_titulo or (pila.is_empty() and mundo.visible and not mundo.bloqueado)
 	if boton_menu != null:
 		boton_menu.visible = panel.visible and pila.is_empty() and mundo.visible and not mundo.bloqueado
+
+## Alto de más que tiene el combate en el móvil en vertical (0 si se juega apaisado o con teclado).
+func hueco_combate() -> float:
+	return marco.size.y - JUEGO.y if panel != null and panel.visible else 0.0
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey or ev is InputEventAction) or not ev.is_pressed():
@@ -275,7 +293,7 @@ func elegir(pregunta: String, opciones: Array, cancelable: bool = false, inicial
 	else:
 		for n in pila:
 			if n is Combate:
-				d.evita = Rect2(336, 392, 328, 144)  # la ficha de la alimaña propia: la lista no la tapa
+				d.evita = n.plan()["ficha_mia"]  # la ficha de la alimaña propia: la lista no la tapa
 	d.paginas = [pregunta] if pregunta != "" else []
 	d.opciones = opciones
 	d.cancelable = cancelable

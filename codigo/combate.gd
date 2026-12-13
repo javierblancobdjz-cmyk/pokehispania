@@ -280,11 +280,35 @@ func _intento_captura(factor: float = 1.0) -> bool:
 
 # ---------------------------------------------------------------- pintar
 
+## Dónde va cada cosa. En el móvil en vertical (con el panel táctil debajo) el combate usa todo el alto:
+## de arriba abajo, ficha del rival, rival, la mía, mi ficha y el cuadro de texto. Si no, el diseño apaisado de siempre.
+func plan() -> Dictionary:
+	var hueco: float = principal.hueco_combate() if principal != null else 0.0
+	if hueco < 240.0:
+		return {"alto": false, "arriba": 0.0, "horizonte": 180.0, "zoom": 1.0,
+			"rival_pie": Vector2(700, 330), "rival_esc": 7.0, "mia_pie": Vector2(170, 530), "mia_esc": 8.0,
+			"ficha_rival": Rect2(36, 36, 420, 100), "ficha_mia": Rect2(336, 392, 328, 144)}
+	var zoom := 1.3  # las fichas, más grandes para leerlas en el móvil
+	var a := -hueco + 64.0  # deja libre la franja de la hora y la cámara del móvil
+	var b := 536.0          # justo encima del cuadro de texto
+	var alto_r := 100.0 * zoom
+	var alto_m := 144.0 * zoom
+	var lado: float = clampf((b - a - alto_r - alto_m - 72.0) / 2.0, 224.0, 480.0)
+	lado = UI.lado_entero(128.0, lado)
+	var aire: float = maxf(12.0, (b - a - alto_r - alto_m - 2.0 * lado) / 3.0)
+	var esc := lado / 32.0
+	var y_rival := a + alto_r + aire
+	var y_mia := y_rival + lado + aire
+	return {"alto": true, "arriba": -hueco, "horizonte": y_rival + lado * 0.5, "zoom": zoom,
+		"rival_pie": Vector2(960.0 - 44.0 - lado / 2.0, y_rival + lado - 2.0 * esc), "rival_esc": esc,
+		"mia_pie": Vector2(44.0 + lado / 2.0, y_mia + lado - 2.0 * esc), "mia_esc": esc,
+		"ficha_rival": Rect2(36, a, 420 * zoom, alto_r), "ficha_mia": Rect2(960.0 - 36.0 - 328.0 * zoom, b - alto_m, 328 * zoom, alto_m)}
+
 ## Desplazamiento de quien embiste: un salto corto hacia el contrario y vuelta.
-func _salto(lado: String) -> Vector2:
+func _salto(lado: String, esc: float = 7.0) -> Vector2:
 	if embiste != lado or embiste_t <= 0.0:
 		return Vector2.ZERO
-	var f := sin(PI * (1.0 - embiste_t / T_EMBISTE))
+	var f := sin(PI * (1.0 - embiste_t / T_EMBISTE)) * esc / 7.0
 	return Vector2(70, -40) * f if lado == "mia" else Vector2(-70, 40) * f
 
 func _elipse(c: Vector2, r: Vector2, color: Color) -> void:
@@ -294,7 +318,9 @@ func _elipse(c: Vector2, r: Vector2, color: Color) -> void:
 		pts.append(c + Vector2(cos(ang) * r.x, sin(ang) * r.y))
 	draw_colored_polygon(pts, color)
 
-func _caja_info(r: Rect2, ind: Dictionary, con_numeros: bool) -> void:
+func _caja_info(donde: Rect2, ind: Dictionary, con_numeros: bool, zoom: float = 1.0) -> void:
+	var r := Rect2(Vector2.ZERO, donde.size / zoom)
+	draw_set_transform(donde.position, 0.0, Vector2(zoom, zoom))
 	UI.panel(self, r)
 	var f := Alimana.ficha(ind)
 	UI.texto(self, r.position + Vector2(22, 12), Alimana.nombre(ind), 30)
@@ -310,42 +336,52 @@ func _caja_info(r: Rect2, ind: Dictionary, con_numeros: bool) -> void:
 		var frac := float(ind["exp"]) / Alimana.exp_para_subir(ind["nivel"])
 		draw_rect(Rect2(r.position + Vector2(22, 120), Vector2(r.size.x - 44, 8)), Color("3d4a4c"))
 		draw_rect(Rect2(r.position + Vector2(22, 120), Vector2((r.size.x - 44) * clampf(frac, 0, 1), 8)), Color("3f8fc0"))
+	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
+	var pl := plan()
+	var arriba: float = pl["arriba"]
+	var hz: float = pl["horizonte"]
 	var noche := Datos.es_de_noche()
 	var cielo := ["2a3d5a", "34496a", "3f567a"] if noche else ["c0d8e0", "d3e6e2", "e6efdc"]
-	draw_rect(Rect2(0, -900, 960, 900), Color(cielo[0]))  # el cielo sigue por arriba en pantallas altas
+	draw_rect(Rect2(0, arriba - 900, 960, hz - 180 - arriba + 900), Color(cielo[0]))  # el cielo llena lo que haya por arriba
 	for k in 3:
-		draw_rect(Rect2(0, k * 60, 960, 60), Color(cielo[k]))
-	_elipse(Vector2(250, 190), Vector2(380, 60), Color("6f8f8c") if noche else Color("a8c0bc"))
-	_elipse(Vector2(760, 196), Vector2(340, 50), Color("5f807c") if noche else Color("98b4ae"))
-	draw_rect(Rect2(0, 180, 960, 1440), Color("5f8f5a") if noche else Color("dcecc8"))
-	for k in 30:
-		draw_rect(Rect2(0, 200 + k * 40, 960, 4), Color("557f52") if noche else Color("cfe3b8"))
+		draw_rect(Rect2(0, hz - 180 + k * 60, 960, 60), Color(cielo[k]))
+	_elipse(Vector2(250, hz + 10), Vector2(380, 60), Color("6f8f8c") if noche else Color("a8c0bc"))
+	_elipse(Vector2(760, hz + 16), Vector2(340, 50), Color("5f807c") if noche else Color("98b4ae"))
+	draw_rect(Rect2(0, hz, 960, 720 - hz + 1440), Color("5f8f5a") if noche else Color("dcecc8"))
+	for k in int((720.0 - hz) / 40.0) + 30:
+		draw_rect(Rect2(0, hz + 20 + k * 40, 960, 4), Color("557f52") if noche else Color("cfe3b8"))
 	# Rival, arriba a la derecha
-	_elipse(Vector2(700, 330), Vector2(190, 46), Color("5a9a52"))
-	_elipse(Vector2(700, 326), Vector2(170, 36), Color("7fb069"))
+	var pr: Vector2 = pl["rival_pie"]
+	var er: float = pl["rival_esc"]
+	var kr := er / 7.0
+	_elipse(pr, Vector2(190, 46) * minf(kr, 1.5), Color("5a9a52"))
+	_elipse(pr - Vector2(0, 4), Vector2(170, 36) * minf(kr, 1.5), Color("7fb069"))
 	if not rival.is_empty():
 		var tr := Arte.alimana(rival["especie"])
 		var parpadea := golpe_a == "rival" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
 		if rival_en_red:
-			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0, 0) if tiembla_t > 0.0 else Vector2.ZERO
-			draw_set_transform(meneo)
-			_elipse(Vector2(700, 290), Vector2(70, 56), Color("c9a26b"))
+			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0 * kr, 0) if tiembla_t > 0.0 else Vector2.ZERO
+			draw_set_transform(pr + meneo, 0.0, Vector2(kr, kr))
+			_elipse(Vector2(0, -40), Vector2(70, 56), Color("c9a26b"))
 			for k in 5:
-				draw_line(Vector2(640 + k * 30, 240), Vector2(640 + k * 30, 344), Color("5e3d20"), 4)
-				draw_line(Vector2(632, 250 + k * 22), Vector2(768, 250 + k * 22), Color("5e3d20"), 4)
+				draw_line(Vector2(-60 + k * 30, -90), Vector2(-60 + k * 30, 14), Color("5e3d20"), 4)
+				draw_line(Vector2(-68, -80 + k * 22), Vector2(68, -80 + k * 22), Color("5e3d20"), 4)
 			draw_set_transform(Vector2.ZERO)
 		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea:
-			UI.alimana(self, tr, Vector2(700 - 16 * 7, 330 - 30 * 7) + _salto("rival"), 7.0)
-		_caja_info(Rect2(36, 36, 420, 100), rival, false)
+			UI.alimana(self, tr, pr - Vector2(16, 30) * er + _salto("rival", er), er)
+		_caja_info(pl["ficha_rival"], rival, false, pl["zoom"])
 	# La mía, abajo a la izquierda, mirando a la derecha
-	_elipse(Vector2(170, 530), Vector2(200, 46), Color("5a9a52"))
-	_elipse(Vector2(170, 526), Vector2(180, 36), Color("7fb069"))
+	var pm: Vector2 = pl["mia_pie"]
+	var em: float = pl["mia_esc"]
+	var km := em / 8.0
+	_elipse(pm, Vector2(200, 46) * minf(km, 1.4), Color("5a9a52"))
+	_elipse(pm - Vector2(0, 4), Vector2(180, 36) * minf(km, 1.4), Color("7fb069"))
 	if not Partida.datos["equipo"].is_empty():
 		var m := mia()
 		var tm := Arte.alimana(m["especie"])
 		var parp := golpe_a == "mia" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
-			UI.alimana(self, tm, Vector2(170 - 16 * 8, 530 - 30 * 8) + _salto("mia"), 8.0, true)
-		_caja_info(Rect2(336, 392, 328, 144), m, true)
+			UI.alimana(self, tm, pm - Vector2(16, 30) * em + _salto("mia", em), em, true)
+		_caja_info(pl["ficha_mia"], m, true, pl["zoom"])

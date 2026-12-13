@@ -45,11 +45,24 @@ static func cursor(ci: CanvasItem, pos: Vector2, color: Color = TINTA) -> void:
 
 ## Dibuja una textura ampliada a píxel gordo. volteada: mirando al otro lado.
 ## Dibujo de una alimaña: siempre ocupa un cuadro de 32 x 32 puntos por la escala, mida lo que mida el dibujo.
+## Píxeles de pantalla por cada unidad del juego (lo pone Principal al colocar la ventana).
+static var factor := 1.0
+
+## Lado más cercano al pedido con el que cada punto del dibujo ocupa un número entero de píxeles de pantalla.
+static func lado_entero(puntos: float, lado: float) -> float:
+	var k := lado * factor / puntos
+	if k < 1.0:
+		return lado  # más pequeño que el dibujo: no hay múltiplo que valga
+	return puntos * roundf(k) / factor
+
+## Dibuja una alimaña en un cuadro de 32 × escala, con los pies abajo y centrada, a píxeles enteros.
 static func alimana(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float, volteada: bool = false) -> void:
 	if tex == null:
 		return
-	var tam := Vector2(32, 32) * escala
-	ci.draw_texture_rect(tex, Rect2(pos, Vector2(-tam.x, tam.y) if volteada else tam), false)
+	var pedido := 32.0 * escala
+	var lado := lado_entero(float(tex.get_width()), pedido)
+	var p := pos + Vector2((pedido - lado) / 2.0, pedido - lado)
+	ci.draw_texture_rect(tex, Rect2(p, Vector2(-lado, lado) if volteada else Vector2(lado, lado)), false)
 
 static func sprite(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float, volteada: bool = false, tinte: Color = Color.WHITE) -> void:
 	if tex == null:
