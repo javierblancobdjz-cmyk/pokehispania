@@ -12,8 +12,25 @@ extends Node
 
 const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "perras": ["perra", "perras"]}
 
+var _historia: Array = []
+var _historia_de: Array = []
+var _historia_n := -1
+
+## Las misiones de la historia, en su orden. Las secundarias («secundaria: si» en la ficha) no están aquí: van aparte,
+## no cuentan en el total ni mueven el aviso de misión ni la marca del mapa de la región.
 func lista() -> Array:
+	if not is_same(_historia_de, Datos.misiones) or _historia_n != Datos.misiones.size():
+		_historia_de = Datos.misiones
+		_historia_n = Datos.misiones.size()
+		_historia = Datos.misiones.filter(func(m): return not bool(m.get("secundaria", false)))
+	return _historia
+
+## Todas: las de la historia y las secundarias. Para hablar con la gente, los avisos amarillos y el diario.
+func todas() -> Array:
 	return Datos.misiones
+
+func secundarias() -> Array:
+	return Datos.misiones.filter(func(m): return bool(m.get("secundaria", false)))
 
 func estado(id: String) -> String:
 	var m = Partida.datos.get("misiones", {})
@@ -27,6 +44,8 @@ func _poner(id: String, e: String) -> void:
 func disponible(m: Dictionary) -> bool:
 	if estado(m["id"]) != "" or not Partida.bandera("inicial_elegido"):
 		return false
+	if str(m.get("necesita_bandera", "")) != "" and not Partida.bandera(str(m["necesita_bandera"])):
+		return false  # «necesita_bandera» en la ficha: no se ofrece hasta que esa marca esté puesta
 	var antes := str(m.get("despues_de", ""))
 	return antes == "" or estado(antes) == "hecha"
 
@@ -48,6 +67,10 @@ func cumplida(m: Dictionary) -> bool:
 	if m["tipo"] == "prueba":
 		return Partida.bandera("hecha_" + str(m.get("prueba", "")))
 	if m["tipo"] == "recoger":
+		# Cosas de los mapas con «tipo: recoger» (la cuenta la lleva mundo.gd: cuenta_<clase>).
+		# Dos formas de pedirlas: «pide» (varias clases, historia) o «cosa» y «cuantas» (secundarias).
+		if str(m.get("cosa", "")) != "":
+			return int(Partida.datos["banderas"].get("cuenta_" + str(m.get("cosa", "")), 0)) >= int(m.get("cuantas", 1))
 		for p in m.get("pide", []):
 			if int(Partida.datos["banderas"].get("cuenta_" + str(p["clase"]), 0)) < int(p["cuantos"]):
 				return false
@@ -119,6 +142,8 @@ func resumen(m: Dictionary) -> String:
 		"prueba":
 			return "Ayuda a %s." % _persona(m["prueba"])
 		"recoger":
+			if str(m.get("cosa", "")) != "":
+				return "Reúne lo que te han pedido (%d) y vuelve a ver %s." % [int(m.get("cuantas", 1)), _a(m["la_da"])]
 			return "Reúne lo que te han pedido y vuelve a ver %s." % _a(m["la_da"])
 	return ""
 
@@ -175,7 +200,7 @@ func al_hablar(P, o: Dictionary) -> bool:
 	var quien := str(o.get("id", ""))
 	if quien == "":
 		return false
-	for m in lista():
+	for m in todas():
 		if estado(m["id"]) == "activa" and m["tipo"] in ["hablar", "llevar"] and m.get("persona", "") == quien:
 			if bool(m.get("vuelve", false)):
 				_poner(m["id"], "vuelta")
@@ -187,7 +212,7 @@ func al_hablar(P, o: Dictionary) -> bool:
 				await completar(P, m)
 				await _ofrecer(P, quien)
 			return true
-	for m in lista():
+	for m in todas():
 		if m.get("la_da", "") != quien:
 			continue
 		var e := estado(m["id"])
@@ -215,7 +240,7 @@ func al_hablar(P, o: Dictionary) -> bool:
 
 ## Si esa persona tiene una misión que dar, la da. Devuelve si la ha dado.
 func _ofrecer(P, quien: String) -> bool:
-	for m in lista():
+	for m in todas():
 		if m.get("la_da", "") == quien and disponible(m) and not _de_frente(m):
 			await _empezar(P, m)
 			if cumplida(m):
@@ -264,7 +289,7 @@ func marca(o: Dictionary) -> String:
 	var quien := str(o.get("id", ""))
 	if quien == "":
 		return ""
-	for m in lista():
+	for m in todas():
 		var e := estado(m["id"])
 		if e == "activa" and m["tipo"] in ["hablar", "llevar"] and m.get("persona", "") == quien:
 			return "!"
@@ -275,7 +300,7 @@ func marca(o: Dictionary) -> String:
 ## Lo que se lleva encima por encargo (misiones de llevar en marcha).
 func encargos() -> Array:
 	var r: Array = []
-	for m in lista():
+	for m in todas():
 		if m["tipo"] == "llevar" and estado(m["id"]) == "activa" and str(m.get("objeto", "")) != "":
 			r.append("%s (para %s)" % [str(m.get("objeto", "encargo")), _persona(m["persona"])])
 	return r
@@ -296,9 +321,31 @@ func diario() -> Array:
 		if estado(activas[i]["id"]) == "vuelta":
 			que = "Hecho lo difícil: vuelve a ver %s." % _a(activas[i]["la_da"])
 		pags.append("En marcha (%d de %d): «%s». %s" % [i + 1, activas.size(), activas[i]["titulo"], que])
+	# Las secundarias, aparte y delante de la lista de cumplidas (que sigue siendo la última página, solo de la historia).
+	var sec_marcha: Array = []
+	var sec_hechas: Array = []
+	for m in secundarias():
+		match estado(m["id"]):
+			"activa", "vuelta": sec_marcha.append(m)
+			"hecha": sec_hechas.append(str(m["titulo"]))
+	for i in sec_marcha.size():
+		var que2 := resumen(sec_marcha[i])
+		if estado(sec_marcha[i]["id"]) == "vuelta":
+			que2 = "Hecho lo difícil: vuelve a ver %s." % _a(sec_marcha[i]["la_da"])
+		pags.append("Secundaria en marcha (%d de %d): «%s». %s" % [i + 1, sec_marcha.size(), sec_marcha[i]["titulo"], que2])
+	if not sec_hechas.is_empty():
+		pags.append("Secundarias cumplidas (%d de %d): %s." % [sec_hechas.size(), secundarias().size(), ", ".join(sec_hechas)])
 	if not hechas.is_empty():
 		pags.append("Cumplidas (%d de %d): %s." % [hechas.size(), lista().size(), ", ".join(hechas)])
 	return pags
+
+## Las líneas que las misiones cumplidas han dejado en el Cuaderno de campo («apunte:» en la ficha).
+func apuntes() -> Array:
+	var r: Array = []
+	for m in todas():
+		if estado(m["id"]) == "hecha" and str(m.get("apunte", "")) != "":
+			r.append(str(m["apunte"]))
+	return r
 
 # ---------------------------------------------------------------- dónde está el siguiente paso (flecha y mapa de la región)
 

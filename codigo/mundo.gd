@@ -1158,7 +1158,11 @@ func _pintar_guia(cam: Vector2, _margen_arriba: float) -> void:
 	if not Partida.guia_activa() or bloqueado or principal == null or not principal.pila.is_empty():
 		return
 	var g: Dictionary = Misiones.guia(mapa_id, jx, jy)
-	if g.is_empty() or str(g.get("clase", "")) != "meta" or objeto_en(int(g["x"]), int(g["y"])) == null:
+	if g.is_empty():
+		return
+	# También sobre la puerta de la casa donde espera esa persona (una salida que no está en el borde del mapa).
+	var es_puerta: bool = str(g.get("clase", "")) == "salida" and lado_de_salida(int(g["x"]), int(g["y"])) == ""
+	if not es_puerta and (str(g.get("clase", "")) != "meta" or objeto_en(int(g["x"]), int(g["y"])) == null):
 		return
 	var tex: Texture2D = Arte.textura("iconos/aviso_mision")
 	if tex == null:

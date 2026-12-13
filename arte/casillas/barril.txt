@@ -1,0 +1,17 @@
+// Barril de vino con aros de hierro
+................
+....kkkkkkkk....
+..kkbbbbbbbbkk..
+.kbbBbbBBbbBbbk.
+.kkkkkkkkkkkkkk.
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.
+.kbBbbBbbBbbBbk.
+.kbBbbBbbBbbBbk.
+.kbBbbBkkBbbBbk.
+.kbBbbBbbBbbBbk.
+.kkkkkkkkkkkkkk.
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.
+..kbBbbBbbBbbk..
+...kkkkkkkkkk...

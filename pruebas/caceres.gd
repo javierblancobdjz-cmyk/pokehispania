@@ -206,9 +206,9 @@ func _correr() -> void:
 	ok(not M.transitable(4, 3) and M.objeto_en(12, 3) == null and M.objeto_en(17, 2) == null and M.objeto_en(17, 5) != null, "el vigilante tapa la escalera, no hay cartel del norte ni Crotora, y el nido está en el suelo")
 	var sale := false
 	for s in M.mapa["salidas"]:
-		if s["a"] != "llanos" and s["a"] != "parque":
+		if not ["llanos", "parque", "fruteria", "casa_petra", "posada", "palacio", "halconera"].has(str(s["a"])):
 			sale = true
-	ok(not sale, "Cáceres no tiene salida a ningún mapa que no exista")
+	ok(not sale, "Cáceres solo sale a los Llanos, al parque y a sus cinco casas: a ningún mapa que no exista")
 	# ---- la ciudad: plaza con fuente, bancos y soportales; reja del norte; escalera de piedra; calles que conectan; premio del callejón
 	ok(M.letra(11, 12) == "F" and not M.transitable(11, 12) and not M.transitable(9, 10) and not M.transitable(13, 10) and not M.transitable(10, 9), "la plaza: la fuente, los dos bancos y los soportales no se atraviesan")
 	ok(M.letra(12, 2) == "V" and not M.transitable(12, 2) and M.letra(4, 2) == "H" and M.letra(4, 3) == "H", "la puerta del norte es un arco con reja cerrada y la escalera de la muralla es de piedra")

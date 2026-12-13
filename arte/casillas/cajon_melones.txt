@@ -1,0 +1,17 @@
+// Cajón de fruta: melones y una sandía
+................
+................
+..kkkkk.kkkkk...
+.kyyyYykkDGDGk..
+.kyYyyykkGDGDk..
+.kyyyYykkDGDGkk.
+kkkkkkkkkkkkkkkk
+kbbbbbbbbbbbbbbk
+kbBBBBBBBBBBBBbk
+kbbbbbbbbbbbbbbk
+kbBBBBBBBBBBBBbk
+kbbbbbbbbbbbbbbk
+kbBBBBBBBBBBBBbk
+kbbbbbbbbbbbbbbk
+kkkkkkkkkkkkkkkk
+................

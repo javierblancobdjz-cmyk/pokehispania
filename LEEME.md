@@ -105,3 +105,11 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 
 - **Cáceres rehecha** (`MAPAS/caceres.txt`, 24 × 30): tres niveles unidos por cuestas de escalones; plaza más pequeña con soportales, fuente y bancos; callejón con una bolsa al fondo; escalera de la muralla de piedra y puerta del norte con reja. Letras nuevas: `H S V F I d k` (ver `MAPAS/LEEME.md`).
 - **Lo que parece sólido lo es:** la piedra que salía sola como adorno sobre la hierba ya no sale (se pisaba); las piedras de verdad son la casilla `Z`. Prueba: `pruebas/obstaculos.gd`.
+
+## Cambios del 13-12, noche: casas en las que se entra y misiones secundarias
+
+- **Regla nueva:** si hay una casa, se entra y dentro hay algo que hacer (`MAPAS/LEEME.md`, «Casas»). Cáceres es la primera ciudad adaptada: se quitan tres casas (ahora hay un huerto, un patio de naranjos con algo escondido y un pozo) y las cinco que quedan tienen puerta e interior propio: `fruteria`, `casa_petra`, `posada` (la posadera cura), `palacio` y `halconera`.
+- **Misiones secundarias** (`MISIONES/S1…S5`, `secundaria: si`): aparte de la historia, en cualquier orden. Tipo nuevo `recoger`, y las líneas `necesita_bandera` y `apunte` (`MISIONES/LEEME.md`). En el código, `Misiones.lista()` son las de la historia y `Misiones.todas()`, todas.
+- **Cuaderno de campo:** fila «Apuntes» (solo si hay alguno), encima de la primera alimaña.
+- **Aviso de misión:** si la persona del siguiente paso está dentro de una casa del mapa, el «!» sale sobre la puerta de esa casa.
+- Prueba: `pruebas/casas.gd` (parte de la partida que deja humo.gd): entra y sale andando de las cinco casas y cumple las cinco secundarias.

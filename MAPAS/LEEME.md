@@ -203,6 +203,16 @@ texto: Al sur, el jaral.
 
 En las casas no hace falta: el felpudo de la salida lleva su flecha solo. Fuera del mapa, el camino de la salida sigue pintado hasta el borde de la pantalla.
 
+## Casas: si hay una casa, se entra
+
+Regla desde el 13-12 por la noche, para los mapas nuevos: **si hay una casa, se entra y dentro hay algo que hacer**. Mejor pocas casas con contenido que muchas vacías. Los mapas viejos se irán adaptando uno a uno. La primera adaptada es Cáceres (`caceres.txt`): cinco casas, cada una con su interior y una misión secundaria (`MISIONES/S1…S5`).
+
+- La casa lleva una puerta `P` en la fachada y su línea en SALIDAS hacia el interior (`2,11 -> fruteria 4,6 arriba`). El interior es otro mapa (`interior: si`, unos 10 × 8, paredes `x`, suelo `s`), con su `region` (la de la ciudad) y su felpudo `a` de salida, que deja al jugador en la casilla de debajo de la puerta (`4,7 -> caceres 2,12 abajo`).
+- El **rótulo al entrar** es el `rotulo` del interior (`rotulo: FRUTERÍA`): sale arriba a la izquierda. No hay etiquetas flotantes.
+- Cada interior, distinto de los demás. Los muebles que no tienen letra son **cosas** (`tipo: cosa` con su `sprite` y su `texto`): un cajón de fruta, un barril, una chimenea, una mecedora, una percha. Tapan su casilla, como todo lo que parece sólido, y se pueden mirar. Así no hace falta gastar letras (ya no queda ninguna libre). En la calle pasa lo mismo con el naranjo y el pozo de Cáceres.
+- Para que el mapa de la región sepa que dentro de la casa se sigue en esa ciudad, el interior va también en la lista `mapas` de su sitio en `datos/region.json`.
+- **Algo que se mira y cuenta para una misión, pero no se va** (los cuadros de `palacio.txt`): va dos veces en la misma casilla. Una con `tipo: recoger` y su `objeto_mision` (la primera vez que se mira suma uno y deja la bandera `cogido_<mapa>_<x>_<y>`), y otra con `tipo: cosa`, el mismo dibujo y `si_bandera: cogido_<mapa>_<x>_<y>`, que es la que se queda. Una cosa puede colgar de la pared (fila 0 de un interior): se mira desde la casilla de debajo.
+
 ## Añadir un mapa nuevo
 
 1. Copia un mapa parecido con otro nombre, en minúsculas y sin tildes ni espacios: `valle_jerte.txt`.

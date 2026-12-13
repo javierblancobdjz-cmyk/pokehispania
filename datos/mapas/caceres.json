@@ -9,30 +9,30 @@
 		"mmmmHmmmmmmKVKmmmTmmmmmm",
 		"m...H.......R....#..TTTm",
 		"m.n.R..f....R....#..TTTm",
-		"m...RRRRR...R.......W#Wm",
+		"m...RRRRR...R.......WPWm",
 		"m.f.....RRRRRRRRRRRR..bm",
 		"mdddddddTTTTTTTddddSdddm",
 		"m.......TTTTTTT....S...m",
 		"mTTTT...IIIIIII....R.f.m",
 		"mTTTT...RkRRRkR....R...m",
-		"mW#W#...RRRRRRRRRRRR...m",
-		"m.....RRRRRFRRRTTTRTTTTm",
-		"m.....RRRRRRRRRTTTRTTTTm",
-		",,,,,,RRRRRRRRRW#WR#W#Wm",
+		"mWP#W...RRRRRRRRRRRR...m",
+		"m.....RRRRRFRRRTTTR...nm",
+		"m.....RRRRRRRRRTTTR....m",
+		",,,,,,RRRRRRRRRWPWR.f..m",
 		"m.TTTT.....R...d.fR.fZdm",
 		"m.TTTT.....S...dn.....dm",
-		"m.W#W#b....R...ddddddddm",
+		"m.WP#Wb....R...ddddddddm",
 		"m..........R...E.......m",
 		"m.E...RRRRRR.......hhh.m",
 		"m.....S........f...hhh.m",
 		"mdddddSddddddddddddddddm",
-		"m.....R.TTTT...........m",
-		"m.b...R.TTTT.E..TTTT...m",
-		"m.....R.W#W#....TTTT...m",
-		"m..f..RRRRRRR...W#W#...m",
-		"m.E....TTTT.R.......Z..m",
-		"m......TTTT.S..f.......m",
-		"m......W#W#.R..........m",
+		"m.....R.hhh............m",
+		"m.b...R.hhh..E..TTTT...m",
+		"m.....R.........TTTT...m",
+		"m..f..RRRRRRR...WP#W...m",
+		"m.E.........R.......Z..m",
+		"m........f..S..f.......m",
+		"m...........R..........m",
 		"KAAAANAAAAAKRKAAAANAAAAK"
 	],
 	"salidas": [
@@ -51,6 +51,46 @@
 			"ax": 24,
 			"ay": 7,
 			"dir": "izquierda"
+		},
+		{
+			"x": 2,
+			"y": 11,
+			"a": "fruteria",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 3,
+			"y": 17,
+			"a": "casa_petra",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 17,
+			"y": 25,
+			"a": "posada",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 16,
+			"y": 14,
+			"a": "palacio",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 21,
+			"y": 5,
+			"a": "halconera",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
 		}
 	],
 	"objetos": [
@@ -171,17 +211,6 @@
 			"si_bandera": "nido_puesto",
 			"texto": [
 				"Clac-clac-clac-clac."
-			]
-		},
-		{
-			"x": 3,
-			"y": 12,
-			"tipo": "npc",
-			"sprite": "personas/frutera",
-			"id": "frutera",
-			"nombre": "la frutera",
-			"texto": [
-				"Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe."
 			]
 		},
 		{
@@ -429,6 +458,73 @@
 				"Al fondo del callejón, entre dos macetas, alguien se dejó una bolsa de esparto."
 			],
 			"bandera": "cogido_caceres_20_16"
+		},
+		{
+			"x": 9,
+			"y": 24,
+			"tipo": "cartel",
+			"texto": [
+				"Huerto de la frutería. Los melones se pagan.",
+				"Los picotazos de cigüeña, también."
+			]
+		},
+		{
+			"x": 8,
+			"y": 26,
+			"tipo": "cosa",
+			"sprite": "casillas/naranjo",
+			"texto": [
+				"Un naranjo. Las naranjas son amargas: nadie las coge y por eso está siempre lleno."
+			]
+		},
+		{
+			"x": 10,
+			"y": 26,
+			"tipo": "cosa",
+			"sprite": "casillas/naranjo",
+			"texto": [
+				"Un naranjo. Huele a azahar aunque no sea tiempo."
+			]
+		},
+		{
+			"x": 8,
+			"y": 28,
+			"tipo": "cosa",
+			"sprite": "casillas/naranjo",
+			"texto": [
+				"Un naranjo. En una rama, un nido pequeño y vacío."
+			]
+		},
+		{
+			"x": 10,
+			"y": 28,
+			"tipo": "cosa",
+			"sprite": "casillas/naranjo",
+			"texto": [
+				"Un naranjo. Alguien ha grabado un corazón en el tronco. Y debajo, una cigüeña."
+			]
+		},
+		{
+			"x": 9,
+			"y": 27,
+			"tipo": "objeto",
+			"oculto": "si",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Entre los cuatro naranjos, medio tapado por las flores, hay un tarro que alguien dejó a la fresca."
+			],
+			"bandera": "cogido_caceres_9_27"
+		},
+		{
+			"x": 21,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/pozo",
+			"texto": [
+				"Un pozo con brocal de granito. Tiras una piedrecita.",
+				"...Tarda mucho. Abajo croa algo, ofendido."
+			]
 		}
 	]
 }

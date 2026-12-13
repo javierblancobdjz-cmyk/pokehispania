@@ -1,0 +1,17 @@
+// Cuadro: un cernícalo primilla junto a la torre
+................
+................
+..kkkkkkkkkkkk..
+..kYYYYYYYYYYk..
+..kYccccccSSYk..
+..kYcoocccSSYk..
+..kYooobccSkYk..
+..kYcoocccSSYk..
+..kYccccccSSYk..
+..kYcccccSSSYk..
+..kYGGGGGSSSYk..
+..kYYYYYYYYYYk..
+..kkkkkkkkkkkk..
+................
+................
+................

@@ -1,0 +1,23 @@
+# Secundaria S1. Tipo LLEVAR con vuelta: la frutera (dentro de su frutería de Cáceres) da un melón para el campanero.
+# Las secundarias llevan «secundaria: si»: van aparte de la historia, no bloquean nada y se hacen en cualquier orden.
+# El campanero no paga con perras sino con una red fina; al volver, la frutera te la deja y te da las perras.
+
+id: melon_del_campanero
+titulo: El melón del campanero
+secundaria: si
+
+tipo: llevar
+la_da: frutera
+despues_de:
+
+persona: campanero
+objeto: un melón
+vuelve: si
+
+resumen: Lleva el melón de la frutera al campanero, al pie de la torre, y vuelve con lo que te dé.
+texto_inicio: Frutera: Dile al campanero que me debe dos melones. Mejor: llévale este y que me pague con perras.
+texto_pendiente: Frutera: El melón, al campanero. Está al pie de la torre, mirando al cielo, como siempre.
+texto_persona: Campanero: ...¿Dos? Yo solo me comí uno. El otro se lo comió la cigüeña. | Campanero: Perras no llevo encima. Llévale esta red fina, que vale más que un melón.
+texto_fin: Frutera: ¿Una red? ¿Y qué pesco yo con esto, sandías? | Frutera: Quédatela tú. Y toma, por el paseo.
+
+recompensa: perras:40 | red_fina:1

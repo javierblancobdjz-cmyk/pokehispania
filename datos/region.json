@@ -323,7 +323,12 @@
 			"mapa": "caceres",
 			"mapas": [
 				"caceres",
-				"parque"
+				"parque",
+				"fruteria",
+				"casa_petra",
+				"posada",
+				"palacio",
+				"halconera"
 			],
 			"entrada": {
 				"x": 12,

@@ -18,13 +18,13 @@ TIPOS = {
     'llevar': 'llevarle algo (objeto) a alguien (persona)',
     'llegar': 'llegar a un sitio (lugar)',
     'prueba': 'cumplir una prueba del mapa (prueba: el id de una cosa de tipo «prueba»)',
-    'recoger': 'reunir cosas de misión del mapa (pide: «pista x3 | lazo x1») y volver a quien dio la misión',
+    'recoger': 'reunir o mirar cosas de misión de los mapas y volver a quien dio la misión (pide: «pista x3 | lazo x1»; o bien cosa y cuantas)',
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
           'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
-          'prueba', 'pide', 'sola', 'fundido']
+          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'cosa', 'cuantas', 'apunte']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
-                'prueba': ['prueba'], 'recoger': ['pide']}
+                'prueba': ['prueba'], 'recoger': []}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'],
           'hablar': ['alimana', 'rival', 'objeto', 'lugar', 'prueba', 'pide'], 'llevar': ['alimana', 'rival', 'lugar', 'prueba', 'pide'],
           'llegar': ['alimana', 'rival', 'persona', 'objeto', 'vuelve', 'prueba', 'pide'],
@@ -92,6 +92,11 @@ def leer_lugar(texto):
 
 def comprobar(carpeta):
     mapas, personas, alimanas, objetos, casillas, rivales, pruebas, recogibles = mundo()
+    cuantas_hay = {}   # cuántas cosas de cada clase hay para recoger en los mapas (misiones de tipo recoger con «cosa»)
+    for mp in mapas.values():
+        for o in mp.get('objetos', []):
+            if o.get('tipo') == 'recoger':
+                cuantas_hay[o.get('objeto_mision', '')] = cuantas_hay.get(o.get('objeto_mision', ''), 0) + 1
     fichas, errores = leer_fichas(carpeta)
     ids = [f.get('id', '') for _, f in fichas]
     misiones = []
@@ -121,6 +126,26 @@ def comprobar(carpeta):
             e('alimana: «%s» no es ninguna alimaña (mira ALIMANAS/)' % f['alimana'])
         if tipo == 'vencer' and f.get('rival') and f['rival'] not in rivales:
             e('rival: «%s» no es ningún combate fijo de los mapas (hay: %s)' % (f['rival'], ', '.join(sorted(rivales)) or 'ninguno'))
+        if tipo != 'recoger':
+            for c in ('cosa', 'cuantas'):
+                if f.get(c):
+                    e('«%s» solo se usa en una misión de tipo «recoger»: déjalo vacío' % c)
+        elif f.get('cosa') and f.get('cuantas'):
+            if f.get('pide'):
+                e('una misión de recoger lleva «pide» o «cosa» y «cuantas», no las dos cosas')
+            if not f['cuantas'].isdigit() or int(f['cuantas']) < 1:
+                e('cuantas: tiene que ser un número, de 1 en adelante (pone «%s»)' % f['cuantas'])
+            elif cuantas_hay.get(f['cosa'], 0) < int(f['cuantas']):
+                e('cosa: pide %s de «%s», pero en los mapas solo hay %d (cosas con «tipo: recoger» y «objeto_mision: %s»)' % (f['cuantas'], f['cosa'], cuantas_hay.get(f['cosa'], 0), f['cosa']))
+        elif not f.get('pide'):
+            e('una misión de recoger necesita «pide» (por ejemplo «pista x3 | lazo x1») o «cosa» y «cuantas»')
+        secundaria = f.get('secundaria', '').lower()
+        if secundaria not in ('', 'si', 'no'):
+            e('secundaria: tiene que ser si o no (pone «%s»)' % f.get('secundaria'))
+        if secundaria == 'si' and not la_da:
+            e('secundaria: una misión secundaria necesita a alguien que la dé (pon «la_da»)')
+        if f.get('necesita_bandera') and not re.fullmatch(r'[a-z0-9_]+', f['necesita_bandera']):
+            e('necesita_bandera: en minúsculas, sin tildes ni espacios (pone «%s»)' % f['necesita_bandera'])
         if tipo in ('capturar', 'vencer', 'prueba', 'recoger') and not la_da:
             e('la_da: una misión de «%s» necesita a alguien que la dé y a quien volver (pon «la_da»); si no, no se podría cumplir' % tipo)
         if tipo == 'prueba' and f.get('prueba') and f['prueba'] not in pruebas:
@@ -222,6 +247,16 @@ def comprobar(carpeta):
             m['objeto'] = f.get('objeto', '')
         if lugar is not None:
             m['lugar'] = lugar
+        if tipo == 'recoger':
+            m['cosa'] = f.get('cosa', '')
+            m['cuantas'] = int(f['cuantas']) if f.get('cuantas', '').isdigit() else 0
+        # Secundarias: aparte de la historia (no cuentan en Misiones.lista() ni mueven el aviso de misión).
+        if secundaria == 'si':
+            m['secundaria'] = True
+        if f.get('necesita_bandera'):
+            m['necesita_bandera'] = f['necesita_bandera']
+        if f.get('apunte'):
+            m['apunte'] = f['apunte']
         misiones.append((nombre, m))
     # Cadenas de «despues_de» que se muerden la cola: ninguna de esas misiones llegaría a salir.
     antes_de = {m['id']: m['despues_de'] for _, m in misiones}
@@ -232,6 +267,11 @@ def comprobar(carpeta):
                 errores.append('%s: «despues_de» da vueltas en círculo (%s)' % (nombre, ' → '.join(sorted(visto))))
                 break
             visto.add(k); k = antes_de[k]
+    # La historia no puede depender de una secundaria: se hacen cuando se quiera y no abren nada del camino.
+    secundarias = {m['id'] for _, m in misiones if m.get('secundaria')}
+    for nombre, m in misiones:
+        if m['despues_de'] in secundarias and not m.get('secundaria'):
+            errores.append('%s: «despues_de» apunta a una misión secundaria (%s); la historia no puede depender de ella' % (nombre, m['despues_de']))
     return [m for _, m in misiones], personas, errores
 
 def aplicar(carpeta, escribir=True):
@@ -247,7 +287,8 @@ def aplicar(carpeta, escribir=True):
         with open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump(datos, f, ensure_ascii=False, indent='\t')
             f.write('\n')
-    print('%d misiones bien%s' % (len(misiones), ': aplicadas a datos/misiones.json' if escribir else ''))
+    n_sec = len([m for m in misiones if m.get('secundaria')])
+    print('%d misiones bien%s%s' % (len(misiones) - n_sec, (' y %d secundarias' % n_sec) if n_sec else '', ': aplicadas a datos/misiones.json' if escribir else ''))
     return 0
 
 def lista():

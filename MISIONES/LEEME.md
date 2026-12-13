@@ -36,6 +36,7 @@ python3 herramientas/misiones.py lista
 **Misiones «de frente»** (21, 24, 28 y 29): en `vencer` y en `prueba`, si `la_da` es el propio rival o la propia prueba, la misión empieza al topárselo (lo que dice antes es `texto_inicio`), el combate o la prueba siguen como siempre y la misión se cumple sola al ganar o al llevarle lo que pide (lo que dice entonces es `texto_fin`): no hay que volver a nadie. En el mapa, ese combate no lleva `texto`, `texto_gana` ni `perras`: lo dice y lo paga la misión.
 
 **`hablar` con quien la da** (20): si `persona` es la misma que `la_da` (y sin `vuelve`), la misión empieza y se cumple en la misma conversación.
+| `recoger` | Reunir (o mirar) cosas de los mapas y volver a quien dio la misión | `cosa` (el `objeto_mision` de las cosas con `tipo: recoger`) y `cuantas` |
 
 ## Qué es cada línea
 
@@ -55,6 +56,10 @@ python3 herramientas/misiones.py lista
 | `recompensa` | `objeto:cantidad`, separados por `|`. Objetos: `perras`, `red`, `red_fina`, `unguento`, `caldo`. |
 | `suelta` | Solo en `capturar`: `si` = al cumplirla la alimaña se suelta (sale del equipo), pero el Cuaderno la deja como capturada. |
 | `marca` | Con `suelta: si`: la marca que queda en el Cuaderno (por ejemplo `anillado`). |
+| `secundaria` | `si` = misión secundaria (ver abajo). |
+| `necesita_bandera` | La misión no se ofrece hasta que esa marca esté puesta (por ejemplo `vencido_cetrera_aldonza`: haber ganado ya ese combate). |
+| `cosa`, `cuantas` | Solo en `recoger`: qué clase de cosa y cuántas. Cuentan también las recogidas antes de tener la misión. |
+| `apunte` | Una línea que queda escrita en el Cuaderno de campo (fila «Apuntes», encima de la primera alimaña) al cumplirla. |
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
 | `sola` | `si` = en `vencer` y `prueba`, se cumple sola al ganar o al cumplir la prueba, sin volver a quien la dio (la 27: la da la cámara y se cumple al ganar al cabecilla). |
 | `fundido` | Un letrero (por ejemplo `Al día siguiente`): al empezar la misión la pantalla se va a negro con ese letrero y vuelve, antes de `texto_inicio`. |
@@ -66,6 +71,23 @@ Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volvi
 En `recompensa` la cantidad va de 1 a 999 por objeto.
 
 Las casillas se cuentan desde 0, por la izquierda y por arriba.
+
+## Misiones secundarias
+
+Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloquea nada y se hace cuando se quiera. Sus ficheros se llaman `S1_…`, `S2_…` (la letra solo sirve para que vayan detrás de las de la historia).
+
+- No cuentan en el total de misiones de la historia ni en su página de «Cumplidas» del diario: en Menú → Misiones salen en páginas propias («Secundaria en marcha», «Secundarias cumplidas»), delante de la última.
+- No mueven el aviso de misión «!» ni la marca del mapa de la región: esos siguen señalando solo la historia. Quien da una secundaria lleva, eso sí, su aviso amarillo sobre la cabeza, como cualquiera que tenga algo que pedir.
+- Necesitan a alguien que las dé (`la_da`). Ninguna misión de la historia puede ir `despues_de` una secundaria (`misiones.py` no lo deja).
+- Si una persona tiene a la vez algo de la historia y algo de una secundaria, primero atiende lo que se le trae (un encargo de `hablar` o `llevar`) y luego lo demás: a veces hay que hablarle dos veces.
+
+| Ficha | Misión | Quién la da (todas en Cáceres) | Premio |
+|---|---|---|---|
+| `S1_el_melon_del_campanero.txt` | El melón del campanero (`llevar`, con vuelta) | La frutera, en su frutería | 40 perras y 1 red fina |
+| `S2_por_san_blas.txt` | Por San Blas (`capturar` una Crotora) | La abuela Petra, en su casa | 2 redes finas |
+| `S3_el_campeon_del_barrio.txt` | El campeón del barrio (`vencer`) | El campeón, en la posada | 150 perras |
+| `S4_visita_guiada.txt` | Visita guiada (`recoger`: mirar tres cuadros) | La guía del palacio | 1 red fina, 2 ungüentos y un apunte en el Cuaderno |
+| `S5_la_revancha.txt` | La revancha (`vencer`; solo tras ganar a la cetrera) | Aldonza, en su halconera | 300 perras |
 
 ## Las misiones de hoy
 
@@ -86,7 +108,7 @@ Las casillas se cuentan desde 0, por la izquierda y por arriba.
 | `13_camino_cortado.txt` | Camino cortado | Empieza sola en la puerta del norte de Cáceres, tras la cetrera | La Dra. Blanco deja las Vegas y espera en la puerta del Parque del Príncipe (`dra_en_caceres`) |
 | `14_plan_periurbano.txt` | El Plan Periurbano | La Dra. Blanco, en la puerta del parque (plaza de Cáceres) | La cadena del parque al empezarla (`llave_parque`); al entrar, la Dra. Blanco pasa dentro (`parque_abierto`) |
 | `15_senora_de_las_migas.txt` | La señora de las migas | La Dra. Blanco, en el parque | El cartel de «Prohibido dar de comer» (`migas_quitadas`) |
-| `16_mesa_puesta.txt` | Mesa puesta | La Dra. Blanco, en el parque | Contenedores con tapa en el parque y en la plaza (`mesa_quitada`) |
+| `16_mesa_puesta.txt` | Mesa puesta (la frutera está dentro de su frutería) | La Dra. Blanco, en el parque | Contenedores con tapa en el parque y en la plaza (`mesa_quitada`) |
 | `17_rayones_en_el_tobogan.txt` | Rayones en el tobogán | La Dra. Blanco, en el parque | Barrigón en la entrada del arroyo (`rayones_contados`); el Rayón solo sale de noche |
 | `18_barrigon_otra_vez.txt` | Barrigón, otra vez | La Dra. Blanco, en el parque | La valla del arroyo, la matriarca y el capturadero (`arroyo_cerrado`) |
 | `19_matriarca_del_parque.txt` | La matriarca del parque | La Dra. Blanco, en el parque | Se van la agente y su valla de la puerta del norte; la gente vuelve a sus frases (`parque_limpio`) |

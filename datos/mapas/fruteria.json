@@ -1,0 +1,117 @@
+{
+	"nombre": "Frutería de los toldos verdes",
+	"rotulo": "FRUTERÍA",
+	"interior": true,
+	"region": "caceres",
+	"filas": [
+		"xxxxxxxxxx",
+		"xLssssssLx",
+		"xssssssssx",
+		"xsMMMssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "caceres",
+			"ax": 2,
+			"ay": 12,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "caceres",
+			"ax": 2,
+			"ay": 12,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "frutera",
+			"nombre": "la frutera",
+			"texto": [
+				"Frutera: El campanero ya no me debe melones. La cigüeña me debe uno."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cajon_naranjas",
+			"texto": [
+				"Naranjas de zumo. Un cartelito: «Se tocan con los ojos»."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cajon_melones",
+			"texto": [
+				"Melones y una sandía. Un melón tiene un picotazo.",
+				"Alguien de pico muy largo ha pasado por aquí."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cajon_naranjas",
+			"texto": [
+				"Más naranjas. Estas son para mermelada: lo dice el cartel y lo dice la cara que ponen."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/cajon_melones",
+			"texto": [
+				"Sandías de las Vegas. Una está calada, para probar. Sabe a agosto."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/cajon_naranjas",
+			"texto": [
+				"Mandarinas. Pequeñas, pero se pelan solas."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Tarros de mermelada de higo y de tomate. Todos con la tapa bien cerrada."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una balanza de las de antes y una libreta: «Me deben». El campanero sale en tres páginas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"El mostrador. Papel de estraza, un cuchillo melonero y un platillo con las perras del cambio."
+			]
+		}
+	]
+}

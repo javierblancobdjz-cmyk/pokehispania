@@ -1,0 +1,148 @@
+{
+	"nombre": "Palacio de los cuadros",
+	"rotulo": "PALACIO",
+	"interior": true,
+	"region": "caceres",
+	"filas": [
+		"xxxxxxxxxx",
+		"xssssssssx",
+		"xsssaasssx",
+		"xsLsaasLsx",
+		"xsssaasssx",
+		"xsLsaasLsx",
+		"xsssaasssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "caceres",
+			"ax": 16,
+			"ay": 15,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "caceres",
+			"ax": 16,
+			"ay": 15,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "guia_palacio",
+			"nombre": "la guía del palacio",
+			"texto": [
+				"Guía: La visita ha terminado, pero los cuadros no se van. Puedes volver a mirarlos."
+			]
+		},
+		{
+			"x": 2,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "cuadro_palacio",
+			"sprite": "casillas/cuadro_primilla",
+			"texto": [
+				"«Primilla en la torre». Un cernícalo primilla vuelve a su hueco de la piedra.",
+				"Pasan el invierno en África y en primavera vuelven al mismo tejado."
+			],
+			"bandera": "cogido_palacio_2_0"
+		},
+		{
+			"x": 2,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/cuadro_primilla",
+			"si_bandera": "cogido_palacio_2_0",
+			"texto": [
+				"«Primilla en la torre». Un cernícalo primilla vuelve a su hueco de la piedra.",
+				"Pasan el invierno en África y en primavera vuelven al mismo tejado."
+			]
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "cuadro_palacio",
+			"sprite": "casillas/cuadro_ciguena",
+			"texto": [
+				"«Cigüeña en el campanario». Una pareja en su nido, en lo alto de la torre.",
+				"Antes llegaban de África por San Blas. Ahora muchas se quedan todo el invierno."
+			],
+			"bandera": "cogido_palacio_5_0"
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/cuadro_ciguena",
+			"si_bandera": "cogido_palacio_5_0",
+			"texto": [
+				"«Cigüeña en el campanario». Una pareja en su nido, en lo alto de la torre.",
+				"Antes llegaban de África por San Blas. Ahora muchas se quedan todo el invierno."
+			]
+		},
+		{
+			"x": 8,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "cuadro_palacio",
+			"sprite": "casillas/cuadro_muralla",
+			"texto": [
+				"«La muralla». Muralla almohade, del siglo XII, con sus torres.",
+				"Cáceres es Patrimonio de la Humanidad desde 1986."
+			],
+			"bandera": "cogido_palacio_8_0"
+		},
+		{
+			"x": 8,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/cuadro_muralla",
+			"si_bandera": "cogido_palacio_8_0",
+			"texto": [
+				"«La muralla». Muralla almohade, del siglo XII, con sus torres.",
+				"Cáceres es Patrimonio de la Humanidad desde 1986."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con plumas: de cigüeña, de cernícalo, de búho real. Cada una con su etiqueta."
+			]
+		},
+		{
+			"x": 7,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con llaves viejas. Ninguna abre la puerta del norte. Ya lo han probado."
+			]
+		},
+		{
+			"x": 2,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un guante de cetrería muy gastado. La etiqueta dice: «Donado por Aldonza»."
+			]
+		},
+		{
+			"x": 7,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"El libro de visitas. La última firma: «Una turista. Todas las torres tienen cigüeña»."
+			]
+		}
+	]
+}

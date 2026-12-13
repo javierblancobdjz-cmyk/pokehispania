@@ -1,0 +1,150 @@
+{
+	"nombre": "Halconera de Aldonza",
+	"rotulo": "HALCONERA",
+	"interior": true,
+	"region": "caceres",
+	"filas": [
+		"xxxxxxxxxx",
+		"xssssssLLx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xMsssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "caceres",
+			"ax": 21,
+			"ay": 6,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "caceres",
+			"ax": 21,
+			"ay": 6,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "mozo_halconera",
+			"nombre": "el mozo de la halconera",
+			"si_no_bandera": "vencido_cetrera_aldonza",
+			"texto": [
+				"Mozo: Aldonza está arriba, en la muralla, con las tres mejores. Yo cuido de las que se quedan."
+			]
+		},
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "mozo_halconera",
+			"nombre": "el mozo de la halconera",
+			"si_bandera": "vencido_cetrera_aldonza",
+			"texto": [
+				"Mozo: Desde que le ganaste entrena aquí dentro. No sé quién suda más, si ella o las aves."
+			]
+		},
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/cetrera",
+			"id": "aldonza_halconera",
+			"nombre": "la cetrera Aldonza, en su halconera",
+			"si_bandera": "vencido_cetrera_aldonza",
+			"texto": [
+				"Aldonza: Dos de dos. En la muralla y aquí dentro.",
+				"Aldonza: La Gorda no te lo perdona. Yo, casi."
+			]
+		},
+		{
+			"x": 7,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "alimanas/uniblanca",
+			"id": "revancha_aldonza",
+			"nombre": "las aves de Aldonza, en la halconera",
+			"si_bandera": "vencido_cetrera_aldonza",
+			"si_no_bandera": "vencido_revancha_aldonza",
+			"guion": "combate",
+			"especie": "uniblanca",
+			"nivel": 10,
+			"mote": "Chispa",
+			"equipo": "granduque:11:Don Mochuelo | barbona:11:La Gorda | zancanegra:11:Sotana",
+			"texto_entre": "Aldonza: Don Mochuelo, que aquí dentro siempre es de noche. | Aldonza: ¡La Gorda! Hoy ha desayunado dos veces. | Aldonza: Y a esta no la conoces. Sotana: toda de negro y muy suya.",
+			"entrada": "jefe",
+			"al_perder": "caceres 21,6 abajo",
+			"texto": [
+				"Aldonza se pone el guante. Chispa salta de la percha sin que la llamen.",
+				"Aldonza: Aquí no hay viento que te ayude. ¡Revancha!"
+			],
+			"texto_gana": [
+				"Aldonza: ...Otra vez. Y esta vez en mi casa.",
+				"Aldonza: Sotana, no me mires así."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_ave",
+			"texto": [
+				"Un cernícalo joven, con su caperuza. Mueve la cabeza cuando te oye."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_ave",
+			"texto": [
+				"Otro, dormido a la pata coja. Mejor no despertarlo."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_vacia",
+			"texto": [
+				"Una percha vacía. Tiene un cartelito: «La Gorda». No cabe."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Caperuzas de cuero de todos los tamaños, guantes y cascabeles."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"El cuaderno de pesos: lo que pesa cada ave cada mañana. Una pesa mucho más que las demás."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Tablas, pinzas y un tarro tapado. Mejor no preguntar qué come un búho real."
+			]
+		}
+	]
+}

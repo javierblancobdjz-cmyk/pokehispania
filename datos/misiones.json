@@ -606,7 +606,9 @@
 					"clase": "lazo",
 					"cuantos": 1
 				}
-			]
+			],
+			"cosa": "",
+			"cuantas": 0
 		},
 		{
 			"id": "siguiendo_las_huellas",
@@ -720,6 +722,129 @@
 			"bandera": "vencido_barquero_lucio",
 			"vuelve": false,
 			"rival": "barquero_lucio"
+		},
+		{
+			"id": "melon_del_campanero",
+			"titulo": "El melón del campanero",
+			"tipo": "llevar",
+			"la_da": "frutera",
+			"despues_de": "",
+			"resumen": "Lleva el melón de la frutera al campanero, al pie de la torre, y vuelve con lo que te dé.",
+			"texto_inicio": "Frutera: Dile al campanero que me debe dos melones. Mejor: llévale este y que me pague con perras.",
+			"texto_pendiente": "Frutera: El melón, al campanero. Está al pie de la torre, mirando al cielo, como siempre.",
+			"texto_persona": "Campanero: ...¿Dos? Yo solo me comí uno. El otro se lo comió la cigüeña. | Campanero: Perras no llevo encima. Llévale esta red fina, que vale más que un melón.",
+			"texto_fin": "Frutera: ¿Una red? ¿Y qué pesco yo con esto, sandías? | Frutera: Quédatela tú. Y toma, por el paseo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": true,
+			"persona": "campanero",
+			"objeto": "un melón",
+			"secundaria": true
+		},
+		{
+			"id": "por_san_blas",
+			"titulo": "Por San Blas",
+			"tipo": "capturar",
+			"la_da": "abuela_petra",
+			"despues_de": "",
+			"resumen": "Captura una Crotora y enséñasela a la abuela Petra, en su casa de Cáceres. Las hay en los carrizos del Guadiana.",
+			"texto_inicio": "Petra: Tú eres quien anda con las alimañas, ¿no? Mi Manolo no habla de otra cosa. | Petra: Yo a las cigüeñas solo las veo desde abajo. Enséñame una Crotora de cerca, anda.",
+			"texto_pendiente": "Petra: Una Crotora, cielo. Blanca, de pico rojo, de las que hacen clac-clac.",
+			"texto_persona": "",
+			"texto_fin": "Petra: ¡Qué grande es de cerca! Y qué seria. | Petra: Mi Manolo dice que llegan por San Blas, a primeros de febrero. | Petra: Las de ahora muchas ni se van: se quedan en los vertederos.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"alimana": "crotora",
+			"secundaria": true
+		},
+		{
+			"id": "campeon_del_barrio",
+			"titulo": "El campeón del barrio",
+			"tipo": "vencer",
+			"la_da": "campeon_barrio",
+			"despues_de": "",
+			"resumen": "Gana a las tres alimañas del campeón del barrio, en la posada de Cáceres, y vuelve a hablar con él.",
+			"texto_inicio": "Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: Mis tres están al otro lado de la mesa. Si te atreves, acércate. Me juego unas perras.",
+			"texto_pendiente": "Campeón: Al otro lado de la mesa. No muerden. Bueno, Púas pincha.",
+			"texto_persona": "",
+			"texto_fin": "Campeón: Lo apostado. No las cuentes delante de mí, que me duele. | Campeón: Pero el título no se toca: tú eres campeón de fuera.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 150
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"rival": "campeon_del_barrio",
+			"secundaria": true
+		},
+		{
+			"id": "visita_guiada",
+			"titulo": "Visita guiada",
+			"tipo": "recoger",
+			"la_da": "guia_palacio",
+			"despues_de": "",
+			"resumen": "Mira de cerca los tres cuadros del palacio de Cáceres y vuelve con la guía.",
+			"texto_inicio": "Guía: Pasa, pasa. La visita es corta: tres cuadros, en la pared del fondo. | Guía: Míralos los tres con calma y vuelve. Al final hay un detalle.",
+			"texto_pendiente": "Guía: Son tres: el de la torre, el del campanario y el de la muralla. De cerca, que de lejos no cuenta.",
+			"texto_persona": "",
+			"texto_fin": "Guía: ¿Los tres? Casi nadie llega al de la muralla: se quedan en la cigüeña. | Guía: Toma, de parte del palacio. Y apúntalo en tu Cuaderno, que para eso lo llevas.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "cuadro_palacio",
+			"cuantas": 3,
+			"secundaria": true,
+			"apunte": "Visita al palacio de Cáceres: la primilla en su torre, la cigüeña en el campanario y la muralla almohade, del siglo XII."
+		},
+		{
+			"id": "la_revancha",
+			"titulo": "La revancha",
+			"tipo": "vencer",
+			"la_da": "aldonza_halconera",
+			"despues_de": "",
+			"resumen": "Gana otra vez a las aves de Aldonza, ahora en su halconera de Cáceres, y vuelve a hablar con ella.",
+			"texto_inicio": "Aldonza: Me ganaste en la muralla. Aquí dentro es otra cosa. | Aldonza: Las tres de entonces han entrenado. Y hay una cuarta. Están en la percha, a mi lado.",
+			"texto_pendiente": "Aldonza: La percha, aquí al lado. Cuando quieras. Ellas ya quieren.",
+			"texto_persona": "",
+			"texto_fin": "Aldonza: Toma. Lo apostado es lo apostado. | Aldonza: Y no se lo cuentes al mozo, que luego me lo recuerda todas las mañanas.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 300
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"rival": "revancha_aldonza",
+			"secundaria": true,
+			"necesita_bandera": "vencido_cetrera_aldonza"
 		}
 	],
 	"personas": {
@@ -819,12 +944,6 @@
 			"x": 18,
 			"y": 5
 		},
-		"frutera": {
-			"nombre": "la frutera",
-			"mapa": "caceres",
-			"x": 3,
-			"y": 12
-		},
 		"abuelo_banco": {
 			"nombre": "el abuelo del banco",
 			"mapa": "caceres",
@@ -867,6 +986,12 @@
 			"x": 6,
 			"y": 4
 		},
+		"abuela_petra": {
+			"nombre": "la abuela Petra",
+			"mapa": "casa_petra",
+			"x": 3,
+			"y": 3
+		},
 		"venado_viejo": {
 			"nombre": "el venado viejo",
 			"mapa": "claro",
@@ -902,6 +1027,30 @@
 			"mapa": "dehesa_norte",
 			"x": 6,
 			"y": 15
+		},
+		"frutera": {
+			"nombre": "la frutera",
+			"mapa": "fruteria",
+			"x": 5,
+			"y": 3
+		},
+		"mozo_halconera": {
+			"nombre": "el mozo de la halconera",
+			"mapa": "halconera",
+			"x": 2,
+			"y": 4
+		},
+		"aldonza_halconera": {
+			"nombre": "la cetrera Aldonza, en su halconera",
+			"mapa": "halconera",
+			"x": 6,
+			"y": 3
+		},
+		"revancha_aldonza": {
+			"nombre": "las aves de Aldonza, en la halconera",
+			"mapa": "halconera",
+			"x": 7,
+			"y": 3
 		},
 		"botanica": {
 			"nombre": "la botánica",
@@ -975,6 +1124,12 @@
 			"x": 20,
 			"y": 8
 		},
+		"guia_palacio": {
+			"nombre": "la guía del palacio",
+			"mapa": "palacio",
+			"x": 3,
+			"y": 2
+		},
 		"dra_blanco_parque": {
 			"nombre": "la Dra. Blanco",
 			"mapa": "parque",
@@ -998,6 +1153,24 @@
 			"mapa": "parque",
 			"x": 12,
 			"y": 12
+		},
+		"posadera": {
+			"nombre": "la posadera",
+			"mapa": "posada",
+			"x": 5,
+			"y": 3
+		},
+		"campeon_barrio": {
+			"nombre": "el campeón del barrio",
+			"mapa": "posada",
+			"x": 1,
+			"y": 5
+		},
+		"campeon_del_barrio": {
+			"nombre": "las alimañas del campeón del barrio",
+			"mapa": "posada",
+			"x": 3,
+			"y": 5
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",

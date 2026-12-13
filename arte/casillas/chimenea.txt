@@ -1,0 +1,17 @@
+// Chimenea de piedra con la lumbre encendida
+kkkkkkkkkkkkkkkk
+kSSaSSSSSSSaSSSk
+kSSSSSaSSSSSSaSk
+kkkkkkkkkkkkkkkk
+kaSkkkkkkkkkkSak
+kSkBBBBBBBBBBkSk
+kSkBBBBoBBBBBkSk
+kakBBBoYoBBBBkSk
+kSkBBoYYoBoBBkak
+kSkBoYyYYoYoBkSk
+kSkBoYyyYYYoBkSk
+kakkbkbkbkbkkkSk
+kSkBbBbBbBbBBkak
+kkkkkkkkkkkkkkkk
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.

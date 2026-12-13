@@ -1,0 +1,89 @@
+// Mapa «posada». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La posada de Cáceres (casa de las filas 23 a 25, puerta 17,25, junto al Arco de la Estrella).
+// Interior propio: camas, barriles, mostrador y la mesa del campeón.
+
+nombre: Posada del Arco
+rotulo: POSADA
+interior: si
+region: caceres
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xCsCsssssx
+02 xssssssssx
+03 xsssssMMMx
+04 xssssssssx
+05 xsMssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> caceres 17,26 abajo
+5,7 -> caceres 17,26 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// La posadera cura al equipo (guion curar): el sitio para descansar en Cáceres.
+COSA 5,3
+tipo: npc
+sprite: personas/posadera
+id: posadera
+nombre: la posadera
+guion: curar
+texto: Posadera: ¿Cansados? Sentaos junto a los barriles. Aquí descansa todo el que entra por el Arco.
+
+// El campeón del barrio da la secundaria S3 y a él se vuelve. El combate (rival campeon_del_barrio) son sus tres alimañas,
+// al otro lado de la mesa: quien da una misión de vencer no puede ser a la vez el rival (como Aldonza en la muralla).
+COSA 1,5
+tipo: npc
+sprite: personas/campeon
+id: campeon_barrio
+nombre: el campeón del barrio
+texto: Campeón: Sigo siendo el campeón del barrio. Tú es que eres de otro barrio.
+
+COSA 3,5
+tipo: cosa
+sprite: alimanas/gazapin
+id: campeon_del_barrio
+nombre: las alimañas del campeón del barrio
+guion: combate
+especie: gazapin
+nivel: 9
+mote: Orejas
+equipo: pinchurro:9:Púas | anillona:10:Sombra
+texto_entre: Campeón: Eso era el calentamiento. ¡Púas! | Campeón: Vale. Ahora sí que va en serio. ¡Sombra!
+al_perder: posada 4,5 arriba
+texto: Campeón: ¡Haced sitio en la mesa! En esta posada no me ha ganado nadie. | Campeón: Nadie del barrio, vamos.
+texto_gana: Campeón: ... | Campeón: Hoy me dolía un poco la muñeca.
+texto_despues: Orejas, Púas y Sombra descansan debajo de la mesa. Te miran con respeto.
+
+COSA 7,1
+tipo: cosa
+sprite: casillas/barril
+texto: Vino de pitarra. El barril suena a medio lleno.
+
+COSA 8,1
+tipo: cosa
+sprite: casillas/barril
+texto: Otro barril. Este suena a medio vacío.
+
+COSA 1,1
+tipo: invisible
+texto: Una cama de la posada. Sábanas tiesas y colcha de ganchillo.
+
+COSA 3,1
+tipo: invisible
+texto: Otra cama. Alguien se ha dejado una pluma en la almohada.
+
+COSA 7,3
+tipo: invisible
+texto: En el mostrador, una pizarra: «Hoy, migas. Mañana, también».
+
+COSA 2,5
+tipo: invisible
+texto: La mesa del campeón. Grabado a navaja: «CAMPEÓN». Debajo, más pequeño: «del barrio».

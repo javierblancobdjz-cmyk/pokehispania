@@ -9,13 +9,20 @@ const VISIBLES := 13
 
 var sel := 0
 var desde := 0
+var apuntes: Array = []   ## líneas que han dejado las misiones cumplidas («apunte:» en la ficha); si hay, van en la primera fila
+
+## Cuántas filas de la lista van delante de las alimañas (la de «Apuntes», si hay alguno).
+func _extra() -> int:
+	return 0 if apuntes.is_empty() else 1
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	apuntes = Misiones.apuntes()
+	sel = _extra()   # se abre, como siempre, en la primera alimaña; los apuntes quedan una fila más arriba
 
 func entrada(a: String) -> void:
-	var n: int = Datos.orden_alimanas.size()
+	var n: int = Datos.orden_alimanas.size() + _extra()
 	match a:
 		"arriba":
 			sel = max(0, sel - 1)
@@ -47,13 +54,16 @@ func _draw() -> void:
 	# Lista
 	UI.panel(self, Rect2(16, 80, 300, 628))
 	for k in VISIBLES:
-		var i := desde + k
+		var i := desde + k - _extra()
 		if i >= Datos.orden_alimanas.size():
 			break
-		var id: String = Datos.orden_alimanas[i]
 		var y := 94.0 + k * 46
-		if i == sel:
+		if i + _extra() == sel:
 			draw_rect(Rect2(24, y - 2, 284, 44), Color("f2e3a0"))
+		if i < 0:
+			UI.texto(self, Vector2(34, y), "Apuntes (%d)" % apuntes.size(), 26, UI.VERDE_OSC)
+			continue
+		var id: String = Datos.orden_alimanas[i]
 		var est := _estado(id)
 		var nombre := str(Datos.alimanas[id]["nombre"]) if est != "" else "— — —"
 		UI.texto(self, Vector2(34, y + 4), "%02d" % (i + 1), 22, UI.GRIS)
@@ -64,9 +74,17 @@ func _draw() -> void:
 			draw_arc(Vector2(290, y + 20), 7, 0, TAU, 20, UI.GRIS, 3)
 	# Ficha
 	UI.panel(self, Rect2(324, 80, 620, 628))
+	if sel < _extra():
+		# Apuntes: lo que se ha ido anotando al cumplir misiones (una línea por apunte).
+		UI.texto(self, Vector2(346, 98), "Apuntes", 38)
+		var ya := 160.0
+		for linea in apuntes:
+			UI.parrafo(self, Vector2(346, ya), "· " + str(linea), 576, 22)
+			ya += UI.alto_parrafo("· " + str(linea), 576, 22) + 14
+		return
 	if Datos.orden_alimanas.is_empty():
 		return
-	var ids: String = Datos.orden_alimanas[sel]
+	var ids: String = Datos.orden_alimanas[sel - _extra()]
 	var f: Dictionary = Datos.alimanas[ids]
 	if _estado(ids) == "":
 		UI.texto(self, Vector2(324, 360), "Todavía no la has visto.", 28, UI.GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)

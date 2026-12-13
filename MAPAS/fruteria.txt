@@ -1,0 +1,75 @@
+// Mapa «fruteria». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La frutería de Cáceres (casa de las filas 9 a 11, puerta 2,11). Interior propio: mostrador, cajones de fruta, balanza.
+// Los cajones de fruta son cosas (COSAS) con su dibujo: tapan su casilla y se pueden mirar.
+
+nombre: Frutería de los toldos verdes
+rotulo: FRUTERÍA
+interior: si
+region: caceres
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xLssssssLx
+02 xssssssssx
+03 xsMMMssssx
+04 xssssssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> caceres 2,12 abajo
+5,7 -> caceres 2,12 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// La frutera (la misma de las misiones 8 y 16 de la historia: mismo id). Da la secundaria S1, «El melón del campanero».
+// Lo que dice aquí solo sale cuando no tiene ninguna misión que dar ni que recibir.
+COSA 5,3
+tipo: npc
+sprite: personas/frutera
+id: frutera
+nombre: la frutera
+texto: Frutera: El campanero ya no me debe melones. La cigüeña me debe uno.
+
+COSA 3,1
+tipo: cosa
+sprite: casillas/cajon_naranjas
+texto: Naranjas de zumo. Un cartelito: «Se tocan con los ojos».
+
+COSA 4,1
+tipo: cosa
+sprite: casillas/cajon_melones
+texto: Melones y una sandía. Un melón tiene un picotazo. | Alguien de pico muy largo ha pasado por aquí.
+
+COSA 6,1
+tipo: cosa
+sprite: casillas/cajon_naranjas
+texto: Más naranjas. Estas son para mermelada: lo dice el cartel y lo dice la cara que ponen.
+
+COSA 8,5
+tipo: cosa
+sprite: casillas/cajon_melones
+texto: Sandías de las Vegas. Una está calada, para probar. Sabe a agosto.
+
+COSA 1,5
+tipo: cosa
+sprite: casillas/cajon_naranjas
+texto: Mandarinas. Pequeñas, pero se pelan solas.
+
+COSA 1,1
+tipo: invisible
+texto: Tarros de mermelada de higo y de tomate. Todos con la tapa bien cerrada.
+
+COSA 8,1
+tipo: invisible
+texto: Una balanza de las de antes y una libreta: «Me deben». El campanero sale en tres páginas.
+
+COSA 3,3
+tipo: invisible
+texto: El mostrador. Papel de estraza, un cuchillo melonero y un platillo con las perras del cambio.

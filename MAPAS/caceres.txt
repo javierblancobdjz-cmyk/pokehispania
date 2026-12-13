@@ -15,6 +15,12 @@
 // Entre muralla_ganada y parque_limpio, la agente municipal y su valla cortan la puerta del norte, y el campanero, el abuelo
 // y el niño dicen otra cosa: por eso están tres veces en la misma casilla (antes, mientras y después).
 // Lo que parece sólido lo es: fuente, bancos, tapias, soportales, reja, contenedor y carteles no se atraviesan.
+// Casas (regla desde el 13-12 por la noche: si hay una casa, se entra y dentro hay algo que hacer). Quedan cinco, cada una
+// con su puerta «P», su interior y una misión secundaria (MISIONES/S1 a S5):
+//  - la frutería (puerta 2,11 -> fruteria.txt), la casa de la abuela Petra (3,17 -> casa_petra.txt), la posada (17,25 -> posada.txt),
+//    el palacio (16,14 -> palacio.txt) y la halconera de Aldonza (21,5 -> halconera.txt).
+// Donde había otras tres casas hay ahora un huerto (filas 22 y 23), un patio de naranjos con algo escondido (filas 26 a 28)
+// y un pozo con su banco (filas 12 a 14, al este del callejón). El naranjo y el pozo son cosas (COSAS), no letras.
 
 nombre: Cáceres
 rotulo: CÁCERES
@@ -29,30 +35,30 @@ MAPA
 02 mmmmHmmmmmmKVKmmmTmmmmmm
 03 m...H.......R....#..TTTm
 04 m.n.R..f....R....#..TTTm
-05 m...RRRRR...R.......W#Wm
+05 m...RRRRR...R.......WPWm
 06 m.f.....RRRRRRRRRRRR..bm
 07 mdddddddTTTTTTTddddSdddm
 08 m.......TTTTTTT....S...m
 09 mTTTT...IIIIIII....R.f.m
 10 mTTTT...RkRRRkR....R...m
-11 mW#W#...RRRRRRRRRRRR...m
-12 m.....RRRRRFRRRTTTRTTTTm
-13 m.....RRRRRRRRRTTTRTTTTm
-14 ,,,,,,RRRRRRRRRW#WR#W#Wm
+11 mWP#W...RRRRRRRRRRRR...m
+12 m.....RRRRRFRRRTTTR...nm
+13 m.....RRRRRRRRRTTTR....m
+14 ,,,,,,RRRRRRRRRWPWR.f..m
 15 m.TTTT.....R...d.fR.fZdm
 16 m.TTTT.....S...dn.....dm
-17 m.W#W#b....R...ddddddddm
+17 m.WP#Wb....R...ddddddddm
 18 m..........R...E.......m
 19 m.E...RRRRRR.......hhh.m
 20 m.....S........f...hhh.m
 21 mdddddSddddddddddddddddm
-22 m.....R.TTTT...........m
-23 m.b...R.TTTT.E..TTTT...m
-24 m.....R.W#W#....TTTT...m
-25 m..f..RRRRRRR...W#W#...m
-26 m.E....TTTT.R.......Z..m
-27 m......TTTT.S..f.......m
-28 m......W#W#.R..........m
+22 m.....R.hhh............m
+23 m.b...R.hhh..E..TTTT...m
+24 m.....R.........TTTT...m
+25 m..f..RRRRRRR...WP#W...m
+26 m.E.........R.......Z..m
+27 m........f..S..f.......m
+28 m...........R..........m
 29 KAAAANAAAAAKRKAAAANAAAAK
 FIN
 
@@ -60,6 +66,12 @@ SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 12,29 -> llanos 14,1 abajo
 0,14 -> parque 24,7 izquierda
+// las cinco casas en las que se entra
+2,11 -> fruteria 4,6 arriba
+3,17 -> casa_petra 4,6 arriba
+17,25 -> posada 4,6 arriba
+16,14 -> palacio 4,6 arriba
+21,5 -> halconera 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -137,13 +149,7 @@ si_bandera: nido_puesto
 texto: Clac-clac-clac-clac.
 
 // ---- los vecinos de las ramas (misiones 8, 9 y 10)
-
-COSA 3,12
-tipo: npc
-sprite: personas/frutera
-id: frutera
-nombre: la frutera
-texto: Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe.
+// La frutera ya no está en la plaza: está dentro de su frutería (MAPAS/fruteria.txt, puerta 2,11), con el mismo id.
 
 // El abuelo del banco, en tres tiempos (como el campanero).
 COSA 12,10
@@ -314,3 +320,42 @@ tipo: objeto
 objeto: red_fina
 cantidad: 2
 texto: Al fondo del callejón, entre dos macetas, alguien se dejó una bolsa de esparto.
+
+// ---- donde había tres casas: el huerto, el patio de los naranjos y el pozo
+
+COSA 9,24
+tipo: cartel
+texto: Huerto de la frutería. Los melones se pagan. | Los picotazos de cigüeña, también.
+
+COSA 8,26
+tipo: cosa
+sprite: casillas/naranjo
+texto: Un naranjo. Las naranjas son amargas: nadie las coge y por eso está siempre lleno.
+
+COSA 10,26
+tipo: cosa
+sprite: casillas/naranjo
+texto: Un naranjo. Huele a azahar aunque no sea tiempo.
+
+COSA 8,28
+tipo: cosa
+sprite: casillas/naranjo
+texto: Un naranjo. En una rama, un nido pequeño y vacío.
+
+COSA 10,28
+tipo: cosa
+sprite: casillas/naranjo
+texto: Un naranjo. Alguien ha grabado un corazón en el tronco. Y debajo, una cigüeña.
+
+// Entre los cuatro naranjos, escondido: no se ve ni estorba, se encuentra al pisar las flores (bandera cogido_caceres_9_27).
+COSA 9,27
+tipo: objeto
+oculto: si
+objeto: unguento
+cantidad: 1
+texto: Entre los cuatro naranjos, medio tapado por las flores, hay un tarro que alguien dejó a la fresca.
+
+COSA 21,13
+tipo: cosa
+sprite: casillas/pozo
+texto: Un pozo con brocal de granito. Tiras una piedrecita. | ...Tarda mucho. Abajo croa algo, ofendido.

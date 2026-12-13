@@ -1,0 +1,23 @@
+# Secundaria S4. Tipo RECOGER: mirar los tres cuadros del palacio de Cáceres y volver con la guía.
+# cosa y cuantas: las cosas de los mapas con «tipo: recoger» y ese «objeto_mision» (aquí, los cuadros de MAPAS/palacio.txt,
+# que no se van: se quedan colgados). Cuentan aunque se hayan mirado antes de hablar con la guía.
+# apunte: la línea que queda en el Cuaderno de campo (al final de la lista, en «Apuntes») al cumplirla.
+
+id: visita_guiada
+titulo: Visita guiada
+secundaria: si
+
+tipo: recoger
+la_da: guia_palacio
+despues_de:
+
+cosa: cuadro_palacio
+cuantas: 3
+
+resumen: Mira de cerca los tres cuadros del palacio de Cáceres y vuelve con la guía.
+texto_inicio: Guía: Pasa, pasa. La visita es corta: tres cuadros, en la pared del fondo. | Guía: Míralos los tres con calma y vuelve. Al final hay un detalle.
+texto_pendiente: Guía: Son tres: el de la torre, el del campanario y el de la muralla. De cerca, que de lejos no cuenta.
+texto_fin: Guía: ¿Los tres? Casi nadie llega al de la muralla: se quedan en la cigüeña. | Guía: Toma, de parte del palacio. Y apúntalo en tu Cuaderno, que para eso lo llevas.
+
+recompensa: red_fina:1 | unguento:2
+apunte: Visita al palacio de Cáceres: la primilla en su torre, la cigüeña en el campanario y la muralla almohade, del siglo XII.

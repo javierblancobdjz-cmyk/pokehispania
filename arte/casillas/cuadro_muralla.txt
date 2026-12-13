@@ -1,0 +1,17 @@
+// Cuadro: la muralla al atardecer
+................
+................
+..kkkkkkkkkkkk..
+..kYYYYYYYYYYk..
+..kYyyyyyyyyYk..
+..kYyyyyoyyyYk..
+..kYQyQyQyQyYk..
+..kYQQQQQQQQYk..
+..kYQQkQQQkQYk..
+..kYQQQQQQQQYk..
+..kYGGGGGGGGYk..
+..kYYYYYYYYYYk..
+..kkkkkkkkkkkk..
+................
+................
+................

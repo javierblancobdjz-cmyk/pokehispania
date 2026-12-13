@@ -1,0 +1,20 @@
+# Secundaria S2. Tipo CAPTURAR: enseñarle una Crotora (cigüeña blanca) a la abuela Petra, en su casa de Cáceres.
+# No se suelta: basta con tenerla apuntada como capturada en el Cuaderno. Si ya se tiene, se cumple en la misma conversación.
+# La Crotora sale en los carrizos del Guadiana (Badajoz y las Vegas) y en la dehesa del norte.
+
+id: por_san_blas
+titulo: Por San Blas
+secundaria: si
+
+tipo: capturar
+la_da: abuela_petra
+despues_de:
+
+alimana: crotora
+
+resumen: Captura una Crotora y enséñasela a la abuela Petra, en su casa de Cáceres. Las hay en los carrizos del Guadiana.
+texto_inicio: Petra: Tú eres quien anda con las alimañas, ¿no? Mi Manolo no habla de otra cosa. | Petra: Yo a las cigüeñas solo las veo desde abajo. Enséñame una Crotora de cerca, anda.
+texto_pendiente: Petra: Una Crotora, cielo. Blanca, de pico rojo, de las que hacen clac-clac.
+texto_fin: Petra: ¡Qué grande es de cerca! Y qué seria. | Petra: Mi Manolo dice que llegan por San Blas, a primeros de febrero. | Petra: Las de ahora muchas ni se van: se quedan en los vertederos.
+
+recompensa: red_fina:2

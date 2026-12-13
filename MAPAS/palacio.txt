@@ -1,0 +1,92 @@
+// Mapa «palacio». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El palacio de Cáceres (casa de las filas 12 a 14, puerta 16,14, junto al callejón).
+// Interior propio: alfombra larga, cuatro vitrinas y tres cuadros en la pared del fondo.
+
+nombre: Palacio de los cuadros
+rotulo: PALACIO
+interior: si
+region: caceres
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xssssssssx
+02 xsssaasssx
+03 xsLsaasLsx
+04 xsssaasssx
+05 xsLsaasLsx
+06 xsssaasssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> caceres 16,15 abajo
+5,7 -> caceres 16,15 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// La guía da la secundaria S4, «Visita guiada»: mirar los tres cuadros y volver a ella.
+COSA 3,2
+tipo: npc
+sprite: personas/guia
+id: guia_palacio
+nombre: la guía del palacio
+texto: Guía: La visita ha terminado, pero los cuadros no se van. Puedes volver a mirarlos.
+
+// Los tres cuadros cuelgan de la pared del fondo (fila 0) y se miran desde debajo. Cada uno va DOS veces en su casilla:
+// la primera vez que se mira cuenta para la visita («tipo: recoger», suma uno a «cuadro_palacio») y deja la bandera
+// cogido_palacio_<columna>_0; desde entonces es una cosa normal, con el mismo dibujo y el mismo texto. El cuadro no se va.
+COSA 2,0
+tipo: recoger
+objeto_mision: cuadro_palacio
+sprite: casillas/cuadro_primilla
+texto: «Primilla en la torre». Un cernícalo primilla vuelve a su hueco de la piedra. | Pasan el invierno en África y en primavera vuelven al mismo tejado.
+
+COSA 2,0
+tipo: cosa
+sprite: casillas/cuadro_primilla
+si_bandera: cogido_palacio_2_0
+texto: «Primilla en la torre». Un cernícalo primilla vuelve a su hueco de la piedra. | Pasan el invierno en África y en primavera vuelven al mismo tejado.
+
+COSA 5,0
+tipo: recoger
+objeto_mision: cuadro_palacio
+sprite: casillas/cuadro_ciguena
+texto: «Cigüeña en el campanario». Una pareja en su nido, en lo alto de la torre. | Antes llegaban de África por San Blas. Ahora muchas se quedan todo el invierno.
+
+COSA 5,0
+tipo: cosa
+sprite: casillas/cuadro_ciguena
+si_bandera: cogido_palacio_5_0
+texto: «Cigüeña en el campanario». Una pareja en su nido, en lo alto de la torre. | Antes llegaban de África por San Blas. Ahora muchas se quedan todo el invierno.
+
+COSA 8,0
+tipo: recoger
+objeto_mision: cuadro_palacio
+sprite: casillas/cuadro_muralla
+texto: «La muralla». Muralla almohade, del siglo XII, con sus torres. | Cáceres es Patrimonio de la Humanidad desde 1986.
+
+COSA 8,0
+tipo: cosa
+sprite: casillas/cuadro_muralla
+si_bandera: cogido_palacio_8_0
+texto: «La muralla». Muralla almohade, del siglo XII, con sus torres. | Cáceres es Patrimonio de la Humanidad desde 1986.
+
+COSA 2,3
+tipo: invisible
+texto: Una vitrina con plumas: de cigüeña, de cernícalo, de búho real. Cada una con su etiqueta.
+
+COSA 7,3
+tipo: invisible
+texto: Una vitrina con llaves viejas. Ninguna abre la puerta del norte. Ya lo han probado.
+
+COSA 2,5
+tipo: invisible
+texto: Un guante de cetrería muy gastado. La etiqueta dice: «Donado por Aldonza».
+
+COSA 7,5
+tipo: invisible
+texto: El libro de visitas. La última firma: «Una turista. Todas las torres tienen cigüeña».

@@ -1,0 +1,21 @@
+# Secundaria S3. Tipo VENCER: el campeón del barrio, en su mesa de la posada de Cáceres.
+# El combate (rival campeon_del_barrio: Orejas, Gazapín de nivel 9; Púas, Pinchurro de nivel 9; Sombra, Ginetilla de nivel 10)
+# está al otro lado de la mesa. Los niveles son una propuesta. Lo que se dice antes, entre una y otra y al ganar está en el
+# mapa (MAPAS/posada.txt).
+
+id: campeon_del_barrio
+titulo: El campeón del barrio
+secundaria: si
+
+tipo: vencer
+la_da: campeon_barrio
+despues_de:
+
+rival: campeon_del_barrio
+
+resumen: Gana a las tres alimañas del campeón del barrio, en la posada de Cáceres, y vuelve a hablar con él.
+texto_inicio: Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: Mis tres están al otro lado de la mesa. Si te atreves, acércate. Me juego unas perras.
+texto_pendiente: Campeón: Al otro lado de la mesa. No muerden. Bueno, Púas pincha.
+texto_fin: Campeón: Lo apostado. No las cuentes delante de mí, que me duele. | Campeón: Pero el título no se toca: tú eres campeón de fuera.
+
+recompensa: perras:150

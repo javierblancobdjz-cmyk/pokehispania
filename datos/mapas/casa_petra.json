@@ -1,0 +1,90 @@
+{
+	"nombre": "Casa de la abuela Petra",
+	"rotulo": "CASA DE PETRA",
+	"interior": true,
+	"region": "caceres",
+	"filas": [
+		"xxxxxxxxxx",
+		"xLssssssCx",
+		"xsssssssCx",
+		"xssssssssx",
+		"xssssMMssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "caceres",
+			"ax": 3,
+			"ay": 18,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "caceres",
+			"ax": 3,
+			"ay": 18,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "abuela_petra",
+			"nombre": "la abuela Petra",
+			"texto": [
+				"Petra: Mi Manolo, en el banco desde las nueve. Dice que cuida de las cigüeñas.",
+				"Petra: Las cigüeñas se cuidan solas. Al que hay que cuidar es a él."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/mecedora",
+			"texto": [
+				"La mecedora de Petra. Cruje, pero aguanta."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/chimenea",
+			"texto": [
+				"La lumbre, encendida. Encima, un puchero que huele a migas."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una foto de boda: Petra y Manolo, muy serios. Al fondo, en la torre, una cigüeña."
+			]
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"La cama, hecha sin una arruga. No es para echar cabezadas."
+			]
+		},
+		{
+			"x": 5,
+			"y": 4,
+			"tipo": "invisible",
+			"texto": [
+				"Una mesa camilla con su brasero. Encima, la boina de repuesto de Manolo."
+			]
+		}
+	]
+}
