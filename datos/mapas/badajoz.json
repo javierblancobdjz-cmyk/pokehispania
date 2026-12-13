@@ -209,7 +209,7 @@
 			"y": 1,
 			"tipo": "cosa",
 			"sprite": "casillas/cancela",
-			"si_no_bandera": "muralla_ganada",
+			"si_no_bandera": "cancela_norte",
 			"texto": [
 				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
 			]

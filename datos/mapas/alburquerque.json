@@ -88,10 +88,10 @@
 			"sprite": "personas/dra",
 			"id": "dra_blanco_castillo",
 			"nombre": "la Dra. Blanco",
-			"si_bandera": "parque_limpio",
+			"si_bandera": "cancela_norte",
 			"guion": "arca",
 			"texto": [
-				"Dra. Blanco: Hay furtivos en la sierra, vestidos de guardas. Ve con ojo. El arca la tengo aquí."
+				"Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo."
 			]
 		},
 		{

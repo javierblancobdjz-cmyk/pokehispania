@@ -32,6 +32,13 @@ var _alerta = null         ## entrenador que acaba de ver al jugador: lleva un �
 var _anda_cosa = null      ## cosa que anda de una casilla a otra (un entrenador que se acerca o se aparta)
 var _anda_pos := Vector2.ZERO
 var _tex_oscuro: Texture2D = null
+var _rastro_k := -1        ## rastro de huellas: hasta cuál se ha seguido (-1 = ninguna)
+var _rastro_en := false    ## ¿se va ahora mismo sobre el rastro?
+var _rastro_avisado := false  ## ya se ha vuelto una vez al último bolo sin avanzar después
+var _rastro_bolo := Vector2i(-1, -1)  ## casilla del último bolo de granito por el que se ha pasado siguiendo el rastro
+var _estela: Array = []    ## últimas casillas pisadas: por ahí van las ovejas que siguen al jugador
+var _fundido := 0.0        ## fundido a negro (0 = nada, 1 = negro del todo)
+var _fundido_texto := ""
 
 func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	mapa_id = id
@@ -43,6 +50,11 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	for s in mapa.get("salidas", []):
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
 	_recolocar_cosas()
+	_rastro_k = -1
+	_rastro_en = false
+	_rastro_avisado = false
+	_rastro_bolo = Vector2i(-1, -1)
+	_estela.clear()
 	jx = x
 	jy = y
 	if d != "":
@@ -134,6 +146,9 @@ func mover(d: String) -> bool:
 	elif not transitable(jx + v.x, jy + v.y):
 		_tropezar(jx + v.x, jy + v.y)
 		return false
+	_estela.append(Vector2i(jx, jy))
+	if _estela.size() > 6:
+		_estela.pop_front()
 	jx += v.x * salto
 	jy += v.y * salto
 	_tropezado = null
@@ -162,7 +177,7 @@ func _al_llegar() -> void:
 			return
 	if await _misiones_al_pisar():
 		return
-	if await _pisar_escondido() or await _vigilancia():
+	if await _pisar_escondido() or await _vigilancia() or await _seguir_rastro():
 		return
 	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
@@ -527,7 +542,8 @@ func _guion_combate(o: Dictionary) -> void:
 	if Partida.bandera(b):
 		await P.decir(o.get("texto_despues", ["..."]))
 		return
-	await P.decir(o.get("texto", ["..."]))
+	if o.has("texto"):
+		await P.decir(o["texto"])  # sin «texto», lo de antes del combate lo dice su misión (MISIONES/)
 	if Partida.primera_en_pie() < 0:
 		await P.decir("Tus alimañas no están para combatir.")
 		return
@@ -553,6 +569,7 @@ func _guion_combate(o: Dictionary) -> void:
 		texto.append("Recibes %d perras." % premio)
 	if not texto.is_empty():
 		await P.decir(texto)
+	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)
 	await _apartar(o)
 	Partida.guardar_solo()
 
@@ -720,11 +737,14 @@ func _vigilancia() -> bool:
 			dir = d
 	queue_redraw()
 	var aqui := mapa_id
-	await _guion_combate(o)
-	if mapa_id == aqui and Vector2i(jx, jy) != puesto and Partida.bandera("vencido_" + str(o.get("id", ""))):
-		await _andar_cosa(o, puesto)
-	o["x"] = puesto.x
-	o["y"] = puesto.y
+	await _guion(o)  # como al hablarle: si el combate es de una misión, la misión dice lo suyo antes
+	if o.has("se_aparta") and _apartado(o):
+		pass  # tapaba el paso y ha perdido: ya se ha ido a su casilla de «se_aparta»
+	else:
+		if mapa_id == aqui and Vector2i(jx, jy) != puesto and Partida.bandera("vencido_" + str(o.get("id", ""))) and objeto_visible(o):
+			await _andar_cosa(o, puesto)  # (quien al perder desaparece, porque huye, no vuelve andando)
+		o["x"] = puesto.x
+		o["y"] = puesto.y
 	bloqueado = antes
 	queue_redraw()
 	return true
@@ -782,25 +802,147 @@ func _guion_de_ruta(o: Dictionary) -> bool:
 				await P.decir(o.get("texto_despues", ["..."]))
 				return true
 			if not _cumple(o):
-				var falta: Array = (o.get("texto", ["Todavía no."]) as Array).duplicate()
+				var falta: Array = (o.get("texto", []) as Array).duplicate()
 				var p := _pide(o)
 				if p[0] != "":
 					falta.append("Llevas %d de %d." % [cuenta(p[0]), int(p[1])])
+				if falta.is_empty():
+					falta.append("Todavía no.")
 				await P.decir(falta)
 				return true
 			Partida.poner_bandera(str(o.get("bandera", "")))
 			print("PRUEBA cumplida ", o.get("id", ""))
-			var dicho: Array = (o.get("texto_cumple", ["Puedes pasar."]) as Array).duplicate()
+			var dicho: Array = (o.get("texto_cumple", []) as Array).duplicate()
 			var premio := str(o.get("premio", "")).split(":")
 			if premio.size() == 2 and premio[1].strip_edges().is_valid_int():
 				Partida.sumar(premio[0].strip_edges(), int(premio[1]))
 				dicho.append("Recibes %s." % Misiones._texto_recompensa({"recompensa": [{"objeto": premio[0].strip_edges(), "cuantos": int(premio[1])}]}))
-			await P.decir(dicho)
+			if not dicho.is_empty():
+				await P.decir(dicho)
+			# La misión de esta prueba, si la hay, dice lo suyo y da su recompensa (MISIONES/).
+			if not await Misiones.al_lograr(P) and dicho.is_empty():
+				await P.decir("Puedes pasar.")
 			await _apartar(o)
 			queue_redraw()
 			Partida.guardar_solo()
 			return true
 	return false
+
+# ---------------------------------------------------------------- rastro de huellas, fundido y ovejas que siguen
+
+## Las huellas del rastro que se ven ahora, en el orden del mapa («rastro: nombre» en una cosa).
+func _huellas() -> Array:
+	var r: Array = []
+	for o in mapa.get("objetos", []):
+		if o.has("rastro") and objeto_visible(o):
+			r.append(o)
+	return r
+
+func _junto_a_bolo(x: int, y: int) -> bool:
+	for d in VEC:
+		if str(casilla(x + VEC[d].x, y + VEC[d].y).get("nombre", "")) == "granito":
+			return true
+	return false
+
+## Rastro de huellas: se sigue yendo a menos de tres casillas de cada huella, por su orden, sin saltarse ninguna.
+## Quien se sale lo pierde y vuelve al último bolo de granito por el que pasó (una vez; si se sale otra vez sin haber
+## avanzado, se le deja ir, y puede retomarlo donde lo dejó). Al llegar a la última huella queda la bandera
+## «seguido_<nombre>»: con ella se abre el paso oculto que la pida y las huellas se quitan (si llevan «si_no_bandera»).
+func _seguir_rastro() -> bool:
+	var h := _huellas()
+	if h.is_empty():
+		return false
+	var cerca := -1
+	for i in h.size():
+		if i > _rastro_k + 1:
+			break
+		if maxi(absi(int(h[i]["x"]) - jx), absi(int(h[i]["y"]) - jy)) <= 2:
+			cerca = i
+	if cerca < 0:
+		if not _rastro_en:
+			return false
+		_rastro_en = false
+		if _rastro_avisado or _rastro_bolo.x < 0:
+			return false
+		_rastro_avisado = true
+		var antes := bloqueado
+		bloqueado = true
+		print("RASTRO perdido en ", jx, ",", jy, " vuelve a ", _rastro_bolo)
+		await principal.decir(["Te has salido del rastro y lo pierdes.", "Vuelves al último bolo de granito."])
+		jx = _rastro_bolo.x
+		jy = _rastro_bolo.y
+		pos_visual = Vector2(jx, jy) * T
+		moviendo = false
+		_estela.clear()
+		_rastro_en = true
+		_anotar()
+		bloqueado = antes
+		queue_redraw()
+		return true
+	if not _rastro_en or _rastro_bolo.x < 0 or _junto_a_bolo(jx, jy):
+		_rastro_bolo = Vector2i(jx, jy)  # donde se coge el rastro y cada bolo por el que se pasa
+	_rastro_en = true
+	if cerca > _rastro_k:
+		_rastro_k = cerca
+		_rastro_avisado = false
+		print("RASTRO huella ", cerca + 1, " de ", h.size())
+	var ultima: Dictionary = h.back()
+	if _rastro_k < h.size() - 1 or maxi(absi(int(ultima["x"]) - jx), absi(int(ultima["y"]) - jy)) > 1:
+		return false
+	# Fin del rastro
+	var abiertos_antes: Array = []
+	for q in mapa.get("objetos", []):
+		if str(q.get("tipo", "")) == "paso_oculto" and _cumple(q):
+			abiertos_antes.append(q)
+	Partida.poner_bandera("seguido_" + str(ultima["rastro"]))
+	print("RASTRO seguido ", ultima["rastro"])
+	_rastro_k = -1
+	_rastro_en = false
+	var antes2 := bloqueado
+	bloqueado = true
+	queue_redraw()
+	for q in mapa.get("objetos", []):
+		if str(q.get("tipo", "")) == "paso_oculto" and _cumple(q) and not abiertos_antes.has(q):
+			await principal.decir(q.get("texto_abre", ["Se ha abierto un paso."]))
+	Partida.guardar_solo()
+	bloqueado = antes2
+	queue_redraw()
+	return true
+
+## Fundido a negro con un letrero en medio («Al día siguiente»): lo piden las misiones con «fundido:» al empezar.
+func fundido(texto: String) -> void:
+	var antes := bloqueado
+	bloqueado = true
+	_fundido_texto = texto
+	print("FUNDIDO ", texto)
+	var dur: float = 0.7 * principal.ritmo()
+	for fase in [1.0, 0.0]:
+		var t := 0.0
+		while t < dur:
+			_fundido = lerpf(1.0 - fase, fase, t / dur)
+			queue_redraw()
+			await get_tree().process_frame
+			t += get_process_delta_time()
+		_fundido = fase
+		queue_redraw()
+		if fase == 1.0:
+			await principal.pausa(1.6)
+	_fundido_texto = ""
+	bloqueado = antes
+	queue_redraw()
+
+## Las cosas recogidas que siguen al jugador («sigue: si» en una cosa de tipo «recoger»: las ovejas), hasta que se
+## cumple la prueba de este mapa que las pide.
+func _seguidores() -> Array:
+	var r: Array = []
+	var entregadas := {}
+	for o in mapa.get("objetos", []):
+		if str(o.get("tipo", "")) == "prueba" and Partida.bandera(str(o.get("bandera", ""))):
+			entregadas[_pide(o)[0]] = true
+	for o in mapa.get("objetos", []):
+		if str(o.get("tipo", "")) == "recoger" and str(o.get("sigue", "")) == "si" and Partida.bandera(str(o.get("bandera", ""))) and not entregadas.has(str(o.get("objeto_mision", ""))):
+			r.append(o)
+	return r
 
 ## Cueva oscura («oscuro: si» en el mapa): solo se ve un círculo alrededor del jugador.
 func _pintar_oscuridad(pj: Vector2) -> void:
@@ -1110,6 +1252,15 @@ func _draw() -> void:
 			draw_circle(c, T * 0.2, UI.OCRE)
 			draw_rect(Rect2(c + Vector2(-T * 0.04, -T * 0.13), Vector2(T * 0.08, T * 0.15)), UI.TINTA)
 			draw_rect(Rect2(c + Vector2(-T * 0.04, T * 0.06), Vector2(T * 0.08, T * 0.07)), UI.TINTA)
+	# Las ovejas recogidas van detrás del jugador, por donde ha pasado.
+	var detras := _seguidores()
+	for k in detras.size():
+		if k >= _estela.size():
+			break
+		var ce: Vector2i = _estela[_estela.size() - 1 - k]
+		var ts := Arte.textura(str(detras[k].get("sprite", "")))
+		if ts != null and ce != Vector2i(jx, jy):
+			draw_texture_rect(ts, Rect2(Vector2(ce) * T - cam, Vector2(T, T)), false)
 	# Árboles y jugador, de arriba abajo: lo de más abajo tapa a lo de más arriba.
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))
@@ -1173,3 +1324,9 @@ func _draw() -> void:
 		draw_style_box(caja, Rect2(16, 16, w, 76))
 		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 30), 4.0)
 		UI.texto(self, Vector2(88, 32), rot, tam)
+	if _fundido > 0.0:
+		var vista := pantalla * scale
+		draw_rect(Rect2(Vector2.ZERO, vista), Color(0.02, 0.03, 0.05, _fundido))
+		if _fundido_texto != "":
+			var tf := 40
+			UI.texto(self, Vector2((vista.x - UI.ancho_texto(_fundido_texto, tf)) / 2.0, vista.y / 2.0 - tf), _fundido_texto, tf, Color(UI.PAPEL, _fundido))

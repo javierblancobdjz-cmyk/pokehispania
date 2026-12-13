@@ -30,6 +30,12 @@ python3 herramientas/misiones.py lista
 | `llegar` | Llegar a un sitio; se cumple sola al pisarlo | `lugar`: `mapa` o `mapa columna,fila` |
 | `capturar` | Tener capturada una alimaña y volver a quien dio la misión | `alimana` |
 | `vencer` | Ganar un combate fijo del mapa y volver a quien dio la misión | `rival` |
+| `prueba` | Cumplir una prueba del mapa (alguien que tapa el paso y pide cosas: las panas, las ovejas) | `prueba`: el `id` de esa cosa del mapa (`tipo: prueba`) |
+| `recoger` | Reunir cosas de misión del mapa y volver a quien dio la misión | `pide`: `pista x3 \| lazo x1` (la clase de `objeto_mision` y cuántas) |
+
+**Misiones «de frente»** (21, 24, 28 y 29): en `vencer` y en `prueba`, si `la_da` es el propio rival o la propia prueba, la misión empieza al topárselo (lo que dice antes es `texto_inicio`), el combate o la prueba siguen como siempre y la misión se cumple sola al ganar o al llevarle lo que pide (lo que dice entonces es `texto_fin`): no hay que volver a nadie. En el mapa, ese combate no lleva `texto`, `texto_gana` ni `perras`: lo dice y lo paga la misión.
+
+**`hablar` con quien la da** (20): si `persona` es la misma que `la_da` (y sin `vuelve`), la misión empieza y se cumple en la misma conversación.
 
 ## Qué es cada línea
 
@@ -50,6 +56,9 @@ python3 herramientas/misiones.py lista
 | `suelta` | Solo en `capturar`: `si` = al cumplirla la alimaña se suelta (sale del equipo), pero el Cuaderno la deja como capturada. |
 | `marca` | Con `suelta: si`: la marca que queda en el Cuaderno (por ejemplo `anillado`). |
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
+| `sola` | `si` = en `vencer` y `prueba`, se cumple sola al ganar o al cumplir la prueba, sin volver a quien la dio (la 27: la da la cámara y se cumple al ganar al cabecilla). |
+| `fundido` | Un letrero (por ejemplo `Al día siguiente`): al empezar la misión la pantalla se va a negro con ese letrero y vuelve, antes de `texto_inicio`. |
+| `{inicial=pincelin}` | Delante de una pantalla de un texto: esa pantalla solo sale a quien eligió esa inicial. |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |
 
 Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.
@@ -81,6 +90,16 @@ Las casillas se cuentan desde 0, por la izquierda y por arriba.
 | `17_rayones_en_el_tobogan.txt` | Rayones en el tobogán | La Dra. Blanco, en el parque | Barrigón en la entrada del arroyo (`rayones_contados`); el Rayón solo sale de noche |
 | `18_barrigon_otra_vez.txt` | Barrigón, otra vez | La Dra. Blanco, en el parque | La valla del arroyo, la matriarca y el capturadero (`arroyo_cerrado`) |
 | `19_matriarca_del_parque.txt` | La matriarca del parque | La Dra. Blanco, en el parque | Se van la agente y su valla de la puerta del norte; la gente vuelve a sus frases (`parque_limpio`) |
+| `20_la_cancela_del_norte.txt` | La cancela del norte | Profesora Encina, acabada la matriarca | La cancela del norte de Badajoz (`cancela_norte`); la Dra. Blanco pasa al castillo de Alburquerque |
+| `21_el_paso_canadiense.txt` | El paso canadiense | Cipriano, el vaquero (su propio combate, en la dehesa) | El paso del bancal de la dehesa (`vencido_vaquero_cipriano`) |
+| `22_el_castillo_de_alburquerque.txt` | El castillo de Alburquerque | Empieza sola tras ganar a Cipriano | `alburquerque` |
+| `23_sin_conejos_no_hay_lince.txt` | Sin conejos no hay lince | La Dra. Blanco, en el castillo | Ramiro ya atiende (`conejos_sanos`) |
+| `24_el_descorche.txt` | El descorche | Ramiro, el corchero (su propia prueba, en la sierra) | Las panas al empezarla (`descorche_pedido`); el paso al campo de granito y la Dra. Blanco en el alcornocal (`descorche`) |
+| `25_pistas_y_lazos.txt` | Pistas y lazos | La Dra. Blanco, en el alcornocal | Las pistas al empezarla (`pistas_buscadas`); `pistas_lince` |
+| `26_siguiendo_las_huellas.txt` | Siguiendo las huellas | La Dra. Blanco, en el alcornocal | El rastro de huellas al empezarla (`rastro_lince`); la cámara en el arroyo (`camara_puesta`) |
+| `27_la_foto.txt` | La foto | La cámara trampa del arroyo | Al empezarla (`foto_vista`), la Dra. Blanco en el arroyo y el cabecilla en el paso del norte; al cumplirla (`foto_lince`), Anselmo ya atiende |
+| `28_las_ovejas_de_anselmo.txt` | Las ovejas de Anselmo | Anselmo, el pastor (su propia prueba) | Las ovejas al empezarla (`ovejas_buscadas`); la cancela final de la sierra (`ovejas_anselmo`) |
+| `29_el_barquero_del_tajo.txt` | El barquero del Tajo | El tío Lucio (su propio combate, en Alcántara) | El puente de Alcántara (`vencido_barquero_lucio`) |
 
 Los diálogos, la historia del cencerro, la tía Paca, las «perras» y los precios son propuesta (del chat coordinador y de la máquina): están aquí y en `datos/tienda.json` para que Javier los cambie. Lo de las flores de jara con y sin lunares y lo de la trashumancia por la calzada no está contrastado: vale para el juego, no como dato.
 

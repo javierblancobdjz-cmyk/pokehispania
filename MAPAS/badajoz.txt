@@ -121,11 +121,12 @@ sprite: casillas/cartel_derecha
 rotulo: Las Vegas
 texto: Al este, las Vegas del Guadiana.
 
-// ---- salida del norte: a la dehesa y Alburquerque. La cancela se abre al ganar a la cetrera de Cáceres (muralla_ganada).
+// ---- salida del norte: a la dehesa y Alburquerque. La cancela la abre la Profesora Encina con la misión 20
+// («La cancela del norte», que sale al acabar la matriarca del parque): bandera cancela_norte.
 COSA 24,1
 tipo: cosa
 sprite: casillas/cancela
-si_no_bandera: muralla_ganada
+si_no_bandera: cancela_norte
 texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
 
 COSA 23,1

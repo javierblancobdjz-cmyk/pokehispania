@@ -17,17 +17,24 @@ TIPOS = {
     'hablar': 'ir a hablar con alguien (persona)',
     'llevar': 'llevarle algo (objeto) a alguien (persona)',
     'llegar': 'llegar a un sitio (lugar)',
+    'prueba': 'cumplir una prueba del mapa (prueba: el id de una cosa de tipo «prueba»)',
+    'recoger': 'reunir cosas de misión del mapa (pide: «pista x3 | lazo x1») y volver a quien dio la misión',
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
-          'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio']
-OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar']}
-SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve'],
-          'hablar': ['alimana', 'rival', 'objeto', 'lugar'], 'llevar': ['alimana', 'rival', 'lugar'],
-          'llegar': ['alimana', 'rival', 'persona', 'objeto', 'vuelve']}
+          'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
+          'prueba', 'pide', 'sola', 'fundido']
+OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
+                'prueba': ['prueba'], 'recoger': ['pide']}
+SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'],
+          'hablar': ['alimana', 'rival', 'objeto', 'lugar', 'prueba', 'pide'], 'llevar': ['alimana', 'rival', 'lugar', 'prueba', 'pide'],
+          'llegar': ['alimana', 'rival', 'persona', 'objeto', 'vuelve', 'prueba', 'pide'],
+          'prueba': ['alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'pide'],
+          'recoger': ['alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba']}
 
 def mundo():
     """Lo que hay en el juego y una misión puede nombrar."""
     mapas, personas, rivales = {}, {}, set()
+    pruebas, recogibles = set(), {}
     for ruta in sorted(glob.glob(os.path.join(RAIZ, 'datos', 'mapas', '*.json'))):
         idm = os.path.basename(ruta)[:-5]
         m = json.load(open(ruta, encoding='utf-8'))
@@ -37,6 +44,10 @@ def mundo():
                 personas[o['id']] = {'nombre': o.get('nombre', o['id']), 'mapa': idm, 'x': int(o['x']), 'y': int(o['y'])}
                 if o.get('guion') == 'combate':
                     rivales.add(o['id'])
+                if o.get('tipo') == 'prueba':
+                    pruebas.add(o['id'])
+            if o.get('tipo') == 'recoger' and o.get('objeto_mision'):
+                recogibles[o['objeto_mision']] = recogibles.get(o['objeto_mision'], 0) + 1
     with open(os.path.join(RAIZ, 'datos', 'alimanas.csv'), encoding='utf-8-sig', newline='') as f:
         alimanas = {a['id']: a['nombre'] for a in csv.DictReader(f)}
     objetos = {'perras': 'Perras (dinero)'}
@@ -46,7 +57,7 @@ def mundo():
         if not k.startswith('_'):
             objetos[k] = v.get('nombre', k)
     casillas = json.load(open(os.path.join(RAIZ, 'datos', 'casillas.json'), encoding='utf-8'))
-    return mapas, personas, alimanas, objetos, casillas, rivales
+    return mapas, personas, alimanas, objetos, casillas, rivales, pruebas, recogibles
 
 def leer_fichas(carpeta):
     fichas, errores = [], []
@@ -80,7 +91,7 @@ def leer_lugar(texto):
     return lugar
 
 def comprobar(carpeta):
-    mapas, personas, alimanas, objetos, casillas, rivales = mundo()
+    mapas, personas, alimanas, objetos, casillas, rivales, pruebas, recogibles = mundo()
     fichas, errores = leer_fichas(carpeta)
     ids = [f.get('id', '') for _, f in fichas]
     misiones = []
@@ -110,8 +121,25 @@ def comprobar(carpeta):
             e('alimana: «%s» no es ninguna alimaña (mira ALIMANAS/)' % f['alimana'])
         if tipo == 'vencer' and f.get('rival') and f['rival'] not in rivales:
             e('rival: «%s» no es ningún combate fijo de los mapas (hay: %s)' % (f['rival'], ', '.join(sorted(rivales)) or 'ninguno'))
-        if tipo in ('capturar', 'vencer') and not la_da:
+        if tipo in ('capturar', 'vencer', 'prueba', 'recoger') and not la_da:
             e('la_da: una misión de «%s» necesita a alguien que la dé y a quien volver (pon «la_da»); si no, no se podría cumplir' % tipo)
+        if tipo == 'prueba' and f.get('prueba') and f['prueba'] not in pruebas:
+            e('prueba: «%s» no es ninguna prueba de los mapas (cosas con «tipo: prueba»; hay: %s)' % (f['prueba'], ', '.join(sorted(pruebas)) or 'ninguna'))
+        pide = []
+        if tipo == 'recoger':
+            for trozo in [t.strip() for t in f.get('pide', '').split('|') if t.strip()]:
+                r = re.fullmatch(r'([a-z0-9_]+) x(\d+)', trozo)
+                if not r:
+                    e('pide: se escribe «pista x3 | lazo x1» (pone «%s»)' % trozo)
+                elif recogibles.get(r.group(1), 0) < int(r.group(2)):
+                    e('pide: %s de «%s», pero en los mapas solo hay %d para recoger (cosas con «tipo: recoger» y «objeto_mision: %s»)' % (r.group(2), r.group(1), recogibles.get(r.group(1), 0), r.group(1)))
+                else:
+                    pide.append({'clase': r.group(1), 'cuantos': int(r.group(2))})
+        sola = f.get('sola', '').lower()
+        if sola not in ('', 'si', 'no'):
+            e('sola: tiene que ser si o no (pone «%s»)' % f.get('sola'))
+        if sola == 'si' and tipo not in ('vencer', 'prueba'):
+            e('sola: solo vale en misiones de «vencer» o «prueba» (se cumplen solas al ganar o al cumplir la prueba, sin volver)')
         vuelve = f.get('vuelve', '').lower()
         if vuelve not in ('', 'si', 'no'):
             e('vuelve: tiene que ser si o no (pone «%s»)' % f.get('vuelve'))
@@ -128,8 +156,8 @@ def comprobar(carpeta):
         if tipo in ('hablar', 'llevar') and f.get('persona'):
             if f['persona'] not in personas:
                 e('persona: no hay ninguna persona «%s» (hay: %s)' % (f['persona'], ', '.join(sorted(personas))))
-            elif f['persona'] == la_da:
-                e('persona: es la misma que da la misión; tiene que ser otra')
+            elif f['persona'] == la_da and (tipo == 'llevar' or f.get('vuelve', '').lower() == 'si'):
+                e('persona: es la misma que da la misión; tiene que ser otra (solo vale en «hablar» sin vuelta: empieza y se cumple en la misma conversación)')
         lugar = None
         if tipo == 'llegar' and f.get('lugar'):
             lugar = leer_lugar(f['lugar'])
@@ -178,6 +206,14 @@ def comprobar(carpeta):
             m['empieza_en'] = empieza
         if tipo == 'vencer':
             m['rival'] = f.get('rival', '')
+        if tipo == 'prueba':
+            m['prueba'] = f.get('prueba', '')
+        if tipo == 'recoger':
+            m['pide'] = pide
+        if sola == 'si':
+            m['sola'] = True
+        if f.get('fundido'):
+            m['fundido'] = f['fundido']
         if tipo == 'capturar':
             m['alimana'] = f.get('alimana', '')
         if tipo in ('hablar', 'llevar'):
@@ -215,7 +251,7 @@ def aplicar(carpeta, escribir=True):
     return 0
 
 def lista():
-    mapas, personas, alimanas, objetos, _, rivales = mundo()
+    mapas, personas, alimanas, objetos, _, rivales, pruebas, recogibles = mundo()
     print('PERSONAS (para la_da y persona):')
     for k, p in sorted(personas.items()):
         print('  %-16s %s · mapa %s, casilla %d,%d' % (k, p['nombre'], p['mapa'], p['x'], p['y']))
@@ -224,6 +260,10 @@ def lista():
         print('  %-16s %s · %d de ancho, %d de alto' % (k, m.get('nombre', k), len(m['filas'][0]), len(m['filas'])))
     print('COMBATES FIJOS (para rival):')
     print('  ' + (', '.join(sorted(rivales)) or 'ninguno'))
+    print('PRUEBAS DEL MAPA (para prueba):')
+    print('  ' + (', '.join(sorted(pruebas)) or 'ninguna'))
+    print('COSAS QUE SE RECOGEN (para pide):')
+    print('  ' + (', '.join('%s (hay %d)' % kv for kv in sorted(recogibles.items())) or 'ninguna'))
     print('ALIMAÑAS (para alimana):')
     print('  ' + ', '.join(sorted(alimanas)))
     print('OBJETOS (para recompensa):')

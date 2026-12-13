@@ -1,10 +1,10 @@
-# Ginetilla · Gineta
-# Dibujo: provisional, pintado a mano en arte/alimanas/ginetilla.txt
+# Anillona · Gineta
+# Dibujo: provisional, pintado a mano en arte/alimanas/anillona.txt
 # Sale en: sierra_san_pedro (niveles 10 a 12, solo de noche); cueva_san_pedro (niveles 10 a 12)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
-id: ginetilla
-nombre: Ginetilla
+id: anillona
+nombre: Anillona
 nombre_comun: Gineta
 nombre_latin: Genetta genetta
 

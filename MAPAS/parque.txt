@@ -52,12 +52,14 @@ texto: Al este, Cáceres.
 
 // La Dra. Blanco del parque: da las misiones 15 a 19 y a ella se vuelve. Entra con parque_abierto.
 // Lleva el arca (como en su puesto de las Vegas, que deja al venirse a Cáceres). Su frase es la de después de la misión 19.
+// Con la misión 20 (cancela_norte) se va al castillo de Alburquerque (MAPAS/alburquerque.txt).
 COSA 23,6
 tipo: npc
 sprite: personas/dra
 id: dra_blanco_parque
 nombre: la Dra. Blanco
 si_bandera: parque_abierto
+si_no_bandera: cancela_norte
 guion: arca
 texto: Dra. Blanco: La matriarca ya ha mandado su primera posición desde el monte. Está hozando debajo de una encina, lejos de todo. Como tiene que ser.
 

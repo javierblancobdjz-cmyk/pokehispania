@@ -13,25 +13,25 @@
 		"YYY.....jjjj.....YYYYYYYZ.....Z..,YY",
 		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,YY",
 		"YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY",
-		"YY......YYYYYY...YYYY....ZZ.ZZY.YYYY",
-		"YYYYY...YYYYYY...........jjjjj..YYYY",
-		"YYYYY...YYYYYYYYYYYYYY...jjjjj....YY",
-		"Y.......YYYYYYYYYYYYYY...jjjjjYYYYYY",
+		"YY......YYYYYY...YYYY....ZZ.ZZY.vvYY",
+		"YYYYY...YYYYYY...........jjjjj....vY",
+		"YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY",
+		"Y.......YYYYYYYYYYYYYY...jjjjjYYvvYY",
 		"Y..jjjjjYYY..........Y...jjjjjYYYYYY",
-		"Y..jjjjjYYY..~~~~~...Y.......YYYYYYY",
+		"Y.ZjjjjjYYY..~~~~~...Y.......YYYYYYY",
 		"Y..jjjjj.....~~~~~.......f...YYYYYYY",
-		"Y..o.YYY.YY..~~~~~...Y.......YYYYYYY",
+		"Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY",
 		"YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY",
-		"YZZZZZZZ.......jjjjjj.......ZZZZ...Y",
-		"YZ.....Z.......jjjjjj.......Z..Z...Y",
-		"YZ.f...Z..YYY..jjjjjj..YYY..Z......Y",
-		"YZ.....ZZ.YYY..........YYY..ZZZZ...Y",
-		"YZZ...........ZZZZZZZZ.............Y",
-		"YYYYYYYY..jjjjZ.Z..Z.Zjjjj..YYYYYYYY",
+		"YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y",
+		"YZ.....Z.......jjjjjj,,,,,,,Z..Z...Y",
+		"YZ.f...Z..YYY..jjjjjj.,YYY,.Z......Y",
+		"YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y",
+		"YZZ...........ZZZZZZZZ,...,........Y",
+		"YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY",
 		"YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY",
-		"Y.........jjjjZZZ..ZZZjjjj.ZYY.....Y",
-		"YZjjjZ.............f........YY.jjj.Y",
-		"YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.jjj.Y",
+		"Y.........jjjjZZZ..ZZZjjjj.ZYY~~~~~Y",
+		"YZjjjZ.............f........YY.....Y",
+		"YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y",
 		"YZjjjZYYYYYYYYY.............YY.jjj.Y",
 		"YZjjjZ.........jjjjjjjjjjj..YY..o..Y",
 		"YZjjjZ.YY......jjjjjjjjjjj..YYY...YY",
@@ -97,35 +97,45 @@
 		{
 			"x": 26,
 			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/corchero",
+			"id": "ramiro",
+			"nombre": "Ramiro, el corchero",
+			"si_no_bandera": "conejos_sanos",
+			"texto": [
+				"Ramiro: Ahora no puedo atenderte."
+			]
+		},
+		{
+			"x": 26,
+			"y": 20,
 			"tipo": "prueba",
 			"sprite": "personas/corchero",
-			"id": "corchero",
-			"nombre": "el corchero",
+			"id": "ramiro",
+			"nombre": "Ramiro, el corchero",
+			"si_bandera": "conejos_sanos",
 			"pide": "pana x3",
 			"bloquea": "si",
 			"se_aparta": "27,19",
-			"premio": "unguento:2",
 			"texto": [
-				"Corchero: Se me han caído tres panas de corcho monte abajo. Sin ellas no me muevo de aquí."
-			],
-			"texto_cumple": [
-				"Corchero: ¡Las tres! Buen descorche. Pasa, y toma, para el camino."
+				"Ramiro: El hacha, sin tocar la capa de abajo, que es la que vive."
 			],
 			"texto_despues": [
-				"Corchero: El alcornoque se pela cada nueve años. Sin prisa."
+				"Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez."
 			],
-			"bandera": "hecha_corchero"
+			"bandera": "hecha_ramiro"
 		},
 		{
-			"x": 19,
+			"x": 9,
 			"y": 22,
 			"tipo": "recoger",
 			"sprite": "casillas/pana",
 			"objeto_mision": "pana",
+			"si_bandera": "descorche_pedido",
 			"texto": [
 				"Una pana de corcho. Te la echas al hombro."
 			],
-			"bandera": "cogido_sierra_san_pedro_19_22"
+			"bandera": "cogido_sierra_san_pedro_9_22"
 		},
 		{
 			"x": 14,
@@ -133,6 +143,7 @@
 			"tipo": "recoger",
 			"sprite": "casillas/pana",
 			"objeto_mision": "pana",
+			"si_bandera": "descorche_pedido",
 			"texto": [
 				"Una pana de corcho. Te la echas al hombro."
 			],
@@ -144,10 +155,72 @@
 			"tipo": "recoger",
 			"sprite": "casillas/pana",
 			"objeto_mision": "pana",
+			"si_bandera": "descorche_pedido",
 			"texto": [
 				"Una pana de corcho. Te la echas al hombro."
 			],
 			"bandera": "cogido_sierra_san_pedro_25_28"
+		},
+		{
+			"x": 28,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_sierra",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "descorche",
+			"si_no_bandera": "foto_vista",
+			"texto": [
+				"Dra. Blanco: Tú sigue: necesito la foto antes de que asusten al lince."
+			]
+		},
+		{
+			"x": 13,
+			"y": 16,
+			"tipo": "recoger",
+			"sprite": "casillas/huella",
+			"objeto_mision": "pista",
+			"si_bandera": "pistas_buscadas",
+			"texto": [
+				"Una huella redonda de cuatro dedos y sin uñas."
+			],
+			"bandera": "cogido_sierra_san_pedro_13_16"
+		},
+		{
+			"x": 22,
+			"y": 15,
+			"tipo": "recoger",
+			"sprite": "casillas/excremento",
+			"objeto_mision": "pista",
+			"si_bandera": "pistas_buscadas",
+			"texto": [
+				"Un excremento en un cruce de caminos."
+			],
+			"bandera": "cogido_sierra_san_pedro_22_15"
+		},
+		{
+			"x": 20,
+			"y": 9,
+			"tipo": "recoger",
+			"sprite": "casillas/alambrada_pelos",
+			"objeto_mision": "pista",
+			"si_bandera": "pistas_buscadas",
+			"texto": [
+				"Pelos en una alambrada."
+			],
+			"bandera": "cogido_sierra_san_pedro_20_9"
+		},
+		{
+			"x": 12,
+			"y": 9,
+			"tipo": "recoger",
+			"sprite": "casillas/lazo",
+			"objeto_mision": "lazo",
+			"si_bandera": "vencido_furtivo_charca",
+			"texto": [
+				"Un lazo de alambre."
+			],
+			"bandera": "cogido_sierra_san_pedro_12_9"
 		},
 		{
 			"x": 16,
@@ -155,24 +228,24 @@
 			"tipo": "npc",
 			"sprite": "personas/furtivo",
 			"id": "furtivo_granito",
-			"nombre": "el furtivo del campo de granito",
+			"nombre": "el guarda del campo de granito",
 			"guion": "combate",
 			"vista": 4,
 			"mira": "abajo",
-			"especie": "meloncin",
-			"nivel": 10,
+			"especie": "rabonegro",
+			"nivel": 9,
 			"mote": "Rastrero",
-			"equipo": "ginetilla:10:Sombra",
+			"equipo": "anillona:10:Sombra",
 			"perras": 70,
 			"texto": [
-				"Guarda: ¡Alto! ¿Qué has visto? Nada, ¿verdad? Pues por si acaso."
+				"Guarda: ¡Alto! Zona cerrada."
 			],
-			"texto_entre": "Furtivo: ¡A por él!",
+			"texto_entre": "Guarda: ¡A por él!",
 			"texto_gana": [
-				"Furtivo: Yo soy guarda. De toda la vida. Circula."
+				"Guarda: Yo soy guarda. De toda la vida. Circula."
 			],
 			"texto_despues": [
-				"Furtivo: Que soy guarda, te digo. La gorra es de mi talla."
+				"Guarda: Que soy guarda, te digo. La gorra es de mi talla."
 			]
 		},
 		{
@@ -181,25 +254,25 @@
 			"tipo": "npc",
 			"sprite": "personas/furtivo",
 			"id": "furtivo_paso",
-			"nombre": "el furtivo del paso",
+			"nombre": "el guarda del paso",
 			"guion": "combate",
 			"bloquea": "si",
 			"se_aparta": "9,14",
-			"especie": "meloncin",
-			"nivel": 10,
+			"especie": "rabonegro",
+			"nivel": 9,
 			"mote": "Hurón",
-			"equipo": "ginetilla:10:Mota | hozon:11:Tocino",
+			"equipo": "anillona:9:Mota | hozon:10:Tocino",
 			"ataques": "zarpazo | embestida",
 			"perras": 90,
 			"texto": [
-				"Guarda: Paso cerrado por orden de... de mí. Si quieres subir, combate."
+				"Guarda: ¡Alto! Zona cerrada."
 			],
-			"texto_entre": "Furtivo: ¡Otra! | Furtivo: ¡Suelta al gordo!",
+			"texto_entre": "Guarda: ¡Otra! | Guarda: ¡Suelta al gordo!",
 			"texto_gana": [
-				"Furtivo: Sube, sube. Pero no has visto ningún lazo."
+				"Guarda: Sube, sube. Pero no has visto ningún lazo."
 			],
 			"texto_despues": [
-				"Furtivo: Yo no he puesto ningún lazo. Se habrá caído solo."
+				"Guarda: Yo no he puesto ningún lazo. Se habrá caído solo."
 			]
 		},
 		{
@@ -208,24 +281,22 @@
 			"tipo": "npc",
 			"sprite": "personas/furtivo",
 			"id": "furtivo_charca",
-			"nombre": "el furtivo de la charca",
+			"nombre": "el guarda de la charca",
 			"guion": "combate",
 			"vista": 5,
 			"mira": "derecha",
-			"especie": "ginetilla",
-			"nivel": 10,
+			"si_no_bandera": "vencido_furtivo_charca",
+			"especie": "anillona",
+			"nivel": 9,
 			"mote": "Listada",
-			"equipo": "hozon:11:Barro",
+			"equipo": "rabonegro:10:Barro",
 			"perras": 70,
 			"texto": [
-				"Guarda: ¡Eh! Los ciervos son míos. Digo, los vigilo yo. ¡Combate!"
+				"Guarda: ¡Alto! Zona cerrada."
 			],
-			"texto_entre": "Furtivo: ¡Sal tú!",
+			"texto_entre": "Guarda: ¡Sal tú!",
 			"texto_gana": [
-				"Furtivo: Me voy a quejar al guarda. Al de verdad."
-			],
-			"texto_despues": [
-				"Furtivo: Estoy de descanso. Los guardas descansamos mucho."
+				"El guarda huye y se le cae algo: un lazo de alambre."
 			]
 		},
 		{
@@ -247,49 +318,112 @@
 			]
 		},
 		{
-			"x": 18,
-			"y": 11,
-			"tipo": "recoger",
+			"x": 13,
+			"y": 16,
+			"tipo": "cosa",
 			"sprite": "casillas/huella",
-			"objeto_mision": "huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
 			"texto": [
-				"Una huella redonda en el barro, sin uñas. Es de lince. Apunta al oeste."
-			],
-			"bandera": "cogido_sierra_san_pedro_18_11"
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
+		},
+		{
+			"x": 12,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
+			"texto": [
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
 		},
 		{
 			"x": 10,
-			"y": 11,
-			"tipo": "recoger",
+			"y": 14,
+			"tipo": "cosa",
 			"sprite": "casillas/huella",
-			"objeto_mision": "huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
 			"texto": [
-				"Otra huella de lince. Va hacia las jaras."
-			],
-			"bandera": "cogido_sierra_san_pedro_10_11"
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
+		},
+		{
+			"x": 7,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
+			"texto": [
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
 		},
 		{
 			"x": 5,
-			"y": 11,
-			"tipo": "recoger",
+			"y": 10,
+			"tipo": "cosa",
 			"sprite": "casillas/huella",
-			"objeto_mision": "huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
 			"texto": [
-				"Otra huella de lince, entre las jaras. Sigue hacia el sur."
-			],
-			"bandera": "cogido_sierra_san_pedro_5_11"
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
+		},
+		{
+			"x": 4,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"rastro": "lince",
+			"si_bandera": "rastro_lince",
+			"si_no_bandera": "seguido_lince",
+			"texto": [
+				"Una huella redonda de cuatro dedos y sin uñas."
+			]
 		},
 		{
 			"x": 3,
 			"y": 12,
 			"tipo": "paso_oculto",
 			"sprite": "casillas/jara_alta",
-			"pide": "huella x3",
+			"pide": "seguido_lince",
 			"texto": [
 				"Una mata de jara muy cerrada. No se ve qué hay detrás."
 			],
 			"texto_abre": [
 				"Las huellas acaban en una mata de jara. La apartas: detrás hay una boca de cueva."
+			]
+		},
+		{
+			"x": 32,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "casillas/camara_trampa",
+			"id": "camara_trampa",
+			"nombre": "la cámara trampa",
+			"si_bandera": "camara_puesta",
+			"texto": [
+				"La cámara trampa, atada junto al arroyo."
+			]
+		},
+		{
+			"x": 33,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_arroyo",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "foto_vista",
+			"texto": [
+				"Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo."
 			]
 		},
 		{
@@ -311,26 +445,62 @@
 			]
 		},
 		{
+			"x": 30,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/furtivo",
+			"id": "cabecilla_furtivos",
+			"nombre": "el cabecilla de los furtivos",
+			"guion": "combate",
+			"bloquea": "si",
+			"si_bandera": "foto_vista",
+			"si_no_bandera": "vencido_cabecilla_furtivos",
+			"especie": "hozon",
+			"nivel": 10,
+			"equipo": "anillona:10 | rabonegro:10",
+			"texto": [
+				"Cabecilla: Esa foto no sale de aquí."
+			]
+		},
+		{
+			"x": 31,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/tomasa",
+			"id": "tomasa",
+			"nombre": "Tomasa, la guarda",
+			"si_bandera": "vencido_cabecilla_furtivos",
+			"texto": [
+				"Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo."
+			]
+		},
+		{
+			"x": 31,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/pastor",
+			"id": "anselmo",
+			"nombre": "Anselmo, el pastor",
+			"si_no_bandera": "foto_lince",
+			"texto": [
+				"Anselmo: La cancela está cerrada."
+			]
+		},
+		{
 			"x": 31,
 			"y": 5,
 			"tipo": "prueba",
 			"sprite": "personas/pastor",
-			"id": "pastor_sierra",
-			"nombre": "el pastor de la sierra",
+			"id": "anselmo",
+			"nombre": "Anselmo, el pastor",
+			"si_bandera": "foto_lince",
 			"pide": "oveja x3",
 			"bloquea": "si",
-			"se_aparta": "30,6",
-			"premio": "red_fina:2",
-			"texto": [
-				"Pastor: Me faltan tres ovejas. Hasta que no vuelvan no abro la cancela."
-			],
-			"texto_cumple": [
-				"Pastor: ¡Las tres! Ya puedo abrir. Alcántara está pasada la cancela."
-			],
+			"se_aparta": "31,2",
 			"texto_despues": [
-				"Pastor: Las ovejas, a lo suyo. Alcántara, todo recto."
+				"Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera."
 			],
-			"bandera": "hecha_pastor_sierra"
+			"bandera": "hecha_anselmo"
 		},
 		{
 			"x": 14,
@@ -338,32 +508,68 @@
 			"tipo": "recoger",
 			"sprite": "personas/oveja",
 			"objeto_mision": "oveja",
+			"sigue": "si",
+			"si_bandera": "ovejas_buscadas",
 			"texto": [
-				"Una oveja perdida. Te sigue un rato y echa a andar hacia su pastor."
+				"La oveja te sigue."
 			],
 			"bandera": "cogido_sierra_san_pedro_14_3"
 		},
 		{
-			"x": 27,
-			"y": 3,
+			"x": 12,
+			"y": 12,
 			"tipo": "recoger",
 			"sprite": "personas/oveja",
 			"objeto_mision": "oveja",
+			"sigue": "si",
+			"si_bandera": "ovejas_buscadas",
 			"texto": [
-				"Una oveja perdida, entre las peñas. Echa a andar hacia su pastor."
+				"La oveja te sigue."
 			],
-			"bandera": "cogido_sierra_san_pedro_27_3"
+			"bandera": "cogido_sierra_san_pedro_12_12"
+		},
+		{
+			"x": 30,
+			"y": 15,
+			"tipo": "recoger",
+			"sprite": "personas/oveja",
+			"objeto_mision": "oveja",
+			"sigue": "si",
+			"si_bandera": "ovejas_buscadas",
+			"texto": [
+				"La oveja te sigue."
+			],
+			"bandera": "cogido_sierra_san_pedro_30_15"
 		},
 		{
 			"x": 32,
-			"y": 23,
-			"tipo": "recoger",
+			"y": 6,
+			"tipo": "cosa",
 			"sprite": "personas/oveja",
-			"objeto_mision": "oveja",
+			"si_bandera": "ovejas_anselmo",
 			"texto": [
-				"Una oveja perdida, junto al arroyo. Echa a andar hacia su pastor."
-			],
-			"bandera": "cogido_sierra_san_pedro_32_23"
+				"Una oveja de Anselmo, en su corral."
+			]
+		},
+		{
+			"x": 33,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_bandera": "ovejas_anselmo",
+			"texto": [
+				"Una oveja de Anselmo, en su corral."
+			]
+		},
+		{
+			"x": 33,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_bandera": "ovejas_anselmo",
+			"texto": [
+				"Una oveja de Anselmo, en su corral."
+			]
 		},
 		{
 			"x": 3,

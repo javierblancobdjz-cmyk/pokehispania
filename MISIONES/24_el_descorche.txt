@@ -1,0 +1,21 @@
+# Misión 24. Tipo PRUEBA «de frente»: quien la da es la propia prueba del mapa (Ramiro, el corchero, en MAPAS/sierra_san_pedro.txt,
+# que tapa el paso al campo de granito y pide tres panas de corcho). Empieza al topárselo y se cumple sola al llevarle las tres.
+# Al empezarla queda descorche_pedido (salen las tres panas, al pie de tres alcornoques) y al cumplirla, descorche:
+# Ramiro se aparta y la Dra. Blanco llega al alcornocal. La frase del hacha la dice Ramiro mientras faltan panas (está en el mapa).
+
+id: el_descorche
+titulo: El descorche
+
+tipo: prueba
+la_da: ramiro
+despues_de: sin_conejos_no_hay_lince
+
+prueba: ramiro
+
+resumen: Baja las tres panas de corcho, de tres alcornoques, hasta el cargadero de Ramiro.
+texto_inicio: Ramiro: Mi cuadrilla no ha venido, que dicen que los guardas no les dejan subir. Y el corcho no espera: se saca en verano, cuando el árbol suelta bien. | ¿Me ayudas a bajar las panas hasta el cargadero?
+texto_fin: Ramiro: ¿Ves los troncos rojos? No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez. Este alcornoque tiene más años que tu abuelo. | Ramiro: Oye, y una cosa: al bajar he visto huellas redondas, grandes, junto al arroyo seco. Eso no es de perro.
+
+recompensa: perras:80 | unguento:2
+bandera: descorche
+bandera_inicio: descorche_pedido

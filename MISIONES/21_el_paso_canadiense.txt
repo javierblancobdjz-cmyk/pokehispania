@@ -1,0 +1,19 @@
+# Misión 21. Tipo VENCER «de frente»: quien la da es el propio combate (Cipriano, el vaquero, en MAPAS/dehesa_norte.txt).
+# Empieza al topárselo (te reta al verte o al chocar con él) y se cumple sola al ganarle: no hay que volver a nadie.
+# Rival vaquero_cipriano: Gazapín de nivel 8 y Hozón de nivel 9. Lo de antes del combate es texto_inicio; lo de después, texto_fin.
+
+id: paso_canadiense
+titulo: El paso canadiense
+
+tipo: vencer
+la_da: vaquero_cipriano
+despues_de: cancela_del_norte
+
+rival: vaquero_cipriano
+
+resumen: Gana a Cipriano, el vaquero, para cruzar el paso canadiense.
+texto_inicio: Cipriano: ¡Eh, tú! Por mi paso no cruza nadie que no sepa tratar a los bichos.
+texto_fin: Cipriano: Vale, pasa. ¿Ves las barras del suelo? Las vacas no las cruzan, porque se les meten las patas, y así no hace falta puerta. | Cipriano: Y esto es una dehesa: ni bosque ni campo, las dos cosas. Encinas para la bellota y la sombra, hierba para el ganado y sitio para todos los bichos. | La hicimos las personas, y por eso hay que cuidarla. | Cipriano: Ojo en la sierra: hay unos guardas nuevos que no dejan pasar a nadie. Yo no los había visto nunca.
+
+recompensa: perras:60
+bandera: vencido_vaquero_cipriano

@@ -55,6 +55,7 @@
 			"id": "dra_blanco_parque",
 			"nombre": "la Dra. Blanco",
 			"si_bandera": "parque_abierto",
+			"si_no_bandera": "cancela_norte",
 			"guion": "arca",
 			"texto": [
 				"Dra. Blanco: La matriarca ya ha mandado su primera posición desde el monte. Está hozando debajo de una encina, lejos de todo. Como tiene que ser."

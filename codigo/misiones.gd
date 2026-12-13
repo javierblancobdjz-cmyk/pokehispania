@@ -3,8 +3,11 @@ extends Node
 ## (python3 herramientas/misiones.py aplicar). Aquí no hay ninguna misión escrita: solo las reglas.
 ##
 ## Tipos: capturar (tener capturada una alimaña y volver a quien la dio), vencer (ganar un combate fijo del mapa
-## y volver), hablar (ir a ver a alguien), llevar (lo mismo, con un objeto que se entrega) y llegar (pisar un sitio).
+## y volver), hablar (ir a ver a alguien), llevar (lo mismo, con un objeto que se entrega), llegar (pisar un sitio),
+## prueba (cumplir una prueba del mapa) y recoger (reunir cosas de misión del mapa y volver).
 ## Con «vuelve: si», en hablar y llevar hay que volver después a quien dio la misión.
+## «De frente»: quien da la misión es el propio combate (vencer) o la propia prueba; entonces no hay que volver:
+## empieza al topárselo y se cumple sola al ganarle o al cumplir la prueba. Con «sola: si» también se cumple sola.
 ## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
 
 const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "perras": ["perra", "perras"]}
@@ -42,13 +45,50 @@ func cumplida(m: Dictionary) -> bool:
 		return true
 	if m["tipo"] == "vencer":
 		return Partida.bandera("vencido_" + str(m.get("rival", "")))
+	if m["tipo"] == "prueba":
+		return Partida.bandera("hecha_" + str(m.get("prueba", "")))
+	if m["tipo"] == "recoger":
+		for p in m.get("pide", []):
+			if int(Partida.datos["banderas"].get("cuenta_" + str(p["clase"]), 0)) < int(p["cuantos"]):
+				return false
+		return true
+	if m["tipo"] == "hablar":
+		# Hablar con quien la da, sin vuelta: empieza y se cumple en la misma conversación (la cancela del norte).
+		return str(m.get("persona", "")) == str(m.get("la_da", "")) and not bool(m.get("vuelve", false))
 	return false
 
+## Quien da la misión es el propio combate o la propia prueba del mapa.
+func _de_frente(m: Dictionary) -> bool:
+	var quien := str(m.get("la_da", ""))
+	if quien == "":
+		return false
+	return (m["tipo"] == "vencer" and str(m.get("rival", "")) == quien) or (m["tipo"] == "prueba" and str(m.get("prueba", "")) == quien)
+
+## Se cumple en cuanto se logra, sin volver a nadie.
+func _sola(m: Dictionary) -> bool:
+	return str(m.get("la_da", "")) == "" or bool(m.get("sola", false)) or _de_frente(m)
+
+## Tras ganar un combate fijo o cumplir una prueba del mapa: las misiones que se cumplen solas. Devuelve si ha cumplido alguna.
+func al_lograr(P) -> bool:
+	var hubo := false
+	for m in lista():
+		if estado(m["id"]) == "activa" and m["tipo"] in ["vencer", "prueba"] and _sola(m) and cumplida(m):
+			await completar(P, m)
+			hubo = true
+	return hubo
+
+## «a | b» -> ["a", "b"]. Una pantalla que empieza por «{inicial=pincelin}» solo sale a quien eligió esa inicial.
 func paginas(texto: String) -> Array:
 	var r: Array = []
 	for trozo in texto.split("|", false):
-		if trozo.strip_edges() != "":
-			r.append(trozo.strip_edges())
+		var t := trozo.strip_edges()
+		if t.begins_with("{inicial="):
+			var fin := t.find("}")
+			if fin < 0 or str(Partida.datos["banderas"].get("inicial", "")) != t.substr(9, fin - 9).strip_edges():
+				continue
+			t = t.substr(fin + 1).strip_edges()
+		if t != "":
+			r.append(t)
 	return r if not r.is_empty() else ["..."]
 
 func _persona(id: String) -> String:
@@ -76,6 +116,10 @@ func resumen(m: Dictionary) -> String:
 			return "Lleva %s %s." % [m.get("objeto", "el encargo"), _a(m["persona"])]
 		"llegar":
 			return "Llega a %s." % str(Datos.mapa(m["lugar"]["mapa"]).get("nombre", m["lugar"]["mapa"]))
+		"prueba":
+			return "Ayuda a %s." % _persona(m["prueba"])
+		"recoger":
+			return "Reúne lo que te han pedido y vuelve a ver %s." % _a(m["la_da"])
 	return ""
 
 func _texto_recompensa(m: Dictionary) -> String:
@@ -100,6 +144,8 @@ func _empezar(P, m: Dictionary) -> void:
 	if str(m.get("bandera_inicio", "")) != "":
 		Partida.poner_bandera(str(m["bandera_inicio"]))  # marca que queda puesta ya al EMPEZAR (abre una puerta para poder cumplirla)
 	print("MISION activa ", m["id"])
+	if str(m.get("fundido", "")) != "" and P.mundo != null:
+		await P.mundo.fundido(str(m["fundido"]))  # «Al día siguiente»: la pantalla se va a negro antes de lo que se dice
 	var texto: Array = paginas(str(m.get("texto_inicio", ""))) if str(m.get("texto_inicio", "")) != "" else []
 	texto.append("Misión nueva: «%s». %s" % [m["titulo"], resumen(m)])
 	await P.decir(texto)
@@ -145,6 +191,18 @@ func al_hablar(P, o: Dictionary) -> bool:
 		if m.get("la_da", "") != quien:
 			continue
 		var e := estado(m["id"])
+		if _de_frente(m):
+			# Su combate o su prueba: la misión dice lo suyo y luego sigue el mapa (por eso no se devuelve true).
+			if disponible(m):
+				await _empezar(P, m)
+				if cumplida(m):
+					await completar(P, m)
+				Partida.guardar_solo()
+			elif e == "activa" and m["tipo"] == "vencer" and not cumplida(m):
+				var antes := str(m.get("texto_pendiente", "")) if str(m.get("texto_pendiente", "")) != "" else str(m.get("texto_inicio", ""))
+				if antes != "":
+					await P.decir(paginas(antes))
+			continue
 		if e == "vuelta" or (e == "activa" and cumplida(m)):
 			await completar(P, m)
 			await _ofrecer(P, quien)
@@ -158,7 +216,7 @@ func al_hablar(P, o: Dictionary) -> bool:
 ## Si esa persona tiene una misión que dar, la da. Devuelve si la ha dado.
 func _ofrecer(P, quien: String) -> bool:
 	for m in lista():
-		if m.get("la_da", "") == quien and disponible(m):
+		if m.get("la_da", "") == quien and disponible(m) and not _de_frente(m):
 			await _empezar(P, m)
 			if cumplida(m):
 				await completar(P, m)
@@ -307,7 +365,48 @@ func _paso_de(m: Dictionary, e: String, origen: String) -> Dictionary:
 			return _de_persona(quien if cumplida(m) else str(m.get("rival", "")))
 		"llegar":
 			return _de_lugar(m.get("lugar", {}))
+		"prueba":
+			if not cumplida(m):
+				# Lo que pide la prueba y falta por recoger; cuando ya se lleva todo, la propia prueba.
+				var pr: Dictionary = _cosa_de(str(m.get("prueba", "")), "prueba")
+				var trozos := str(pr.get("pide", "")).split(" x")
+				if trozos.size() == 2 and int(Partida.datos["banderas"].get("cuenta_" + trozos[0].strip_edges(), 0)) < int(trozos[1]):
+					var falta := _de_recoger([trozos[0].strip_edges()], origen)
+					if not falta.is_empty():
+						return falta
+			return _de_persona(quien if cumplida(m) else str(m.get("prueba", "")))
+		"recoger":
+			if cumplida(m):
+				return _de_persona(quien)
+			var clases: Array = []
+			for p in m.get("pide", []):
+				if int(Partida.datos["banderas"].get("cuenta_" + str(p["clase"]), 0)) < int(p["cuantos"]):
+					clases.append(str(p["clase"]))
+			return _de_recoger(clases, origen)
 	return {}
+
+## La cosa de los mapas con ese id y ese tipo ({} si no hay).
+func _cosa_de(id: String, tipo: String) -> Dictionary:
+	var p: Dictionary = Datos.personas.get(id, {})
+	for o in Datos.mapa(str(p.get("mapa", ""))).get("objetos", []):
+		if str(o.get("id", "")) == id and str(o.get("tipo", "")) == tipo:
+			return o
+	return {}
+
+## La cosa de esas clases que falta por recoger, en el mapa más cercano. Si la que falta no ha salido todavía porque
+## se le cae a un rival al ganarle («si_bandera: vencido_<rival>»), señala a ese rival.
+func _de_recoger(clases: Array, origen: String) -> Dictionary:
+	var rival := {}
+	for par in _mapas_desde(origen):
+		for o in Datos.mapa(par[0]).get("objetos", []):
+			if str(o.get("tipo", "")) != "recoger" or not clases.has(str(o.get("objeto_mision", ""))) or Partida.bandera(str(o.get("bandera", ""))):
+				continue
+			var hace_falta := str(o.get("si_bandera", ""))
+			if hace_falta == "" or Partida.bandera(hace_falta):
+				return {"mapa": str(par[0]), "x": int(o["x"]), "y": int(o["y"])}
+			if hace_falta.begins_with("vencido_") and rival.is_empty():
+				rival = _de_persona(hace_falta.substr(8))
+	return rival
 
 ## Dónde está el siguiente paso: {"mision": ficha, "mapa": id, y si se sabe "x", "y" (o "letra": hierba donde buscar)}.
 ## Primero las misiones del camino del juego (la que está en marcha; si no hay, la siguiente que se puede empezar)

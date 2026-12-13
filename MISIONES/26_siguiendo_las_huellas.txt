@@ -1,0 +1,21 @@
+# Misión 26. Tipo LLEGAR: la da la Dra. Blanco del alcornocal y se cumple al pisar la orilla del arroyo del bolsillo, al otro lado
+# de la cueva. Al empezarla queda rastro_lince: salen las huellas del rastro (MAPAS/sierra_san_pedro.txt). Hay que seguirlas
+# sin salirse (quien se sale vuelve al último bolo de granito) hasta la mata de jara que tapa la boca oeste de la cueva.
+# Al cumplirla queda camara_puesta: la cámara trampa aparece en el arroyo.
+
+id: siguiendo_las_huellas
+titulo: Siguiendo las huellas
+
+tipo: llegar
+la_da: dra_blanco_sierra
+despues_de: pistas_y_lazos
+
+lugar: sierra_san_pedro 32,22
+
+resumen: Sigue el rastro desde donde estaba la huella, sin salirte, y pon la cámara donde pase el lince.
+texto_inicio: Dra. Blanco: La cámara hay que ponerla donde pase el lince. Sigue las huellas, sin pisarlas.
+texto_fin: Pones la cámara trampa en el arroyo.
+
+recompensa: perras:60
+bandera: camara_puesta
+bandera_inicio: rastro_lince

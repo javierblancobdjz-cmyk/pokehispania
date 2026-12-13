@@ -86,25 +86,18 @@
 			"y": 18,
 			"tipo": "npc",
 			"sprite": "personas/vaquero",
-			"id": "vaquero_paso",
-			"nombre": "el vaquero del paso canadiense",
+			"id": "vaquero_cipriano",
+			"nombre": "Cipriano, el vaquero",
 			"guion": "combate",
 			"bloquea": "si",
 			"se_aparta": "27,19",
+			"vista": 2,
+			"mira": "abajo",
 			"especie": "gazapin",
 			"nivel": 8,
-			"mote": "Liebre",
-			"equipo": "crotora:8:Garza | hozon:9:Cencerro",
-			"perras": 70,
-			"texto": [
-				"Vaquero: ¡Quieto! Por el paso canadiense no cruza nadie sin medirse conmigo."
-			],
-			"texto_entre": "Vaquero: ¡Arrea! | Vaquero: Me queda el grande.",
-			"texto_gana": [
-				"Vaquero: Vale, vale. Pasa. Y cierra al salir."
-			],
+			"equipo": "hozon:9",
 			"texto_despues": [
-				"Vaquero: Pasa, pasa. Las vacas ni se han enterado."
+				"Cipriano: Ojo en la sierra: hay unos guardas nuevos que no dejan pasar a nadie. Yo no los había visto nunca."
 			]
 		},
 		{
@@ -120,7 +113,7 @@
 			"especie": "crotora",
 			"nivel": 9,
 			"mote": "Zancuda",
-			"equipo": "meloncin:9:Rabilargo",
+			"equipo": "rabonegro:9:Rabilargo",
 			"perras": 60,
 			"texto": [
 				"Pastora: ¡Eh, tú! Por mi camino se pasa combatiendo."
@@ -157,6 +150,27 @@
 			],
 			"texto_despues": [
 				"Pescador: En la charca hay ranas, galápagos y algún barbo."
+			]
+		},
+		{
+			"x": 22,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/furtivo",
+			"id": "furtivo_dehesa",
+			"nombre": "el guarda de la dehesa alta",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "izquierda",
+			"especie": "rabonegro",
+			"nivel": 9,
+			"equipo": "hozon:9",
+			"perras": 70,
+			"texto": [
+				"Guarda: ¡Alto! Zona cerrada."
+			],
+			"texto_despues": [
+				"Guarda: Zona cerrada, he dicho."
 			]
 		},
 		{

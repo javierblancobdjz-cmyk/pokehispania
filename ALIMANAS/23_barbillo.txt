@@ -13,11 +13,11 @@ tipo: agua
 # rareza: comun, muy_rara, rara
 rareza: comun
 # etapa: adulto, cría, joven
-etapa: joven
+etapa: adulto
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
-evoluciona_a: barbazon
+evoluciona_a: 
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 12
+nivel_evolucion: 0
 
 vida: 54
 ataque: 50

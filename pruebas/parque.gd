@@ -184,11 +184,11 @@ func _correr() -> void:
 	Partida.datos["objetos"]["red_fina"] = 90
 	Datos._noche_forzada = 0
 	print("       (la prueba da por hechas las misiones 2 a 11, deja la 12 a falta de volver con la cetrera, sube el equipo a nivel 30 y lleva 90 redes finas)")
-	ok(Misiones.lista().size() == 19, "hay 19 misiones (%d)" % Misiones.lista().size())
+	ok(Misiones.lista().size() == 29, "hay 29 misiones (%d)" % Misiones.lista().size())
 	var orden: Array = []
 	for m in Misiones.lista():
 		orden.append(str(m["id"]))
-	ok(orden.slice(12) == ["camino_cortado", "plan_periurbano", "senora_de_las_migas", "mesa_puesta", "rayones_en_el_tobogan", "barrigon_otra_vez", "matriarca_del_parque"], "las misiones 13 a 19 están en su orden: %s" % str(orden.slice(12)))
+	ok(orden.slice(12, 19) == ["camino_cortado", "plan_periurbano", "senora_de_las_migas", "mesa_puesta", "rayones_en_el_tobogan", "barrigon_otra_vez", "matriarca_del_parque"], "las misiones 13 a 19 están en su orden: %s" % str(orden.slice(12)))
 
 	# ---- antes de ganar a la cetrera: nada de la tercera parte
 	M.cargar_mapa("caceres", 12, 5, "arriba")
@@ -467,11 +467,11 @@ func _correr() -> void:
 	await hablar_con("hortelano")
 	ok(dicho("Esta noche he contado cero jabalíes.", marca) and dicho("Arriba en la muralla está la cetrera", marca) and dicho("Este año los tomates han salido como puños.", marca), "el niño cuenta cero jabalíes; el campanero y el hortelano vuelven a lo suyo")
 	var hechas := 0
-	for id in orden.slice(12):
+	for id in orden.slice(12, 19):
 		if Misiones.estado(id) == "hecha":
 			hechas += 1
 	ok(hechas == 7 and str(Misiones.diario().back()).contains("La matriarca del parque"), "las siete misiones de la tercera parte constan como cumplidas en el diario (%d de 7)" % hechas)
 	var queda: Dictionary = Misiones.paso_siguiente("caceres")
-	ok(queda.is_empty() or not orden.slice(12).has(str(queda["mision"]["id"])), "la flecha ya no señala nada de la tercera parte")
+	ok(queda.is_empty() or not orden.slice(12, 19).has(str(queda["mision"]["id"])), "la flecha ya no señala nada de la tercera parte")
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit()

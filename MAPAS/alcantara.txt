@@ -1,6 +1,6 @@
 // Mapa «alcantara». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
 
 nombre: Alcántara
 rotulo: ALCÁNTARA
@@ -55,35 +55,29 @@ sprite: casillas/cartel_arriba
 rotulo: Monfragüe
 texto: Monfragüe, río arriba (próximamente).
 
-// ---- el jefe: el barquero, en la cabecera del puente. Su barca tapa la otra mitad hasta que pierde.
+// ---- el jefe del tramo (misión 29): el tío Lucio, el barquero, en la cabecera del puente. Su barca tapa la otra mitad hasta que pierde.
+// Lo que dice antes y al perder está en su misión (MISIONES/29_el_barquero_del_tajo.txt); paga la misión. «El Abuelo» es un Barbillo.
+// La línea «ataques» es la que ya tenía el barquero provisional (la puso quien midió el combate): no viene del guion.
 COSA 14,5
 tipo: npc
 sprite: personas/barquero
-id: barquero_alcantara
-nombre: el barquero de Alcántara
+id: barquero_lucio
+nombre: el tío Lucio, el barquero
 guion: combate
 bloquea: si
 se_aparta: 16,6
 entrada: jefe
-especie: nutrio
-nivel: 10
-mote: Remos
-equipo: negrota:10:Viuda | barbazon:10:El Abuelo
+especie: chapotin
+nivel: 11
+equipo: zancanegra:11 | barbillo:12:El Abuelo
 ataques: embestida | picotazo
-perras: 250
-// PROVISIONAL
-texto: Barquero: Este puente lleva dos mil años aquí y yo casi. | Barquero: Antes cruzabais en mi barca. Ahora, si quieres pasar, gánamelo.
-// PROVISIONAL
-texto_entre: Barquero: Esa era la del río. Ahora, la del cortado. | Barquero: Y ahora el abuelo de todos los barbos.
-// PROVISIONAL
-texto_gana: Barquero: Pues sí que sabes remar tú. El puente es tuyo.
-// PROVISIONAL
-texto_despues: Barquero: Río arriba está Monfragüe. Cuando abran el camino, avísame.
+texto_entre: Tío Lucio: La cigüeña negra no es como la de los campanarios: es tímida, anida en los cortados del río y hay pocas parejas. | Tío Lucio: A este barbo lo llamo el Abuelo. Los barbos suben el río a frezar, y los pantanos les cortan el camino.
+texto_despues: Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.
 
 COSA 15,5
 tipo: cosa
 sprite: casillas/barca
-si_no_bandera: vencido_barquero_alcantara
+si_no_bandera: vencido_barquero_lucio
 // PROVISIONAL
 texto: La barca del barquero, varada en mitad del paso.
 

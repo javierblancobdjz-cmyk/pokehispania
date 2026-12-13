@@ -1,0 +1,24 @@
+# Misión 27. Tipo VENCER que se cumple SOLA (sola: si). La da la cámara trampa del arroyo: al mirarla, la pantalla se va a negro
+# con el letrero «Al día siguiente» (fundido) y sale la foto. Al empezarla queda foto_vista: la Dra. Blanco está en el arroyo
+# y el cabecilla de los furtivos tapa el paso del norte de la sierra. Rival cabecilla_furtivos: Hozón, Anillona y Rabonegro de nivel 10.
+# Lo que dice Tomasa al ganarle es texto_fin. Al cumplirla queda foto_lince.
+# La última pantalla de texto_inicio, con {inicial=pincelin} delante, solo sale a quien eligió la línea del lince.
+
+id: la_foto
+titulo: La foto
+
+tipo: vencer
+la_da: camara_trampa
+despues_de: siguiendo_las_huellas
+
+rival: cabecilla_furtivos
+sola: si
+fundido: Al día siguiente
+
+resumen: Vuelve con la foto por la sierra, hacia el paso del norte.
+texto_inicio: En la tarjeta hay una foto: una lince con dos cachorros bebiendo en el arroyo. Por arriba pasan unos buitres negros. | Dra. Blanco: ¡Una hembra con crías! Eso quiere decir que no está de paso: vive aquí. | Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo. | Dra. Blanco: Y esos buitres negros anidan en lo alto de los alcornoques de esta sierra. | {inicial=pincelin} Dra. Blanco: ...ahora entiendo por qué tu Pincelín estaba tan inquieto.
+texto_fin: Tomasa: Quieto ahí. Ya están denunciados los cuatro, y los lazos, recogidos. Gracias a tu lazo los hemos pillado. | Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.
+
+recompensa: perras:120 | red_fina:2 | caldo:2
+bandera: foto_lince
+bandera_inicio: foto_vista

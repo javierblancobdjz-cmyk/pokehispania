@@ -1,6 +1,6 @@
 // Mapa «cueva_san_pedro». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
 
 nombre: Cueva de San Pedro
 rotulo: CUEVA DE SAN PEDRO

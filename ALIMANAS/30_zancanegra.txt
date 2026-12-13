@@ -1,10 +1,10 @@
-# Negrota · Cigüeña negra
-# Dibujo: provisional, pintado a mano en arte/alimanas/negrota.txt
-# Sale en: ninguna zona: la lleva el barquero de Alcántara
+# Zancanegra · Cigüeña negra
+# Dibujo: provisional, pintado a mano en arte/alimanas/zancanegra.txt
+# Sale en: ninguna zona: la lleva el tío Lucio, el barquero de Alcántara
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
-id: negrota
-nombre: Negrota
+id: zancanegra
+nombre: Zancanegra
 nombre_comun: Cigüeña negra
 nombre_latin: Ciconia nigra
 

@@ -1,0 +1,19 @@
+# Misión 22. Tipo LLEGAR. Empieza SOLA en cuanto se gana a Cipriano (la_da y empieza_en vacíos) y se cumple al pisar el
+# patio del castillo de Alburquerque, donde espera la Dra. Blanco: lo que dice ella es texto_fin.
+# El castillo es el punto de curación (la guardesa) y de reaparición de la dehesa, la sierra y la cueva (al_perder de esos mapas).
+
+id: castillo_de_alburquerque
+titulo: El castillo de Alburquerque
+
+tipo: llegar
+la_da:
+empieza_en:
+despues_de: paso_canadiense
+
+lugar: alburquerque 4,3
+
+resumen: Sigue hasta Alburquerque y sube al patio del castillo: allí espera la Dra. Blanco.
+texto_fin: Dra. Blanco: ¡Has llegado! Desde la torre se ve toda la Sierra de San Pedro. Ahí quiero buscar al lince. | Dra. Blanco: Yo de jabalíes lo sé todo, pero de linces también bastante, no te creas. El monte es todo uno. | Dra. Blanco: ¿Guardas que no dejan pasar? Qué raro. Los guardas que yo conozco te enseñan el camino. | Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo.
+
+recompensa: caldo:2
+bandera: alburquerque

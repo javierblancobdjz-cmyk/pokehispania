@@ -179,11 +179,15 @@ Sirven para cualquier mapa (se estrenaron en la ruta de Alcántara: `dehesa_nort
 | `oculto: si` | Con `tipo: objeto`: no se ve ni estorba; se encuentra al pisar su casilla o al mirarla. |
 | `equipo` | Como en cualquier combate: las que salen detrás de la primera (dos o tres alimañas por entrenador). |
 | `puesto: alburquerque` | Con `guion: tienda`: vende lo mismo que la tía Paca, pero dice los textos de `textos_alburquerque` de `datos/tienda.json`. |
+| `rastro: lince` | En una `tipo: cosa` (una huella): forma parte de un rastro que se sigue por el orden en que están escritas en el fichero. Se sigue yendo a menos de tres casillas de cada huella, sin saltarse ninguna (no se pisan: estorban). Quien se sale lo pierde y vuelve al último bolo de granito (`Z`) por el que pasó; a la segunda sin avanzar se le deja ir. Al llegar junto a la última queda la bandera `seguido_lince`: un `paso_oculto` con `pide: seguido_lince` se abre, y las huellas con `si_no_bandera: seguido_lince` se quitan. |
+| `sigue: si` | Con `tipo: recoger` (una oveja): una vez recogida va detrás del jugador (solo se pinta), hasta que se cumple la prueba que la pide. |
+| combate sin `texto` | Un combate cuya misión es «de frente» (`MISIONES/LEEME.md`) no lleva `texto`, `texto_gana` ni `perras`: lo de antes y lo de después lo dice su misión, y la paga ella. |
 
 - **Bancal (`U`)**: un escalón. Desde arriba se baja de un salto (el jugador cae dos casillas más abajo); desde abajo es un muro. Debajo de cada `U` tiene que haber una casilla que se pise.
 - **Cueva**: `oscuro: si` e `interior: si` arriba del dibujo, paredes `q`, suelo `w`, pedregal `z` (con su línea `hierba z: zona`) y salidas `l`. Fuera, la boca es la letra `o` con su salida.
 - Lo recogido, las pruebas cumplidas y los que se han apartado se guardan en la partida (banderas `cogido_<mapa>_<x>_<y>`, `hecha_<id>`, `vencido_<id>` y la cuenta `cuenta_<clase>`).
-- `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás del corchero), que nadie se queda encerrado al bajar un bancal o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
+- Una persona puede estar escrita dos veces en la misma casilla, con el mismo `id`: una con `si_no_bandera` (antes: solo dice algo) y otra con `si_bandera` (después: la prueba). Así están Ramiro y Anselmo en la sierra.
+- `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás de Ramiro, el corchero), que nadie se queda encerrado al bajar un bancal o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
 
 ## Que las salidas se vean
 

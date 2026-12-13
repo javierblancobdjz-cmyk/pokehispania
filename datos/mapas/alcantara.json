@@ -71,28 +71,19 @@
 			"y": 5,
 			"tipo": "npc",
 			"sprite": "personas/barquero",
-			"id": "barquero_alcantara",
-			"nombre": "el barquero de Alcántara",
+			"id": "barquero_lucio",
+			"nombre": "el tío Lucio, el barquero",
 			"guion": "combate",
 			"bloquea": "si",
 			"se_aparta": "16,6",
 			"entrada": "jefe",
-			"especie": "nutrio",
-			"nivel": 10,
-			"mote": "Remos",
-			"equipo": "negrota:10:Viuda | barbazon:10:El Abuelo",
+			"especie": "chapotin",
+			"nivel": 11,
+			"equipo": "zancanegra:11 | barbillo:12:El Abuelo",
 			"ataques": "embestida | picotazo",
-			"perras": 250,
-			"texto": [
-				"Barquero: Este puente lleva dos mil años aquí y yo casi.",
-				"Barquero: Antes cruzabais en mi barca. Ahora, si quieres pasar, gánamelo."
-			],
-			"texto_entre": "Barquero: Esa era la del río. Ahora, la del cortado. | Barquero: Y ahora el abuelo de todos los barbos.",
-			"texto_gana": [
-				"Barquero: Pues sí que sabes remar tú. El puente es tuyo."
-			],
+			"texto_entre": "Tío Lucio: La cigüeña negra no es como la de los campanarios: es tímida, anida en los cortados del río y hay pocas parejas. | Tío Lucio: A este barbo lo llamo el Abuelo. Los barbos suben el río a frezar, y los pantanos les cortan el camino.",
 			"texto_despues": [
-				"Barquero: Río arriba está Monfragüe. Cuando abran el camino, avísame."
+				"Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres."
 			]
 		},
 		{
@@ -100,7 +91,7 @@
 			"y": 5,
 			"tipo": "cosa",
 			"sprite": "casillas/barca",
-			"si_no_bandera": "vencido_barquero_alcantara",
+			"si_no_bandera": "vencido_barquero_lucio",
 			"texto": [
 				"La barca del barquero, varada en mitad del paso."
 			]

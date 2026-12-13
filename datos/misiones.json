@@ -452,6 +452,274 @@
 			"bandera": "parque_limpio",
 			"vuelve": false,
 			"rival": "matriarca_parque"
+		},
+		{
+			"id": "cancela_del_norte",
+			"titulo": "La cancela del norte",
+			"tipo": "hablar",
+			"la_da": "profesora",
+			"despues_de": "matriarca_del_parque",
+			"resumen": "La Profesora Encina te abre la cancela del norte de Badajoz.",
+			"texto_inicio": "Profesora Encina: Me ha escrito la Dra. Blanco. Dice que el lince ha vuelto a la Sierra de San Pedro y quiere demostrarlo. Necesita a alguien con buen ojo. | Profesora Encina: Te abro la cancela del norte. El camino va por la dehesa hasta Alburquerque, donde te espera.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 50
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "cancela_norte",
+			"vuelve": false,
+			"persona": "profesora"
+		},
+		{
+			"id": "paso_canadiense",
+			"titulo": "El paso canadiense",
+			"tipo": "vencer",
+			"la_da": "vaquero_cipriano",
+			"despues_de": "cancela_del_norte",
+			"resumen": "Gana a Cipriano, el vaquero, para cruzar el paso canadiense.",
+			"texto_inicio": "Cipriano: ¡Eh, tú! Por mi paso no cruza nadie que no sepa tratar a los bichos.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Cipriano: Vale, pasa. ¿Ves las barras del suelo? Las vacas no las cruzan, porque se les meten las patas, y así no hace falta puerta. | Cipriano: Y esto es una dehesa: ni bosque ni campo, las dos cosas. Encinas para la bellota y la sombra, hierba para el ganado y sitio para todos los bichos. | La hicimos las personas, y por eso hay que cuidarla. | Cipriano: Ojo en la sierra: hay unos guardas nuevos que no dejan pasar a nadie. Yo no los había visto nunca.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				}
+			],
+			"bandera": "vencido_vaquero_cipriano",
+			"vuelve": false,
+			"rival": "vaquero_cipriano"
+		},
+		{
+			"id": "castillo_de_alburquerque",
+			"titulo": "El castillo de Alburquerque",
+			"tipo": "llegar",
+			"la_da": "",
+			"despues_de": "paso_canadiense",
+			"resumen": "Sigue hasta Alburquerque y sube al patio del castillo: allí espera la Dra. Blanco.",
+			"texto_inicio": "",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Has llegado! Desde la torre se ve toda la Sierra de San Pedro. Ahí quiero buscar al lince. | Dra. Blanco: Yo de jabalíes lo sé todo, pero de linces también bastante, no te creas. El monte es todo uno. | Dra. Blanco: ¿Guardas que no dejan pasar? Qué raro. Los guardas que yo conozco te enseñan el camino. | Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo.",
+			"recompensa": [
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "alburquerque",
+			"vuelve": false,
+			"lugar": {
+				"mapa": "alburquerque",
+				"x": 4,
+				"y": 3
+			}
+		},
+		{
+			"id": "sin_conejos_no_hay_lince",
+			"titulo": "Sin conejos no hay lince",
+			"tipo": "capturar",
+			"la_da": "dra_blanco_castillo",
+			"despues_de": "castillo_de_alburquerque",
+			"resumen": "Captura un Gazapín en los claros de jara y enséñaselo a la Dra. Blanco, en el castillo.",
+			"texto_inicio": "Dra. Blanco: Lo primero no es el lince, sino lo que come: casi solo conejos. Si no hay conejos no hay lince, por mucho monte que haya. | Captura uno en los claros, míralo y suéltalo.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Gordo y sano! Y hay letrinas de conejo por todas partes, esos montoncitos de cagarrutas. | Hace años una enfermedad casi acaba con los conejos, y los linces lo pasaron fatal.",
+			"recompensa": [
+				{
+					"objeto": "red",
+					"cuantos": 3
+				}
+			],
+			"bandera": "conejos_sanos",
+			"vuelve": false,
+			"suelta": true,
+			"marca": "",
+			"alimana": "gazapin"
+		},
+		{
+			"id": "el_descorche",
+			"titulo": "El descorche",
+			"tipo": "prueba",
+			"la_da": "ramiro",
+			"despues_de": "sin_conejos_no_hay_lince",
+			"resumen": "Baja las tres panas de corcho, de tres alcornoques, hasta el cargadero de Ramiro.",
+			"texto_inicio": "Ramiro: Mi cuadrilla no ha venido, que dicen que los guardas no les dejan subir. Y el corcho no espera: se saca en verano, cuando el árbol suelta bien. | ¿Me ayudas a bajar las panas hasta el cargadero?",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Ramiro: ¿Ves los troncos rojos? No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez. Este alcornoque tiene más años que tu abuelo. | Ramiro: Oye, y una cosa: al bajar he visto huellas redondas, grandes, junto al arroyo seco. Eso no es de perro.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 80
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "descorche",
+			"vuelve": false,
+			"bandera_inicio": "descorche_pedido",
+			"prueba": "ramiro"
+		},
+		{
+			"id": "pistas_y_lazos",
+			"titulo": "Pistas y lazos",
+			"tipo": "recoger",
+			"la_da": "dra_blanco_sierra",
+			"despues_de": "el_descorche",
+			"resumen": "Busca las tres pistas del lince, mira qué esconden los guardas y vuelve con la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Busca tres pistas: una huella redonda de cuatro dedos y sin uñas (el gato las esconde y el perro no), | un excremento en un cruce de caminos (el lince lo deja a la vista para marcar territorio) y pelos en una alambrada.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: Huella de lince, sin duda. | Dra. Blanco: Y esto... esto es un lazo. Ningún guarda pone lazos. | Los lazos y los cepos mataron muchos linces hace años, igual que los atropellos. Esos no son guardas: son furtivos. | Dra. Blanco: Ya he avisado a la guarda de verdad. Tú sigue: necesito la foto antes de que asusten al lince.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 80
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "pistas_lince",
+			"vuelve": false,
+			"bandera_inicio": "pistas_buscadas",
+			"pide": [
+				{
+					"clase": "pista",
+					"cuantos": 3
+				},
+				{
+					"clase": "lazo",
+					"cuantos": 1
+				}
+			]
+		},
+		{
+			"id": "siguiendo_las_huellas",
+			"titulo": "Siguiendo las huellas",
+			"tipo": "llegar",
+			"la_da": "dra_blanco_sierra",
+			"despues_de": "pistas_y_lazos",
+			"resumen": "Sigue el rastro desde donde estaba la huella, sin salirte, y pon la cámara donde pase el lince.",
+			"texto_inicio": "Dra. Blanco: La cámara hay que ponerla donde pase el lince. Sigue las huellas, sin pisarlas.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Pones la cámara trampa en el arroyo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				}
+			],
+			"bandera": "camara_puesta",
+			"vuelve": false,
+			"bandera_inicio": "rastro_lince",
+			"lugar": {
+				"mapa": "sierra_san_pedro",
+				"x": 32,
+				"y": 22
+			}
+		},
+		{
+			"id": "la_foto",
+			"titulo": "La foto",
+			"tipo": "vencer",
+			"la_da": "camara_trampa",
+			"despues_de": "siguiendo_las_huellas",
+			"resumen": "Vuelve con la foto por la sierra, hacia el paso del norte.",
+			"texto_inicio": "En la tarjeta hay una foto: una lince con dos cachorros bebiendo en el arroyo. Por arriba pasan unos buitres negros. | Dra. Blanco: ¡Una hembra con crías! Eso quiere decir que no está de paso: vive aquí. | Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo. | Dra. Blanco: Y esos buitres negros anidan en lo alto de los alcornoques de esta sierra. | {inicial=pincelin} Dra. Blanco: ...ahora entiendo por qué tu Pincelín estaba tan inquieto.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Tomasa: Quieto ahí. Ya están denunciados los cuatro, y los lazos, recogidos. Gracias a tu lazo los hemos pillado. | Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 120
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "foto_lince",
+			"vuelve": false,
+			"bandera_inicio": "foto_vista",
+			"rival": "cabecilla_furtivos",
+			"sola": true,
+			"fundido": "Al día siguiente"
+		},
+		{
+			"id": "ovejas_de_anselmo",
+			"titulo": "Las ovejas de Anselmo",
+			"tipo": "prueba",
+			"la_da": "anselmo",
+			"despues_de": "la_foto",
+			"resumen": "Busca las tres ovejas de Anselmo por la sierra y llévaselas hasta el corral.",
+			"texto_inicio": "Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				}
+			],
+			"bandera": "ovejas_anselmo",
+			"vuelve": false,
+			"bandera_inicio": "ovejas_buscadas",
+			"prueba": "anselmo"
+		},
+		{
+			"id": "barquero_del_tajo",
+			"titulo": "El barquero del Tajo",
+			"tipo": "vencer",
+			"la_da": "barquero_lucio",
+			"despues_de": "ovejas_de_anselmo",
+			"resumen": "Gana al tío Lucio, el barquero, para cruzar el puente de Alcántara.",
+			"texto_inicio": "Tío Lucio: Este puente lo hicieron los romanos en tiempos del emperador Trajano, y aún aguanta las crecidas del Tajo. | Yo llevaba gente en barca antes de que hubiera carretera. | Tío Lucio: Para cruzar, o me ganas o me ganas.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Tío Lucio: Cruza, anda. Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 200
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 3
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "vencido_barquero_lucio",
+			"vuelve": false,
+			"rival": "barquero_lucio"
 		}
 	],
 	"personas": {
@@ -485,8 +753,8 @@
 			"x": 20,
 			"y": 12
 		},
-		"barquero_alcantara": {
-			"nombre": "el barquero de Alcántara",
+		"barquero_lucio": {
+			"nombre": "el tío Lucio, el barquero",
 			"mapa": "alcantara",
 			"x": 14,
 			"y": 5
@@ -605,8 +873,8 @@
 			"x": 7,
 			"y": 3
 		},
-		"vaquero_paso": {
-			"nombre": "el vaquero del paso canadiense",
+		"vaquero_cipriano": {
+			"nombre": "Cipriano, el vaquero",
 			"mapa": "dehesa_norte",
 			"x": 26,
 			"y": 18
@@ -622,6 +890,12 @@
 			"mapa": "dehesa_norte",
 			"x": 20,
 			"y": 13
+		},
+		"furtivo_dehesa": {
+			"nombre": "el guarda de la dehesa alta",
+			"mapa": "dehesa_norte",
+			"x": 22,
+			"y": 6
 		},
 		"cortijera": {
 			"nombre": "la cortijera",
@@ -749,32 +1023,62 @@
 			"x": 11,
 			"y": 21
 		},
-		"corchero": {
-			"nombre": "el corchero",
+		"ramiro": {
+			"nombre": "Ramiro, el corchero",
 			"mapa": "sierra_san_pedro",
 			"x": 26,
 			"y": 20
 		},
+		"dra_blanco_sierra": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "sierra_san_pedro",
+			"x": 28,
+			"y": 18
+		},
 		"furtivo_granito": {
-			"nombre": "el furtivo del campo de granito",
+			"nombre": "el guarda del campo de granito",
 			"mapa": "sierra_san_pedro",
 			"x": 16,
 			"y": 15
 		},
 		"furtivo_paso": {
-			"nombre": "el furtivo del paso",
+			"nombre": "el guarda del paso",
 			"mapa": "sierra_san_pedro",
 			"x": 8,
 			"y": 13
 		},
 		"furtivo_charca": {
-			"nombre": "el furtivo de la charca",
+			"nombre": "el guarda de la charca",
 			"mapa": "sierra_san_pedro",
 			"x": 12,
 			"y": 9
 		},
-		"pastor_sierra": {
-			"nombre": "el pastor de la sierra",
+		"camara_trampa": {
+			"nombre": "la cámara trampa",
+			"mapa": "sierra_san_pedro",
+			"x": 32,
+			"y": 21
+		},
+		"dra_blanco_arroyo": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "sierra_san_pedro",
+			"x": 33,
+			"y": 22
+		},
+		"cabecilla_furtivos": {
+			"nombre": "el cabecilla de los furtivos",
+			"mapa": "sierra_san_pedro",
+			"x": 30,
+			"y": 6
+		},
+		"tomasa": {
+			"nombre": "Tomasa, la guarda",
+			"mapa": "sierra_san_pedro",
+			"x": 31,
+			"y": 7
+		},
+		"anselmo": {
+			"nombre": "Anselmo, el pastor",
 			"mapa": "sierra_san_pedro",
 			"x": 31,
 			"y": 5

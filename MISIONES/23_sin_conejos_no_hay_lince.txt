@@ -1,0 +1,20 @@
+# Misión 23. Tipo CAPTURAR y soltar: un Gazapín (sale en la jara de la dehesa y de la sierra). Al enseñárselo a la Dra. Blanco
+# del castillo se suelta (sale del equipo), pero en el Cuaderno queda como capturado.
+# Al cumplirla queda conejos_sanos: Ramiro, el corchero, ya atiende (misión 24).
+
+id: sin_conejos_no_hay_lince
+titulo: Sin conejos no hay lince
+
+tipo: capturar
+la_da: dra_blanco_castillo
+despues_de: castillo_de_alburquerque
+
+alimana: gazapin
+suelta: si
+
+resumen: Captura un Gazapín en los claros de jara y enséñaselo a la Dra. Blanco, en el castillo.
+texto_inicio: Dra. Blanco: Lo primero no es el lince, sino lo que come: casi solo conejos. Si no hay conejos no hay lince, por mucho monte que haya. | Captura uno en los claros, míralo y suéltalo.
+texto_fin: Dra. Blanco: ¡Gordo y sano! Y hay letrinas de conejo por todas partes, esos montoncitos de cagarrutas. | Hace años una enfermedad casi acaba con los conejos, y los linces lo pasaron fatal.
+
+recompensa: red:3
+bandera: conejos_sanos

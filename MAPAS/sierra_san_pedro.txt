@@ -1,6 +1,6 @@
 // Mapa «sierra_san_pedro». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
 
 nombre: Sierra de San Pedro
 rotulo: SIERRA DE SAN PEDRO
@@ -17,25 +17,25 @@ MAPA
 02 YYY.....jjjj.....YYYYYYYZ.....Z..,YY
 03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,YY
 04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
-05 YY......YYYYYY...YYYY....ZZ.ZZY.YYYY
-06 YYYYY...YYYYYY...........jjjjj..YYYY
-07 YYYYY...YYYYYYYYYYYYYY...jjjjj....YY
-08 Y.......YYYYYYYYYYYYYY...jjjjjYYYYYY
+05 YY......YYYYYY...YYYY....ZZ.ZZY.vvYY
+06 YYYYY...YYYYYY...........jjjjj....vY
+07 YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY
+08 Y.......YYYYYYYYYYYYYY...jjjjjYYvvYY
 09 Y..jjjjjYYY..........Y...jjjjjYYYYYY
-10 Y..jjjjjYYY..~~~~~...Y.......YYYYYYY
+10 Y.ZjjjjjYYY..~~~~~...Y.......YYYYYYY
 11 Y..jjjjj.....~~~~~.......f...YYYYYYY
-12 Y..o.YYY.YY..~~~~~...Y.......YYYYYYY
+12 Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY
 13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
-14 YZZZZZZZ.......jjjjjj.......ZZZZ...Y
-15 YZ.....Z.......jjjjjj.......Z..Z...Y
-16 YZ.f...Z..YYY..jjjjjj..YYY..Z......Y
-17 YZ.....ZZ.YYY..........YYY..ZZZZ...Y
-18 YZZ...........ZZZZZZZZ.............Y
-19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj..YYYYYYYY
+14 YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y
+15 YZ.....Z.......jjjjjj,,,,,,,Z..Z...Y
+16 YZ.f...Z..YYY..jjjjjj.,YYY,.Z......Y
+17 YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y
+18 YZZ...........ZZZZZZZZ,...,........Y
+19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY
 20 YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY
-21 Y.........jjjjZZZ..ZZZjjjj.ZYY.....Y
-22 YZjjjZ.............f........YY.jjj.Y
-23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.jjj.Y
+21 Y.........jjjjZZZ..ZZZjjjj.ZYY~~~~~Y
+22 YZjjjZ.............f........YY.....Y
+23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y
 24 YZjjjZYYYYYYYYY.............YY.jjj.Y
 25 YZjjjZ.........jjjjjjjjjjj..YY..o..Y
 26 YZjjjZ.YY......jjjjjjjjjjj..YYY...YY
@@ -65,27 +65,36 @@ sprite: casillas/cartel_arriba
 rotulo: Alcántara
 texto: Al norte, Alcántara y el Tajo.
 
-// ---- 1. el corchero: prueba que tapa el paso al campo de granito. Pide las tres panas de corcho.
+// ---- 1. Ramiro, el corchero (misión 24, «El descorche»): tapa el paso al campo de granito.
+// Antes de la misión 23 (conejos_sanos) solo está ahí; después es la prueba: pide las tres panas de corcho.
+// Lo que dice al pedirlas y al recibirlas está en MISIONES/24_el_descorche.txt; la recompensa la da la misión.
+COSA 26,20
+tipo: npc
+sprite: personas/corchero
+id: ramiro
+nombre: Ramiro, el corchero
+si_no_bandera: conejos_sanos
+// PROVISIONAL
+texto: Ramiro: Ahora no puedo atenderte.
+
 COSA 26,20
 tipo: prueba
 sprite: personas/corchero
-id: corchero
-nombre: el corchero
+id: ramiro
+nombre: Ramiro, el corchero
+si_bandera: conejos_sanos
 pide: pana x3
 bloquea: si
 se_aparta: 27,19
-premio: unguento:2
-// PROVISIONAL
-texto: Corchero: Se me han caído tres panas de corcho monte abajo. Sin ellas no me muevo de aquí.
-// PROVISIONAL
-texto_cumple: Corchero: ¡Las tres! Buen descorche. Pasa, y toma, para el camino.
-// PROVISIONAL
-texto_despues: Corchero: El alcornoque se pela cada nueve años. Sin prisa.
+texto: Ramiro: El hacha, sin tocar la capa de abajo, que es la que vive.
+texto_despues: Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez.
 
-COSA 19,22
+// Las tres panas, al pie de tres alcornoques distintos. Salen al empezar la misión 24 (descorche_pedido).
+COSA 9,22
 tipo: recoger
 sprite: casillas/pana
 objeto_mision: pana
+si_bandera: descorche_pedido
 // PROVISIONAL
 texto: Una pana de corcho. Te la echas al hombro.
 
@@ -93,6 +102,7 @@ COSA 14,28
 tipo: recoger
 sprite: casillas/pana
 objeto_mision: pana
+si_bandera: descorche_pedido
 // PROVISIONAL
 texto: Una pana de corcho. Te la echas al hombro.
 
@@ -100,78 +110,114 @@ COSA 25,28
 tipo: recoger
 sprite: casillas/pana
 objeto_mision: pana
+si_bandera: descorche_pedido
 // PROVISIONAL
 texto: Una pana de corcho. Te la echas al hombro.
 
-// ---- 2. furtivo del campo de granito: mira hacia abajo desde la jara (se le esquiva por arriba, por la jara)
+// ---- 2. La Dra. Blanco en el alcornocal (misiones 25 y 26): llega con el descorche y se va al arroyo con la foto.
+COSA 28,18
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_sierra
+nombre: la Dra. Blanco
+si_bandera: descorche
+si_no_bandera: foto_vista
+texto: Dra. Blanco: Tú sigue: necesito la foto antes de que asusten al lince.
+
+// Las tres pistas de la misión 25 (salen al empezarla: pistas_buscadas) y el lazo que se le cae al guarda de la charca.
+COSA 13,16
+tipo: recoger
+sprite: casillas/huella
+objeto_mision: pista
+si_bandera: pistas_buscadas
+texto: Una huella redonda de cuatro dedos y sin uñas.
+
+COSA 22,15
+tipo: recoger
+sprite: casillas/excremento
+objeto_mision: pista
+si_bandera: pistas_buscadas
+texto: Un excremento en un cruce de caminos.
+
+COSA 20,9
+tipo: recoger
+sprite: casillas/alambrada_pelos
+objeto_mision: pista
+si_bandera: pistas_buscadas
+texto: Pelos en una alambrada.
+
+COSA 12,9
+tipo: recoger
+sprite: casillas/lazo
+objeto_mision: lazo
+si_bandera: vencido_furtivo_charca
+texto: Un lazo de alambre.
+
+// ---- 3. guarda falso del campo de granito: mira hacia abajo desde la jara (se le esquiva por arriba, por la jara)
 COSA 16,15
 tipo: npc
 sprite: personas/furtivo
 id: furtivo_granito
-nombre: el furtivo del campo de granito
+nombre: el guarda del campo de granito
 guion: combate
 vista: 4
 mira: abajo
-especie: meloncin
-nivel: 10
+especie: rabonegro
+nivel: 9
 mote: Rastrero
-equipo: ginetilla:10:Sombra
+equipo: anillona:10:Sombra
 perras: 70
+texto: Guarda: ¡Alto! Zona cerrada.
 // PROVISIONAL
-texto: Guarda: ¡Alto! ¿Qué has visto? Nada, ¿verdad? Pues por si acaso.
+texto_entre: Guarda: ¡A por él!
 // PROVISIONAL
-texto_entre: Furtivo: ¡A por él!
+texto_gana: Guarda: Yo soy guarda. De toda la vida. Circula.
 // PROVISIONAL
-texto_gana: Furtivo: Yo soy guarda. De toda la vida. Circula.
-// PROVISIONAL
-texto_despues: Furtivo: Que soy guarda, te digo. La gorra es de mi talla.
+texto_despues: Guarda: Que soy guarda, te digo. La gorra es de mi talla.
 
-// ---- 3. furtivo del paso: tapa la subida al claro de la charca y se aparta al perder
+// ---- 4. guarda falso del paso: tapa la subida al claro de la charca y se aparta al perder.
+// La línea «ataques» es la que ya tenía (la puso quien midió el combate): no viene del guion.
 COSA 8,13
 tipo: npc
 sprite: personas/furtivo
 id: furtivo_paso
-nombre: el furtivo del paso
+nombre: el guarda del paso
 guion: combate
 bloquea: si
 se_aparta: 9,14
-especie: meloncin
-nivel: 10
+especie: rabonegro
+nivel: 9
 mote: Hurón
-equipo: ginetilla:10:Mota | hozon:11:Tocino
+equipo: anillona:9:Mota | hozon:10:Tocino
 ataques: zarpazo | embestida
 perras: 90
+texto: Guarda: ¡Alto! Zona cerrada.
 // PROVISIONAL
-texto: Guarda: Paso cerrado por orden de... de mí. Si quieres subir, combate.
+texto_entre: Guarda: ¡Otra! | Guarda: ¡Suelta al gordo!
 // PROVISIONAL
-texto_entre: Furtivo: ¡Otra! | Furtivo: ¡Suelta al gordo!
+texto_gana: Guarda: Sube, sube. Pero no has visto ningún lazo.
 // PROVISIONAL
-texto_gana: Furtivo: Sube, sube. Pero no has visto ningún lazo.
-// PROVISIONAL
-texto_despues: Furtivo: Yo no he puesto ningún lazo. Se habrá caído solo.
+texto_despues: Guarda: Yo no he puesto ningún lazo. Se habrá caído solo.
 
-// ---- 4. furtivo de la charca: vigila toda la orilla norte
+// ---- 5. guarda falso de la charca: vigila toda la orilla norte. Al perder huye y se le cae el lazo (misión 25).
 COSA 12,9
 tipo: npc
 sprite: personas/furtivo
 id: furtivo_charca
-nombre: el furtivo de la charca
+nombre: el guarda de la charca
 guion: combate
 vista: 5
 mira: derecha
-especie: ginetilla
-nivel: 10
+si_no_bandera: vencido_furtivo_charca
+especie: anillona
+nivel: 9
 mote: Listada
-equipo: hozon:11:Barro
+equipo: rabonegro:10:Barro
 perras: 70
+texto: Guarda: ¡Alto! Zona cerrada.
 // PROVISIONAL
-texto: Guarda: ¡Eh! Los ciervos son míos. Digo, los vigilo yo. ¡Combate!
-// PROVISIONAL
-texto_entre: Furtivo: ¡Sal tú!
-// PROVISIONAL
-texto_gana: Furtivo: Me voy a quejar al guarda. Al de verdad.
-// PROVISIONAL
-texto_despues: Furtivo: Estoy de descanso. Los guardas descansamos mucho.
+texto_entre: Guarda: ¡Sal tú!
+texto_gana: El guarda huye y se le cae algo: un lazo de alambre.
 
 COSA 19,10
 tipo: cosa
@@ -185,38 +231,85 @@ sprite: alimanas/berreon
 // PROVISIONAL
 texto: Una cierva. Mueve las orejas hacia ti.
 
-// ---- 5. las huellas del lince: con las tres se abre la mata de jara que tapa la boca de la cueva
-COSA 18,11
-tipo: recoger
+// ---- 6. el rastro del lince (misión 26): huellas que se ven al empezarla (rastro_lince), en su orden. Se siguen yendo
+// a su lado, sin pisarlas (no se pisan: estorban); quien se sale vuelve al último bolo de granito. Acaba en la mata de
+// jara que tapa la boca oeste de la cueva: al llegar queda «seguido_lince», la mata se quita y las huellas también.
+COSA 13,16
+tipo: cosa
 sprite: casillas/huella
-objeto_mision: huella
-// PROVISIONAL
-texto: Una huella redonda en el barro, sin uñas. Es de lince. Apunta al oeste.
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
 
-COSA 10,11
-tipo: recoger
+COSA 12,14
+tipo: cosa
 sprite: casillas/huella
-objeto_mision: huella
-// PROVISIONAL
-texto: Otra huella de lince. Va hacia las jaras.
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
 
-COSA 5,11
-tipo: recoger
+COSA 10,14
+tipo: cosa
 sprite: casillas/huella
-objeto_mision: huella
-// PROVISIONAL
-texto: Otra huella de lince, entre las jaras. Sigue hacia el sur.
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
+
+COSA 7,10
+tipo: cosa
+sprite: casillas/huella
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
+
+COSA 5,10
+tipo: cosa
+sprite: casillas/huella
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
+
+COSA 4,12
+tipo: cosa
+sprite: casillas/huella
+rastro: lince
+si_bandera: rastro_lince
+si_no_bandera: seguido_lince
+texto: Una huella redonda de cuatro dedos y sin uñas.
 
 COSA 3,12
 tipo: paso_oculto
 sprite: casillas/jara_alta
-pide: huella x3
+pide: seguido_lince
 // PROVISIONAL
 texto: Una mata de jara muy cerrada. No se ve qué hay detrás.
 // PROVISIONAL
 texto_abre: Las huellas acaban en una mata de jara. La apartas: detrás hay una boca de cueva.
 
-// ---- 6. el risco de los buitres (paisaje)
+// ---- 7. el bolsillo del arroyo, al otro lado de la cueva: la cámara trampa (misiones 26 y 27) y la Dra. Blanco al día siguiente
+COSA 32,21
+tipo: cosa
+sprite: casillas/camara_trampa
+id: camara_trampa
+nombre: la cámara trampa
+si_bandera: camara_puesta
+// PROVISIONAL
+texto: La cámara trampa, atada junto al arroyo.
+
+COSA 33,22
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_arroyo
+nombre: la Dra. Blanco
+si_bandera: foto_vista
+texto: Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo.
+
+// ---- 8. el risco de los buitres (paisaje)
 COSA 26,1
 tipo: cosa
 sprite: casillas/buitre
@@ -229,43 +322,102 @@ sprite: casillas/buitre
 // PROVISIONAL
 texto: Otro buitre negro. Abre las alas para secárselas al sol.
 
-// ---- 7. el pastor: prueba que tapa la cancela del cercado. Pide las tres ovejas perdidas (una, en el bolsillo de la cueva).
+// ---- 9. el paso del norte: el cabecilla de los furtivos (misión 27) sale con la foto (foto_vista) y lo tapa.
+// Lo que dice Tomasa al ganarle está en MISIONES/27_la_foto.txt; la recompensa la da la misión.
+COSA 30,6
+tipo: npc
+sprite: personas/furtivo
+id: cabecilla_furtivos
+nombre: el cabecilla de los furtivos
+guion: combate
+bloquea: si
+si_bandera: foto_vista
+si_no_bandera: vencido_cabecilla_furtivos
+especie: hozon
+nivel: 10
+equipo: anillona:10 | rabonegro:10
+texto: Cabecilla: Esa foto no sale de aquí.
+
+COSA 31,7
+tipo: npc
+sprite: personas/tomasa
+id: tomasa
+nombre: Tomasa, la guarda
+si_bandera: vencido_cabecilla_furtivos
+texto: Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.
+
+// ---- 10. Anselmo, el pastor (misión 28, «Las ovejas de Anselmo»): tapa la cancela final de la sierra.
+// Antes de la foto (foto_lince) solo está ahí; después es la prueba: pide las tres ovejas, que le siguen a uno hasta el corral.
+// Lo que dice al pedirlas y al recibirlas está en MISIONES/28_las_ovejas_de_anselmo.txt; la recompensa la da la misión.
+COSA 31,5
+tipo: npc
+sprite: personas/pastor
+id: anselmo
+nombre: Anselmo, el pastor
+si_no_bandera: foto_lince
+// PROVISIONAL
+texto: Anselmo: La cancela está cerrada.
+
 COSA 31,5
 tipo: prueba
 sprite: personas/pastor
-id: pastor_sierra
-nombre: el pastor de la sierra
+id: anselmo
+nombre: Anselmo, el pastor
+si_bandera: foto_lince
 pide: oveja x3
 bloquea: si
-se_aparta: 30,6
-premio: red_fina:2
-// PROVISIONAL
-texto: Pastor: Me faltan tres ovejas. Hasta que no vuelvan no abro la cancela.
-// PROVISIONAL
-texto_cumple: Pastor: ¡Las tres! Ya puedo abrir. Alcántara está pasada la cancela.
-// PROVISIONAL
-texto_despues: Pastor: Las ovejas, a lo suyo. Alcántara, todo recto.
+se_aparta: 31,2
+texto_despues: Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
 
+// Las tres ovejas (salen al empezar la misión 28: ovejas_buscadas): en el alcornocal, junto a la charca y entre los granitos.
 COSA 14,3
 tipo: recoger
 sprite: personas/oveja
 objeto_mision: oveja
+sigue: si
+si_bandera: ovejas_buscadas
 // PROVISIONAL
-texto: Una oveja perdida. Te sigue un rato y echa a andar hacia su pastor.
+texto: La oveja te sigue.
 
-COSA 27,3
+COSA 12,12
 tipo: recoger
 sprite: personas/oveja
 objeto_mision: oveja
+sigue: si
+si_bandera: ovejas_buscadas
 // PROVISIONAL
-texto: Una oveja perdida, entre las peñas. Echa a andar hacia su pastor.
+texto: La oveja te sigue.
 
-COSA 32,23
+COSA 30,15
 tipo: recoger
 sprite: personas/oveja
 objeto_mision: oveja
+sigue: si
+si_bandera: ovejas_buscadas
 // PROVISIONAL
-texto: Una oveja perdida, junto al arroyo. Echa a andar hacia su pastor.
+texto: La oveja te sigue.
+
+// Las ovejas, ya en el corral.
+COSA 32,6
+tipo: cosa
+sprite: personas/oveja
+si_bandera: ovejas_anselmo
+// PROVISIONAL
+texto: Una oveja de Anselmo, en su corral.
+
+COSA 33,6
+tipo: cosa
+sprite: personas/oveja
+si_bandera: ovejas_anselmo
+// PROVISIONAL
+texto: Una oveja de Anselmo, en su corral.
+
+COSA 33,7
+tipo: cosa
+sprite: personas/oveja
+si_bandera: ovejas_anselmo
+// PROVISIONAL
+texto: Una oveja de Anselmo, en su corral.
 
 // ---- objetos
 COSA 3,16

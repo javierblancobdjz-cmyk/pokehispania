@@ -1,0 +1,20 @@
+# Misión 25. Tipo RECOGER: reunir las tres pistas del lince (huella, excremento y pelos: cosas «pista» de MAPAS/sierra_san_pedro.txt,
+# que salen al empezarla con pistas_buscadas) y el lazo que se le cae al guarda de la charca al ganarle, y volver con la Dra. Blanco.
+# Al cumplirla queda pistas_lince.
+
+id: pistas_y_lazos
+titulo: Pistas y lazos
+
+tipo: recoger
+la_da: dra_blanco_sierra
+despues_de: el_descorche
+
+pide: pista x3 | lazo x1
+
+resumen: Busca las tres pistas del lince, mira qué esconden los guardas y vuelve con la Dra. Blanco.
+texto_inicio: Dra. Blanco: Busca tres pistas: una huella redonda de cuatro dedos y sin uñas (el gato las esconde y el perro no), | un excremento en un cruce de caminos (el lince lo deja a la vista para marcar territorio) y pelos en una alambrada.
+texto_fin: Dra. Blanco: Huella de lince, sin duda. | Dra. Blanco: Y esto... esto es un lazo. Ningún guarda pone lazos. | Los lazos y los cepos mataron muchos linces hace años, igual que los atropellos. Esos no son guardas: son furtivos. | Dra. Blanco: Ya he avisado a la guarda de verdad. Tú sigue: necesito la foto antes de que asusten al lince.
+
+recompensa: perras:80 | red_fina:1
+bandera: pistas_lince
+bandera_inicio: pistas_buscadas

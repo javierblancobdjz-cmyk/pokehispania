@@ -1,10 +1,10 @@
-# Meloncín · Meloncillo
-# Dibujo: provisional, pintado a mano en arte/alimanas/meloncin.txt
+# Rabonegro · Meloncillo
+# Dibujo: provisional, pintado a mano en arte/alimanas/rabonegro.txt
 # Sale en: dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
-id: meloncin
-nombre: Meloncín
+id: rabonegro
+nombre: Rabonegro
 nombre_comun: Meloncillo
 nombre_latin: Herpestes ichneumon
 

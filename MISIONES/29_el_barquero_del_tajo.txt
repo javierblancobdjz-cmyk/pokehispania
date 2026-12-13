@@ -1,0 +1,20 @@
+# Misión 29. Tipo VENCER «de frente»: el jefe del tramo. Quien la da es el propio combate (el tío Lucio, el barquero, en la cabecera
+# del puente romano, MAPAS/alcantara.txt). Empieza al topárselo, después de las ovejas, y se cumple sola al ganarle.
+# Rival barquero_lucio: Chapotín de nivel 11, Zancanegra (cigüeña negra) de nivel 11 y «el Abuelo», un Barbillo de nivel 12.
+# Lo que dice entre uno y otro está en el mapa. Al cumplirla queda vencido_barquero_lucio: el puente queda libre (camino de Monfragüe).
+
+id: barquero_del_tajo
+titulo: El barquero del Tajo
+
+tipo: vencer
+la_da: barquero_lucio
+despues_de: ovejas_de_anselmo
+
+rival: barquero_lucio
+
+resumen: Gana al tío Lucio, el barquero, para cruzar el puente de Alcántara.
+texto_inicio: Tío Lucio: Este puente lo hicieron los romanos en tiempos del emperador Trajano, y aún aguanta las crecidas del Tajo. | Yo llevaba gente en barca antes de que hubiera carretera. | Tío Lucio: Para cruzar, o me ganas o me ganas.
+texto_fin: Tío Lucio: Cruza, anda. Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.
+
+recompensa: perras:200 | red_fina:3 | caldo:2
+bandera: vencido_barquero_lucio

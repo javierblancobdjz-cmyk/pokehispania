@@ -259,7 +259,7 @@
 			"nivel_max": 10
 		},
 		{
-			"id": "meloncin",
+			"id": "rabonegro",
 			"peso": 14,
 			"nivel_min": 8,
 			"nivel_max": 10
@@ -302,9 +302,9 @@
 	"sierra_san_pedro": [
 		{
 			"id": "berreon",
-			"peso": 26,
+			"peso": 14,
 			"nivel_min": 9,
-			"nivel_max": 11
+			"nivel_max": 10
 		},
 		{
 			"id": "hozon",
@@ -313,19 +313,19 @@
 			"nivel_max": 11
 		},
 		{
-			"id": "meloncin",
+			"id": "rabonegro",
 			"peso": 18,
 			"nivel_min": 9,
 			"nivel_max": 11
 		},
 		{
 			"id": "gazapin",
-			"peso": 16,
+			"peso": 28,
 			"nivel_min": 9,
 			"nivel_max": 11
 		},
 		{
-			"id": "ginetilla",
+			"id": "anillona",
 			"peso": 16,
 			"nivel_min": 10,
 			"nivel_max": 12,
@@ -347,7 +347,7 @@
 			"nivel_max": 12
 		},
 		{
-			"id": "ginetilla",
+			"id": "anillona",
 			"peso": 35,
 			"nivel_min": 10,
 			"nivel_max": 12
@@ -371,12 +371,6 @@
 			"peso": 28,
 			"nivel_min": 9,
 			"nivel_max": 11
-		},
-		{
-			"id": "barbazon",
-			"peso": 12,
-			"nivel_min": 12,
-			"nivel_max": 13
 		}
 	]
 }

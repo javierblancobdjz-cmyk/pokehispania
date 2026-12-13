@@ -1,0 +1,19 @@
+# Misión 20. Tipo HABLAR con la misma persona que la da: empieza y se cumple en la misma conversación con la Profesora Encina
+# (laboratorio de Badajoz). Sale al acabar la matriarca del parque (misión 19).
+# Al cumplirla queda cancela_norte: se abre la cancela del norte de Badajoz (MAPAS/badajoz.txt) y la Dra. Blanco pasa al
+# castillo de Alburquerque.
+
+id: cancela_del_norte
+titulo: La cancela del norte
+
+tipo: hablar
+la_da: profesora
+despues_de: matriarca_del_parque
+
+persona: profesora
+
+resumen: La Profesora Encina te abre la cancela del norte de Badajoz.
+texto_inicio: Profesora Encina: Me ha escrito la Dra. Blanco. Dice que el lince ha vuelto a la Sierra de San Pedro y quiere demostrarlo. Necesita a alguien con buen ojo. | Profesora Encina: Te abro la cancela del norte. El camino va por la dehesa hasta Alburquerque, donde te espera.
+
+recompensa: perras:50 | unguento:2
+bandera: cancela_norte

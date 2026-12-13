@@ -1,6 +1,6 @@
 // Mapa «alburquerque». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
 
 nombre: Alburquerque
 rotulo: ALBURQUERQUE
@@ -62,15 +62,16 @@ guion: curar
 // PROVISIONAL
 texto: Guardesa: En el patio del castillo se descansa. Sentaos un rato a la sombra.
 
+// La Dra. Blanco del castillo: llega con la misión 20 (cancela_norte). Al entrar en el patio se cumple la misión 22 (lo que
+// dice está en MISIONES/22_el_castillo_de_alburquerque.txt) y da la 23. Lleva el arca. Su frase de siempre es del guion.
 COSA 5,2
 tipo: npc
 sprite: personas/dra
 id: dra_blanco_castillo
 nombre: la Dra. Blanco
-si_bandera: parque_limpio
+si_bandera: cancela_norte
 guion: arca
-// PROVISIONAL
-texto: Dra. Blanco: Hay furtivos en la sierra, vestidos de guardas. Ve con ojo. El arca la tengo aquí.
+texto: Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo.
 
 // ---- el puesto: redes y ungüentos
 COSA 9,8

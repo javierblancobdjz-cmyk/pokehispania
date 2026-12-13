@@ -338,14 +338,14 @@ func _con_marca() -> void:
 
 	# 4) Aparecer una salvaje concreta, de laboratorio (con una red por medio)
 	await elige("Salvaje aquí")
-	await elige("Meloncín")
+	await elige("Rabonegro")
 	for i in 3:
 		await elige("-10")
 	for i in 3:
 		await elige("+1")
 	await elige("Vale")
 	await jugar_combate(true)
-	comprobar(datos_combate.get("especie", "") == "meloncin" and datos_combate.get("salvaje", false) and datos_combate.get("nivel", 0) >= 1, "aparece la salvaje pedida: %s Nv %d" % [datos_combate.get("especie", ""), datos_combate.get("nivel", 0)])
+	comprobar(datos_combate.get("especie", "") == "rabonegro" and datos_combate.get("salvaje", false) and datos_combate.get("nivel", 0) >= 1, "aparece la salvaje pedida: %s Nv %d" % [datos_combate.get("especie", ""), datos_combate.get("nivel", 0)])
 	var nivel_pedido: int = datos_combate.get("nivel", 0)
 	await pasar_textos()
 	await elige("Seguir")
