@@ -1,0 +1,65 @@
+{
+	"nombre": "Tu casa",
+	"rotulo": "",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxx",
+		"xLLsssssCx",
+		"xsssssssCx",
+		"xssMMssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 8,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 8,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"guion": "curar",
+			"texto": [
+				"Mamá: ¿Ya te vas al campo? Anda, descansad un poco antes tú y tus alimañas."
+			],
+			"id": "mama",
+			"nombre": "Mamá"
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"tipo": "invisible",
+			"guion": "curar",
+			"texto": [
+				"Tu cama. Te echas una cabezada."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Guías de campo, mapas del Guadiana y un cuaderno en blanco con tu nombre."
+			]
+		}
+	]
+}

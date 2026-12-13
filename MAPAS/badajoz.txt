@@ -1,0 +1,111 @@
+// Mapa «badajoz». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Badajoz
+rotulo: BADAJOZ
+interior: no
+region: badajoz
+pesca: badajoz_pesca
+hierba r: badajoz_rio
+
+MAPA
+   0         1         2         
+   012345678901234567890123456789
+00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+01 E~~rr.....mmmmmmmmmm.........E
+02 E~~rr.....m,,,,,,,,m...f.....E
+03 E~~r.....bmmmm,,mmmmb........E
+04 E~~rr.........,,.........f...E
+05 E~~rr..f......,,.............E
+06 E~~r...TTTT...,,....TTTTTT...E
+07 E~~rr..TTTT...,,....TTTTTT...E
+08 E~~rr.bWP#Wb..,,...bW#P#WWb..E
+09 E~~r....,.....,,......,......E
+10 ppp,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11 E~~r..........,,.............E
+12 E~~rr.....f...,,.....f.......E
+13 E~~rr.......TTTT.....EE......E
+14 E~~r........TTTT.....EE...f..E
+15 E~~rr......bWP#Wb............E
+16 E~~rr....f...........vvvvvv..E
+17 E~~r.................v.ff.v..E
+18 E~~rr................vvvvvv..E
+19 E~~rr........f...............E
+20 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+21 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+8,8 -> casa 4,6 arriba
+22,8 -> laboratorio 5,7 arriba
+29,10 -> vegas 1,7 derecha
+13,15 -> tienda 4,6 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 9,9
+tipo: cartel
+texto: Tu casa.
+
+COSA 13,9
+tipo: cartel
+texto: BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana.
+
+COSA 16,4
+tipo: cartel
+texto: Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años.
+
+COSA 21,9
+tipo: cartel
+texto: Laboratorio de la Profesora Encina. Estudio de las alimañas de Extremadura.
+
+COSA 26,9
+tipo: cartel
+texto: Camino del este: Vegas del Guadiana, Mérida y, mucho más allá, la Siberia.
+
+COSA 5,9
+tipo: cartel
+texto: Río Guadiana. Entre los carrizos de la orilla se esconden aves y galápagos.
+
+COSA 28,10
+tipo: npc
+sprite: personas/vecino
+si_no_bandera: inicial_elegido
+texto: ¡Quieto ahí! Sin una alimaña a tu lado no se sale al campo. | Pásate antes por el laboratorio de la Profesora Encina.
+id: vecino_salida
+nombre: el vecino del camino
+
+COSA 2,10
+tipo: npc
+sprite: personas/obrero
+texto: El puente hacia Elvas está cortado por obras. | Portugal tendrá que esperar.
+id: obrero_puente
+nombre: el obrero del puente
+
+COSA 12,11
+tipo: npc
+sprite: personas/vecino
+texto: Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol. | Y cigüeñas, claro. Aquí las hay hasta en la catedral.
+id: vecino_rio
+nombre: el vecino del río
+
+COSA 17,15
+tipo: npc
+sprite: personas/madre
+texto: Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva.
+id: vecina_lince
+nombre: la vecina de la plaza
+
+COSA 12,16
+tipo: cartel
+texto: Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie.
+
+COSA 27,9
+tipo: npc
+sprite: personas/vecino
+id: vecino_este
+nombre: el vecino del camino del este
+si_bandera: inicial_elegido
+texto: ¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor.

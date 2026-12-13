@@ -1,0 +1,17 @@
+// Jaral: matas altas de hojas con alguna flor blanca (hierba alta de la Siberia)
+................
+..G....G....G...
+..GD..GGD..GGD..
+.GGD.GGGD.GGGD..
+.GDDwGGDDGGDDDG.
+GGDwywGDDGGDDGGD
+GGDDwGDDGGDwDGGD
+GDDDGGDDGDwywGDD
+GDDGGDDDGDDwDGDD
+GDDGDDdDGDDDGDDd
+DDdGDDdDDDdDGDdd
+DDdDDddDDddDDDdd
+DdddDdddDdddDddd
+.ddd.ddd.ddd.dd.
+................
+................

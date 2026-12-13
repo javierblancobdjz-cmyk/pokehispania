@@ -1,0 +1,100 @@
+# Pokehispania — prototipo
+
+Juego de rol 2D por casillas con animales reales de Extremadura («alimañas»). Proyecto personal de Javier, para jugar con sus amigos; no se publica ni se vende. Encargo: `D-POKEHISPANIA-PROTOTIPO` (13-12-2026).
+
+## Jugar (en este Mac)
+
+    godot --path ~/JAVIER_SYSTEMS/POKEHISPANIA
+
+Flechas o WASD: moverse · Z, Intro o espacio: aceptar · X o Esc: atrás · M o tabulador: menú.
+
+## Dónde está cada cosa
+
+- `datos/alimanas.csv`: una fila por alimaña. **Añadir una fila añade una alimaña**, sin tocar código (si no tiene dibujo, sale una silueta gris).
+- `datos/ataques.csv`, `datos/tipos.json`, `datos/encuentros.json` (qué salta en cada zona), `datos/config.json` (título, niveles, redes...).
+- `datos/mapas/*.json`: los mapas, dibujados con letras (`datos/casillas.json` dice qué es cada letra).
+- `arte/`: todo el arte es propio y está pintado con texto (ver `arte/LEEME_ARTE.md`). Sin material de Nintendo ni de terceros.
+- `codigo/`: el motor (GDScript, Godot 4.8).
+- `pruebas/`: pruebas que juegan solas. `capturas/`: capturas de pantalla.
+
+## Conexión entre dos jugadores
+
+Menú → Conexión. Sirve para un combate amistoso (no da experiencia ni deja heridas) o un intercambio.
+
+- **Con código (vale en el móvil, cada uno en su red):** uno elige «Crear sala» y le sale un código de 4 letras o números; el otro elige «Unirme con código» y lo escribe. Los mensajes pasan por el servidor del guardado (Supabase, funciones `pkh_sala_*`, tablas `pkh_salas` y `pkh_mensajes`; no tocan `partidas`). Cada juego pregunta al servidor una vez por segundo. Una sala dura tres horas como mucho; si un jugador lleva 45 segundos sin dar señales (móvil bloqueado, sin cobertura), el otro ve «Se ha cortado la conexión».
+- **Misma red (solo ordenador):** «Misma red: abrir sala» y «Misma red: unirme», con la dirección que sale en pantalla (puerto 24642).
+
+Verse caminando en el mismo mapa queda para después. Código: `codigo/red.gd` (transporte), `codigo/combate_red.gd` (reglas; manda quien creó la sala).
+
+## Versiones para pasar a los amigos
+
+    godot --headless --path . --export-release "macOS" exportado/mac/Pokehispania.zip
+    godot --headless --path . --export-release "Windows" exportado/windows/Pokehispania.exe
+
+La de Mac va sin firmar con certificado de Apple: la primera vez hay que abrirla con botón derecho → Abrir. La de Windows no se ha podido probar en este Mac.
+
+## En el móvil
+
+Versión de navegador, con botones en pantalla (cruceta, A, B y M); vale para iPhone y Android, en horizontal o en vertical.
+
+    godot --headless --path . --export-release "Web" exportado/web/index.html
+    cd exportado/web && python3 -m http.server 8642 --bind 0.0.0.0
+
+Con el móvil en la misma wifi que el Mac, abrir en el navegador `http://<dirección del Mac>:8642`. La partida se guarda en el navegador del móvil.
+
+Fuera de casa: la versión de navegador está en GitHub Pages, en un repositorio público que solo lleva el juego exportado (no el código). Para subir una versión nueva: `bash herramientas/publicar_web.sh`.
+
+### Recuperar la partida
+
+- **En el aparato:** se guarda sola al cambiar de zona y tras cada combate (`guardado_automatico` en `config.json`).
+- **En internet, con nombre y PIN:** al empezar partida nueva se elige un nombre y un PIN de 4 cifras; desde entonces cada guardado se sube solo. En otro aparato: pantalla de título → «Entrar con nombre y PIN». Una partida que empezó sin cuenta la consigue en Menú → «Cuenta y copia».
+- **Servidor:** proyecto `pokehispania` de Supabase (plan gratuito). Tabla `partidas` sin acceso directo; solo dos funciones, `pkh_guardar` y `pkh_cargar`, que comprueban el PIN (guardado cifrado, bloqueo de 15 minutos tras 8 fallos, tope de 300 jugadores). Dirección y clave pública en `config.json` (`nube_url`, `nube_clave`); vacías = sin guardado en internet.
+- **Código de partida:** sigue en «Cuenta y copia» como reserva sin servidor.
+- Pruebas: `pruebas/nube.gd` (contra el servidor, con `--nube=1`) y `pruebas/codigo.gd`. Las demás pruebas no tocan el servidor.
+
+### Panel táctil (móvil en vertical)
+
+Debajo del juego sale un panel con botones grandes (`codigo/panel_tactil.gd`):
+- **Caminando:** flechas grandes (se anda mientras se aprietan), «Menú ▾» desplegable, zapatillas (puestas = al trote), el objeto que se lleva a mano (caña o prismáticos; la flechita lo cambia) y «Hablar · Ver».
+- **Combate:** «Luchar» grande y debajo red, ungüento, cambiar y huir; los ataques en tarjetas con el color de su tipo; el equipo en fichas con su vida.
+- **Cualquier menú:** sus opciones como botones, y «Volver».
+
+En ordenador: C pone o quita las zapatillas y V usa el objeto a mano. Los objetos especiales están en `datos/objetos.json`; dónde se pesca, en cada mapa (`"pesca"`) y en `encuentros.json`.
+
+`pruebas/panel.gd` juega con el panel (lanzar con `--resolution 540x1170 --tactil=1`).
+
+## Probar
+
+    godot --headless --path . -- --prueba=res://pruebas/humo.gd --guardado=/tmp/p.json --semilla=7
+    godot --headless --path . -- --prueba=res://pruebas/humo.gd --guardado=/tmp/p.json --fase=2
+
+`pruebas/red.gd` prueba la conexión con dos procesos (uno con `--papel=anfitrion` y otro con `--papel=invitado`, y `--accion=combate` o `intercambio`). Con `--sala=<fichero>` en los dos, la prueba va por internet con sala de código (el anfitrión deja el código en ese fichero). `pruebas/panel.gd` necesita ventana: se lanza sin `--headless`.
+
+## Sin confirmar por Javier (valores por defecto del encargo)
+
+Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio de etapa (16 y 32), Profesora Encina, Cuaderno de campo. Los datos de fauna llevan su marca «sin contrastar» en la columna `fuente`; los apuntes históricos de los carteles tampoco están contrastados.
+
+## Cambios del 13-12 por la tarde
+
+- **Instalable como app:** al publicar se añaden `web_extra/manifest.webmanifest` y los iconos (`herramientas/icono.py` los dibuja). Sin servicio de caché: necesita conexión para abrir.
+- **Versión a la vista:** `datos/version.txt` (lo escribe `publicar_web.sh`) sale en el título, y el fichero del juego cambia de nombre en cada subida (`juego-MMDDHHMM.pck`) para que ningún navegador enseñe uno viejo.
+- **Pantalla completa:** botón arriba a la derecha en la web; no sale en la app instalada.
+- **Proporción en el móvil:** `zoom_movil` en `datos/config.json` (1 = 20 casillas de ancho; 1.6667 = 12, el valor de hoy). Para probar otro sin tocar nada: `?zoom=2` en la dirección.
+- **Aspecto:** casas (`T # P W`) perfiladas solas con alero, arbusto `b`, hierba clara, camino con esquinas redondeadas, arboleda fuera del mapa. Colores nuevos al final de `arte/paleta.txt`.
+- **Ritmo del combate:** `ritmo_combate` en `datos/config.json` (1 = normal; más alto = más lento). En las pruebas las pausas son casi cero; `--ritmo=1` las pone reales.
+- **Alimañas editables:** carpeta `ALIMANAS/` (una ficha por alimaña, ver su `LEEME.md`); `python3 herramientas/alimanas.py aplicar` las comprueba y las pasa a `datos/alimanas.csv`.
+- **Partidas de jugadores:** las de Supabase no se borran ni se cambian sin un sí expreso de Javier.
+
+## Cambios del 13-12, segunda sesión (encargos 2, 3 y 3B)
+
+- **Recorrido:** Badajoz → Vegas del Guadiana → Mérida → la Siberia → el jaral (laberinto) → el claro del venado. Ya no hay paso directo de Badajoz a la Siberia.
+- **Misiones por fichas:** carpeta `MISIONES/` (ver su `LEEME.md`); `python3 herramientas/misiones.py aplicar` las comprueba y las pasa a `datos/misiones.json`. Reglas en `codigo/misiones.gd`. Diario en Menú → Misiones. El progreso va en la partida.
+- **Dinero y tienda:** las perras se ganan con misiones y venciendo a los guardas del coto. Espartería de la tía Paca en Badajoz (`datos/tienda.json`): red de esparto, red fina (captura mejor), ungüento y caldo de la abuela (levanta a una alimaña caída; se da desde la Mochila).
+- **Cuaderno de campo:** ya no se tiene desde el principio; lo da la Dra. Blanco (misión 1) junto con las primeras redes. Sin él no se apunta nada y la tienda no vende redes. Las partidas guardadas de antes lo conservan.
+- **El arca:** las alimañas que no caben en el equipo. Se abre con la Dra. Blanco (Vegas) y con el ayudante del laboratorio.
+- **Combates fijos:** una persona o animal del mapa con `"guion": "combate"` (especie, nivel, perras, textos). No se puede capturar ni huir. Al vencer queda la bandera `vencido_<id>`.
+- **Mapa de la región:** Menú → Mapa (`datos/region.json`, `codigo/pantalla_region.gd`). Solo se viaja a sitios ya visitados andando.
+- **Pruebas:** `pruebas/humo.gd` (partida nueva hasta la Dra. Blanco y una captura, en dos fases) y `pruebas/viaje.gd` (tienda, recorrido, misiones, laberinto, venado, región, partida antigua; parte de la partida que deja humo.gd). Las pruebas se curan o suben de nivel a propósito para no depender de la suerte; lo dicen al hacerlo.
+- **Arreglo de la web:** las llamadas al servidor ya no piden gzip (`accept_gzip = false` en `codigo/nube.gd`): en el navegador fallaba unirse a una sala.
+- **Alimañas en Drive:** las fichas viven en `Mi unidad/POKEHISPANIA/ALIMANAS` (un .docx por alimaña, editable desde el móvil). `python3 herramientas/alimanas_drive.py traer` las comprueba y las pasa a `ALIMANAS/` y a `datos/alimanas.csv`; si una falla, no aplica ninguna. Una alimaña nueva = un documento nuevo con otro `id`; su dibujo, un PNG con el nombre del id en `dibujos/` de Drive (se pasa solo a dibujo de texto de 32 × 32).
+- **Mapas de texto:** los mapas viven en `MAPAS/*.txt` (una letra por casilla, salidas y cosas debajo; ver su `LEEME.md`). `python3 herramientas/mapas.py aplicar` los comprueba (puertas sin salida, zonas cerradas, hierba sin alimañas, mapas sin conectar) y rehace `datos/mapas/*.json`; después rehace sola la lista de personas de las misiones. `datos/mapas/*.json` ya no se toca a mano.

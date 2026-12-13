@@ -1,0 +1,22 @@
+id,nombre,tipo,potencia,precision
+zarpazo,Zarpazo,neutro,40,100
+embestida,Embestida,neutro,38,95
+mordisco,Mordisco,neutro,50,95
+cornada,Cornada,neutro,62,90
+picotazo,Picotazo,aire,40,100
+aleteo,Aleteo,aire,48,95
+picado,Picado,aire,72,90
+chispa,Chispa,fuego,40,100
+mirada_ambar,Mirada ámbar,fuego,58,95
+salto_candela,Salto candela,fuego,80,85
+chapuzon,Chapuzón,agua,40,100
+coletazo,Coletazo,agua,58,95
+remolino,Remolino,agua,80,85
+hojarasca,Hojarasca,planta,40,100
+latigo_jara,Látigo de jara,planta,58,95
+sol_dehesa,Sol de dehesa,planta,80,85
+hozada,Hozada,tierra,45,100
+polvareda,Polvareda,tierra,60,90
+berrea,Berrea,tierra,70,85
+acecho,Acecho,noche,50,100
+garra_sigilosa,Garra sigilosa,noche,72,90

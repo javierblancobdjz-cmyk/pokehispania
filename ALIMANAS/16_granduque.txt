@@ -1,0 +1,37 @@
+# Granduque · Búho real
+# Dibujo: dibujos/granduque.png (se pinta en arte/alimanas/granduque.txt)
+# Sale en: siberia_jaras (niveles 3 a 5, solo de noche)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: granduque
+nombre: Granduque
+nombre_comun: Búho real
+nombre_latin: Bubo bubo
+
+# tipo: uno de datos/tipos.json
+tipo: noche
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 68
+ataque: 72
+defensa: 58
+velocidad: 56
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | acecho:4 | aleteo:10 | garra_sigilosa:18
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Cortados rocosos, riberos y sierras con buenas vistas
+comportamiento: Caza de noche en vuelo silencioso; de día descansa inmóvil en una repisa de roca
+dato: Es la rapaz nocturna más grande de Europa
+fuente: Sin contrastar

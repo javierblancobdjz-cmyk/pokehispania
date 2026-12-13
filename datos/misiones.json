@@ -1,0 +1,230 @@
+{
+	"_leeme": "No tocar a mano: sale de las fichas de MISIONES/ con herramientas/misiones.py aplicar.",
+	"misiones": [
+		{
+			"id": "cuaderno_dra_blanco",
+			"titulo": "El cuaderno de la Dra. Blanco",
+			"tipo": "hablar",
+			"la_da": "profesora",
+			"despues_de": "",
+			"resumen": "Sal de Badajoz por el este y busca a la Dra. Blanco en las Vegas del Guadiana.",
+			"texto_inicio": "Profesora Encina: Con una alimaña no vas a ningún lado si no apuntas lo que ves. | Busca a la doctora Blanco, anda por las vegas del Guadiana contando garzas. Dile que vas de mi parte, y no le toques las muestras.",
+			"texto_pendiente": "Profesora Encina: ¿Todavía aquí? La doctora Blanco está en las vegas, saliendo por el camino del este. Y no le toques las muestras.",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Quieto! No pises ahí. | Vale, ya lo has pisado. Era una huella de nutria preciosa. | ¿De parte de Encina? Haber empezado por ahí. | Toma. Lo que veas, lo apuntas; lo que captures, lo apuntas mejor. Y si te sobran alimañas, me las traes, que aquí están mejor que en tu mochila. | ¡Tienes el Cuaderno de campo! La tía Paca ya te venderá redes en su espartería de Badajoz.",
+			"recompensa": [
+				{
+					"objeto": "red",
+					"cuantos": 5
+				}
+			],
+			"bandera": "cuaderno",
+			"vuelve": false,
+			"persona": "dra_blanco"
+		},
+		{
+			"id": "ovejas_en_la_calzada",
+			"titulo": "Ovejas en la calzada",
+			"tipo": "hablar",
+			"la_da": "",
+			"despues_de": "",
+			"resumen": "Entérate de por qué hay un rebaño tumbado en la calzada de Mérida. Pregúntale al pastor.",
+			"texto_inicio": "Mérida. La calzada que sube hacia el norte está cubierta de ovejas tumbadas. | Ninguna tiene la menor intención de moverse. Junto a ellas, un pastor sentado al pie de un miliario mira al infinito.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Tío Anselmo: Trescientas ovejas y ninguna da un paso. Sin campano, el manso es un carnero con depresión. | Todos los años las subo a la sierra por esta calzada. Pero ellas solo siguen al manso, y el manso no anda sin su cencerro. | Y el cencerro lo perdí en el jaral de la Siberia. | Si te ven los guardas del coto, diles que vas de parte del tío Anselmo. A mí me conocen. Demasiado.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 15
+				}
+			],
+			"bandera": "jaral_abierto",
+			"vuelve": false,
+			"empieza_en": {
+				"mapa": "merida"
+			},
+			"persona": "tio_anselmo"
+		},
+		{
+			"id": "cencerro_del_manso",
+			"titulo": "El cencerro del manso",
+			"tipo": "vencer",
+			"la_da": "tio_anselmo",
+			"despues_de": "ovejas_en_la_calzada",
+			"resumen": "Encuentra el cencerro en el jaral de la Siberia (al este de Mérida) y llévaselo al tío Anselmo.",
+			"texto_inicio": "Tío Anselmo: En el jaral lo perdí. No te digo por dónde porque si lo supiera habría ido yo. | La Siberia queda saliendo de Mérida por el este. El jaral, al sur del camino. Y ojo, que ahí dentro todo es igual.",
+			"texto_pendiente": "Tío Anselmo: ¿Y el campano? Las ovejas siguen ahí. Yo también. No tenemos prisa, pero tampoco otra cosa que hacer.",
+			"texto_persona": "",
+			"texto_fin": "Tío Anselmo: ¡Chacho! ¿Y dices que lo llevaba un venado en la cuerna? | Pues habrá estado llamando a mis ovejas todo el otoño, el sinvergüenza. | Anselmo le cuelga el cencerro al manso. Tolón. El carnero se pone en pie, y detrás, una a una, trescientas ovejas. | El rebaño echa a andar calzada arriba. La Vía de la Plata queda libre.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "calzada_abierta",
+			"vuelve": false,
+			"rival": "venado_viejo"
+		},
+		{
+			"id": "perro_del_cazador",
+			"titulo": "El perro del cazador",
+			"tipo": "hablar",
+			"la_da": "cazador",
+			"despues_de": "",
+			"resumen": "Encuentra a Canelo, el perro del cazador, en algún rincón del jaral, y vuelve con el cazador.",
+			"texto_inicio": "Cazador: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.",
+			"texto_pendiente": "Cazador: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.",
+			"texto_persona": "El perro te mira. Mueve el rabo. | Sabe perfectamente dónde está la salida. | Canelo echa a andar detrás de ti.",
+			"texto_fin": "Cazador: ¡Canelo! ¿Dónde te habías metido? | ...Ah. Que el perdido era yo. | Toma, que esto a mí ya no me hace falta. Yo de aquí no vuelvo a salir sin el perro.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": true,
+			"persona": "perro_canelo"
+		}
+	],
+	"personas": {
+		"vecino_salida": {
+			"nombre": "el vecino del camino",
+			"mapa": "badajoz",
+			"x": 28,
+			"y": 10
+		},
+		"obrero_puente": {
+			"nombre": "el obrero del puente",
+			"mapa": "badajoz",
+			"x": 2,
+			"y": 10
+		},
+		"vecino_rio": {
+			"nombre": "el vecino del río",
+			"mapa": "badajoz",
+			"x": 12,
+			"y": 11
+		},
+		"vecina_lince": {
+			"nombre": "la vecina de la plaza",
+			"mapa": "badajoz",
+			"x": 17,
+			"y": 15
+		},
+		"vecino_este": {
+			"nombre": "el vecino del camino del este",
+			"mapa": "badajoz",
+			"x": 27,
+			"y": 9
+		},
+		"mama": {
+			"nombre": "Mamá",
+			"mapa": "casa",
+			"x": 6,
+			"y": 4
+		},
+		"venado_viejo": {
+			"nombre": "el venado viejo",
+			"mapa": "claro",
+			"x": 7,
+			"y": 3
+		},
+		"botanica": {
+			"nombre": "la botánica",
+			"mapa": "jaral_1",
+			"x": 4,
+			"y": 7
+		},
+		"cazador": {
+			"nombre": "el cazador perdido",
+			"mapa": "jaral_2",
+			"x": 9,
+			"y": 3
+		},
+		"perro_canelo": {
+			"nombre": "Canelo, el perro",
+			"mapa": "jaral_perro",
+			"x": 8,
+			"y": 3
+		},
+		"profesora": {
+			"nombre": "la Profesora Encina",
+			"mapa": "laboratorio",
+			"x": 4,
+			"y": 2
+		},
+		"ayudante": {
+			"nombre": "el ayudante",
+			"mapa": "laboratorio",
+			"x": 9,
+			"y": 5
+		},
+		"tio_anselmo": {
+			"nombre": "el tío Anselmo",
+			"mapa": "merida",
+			"x": 15,
+			"y": 6
+		},
+		"nino_merida": {
+			"nombre": "el niño de Mérida",
+			"mapa": "merida",
+			"x": 8,
+			"y": 9
+		},
+		"vecina_merida": {
+			"nombre": "la vecina de Mérida",
+			"mapa": "merida",
+			"x": 20,
+			"y": 8
+		},
+		"guarda_coto": {
+			"nombre": "el guarda del coto",
+			"mapa": "siberia",
+			"x": 24,
+			"y": 10
+		},
+		"guarda_embalse": {
+			"nombre": "el guarda del embalse",
+			"mapa": "siberia",
+			"x": 20,
+			"y": 7
+		},
+		"cadena_jaral": {
+			"nombre": "la cadena del jaral",
+			"mapa": "siberia",
+			"x": 10,
+			"y": 21
+		},
+		"guarda_jaral": {
+			"nombre": "el guarda del jaral",
+			"mapa": "siberia",
+			"x": 11,
+			"y": 21
+		},
+		"tia_paca": {
+			"nombre": "la tía Paca",
+			"mapa": "tienda",
+			"x": 4,
+			"y": 3
+		},
+		"dra_blanco": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "vegas",
+			"x": 12,
+			"y": 6
+		},
+		"hortelano": {
+			"nombre": "el hortelano",
+			"mapa": "vegas",
+			"x": 7,
+			"y": 10
+		}
+	}
+}

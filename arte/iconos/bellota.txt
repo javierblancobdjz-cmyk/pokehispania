@@ -1,0 +1,11 @@
+// Bellota (icono del rótulo de zona)
+...kkkk...
+..kBBBBk..
+.kBbBbBBk.
+.kkkkkkkk.
+.kttttttk.
+.ktTttttk.
+.kttttttk.
+..kttttk..
+..kttttk..
+...kkkk...

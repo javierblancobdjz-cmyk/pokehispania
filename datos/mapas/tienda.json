@@ -1,0 +1,61 @@
+{
+	"nombre": "Espartería de la tía Paca",
+	"rotulo": "ESPARTERÍA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxx",
+		"xLLLLLLLLx",
+		"xssssssssx",
+		"xsMMsMMssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 13,
+			"ay": 16,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 13,
+			"ay": 16,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "tia_paca",
+			"nombre": "la tía Paca",
+			"guion": "tienda"
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Redes, sogas, alpargatas y serones de esparto. Huele a campo seco."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un cencerro viejo cuelga de un clavo. Tiene un cartelito: «No se vende. Era del abuelo»."
+			]
+		}
+	]
+}

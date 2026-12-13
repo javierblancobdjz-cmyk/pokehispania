@@ -1,0 +1,42 @@
+// Mapa «tienda». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Espartería de la tía Paca
+rotulo: ESPARTERÍA
+interior: si
+region: badajoz
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xLLLLLLLLx
+02 xssssssssx
+03 xsMMsMMssx
+04 xssssssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> badajoz 13,16 abajo
+5,7 -> badajoz 13,16 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,3
+tipo: npc
+sprite: personas/tia_paca
+id: tia_paca
+nombre: la tía Paca
+guion: tienda
+
+COSA 2,1
+tipo: invisible
+texto: Redes, sogas, alpargatas y serones de esparto. Huele a campo seco.
+
+COSA 7,1
+tipo: invisible
+texto: Un cencerro viejo cuelga de un clavo. Tiene un cartelito: «No se vende. Era del abuelo».

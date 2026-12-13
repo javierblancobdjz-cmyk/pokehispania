@@ -1,0 +1,74 @@
+{
+	"nombre": "El claro del venado",
+	"rotulo": "EL CLARO",
+	"interior": false,
+	"region": "siberia",
+	"al_entrar": {
+		"texto": [
+			"Se oye un cencerro.",
+			"Y no hay ninguna oveja."
+		],
+		"bandera": "oyo_cencerro"
+	},
+	"filas": [
+		"JJJJJJJJJJJJJJJ",
+		"JJJJ.......JJJJ",
+		"JJJ.........JJJ",
+		"JJ....f.f....JJ",
+		"JJ...........JJ",
+		"J.............J",
+		"J......f......J",
+		"J.............J",
+		"JJ...........JJ",
+		"JJJ....,....JJJ",
+		"JJJJJJ.,.JJJJJJ",
+		"JJJJJJJ,JJJJJJJ",
+		"JJJJJJJ,JJJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 7,
+			"y": 12,
+			"a": "siberia",
+			"ax": 10,
+			"ay": 21,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 7,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "alimanas/berreon",
+			"id": "venado_viejo",
+			"nombre": "el venado viejo",
+			"guion": "combate",
+			"especie": "berreon",
+			"nivel": 10,
+			"mote": "Venado viejo",
+			"si_no_bandera": "vencido_venado_viejo",
+			"aviso_red": "Es demasiado viejo y demasiado grande para una red. Y además lleva puesto algo que no es suyo.",
+			"texto": [
+				"Un ciervo viejo y enorme levanta la cabeza. De la punta de la cuerna le cuelga un cencerro.",
+				"¡El venado viejo se te viene encima!"
+			],
+			"texto_gana": [
+				"El venado viejo sacude la cabeza y el cencerro cae al suelo. Clonc.",
+				"Te mira un momento, muy digno, y se pierde entre las jaras.",
+				"Tienes el cencerro del manso."
+			],
+			"texto_despues": [
+				"..."
+			]
+		},
+		{
+			"x": 5,
+			"y": 9,
+			"tipo": "cartel",
+			"texto": [
+				"Alguien ha grabado en la madera: «Por aquí se sale. De nada. — Canelo»."
+			]
+		}
+	]
+}

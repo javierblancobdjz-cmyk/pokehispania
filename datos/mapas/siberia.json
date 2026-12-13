@@ -1,0 +1,147 @@
+{
+	"nombre": "La Siberia",
+	"rotulo": "LA SIBERIA",
+	"interior": false,
+	"region": "siberia",
+	"encuentros": {
+		"j": "siberia_jaras"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E",
+		"E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE",
+		"E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE",
+		"Ejjj.........~~~~~~~~~~.......E..jjjjjjE",
+		"EjjjjjE..........................jjjjj.E",
+		"Ejjjjj....E....jjjjjj....E.......jjj...E",
+		"E.jjj.........jjjjjjjj.................E",
+		"E.............jjjjjjjj.................E",
+		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		"E....jjjjj....E.....jjjjjjj............E",
+		"E...jjjjjjj.........jjjjjjjj....E......E",
+		"E...jjjjjjj....E....jjjjjjjj...........E",
+		"E....jjjjj...........jjjjjj.....jjjj...E",
+		"E.E.............E..............jjjjjj..E",
+		"E.......jjjj...................jjjjjj..E",
+		"E......jjjjjj......E....f.......jjjj...E",
+		"E......jjjjjj.............E............E",
+		"E..E....jjjj.....f.....................E",
+		"E..........................E...........E",
+		"EEEEEEEEEE,EEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 11,
+			"a": "merida",
+			"ax": 26,
+			"ay": 10,
+			"dir": "izquierda"
+		},
+		{
+			"x": 10,
+			"y": 22,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 10,
+			"tipo": "cartel",
+			"texto": [
+				"LA SIBERIA EXTREMEÑA. Tierra de embalses, jaras y encinas.",
+				"Coto vigilado: aquí las alimañas se capturan y se cuidan, no se abaten. Al sur, el jaral."
+			]
+		},
+		{
+			"x": 37,
+			"y": 10,
+			"tipo": "cartel",
+			"texto": [
+				"El camino sigue hacia Herrera del Duque.",
+				"(Próximamente.)"
+			]
+		},
+		{
+			"x": 12,
+			"y": 7,
+			"tipo": "cartel",
+			"texto": [
+				"Embalse de la Siberia. Hay quien llama a esta comarca la costa dulce de Extremadura."
+			]
+		},
+		{
+			"x": 24,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_coto",
+			"nombre": "el guarda del coto",
+			"guion": "combate",
+			"especie": "hozon",
+			"nivel": 5,
+			"perras": 30,
+			"texto": [
+				"Guarda del coto: Buenas. Entre las jaras hay ciervos, jabalíes y perdices.",
+				"¿Llevas alimañas? Pues a ver qué tal las tienes enseñadas. ¡Combate de inspección!"
+			],
+			"texto_gana": [
+				"Guarda del coto: Bien llevadas, sí señor. El reglamento dice que al que gana se le paga."
+			],
+			"texto_despues": [
+				"Guarda del coto: De noche sale el búho real. Y si ves una avutarda, no hagas ruido: quedan muy pocas."
+			]
+		},
+		{
+			"x": 20,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_embalse",
+			"nombre": "el guarda del embalse",
+			"guion": "combate",
+			"especie": "patirroja",
+			"nivel": 6,
+			"perras": 35,
+			"texto": [
+				"Guarda del embalse: ¡Alto! ¿Licencia de paseo? ¿No? Pues combate, que es lo que marca el protocolo."
+			],
+			"texto_gana": [
+				"Guarda del embalse: Conforme. Firmo aquí, sello allá y esto es tuyo."
+			],
+			"texto_despues": [
+				"Guarda del embalse: A este embalse lo llaman mar de dentro. Yo lo llamo «mi mesa de oficina»."
+			]
+		},
+		{
+			"x": 10,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"id": "cadena_jaral",
+			"nombre": "la cadena del jaral",
+			"si_no_bandera": "jaral_abierto",
+			"texto": [
+				"COTO DE LA SIBERIA. Jaral cerrado al paso.",
+				"Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa."
+			]
+		},
+		{
+			"x": 11,
+			"y": 21,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_jaral",
+			"nombre": "el guarda del jaral",
+			"texto": [
+				"Guarda del coto: ¿Al jaral? Tú mismo. Yo entré una vez de chico y salí con barba."
+			]
+		}
+	]
+}

@@ -1,0 +1,63 @@
+// Mapa «vegas». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Vegas del Guadiana
+rotulo: VEGAS DEL GUADIANA
+interior: no
+region: vegas
+pesca: badajoz_pesca
+hierba r: vegas_rio
+
+MAPA
+   0         1         2     
+   01234567890123456789012345
+00 EEEEEEEEEEEEEEEEEEEEEEEEEE
+01 E~~~~~~~~~~~~~~~~~~~~~~~~E
+02 E~~~~~~~~~~~~~~~~~~~~~~~~E
+03 Errrr..rrrrr....rrrr..rrrE
+04 E.rrr...rrr......rrr...r.E
+05 E........................E
+06 E........................E
+07 ,,,,,,,,,,,,,,,,,,,,,,,,,,
+08 E..hhhh..b..hhhhh...hhhh.E
+09 E..hhhh.....hhhhh...hhhh.E
+10 E........f...........f...E
+11 E..rrr.......rrrr........E
+12 E..rrr....E..rrrr....E...E
+13 EEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,7 -> badajoz 28,10 izquierda
+25,7 -> merida 1,10 derecha
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 12,6
+tipo: npc
+sprite: personas/dra
+id: dra_blanco
+nombre: la Dra. Blanco
+guion: arca
+texto: Dra. Blanco: Ciento doce garzas. O ciento trece. Una no se estaba quieta.
+
+COSA 14,6
+tipo: cartel
+texto: Puesto de campo de la Dra. Blanco. Aquí se cuentan garzas. No tocar las muestras.
+
+COSA 7,10
+tipo: npc
+sprite: personas/hortelano
+id: hortelano
+nombre: el hortelano
+texto: Este año los tomates han salido como puños. | Como puños pequeños, pero puños.
+
+COSA 3,6
+tipo: cartel
+texto: Vegas del Guadiana. Huertas a un lado, río al otro. Entre los carrizos hay de todo.
+
+COSA 22,6
+tipo: cartel
+texto: Mérida, todo recto. Ovejas, a discreción.

@@ -1,0 +1,111 @@
+{
+	"_leeme": "Qué alimañas saltan en cada zona. peso = cuánto sale respecto a las demás. solo_noche: solo entre hora_noche y hora_dia de config.json.",
+	"badajoz_rio": [
+		{
+			"id": "crotora",
+			"peso": 40,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "bueyerita",
+			"peso": 40,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "galapozo",
+			"peso": 20,
+			"nivel_min": 3,
+			"nivel_max": 5
+		}
+	],
+	"siberia_jaras": [
+		{
+			"id": "berreon",
+			"peso": 32,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "hozon",
+			"peso": 30,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "patirroja",
+			"peso": 30,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "granduque",
+			"peso": 25,
+			"nivel_min": 3,
+			"nivel_max": 5,
+			"solo_noche": true
+		},
+		{
+			"id": "barbona",
+			"peso": 3,
+			"nivel_min": 4,
+			"nivel_max": 6
+		}
+	],
+	"badajoz_pesca": [
+		{
+			"id": "galapozo",
+			"peso": 100,
+			"nivel_min": 3,
+			"nivel_max": 6
+		}
+	],
+	"vegas_rio": [
+		{
+			"id": "bueyerita",
+			"peso": 45,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "crotora",
+			"peso": 35,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "galapozo",
+			"peso": 20,
+			"nivel_min": 3,
+			"nivel_max": 4
+		}
+	],
+	"jaral": [
+		{
+			"id": "berreon",
+			"peso": 35,
+			"nivel_min": 5,
+			"nivel_max": 7
+		},
+		{
+			"id": "hozon",
+			"peso": 35,
+			"nivel_min": 5,
+			"nivel_max": 7
+		},
+		{
+			"id": "patirroja",
+			"peso": 25,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "granduque",
+			"peso": 20,
+			"nivel_min": 6,
+			"nivel_max": 8,
+			"solo_noche": true
+		}
+	]
+}

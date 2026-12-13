@@ -1,0 +1,37 @@
+# Pincelín · Lince ibérico (cachorro)
+# Dibujo: dibujos/pincelin.png (se pinta en arte/alimanas/pincelin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: pincelin
+nombre: Pincelín
+nombre_comun: Lince ibérico (cachorro)
+nombre_latin: Lynx pardinus
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: pardillama
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 16
+
+vida: 44
+ataque: 50
+defensa: 40
+velocidad: 56
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:5 | mirada_ambar:14 | mordisco:22 | salto_candela:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Monte mediterráneo con matorral denso y claros con conejo
+comportamiento: Nace en primavera en una madriguera entre rocas o en un tronco hueco; juega a pelearse con sus hermanos
+dato: En 2025 se censaron 2.663 linces en España y Portugal, 302 de ellos en Extremadura
+fuente: Censo 2025 (MITECO): contrastado. Resto: sin contrastar

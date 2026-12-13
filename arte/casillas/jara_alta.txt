@@ -1,0 +1,17 @@
+// Jara alta: pared del laberinto, no se puede pasar
+DDDDDDduDDDduGDD
+ddGDDdDdDddDddDD
+GDDDdDDDDGudddGD
+dDGGDuGuDdDdDDdD
+uDdddDdDDDGGDDdD
+DDdDdGDDGDDGGddd
+DDddDDuGDDuudDdu
+DdDDDDdudDGuDDDu
+uDuGuduDDDuGdGDD
+uDDDDDuDGuDDGDDD
+dDGDuDDDGDDDGDDD
+DDDDdDDuDDDdDDDu
+DDDDdduDdDDduGdd
+GddduuDDGDduGudD
+udDdDGDDDuDDudDD
+DDDGDddDDdDDuuGG

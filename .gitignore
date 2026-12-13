@@ -1,0 +1,16 @@
+# Godot
+.godot/
+.import/
+*.tmp
+.DS_Store
+__pycache__/
+# exportaciones (la web compilada vive en la rama main, no aquí)
+exportado/
+build/
+export/
+*.pck
+*.wasm
+# credenciales
+export_credentials.cfg
+.env
+.env.*

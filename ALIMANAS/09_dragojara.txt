@@ -1,0 +1,37 @@
+# Dragojara · Lagarto ocelado (adulto)
+# Dibujo: dibujos/dragojara.png (se pinta en arte/alimanas/dragojara.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: dragojara
+nombre: Dragojara
+nombre_comun: Lagarto ocelado (adulto)
+nombre_latin: Timon lepidus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 80
+ataque: 82
+defensa: 84
+velocidad: 70
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | hojarasca:5 | latigo_jara:14 | mordisco:22 | sol_dehesa:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Dehesas, jarales y muros de piedra soleados
+comportamiento: Territorial; ante el peligro abre la boca y bufa antes de huir a su refugio
+dato: Es el lagarto más grande de la península ibérica
+fuente: Sin contrastar

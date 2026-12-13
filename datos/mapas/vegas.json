@@ -1,0 +1,94 @@
+{
+	"nombre": "Vegas del Guadiana",
+	"rotulo": "VEGAS DEL GUADIANA",
+	"interior": false,
+	"region": "vegas",
+	"pesca": "badajoz_pesca",
+	"encuentros": {
+		"r": "vegas_rio"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"Errrr..rrrrr....rrrr..rrrE",
+		"E.rrr...rrr......rrr...r.E",
+		"E........................E",
+		"E........................E",
+		",,,,,,,,,,,,,,,,,,,,,,,,,,",
+		"E..hhhh..b..hhhhh...hhhh.E",
+		"E..hhhh.....hhhhh...hhhh.E",
+		"E........f...........f...E",
+		"E..rrr.......rrrr........E",
+		"E..rrr....E..rrrr....E...E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 28,
+			"ay": 10,
+			"dir": "izquierda"
+		},
+		{
+			"x": 25,
+			"y": 7,
+			"a": "merida",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 12,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco",
+			"nombre": "la Dra. Blanco",
+			"guion": "arca",
+			"texto": [
+				"Dra. Blanco: Ciento doce garzas. O ciento trece. Una no se estaba quieta."
+			]
+		},
+		{
+			"x": 14,
+			"y": 6,
+			"tipo": "cartel",
+			"texto": [
+				"Puesto de campo de la Dra. Blanco. Aquí se cuentan garzas. No tocar las muestras."
+			]
+		},
+		{
+			"x": 7,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "hortelano",
+			"nombre": "el hortelano",
+			"texto": [
+				"Este año los tomates han salido como puños.",
+				"Como puños pequeños, pero puños."
+			]
+		},
+		{
+			"x": 3,
+			"y": 6,
+			"tipo": "cartel",
+			"texto": [
+				"Vegas del Guadiana. Huertas a un lado, río al otro. Entre los carrizos hay de todo."
+			]
+		},
+		{
+			"x": 22,
+			"y": 6,
+			"tipo": "cartel",
+			"texto": [
+				"Mérida, todo recto. Ovejas, a discreción."
+			]
+		}
+	]
+}

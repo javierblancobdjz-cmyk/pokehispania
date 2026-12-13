@@ -1,0 +1,42 @@
+// Paleta comun de Pokehispania. Un caracter = un color. El punto es transparente.
+// Todo el arte del juego son ficheros de texto pintados con estos caracteres (arte propio).
+. transparente
+k 14201b
+w f0f3e6
+g 7fb069
+G 5a9a52
+D 2f6b3a
+d 1f4a2c
+y f2e3a0
+Y e0a030
+o d9772b
+r b8432f
+R 7a2a22
+b 9a6a3c
+B 5e3d20
+t c9a26b
+T e6cfa3
+s eab592
+a a8b5b2
+A 6f7d7c
+e 3d4a4c
+c 8fc7e8
+C 3f8fc0
+n 2a5d8a
+p c98bb0
+P 8a5a9a
+m c0d8e0
+// Colores del aspecto nuevo (13-12-2026): hierba clara, copas, tejado, pared, arena, piedra clara, flor rosa
+h 74c365
+H 58ad4e
+V 8ad276
+v 52a94b
+u 2f7d3d
+j e8553c
+J bf3a2a
+i f58a68
+l f7efd9
+q ead29f
+Q d9bd85
+S d6dcde
+f f29bb0

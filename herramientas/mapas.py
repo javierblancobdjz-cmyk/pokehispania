@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Los mapas de Pokehispania, dibujados con letras en ficheros de texto (carpeta MAPAS/).
+
+  python3 herramientas/mapas.py comprobar   mira si los mapas de MAPAS/ están bien; no toca nada
+  python3 herramientas/mapas.py aplicar     los comprueba y, si están todos bien, los pasa al juego (datos/mapas/*.json)
+  python3 herramientas/mapas.py sacar       al revés: escribe MAPAS/*.txt a partir de lo que hay en el juego
+  python3 herramientas/mapas.py leyenda     enseña qué es cada letra
+
+Con --carpeta OTRA se usa otra carpeta en lugar de MAPAS/ (para pruebas), y con --destino OTRA se escribe ahí el resultado.
+Si un mapa tiene un fallo no se aplica ninguno y se dice cuál y en qué casilla.
+Las casillas se cuentan desde 0: columna (de izquierda a derecha), fila (de arriba abajo).
+Solo biblioteca estándar.
+"""
+import csv, glob, json, os, re, subprocess, sys
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARPETA = os.path.join(RAIZ, 'MAPAS')
+DESTINO = os.path.join(RAIZ, 'datos', 'mapas')
+DESTINO_JUEGO = DESTINO
+LISTAS = ['texto', 'texto_gana', 'texto_despues']        # campos de varias pantallas, separadas con |
+NUMEROS = ['nivel', 'perras']
+DIRS = ['arriba', 'abajo', 'izquierda', 'derecha']
+CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca']
+PUERTAS = 'P'                                             # letras que son puerta: tienen que llevar a algún sitio
+
+def cargar_json(rel):
+    with open(os.path.join(RAIZ, rel), encoding='utf-8') as f:
+        return json.load(f)
+
+def casillas():
+    c = cargar_json('datos/casillas.json'); c.pop('_leeme', None); return c
+
+# ------------------------------------------------------------------ texto -> mapa
+
+def leer_txt(ruta):
+    """Devuelve (mapa, errores). Los errores llevan el número de línea del fichero."""
+    m = {'salidas': [], 'objetos': []}
+    filas, errores, encuentros, al_entrar = [], [], {}, {}
+    modo, cosa = '', None
+    nombre = os.path.basename(ruta)
+    def e(n, t): errores.append('%s, línea %d: %s' % (nombre, n, t))
+    for n, cruda in enumerate(open(ruta, encoding='utf-8-sig').read().split('\n'), 1):
+        l = cruda.rstrip()
+        if modo == 'MAPA':
+            if l.strip() == 'FIN':
+                modo = ''
+            elif l.strip() == '' or re.match(r'^\s+[\d\s]*$', l):
+                pass                                      # regla de columnas o línea en blanco
+            else:
+                filas.append((n, re.sub(r'^\d+ ', '', l)))
+            continue
+        if not l.strip() or l.lstrip().startswith('//'):
+            continue
+        s = l.strip()
+        if s == 'MAPA': modo = 'MAPA'; cosa = None; continue
+        if s == 'SALIDAS': modo = 'SALIDAS'; cosa = None; continue
+        if s == 'COSAS': modo = 'COSAS'; cosa = None; continue
+        if modo == 'SALIDAS':
+            r = re.match(r'^(\d+)\s*,\s*(\d+)\s*->\s*([a-z0-9_]+)\s+(\d+)\s*,\s*(\d+)(?:\s+(\S+))?$', s)
+            if not r:
+                e(n, 'no entiendo esta salida. Se escribe así: «columna,fila -> mapa columna,fila dirección», por ejemplo «0,7 -> badajoz 28,10 izquierda»')
+                continue
+            sal = {'x': int(r.group(1)), 'y': int(r.group(2)), 'a': r.group(3), 'ax': int(r.group(4)), 'ay': int(r.group(5))}
+            if r.group(6):
+                if r.group(6) not in DIRS:
+                    e(n, 'la dirección «%s» no existe (hay: %s)' % (r.group(6), ', '.join(DIRS)))
+                sal['dir'] = r.group(6)
+            sal['_linea'] = n
+            m['salidas'].append(sal)
+            continue
+        if modo == 'COSAS':
+            r = re.match(r'^(?:COSA|PERSONA|CARTEL)?\s*(\d+)\s*,\s*(\d+)$', s) if not (':' in s and not re.match(r'^(COSA|PERSONA|CARTEL)\b', s)) else None
+            if r:
+                cosa = {'x': int(r.group(1)), 'y': int(r.group(2)), '_linea': n}
+                m['objetos'].append(cosa)
+                continue
+            if ':' not in s:
+                e(n, 'no entiendo esta línea. Cada cosa empieza con «COSA columna,fila» y sigue con líneas «clave: valor»')
+                continue
+            if cosa is None:
+                e(n, 'falta la línea «COSA columna,fila» antes de esto')
+                continue
+            c, v = s.split(':', 1); c = c.strip(); v = v.strip()
+            if c in LISTAS:
+                cosa[c] = [p.strip() for p in v.split('|')]
+            elif c in NUMEROS:
+                if not re.match(r'^-?\d+$', v):
+                    e(n, '«%s» tiene que ser un número entero (pone «%s»)' % (c, v))
+                else:
+                    cosa[c] = int(v)
+            else:
+                cosa[c] = v
+            continue
+        # cabecera
+        if ':' not in s:
+            e(n, 'no entiendo esta línea (¿falta la palabra MAPA, SALIDAS o COSAS antes?)')
+            continue
+        c, v = s.split(':', 1); c = c.strip(); v = v.strip()
+        if c == 'interior':
+            if v not in ('si', 'sí', 'no'):
+                e(n, '«interior» tiene que ser si o no')
+            m['interior'] = v in ('si', 'sí')
+        elif c.startswith('hierba '):
+            letra = c[7:].strip()
+            if len(letra) != 1:
+                e(n, '«hierba» lleva una sola letra: «hierba j: zona»')
+            encuentros[letra] = v
+        elif c == 'al_entrar':
+            al_entrar['texto'] = [p.strip() for p in v.split('|')]
+        elif c == 'al_entrar_bandera':
+            al_entrar['bandera'] = v
+        elif c in CABECERA:
+            m[c] = v
+        else:
+            e(n, 'no conozco «%s» (arriba del mapa valen: %s, hierba <letra>, al_entrar, al_entrar_bandera)' % (c, ', '.join(CABECERA)))
+    if modo == 'MAPA':
+        errores.append('%s: el dibujo no acaba con una línea «FIN»' % nombre)
+    if encuentros: m['encuentros'] = encuentros
+    if al_entrar: m['al_entrar'] = al_entrar
+    m['filas'] = [f for _, f in filas]
+    m['_lineas_filas'] = [n for n, _ in filas]
+    return m, errores
+
+def limpio(m):
+    """El mapa tal como va al juego, sin las marcas de línea, con las claves en orden fijo."""
+    r = {}
+    for k in ['nombre', 'rotulo', 'interior', 'region', 'pesca', 'encuentros', 'al_entrar']:
+        if k in m: r[k] = m[k]
+    r['filas'] = m['filas']
+    r['salidas'] = [{k: v for k, v in s.items() if not k.startswith('_')} for s in m['salidas']]
+    r['objetos'] = [{k: v for k, v in o.items() if not k.startswith('_')} for o in m['objetos']]
+    return r
+
+# ------------------------------------------------------------------ mapa -> texto
+
+def escribir_txt(idm, m, ruta, cas):
+    filas = m['filas']
+    ancho = max(len(f) for f in filas) if filas else 0
+    l = ['// Mapa «%s». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).' % idm,
+         '// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.', '']
+    for k in ['nombre', 'rotulo']:
+        l.append('%s: %s' % (k, m.get(k, '')))
+    l.append('interior: %s' % ('si' if m.get('interior') else 'no'))
+    for k in ['region', 'pesca']:
+        if k in m: l.append('%s: %s' % (k, m[k]))
+    for letra, zona in m.get('encuentros', {}).items():
+        l.append('hierba %s: %s' % (letra, zona))
+    if 'al_entrar' in m:
+        l.append('al_entrar: %s' % ' | '.join(m['al_entrar'].get('texto', [])))
+        if m['al_entrar'].get('bandera'):
+            l.append('al_entrar_bandera: %s' % m['al_entrar']['bandera'])
+    l += ['', 'MAPA']
+    if ancho > 10:
+        l.append('   ' + ''.join(str(x // 10) if x % 10 == 0 else ' ' for x in range(ancho)))
+    l.append('   ' + ''.join(str(x % 10) for x in range(ancho)))
+    for y, f in enumerate(filas):
+        l.append('%02d %s' % (y, f))
+    l += ['FIN', '', 'SALIDAS', '// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)']
+    for s in m.get('salidas', []):
+        l.append('%d,%d -> %s %d,%d%s' % (s['x'], s['y'], s['a'], s['ax'], s['ay'], (' ' + s['dir']) if 'dir' in s else ''))
+    l += ['', 'COSAS', '// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.']
+    for o in m.get('objetos', []):
+        l.append('')
+        l.append('COSA %d,%d' % (o['x'], o['y']))
+        for k, v in o.items():
+            if k in ('x', 'y'): continue
+            l.append('%s: %s' % (k, ' | '.join(v) if isinstance(v, list) else v))
+    open(ruta, 'w', encoding='utf-8').write('\n'.join(l) + '\n')
+
+# ------------------------------------------------------------------ comprobaciones
+
+def comprobar(carpeta):
+    cas = casillas()
+    solido = {k for k, v in cas.items() if v.get('solido')}
+    hierba = {k for k, v in cas.items() if v.get('encuentro')}
+    zonas = cargar_json('datos/encuentros.json'); zonas.pop('_leeme', None)
+    pesca = cargar_json('datos/pesca.json') if os.path.exists(os.path.join(RAIZ, 'datos', 'pesca.json')) else None
+    with open(os.path.join(RAIZ, 'datos', 'alimanas.csv'), encoding='utf-8-sig', newline='') as f:
+        especies = {r['id'] for r in csv.DictReader(f)}
+    try:
+        regiones = set(cargar_json('datos/region.json').get('sitios', {}))
+    except Exception:
+        regiones = set()
+    inicial = str(cargar_json('datos/config.json').get('mapa_inicial', 'casa'))
+    mapas, errores, avisos = {}, [], []
+    for ruta in sorted(glob.glob(os.path.join(carpeta, '*.txt'))):
+        idm = os.path.basename(ruta)[:-4]
+        if not re.match(r'^[a-z0-9_]+$', idm):
+            errores.append('%s: el nombre del fichero tiene que ir en minúsculas, sin tildes ni espacios (por ejemplo «valle_jerte.txt»)' % os.path.basename(ruta))
+            continue
+        m, errs = leer_txt(ruta)
+        errores += errs
+        mapas[idm] = m
+    if not mapas:
+        return {}, ['No hay ningún mapa (.txt) en %s' % carpeta], []
+
+    def pisable(m, x, y):
+        f = m['filas']
+        return 0 <= y < len(f) and 0 <= x < len(f[y]) and f[y][x] not in solido and f[y][x] in cas
+
+    for idm, m in mapas.items():
+        F = idm + '.txt'
+        filas = m['filas']
+        if not m.get('nombre'):
+            errores.append('%s: falta «nombre:»' % F)
+        if not filas:
+            errores.append('%s: no tiene dibujo (entre MAPA y FIN)' % F)
+            continue
+        ancho = len(filas[0])
+        for y, f in enumerate(filas):
+            if len(f) != ancho:
+                errores.append('%s, línea %d: la fila %d tiene %d casillas y la primera tiene %d. Todas tienen que medir lo mismo' % (F, m['_lineas_filas'][y], y, len(f), ancho))
+            for x, c in enumerate(f):
+                if c not in cas:
+                    errores.append('%s, línea %d: en la casilla %d,%d hay una «%s», que no es ninguna letra de la leyenda' % (F, m['_lineas_filas'][y], x, y, c))
+        if m.get('region') and regiones and m['region'] not in regiones:
+            errores.append('%s: la región «%s» no está en el mapa de la región (hay: %s)' % (F, m['region'], ', '.join(sorted(regiones))))
+        # hierba y pesca
+        for letra, zona in m.get('encuentros', {}).items():
+            if zona not in zonas:
+                errores.append('%s: la zona de alimañas «%s» no existe (hay: %s)' % (F, zona, ', '.join(sorted(zonas))))
+                continue
+            for a in zonas[zona]:
+                if a.get('id') not in especies:
+                    errores.append('%s: en la zona «%s» sale «%s», que no es ninguna alimaña' % (F, zona, a.get('id')))
+        usadas = {c for f in filas for c in f}
+        for letra in sorted(usadas & hierba):
+            if letra not in m.get('encuentros', {}):
+                errores.append('%s: hay hierba alta «%s» pero no dice qué alimañas salen. Falta arriba una línea «hierba %s: zona» (zonas: %s)' % (F, letra, letra, ', '.join(sorted(zonas))))
+        if m.get('pesca') and pesca is not None and m['pesca'] not in pesca:
+            errores.append('%s: la zona de pesca «%s» no existe' % (F, m['pesca']))
+        # salidas
+        en_salida = set()
+        for s in m['salidas']:
+            L = '%s, línea %d' % (F, s['_linea'])
+            en_salida.add((s['x'], s['y']))
+            if not (0 <= s['y'] < len(filas) and 0 <= s['x'] < ancho):
+                errores.append('%s: la salida está en %d,%d, fuera del dibujo (mide %d por %d)' % (L, s['x'], s['y'], ancho, len(filas)))
+            elif not pisable(m, s['x'], s['y']):
+                errores.append('%s: la salida de %d,%d está sobre una casilla que no se puede pisar («%s»)' % (L, s['x'], s['y'], filas[s['y']][s['x']]))
+            d = mapas.get(s['a'])
+            if d is None:
+                errores.append('%s: la salida de %d,%d lleva al mapa «%s», que no existe (hay: %s)' % (L, s['x'], s['y'], s['a'], ', '.join(sorted(mapas))))
+            elif d['filas'] and not pisable(d, s['ax'], s['ay']):
+                errores.append('%s: la salida de %d,%d deja al jugador en %s %d,%d, que no se puede pisar o está fuera' % (L, s['x'], s['y'], s['a'], s['ax'], s['ay']))
+            elif d['filas'] and any(t['x'] == s['ax'] and t['y'] == s['ay'] for t in d['salidas']):
+                errores.append('%s: la salida de %d,%d deja al jugador en %s %d,%d, justo encima de otra salida. Ponlo una casilla más adentro' % (L, s['x'], s['y'], s['a'], s['ax'], s['ay']))
+        for y, f in enumerate(filas):
+            for x, c in enumerate(f):
+                if c in PUERTAS and (x, y) not in en_salida:
+                    errores.append('%s: la puerta de la casilla %d,%d no lleva a ningún sitio. Falta en SALIDAS una línea «%d,%d -> mapa columna,fila dirección»' % (F, x, y, x, y))
+        # cosas
+        fijas = set()
+        for o in m['objetos']:
+            L = '%s, línea %d' % (F, o['_linea'])
+            if not (0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho):
+                errores.append('%s: la cosa de %d,%d está fuera del dibujo' % (L, o['x'], o['y']))
+                continue
+            if not o.get('tipo'):
+                errores.append('%s: a la cosa de %d,%d le falta «tipo:» (npc, cartel…)' % (L, o['x'], o['y']))
+            if o.get('sprite') and not os.path.exists(os.path.join(RAIZ, 'arte', o['sprite'] + '.txt')):
+                errores.append('%s: el dibujo «%s» no existe en arte/' % (L, o['sprite']))
+            if o.get('guion') == 'combate' and o.get('especie') not in especies:
+                errores.append('%s: el combate de %d,%d es contra «%s», que no es ninguna alimaña' % (L, o['x'], o['y'], o.get('especie')))
+            if (o['x'], o['y']) in en_salida:
+                errores.append('%s: la cosa de %d,%d está encima de una salida' % (L, o['x'], o['y']))
+            if not o.get('si_no_bandera') and not o.get('si_bandera'):
+                fijas.add((o['x'], o['y']))
+        # zonas sin salida: desde las salidas, andando, se tiene que llegar a todo
+        if not m['salidas']:
+            errores.append('%s: el mapa no tiene ninguna salida: quien entre no puede volver' % F)
+            continue
+        alcanzado, cola = set(), [(s['x'], s['y']) for s in m['salidas'] if pisable(m, s['x'], s['y'])]
+        if cola:
+            cola = cola[:1]
+        alcanzado.update(cola)
+        while cola:
+            x, y = cola.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                p = (x + dx, y + dy)
+                if p not in alcanzado and pisable(m, *p) and p not in fijas:
+                    alcanzado.add(p); cola.append(p)
+        for s in m['salidas']:
+            if pisable(m, s['x'], s['y']) and (s['x'], s['y']) not in alcanzado:
+                errores.append('%s, línea %d: no se puede ir andando de la salida de %d,%d a las demás salidas: queda una zona sin salida' % (F, s['_linea'], s['x'], s['y']))
+        for o in m['objetos']:
+            if 0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho:
+                if not any((o['x'] + dx, o['y'] + dy) in alcanzado for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (o['x'], o['y']) not in alcanzado:
+                    errores.append('%s, línea %d: no se puede llegar andando hasta la cosa de %d,%d (%s)' % (F, o['_linea'], o['x'], o['y'], o.get('nombre', o.get('tipo', ''))))
+        sueltas = [(x, y) for y, f in enumerate(filas) for x, c in enumerate(f) if pisable(m, x, y) and (x, y) not in alcanzado and (x, y) not in fijas]
+        con_hierba = [p for p in sueltas if filas[p[1]][p[0]] in hierba]
+        if con_hierba:
+            errores.append('%s: hay hierba alta a la que no se puede llegar andando (por ejemplo la casilla %d,%d)' % (F, con_hierba[0][0], con_hierba[0][1]))
+        elif sueltas:
+            avisos.append('%s: hay %d casillas pisables a las que no se llega andando (por ejemplo %d,%d). Si es adorno, no pasa nada' % (F, len(sueltas), sueltas[0][0], sueltas[0][1]))
+    # mapas a los que no se llega desde el principio
+    if inicial in mapas:
+        vistos, cola = {inicial}, [inicial]
+        while cola:
+            for s in mapas[cola.pop()]['salidas']:
+                if s['a'] in mapas and s['a'] not in vistos:
+                    vistos.add(s['a']); cola.append(s['a'])
+        for idm in sorted(set(mapas) - vistos):
+            errores.append('%s.txt: a este mapa no se llega desde ningún otro. Falta una salida hacia él en el mapa de al lado' % idm)
+    else:
+        errores.append('Falta el mapa inicial «%s.txt»' % inicial)
+    return mapas, errores, avisos
+
+def aplicar(carpeta, destino, escribir):
+    mapas, errores, avisos = comprobar(carpeta)
+    if errores:
+        print('NO SE APLICA NADA. Hay %d cosas que arreglar:' % len(errores))
+        for e in errores:
+            print('  - ' + e)
+        return 1
+    for a in avisos:
+        print('  aviso: ' + a)
+    if not escribir:
+        print('%d mapas bien. No se ha tocado nada.' % len(mapas))
+        return 0
+    os.makedirs(destino, exist_ok=True)
+    for idm, m in mapas.items():
+        with open(os.path.join(destino, idm + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(limpio(m), f, ensure_ascii=False, indent='\t'); f.write('\n')
+    sobran = [os.path.basename(j)[:-5] for j in glob.glob(os.path.join(destino, '*.json')) if os.path.basename(j)[:-5] not in mapas]
+    for s in sobran:
+        print('  aviso: en el juego hay un mapa «%s» que ya no está en MAPAS/. No se borra solo; si sobra, pide que se quite' % s)
+    print('%d mapas bien: aplicados a %s' % (len(mapas), os.path.relpath(destino, RAIZ)))
+    if destino == DESTINO_JUEGO:
+        # Las personas de las misiones salen de los mapas: se rehace la lista.
+        r = subprocess.run([sys.executable, os.path.join(RAIZ, 'herramientas', 'misiones.py'), 'aplicar'], capture_output=True, text=True)
+        print(r.stdout.strip())
+        if r.returncode != 0:
+            print('OJO: los mapas se han aplicado, pero ahora hay misiones que no cuadran con ellos (arriba dice cuáles).')
+            return 1
+        print('Para que llegue al móvil: bash herramientas/publicar_web.sh')
+    return 0
+
+def sacar(carpeta, destino):
+    cas = casillas()
+    os.makedirs(carpeta, exist_ok=True)
+    n = 0
+    for j in sorted(glob.glob(os.path.join(destino, '*.json'))):
+        idm = os.path.basename(j)[:-5]
+        with open(j, encoding='utf-8') as f:
+            m = json.load(f)
+        escribir_txt(idm, m, os.path.join(carpeta, idm + '.txt'), cas)
+        n += 1
+    print('%d mapas escritos en %s' % (n, carpeta))
+    return 0
+
+def leyenda():
+    c = cargar_json('datos/casillas.json')
+    for k, v in c.items():
+        if k == '_leeme': continue
+        notas = [x for x, si in (('no se pisa', v.get('solido')), ('hierba alta: saltan alimañas', v.get('encuentro')), ('agua: se pesca', v.get('agua'))) if si]
+        print('  %s   %-28s %s' % (k, v.get('nombre', v.get('sprite', '').split('/')[-1]), ', '.join(notas)))
+    return 0
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    for op in ('--carpeta', '--destino'):
+        if op in args:
+            i = args.index(op); val = os.path.abspath(args[i + 1]); del args[i:i + 2]
+            if op == '--carpeta': CARPETA = val
+            else: DESTINO = val
+    orden = args[0] if args else ''
+    if orden == 'comprobar': sys.exit(aplicar(CARPETA, DESTINO, False))
+    elif orden == 'aplicar': sys.exit(aplicar(CARPETA, DESTINO, True))
+    elif orden == 'sacar': sys.exit(sacar(CARPETA, DESTINO))
+    elif orden == 'leyenda': sys.exit(leyenda())
+    print(__doc__); sys.exit(2)

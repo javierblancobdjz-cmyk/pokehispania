@@ -1,0 +1,69 @@
+{
+	"nombre": "El jaral",
+	"rotulo": "",
+	"interior": false,
+	"region": "siberia",
+	"encuentros": {
+		"j": "jaral"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJO,OJJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,...JJJ",
+		"JO....,...jOJ",
+		",,,,,,,,,,,,,",
+		"JO..j.,....OJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/perro",
+			"id": "perro_canelo",
+			"nombre": "Canelo, el perro",
+			"texto": [
+				"Canelo mueve el rabo. Guau."
+			]
+		}
+	]
+}

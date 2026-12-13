@@ -1,0 +1,53 @@
+// Mapa «claro». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: El claro del venado
+rotulo: EL CLARO
+interior: no
+region: siberia
+al_entrar: Se oye un cencerro. | Y no hay ninguna oveja.
+al_entrar_bandera: oyo_cencerro
+
+MAPA
+   0         1    
+   012345678901234
+00 JJJJJJJJJJJJJJJ
+01 JJJJ.......JJJJ
+02 JJJ.........JJJ
+03 JJ....f.f....JJ
+04 JJ...........JJ
+05 J.............J
+06 J......f......J
+07 J.............J
+08 JJ...........JJ
+09 JJJ....,....JJJ
+10 JJJJJJ.,.JJJJJJ
+11 JJJJJJJ,JJJJJJJ
+12 JJJJJJJ,JJJJJJJ
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+7,12 -> siberia 10,21 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 7,3
+tipo: cosa
+sprite: alimanas/berreon
+id: venado_viejo
+nombre: el venado viejo
+guion: combate
+especie: berreon
+nivel: 10
+mote: Venado viejo
+si_no_bandera: vencido_venado_viejo
+aviso_red: Es demasiado viejo y demasiado grande para una red. Y además lleva puesto algo que no es suyo.
+texto: Un ciervo viejo y enorme levanta la cabeza. De la punta de la cuerna le cuelga un cencerro. | ¡El venado viejo se te viene encima!
+texto_gana: El venado viejo sacude la cabeza y el cencerro cae al suelo. Clonc. | Te mira un momento, muy digno, y se pierde entre las jaras. | Tienes el cencerro del manso.
+texto_despues: ...
+
+COSA 5,9
+tipo: cartel
+texto: Alguien ha grabado en la madera: «Por aquí se sale. De nada. — Canelo».

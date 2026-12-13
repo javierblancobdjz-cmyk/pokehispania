@@ -1,0 +1,252 @@
+extends Node
+## La partida en curso y su guardado en disco.
+
+const Alimana = preload("res://codigo/alimana.gd")
+
+var rng := RandomNumberGenerator.new()
+var datos := {}
+var ruta_guardado := "user://partida.json"
+var args := {}
+
+func _ready() -> void:
+	rng.randomize()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--") and a.contains("="):
+			var p := a.substr(2).split("=", true, 1)
+			args[p[0]] = p[1]
+	if args.has("guardado"):
+		ruta_guardado = args["guardado"]
+	if args.has("semilla"):
+		rng.seed = int(args["semilla"])
+	nueva()
+
+func nueva() -> void:
+	datos = {
+		"version": 1,
+		"nombre": "Viajero",
+		"mapa": str(Datos.cfg("mapa_inicial", "casa")),
+		"x": int(Datos.cfg("x_inicial", 4)),
+		"y": int(Datos.cfg("y_inicial", 4)),
+		"dir": "abajo",
+		"equipo": [],
+		"caja": [],
+		"cuaderno": {},
+		"banderas": {},
+		"misiones": {},
+		"visitados": {},
+		"objetos": {"red": 0, "unguento": 0},
+		"atajo": "",
+		"corriendo": false,
+		"pasos": 0,
+	}
+
+func hay_partida() -> bool:
+	return FileAccess.file_exists(ruta_guardado)
+
+func guardar() -> bool:
+	var f := FileAccess.open(ruta_guardado, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(datos, "\t"))
+	f.close()
+	Nube.guardar_de_fondo()
+	return true
+
+func cargar() -> bool:
+	var f := FileAccess.open(ruta_guardado, FileAccess.READ)
+	if f == null:
+		return false
+	return aplicar(JSON.parse_string(f.get_as_text()))
+
+## Guarda sin que nadie lo pida (al cambiar de zona y tras cada combate), si config.json lo permite.
+func guardar_solo() -> void:
+	if bool(Datos.cfg("guardado_automatico", true)) and not datos["equipo"].is_empty():
+		guardar()
+
+## La partida entera en un texto para copiarla a otro móvil o guardarla de reserva.
+func a_codigo() -> String:
+	var copia: Dictionary = datos.duplicate(true)
+	copia.erase("nube")
+	var bytes := JSON.stringify(copia).to_utf8_buffer()
+	return "PKH1:%d:%s" % [bytes.size(), Marshalls.raw_to_base64(bytes.compress(FileAccess.COMPRESSION_GZIP))]
+
+## Carga la partida de un texto sacado con a_codigo(). Devuelve false si el texto no vale; no toca nada en ese caso.
+func de_codigo(texto: String) -> bool:
+	var limpio := texto.strip_edges().replace("\n", "").replace(" ", "")
+	var partes := limpio.split(":")
+	if partes.size() != 3 or partes[0] != "PKH1" or not partes[1].is_valid_int():
+		return false
+	var tam := int(partes[1])
+	if tam <= 0 or tam > 2000000:
+		return false
+	if partes[2].length() % 4 != 0:
+		return false
+	for letra in partes[2]:
+		if not (letra in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="):
+			return false
+	var bytes := Marshalls.base64_to_raw(partes[2])
+	if bytes.is_empty():
+		return false
+	var plano := bytes.decompress(tam, FileAccess.COMPRESSION_GZIP)
+	if plano.size() != tam:
+		return false
+	var d = JSON.parse_string(plano.get_string_from_utf8())
+	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("equipo")) != TYPE_ARRAY or d["equipo"].is_empty():
+		return false
+	return aplicar(d)
+
+## Pone en marcha una partida leída de fichero o de código, saneando lo que traiga.
+func aplicar(d: Variant) -> bool:
+	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("equipo")) != TYPE_ARRAY:
+		return false
+	nueva()
+	for k in ["nombre", "mapa", "dir", "ultima_sala"]:
+		if typeof(d.get(k)) == TYPE_STRING:
+			datos[k] = d[k]
+	for k in ["x", "y", "pasos"]:
+		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
+			datos[k] = int(d[k])
+	for k in ["cuaderno", "banderas"]:
+		if typeof(d.get(k)) == TYPE_DICTIONARY:
+			datos[k] = d[k]
+	if typeof(d.get("misiones")) == TYPE_DICTIONARY:
+		for k in d["misiones"]:
+			if d["misiones"][k] in ["activa", "vuelta", "hecha"]:
+				datos["misiones"][str(k)] = d["misiones"][k]
+	elif bandera("inicial_elegido"):
+		datos["banderas"]["cuaderno"] = true  # partidas de antes de las misiones: ya llevaban Cuaderno
+	if typeof(d.get("visitados")) == TYPE_DICTIONARY:
+		for k in d["visitados"]:
+			datos["visitados"][str(k)] = true
+	if typeof(d.get("objetos")) == TYPE_DICTIONARY:
+		for k in d["objetos"]:
+			if typeof(d["objetos"][k]) in [TYPE_FLOAT, TYPE_INT]:
+				datos["objetos"][k] = max(0, int(d["objetos"][k]))
+	for lista in ["equipo", "caja"]:
+		if typeof(d.get(lista)) != TYPE_ARRAY:
+			continue
+		for cruda in d[lista]:
+			var ind := sanear(cruda)
+			if not ind.is_empty():
+				datos[lista].append(ind)
+	if typeof(d.get("nube")) == TYPE_DICTIONARY and typeof(d["nube"].get("nombre")) == TYPE_STRING and typeof(d["nube"].get("pin")) == TYPE_STRING:
+		datos["nube"] = {"nombre": d["nube"]["nombre"], "pin": d["nube"]["pin"]}
+	if typeof(d.get("atajo")) == TYPE_STRING:
+		datos["atajo"] = d["atajo"]
+	datos["corriendo"] = bool(d.get("corriendo", false)) if typeof(d.get("corriendo")) == TYPE_BOOL else false
+	if bandera("inicial_elegido"):
+		dar_especiales()  # partidas guardadas antes de que existieran
+	while datos["equipo"].size() > 6:
+		datos["caja"].append(datos["equipo"].pop_back())
+	if not Datos.mapa(datos["mapa"]).has("filas"):
+		datos["mapa"] = str(Datos.cfg("mapa_inicial", "casa"))
+		datos["x"] = int(Datos.cfg("x_inicial", 4))
+		datos["y"] = int(Datos.cfg("y_inicial", 4))
+	return true
+
+## Deja una alimaña leída de un guardado o recibida de otro jugador en valores que el juego entiende. {} si no vale.
+func sanear(ind: Variant) -> Dictionary:
+	if typeof(ind) != TYPE_DICTIONARY or typeof(ind.get("especie")) != TYPE_STRING or not Datos.alimanas.has(ind["especie"]):
+		return {}
+	var num := func(clave: String, defecto: int) -> int:
+		return int(ind[clave]) if typeof(ind.get(clave)) in [TYPE_FLOAT, TYPE_INT] else defecto
+	var limpia := {"especie": ind["especie"], "mote": str(ind.get("mote", "")).substr(0, 12), "nivel": clampi(num.call("nivel", 1), 1, 100), "exp": 0, "vida": 0, "ataques": []}
+	limpia["exp"] = max(0, num.call("exp", 0))
+	if typeof(ind.get("ataques")) == TYPE_ARRAY:
+		for a in ind["ataques"]:
+			if typeof(a) == TYPE_STRING and Datos.ataques.has(a) and limpia["ataques"].size() < 4 and not limpia["ataques"].has(a):
+				limpia["ataques"].append(a)
+	if limpia["ataques"].is_empty():
+		limpia["ataques"] = Alimana.ataques_a_nivel(limpia["especie"], limpia["nivel"])
+	limpia["vida"] = clampi(num.call("vida", Alimana.vida_max(limpia)), 0, Alimana.vida_max(limpia))
+	return limpia
+
+## Aparta un guardado que no se puede leer, para que no lo pise el siguiente «Guardar». Devuelve el nombre de la copia.
+func apartar_guardado() -> String:
+	var destino := ruta_guardado + ".ilegible-" + Time.get_datetime_string_from_system().replace(":", "").replace("-", "")
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta_guardado), ProjectSettings.globalize_path(destino)) != OK:
+		return ""
+	return destino.get_file()
+
+func bandera(nombre: String) -> bool:
+	return bool(datos["banderas"].get(nombre, false))
+
+func poner_bandera(nombre: String) -> void:
+	datos["banderas"][nombre] = true
+	if nombre == "cuaderno":
+		# Al recibir el Cuaderno se apuntan las alimañas que ya se llevan.
+		for ind in datos["equipo"] + datos["caja"]:
+			datos["cuaderno"][ind["especie"]] = "capturada"
+
+## Sin Cuaderno de campo no se apunta nada.
+func tiene_cuaderno() -> bool:
+	return bandera("cuaderno")
+
+func marcar_vista(especie: String) -> void:
+	if tiene_cuaderno() and not datos["cuaderno"].has(especie):
+		datos["cuaderno"][especie] = "vista"
+
+func marcar_capturada(especie: String) -> void:
+	if tiene_cuaderno():
+		datos["cuaderno"][especie] = "capturada"
+
+## Añade una alimaña: al equipo si hay hueco (6), si no a la caja del laboratorio. Devuelve dónde ha ido.
+func aniadir(ind: Dictionary) -> String:
+	marcar_capturada(ind["especie"])
+	if datos["equipo"].size() < 6:
+		datos["equipo"].append(ind)
+		return "equipo"
+	datos["caja"].append(ind)
+	return "caja"
+
+func curar_equipo() -> void:
+	for ind in datos["equipo"]:
+		Alimana.curar(ind)
+
+func primera_en_pie() -> int:
+	for i in datos["equipo"].size():
+		if Alimana.en_pie(datos["equipo"][i]):
+			return i
+	return -1
+
+## Da los objetos especiales que falten (los entrega la profesora con la inicial). Devuelve los nombres de los nuevos.
+func dar_especiales() -> Array:
+	var nuevos: Array = []
+	for id in Datos.objetos:
+		if str(id).begins_with("_") or cuantos(id) > 0:
+			continue
+		datos["objetos"][id] = 1
+		nuevos.append(str(Datos.objetos[id].get("nombre", id)))
+	if str(datos.get("atajo", "")) == "" and not especiales().is_empty():
+		datos["atajo"] = especiales()[0]
+	return nuevos
+
+## Ids de los objetos especiales que se tienen y valen para el atajo rápido.
+func especiales() -> Array:
+	var r: Array = []
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "especial" and cuantos(id) > 0:
+			r.append(id)
+	return r
+
+## Cuánto multiplica el paso lo que se lleva puesto (zapatillas).
+func factor_paso() -> float:
+	if not bool(datos.get("corriendo", false)):
+		return 1.0
+	var f := 1.0
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado" and cuantos(id) > 0:
+			f = max(f, float(Datos.objetos[id].get("velocidad", 1.0)))
+	return f
+
+func tiene_calzado() -> bool:
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado" and cuantos(id) > 0:
+			return true
+	return false
+
+func cuantos(objeto: String) -> int:
+	return int(datos["objetos"].get(objeto, 0))
+
+func sumar(objeto: String, n: int) -> void:
+	datos["objetos"][objeto] = max(0, cuantos(objeto) + n)

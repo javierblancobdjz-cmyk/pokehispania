@@ -1,0 +1,69 @@
+{
+	"nombre": "El jaral",
+	"rotulo": "",
+	"interior": false,
+	"region": "siberia",
+	"encuentros": {
+		"j": "jaral"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJX,XJJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,...JJJ",
+		"JO....,...jOJ",
+		",,,,,,,,,,,,,",
+		"JO..j.,....OJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaral_3",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 9,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/cazador",
+			"id": "cazador",
+			"nombre": "el cazador perdido",
+			"texto": [
+				"Cazador: Canelo y yo vamos tirando. Él delante, claro."
+			]
+		}
+	]
+}

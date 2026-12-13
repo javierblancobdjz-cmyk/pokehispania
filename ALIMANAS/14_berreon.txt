@@ -1,0 +1,37 @@
+# Berreón · Ciervo ibérico
+# Dibujo: dibujos/berreon.png (se pinta en arte/alimanas/berreon.txt)
+# Sale en: siberia_jaras (niveles 2 a 4)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: berreon
+nombre: Berreón
+nombre_comun: Ciervo ibérico
+nombre_latin: Cervus elaphus hispanicus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 62
+ataque: 58
+defensa: 50
+velocidad: 60
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hojarasca:4 | cornada:12 | berrea:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Dehesas y sierras con monte y pastos
+comportamiento: En la berrea de otoño los machos braman y chocan las cuernas para ganarse a las hembras
+dato: Tira la cuerna cada año a finales del invierno y le vuelve a crecer
+fuente: Sin contrastar

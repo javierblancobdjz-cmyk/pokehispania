@@ -1,0 +1,22 @@
+{
+	"titulo": "Pokehispania",
+	"subtitulo": "Alimañas de Extremadura",
+	"criaturas": "alimañas",
+	"mapa_inicial": "casa",
+	"x_inicial": 4,
+	"y_inicial": 4,
+	"nivel_inicial": 5,
+	"redes_iniciales": 0,
+	"unguentos_iniciales": 3,
+	"prob_encuentro": 0.14,
+	"hora_noche": 20,
+	"hora_dia": 7,
+	"nivel_etapa_2": 16,
+	"nivel_etapa_3": 32,
+	"guardado_automatico": true,
+	"nube_url": "https://bagxkqcoasmjnrrbcmzr.supabase.co",
+	"nube_clave": "sb_publishable_HA25IyzYYB7sLP2eeKmf_g_kZ1LYzF5",
+	"zoom_movil": 1.6667,
+	"ritmo_combate": 1.0,
+	"perras_iniciales": 30
+}

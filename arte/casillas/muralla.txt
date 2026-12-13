@@ -1,0 +1,17 @@
+// Muralla de piedra clara
+AAAAAAAAAAAAAAAA
+SSSSSSSASSSSSSSA
+aaaaaaaAaaaaaaaA
+aaaaaaaAaaaaaaaA
+AAAAAAAAAAAAAAAA
+SSSASSSSSSSASSSS
+aaaAaaaaaaaAaaaa
+aaaAaaaaaaaAaaaa
+AAAAAAAAAAAAAAAA
+SSSSSSSASSSSSSSA
+aaaaaaaAaaaaaaaA
+aaaaaaaAaaaaaaaA
+AAAAAAAAAAAAAAAA
+SSSASSSSSSSASSSS
+aaaAaaaaaaaAaaaa
+aaaAaaaaaaaAaaaa

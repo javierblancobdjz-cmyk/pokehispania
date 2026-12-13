@@ -1,0 +1,37 @@
+# Pardillama · Lince ibérico (joven)
+# Dibujo: dibujos/pardillama.png (se pinta en arte/alimanas/pardillama.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: pardillama
+nombre: Pardillama
+nombre_comun: Lince ibérico (joven)
+nombre_latin: Lynx pardinus
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: lincandela
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 32
+
+vida: 58
+ataque: 66
+defensa: 52
+velocidad: 72
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:5 | mirada_ambar:14 | mordisco:22 | salto_candela:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Monte mediterráneo con matorral denso y claros con conejo
+comportamiento: Hacia los diez meses deja a la madre y busca un territorio propio; es cuando más kilómetros recorre
+dato: Los pinceles de las orejas y las barbas le crecen con la edad
+fuente: Sin contrastar

@@ -1,0 +1,57 @@
+{
+	"nombre": "El jaral",
+	"rotulo": "",
+	"interior": false,
+	"region": "siberia",
+	"encuentros": {
+		"j": "jaral"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJX,XJJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,...JJJ",
+		"JO....,...jOJ",
+		",,,,,,,,,,,,,",
+		"JO..j.,....OJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "claro",
+			"ax": 7,
+			"ay": 11,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": []
+}

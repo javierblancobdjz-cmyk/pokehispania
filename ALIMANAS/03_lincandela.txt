@@ -1,0 +1,37 @@
+# Lincandela · Lince ibérico (adulto)
+# Dibujo: dibujos/lincandela.png (se pinta en arte/alimanas/lincandela.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: lincandela
+nombre: Lincandela
+nombre_comun: Lince ibérico (adulto)
+nombre_latin: Lynx pardinus
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 76
+ataque: 86
+defensa: 66
+velocidad: 90
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:5 | mirada_ambar:14 | mordisco:22 | salto_candela:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Monte mediterráneo con matorral denso y claros con conejo
+comportamiento: Solitario y territorial; caza al acecho, sobre todo conejo, al amanecer y al atardecer
+dato: Un macho pesa de media 13 kg y mide entre 36 y 55 cm de altura a la cruz
+fuente: Peso y altura (CSIC): contrastado. Resto: sin contrastar

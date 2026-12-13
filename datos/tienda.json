@@ -1,0 +1,44 @@
+{
+	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier.",
+	"moneda": "perras",
+	"articulos": [
+		{
+			"id": "red",
+			"nombre": "Red de esparto",
+			"precio": 10,
+			"necesita_bandera": "cuaderno",
+			"captura": 1.0,
+			"descripcion": "La de toda la vida, trenzada a mano."
+		},
+		{
+			"id": "red_fina",
+			"nombre": "Red fina",
+			"precio": 25,
+			"necesita_bandera": "cuaderno",
+			"captura": 1.6,
+			"descripcion": "Malla prieta: se escapan menos."
+		},
+		{
+			"id": "unguento",
+			"nombre": "Ungüento",
+			"precio": 8,
+			"descripcion": "Cura media vida a una alimaña."
+		},
+		{
+			"id": "caldo",
+			"nombre": "Caldo de la abuela",
+			"precio": 20,
+			"revive": 0.5,
+			"descripcion": "Levanta a una alimaña caída. Se da desde la Mochila."
+		}
+	],
+	"textos": {
+		"entrar": "Tía Paca: Pasa, hijo, pasa, que mirar es gratis. Tocar ya no.",
+		"sin_bandera": "Tía Paca: ¿Redes? ¿Y dónde vas a apuntar lo que cojas? Sin cuaderno no hay red. Normas de la doctora.",
+		"compra_red": "Tía Paca: Trenzada a mano, ¿eh? Con esta mi difunto cogió un jabalí. Bueno, el jabalí lo cogió a él, pero la red aguantó.",
+		"compra": "Tía Paca: Ahí lo llevas. Que te aproveche.",
+		"otra": "Tía Paca: Otra para el zurrón.",
+		"sin_dinero": "Tía Paca: Con eso no te llega ni para el nudo. Vuelve cuando tengas perras.",
+		"salir": "Tía Paca: Y abrígate, que en la Siberia refresca."
+	}
+}

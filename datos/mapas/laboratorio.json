@@ -1,0 +1,95 @@
+{
+	"nombre": "Laboratorio de la Profesora Encina",
+	"rotulo": "LABORATORIO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLssLLLLx",
+		"xssssssssssx",
+		"xssMMMsssssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 22,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 22,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"guion": "profesora",
+			"id": "profesora",
+			"nombre": "la Profesora Encina"
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"guion": "inicial",
+			"especie": "pincelin"
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"guion": "inicial",
+			"especie": "chapotin"
+		},
+		{
+			"x": 5,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"guion": "inicial",
+			"especie": "ocelin"
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/ayudante",
+			"guion": "ayudante",
+			"id": "ayudante",
+			"nombre": "el ayudante"
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Frascos con huellas en escayola, plumas y egagrópilas. Todo etiquetado con fecha y lugar."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"«Fauna de Extremadura», tomos I a IX. El lomo del VII está muy gastado."
+			]
+		}
+	]
+}

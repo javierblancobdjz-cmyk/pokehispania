@@ -1,0 +1,37 @@
+# Chapotín · Nutria (cría)
+# Dibujo: dibujos/chapotin.png (se pinta en arte/alimanas/chapotin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: chapotin
+nombre: Chapotín
+nombre_comun: Nutria (cría)
+nombre_latin: Lutra lutra
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: nutrio
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 16
+
+vida: 48
+ataque: 44
+defensa: 46
+velocidad: 50
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | chapuzon:5 | coletazo:14 | mordisco:22 | remolino:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Ríos, embalses y charcas con orillas tranquilas y vegetación
+comportamiento: Aprende a nadar empujada por su madre, con la que pasa cerca de un año
+dato: Tiene el pelo tan tupido que el agua no le llega a la piel
+fuente: Sin contrastar

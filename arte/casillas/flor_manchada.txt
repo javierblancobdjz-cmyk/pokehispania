@@ -1,0 +1,17 @@
+// Jara con flores de cinco lunares granates (pista del laberinto)
+DDDwwwduDDDduGDD
+ddwRRwwdDddDddDD
+GwwRRwwwDGudddGD
+wRRwYwRRwdDdDDdD
+wRRYYYRRwDGGDDdD
+wwwwYwwwwDDGGddd
+DRRwwwRRDDuudDdu
+DdRwwwRudDwwwDDu
+uDuwwwuDDwRRwwDD
+uDDDDDuDwwRRwwwD
+dDGDuDDwRRwYwRRw
+DDDDdDDwRRYYYRRw
+DDDDdduwwwwYwwww
+GddduuDDRRwwwRRD
+udDdDGDDDRwwwRDD
+DDDGDddDDdwwwuGG

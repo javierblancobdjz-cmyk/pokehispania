@@ -1,0 +1,119 @@
+// Mapa «merida». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Mérida
+rotulo: MÉRIDA
+interior: no
+region: merida
+
+MAPA
+   0         1         2       
+   0123456789012345678901234567
+00 EEEEEEEEEEEEEEREEEEEEEEEEEEE
+01 E...~~~.......R............E
+02 E...~~~.......R.f......E...E
+03 E.E.~~~..E....R............E
+04 E...~~~.......R............E
+05 E...~~~.......R...TTTTT....E
+06 E...~~~....E..R...TTTTT....E
+07 E...~~~.......R..bW#W#Wb...E
+08 E...~~~.....f.R............E
+09 E...~~~.......R......f.....E
+10 ,,,RRRRR,,,,,,,,,,,,,,,,,,,,
+11 E...~~~..f....,.......f....E
+12 E...~~~.......,............E
+13 E...~~~.TTTT..,....TTTTT...E
+14 E...~~~.TTTT..,....TTTTT...E
+15 E...~~~bW#W#b.,...bW#W#Wb..E
+16 E.E.~~~.......,.........E..E
+17 E...~~~...E...,..E.........E
+18 E...~~~.......,............E
+19 EEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,10 -> vegas 24,7 izquierda
+27,10 -> siberia 1,11 derecha
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 14,5
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: Beee. | No piensa moverse.
+
+COSA 14,4
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: El manso. Un carnero grande, muy serio y muy quieto. Le falta algo en el cuello.
+
+COSA 14,3
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: Beee.
+
+COSA 13,4
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: Esta mastica mirándote fijamente.
+
+COSA 15,3
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: Beee.
+
+COSA 13,2
+tipo: cosa
+sprite: personas/oveja
+si_no_bandera: calzada_abierta
+texto: Dormida. Ronca un poco.
+
+COSA 15,7
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Se lee a medias: «...A EMERITA...». Lo demás lo ha borrado el tiempo. O las ovejas.
+
+COSA 15,6
+tipo: npc
+sprite: personas/pastor
+id: tio_anselmo
+nombre: el tío Anselmo
+texto: Tío Anselmo: Ya van calzada arriba, a la sierra. Y yo detrás, como siempre. | Las piedras del camino las pusieron los romanos, pero el camino lo hicieron las ovejas.
+
+COSA 14,1
+tipo: cartel
+si_bandera: calzada_abierta
+texto: Vía de la Plata. Al norte, la sierra. | Todavía no está asfaltado. Ni dibujado.
+
+COSA 14,17
+tipo: cartel
+texto: Zafra, al sur. Carretera cortada. | Vuelva usted mañana. O pasado.
+
+COSA 8,9
+tipo: npc
+sprite: personas/nino
+id: nino_merida
+nombre: el niño de Mérida
+texto: Mi abuela dice que por esta calzada pasaron las legiones. | Ahora no pasa ni mi bici.
+
+COSA 2,9
+tipo: cartel
+texto: Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras.
+
+COSA 25,9
+tipo: cartel
+texto: Al este, la Siberia: embalses, jaras y guardas con ganas de pelea.
+
+COSA 20,8
+tipo: npc
+sprite: personas/madre
+id: vecina_merida
+nombre: la vecina de Mérida
+texto: Aquí levantas una piedra y sale un romano. | Mi cuñado quiso hacer una piscina y le salió un mosaico. Sigue sin piscina.

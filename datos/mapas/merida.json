@@ -1,0 +1,189 @@
+{
+	"nombre": "Mérida",
+	"rotulo": "MÉRIDA",
+	"interior": false,
+	"region": "merida",
+	"filas": [
+		"EEEEEEEEEEEEEEREEEEEEEEEEEEE",
+		"E...~~~.......R............E",
+		"E...~~~.......R.f......E...E",
+		"E.E.~~~..E....R............E",
+		"E...~~~.......R............E",
+		"E...~~~.......R...TTTTT....E",
+		"E...~~~....E..R...TTTTT....E",
+		"E...~~~.......R..bW#W#Wb...E",
+		"E...~~~.....f.R............E",
+		"E...~~~.......R......f.....E",
+		",,,RRRRR,,,,,,,,,,,,,,,,,,,,",
+		"E...~~~..f....,.......f....E",
+		"E...~~~.......,............E",
+		"E...~~~.TTTT..,....TTTTT...E",
+		"E...~~~.TTTT..,....TTTTT...E",
+		"E...~~~bW#W#b.,...bW#W#Wb..E",
+		"E.E.~~~.......,.........E..E",
+		"E...~~~...E...,..E.........E",
+		"E...~~~.......,............E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 10,
+			"a": "vegas",
+			"ax": 24,
+			"ay": 7,
+			"dir": "izquierda"
+		},
+		{
+			"x": 27,
+			"y": 10,
+			"a": "siberia",
+			"ax": 1,
+			"ay": 11,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 14,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"Beee.",
+				"No piensa moverse."
+			]
+		},
+		{
+			"x": 14,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"El manso. Un carnero grande, muy serio y muy quieto. Le falta algo en el cuello."
+			]
+		},
+		{
+			"x": 14,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"Beee."
+			]
+		},
+		{
+			"x": 13,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"Esta mastica mirándote fijamente."
+			]
+		},
+		{
+			"x": 15,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"Beee."
+			]
+		},
+		{
+			"x": 13,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"si_no_bandera": "calzada_abierta",
+			"texto": [
+				"Dormida. Ronca un poco."
+			]
+		},
+		{
+			"x": 15,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Se lee a medias: «...A EMERITA...». Lo demás lo ha borrado el tiempo. O las ovejas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/pastor",
+			"id": "tio_anselmo",
+			"nombre": "el tío Anselmo",
+			"texto": [
+				"Tío Anselmo: Ya van calzada arriba, a la sierra. Y yo detrás, como siempre.",
+				"Las piedras del camino las pusieron los romanos, pero el camino lo hicieron las ovejas."
+			]
+		},
+		{
+			"x": 14,
+			"y": 1,
+			"tipo": "cartel",
+			"si_bandera": "calzada_abierta",
+			"texto": [
+				"Vía de la Plata. Al norte, la sierra.",
+				"Todavía no está asfaltado. Ni dibujado."
+			]
+		},
+		{
+			"x": 14,
+			"y": 17,
+			"tipo": "cartel",
+			"texto": [
+				"Zafra, al sur. Carretera cortada.",
+				"Vuelva usted mañana. O pasado."
+			]
+		},
+		{
+			"x": 8,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_merida",
+			"nombre": "el niño de Mérida",
+			"texto": [
+				"Mi abuela dice que por esta calzada pasaron las legiones.",
+				"Ahora no pasa ni mi bici."
+			]
+		},
+		{
+			"x": 2,
+			"y": 9,
+			"tipo": "cartel",
+			"texto": [
+				"Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras."
+			]
+		},
+		{
+			"x": 25,
+			"y": 9,
+			"tipo": "cartel",
+			"texto": [
+				"Al este, la Siberia: embalses, jaras y guardas con ganas de pelea."
+			]
+		},
+		{
+			"x": 20,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "vecina_merida",
+			"nombre": "la vecina de Mérida",
+			"texto": [
+				"Aquí levantas una piedra y sale un romano.",
+				"Mi cuñado quiso hacer una piscina y le salió un mosaico. Sigue sin piscina."
+			]
+		}
+	]
+}

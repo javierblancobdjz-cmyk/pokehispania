@@ -1,0 +1,868 @@
+extends Node
+## Arranque y director: teclas, pila de pantallas, diálogos, menú y encuentros.
+
+const UI = preload("res://codigo/ui.gd")
+const Alimana = preload("res://codigo/alimana.gd")
+const Dialogo = preload("res://codigo/dialogo.gd")
+const Mundo = preload("res://codigo/mundo.gd")
+const Titulo = preload("res://codigo/titulo.gd")
+const Combate = preload("res://codigo/combate.gd")
+const PantallaEquipo = preload("res://codigo/pantalla_equipo.gd")
+const PantallaCuaderno = preload("res://codigo/pantalla_cuaderno.gd")
+const EntradaTexto = preload("res://codigo/entrada_texto.gd")
+const Espera = preload("res://codigo/espera.gd")
+const CombateRed = preload("res://codigo/combate_red.gd")
+const PantallaRegion = preload("res://codigo/pantalla_region.gd")
+
+const TECLAS := {
+	"arriba": [KEY_UP, KEY_W],
+	"abajo": [KEY_DOWN, KEY_S],
+	"izquierda": [KEY_LEFT, KEY_A],
+	"derecha": [KEY_RIGHT, KEY_D],
+	"aceptar": [KEY_Z, KEY_ENTER, KEY_SPACE],
+	"cancelar": [KEY_X, KEY_ESCAPE, KEY_BACKSPACE],
+	"menu": [KEY_M, KEY_TAB],
+}
+
+const Tactil = preload("res://codigo/tactil.gd")
+const PanelTactil = preload("res://codigo/panel_tactil.gd")
+const JUEGO := Vector2(960, 720)
+
+var pila: Array = []
+var mundo: Node2D
+var marco: Control       ## recorta el juego a 960x720 y lo centra en la ventana
+var capa_ui: Control
+var tactil: CanvasLayer  ## botones en pantalla (móvil); null en ordenador
+var telon: ColorRect     ## fondo liso tras las pantallas completas cuando el juego es más alto que ellas
+var boton_menu: Button   ## «Menú» sobre el mapa, arriba a la derecha (móvil en vertical)
+var zoom_pedido := 0.0   ## acercamiento pedido para probar: --zoom=1.5, o ?zoom=1.5 en la dirección de la web
+var boton_completa: Button  ## «pantalla completa», solo en la versión de navegador
+var panel: Control       ## panel táctil de debajo del juego (móvil en vertical); null en ordenador
+
+func _ready() -> void:
+	for a in TECLAS:
+		if not InputMap.has_action(a):
+			InputMap.add_action(a)
+		for k in TECLAS[a]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = k
+			InputMap.action_add_event(a, ev)
+	marco = Control.new()
+	marco.clip_contents = true
+	marco.size = JUEGO
+	marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(marco)
+	mundo = Mundo.new()
+	mundo.principal = self
+	mundo.visible = false
+	marco.add_child(mundo)
+	telon = ColorRect.new()
+	telon.color = Color("14201b")
+	telon.visible = false
+	telon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marco.add_child(telon)
+	capa_ui = Control.new()
+	capa_ui.size = JUEGO
+	capa_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marco.add_child(capa_ui)
+	if ((OS.has_feature("web") or OS.has_feature("mobile")) and DisplayServer.is_touchscreen_available()) or OS.has_feature("web_android") or OS.has_feature("web_ios") or Partida.args.has("tactil"):
+		tactil = Tactil.new()
+		add_child(tactil)
+		panel = PanelTactil.new()
+		panel.P = self
+		panel.visible = false
+		tactil.add_child(panel)
+		boton_menu = Button.new()
+		boton_menu.text = " Menú"
+		var rayas := Image.create(30, 26, false, Image.FORMAT_RGBA8)
+		rayas.fill(Color(0, 0, 0, 0))
+		for fila in [2, 11, 20]:
+			rayas.fill_rect(Rect2i(0, fila, 30, 5), Color("14201b"))
+		boton_menu.icon = ImageTexture.create_from_image(rayas)
+		boton_menu.focus_mode = Control.FOCUS_NONE
+		boton_menu.add_theme_font_size_override("font_size", 30)
+		for estado in ["normal", "hover", "pressed"]:
+			var caja := StyleBoxFlat.new()
+			caja.bg_color = Color("f2e3a0") if estado != "pressed" else Color("e0a030")
+			caja.border_color = Color("14201b")
+			caja.set_border_width_all(5)
+			caja.set_corner_radius_all(16)
+			boton_menu.add_theme_stylebox_override(estado, caja)
+		for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+			boton_menu.add_theme_color_override(c, Color("14201b"))
+		boton_menu.visible = false
+		boton_menu.pressed.connect(func(): pulsar("menu"))
+		tactil.add_child(boton_menu)
+	zoom_pedido = float(Partida.args.get("zoom", 0.0))
+	if OS.has_feature("web"):
+		var zq = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('zoom') || ''", true)
+		if str(zq).is_valid_float():
+			zoom_pedido = float(str(zq))
+	# Instalada como app ya va a pantalla completa: el botón sobra.
+	var instalada: bool = OS.has_feature("web") and bool(JavaScriptBridge.eval("window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || window.navigator.standalone === true", true))
+	if (OS.has_feature("web") and not instalada) or Partida.args.has("completa"):
+		_crear_boton_completa()
+	get_viewport().size_changed.connect(_recolocar)
+	_recolocar()
+	abrir_titulo()
+	if Partida.args.has("prueba"):
+		var guion = load(Partida.args["prueba"])
+		var n := Node.new()
+		n.set_script(guion)
+		n.name = "Prueba"
+		add_child(n)
+
+## Centra el juego en la ventana (arriba si es un móvil en vertical) y coloca los botones táctiles.
+## Botón de pantalla completa (navegador). El navegador solo deja entrar en pantalla completa dentro
+## del propio toque del dedo, así que el botón deja una marca y es la página la que cambia al levantar el dedo.
+func _crear_boton_completa() -> void:
+	var capa := CanvasLayer.new()
+	capa.layer = 11
+	add_child(capa)
+	boton_completa = Button.new()
+	boton_completa.focus_mode = Control.FOCUS_NONE
+	boton_completa.size = Vector2(76, 76)
+	var dibujo := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	dibujo.fill(Color(0, 0, 0, 0))
+	var tinta := Color("14201b")
+	for esquina in [Vector2i(0, 0), Vector2i(20, 0), Vector2i(0, 20), Vector2i(20, 20)]:
+		var ox: int = esquina.x
+		var oy: int = esquina.y
+		dibujo.fill_rect(Rect2i(ox, oy if oy == 0 else oy + 7, 12, 5), tinta)
+		dibujo.fill_rect(Rect2i(ox if ox == 0 else ox + 7, oy, 5, 12), tinta)
+	boton_completa.icon = ImageTexture.create_from_image(dibujo)
+	boton_completa.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for estado in ["normal", "hover", "pressed"]:
+		var caja := StyleBoxFlat.new()
+		caja.bg_color = Color("f0f3e6") if estado != "pressed" else Color("e0a030")
+		caja.border_color = tinta
+		caja.set_border_width_all(5)
+		caja.set_corner_radius_all(16)
+		boton_completa.add_theme_stylebox_override(estado, caja)
+	capa.add_child(boton_completa)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("""
+			window.pkhPideCompleta = false;
+			document.addEventListener('pointerup', function () {
+				if (!window.pkhPideCompleta) return;
+				window.pkhPideCompleta = false;
+				var d = document;
+				if (d.fullscreenElement || d.webkitFullscreenElement) {
+					(d.exitFullscreen || d.webkitExitFullscreen).call(d);
+				} else {
+					var e = d.documentElement;
+					var pedir = e.requestFullscreen || e.webkitRequestFullscreen;
+					if (pedir) pedir.call(e, {navigationUI: 'hide'});
+				}
+			}, true);
+		""", true)
+		boton_completa.button_down.connect(func(): JavaScriptBridge.eval("window.pkhPideCompleta = true;", true))
+	else:
+		boton_completa.pressed.connect(func(): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))
+
+func _recolocar() -> void:
+	var v: Vector2 = get_viewport().get_visible_rect().size
+	var sobra := v - JUEGO
+	var vertical: bool = sobra.y >= 320
+	var con_panel: bool = tactil != null and vertical
+	# En el móvil en vertical el mapa se ve más alto y el panel táctil va debajo, compacto.
+	var alto_juego: float = JUEGO.y
+	if con_panel:
+		# El mapa se lleva casi toda la pantalla y los botones, una franja compacta abajo.
+		alto_juego = maxf(JUEGO.y, floorf(v.y - clampf(v.y * 0.27, 500.0, 700.0)))
+	marco.size = Vector2(JUEGO.x, alto_juego)
+	marco.position = Vector2(max(0.0, sobra.x / 2.0), 0.0 if vertical else max(0.0, sobra.y / 2.0)).round()
+	telon.size = marco.size
+	# Acercamiento del mapa en el móvil en vertical: 1 = 20 casillas de ancho; 2 = 10.
+	var z: float = clampf(float(zoom_pedido if zoom_pedido > 0.0 else Datos.cfg("zoom_movil", 1.0)), 1.0, 3.0) if con_panel else 1.0
+	mundo.scale = Vector2(z, z)
+	mundo.pantalla = marco.size / z
+	mundo.queue_redraw()
+	if boton_completa != null:
+		# Arriba a la derecha del juego; si está el botón de menú, a su izquierda.
+		boton_completa.position = marco.position + Vector2(JUEGO.x - (246 + 92 if con_panel else 92), 16)
+	if tactil != null:
+		panel.visible = con_panel
+		if con_panel:
+			panel.position = Vector2(marco.position.x, alto_juego)
+			panel.size = Vector2(JUEGO.x, minf(v.y - alto_juego, 700.0))
+			panel.queue_redraw()
+			boton_menu.size = Vector2(230, 76)
+			boton_menu.position = marco.position + Vector2(JUEGO.x - 246, 16)
+		# Los botones redondos solo salen cuando no hay sitio para el panel (móvil en horizontal).
+		tactil.mostrar_botones(not con_panel)
+		tactil.colocar(Rect2(marco.position, JUEGO), v)
+
+func _process(_d: float) -> void:
+	# Pantallas completas (combate, equipo, Cuaderno, título): centradas sobre un telón liso.
+	# Textos y menús sueltos: pegados al borde de abajo del mapa.
+	var completa := false
+	for n in pila:
+		if not (n is Dialogo or n is EntradaTexto or n is Espera):
+			completa = true
+	var hueco: float = marco.size.y - JUEGO.y
+	telon.visible = completa and hueco > 0.0
+	capa_ui.position.y = floorf(hueco / 2.0) if completa else hueco
+	if boton_completa != null:
+		var en_titulo: bool = pila.size() == 1 and pila[0] is Titulo
+		boton_completa.visible = en_titulo or (pila.is_empty() and mundo.visible and not mundo.bloqueado)
+	if boton_menu != null:
+		boton_menu.visible = panel.visible and pila.is_empty() and mundo.visible and not mundo.bloqueado
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if not (ev is InputEventKey or ev is InputEventAction) or not ev.is_pressed():
+		return
+	if ev is InputEventKey and not ev.echo and pila.is_empty() and mundo.visible:
+		if ev.keycode == KEY_C:
+			mundo.alternar_calzado()
+			return
+		if ev.keycode == KEY_V:
+			mundo.usar_atajo()
+			return
+	for a in TECLAS:
+		if ev.is_action_pressed(a, true):
+			if ev.is_echo() and a in ["aceptar", "cancelar", "menu"]:
+				return
+			pulsar(a)
+			get_viewport().set_input_as_handled()
+			return
+
+## Entrega una acción a la pantalla de arriba de la pila (o al mundo). Las pruebas lo llaman directamente.
+func pulsar(a: String) -> void:
+	var destino = pila.back() if not pila.is_empty() else (mundo if mundo.visible else null)
+	if destino != null and destino.has_method("entrada"):
+		destino.entrada(a)
+
+func abrir(n: Node) -> void:
+	capa_ui.add_child(n)
+	pila.append(n)
+
+func cerrar(n: Node) -> void:
+	pila.erase(n)
+	n.queue_free()
+
+func decir(texto: Variant) -> void:
+	var d := Dialogo.new()
+	d.paginas = texto if texto is Array else [texto]
+	abrir(d)
+	await d.cerrado
+	cerrar(d)
+
+## Texto que se queda en pantalla sin esperar a que se toque nada. Quien lo abre lo cierra con cerrar().
+func mostrar(texto: String) -> Dialogo:
+	var d := Dialogo.new()
+	d.auto = true
+	d.paginas = [texto]
+	abrir(d)
+	return d
+
+## Velocidad de las pausas de combate: 1 = normal; en las pruebas, casi cero.
+func ritmo() -> float:
+	if Partida.args.has("prueba") and not Partida.args.has("ritmo"):
+		return 0.02
+	return clampf(float(Partida.args.get("ritmo", Datos.cfg("ritmo_combate", 1.0))), 0.02, 3.0)
+
+func pausa(segundos: float) -> void:
+	await get_tree().create_timer(maxf(0.01, segundos * ritmo())).timeout
+
+func elegir(pregunta: String, opciones: Array, cancelable: bool = false, inicial: int = 0, extra: Dictionary = {}) -> int:
+	var d := Dialogo.new()
+	d.extra = extra
+	d.lista_fuera = panel != null and panel.visible
+	d.paginas = [pregunta] if pregunta != "" else []
+	d.opciones = opciones
+	d.cancelable = cancelable
+	d.sel = clampi(inicial, 0, opciones.size() - 1)
+	abrir(d)
+	var r: int = await d.cerrado
+	cerrar(d)
+	return r
+
+# ---------------------------------------------------------------- título y partida
+
+func abrir_titulo() -> void:
+	mundo.visible = false
+	var t := Titulo.new()
+	t.principal = self
+	abrir(t)
+	var op: String = await t.cerrado
+	cerrar(t)
+	var es_nueva := true
+	if op == "recuperar":
+		Partida.nueva()
+		if not await entrar_en_cuenta():
+			abrir_titulo()
+			return
+		es_nueva = false
+	elif op == "continuar":
+		if Partida.cargar():
+			es_nueva = false
+		else:
+			var copia := Partida.apartar_guardado()
+			Partida.nueva()
+			await decir([
+				"La partida guardada no se puede leer.",
+				("Queda apartada con el nombre %s, sin tocar." % copia) if copia != "" else "No se ha podido apartar: si guardas ahora, se perderá.",
+				"Empieza una partida nueva.",
+			])
+	else:
+		Partida.nueva()
+	mundo.visible = true
+	mundo.bloqueado = false
+	mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+	if mundo.casilla(mundo.jx, mundo.jy).get("solido", false) or mundo.objeto_en(mundo.jx, mundo.jy) != null:
+		# El guardado apunta a una casilla que ya no se puede pisar (mapa cambiado): a casa.
+		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
+	if es_nueva:
+		mundo.bloqueado = true
+		if not await crear_cuenta():
+			var nombre: String = await pedir_texto("¿Cómo te llamas?", "Viajero", 12)
+			if nombre != "":
+				Partida.datos["nombre"] = nombre
+		elif not Partida.datos["equipo"].is_empty():
+			# El nombre y el PIN eran de una partida que ya existía: se ha cargado esa.
+			mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+			mundo.bloqueado = false
+			return
+		await decir([
+			"Badajoz, a orillas del Guadiana. Hoy empieza tu viaje.",
+			"La Profesora Encina te espera en su laboratorio, al este de tu casa.",
+		])
+		mundo.bloqueado = false
+
+# ---------------------------------------------------------------- menú
+
+func abrir_menu() -> void:
+	if mundo.bloqueado:
+		return
+	mundo.bloqueado = true
+	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Salir al título", "Cerrar"]
+	var sel := 0
+	while true:
+		var op: int = await elegir("", opciones, true, sel)
+		if op >= 0:
+			sel = op
+		var que: String = opciones[op] if op >= 0 and op < opciones.size() else "Cerrar"
+		if que == "Equipo":
+			await gestionar_equipo()
+		elif que == "Cuaderno de campo":
+			if Partida.tiene_cuaderno():
+				await ver_cuaderno()
+			else:
+				await decir("Todavía no tienes Cuaderno de campo. Sin él no se apunta nada.")
+		elif que == "Mochila":
+			await ver_mochila()
+		elif que == "Guardar":
+			if not Partida.guardar():
+				await decir("No se ha podido guardar la partida.")
+			elif not Nube.con_cuenta():
+				await decir("Partida guardada en este aparato. Para tenerla también en internet: «Cuenta y copia».")
+			else:
+				var estado: String = await Nube.guardar()
+				await decir("Partida guardada aquí y en internet." if estado == "ok" else "Partida guardada en este aparato. En internet no: %s." % texto_estado_nube(estado))
+		elif que == "Cuenta y copia":
+			await copia_de_partida()
+		elif que == "Conexión":
+			await menu_conexion()
+		elif que == "Misiones":
+			await decir(Misiones.diario())
+		elif que == "Mapa":
+			if await ver_region():
+				break  # ha viajado: el menú se cierra
+		elif que == "Salir al título":
+			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)
+			if seguro == 1:
+				mundo.bloqueado = false
+				abrir_titulo()
+				return
+		else:
+			break
+	mundo.bloqueado = false
+
+func ver_mochila() -> void:
+	var lineas: Array = ["Mochila: %d perras. %d redes de esparto, %d redes finas, %d ungüentos y %d caldos de la abuela." % [Partida.cuantos("perras"), Partida.cuantos("red"), Partida.cuantos("red_fina"), Partida.cuantos("unguento"), Partida.cuantos("caldo")]]
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
+			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], Datos.objetos[id].get("descripcion", "")])
+	for e in Misiones.encargos():
+		lineas.append("Encargo: %s." % e)
+	await decir(lineas)
+	# Caldo de la abuela: levanta a una alimaña caída.
+	while Partida.cuantos("caldo") > 0:
+		var caidas: Array = []
+		var nombres: Array = []
+		for ind in Partida.datos["equipo"]:
+			if not Alimana.en_pie(ind):
+				caidas.append(ind)
+				nombres.append(Alimana.nombre(ind))
+		if caidas.is_empty():
+			break
+		nombres.append("Ahora no")
+		var k: int = await elegir("Tienes %d de caldo de la abuela. ¿A quién se lo das?" % Partida.cuantos("caldo"), nombres, true)
+		if k < 0 or k >= caidas.size():
+			break
+		Partida.sumar("caldo", -1)
+		caidas[k]["vida"] = max(1, int(Alimana.vida_max(caidas[k]) * float(Datos.articulo("caldo").get("revive", 0.5))))
+		await decir("%s se toma el caldo y se pone en pie." % Alimana.nombre(caidas[k]))
+
+## Mapa de la región. Devuelve true si el jugador ha viajado a otro sitio.
+func ver_region() -> bool:
+	var p := PantallaRegion.new()
+	abrir(p)
+	var destino: String = await p.cerrado
+	cerrar(p)
+	if destino == "":
+		return false
+	var n: Dictionary = Datos.region.get("sitios", {}).get(destino, {})
+	var e: Dictionary = n.get("entrada", {})
+	mundo.cargar_mapa(str(n.get("mapa", "")), int(e.get("x", 1)), int(e.get("y", 1)), str(e.get("dir", "abajo")))
+	Partida.guardar_solo()
+	return true
+
+func ver_equipo(modo: String = "ver", inicial: int = 0) -> int:
+	var p := PantallaEquipo.new()
+	p.modo = modo
+	p.sel = inicial
+	abrir(p)
+	var r: int = await p.cerrado
+	cerrar(p)
+	return r
+
+func gestionar_equipo() -> void:
+	var equipo: Array = Partida.datos["equipo"]
+	if equipo.is_empty():
+		await decir("Todavía no te acompaña ninguna alimaña.")
+		return
+	var sel := 0
+	while true:
+		var i: int = await ver_equipo("ver", sel)
+		if i < 0:
+			return
+		sel = i
+		var ind: Dictionary = equipo[i]
+		var op: int = await elegir(Alimana.nombre(ind), ["Poner la primera", "Darle ungüento (%d)" % Partida.cuantos("unguento"), "Atrás"], true)
+		if op == 0 and i != 0:
+			equipo[i] = equipo[0]
+			equipo[0] = ind
+			sel = 0
+		elif op == 1:
+			await usar_unguento(ind)
+
+## Devuelve true si se ha gastado un ungüento.
+func usar_unguento(ind: Dictionary) -> bool:
+	if Partida.cuantos("unguento") <= 0:
+		await decir("No te quedan ungüentos.")
+		return false
+	if ind["vida"] >= Alimana.vida_max(ind):
+		await decir("%s está en plena forma." % Alimana.nombre(ind))
+		return false
+	Partida.sumar("unguento", -1)
+	ind["vida"] = min(Alimana.vida_max(ind), ind["vida"] + int(Alimana.vida_max(ind) * 0.5) + 5)
+	await decir("Le das ungüento a %s. Se recupera." % Alimana.nombre(ind))
+	return true
+
+func ver_cuaderno() -> void:
+	var p := PantallaCuaderno.new()
+	abrir(p)
+	await p.cerrado
+	cerrar(p)
+
+# ---------------------------------------------------------------- encuentros y combates
+
+## Elige qué alimaña salta en una zona (datos/encuentros.json). Devuelve {} si no salta ninguna.
+func sortear_encuentro(zona: String) -> Dictionary:
+	var lista: Array = []
+	var total := 0.0
+	for e in Datos.encuentros.get(zona, []):
+		if e.get("solo_noche", false) and not Datos.es_de_noche():
+			continue
+		if not Datos.alimanas.has(e.get("id", "")):
+			continue
+		lista.append(e)
+		total += float(e.get("peso", 1))
+	if lista.is_empty():
+		return {}
+	var tirada := Partida.rng.randf() * total
+	var elegido: Dictionary = lista[-1]
+	for e in lista:
+		tirada -= float(e.get("peso", 1))
+		if tirada < 0.0:
+			elegido = e
+			break
+	var nivel := Partida.rng.randi_range(int(elegido.get("nivel_min", 2)), int(elegido.get("nivel_max", 4)))
+	return Alimana.crear(elegido["id"], nivel)
+
+func iniciar_encuentro(zona: String) -> void:
+	if Partida.primera_en_pie() < 0:
+		return
+	var rival := sortear_encuentro(zona)
+	if rival.is_empty():
+		return
+	await combatir(rival, true)
+
+func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "") -> String:
+	var antes: bool = mundo.bloqueado
+	mundo.bloqueado = true
+	var c := Combate.new()
+	c.principal = self
+	c.rival = rival
+	c.salvaje = salvaje
+	c.aviso_red = aviso_red
+	abrir(c)
+	var res: String = await c.terminado
+	cerrar(c)
+	if res == "derrota":
+		Partida.curar_equipo()
+		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
+		await decir("Tus alimañas no pueden más. Vuelves a casa para que descansen.")
+	mundo.bloqueado = antes
+	Partida.guardar_solo()
+	return res
+
+# ---------------------------------------------------------------- copia de partida
+
+## Enseña un texto para que la persona lo copie. En el navegador usa su propio cuadro, que deja seleccionar y copiar.
+func mostrar_para_copiar(titulo: String, texto: String) -> void:
+	DisplayServer.clipboard_set(texto)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.prompt(%s, %s)" % [JSON.stringify(titulo), JSON.stringify(texto)], true)
+
+## Pide un texto largo (un código de partida). En el navegador usa su propio cuadro, que deja pegar.
+func pedir_pegado(titulo: String) -> String:
+	if OS.has_feature("web"):
+		var r = JavaScriptBridge.eval("(window.prompt(%s, '') || '')" % JSON.stringify(titulo), true)
+		return str(r) if r != null else ""
+	var t := DisplayServer.clipboard_get()
+	if t.strip_edges().begins_with("PKH1:"):
+		return t
+	return await pedir_texto(titulo, "", 20000)
+
+func texto_estado_nube(estado: String) -> String:
+	return {
+		"sin_conexion": "no hay conexión",
+		"pin": "el PIN no coincide con el de ese nombre",
+		"bloqueada": "demasiados intentos con PIN equivocado; espera un cuarto de hora",
+		"lleno": "no caben más jugadores",
+		"datos": "el nombre tiene que tener de 2 a 12 letras y el PIN, 4 cifras",
+		"nuevo": "no hay ninguna partida con ese nombre",
+	}.get(estado, estado)
+
+## Pide nombre y PIN. Devuelve [nombre, pin], o [] si se cancela.
+func pedir_nombre_y_pin(texto_nombre: String, texto_pin: String, nombre_inicial: String = "") -> Array:
+	var nombre: String = (await pedir_texto(texto_nombre, nombre_inicial, 12)).strip_edges()
+	if nombre.length() < 2:
+		if nombre != "":
+			await decir("El nombre tiene que tener al menos 2 letras.")
+		return []
+	var pin: String = (await pedir_texto(texto_pin, "", 4)).strip_edges()
+	if pin.length() != 4 or not pin.is_valid_int() or pin.begins_with("-") or pin.begins_with("+"):
+		if pin != "":
+			await decir("El PIN son 4 cifras, por ejemplo 2580.")
+		return []
+	return [nombre, pin]
+
+## Partida nueva: el jugador elige nombre y PIN para que su partida se guarde en internet.
+## Devuelve true si queda con cuenta (o si ha cargado una que ya existía). false: sigue sin cuenta.
+func crear_cuenta() -> bool:
+	if not Nube.activa():
+		return false
+	await decir("Elige un nombre y un PIN de 4 cifras. Con ellos tu partida se guarda sola en internet y la recuperas en cualquier móvil.")
+	for intento in 4:
+		var np: Array = await pedir_nombre_y_pin("Tu nombre de jugador (2 a 12 letras):", "Elige un PIN de 4 cifras (apúntatelo):", str(Partida.datos.get("nombre", "")) if Partida.datos.get("nombre", "Viajero") != "Viajero" else "")
+		if np.is_empty():
+			var seguir: int = await elegir("Sin nombre y PIN la partida solo se guarda en este aparato.", ["Poner nombre y PIN", "Jugar sin cuenta"])
+			if seguir == 1:
+				return false
+			continue
+		var r: Dictionary = await Nube.cargar(np[0], np[1])
+		var estado := str(r.get("estado", "sin_conexion"))
+		if estado == "nuevo":
+			Partida.datos["nombre"] = np[0]
+			Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
+			return true
+		if estado == "ok":
+			var que: int = await elegir("Ya hay una partida guardada con ese nombre y ese PIN.", ["Seguir esa partida", "Elegir otro nombre"])
+			if que == 0 and Partida.aplicar(r.get("datos")):
+				Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
+				Partida.guardar()
+				return true
+			continue
+		if estado == "pin":
+			await decir("Ese nombre ya lo tiene otro jugador. Elige otro.")
+			continue
+		await decir("No se ha podido comprobar: %s." % texto_estado_nube(estado))
+		if estado == "sin_conexion":
+			return false
+	return false
+
+## Título → «Entrar con nombre y PIN»: carga la partida guardada en internet. Devuelve si se ha cargado.
+func entrar_en_cuenta() -> bool:
+	if not Nube.activa():
+		await decir("Esta versión no tiene guardado en internet.")
+		return false
+	var np: Array = await pedir_nombre_y_pin("Tu nombre de jugador:", "Tu PIN de 4 cifras:")
+	if np.is_empty():
+		return false
+	var r: Dictionary = await Nube.cargar(np[0], np[1])
+	var estado := str(r.get("estado", "sin_conexion"))
+	if estado != "ok" or not Partida.aplicar(r.get("datos")):
+		await decir("No se ha podido entrar: %s." % texto_estado_nube(estado if estado != "ok" else "datos"))
+		return false
+	Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
+	Partida.guardar()
+	return true
+
+func copia_de_partida() -> void:
+	var cuenta := "Juegas como %s: tu partida se guarda sola en internet." % Partida.datos["nube"]["nombre"] if Nube.con_cuenta() else "Esta partida solo está en este aparato."
+	var opciones: Array = ["Subir ahora" if Nube.con_cuenta() else "Poner nombre y PIN", "Sacar código", "Meter código", "Atrás"]
+	var op: int = await elegir(cuenta, opciones, true)
+	if op == 0 and Nube.con_cuenta():
+		Partida.guardar()
+		var estado: String = await Nube.guardar()
+		await decir("Subida." if estado == "ok" else "No se ha subido: %s." % texto_estado_nube(estado))
+	elif op == 0:
+		var np: Array = await pedir_nombre_y_pin("Tu nombre de jugador (2 a 12 letras):", "Elige un PIN de 4 cifras (apúntatelo):", str(Partida.datos.get("nombre", "")))
+		if np.is_empty():
+			return
+		var r: Dictionary = await Nube.cargar(np[0], np[1])
+		var estado := str(r.get("estado", "sin_conexion"))
+		if estado == "nuevo" or estado == "ok":
+			if estado == "ok":
+				var pisar: int = await elegir("Ya hay una partida en internet con ese nombre y PIN. ¿La sustituyes por esta?", ["No", "Sí"], true)
+				if pisar != 1:
+					return
+			Partida.datos["nombre"] = np[0]
+			Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
+			Partida.guardar()
+			var subida: String = await Nube.guardar()
+			await decir("Hecho. Tu partida queda en internet con el nombre %s." % np[0] if subida == "ok" else "No se ha subido: %s." % texto_estado_nube(subida))
+		elif estado == "pin":
+			await decir("Ese nombre ya lo tiene otro jugador. Prueba con otro.")
+		else:
+			await decir("No se ha podido: %s." % texto_estado_nube(estado))
+	elif op == 1:
+		Partida.guardar()
+		var codigo := Partida.a_codigo()
+		mostrar_para_copiar("Código de tu partida. Cópialo entero y guárdalo:", codigo)
+		await decir("Código sacado (%d letras). En otro aparato: Menú, «Cuenta y copia», «Meter código»." % codigo.length())
+	elif op == 2:
+		var seguro: int = await elegir("Meter un código sustituye la partida de este aparato. ¿Seguro?", ["No", "Sí"], true)
+		if seguro == 1 and await recuperar_con_codigo():
+			await decir("Partida recuperada.")
+
+## Pide un código y carga esa partida. Devuelve si se ha cargado. Si el código no vale, no cambia nada.
+func recuperar_con_codigo() -> bool:
+	var texto: String = await pedir_pegado("Pega aquí el código de tu partida:")
+	if texto.strip_edges() == "":
+		return false
+	var antes: Dictionary = Partida.datos.duplicate(true)
+	if not Partida.de_codigo(texto):
+		Partida.datos = antes
+		await decir("Ese código no vale: está incompleto o no es de Pokehispania. No se ha cambiado nada.")
+		return false
+	Partida.guardar()
+	if mundo.visible:
+		mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+	return true
+
+# ---------------------------------------------------------------- conexión entre dos jugadores
+
+func pedir_texto(pregunta: String, inicial: String = "", maximo: int = 14) -> String:
+	if OS.has_feature("web") and tactil != null:
+		var r = JavaScriptBridge.eval("(window.prompt(%s, %s) || '')" % [JSON.stringify(pregunta), JSON.stringify(inicial)], true)
+		return str(r).strip_edges().substr(0, maximo) if r != null else ""
+	var e := EntradaTexto.new()
+	e.pregunta = pregunta
+	e.texto = inicial
+	e.maximo = maximo
+	abrir(e)
+	var r: String = await e.cerrado
+	cerrar(e)
+	return r
+
+## Cartel de espera hasta que se cumpla la condición. Devuelve false si se cancela o se corta la conexión.
+func esperar_red(texto: String, condicion: Callable, cancelable: bool = true) -> bool:
+	if condicion.call():
+		return true
+	var e := Espera.new()
+	e.texto = texto
+	e.cancelable = cancelable
+	abrir(e)
+	var aviso := func():
+		if condicion.call() or not Red.activo:
+			e.cerrado.emit(condicion.call())
+	Red.cambio.connect(aviso)
+	var r: bool = await e.cerrado
+	Red.cambio.disconnect(aviso)
+	cerrar(e)
+	return r
+
+func menu_conexion() -> void:
+	if Partida.datos["equipo"].is_empty():
+		await decir("Para conectar con otro jugador necesitas al menos una alimaña.")
+		return
+	var opciones: Array = []
+	var claves: Array = []
+	if Red.hay_salas():
+		opciones += ["Crear sala", "Unirme con código"]
+		claves += ["crear", "unirme"]
+	if not OS.has_feature("web"):
+		opciones += ["Misma red: abrir sala", "Misma red: unirme"]
+		claves += ["abrir_directa", "unirme_directa"]
+	if opciones.is_empty():
+		await decir("La conexión entre jugadores no está preparada en esta versión.")
+		return
+	opciones.append("Atrás")
+	var op: int = await elegir("Pelear o intercambiar con un amigo. Uno crea la sala y le dice el código al otro.", opciones, true)
+	if op < 0 or op >= claves.size():
+		return
+	var avisos := {"sin_conexion": "No hay conexión a internet.", "lleno": "Ahora mismo hay demasiadas salas abiertas. Prueba dentro de un rato.", "no_existe": "No hay ninguna sala con ese código. Mira que esté bien escrito y que tu amigo la tenga abierta.", "llena": "En esa sala ya hay dos jugadores."}
+	var ok := false
+	if claves[op] == "crear":
+		var e1 := Espera.new()
+		e1.texto = "Abriendo sala..."
+		e1.cancelable = false
+		abrir(e1)
+		var r1: String = await Red.crear_sala()
+		cerrar(e1)
+		if r1 != "ok":
+			await decir(str(avisos.get(r1, "No se ha podido abrir la sala.")))
+			return
+		ok = await esperar_red("Sala abierta. Código:  %s\nDíselo a tu amigo para que se una." % Red.codigo, func(): return Red.enlazado)
+	elif claves[op] == "unirme":
+		var cod: String = (await pedir_texto("Código de la sala (4 letras o números):", "", 4)).to_upper()
+		if cod == "":
+			return
+		var e2 := Espera.new()
+		e2.texto = "Buscando la sala %s..." % cod
+		e2.cancelable = false
+		abrir(e2)
+		var r2: String = await Red.unirse_sala(cod)
+		cerrar(e2)
+		if r2 != "ok":
+			await decir(str(avisos.get(r2, "No se ha podido entrar en la sala.")))
+			return
+		ok = true
+	elif claves[op] == "abrir_directa":
+		if Red.crear() != OK:
+			await decir("No se ha podido abrir la sala. ¿Hay ya otra abierta en este ordenador?")
+			return
+		ok = await esperar_red("Sala abierta. Tu amigo tiene que unirse a esta dirección: %s" % ", ".join(Red.direcciones()), func(): return Red.enlazado)
+	else:
+		var dir: String = await pedir_texto("Dirección de la sala:", str(Partida.datos.get("ultima_sala", "")), 40)
+		if dir == "":
+			return
+		Partida.datos["ultima_sala"] = dir
+		if Red.unirse(dir) != OK:
+			await decir("Esa dirección no vale.")
+			return
+		ok = await esperar_red("Conectando con %s..." % dir, func(): return Red.enlazado)
+	if not ok:
+		Red.cerrar()
+		await decir("No se ha establecido la conexión.")
+		return
+	await sala()
+	Red.cerrar()
+
+func sala() -> void:
+	await decir("Conectado con %s." % Red.nombre_rival)
+	while Red.enlazado:
+		var op := -2
+		if not Red.hay("propuesta"):
+			var d := Dialogo.new()
+			d.paginas = ["Sala con %s." % Red.nombre_rival]
+			d.opciones = ["Proponer combate", "Proponer intercambio", "Desconectar"]
+			abrir(d)
+			var aviso := func():
+				if Red.hay("propuesta") or not Red.enlazado:
+					d.cerrado.emit(-2)
+			Red.cambio.connect(aviso)
+			op = await d.cerrado
+			Red.cambio.disconnect(aviso)
+			cerrar(d)
+		if not Red.enlazado:
+			break
+		if op == -2:
+			var p: Dictionary = Red.sacar("propuesta")
+			var que := str(p.get("que", ""))
+			var si: int = await elegir("%s te propone %s." % [Red.nombre_rival, "un combate amistoso" if que == "combate" else "un intercambio"], ["Aceptar", "Rechazar"])
+			_limpiar_intercambio()
+			Red.enviar("respuesta", {"si": si == 0, "equipo": Partida.datos["equipo"]})
+			if si == 0:
+				await _actividad_red(que, p.get("equipo", []))
+		elif op == 0 or op == 1:
+			var que2 := "combate" if op == 0 else "intercambio"
+			_limpiar_intercambio()
+			Red.enviar("propuesta", {"que": que2, "equipo": Partida.datos["equipo"]})
+			var llego: bool = await esperar_red("Esperando la respuesta de %s..." % Red.nombre_rival, func(): return Red.hay("respuesta") or Red.hay("propuesta"), false)
+			if not llego:
+				break
+			if Red.hay("respuesta"):
+				var r: Dictionary = Red.sacar("respuesta")
+				if bool(r.get("si", false)):
+					await _actividad_red(que2, r.get("equipo", []))
+				else:
+					await decir("%s prefiere dejarlo para otro rato." % Red.nombre_rival)
+			else:
+				# Los dos han propuesto a la vez: vale lo que propuso quien abrió la sala.
+				var cruzada: Dictionary = Red.sacar("propuesta")
+				await _actividad_red(que2 if Red.soy_anfitrion else str(cruzada.get("que", "")), cruzada.get("equipo", []))
+		else:
+			break
+	Red.cerrar()  # antes del cartel: si se cierra la pestaña ahí, la sala no se queda abierta en el servidor
+	await decir("Conexión cerrada.")
+
+func sanear(ind: Variant) -> Dictionary:
+	return Partida.sanear(ind)
+
+func _actividad_red(que: String, equipo_rival: Variant) -> void:
+	var suyas: Array = []
+	if typeof(equipo_rival) == TYPE_ARRAY:
+		for ind in equipo_rival:
+			var s := sanear(ind)
+			if not s.is_empty() and suyas.size() < 6:
+				suyas.append(s)
+	if que == "combate":
+		if suyas.is_empty():
+			await decir("El equipo de %s no se puede leer." % Red.nombre_rival)
+			return
+		var c := CombateRed.new()
+		c.principal = self
+		c.mi_equipo = Partida.datos["equipo"].duplicate(true)
+		c.su_equipo = suyas
+		for ind in c.mi_equipo + c.su_equipo:
+			Alimana.curar(ind)  # combate amistoso: las dos partes salen descansadas
+		abrir(c)
+		await c.terminado
+		cerrar(c)
+	elif que == "intercambio":
+		await _intercambio_red()
+
+## Quita ofertas viejas antes de proponer o aceptar algo (no al empezar el intercambio:
+## la oferta del otro puede llegar a la vez que su respuesta, y borrarla lo dejaría esperando para siempre).
+func _limpiar_intercambio() -> void:
+	Red.buzon.erase("oferta")
+	Red.buzon.erase("confirmo")
+
+func _intercambio_red() -> void:
+	var equipo: Array = Partida.datos["equipo"]
+	var i: int = await ver_equipo("ofrecer", 0)
+	Red.enviar("oferta", {"ind": equipo[i] if i >= 0 else {}})
+	if not await esperar_red("Esperando la oferta de %s..." % Red.nombre_rival, func(): return Red.hay("oferta"), false):
+		return
+	var suya := sanear(Red.sacar("oferta").get("ind", {}))
+	var acepto := false
+	if i >= 0 and not suya.is_empty():
+		var conf: int = await elegir("Das a %s (Nv %d) y recibes a %s (Nv %d)." % [Alimana.nombre(equipo[i]), equipo[i]["nivel"], Alimana.nombre(suya), suya["nivel"]], ["Aceptar", "Cancelar"])
+		acepto = conf == 0
+	Red.enviar("confirmo", {"si": acepto})
+	if not await esperar_red("Esperando a %s..." % Red.nombre_rival, func(): return Red.hay("confirmo"), false):
+		return
+	var acepta_el: bool = bool(Red.sacar("confirmo").get("si", false))
+	if not acepto or not acepta_el:
+		await decir("El intercambio se cancela.")
+		return
+	equipo[i] = suya
+	Partida.marcar_capturada(suya["especie"])
+	Partida.guardar()
+	await decir(["¡Intercambio hecho! %s se une a tu equipo." % Alimana.nombre(suya), "Partida guardada."])

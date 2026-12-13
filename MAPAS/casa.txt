@@ -1,0 +1,44 @@
+// Mapa «casa». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Tu casa
+rotulo: 
+interior: si
+region: badajoz
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xLLsssssCx
+02 xsssssssCx
+03 xssMMssssx
+04 xssssssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> badajoz 8,9 abajo
+5,7 -> badajoz 8,9 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,4
+tipo: npc
+sprite: personas/madre
+guion: curar
+texto: Mamá: ¿Ya te vas al campo? Anda, descansad un poco antes tú y tus alimañas.
+id: mama
+nombre: Mamá
+
+COSA 8,2
+tipo: invisible
+guion: curar
+texto: Tu cama. Te echas una cabezada.
+
+COSA 2,1
+tipo: invisible
+texto: Guías de campo, mapas del Guadiana y un cuaderno en blanco con tu nombre.

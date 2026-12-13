@@ -1,0 +1,70 @@
+{
+	"nombre": "El jaral",
+	"rotulo": "EL JARAL",
+	"interior": false,
+	"region": "siberia",
+	"encuentros": {
+		"j": "jaral"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJO,OJJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,...JJJ",
+		"JX....,...jOJ",
+		",,,,,,,,,,,,,",
+		"JX..j.,....OJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaral_2",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "siberia",
+			"ax": 10,
+			"ay": 21,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/botanica",
+			"id": "botanica",
+			"nombre": "la botánica",
+			"texto": [
+				"Botánica: Cucha qué cosa: esta tiene cinco lunares y la de al lado ninguno. Y son la misma planta.",
+				"El campo no da puntada sin hilo."
+			]
+		}
+	]
+}

@@ -1,0 +1,37 @@
+# Jaralagarto · Lagarto ocelado (joven)
+# Dibujo: dibujos/jaralagarto.png (se pinta en arte/alimanas/jaralagarto.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: jaralagarto
+nombre: Jaralagarto
+nombre_comun: Lagarto ocelado (joven)
+nombre_latin: Timon lepidus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: dragojara
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 32
+
+vida: 60
+ataque: 62
+defensa: 64
+velocidad: 58
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | hojarasca:5 | latigo_jara:14 | mordisco:22 | sol_dehesa:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Dehesas, jarales y muros de piedra soleados
+comportamiento: Toma el sol por la mañana y caza escarabajos y saltamontes entre las jaras
+dato: Si lo atrapan por la cola, la suelta y le vuelve a crecer
+fuente: Sin contrastar

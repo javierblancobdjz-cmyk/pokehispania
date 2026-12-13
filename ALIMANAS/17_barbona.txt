@@ -1,0 +1,37 @@
+# Barbona · Avutarda
+# Dibujo: dibujos/barbona.png (se pinta en arte/alimanas/barbona.txt)
+# Sale en: siberia_jaras (niveles 4 a 6)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: barbona
+nombre: Barbona
+nombre_comun: Avutarda
+nombre_latin: Otis tarda
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 78
+ataque: 66
+defensa: 62
+velocidad: 48
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:5 | polvareda:12 | picado:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Llanuras cerealistas y pastizales abiertos, sin árboles
+comportamiento: En primavera los machos hacen la «rueda»: se hinchan y vuelven las plumas hasta parecer una bola blanca
+dato: El macho es una de las aves voladoras más pesadas del mundo
+fuente: Sin contrastar

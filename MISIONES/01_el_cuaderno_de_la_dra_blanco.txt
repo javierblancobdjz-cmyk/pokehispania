@@ -1,0 +1,28 @@
+# Misión 1. Tipo HABLAR: ir a ver a alguien.
+# Las líneas que empiezan por # son notas: el juego no las lee.
+# La da la Profesora Encina nada más entregar la alimaña inicial.
+
+id: cuaderno_dra_blanco
+titulo: El cuaderno de la Dra. Blanco
+
+# tipo: capturar, vencer, hablar, llevar o llegar
+tipo: hablar
+# la_da: quién da la misión (python3 herramientas/misiones.py lista). Vacío = empieza sola.
+la_da: profesora
+# despues_de: id de otra misión que tiene que estar cumplida antes. Vacío = desde el principio.
+despues_de:
+
+# persona: con quién hay que ir a hablar
+persona: dra_blanco
+
+# resumen: lo que sale en el diario. Vacío = lo escribe el juego solo.
+resumen: Sal de Badajoz por el este y busca a la Dra. Blanco en las Vegas del Guadiana.
+# Los textos: la barra | separa una pantalla de la siguiente.
+texto_inicio: Profesora Encina: Con una alimaña no vas a ningún lado si no apuntas lo que ves. | Busca a la doctora Blanco, anda por las vegas del Guadiana contando garzas. Dile que vas de mi parte, y no le toques las muestras.
+texto_pendiente: Profesora Encina: ¿Todavía aquí? La doctora Blanco está en las vegas, saliendo por el camino del este. Y no le toques las muestras.
+texto_fin: Dra. Blanco: ¡Quieto! No pises ahí. | Vale, ya lo has pisado. Era una huella de nutria preciosa. | ¿De parte de Encina? Haber empezado por ahí. | Toma. Lo que veas, lo apuntas; lo que captures, lo apuntas mejor. Y si te sobran alimañas, me las traes, que aquí están mejor que en tu mochila. | ¡Tienes el Cuaderno de campo! La tía Paca ya te venderá redes en su espartería de Badajoz.
+
+# recompensa: objeto:cantidad, separados por |   (perras, red, red_fina, unguento, caldo)
+recompensa: red:5
+# bandera: marca que queda puesta al cumplirla. «cuaderno» da el Cuaderno de campo y hace que la tienda venda redes.
+bandera: cuaderno

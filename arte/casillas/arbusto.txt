@@ -1,0 +1,17 @@
+// Arbusto redondo
+................
+................
+....kkkkkkkk....
+..kkVVVVvvvvkk..
+.kVVVvVvvvvvvuk.
+.kVVvvvvvvvuuuk.
+kVVvvvVvvvvuuuuk
+kVvvvvvvvuvvuuuk
+kvvvVvvvvvuuuuuk
+kvvvvvuvvuuuuuuk
+kvvuvvvuuuuuuuuk
+.kvvuvuuuuuuuuk.
+.kuuuuuuuuuuuuk.
+..kkuuuuuuuukk..
+....kkkkkkkk....
+................

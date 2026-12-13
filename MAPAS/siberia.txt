@@ -1,0 +1,97 @@
+// Mapa «siberia». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: La Siberia
+rotulo: LA SIBERIA
+interior: no
+region: siberia
+hierba j: siberia_jaras
+
+MAPA
+   0         1         2         3         
+   0123456789012345678901234567890123456789
+00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+01 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+02 E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E
+03 E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E
+04 E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE
+05 E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE
+06 Ejjj.........~~~~~~~~~~.......E..jjjjjjE
+07 EjjjjjE..........................jjjjj.E
+08 Ejjjjj....E....jjjjjj....E.......jjj...E
+09 E.jjj.........jjjjjjjj.................E
+10 E.............jjjjjjjj.................E
+11 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+12 E....jjjjj....E.....jjjjjjj............E
+13 E...jjjjjjj.........jjjjjjjj....E......E
+14 E...jjjjjjj....E....jjjjjjjj...........E
+15 E....jjjjj...........jjjjjj.....jjjj...E
+16 E.E.............E..............jjjjjj..E
+17 E.......jjjj...................jjjjjj..E
+18 E......jjjjjj......E....f.......jjjj...E
+19 E......jjjjjj.............E............E
+20 E..E....jjjj.....f.....................E
+21 E..........................E...........E
+22 EEEEEEEEEE,EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,11 -> merida 26,10 izquierda
+10,22 -> jaral_1 6,9 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 3,10
+tipo: cartel
+texto: LA SIBERIA EXTREMEÑA. Tierra de embalses, jaras y encinas. | Coto vigilado: aquí las alimañas se capturan y se cuidan, no se abaten. Al sur, el jaral.
+
+COSA 37,10
+tipo: cartel
+texto: El camino sigue hacia Herrera del Duque. | (Próximamente.)
+
+COSA 12,7
+tipo: cartel
+texto: Embalse de la Siberia. Hay quien llama a esta comarca la costa dulce de Extremadura.
+
+COSA 24,10
+tipo: npc
+sprite: personas/guarda
+id: guarda_coto
+nombre: el guarda del coto
+guion: combate
+especie: hozon
+nivel: 5
+perras: 30
+texto: Guarda del coto: Buenas. Entre las jaras hay ciervos, jabalíes y perdices. | ¿Llevas alimañas? Pues a ver qué tal las tienes enseñadas. ¡Combate de inspección!
+texto_gana: Guarda del coto: Bien llevadas, sí señor. El reglamento dice que al que gana se le paga.
+texto_despues: Guarda del coto: De noche sale el búho real. Y si ves una avutarda, no hagas ruido: quedan muy pocas.
+
+COSA 20,7
+tipo: npc
+sprite: personas/guarda
+id: guarda_embalse
+nombre: el guarda del embalse
+guion: combate
+especie: patirroja
+nivel: 6
+perras: 35
+texto: Guarda del embalse: ¡Alto! ¿Licencia de paseo? ¿No? Pues combate, que es lo que marca el protocolo.
+texto_gana: Guarda del embalse: Conforme. Firmo aquí, sello allá y esto es tuyo.
+texto_despues: Guarda del embalse: A este embalse lo llaman mar de dentro. Yo lo llamo «mi mesa de oficina».
+
+COSA 10,21
+tipo: cosa
+sprite: personas/cadena
+id: cadena_jaral
+nombre: la cadena del jaral
+si_no_bandera: jaral_abierto
+texto: COTO DE LA SIBERIA. Jaral cerrado al paso. | Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa.
+
+COSA 11,21
+tipo: npc
+sprite: personas/guarda
+id: guarda_jaral
+nombre: el guarda del jaral
+texto: Guarda del coto: ¿Al jaral? Tú mismo. Yo entré una vez de chico y salí con barba.

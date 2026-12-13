@@ -1,0 +1,222 @@
+extends Node
+## Misiones: se leen de datos/misiones.json, que sale de las fichas de la carpeta MISIONES/
+## (python3 herramientas/misiones.py aplicar). Aquí no hay ninguna misión escrita: solo las reglas.
+##
+## Tipos: capturar (tener capturada una alimaña y volver a quien la dio), vencer (ganar un combate fijo del mapa
+## y volver), hablar (ir a ver a alguien), llevar (lo mismo, con un objeto que se entrega) y llegar (pisar un sitio).
+## Con «vuelve: si», en hablar y llevar hay que volver después a quien dio la misión.
+## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
+
+const NOMBRES := {"red": ["red de captura", "redes de captura"], "unguento": ["ungüento", "ungüentos"]}
+
+func lista() -> Array:
+	return Datos.misiones
+
+func estado(id: String) -> String:
+	var m = Partida.datos.get("misiones", {})
+	return str(m.get(id, "")) if typeof(m) == TYPE_DICTIONARY else ""
+
+func _poner(id: String, e: String) -> void:
+	if typeof(Partida.datos.get("misiones")) != TYPE_DICTIONARY:
+		Partida.datos["misiones"] = {}
+	Partida.datos["misiones"][id] = e
+
+func disponible(m: Dictionary) -> bool:
+	if estado(m["id"]) != "" or not Partida.bandera("inicial_elegido"):
+		return false
+	var antes := str(m.get("despues_de", ""))
+	return antes == "" or estado(antes) == "hecha"
+
+## Capturar: la alimaña consta como capturada en el Cuaderno. Vencer: se ha ganado ese combate fijo.
+func cumplida(m: Dictionary) -> bool:
+	if m["tipo"] == "capturar":
+		return str(Partida.datos["cuaderno"].get(m.get("alimana", ""), "")) == "capturada"
+	if m["tipo"] == "vencer":
+		return Partida.bandera("vencido_" + str(m.get("rival", "")))
+	return false
+
+func paginas(texto: String) -> Array:
+	var r: Array = []
+	for trozo in texto.split("|", false):
+		if trozo.strip_edges() != "":
+			r.append(trozo.strip_edges())
+	return r if not r.is_empty() else ["..."]
+
+func _persona(id: String) -> String:
+	return str(Datos.personas.get(id, {}).get("nombre", id))
+
+## Una línea que dice qué hay que hacer: la de la ficha o, si no la trae, una hecha sola.
+func resumen(m: Dictionary) -> String:
+	if str(m.get("resumen", "")) != "":
+		return str(m["resumen"])
+	match str(m["tipo"]):
+		"capturar":
+			var quien := (" y vuelve a ver a %s" % _persona(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
+			return "Captura a %s%s." % [str(Datos.alimanas.get(m["alimana"], {}).get("nombre", m["alimana"])), quien]
+		"vencer":
+			var quien2 := (" y vuelve a ver a %s" % _persona(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
+			return "Vence a %s%s." % [_persona(m["rival"]), quien2]
+		"hablar":
+			return "Ve a hablar con %s." % _persona(m["persona"])
+		"llevar":
+			return "Lleva %s a %s." % [m.get("objeto", "el encargo"), _persona(m["persona"])]
+		"llegar":
+			return "Llega a %s." % str(Datos.mapa(m["lugar"]["mapa"]).get("nombre", m["lugar"]["mapa"]))
+	return ""
+
+func _texto_recompensa(m: Dictionary) -> String:
+	var trozos: Array = []
+	for r in m.get("recompensa", []):
+		var n := int(r["cuantos"])
+		var id := str(r["objeto"])
+		var nombre: String
+		if NOMBRES.has(id):
+			nombre = NOMBRES[id][0 if n == 1 else 1]
+		else:
+			nombre = str(Datos.objetos.get(id, {}).get("nombre", id)).to_lower()
+		trozos.append("%d %s" % [n, nombre])
+	if trozos.is_empty():
+		return ""
+	if trozos.size() == 1:
+		return trozos[0]
+	return ", ".join(trozos.slice(0, trozos.size() - 1)) + " y " + trozos.back()
+
+func _empezar(P, m: Dictionary) -> void:
+	_poner(m["id"], "activa")
+	print("MISION activa ", m["id"])
+	var texto: Array = paginas(str(m.get("texto_inicio", ""))) if str(m.get("texto_inicio", "")) != "" else []
+	texto.append("Misión nueva: «%s». %s" % [m["titulo"], resumen(m)])
+	await P.decir(texto)
+	if cumplida(m) and str(m.get("la_da", "")) == "":
+		await completar(P, m)
+
+func completar(P, m: Dictionary) -> void:
+	_poner(m["id"], "hecha")
+	if str(m.get("bandera", "")) != "":
+		Partida.poner_bandera(str(m["bandera"]))
+	for r in m.get("recompensa", []):
+		Partida.sumar(str(r["objeto"]), int(r["cuantos"]))
+	print("MISION hecha ", m["id"])
+	var texto: Array = paginas(str(m.get("texto_fin", ""))) if str(m.get("texto_fin", "")) != "" else []
+	var premio := _texto_recompensa(m)
+	texto.append("Misión cumplida: «%s».%s" % [m["titulo"], (" Recibes %s." % premio) if premio != "" else ""])
+	await P.decir(texto)
+	Partida.guardar_solo()
+
+## Al hablar con alguien. Devuelve true si la conversación ha sido de una misión (y entonces no dice lo suyo de siempre).
+func al_hablar(P, o: Dictionary) -> bool:
+	var quien := str(o.get("id", ""))
+	if quien == "":
+		return false
+	for m in lista():
+		if estado(m["id"]) == "activa" and m["tipo"] in ["hablar", "llevar"] and m.get("persona", "") == quien:
+			if bool(m.get("vuelve", false)):
+				_poner(m["id"], "vuelta")
+				print("MISION vuelta ", m["id"])
+				var tp := str(m.get("texto_persona", ""))
+				await P.decir(paginas(tp) if tp != "" else ["Hecho. Ahora toca volver."])
+				Partida.guardar_solo()
+			else:
+				await completar(P, m)
+				await _ofrecer(P, quien)
+			return true
+	for m in lista():
+		if m.get("la_da", "") != quien:
+			continue
+		var e := estado(m["id"])
+		if e == "vuelta" or (e == "activa" and cumplida(m)):
+			await completar(P, m)
+			await _ofrecer(P, quien)
+			return true
+		if e == "activa":
+			var t := str(m.get("texto_pendiente", ""))
+			await P.decir(paginas(t) if t != "" else [resumen(m)])
+			return true
+	return await _ofrecer(P, quien)
+
+## Si esa persona tiene una misión que dar, la da. Devuelve si la ha dado.
+func _ofrecer(P, quien: String) -> bool:
+	for m in lista():
+		if m.get("la_da", "") == quien and disponible(m):
+			await _empezar(P, m)
+			if cumplida(m):
+				await completar(P, m)
+			Partida.guardar_solo()
+			return true
+	return false
+
+func _en_lugar(m: Dictionary, mapa: String, x: int, y: int) -> bool:
+	var l: Dictionary = m.get("lugar", {})
+	if str(l.get("mapa", "")) != mapa:
+		return false
+	if not l.has("x"):
+		return true
+	return abs(int(l["x"]) - x) <= 1 and abs(int(l["y"]) - y) <= 1
+
+func _empieza_aqui(m: Dictionary, mapa: String, x: int, y: int) -> bool:
+	if str(m.get("la_da", "")) != "" or not disponible(m):
+		return false
+	var l: Dictionary = m.get("empieza_en", {})
+	if l.is_empty():
+		return true
+	if str(l.get("mapa", "")) != mapa:
+		return false
+	return not l.has("x") or (abs(int(l["x"]) - x) <= 1 and abs(int(l["y"]) - y) <= 1)
+
+## ¿Pasa algo de misiones al pisar esta casilla? (misiones que empiezan solas, o sitios a los que había que llegar)
+func algo_al_pisar(mapa: String, x: int, y: int) -> bool:
+	for m in lista():
+		if _empieza_aqui(m, mapa, x, y):
+			return true
+		if m["tipo"] == "llegar" and estado(m["id"]) == "activa" and _en_lugar(m, mapa, x, y):
+			return true
+	return false
+
+func al_pisar(P, mapa: String, x: int, y: int) -> void:
+	for m in lista():
+		if _empieza_aqui(m, mapa, x, y):
+			await _empezar(P, m)
+	for m in lista():
+		if m["tipo"] == "llegar" and estado(m["id"]) == "activa" and _en_lugar(m, mapa, x, y):
+			await completar(P, m)
+
+## Señal sobre la cabeza de una persona: "!" si tiene una misión que dar o una que se le puede entregar ya.
+func marca(o: Dictionary) -> String:
+	var quien := str(o.get("id", ""))
+	if quien == "":
+		return ""
+	for m in lista():
+		var e := estado(m["id"])
+		if e == "activa" and m["tipo"] in ["hablar", "llevar"] and m.get("persona", "") == quien:
+			return "!"
+		if m.get("la_da", "") == quien and (e == "vuelta" or (e == "activa" and cumplida(m)) or disponible(m)):
+			return "!"
+	return ""
+
+## Lo que se lleva encima por encargo (misiones de llevar en marcha).
+func encargos() -> Array:
+	var r: Array = []
+	for m in lista():
+		if m["tipo"] == "llevar" and estado(m["id"]) == "activa" and str(m.get("objeto", "")) != "":
+			r.append("%s (para %s)" % [str(m.get("objeto", "encargo")), _persona(m["persona"])])
+	return r
+
+## Páginas del diario de misiones del menú.
+func diario() -> Array:
+	var activas: Array = []
+	var hechas: Array = []
+	for m in lista():
+		match estado(m["id"]):
+			"activa", "vuelta": activas.append(m)
+			"hecha": hechas.append(str(m["titulo"]))
+	var pags: Array = []
+	if activas.is_empty():
+		pags.append("No tienes ninguna misión en marcha. Habla con la gente: quien tiene algo que pedirte lleva un aviso amarillo sobre la cabeza.")
+	for i in activas.size():
+		var que := resumen(activas[i])
+		if estado(activas[i]["id"]) == "vuelta":
+			que = "Hecho lo difícil: vuelve a ver a %s." % _persona(activas[i]["la_da"])
+		pags.append("En marcha (%d de %d): «%s». %s" % [i + 1, activas.size(), activas[i]["titulo"], que])
+	if not hechas.is_empty():
+		pags.append("Cumplidas (%d de %d): %s." % [hechas.size(), lista().size(), ", ".join(hechas)])
+	return pags

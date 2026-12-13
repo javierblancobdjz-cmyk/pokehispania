@@ -1,0 +1,34 @@
+// Mapa «jaral_3». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: El jaral
+rotulo: 
+interior: no
+region: siberia
+hierba j: jaral
+
+MAPA
+   0         1  
+   0123456789012
+00 JJJJJJ,JJJJJJ
+01 JJJJJO,OJJJJJ
+02 JJJJ..,..JJJJ
+03 JJJ.j.,...JJJ
+04 JO....,...jXJ
+05 ,,,,,,,,,,,,,
+06 JO..j.,....XJ
+07 JJJ...,.j.JJJ
+08 JJJJ..,..JJJJ
+09 JJJJJJ,JJJJJJ
+10 JJJJJJ,JJJJJJ
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+6,0 -> jaral_1 6,9 arriba
+0,5 -> jaral_perro 6,9 arriba
+12,5 -> jaral_4 6,9 arriba
+6,10 -> jaral_1 6,9 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

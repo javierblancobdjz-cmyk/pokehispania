@@ -1,0 +1,37 @@
+# Nutrío · Nutria (joven)
+# Dibujo: dibujos/nutrio.png (se pinta en arte/alimanas/nutrio.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: nutrio
+nombre: Nutrío
+nombre_comun: Nutria (joven)
+nombre_latin: Lutra lutra
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: lutragua
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 32
+
+vida: 64
+ataque: 58
+defensa: 58
+velocidad: 64
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | chapuzon:5 | coletazo:14 | mordisco:22 | remolino:34
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Ríos, embalses y charcas con orillas tranquilas y vegetación
+comportamiento: Juguetona: se desliza por los taludes de barro y persigue peces y cangrejos
+dato: Marca su territorio con excrementos en piedras visibles de la orilla
+fuente: Sin contrastar

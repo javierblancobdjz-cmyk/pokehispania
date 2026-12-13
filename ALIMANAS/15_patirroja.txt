@@ -1,0 +1,37 @@
+# Patirroja · Perdiz roja
+# Dibujo: dibujos/patirroja.png (se pinta en arte/alimanas/patirroja.txt)
+# Sale en: siberia_jaras (niveles 2 a 4)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: patirroja
+nombre: Patirroja
+nombre_comun: Perdiz roja
+nombre_latin: Alectoris rufa
+
+# tipo: uno de datos/tipos.json
+tipo: tierra
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 42
+ataque: 44
+defensa: 42
+velocidad: 64
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | hozada:5 | aleteo:11 | polvareda:18
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Campos de cultivo, dehesas abiertas y monte bajo
+comportamiento: Prefiere correr a volar; anida en el suelo, en una depresión entre las hierbas
+dato: Los pollos, los perdigones, siguen a los padres a las pocas horas de nacer
+fuente: Sin contrastar

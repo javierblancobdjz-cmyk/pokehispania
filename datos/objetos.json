@@ -1,0 +1,25 @@
+{
+	"_leeme": "Objetos especiales: no se gastan. clase calzado = se llevan puestos o quitados (velocidad multiplica el paso). clase especial = se pueden poner en el atajo rápido; uso dice qué hacen (pescar, otear). Propuesta de la máquina: Javier no la ha confirmado. icono: dibujo de arte/ que sale en el botón.",
+	"zapatillas": {
+		"nombre": "Zapatillas",
+		"clase": "calzado",
+		"velocidad": 1.8,
+		"descripcion": "Con ellas puestas se va al trote.",
+		"icono": "iconos/zapatillas"
+	},
+	"cana": {
+		"nombre": "Caña de pescar",
+		"clase": "especial",
+		"uso": "pescar",
+		"prob": 0.6,
+		"descripcion": "Para echarla mirando al agua.",
+		"icono": "iconos/cana"
+	},
+	"prismaticos": {
+		"nombre": "Prismáticos",
+		"clase": "especial",
+		"uso": "otear",
+		"descripcion": "Para saber qué alimañas viven en la zona.",
+		"icono": "iconos/prismaticos"
+	}
+}

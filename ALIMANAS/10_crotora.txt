@@ -1,0 +1,37 @@
+# Crotora · Cigüeña blanca
+# Dibujo: dibujos/crotora.png (se pinta en arte/alimanas/crotora.txt)
+# Sale en: badajoz_rio (niveles 2 a 4)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: crotora
+nombre: Crotora
+nombre_comun: Cigüeña blanca
+nombre_latin: Ciconia ciconia
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 56
+ataque: 50
+defensa: 46
+velocidad: 52
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:6 | picado:18
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Vegas, dehesas, charcas y torres de pueblos y ciudades
+comportamiento: Anida en campanarios y postes; saluda a su pareja echando la cabeza atrás y crotorando con el pico
+dato: Muchas cigüeñas ya no emigran a África y pasan el invierno en Extremadura
+fuente: Sin contrastar

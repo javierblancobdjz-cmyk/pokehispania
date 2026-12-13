@@ -1,0 +1,17 @@
+// Cadena que cierra un camino
+................
+................
+................
+................
+.kk..........kk.
+kBBk........kBBk
+kBBk........kBBk
+kBBkAkAkAkAkkBBk
+kBBkkAkAkAkAkBBk
+kBBk........kBBk
+kBBk..krrk..kBBk
+kBBk..krrk..kBBk
+kBBk...kk...kBBk
+kBBk........kBBk
+kkkk........kkkk
+................

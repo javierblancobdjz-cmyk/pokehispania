@@ -1,0 +1,169 @@
+{
+	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas. alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta.",
+	".": {
+		"sprite": "casillas/hierba",
+		"color": "74c365",
+		"adornos": [
+			{
+				"sprite": "casillas/mata",
+				"de_cada_100": 16
+			},
+			{
+				"sprite": "casillas/flor_blanca",
+				"de_cada_100": 4
+			},
+			{
+				"sprite": "casillas/flor_rosa",
+				"de_cada_100": 4
+			},
+			{
+				"sprite": "casillas/flor_amarilla",
+				"de_cada_100": 2
+			},
+			{
+				"sprite": "casillas/piedras",
+				"de_cada_100": 1
+			}
+		]
+	},
+	",": {
+		"sprite": "casillas/camino",
+		"color": "ead29f"
+	},
+	"f": {
+		"sprite": "casillas/flores",
+		"color": "8fbf74"
+	},
+	"j": {
+		"sprite": "casillas/jara",
+		"base": ".",
+		"color": "2f6b3a",
+		"encuentro": true
+	},
+	"r": {
+		"sprite": "casillas/carrizo",
+		"base": ".",
+		"color": "5a9a52",
+		"encuentro": true
+	},
+	"E": {
+		"sprite": "casillas/encina",
+		"base": ".",
+		"color": "1f4a2c",
+		"solido": true,
+		"alto": true
+	},
+	"~": {
+		"sprite": "casillas/agua",
+		"color": "3f8fc0",
+		"solido": true,
+		"agua": true,
+		"adornos": [
+			{
+				"sprite": "casillas/nenufar",
+				"de_cada_100": 5,
+				"lejos_de_orilla": true
+			},
+			{
+				"sprite": "casillas/roca_agua",
+				"de_cada_100": 2,
+				"lejos_de_orilla": true
+			}
+		],
+		"juncos_de_cada_100": 30
+	},
+	"p": {
+		"sprite": "casillas/puente",
+		"color": "9a6a3c"
+	},
+	"#": {
+		"sprite": "casillas/muro",
+		"color": "f0f3e6",
+		"solido": true
+	},
+	"T": {
+		"sprite": "casillas/tejado",
+		"color": "b8432f",
+		"solido": true
+	},
+	"P": {
+		"sprite": "casillas/puerta",
+		"color": "5e3d20"
+	},
+	"v": {
+		"sprite": "casillas/valla",
+		"base": ".",
+		"color": "9a6a3c",
+		"solido": true
+	},
+	"m": {
+		"sprite": "casillas/muralla",
+		"color": "a8b5b2",
+		"solido": true
+	},
+	"s": {
+		"sprite": "casillas/suelo",
+		"color": "e6cfa3"
+	},
+	"x": {
+		"sprite": "casillas/pared",
+		"color": "f2e3a0",
+		"solido": true
+	},
+	"a": {
+		"sprite": "casillas/alfombra",
+		"color": "b8432f"
+	},
+	"M": {
+		"sprite": "casillas/mesa",
+		"base": "s",
+		"color": "9a6a3c",
+		"solido": true
+	},
+	"L": {
+		"sprite": "casillas/estanteria",
+		"color": "5e3d20",
+		"solido": true
+	},
+	"C": {
+		"sprite": "casillas/cama",
+		"base": "s",
+		"color": "8fc7e8",
+		"solido": true
+	},
+	"W": {
+		"sprite": "casillas/ventana",
+		"color": "f7efd9",
+		"solido": true
+	},
+	"b": {
+		"sprite": "casillas/arbusto",
+		"base": ".",
+		"color": "52a94b",
+		"solido": true
+	},
+	"J": {
+		"sprite": "casillas/jara_alta",
+		"color": "1f4a2c",
+		"solido": true
+	},
+	"X": {
+		"sprite": "casillas/flor_manchada",
+		"color": "7a2a22",
+		"solido": true
+	},
+	"O": {
+		"sprite": "casillas/flor_lisa",
+		"color": "f0f3e6",
+		"solido": true
+	},
+	"R": {
+		"sprite": "casillas/calzada",
+		"color": "d6dcde"
+	},
+	"h": {
+		"sprite": "casillas/huerta",
+		"color": "9a6a3c",
+		"solido": true
+	}
+}

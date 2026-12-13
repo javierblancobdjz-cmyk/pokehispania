@@ -1,0 +1,17 @@
+// Árbol de copa redonda
+....kkkkkkkk....
+..kkVVVVVvvvkk..
+.kVVVVvVvvvvvuk.
+kVVVvVVvvvvvvuuk
+kVVvvvvvvVvvuuuk
+kVvvvVvvvvvvuuuk
+kvvvvvvvvvvuuuuk
+kvvVvvvvuvvuuuuk
+kvvvvvuvvuuuuuuk
+kvvuvvvuuuuuuuuk
+.kvvuvuuuuuuuuk.
+..kkuuuukkuuukk.
+....kkBbbBkkk...
+.....kBbbBk.....
+.....kBbBBk.....
+.....kkkkkk.....
