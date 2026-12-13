@@ -73,6 +73,15 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `O` | flor lisa | no se pisa |
 | `R` | calzada |  |
 | `h` | huerta | no se pisa |
+| `B` | puente de piedra | el agua de debajo enseña sus arcos |
+| `K` | torre de muralla | no se pisa |
+| `A` | muralla con almenas | no se pisa |
+| `N` | torre con nido de cigüeña | no se pisa |
+| `Q` | torre ochavada (Alcazaba de Badajoz) | no se pisa |
+| `c` | columnas del teatro romano | no se pisa |
+| `e` | escena del teatro | no se pisa |
+| `g` | gradas del teatro | no se pisa |
+| `D` | presa del embalse | no se pisa |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 
@@ -114,6 +123,7 @@ texto: Puesto de campo. | No tocar las muestras.
 |---|---|
 | `tipo` | `npc` (persona o animal), `cartel`, `cosa` (un objeto que se mira: una cesta, una cadena) o `invisible` (no se ve, pero al mirar esa casilla sale su texto). |
 | `sprite` | Su dibujo, de `arte/` (por ejemplo `personas/pastor`). |
+| `rotulo` | En un cartel: un nombre corto que se ve siempre encima, sin tener que leerlo (`rotulo: Al jaral`). |
 | `id`, `nombre` | Para que las misiones puedan nombrarla (`persona: tio_anselmo`). |
 | `texto` | Lo que dice. La barra `|` pasa de pantalla. |
 | `si_bandera` / `si_no_bandera` | Solo está si se ha cumplido (o si no se ha cumplido) algo. Las banderas las ponen las misiones. |
@@ -129,11 +139,25 @@ texto: Puesto de campo. | No tocar las muestras.
 | `marca` | Con `captura: si`: la marca que queda en el Cuaderno al capturarla (por ejemplo `con collar`). |
 | `entrada` | Con `guion: combate`: `jefe` = entra en combate como los grandes (ver abajo). |
 
+## Que las salidas se vean
+
+Cada salida lleva su camino (`,` o calzada `R`) hasta el borde y, al lado, un cartel con flecha: un `cartel` con `sprite: casillas/cartel_arriba` (o `cartel_abajo`, `cartel_izquierda`, `cartel_derecha`) y su `rotulo` con el sitio al que lleva. El cartel va a un lado del camino, nunca encima, y no en una casilla donde luego aparezca otra cosa por una bandera.
+
+```
+COSA 9,21
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Al jaral
+texto: Al sur, el jaral.
+```
+
+En las casas no hace falta: el felpudo de la salida lleva su flecha solo. Fuera del mapa, el camino de la salida sigue pintado hasta el borde de la pantalla.
+
 ## Añadir un mapa nuevo
 
 1. Copia un mapa parecido con otro nombre, en minúsculas y sin tildes ni espacios: `valle_jerte.txt`.
 2. Dibújalo. Rodéalo de algo que no se pise (árboles `E`, pared `x`).
-3. Ponle una salida hacia el mapa de al lado, y en el mapa de al lado una salida hacia él.
+3. Ponle una salida hacia el mapa de al lado, y en el mapa de al lado una salida hacia él. Con su camino y su cartel con flecha (arriba, «Que las salidas se vean»).
 4. `python3 herramientas/mapas.py aplicar`.
 
 ## Qué comprueba

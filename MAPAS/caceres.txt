@@ -12,9 +12,9 @@ region: caceres
 MAPA
    0         1         2
    012345678901234567890123
-00 mmmmmmmmmmmmmmmmmmmmmmmm
+00 KAAAKAAAAAANAAAANAAAAAAK
 01 mRRRRRRRRRRRRRRRRRRRRRRm
-02 mmmmpmmmmmmmvmmmmTmmmmmm
+02 mmmmpmmmmmmKvKmmmTmmmmmm
 03 m...p.......R....#..TTTm
 04 m...........R....#..TTTm
 05 mTTTT.......R.......W#Wm
@@ -27,7 +27,7 @@ MAPA
 12 m.TTTT......R....f.....m
 13 m.W#W#b.....R..........m
 14 m...........R..........m
-15 mmmmmmmmmmmmRmmmmmmmmmmm
+15 KAAAANAAAAAKRKAAAANAAAAK
 FIN
 
 SALIDAS
@@ -163,3 +163,9 @@ COSA 12,3
 tipo: cartel
 si_bandera: muralla_ganada
 texto: Vía de la Plata. Al norte, Plasencia y el valle del Jerte. | (Próximamente. Los cerezos ya se están preparando.)
+
+COSA 11,14
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Los Llanos
+texto: Al sur, por el Arco de la Estrella, los Llanos de Cáceres.

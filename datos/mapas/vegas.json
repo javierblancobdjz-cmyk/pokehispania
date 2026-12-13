@@ -90,6 +90,26 @@
 			"texto": [
 				"Mérida, todo recto. Ovejas, a discreción."
 			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Badajoz",
+			"texto": [
+				"Al oeste, Badajoz."
+			]
+		},
+		{
+			"x": 24,
+			"y": 6,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Mérida",
+			"texto": [
+				"Al este, Mérida."
+			]
 		}
 	]
 }

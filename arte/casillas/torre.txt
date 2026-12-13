@@ -1,0 +1,17 @@
+// Torre de muralla, con almenas
+kkkkeekkkkeekkkk
+kSSkeekSSkeekSSk
+kSSkkkkSSkkkkSSk
+kSSSSSSSSSSSSSSk
+kAAAAAAAAAAAAAAk
+kSSSSSSSASSSSSSk
+kaaaaaaaAaaaaaak
+kaaaakkaAaaaaaak
+kAAAAkkAAAAAAAAk
+kSSSAkkSSSSASSSk
+kaaaAaaaaaaAaaak
+kaaaAaaaaaaAaaak
+kAAAAAAAAAAAAAAk
+kSSSSSSSASSSSSSk
+kaaaaaaaAaaaaaak
+kkkkkkkkkkkkkkkk

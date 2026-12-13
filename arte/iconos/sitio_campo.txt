@@ -1,0 +1,10 @@
+// Mapa de la región: campo (espigas)
+.........
+....Y....
+.Y..Y..Y.
+.Y.YYY.Y.
+YYY.Y.YYY
+.Y..G..Y.
+.G..G..G.
+.G..G..G.
+GGGGGGGGG

@@ -229,6 +229,26 @@
 				"Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste.",
 				"Es un jabalí con las cosas claras."
 			]
+		},
+		{
+			"x": 15,
+			"y": 3,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Cáceres",
+			"texto": [
+				"Al norte, Cáceres."
+			]
+		},
+		{
+			"x": 13,
+			"y": 19,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Mérida",
+			"texto": [
+				"Al sur, Mérida."
+			]
 		}
 	]
 }

@@ -4,9 +4,9 @@
 	"interior": false,
 	"region": "caceres",
 	"filas": [
-		"mmmmmmmmmmmmmmmmmmmmmmmm",
+		"KAAAKAAAAAANAAAANAAAAAAK",
 		"mRRRRRRRRRRRRRRRRRRRRRRm",
-		"mmmmpmmmmmmmvmmmmTmmmmmm",
+		"mmmmpmmmmmmKvKmmmTmmmmmm",
 		"m...p.......R....#..TTTm",
 		"m...........R....#..TTTm",
 		"mTTTT.......R.......W#Wm",
@@ -19,7 +19,7 @@
 		"m.TTTT......R....f.....m",
 		"m.W#W#b.....R..........m",
 		"m...........R..........m",
-		"mmmmmmmmmmmmRmmmmmmmmmmm"
+		"KAAAANAAAAAKRKAAAANAAAAK"
 	],
 	"salidas": [
 		{
@@ -231,6 +231,16 @@
 			"texto": [
 				"Vía de la Plata. Al norte, Plasencia y el valle del Jerte.",
 				"(Próximamente. Los cerezos ya se están preparando.)"
+			]
+		},
+		{
+			"x": 11,
+			"y": 14,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Los Llanos",
+			"texto": [
+				"Al sur, por el Arco de la Estrella, los Llanos de Cáceres."
 			]
 		}
 	]

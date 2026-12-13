@@ -39,3 +39,24 @@ sprite: personas/botanica
 id: botanica
 nombre: la botánica
 texto: Botánica: Cucha qué cosa: esta tiene cinco lunares y la de al lado ninguno. Y son la misma planta. | El campo no da puntada sin hilo.
+
+COSA 5,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+texto: Senda del norte.
+
+COSA 2,4
+tipo: cartel
+sprite: casillas/cartel_izquierda
+texto: Senda del oeste.
+
+COSA 10,6
+tipo: cartel
+sprite: casillas/cartel_derecha
+texto: Senda del este.
+
+COSA 7,8
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: La Siberia
+texto: Salida a la Siberia.

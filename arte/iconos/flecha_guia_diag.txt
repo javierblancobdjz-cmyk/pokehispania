@@ -1,0 +1,12 @@
+// Flecha de la misión, en diagonal: arriba a la derecha
+....kkkkkkk
+....kYYYYYk
+.....kYYYYk
+....kYYYYYk
+...kYYYYYYk
+..kYYYkYYYk
+.kYYYk.kYYk
+kYYYk...kkk
+.kYk.......
+..k........
+...........

@@ -1,0 +1,17 @@
+// Escena del teatro: suelo de losas claras y frente del escenario
+kkkkkkkkkkkkkkkk
+TTTTTTTTTTTTTTTT
+TTTTtTTTTTTTTTTT
+TTTTTTTTTTTtTTTT
+TTTTTTTTTTTTTTTT
+TtTTTTTTTTTTTTTT
+TTTTTTTTtTTTTTTT
+TTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTtTT
+TTTtTTTTTTTTTTTT
+TTTTTTTTTTTTTTTT
+tttttttttttttttt
+kkkkkkkkkkkkkkkk
+SSkSSSSSSSkSSSSS
+aakaaaaaaakaaaaa
+kkkkkkkkkkkkkkkk

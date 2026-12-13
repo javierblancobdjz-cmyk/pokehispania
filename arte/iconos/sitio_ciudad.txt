@@ -1,0 +1,10 @@
+// Mapa de la región: ciudad (torre y casa)
+kkk......
+kSk..k...
+kSk.krk..
+kSkkrrrk.
+kSkrrrrrk
+kSkkwwwk.
+kSk.wkwk.
+kSk.wkwk.
+kkkkkkkkk

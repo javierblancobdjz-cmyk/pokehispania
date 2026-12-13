@@ -1,5 +1,5 @@
 {
-	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas. alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta.",
+	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas. alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse.",
 	".": {
 		"sprite": "casillas/hierba",
 		"color": "74c365",
@@ -164,6 +164,53 @@
 	"h": {
 		"sprite": "casillas/huerta",
 		"color": "9a6a3c",
+		"solido": true
+	},
+	"B": {
+		"sprite": "casillas/puente_piedra",
+		"color": "d6dcde",
+		"puente": true
+	},
+	"K": {
+		"sprite": "casillas/torre",
+		"color": "a8b5b2",
+		"solido": true
+	},
+	"A": {
+		"sprite": "casillas/almenas",
+		"color": "a8b5b2",
+		"solido": true
+	},
+	"N": {
+		"sprite": "casillas/torre_nido",
+		"base": "K",
+		"color": "a8b5b2",
+		"solido": true
+	},
+	"Q": {
+		"sprite": "casillas/torre_ochavada",
+		"base": ".",
+		"color": "e6cfa3",
+		"solido": true
+	},
+	"c": {
+		"sprite": "casillas/columnas",
+		"color": "f0f3e6",
+		"solido": true
+	},
+	"e": {
+		"sprite": "casillas/escena",
+		"color": "e6cfa3",
+		"solido": true
+	},
+	"g": {
+		"sprite": "casillas/gradas",
+		"color": "d6dcde",
+		"solido": true
+	},
+	"D": {
+		"sprite": "casillas/presa",
+		"color": "a8b5b2",
 		"solido": true
 	}
 }

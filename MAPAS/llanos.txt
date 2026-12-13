@@ -162,3 +162,15 @@ id: dra_blanco_charca
 nombre: la Dra. Blanco
 si_bandera: nido_puesto
 texto: Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste. | Es un jabalí con las cosas claras.
+
+COSA 15,3
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Cáceres
+texto: Al norte, Cáceres.
+
+COSA 13,19
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Mérida
+texto: Al sur, Mérida.

@@ -23,6 +23,8 @@ var moviendo := false
 var bloqueado := false
 var rotulo_t := 0.0
 var sin_encuentros := 0
+var _en_salida := {}       ## casillas de salida del mapa actual: Vector2i -> true
+var _flechas: Array = []   ## la flecha de la misión en sus ocho direcciones (0 = derecha, y sigue como el reloj)
 
 func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	mapa_id = id
@@ -30,6 +32,9 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	filas = mapa.get("filas", [])
 	alto = filas.size()
 	ancho = str(filas[0]).length() if alto > 0 else 0
+	_en_salida.clear()
+	for s in mapa.get("salidas", []):
+		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
 	jx = x
 	jy = y
 	if d != "":
@@ -574,7 +579,7 @@ func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 	var px := T / 16.0
 	for lado in 4:
 		var v: Vector2i = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)][lado]
-		if _es_agua(x + v.x, y + v.y) or casilla(x + v.x, y + v.y).is_empty():
+		if _es_agua(x + v.x, y + v.y) or casilla(x + v.x, y + v.y).is_empty() or _es_puente(x + v.x, y + v.y):
 			continue
 		for k in 4:
 			var hondo := px * (3 + (_azar(x * 4 + k, y * 4 + lado, 9) % 3))
@@ -597,19 +602,143 @@ func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 		var tj := Arte.textura("casillas/junco")
 		if tj != null:
 			draw_texture_rect(tj, Rect2(p, Vector2(T, T)), false)
+	# Debajo de un puente de piedra se ven sus arcos sobre el agua.
+	if _es_puente(x, y - 1):
+		var ta := Arte.textura("casillas/arcos_puente")
+		if ta != null:
+			draw_texture_rect(ta, Rect2(p, Vector2(T, T)), false)
+
+func _es_puente(x: int, y: int) -> bool:
+	return casilla(x, y).get("puente", false)
 
 func _toca_tierra(x: int, y: int) -> bool:
 	for v in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
-		if not _es_agua(x + v.x, y + v.y) and not casilla(x + v.x, y + v.y).is_empty():
+		if not _es_agua(x + v.x, y + v.y) and not casilla(x + v.x, y + v.y).is_empty() and not _es_puente(x + v.x, y + v.y):
 			return true
 	return false
 
-## Letra para pintar: en exteriores, fuera del mapa hay árboles.
+## Letra para pintar: en exteriores, fuera del mapa hay árboles; pero el camino de una salida sigue recto
+## hasta el borde de la pantalla, para que la salida no sea un hueco entre copas.
 func _letra_vista(x: int, y: int) -> String:
 	var l := letra(x, y)
 	if l == "" and not bool(mapa.get("interior", false)):
+		var cx := clampi(x, 0, ancho - 1)
+		var cy := clampi(y, 0, alto - 1)
+		if (cx == x or cy == y) and _en_salida.has(Vector2i(cx, cy)):
+			return letra(cx, cy)
 		return "E"
 	return l
+
+## Hacia dónde sale del mapa una salida pegada al borde ("" si no está en el borde, como la puerta de una casa).
+func lado_de_salida(x: int, y: int) -> String:
+	if y >= alto - 1:
+		return "abajo"
+	if y <= 0:
+		return "arriba"
+	if x <= 0:
+		return "izquierda"
+	if x >= ancho - 1:
+		return "derecha"
+	return ""
+
+## La flecha de la misión girada: 0 derecha, 1 abajo a la derecha, 2 abajo... 7 arriba a la derecha.
+func _flecha(k: int) -> Texture2D:
+	if _flechas.is_empty():
+		_flechas.resize(8)
+		var bases := {0: Arte.textura("iconos/flecha_guia"), 7: Arte.textura("iconos/flecha_guia_diag")}
+		for primera in bases:
+			if bases[primera] == null:
+				continue
+			var img: Image = bases[primera].get_image()
+			for giro in 4:
+				_flechas[(primera + giro * 2) % 8] = ImageTexture.create_from_image(img)
+				img = img.duplicate()
+				img.rotate_90(CLOCKWISE)
+	return _flechas[posmod(k, 8)]
+
+## Pinta una textura centrada en c con el lado pedido, a píxeles enteros de pantalla (transformación sin el acercamiento).
+func _pintar_icono(tex: Texture2D, c: Vector2, lado: float, tinte: Color = Color.WHITE) -> void:
+	if tex == null:
+		return
+	var l := UI.lado_entero(float(tex.get_width()), lado)
+	var p := ((c - Vector2(l, l) / 2.0) * UI.factor).round() / UI.factor
+	draw_texture_rect(tex, Rect2(p, Vector2(l, l * tex.get_height() / tex.get_width())), false, tinte)
+
+## Cartelitos con nombre encima de los carteles que llevan «rotulo:» en el mapa (los de las salidas).
+func _pintar_rotulos_de_carteles(cam: Vector2) -> void:
+	var z: float = scale.x
+	var vista := pantalla * z
+	var tam := int(roundf(14.0 * z))   # letra pequeña, en proporción a la casilla
+	var alto_r := tam + 12.0
+	for o in mapa.get("objetos", []):
+		var nombre := str(o.get("rotulo", ""))
+		if nombre == "" or str(o.get("tipo", "")) == "invisible" or not objeto_visible(o):
+			continue
+		var arriba := (Vector2(o["x"], o["y"]) * T - cam) * z   # esquina de la casilla, en pantalla
+		if arriba.x < -T * z or arriba.y < -T * z or arriba.x > vista.x or arriba.y > vista.y:
+			continue
+		var w := UI.ancho_texto(nombre, tam) + 20.0
+		var r := Rect2(arriba.x + T * z / 2.0 - w / 2.0, arriba.y - alto_r + 4.0, w, alto_r)
+		if r.position.y < 4.0:
+			r.position.y = arriba.y + T * z - 4.0   # sin sitio arriba (borde de la pantalla): va debajo del cartel
+		r.position.x = clampf(r.position.x, 4.0, maxf(4.0, vista.x - w - 4.0))
+		r.position = (r.position * UI.factor).round() / UI.factor
+		UI.panel(self, r, UI.PAPEL, UI.TINTA, 3)
+		UI.texto(self, r.position + Vector2(10, 3), nombre, tam)
+
+## En las casas, una flecha en el felpudo: por ahí se sale.
+func _pintar_salidas_interior(cam: Vector2) -> void:
+	for c in _en_salida:
+		var k: int = {"derecha": 0, "abajo": 2, "izquierda": 4, "arriba": 6}.get(lado_de_salida(c.x, c.y), -1)
+		var tex: Texture2D = _flecha(k) if k >= 0 else null
+		if tex == null:
+			continue
+		var kp: float = scale.x * UI.factor
+		var lado: float = maxf(1.0, roundf(22.0 * kp / tex.get_width())) * tex.get_width() / kp
+		var p := Vector2(c) * T - cam + Vector2(T - lado, T - lado) / 2.0
+		p = (p * kp).round() / kp
+		draw_texture_rect(tex, Rect2(p, Vector2(lado, lado)), false)
+
+## Flecha de la misión: en el borde de la pantalla, hacia la salida que lleva al siguiente paso; si el paso está
+## a la vista (una persona, una puerta), encima de él. Se apaga en el menú. Se pinta sin el acercamiento del mapa.
+func _pintar_guia(cam: Vector2, margen_arriba: float) -> void:
+	if not Partida.guia_activa() or bloqueado or principal == null or not principal.pila.is_empty():
+		return
+	var g: Dictionary = Misiones.guia(mapa_id, jx, jy)
+	if g.is_empty():
+		return
+	var z: float = scale.x
+	var vista := pantalla * z
+	var medio := Vector2(T, T) * z / 2.0
+	var meta := (Vector2(int(g["x"]), int(g["y"])) * T - cam) * z + medio
+	var yo := (pos_visual - cam) * z + medio
+	var lado := 33.0
+	var en_borde: bool = str(g.get("clase", "")) == "salida" and lado_de_salida(int(g["x"]), int(g["y"])) != ""
+	if not en_borde and Rect2(Vector2.ZERO, vista).grow(-T * z / 2.0).has_point(meta):
+		# A la vista: una flecha hacia abajo sobre la persona, la puerta o la casilla.
+		var c := Vector2(meta.x, maxf(margen_arriba, meta.y - T * z - 6.0))
+		_pintar_icono(_flecha(2), c, lado)
+		return
+	var v := meta - yo
+	if en_borde:
+		# Las salidas del borde del mapa: la flecha mira hacia fuera, más allá de la salida.
+		v += Vector2(VEC[lado_de_salida(int(g["x"]), int(g["y"]))]) * T * z * 2.0
+	if v.length() < 1.0:
+		return
+	var caja := Rect2(44.0, margen_arriba, vista.x - 88.0, vista.y - margen_arriba - 44.0)
+	var centro := Vector2(clampf(yo.x, caja.position.x, caja.end.x), clampf(yo.y, caja.position.y, caja.end.y))
+	# Punto donde la recta del jugador a la meta corta el borde de la caja.
+	var t := INF
+	if v.x > 0.0:
+		t = minf(t, (caja.end.x - centro.x) / v.x)
+	elif v.x < 0.0:
+		t = minf(t, (caja.position.x - centro.x) / v.x)
+	if v.y > 0.0:
+		t = minf(t, (caja.end.y - centro.y) / v.y)
+	elif v.y < 0.0:
+		t = minf(t, (caja.position.y - centro.y) / v.y)
+	var punto := centro + v * t
+	_pintar_icono(_flecha(int(roundf(v.angle() / (PI / 4.0)))), punto, lado)
 
 func _es_edificio(x: int, y: int) -> bool:
 	var l := letra(x, y)
@@ -669,6 +798,8 @@ func _draw() -> void:
 			if exterior:
 				_adornar(l, x, y, p)
 				_perfilar(l, x, y, p)
+	if not exterior:
+		_pintar_salidas_interior(cam)
 	for o in mapa.get("objetos", []):
 		var tipo := str(o.get("tipo", ""))
 		if tipo == "invisible" or not objeto_visible(o):
@@ -722,6 +853,8 @@ func _draw() -> void:
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
+	_pintar_rotulos_de_carteles(cam)
+	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34
 		var w := UI.ancho_texto(rot, tam) + 104

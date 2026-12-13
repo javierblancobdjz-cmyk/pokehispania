@@ -13,23 +13,23 @@
 		"E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E",
 		"E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE",
 		"E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE",
-		"Ejjj.........~~~~~~~~~~.......E..jjjjjjE",
-		"EjjjjjE..........................jjjjj.E",
+		"Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE",
+		"EjjjjjE...............DDDDDDDD...jjjjj.E",
 		"Ejjjjj....E....jjjjjj....E.......jjj...E",
 		"E.jjj.........jjjjjjjj.................E",
 		"E.............jjjjjjjj.................E",
 		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
-		"E....jjjjj....E.....jjjjjjj............E",
-		"E...jjjjjjj.........jjjjjjjj....E......E",
-		"E...jjjjjjj....E....jjjjjjjj...........E",
-		"E....jjjjj...........jjjjjj.....jjjj...E",
-		"E.E.............E..............jjjjjj..E",
-		"E.......jjjj...................jjjjjj..E",
-		"E......jjjjjj......E....f.......jjjj...E",
-		"E......jjjjjj.............E............E",
-		"E..E....jjjj.....f.....................E",
-		"E..........................E...........E",
-		"EEEEEEEEEE,EEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"E....jjjjj,...E.....jjjjjjj............E",
+		"E...jjjjjj,.........jjjjjjjj....E......E",
+		"E...jjjjjj,....E....jjjjjjjj...........E",
+		"E....jjjjj,..........jjjjjj.....jjjj...E",
+		"E.E.......,.....E..............jjjjjj..E",
+		"E.......jj,j...................jjjjjj..E",
+		"E......jjj,jj......E....f.......jjjj...E",
+		"E......jjj,jj.............E............E",
+		"E..E....jj,j.....f.....................E",
+		"E.........,................E...........E",
+		"EEEEEEEEEv,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -71,6 +71,7 @@
 		{
 			"x": 12,
 			"y": 7,
+			"rotulo": "Embalse",
 			"tipo": "cartel",
 			"texto": [
 				"Embalse de la Siberia. Hay quien llama a esta comarca la costa dulce de Extremadura."
@@ -142,6 +143,36 @@
 			"texto": [
 				"Guarda del coto: ¿Al jaral? Tú mismo. Yo entré una vez de chico y salí con barba.",
 				"Si das con el venado viejo, lleva algo con alas. A los ciervos, los picotazos no les hacen ninguna gracia."
+			]
+		},
+		{
+			"x": 9,
+			"y": 21,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Al jaral",
+			"texto": [
+				"Al sur, el jaral. La senda entra entre las jaras."
+			]
+		},
+		{
+			"x": 11,
+			"y": 12,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Al jaral",
+			"texto": [
+				"Senda del jaral: todo al sur."
+			]
+		},
+		{
+			"x": 1,
+			"y": 10,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Mérida",
+			"texto": [
+				"Al oeste, Mérida."
 			]
 		}
 	]

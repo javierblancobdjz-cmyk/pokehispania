@@ -53,5 +53,42 @@
 			"dir": "arriba"
 		}
 	],
-	"objetos": []
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"texto": [
+				"Senda del norte."
+			]
+		},
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"texto": [
+				"Senda del oeste."
+			]
+		},
+		{
+			"x": 10,
+			"y": 6,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"texto": [
+				"Senda del este."
+			]
+		},
+		{
+			"x": 7,
+			"y": 8,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"texto": [
+				"Senda del sur."
+			]
+		}
+	]
 }

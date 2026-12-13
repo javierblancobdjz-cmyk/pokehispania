@@ -255,10 +255,12 @@ func pulsar(a: String) -> void:
 func abrir(n: Node) -> void:
 	capa_ui.add_child(n)
 	pila.append(n)
+	mundo.queue_redraw()  # la flecha de la misión se quita mientras hay algo abierto encima del mapa
 
 func cerrar(n: Node) -> void:
 	pila.erase(n)
 	n.queue_free()
+	mundo.queue_redraw()
 
 func decir(texto: Variant) -> void:
 	var d := Dialogo.new()
@@ -361,9 +363,10 @@ func abrir_menu() -> void:
 	if mundo.bloqueado:
 		return
 	mundo.bloqueado = true
-	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Salir al título", "Cerrar"]
+	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Flecha de misión", "Salir al título", "Cerrar"]
 	var sel := 0
 	while true:
+		opciones[8] = "Flecha de misión: sí" if Partida.guia_activa() else "Flecha de misión: no"
 		var op: int = await elegir("", opciones, true, sel)
 		if op >= 0:
 			sel = op
@@ -394,6 +397,11 @@ func abrir_menu() -> void:
 		elif que == "Mapa":
 			if await ver_region():
 				break  # ha viajado: el menú se cierra
+		elif que.begins_with("Flecha de misión"):
+			# Se enciende o se apaga la flecha que señala el siguiente paso; queda guardado con la partida.
+			Partida.datos["guia"] = not Partida.guia_activa()
+			Partida.guardar_solo()
+			mundo.queue_redraw()
 		elif que == "Salir al título":
 			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)
 			if seguro == 1:

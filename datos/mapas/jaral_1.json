@@ -65,6 +65,43 @@
 				"Botánica: Cucha qué cosa: esta tiene cinco lunares y la de al lado ninguno. Y son la misma planta.",
 				"El campo no da puntada sin hilo."
 			]
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"texto": [
+				"Senda del norte."
+			]
+		},
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"texto": [
+				"Senda del oeste."
+			]
+		},
+		{
+			"x": 10,
+			"y": 6,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"texto": [
+				"Senda del este."
+			]
+		},
+		{
+			"x": 7,
+			"y": 8,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "La Siberia",
+			"texto": [
+				"Salida a la Siberia."
+			]
 		}
 	]
 }

@@ -9,26 +9,26 @@
 	},
 	"filas": [
 		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
-		"E~~rr.....mmmmmmmmmm.........E",
-		"E~~rr.....m,,,,,,,,m...f.....E",
-		"E~~r.....bmmmm,,mmmmb........E",
-		"E~~rr.........,,.........f...E",
-		"E~~rr..f......,,.............E",
-		"E~~r...TTTT...,,....TTTTTT...E",
-		"E~~rr..TTTT...,,....TTTTTT...E",
-		"E~~rr.bWP#Wb..,,...bW#P#WWb..E",
-		"E~~r....,.....,,......,......E",
-		"ppp,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-		"E~~r..........,,.............E",
-		"E~~rr.....f...,,.....f.......E",
-		"E~~rr.......TTTT.....EE......E",
-		"E~~r........TTTT.....EE...f..E",
-		"E~~rr......bWP#Wb............E",
-		"E~~rr....f...........vvvvvv..E",
-		"E~~r.................v.ff.v..E",
-		"E~~rr................vvvvvv..E",
-		"E~~rr........f...............E",
-		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"~~~rr.....KAAAAAAAAQ.........E",
+		"~~~rr.....m,,,,,,,,m...f.....E",
+		"~~~r.....bKAAK,,KAAKb........E",
+		"~~~rr.........,,.........f...E",
+		"~~~rr..f......,,.............E",
+		"~~~r...TTTT...,,....TTTTTT...E",
+		"~~~rr..TTTT...,,....TTTTTT...E",
+		"~~~rr.bWP#Wb..,,...bW#P#WWb..E",
+		"~~~r....,.....,,......,......E",
+		"BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+		"~~~r..........,,..,..........E",
+		"~~~rr.....f...,,..,..f.......E",
+		"~~~rr.......TTTT..,..EE......E",
+		"~~~r........TTTT..,..EE...f..E",
+		"~~~rr......bWP#Wb.,..........E",
+		"~~~rr....f...,,,,,,..vvvvvv..E",
+		"~~~r.................v.ff.v..E",
+		"~~~rr................vvvvvv..E",
+		"~~~rr........f...............E",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
 		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
@@ -69,6 +69,7 @@
 		{
 			"x": 9,
 			"y": 9,
+			"rotulo": "Tu casa",
 			"tipo": "cartel",
 			"texto": [
 				"Tu casa."
@@ -85,6 +86,7 @@
 		{
 			"x": 16,
 			"y": 4,
+			"rotulo": "Alcazaba",
 			"tipo": "cartel",
 			"texto": [
 				"Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años."
@@ -93,6 +95,7 @@
 		{
 			"x": 21,
 			"y": 9,
+			"rotulo": "Laboratorio",
 			"tipo": "cartel",
 			"texto": [
 				"Laboratorio de la Profesora Encina. Estudio de las alimañas de Extremadura."
@@ -165,6 +168,7 @@
 		{
 			"x": 12,
 			"y": 16,
+			"rotulo": "Espartería",
 			"tipo": "cartel",
 			"texto": [
 				"Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie."
@@ -180,6 +184,16 @@
 			"si_bandera": "inicial_elegido",
 			"texto": [
 				"¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor."
+			]
+		},
+		{
+			"x": 28,
+			"y": 11,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Las Vegas",
+			"texto": [
+				"Al este, las Vegas del Guadiana."
 			]
 		}
 	]

@@ -1,0 +1,10 @@
+// Mapa de la región: jaral (mata de jara en flor)
+...kkk...
+.kkDDDkk.
+kDDwDDDDk
+kDwYwDDwk
+kDDwDDwYw
+kDDDDDDwk
+.kDDwDDk.
+..kkkkk..
+...kBk...

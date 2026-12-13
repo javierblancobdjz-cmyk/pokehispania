@@ -1,5 +1,5 @@
 {
-	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo). corto: nombre abreviado para el mapa.",
+	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo o jaral (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo.",
 	"nombre": "Extremadura",
 	"silueta": [
 		[
@@ -210,7 +210,8 @@
 				"y": 10,
 				"dir": "abajo"
 			},
-			"nota": "Tu casa, el laboratorio y la espartería."
+			"nota": "Tu casa, el laboratorio y la espartería.",
+			"tipo": "ciudad"
 		},
 		"vegas": {
 			"nombre": "Vegas del Guadiana",
@@ -228,7 +229,8 @@
 			"nota": "Huertas, carrizos y el puesto de la Dra. Blanco.",
 			"pequeno": true,
 			"rotulo": "arriba",
-			"corto": "Vegas"
+			"corto": "Vegas",
+			"tipo": "campo"
 		},
 		"merida": {
 			"nombre": "Mérida",
@@ -243,7 +245,8 @@
 				"y": 10,
 				"dir": "derecha"
 			},
-			"nota": "Cruce de caminos. Puente romano y Vía de la Plata."
+			"nota": "Cruce de caminos. Puente romano y Vía de la Plata.",
+			"tipo": "ciudad"
 		},
 		"siberia": {
 			"nombre": "La Siberia",
@@ -265,7 +268,8 @@
 				"dir": "derecha"
 			},
 			"nota": "Embalses, jaras y guardas del coto.",
-			"rotulo": "arriba"
+			"rotulo": "arriba",
+			"tipo": "jaral"
 		},
 		"llanos": {
 			"nombre": "Los Llanos de Cáceres",
@@ -282,7 +286,9 @@
 			},
 			"nota": "Pasto ralo, piedras, sisones y la charca del Revolcadero.",
 			"pequeno": true,
-			"corto": "Los Llanos"
+			"corto": "Los Llanos",
+			"tipo": "campo",
+			"rotulo": "derecha"
 		},
 		"caceres": {
 			"nombre": "Cáceres",
@@ -298,19 +304,23 @@
 				"dir": "arriba"
 			},
 			"nota": "Murallas, torres y cigüeñas. Arriba, la cetrera.",
-			"rotulo": "arriba"
+			"rotulo": "arriba",
+			"tipo": "ciudad"
 		},
 		"plasencia": {
 			"nombre": "Plasencia",
 			"x": 0.47,
 			"y": 0.16,
-			"nota": "Puerta del Jerte. Todavía sin dibujar."
+			"nota": "Puerta del Jerte. Todavía sin dibujar.",
+			"tipo": "ciudad",
+			"rotulo": "arriba"
 		},
 		"zafra": {
 			"nombre": "Zafra",
 			"x": 0.43,
 			"y": 0.76,
-			"nota": "Al sur. Carretera cortada."
+			"nota": "Al sur. Carretera cortada.",
+			"tipo": "ciudad"
 		}
 	},
 	"caminos": [
@@ -355,6 +365,43 @@
 			"x": 0.64,
 			"y": 0.07,
 			"desde": "plasencia"
+		}
+	],
+	"embalses": [
+		{
+			"nombre": "Embalses de la Siberia",
+			"x": 0.675,
+			"y": 0.51,
+			"rx": 0.042,
+			"ry": 0.055
+		},
+		{
+			"nombre": "",
+			"x": 0.838,
+			"y": 0.462,
+			"rx": 0.045,
+			"ry": 0.06
+		},
+		{
+			"nombre": "",
+			"x": 0.872,
+			"y": 0.375,
+			"rx": 0.024,
+			"ry": 0.05
+		}
+	],
+	"laberintos": [
+		{
+			"salas": [
+				"jaral_1",
+				"jaral_2",
+				"jaral_3",
+				"jaral_4",
+				"jaral_perro"
+			],
+			"fondo": [
+				"claro"
+			]
 		}
 	]
 }

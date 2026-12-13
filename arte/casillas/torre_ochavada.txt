@@ -1,0 +1,17 @@
+// Torre ochavada de tapial con su templete de ladrillo (la de la Alcazaba de Badajoz)
+.....kkkkkk.....
+.....kJjjJk.....
+.....kjkkjk.....
+.....kjkkjk.....
+..kkkkkkkkkkkk..
+..kTkTTkTTkTTk..
+.kkkkkkkkkkkkkk.
+.ktttTTTTTTbbbk.
+.ktttTTTTTTbbbk.
+.ktttTTkkTTbbbk.
+.ktttTTkkTTbbbk.
+.ktttTTTTTTbbbk.
+.ktttTTTTTTbbbk.
+.ktttTTTTTTbbbk.
+.kkkkkkkkkkkkkk.
+................

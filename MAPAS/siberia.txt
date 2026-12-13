@@ -16,23 +16,23 @@ MAPA
 03 E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E
 04 E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE
 05 E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE
-06 Ejjj.........~~~~~~~~~~.......E..jjjjjjE
-07 EjjjjjE..........................jjjjj.E
+06 Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE
+07 EjjjjjE...............DDDDDDDD...jjjjj.E
 08 Ejjjjj....E....jjjjjj....E.......jjj...E
 09 E.jjj.........jjjjjjjj.................E
 10 E.............jjjjjjjj.................E
 11 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
-12 E....jjjjj....E.....jjjjjjj............E
-13 E...jjjjjjj.........jjjjjjjj....E......E
-14 E...jjjjjjj....E....jjjjjjjj...........E
-15 E....jjjjj...........jjjjjj.....jjjj...E
-16 E.E.............E..............jjjjjj..E
-17 E.......jjjj...................jjjjjj..E
-18 E......jjjjjj......E....f.......jjjj...E
-19 E......jjjjjj.............E............E
-20 E..E....jjjj.....f.....................E
-21 E..........................E...........E
-22 EEEEEEEEEE,EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+12 E....jjjjj,...E.....jjjjjjj............E
+13 E...jjjjjj,.........jjjjjjjj....E......E
+14 E...jjjjjj,....E....jjjjjjjj...........E
+15 E....jjjjj,..........jjjjjj.....jjjj...E
+16 E.E.......,.....E..............jjjjjj..E
+17 E.......jj,j...................jjjjjj..E
+18 E......jjj,jj......E....f.......jjjj...E
+19 E......jjj,jj.............E............E
+20 E..E....jj,j.....f.....................E
+21 E.........,................E...........E
+22 EEEEEEEEEv,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
@@ -52,6 +52,7 @@ tipo: cartel
 texto: El camino sigue hacia Herrera del Duque. | (Próximamente.)
 
 COSA 12,7
+rotulo: Embalse
 tipo: cartel
 texto: Embalse de la Siberia. Hay quien llama a esta comarca la costa dulce de Extremadura.
 
@@ -95,3 +96,21 @@ sprite: personas/guarda
 id: guarda_jaral
 nombre: el guarda del jaral
 texto: Guarda del coto: ¿Al jaral? Tú mismo. Yo entré una vez de chico y salí con barba. | Si das con el venado viejo, lleva algo con alas. A los ciervos, los picotazos no les hacen ninguna gracia.
+
+COSA 9,21
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Al jaral
+texto: Al sur, el jaral. La senda entra entre las jaras.
+
+COSA 11,12
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Al jaral
+texto: Senda del jaral: todo al sur.
+
+COSA 1,10
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Mérida
+texto: Al oeste, Mérida.

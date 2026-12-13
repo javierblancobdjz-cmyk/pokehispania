@@ -12,14 +12,14 @@ MAPA
 00 EEEEEEEEEEEEEEREEEEEEEEEEEEE
 01 E...~~~.......R............E
 02 E...~~~vvvvvvvRvvvvvvvvEvvvE
-03 E.E.~~~..E....R............E
-04 E...~~~.......R............E
-05 E...~~~.......R...TTTTT....E
-06 E...~~~....E..R...TTTTT....E
-07 E...~~~.......R..bW#W#Wb...E
+03 E.E.~~~..E....R..ccccccc...E
+04 E...~~~.......R..ccccccc...E
+05 E...~~~.......R..eeeeeee...E
+06 E...~~~....E..R..ggggggg...E
+07 E...~~~.......R..bgggggb...E
 08 E...~~~.....f.R............E
 09 E...~~~.......R......f.....E
-10 ,,,RRRRR,,,,,,,,,,,,,,,,,,,,
+10 ,,,BBBBB,,,,,,,,,,,,,,,,,,,,
 11 E...~~~..f....,.......f....E
 12 E...~~~.......,............E
 13 E...~~~.TTTT..,....TTTTT...E
@@ -105,6 +105,7 @@ nombre: el niño de Mérida
 texto: Mi abuela dice que por esta calzada pasaron las legiones. | Ahora no pasa ni mi bici.
 
 COSA 2,9
+rotulo: Puente romano
 tipo: cartel
 texto: Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras.
 
@@ -118,3 +119,21 @@ sprite: personas/madre
 id: vecina_merida
 nombre: la vecina de Mérida
 texto: Aquí levantas una piedra y sale un romano. | Mi cuñado quiso hacer una piscina y le salió un mosaico. Sigue sin piscina.
+
+COSA 15,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Vía de la Plata
+texto: Vía de la Plata. Al norte, los Llanos de Cáceres.
+
+COSA 26,11
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: La Siberia
+texto: Al este, la Siberia.
+
+COSA 1,11
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Las Vegas
+texto: Al oeste, las Vegas del Guadiana.

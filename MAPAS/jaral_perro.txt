@@ -39,3 +39,23 @@ sprite: personas/perro
 id: perro_canelo
 nombre: Canelo, el perro
 texto: Canelo mueve el rabo. Guau.
+
+COSA 5,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+texto: Senda del norte.
+
+COSA 2,4
+tipo: cartel
+sprite: casillas/cartel_izquierda
+texto: Senda del oeste.
+
+COSA 10,6
+tipo: cartel
+sprite: casillas/cartel_derecha
+texto: Senda del este.
+
+COSA 7,8
+tipo: cartel
+sprite: casillas/cartel_abajo
+texto: Senda del sur.

@@ -12,26 +12,26 @@ MAPA
    0         1         2         
    012345678901234567890123456789
 00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-01 E~~rr.....mmmmmmmmmm.........E
-02 E~~rr.....m,,,,,,,,m...f.....E
-03 E~~r.....bmmmm,,mmmmb........E
-04 E~~rr.........,,.........f...E
-05 E~~rr..f......,,.............E
-06 E~~r...TTTT...,,....TTTTTT...E
-07 E~~rr..TTTT...,,....TTTTTT...E
-08 E~~rr.bWP#Wb..,,...bW#P#WWb..E
-09 E~~r....,.....,,......,......E
-10 ppp,,,,,,,,,,,,,,,,,,,,,,,,,,,
-11 E~~r..........,,.............E
-12 E~~rr.....f...,,.....f.......E
-13 E~~rr.......TTTT.....EE......E
-14 E~~r........TTTT.....EE...f..E
-15 E~~rr......bWP#Wb............E
-16 E~~rr....f...........vvvvvv..E
-17 E~~r.................v.ff.v..E
-18 E~~rr................vvvvvv..E
-19 E~~rr........f...............E
-20 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+01 ~~~rr.....KAAAAAAAAQ.........E
+02 ~~~rr.....m,,,,,,,,m...f.....E
+03 ~~~r.....bKAAK,,KAAKb........E
+04 ~~~rr.........,,.........f...E
+05 ~~~rr..f......,,.............E
+06 ~~~r...TTTT...,,....TTTTTT...E
+07 ~~~rr..TTTT...,,....TTTTTT...E
+08 ~~~rr.bWP#Wb..,,...bW#P#WWb..E
+09 ~~~r....,.....,,......,......E
+10 BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11 ~~~r..........,,..,..........E
+12 ~~~rr.....f...,,..,..f.......E
+13 ~~~rr.......TTTT..,..EE......E
+14 ~~~r........TTTT..,..EE...f..E
+15 ~~~rr......bWP#Wb.,..........E
+16 ~~~rr....f...,,,,,,..vvvvvv..E
+17 ~~~r.................v.ff.v..E
+18 ~~~rr................vvvvvv..E
+19 ~~~rr........f...............E
+20 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
 21 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
@@ -46,6 +46,7 @@ COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
 COSA 9,9
+rotulo: Tu casa
 tipo: cartel
 texto: Tu casa.
 
@@ -54,10 +55,12 @@ tipo: cartel
 texto: BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana.
 
 COSA 16,4
+rotulo: Alcazaba
 tipo: cartel
 texto: Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años.
 
 COSA 21,9
+rotulo: Laboratorio
 tipo: cartel
 texto: Laboratorio de la Profesora Encina. Estudio de las alimañas de Extremadura.
 
@@ -99,6 +102,7 @@ id: vecina_lince
 nombre: la vecina de la plaza
 
 COSA 12,16
+rotulo: Espartería
 tipo: cartel
 texto: Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie.
 
@@ -109,3 +113,9 @@ id: vecino_este
 nombre: el vecino del camino del este
 si_bandera: inicial_elegido
 texto: ¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor.
+
+COSA 28,11
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: Las Vegas
+texto: Al este, las Vegas del Guadiana.

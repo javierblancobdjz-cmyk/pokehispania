@@ -7,14 +7,14 @@
 		"EEEEEEEEEEEEEEREEEEEEEEEEEEE",
 		"E...~~~.......R............E",
 		"E...~~~vvvvvvvRvvvvvvvvEvvvE",
-		"E.E.~~~..E....R............E",
-		"E...~~~.......R............E",
-		"E...~~~.......R...TTTTT....E",
-		"E...~~~....E..R...TTTTT....E",
-		"E...~~~.......R..bW#W#Wb...E",
+		"E.E.~~~..E....R..ccccccc...E",
+		"E...~~~.......R..ccccccc...E",
+		"E...~~~.......R..eeeeeee...E",
+		"E...~~~....E..R..ggggggg...E",
+		"E...~~~.......R..bgggggb...E",
 		"E...~~~.....f.R............E",
 		"E...~~~.......R......f.....E",
-		",,,RRRRR,,,,,,,,,,,,,,,,,,,,",
+		",,,BBBBB,,,,,,,,,,,,,,,,,,,,",
 		"E...~~~..f....,.......f....E",
 		"E...~~~.......,............E",
 		"E...~~~.TTTT..,....TTTTT...E",
@@ -167,6 +167,7 @@
 		{
 			"x": 2,
 			"y": 9,
+			"rotulo": "Puente romano",
 			"tipo": "cartel",
 			"texto": [
 				"Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras."
@@ -190,6 +191,36 @@
 			"texto": [
 				"Aquí levantas una piedra y sale un romano.",
 				"Mi cuñado quiso hacer una piscina y le salió un mosaico. Sigue sin piscina."
+			]
+		},
+		{
+			"x": 15,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Vía de la Plata",
+			"texto": [
+				"Vía de la Plata. Al norte, los Llanos de Cáceres."
+			]
+		},
+		{
+			"x": 26,
+			"y": 11,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "La Siberia",
+			"texto": [
+				"Al este, la Siberia."
+			]
+		},
+		{
+			"x": 1,
+			"y": 11,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Las Vegas",
+			"texto": [
+				"Al oeste, las Vegas del Guadiana."
 			]
 		}
 	]

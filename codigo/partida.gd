@@ -49,6 +49,7 @@ func nueva() -> void:
 		"objetos": {"red": 0, "unguento": 0},
 		"atajo": "",
 		"corriendo": false,
+		"guia": true,
 		"pasos": 0,
 	}
 
@@ -157,6 +158,7 @@ func aplicar(d: Variant) -> bool:
 	if typeof(d.get("atajo")) == TYPE_STRING:
 		datos["atajo"] = d["atajo"]
 	datos["corriendo"] = bool(d.get("corriendo", false)) if typeof(d.get("corriendo")) == TYPE_BOOL else false
+	datos["guia"] = bool(d["guia"]) if typeof(d.get("guia")) == TYPE_BOOL else true  # flecha de la misión: encendida si no se dice otra cosa
 	if bandera("inicial_elegido"):
 		dar_especiales()  # partidas guardadas antes de que existieran
 	if _antigua and not datos["objetos"].has("perras"):
@@ -193,6 +195,10 @@ func apartar_guardado() -> String:
 	if DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta_guardado), ProjectSettings.globalize_path(destino)) != OK:
 		return ""
 	return destino.get_file()
+
+## ¿Está encendida la flecha de la misión? (Menú > «Flecha de misión»; se guarda con la partida.)
+func guia_activa() -> bool:
+	return bool(datos.get("guia", true))
 
 func bandera(nombre: String) -> bool:
 	return bool(datos["banderas"].get(nombre, false))

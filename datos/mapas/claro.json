@@ -72,6 +72,16 @@
 			"texto": [
 				"Alguien ha grabado en la madera: «Por aquí se sale. De nada. — Canelo»."
 			]
+		},
+		{
+			"x": 8,
+			"y": 10,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "La Siberia",
+			"texto": [
+				"Salida a la Siberia."
+			]
 		}
 	]
 }

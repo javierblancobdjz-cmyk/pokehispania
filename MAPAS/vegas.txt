@@ -61,3 +61,15 @@ texto: Vegas del Guadiana. Huertas a un lado, río al otro. Entre los carrizos h
 COSA 22,6
 tipo: cartel
 texto: Mérida, todo recto. Ovejas, a discreción.
+
+COSA 1,6
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Badajoz
+texto: Al oeste, Badajoz.
+
+COSA 24,6
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: Mérida
+texto: Al este, Mérida.
