@@ -11,7 +11,7 @@ MAPA
    0123456789012345678901234567
 00 EEEEEEEEEEEEEEREEEEEEEEEEEEE
 01 E...~~~.......R............E
-02 E...~~~.......R.f......E...E
+02 E...~~~vvvvvvvRvvvvvvvvEvvvE
 03 E.E.~~~..E....R............E
 04 E...~~~.......R............E
 05 E...~~~.......R...TTTTT....E
@@ -69,7 +69,7 @@ sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Beee.
 
-COSA 13,2
+COSA 14,2
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta

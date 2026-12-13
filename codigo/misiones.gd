@@ -7,7 +7,7 @@ extends Node
 ## Con «vuelve: si», en hablar y llevar hay que volver después a quien dio la misión.
 ## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
 
-const NOMBRES := {"red": ["red de captura", "redes de captura"], "unguento": ["ungüento", "ungüentos"]}
+const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "perras": ["perra", "perras"]}
 
 func lista() -> Array:
 	return Datos.misiones
@@ -45,21 +45,26 @@ func paginas(texto: String) -> Array:
 func _persona(id: String) -> String:
 	return str(Datos.personas.get(id, {}).get("nombre", id))
 
+## «a el pastor» -> «al pastor».
+func _a(id: String) -> String:
+	var n := _persona(id)
+	return ("al " + n.substr(3)) if n.begins_with("el ") else ("a " + n)
+
 ## Una línea que dice qué hay que hacer: la de la ficha o, si no la trae, una hecha sola.
 func resumen(m: Dictionary) -> String:
 	if str(m.get("resumen", "")) != "":
 		return str(m["resumen"])
 	match str(m["tipo"]):
 		"capturar":
-			var quien := (" y vuelve a ver a %s" % _persona(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
+			var quien := (" y vuelve a ver %s" % _a(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
 			return "Captura a %s%s." % [str(Datos.alimanas.get(m["alimana"], {}).get("nombre", m["alimana"])), quien]
 		"vencer":
-			var quien2 := (" y vuelve a ver a %s" % _persona(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
-			return "Vence a %s%s." % [_persona(m["rival"]), quien2]
+			var quien2 := (" y vuelve a ver %s" % _a(m["la_da"])) if str(m.get("la_da", "")) != "" else ""
+			return "Vence %s%s." % [_a(m["rival"]), quien2]
 		"hablar":
 			return "Ve a hablar con %s." % _persona(m["persona"])
 		"llevar":
-			return "Lleva %s a %s." % [m.get("objeto", "el encargo"), _persona(m["persona"])]
+			return "Lleva %s %s." % [m.get("objeto", "el encargo"), _a(m["persona"])]
 		"llegar":
 			return "Llega a %s." % str(Datos.mapa(m["lugar"]["mapa"]).get("nombre", m["lugar"]["mapa"]))
 	return ""
@@ -215,7 +220,7 @@ func diario() -> Array:
 	for i in activas.size():
 		var que := resumen(activas[i])
 		if estado(activas[i]["id"]) == "vuelta":
-			que = "Hecho lo difícil: vuelve a ver a %s." % _persona(activas[i]["la_da"])
+			que = "Hecho lo difícil: vuelve a ver %s." % _a(activas[i]["la_da"])
 		pags.append("En marcha (%d de %d): «%s». %s" % [i + 1, activas.size(), activas[i]["titulo"], que])
 	if not hechas.is_empty():
 		pags.append("Cumplidas (%d de %d): %s." % [hechas.size(), lista().size(), ", ".join(hechas)])

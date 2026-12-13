@@ -6,7 +6,7 @@
 	"filas": [
 		"EEEEEEEEEEEEEEREEEEEEEEEEEEE",
 		"E...~~~.......R............E",
-		"E...~~~.......R.f......E...E",
+		"E...~~~vvvvvvvRvvvvvvvvEvvvE",
 		"E.E.~~~..E....R............E",
 		"E...~~~.......R............E",
 		"E...~~~.......R...TTTTT....E",
@@ -96,7 +96,7 @@
 			]
 		},
 		{
-			"x": 13,
+			"x": 14,
 			"y": 2,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",

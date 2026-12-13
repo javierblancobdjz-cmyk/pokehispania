@@ -8,6 +8,8 @@ var datos := {}
 var ruta_guardado := "user://partida.json"
 var args := {}
 
+var _antigua := false
+
 func _ready() -> void:
 	rng.randomize()
 	for a in OS.get_cmdline_user_args():
@@ -114,7 +116,14 @@ func aplicar(d: Variant) -> bool:
 			if d["misiones"][k] in ["activa", "vuelta", "hecha"]:
 				datos["misiones"][str(k)] = d["misiones"][k]
 	elif bandera("inicial_elegido"):
-		datos["banderas"]["cuaderno"] = true  # partidas de antes de las misiones: ya llevaban Cuaderno
+		# Partidas de antes de las misiones: ya llevaban Cuaderno, así que la misión que lo da cuenta como hecha,
+		# y conocen Badajoz (su casa) para poder volver por el mapa de la región.
+		datos["banderas"]["cuaderno"] = true
+		for mis in Datos.misiones:
+			if str(mis.get("bandera", "")) == "cuaderno":
+				datos["misiones"][str(mis["id"])] = "hecha"
+		datos["visitados"]["badajoz"] = true
+		_antigua = true
 	if typeof(d.get("visitados")) == TYPE_DICTIONARY:
 		for k in d["visitados"]:
 			datos["visitados"][str(k)] = true
@@ -136,6 +145,9 @@ func aplicar(d: Variant) -> bool:
 	datos["corriendo"] = bool(d.get("corriendo", false)) if typeof(d.get("corriendo")) == TYPE_BOOL else false
 	if bandera("inicial_elegido"):
 		dar_especiales()  # partidas guardadas antes de que existieran
+	if _antigua and not datos["objetos"].has("perras"):
+		datos["objetos"]["perras"] = int(Datos.cfg("perras_iniciales", 30))  # antes no había dinero
+	_antigua = false
 	while datos["equipo"].size() > 6:
 		datos["caja"].append(datos["equipo"].pop_back())
 	if not Datos.mapa(datos["mapa"]).has("filas"):

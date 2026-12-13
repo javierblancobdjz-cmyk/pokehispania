@@ -110,8 +110,8 @@ def comprobar(carpeta):
             e('alimana: «%s» no es ninguna alimaña (mira ALIMANAS/)' % f['alimana'])
         if tipo == 'vencer' and f.get('rival') and f['rival'] not in rivales:
             e('rival: «%s» no es ningún combate fijo de los mapas (hay: %s)' % (f['rival'], ', '.join(sorted(rivales)) or 'ninguno'))
-        if tipo in ('capturar', 'vencer') and not la_da and f.get('tipo') == 'capturar':
-            pass
+        if tipo in ('capturar', 'vencer') and not la_da:
+            e('la_da: una misión de «%s» necesita a alguien que la dé y a quien volver (pon «la_da»); si no, no se podría cumplir' % tipo)
         vuelve = f.get('vuelve', '').lower()
         if vuelve not in ('', 'si', 'no'):
             e('vuelve: tiene que ser si o no (pone «%s»)' % f.get('vuelve'))
