@@ -5,6 +5,7 @@ signal terminado(resultado)
 
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
+const Laboratorio = preload("res://codigo/laboratorio.gd")
 
 var principal
 var rival: Dictionary = {}
@@ -252,10 +253,11 @@ func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: boo
 	embiste_t = T_EMBISTE
 	await P.pausa(T_EMBISTE)
 	var g := Alimana.golpe(atacante, defensor, id, Partida.rng)
+	var num := Laboratorio.golpe(atacante, defensor, id, g, soy_yo)  # números del laboratorio del creador; fuera de él, ""
 	if g["fallo"]:
 		await P.pausa(0.5)
 		P.cerrar(aviso)
-		await P.decir("¡Falla!")
+		await P.decir("¡Falla!" + num)
 		return
 	defensor["vida"] = max(0, defensor["vida"] - g["danio"])
 	golpe_a = "rival" if soy_yo else "mia"
@@ -265,9 +267,11 @@ func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: boo
 	await P.pausa(0.45)
 	P.cerrar(aviso)
 	if g["eficacia"] > 1.0:
-		await P.decir("¡Le hace mucho daño!")
+		await P.decir("¡Le hace mucho daño!" + num)
 	elif g["eficacia"] < 1.0:
-		await P.decir("Apenas le hace daño.")
+		await P.decir("Apenas le hace daño." + num)
+	elif num != "":
+		await P.decir(num.strip_edges())
 
 func _rival_cae() -> bool:
 	await principal.pausa(0.4)
@@ -276,6 +280,7 @@ func _rival_cae() -> bool:
 		await P.decir("%s se da por vencida y vuelve al monte." % Alimana.nombre(rival))
 	else:
 		await P.decir("%s no puede seguir." % Alimana.nombre(rival))
+	Laboratorio.cae(rival)  # solo apunta, y solo en el laboratorio del creador
 	await _dar_exp(Alimana.exp_que_da(rival))
 	if not reserva.is_empty():
 		# Su dueño saca la siguiente.

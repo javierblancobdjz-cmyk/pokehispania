@@ -4,6 +4,7 @@ extends RefCounted
 ## sin la marca del servidor, nada de esto se enciende.
 
 const Alimana = preload("res://codigo/alimana.gd")
+const Laboratorio = preload("res://codigo/laboratorio.gd")
 const PERSONAJE := "Anton van Leeuwenhoek"
 
 static func activo() -> bool:
@@ -206,6 +207,8 @@ static func personajes(P) -> void:
 
 ## Menú del creador. Devuelve true si ha saltado a otro mapa (y entonces el menú general se cierra).
 static func menu(P) -> bool:
+	if not Nube.creador:
+		return false
 	var sel := 0
 	while true:
 		var op: int = await P.elegir("Modo creador · %s" % PERSONAJE, [
@@ -215,12 +218,15 @@ static func menu(P) -> bool:
 			"Fantasma (atravesar todo): %s" % ("sí" if fantasma() else "no"),
 			"Amuleto contra salvajes: %s" % ("sí" if amuleto() else "no"),
 			"Los entrenadores me llaman: %s" % ("no" if sin_retos() else "sí"),
+			"Laboratorio de combates",
 			"Atrás",
 		], true, sel)
-		if op < 0 or op == 6:
+		if op < 0 or op == 7:
 			return false
 		sel = op
-		if op == 1:
+		if op == 6:
+			await Laboratorio.menu(P)
+		elif op == 1:
 			await personajes(P)
 			return true
 		elif op == 2:
