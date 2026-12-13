@@ -22,6 +22,7 @@ var pos_visual := Vector2.ZERO
 var moviendo := false
 var bloqueado := false
 var rotulo_t := 0.0
+var _beta := ""  # letrero de la versión beta; "-" si no toca
 var _aviso_t := 0.0
 var sin_encuentros := 0
 var _en_salida := {}       ## casillas de salida del mapa actual: Vector2i -> true
@@ -92,8 +93,6 @@ func transitable(x: int, y: int) -> bool:
 		return true  # creador en modo fantasma: pasa por todo lo que esté dentro del mapa
 	if casilla(x, y).get("solido", false):
 		return false
-	if Nube.creador:
-		return true  # perfil de creador: atraviesa cadenas, vallas, ovejas y personas
 	var o = objeto_en(x, y)
 	return o == null or str(o.get("oculto", "")) == "si"  # un objeto escondido no estorba
 
@@ -1155,8 +1154,13 @@ func _draw() -> void:
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
-	if Nube.creador:
-		UI.texto(self, Vector2(10, pantalla.y * scale.y - 30), "Modo creador", 20, UI.PAPEL)
+	if _beta == "":
+		_beta = "Versión beta " + FileAccess.get_file_as_string("res://datos/version.txt").strip_edges() if Nube.en_beta() else "-"
+	if Nube.creador or _beta != "-":
+		var letrero := "Modo creador" if Nube.creador else ""
+		if _beta != "-":
+			letrero += ("  ·  " if letrero != "" else "") + _beta
+		UI.texto(self, Vector2(10, pantalla.y * scale.y - 30), letrero, 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34

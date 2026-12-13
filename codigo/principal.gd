@@ -666,6 +666,7 @@ func entrar_en_cuenta() -> bool:
 	Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
 	Creador.preparar()
 	Partida.guardar()
+	Nube.ajustar_canal(Nube.probador)  # la cuenta probadora salta a la versión beta; las demás, a la de todos
 	return true
 
 func copia_de_partida() -> void:

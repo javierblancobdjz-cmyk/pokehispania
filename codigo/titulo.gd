@@ -66,6 +66,6 @@ func _draw() -> void:
 	# Versión, para saber si el aparato enseña la última
 	var fv := FileAccess.open("res://datos/version.txt", FileAccess.READ)
 	if fv != null:
-		UI.texto(self, Vector2(0, 640), "versión " + fv.get_as_text().strip_edges(), 20, UI.VERDE_OSC, 960, HORIZONTAL_ALIGNMENT_CENTER)
+		UI.texto(self, Vector2(0, 640), ("versión beta " if Nube.en_beta() else "versión ") + fv.get_as_text().strip_edges(), 20, UI.VERDE_OSC, 960, HORIZONTAL_ALIGNMENT_CENTER)
 	var ayuda := ("Toca los botones de abajo" if principal.panel.visible else "Cruceta: moverse  ·  A: aceptar  ·  B: atrás  ·  M: menú") if principal != null and principal.tactil != null else "Flechas: moverse  ·  Z o Intro: aceptar  ·  X o Esc: atrás  ·  M: menú"
 	UI.texto(self, Vector2(0, 674), ayuda, 22, UI.TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)
