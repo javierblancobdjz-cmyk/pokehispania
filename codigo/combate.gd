@@ -348,21 +348,16 @@ func plan() -> Dictionary:
 		return {"alto": false, "arriba": 0.0, "horizonte": 180.0, "zoom": 1.0,
 			"rival_pie": Vector2(700, 330), "rival_esc": 7.0, "mia_pie": Vector2(170, 530), "mia_esc": 8.0,
 			"ficha_rival": Rect2(36, 36, 420, 100), "ficha_mia": Rect2(336, 392, 328, 144)}
-	var zoom := 1.3  # las fichas, más grandes para leerlas en el móvil
+	# La colocación de siempre (rival arriba a la derecha, la mía abajo a la izquierda con su ficha al lado),
+	# con el mismo tamaño de alimañas; el alto de más se reparte estirando el escenario hacia arriba.
+	var zoom := 1.3  # las fichas, algo más grandes para leerlas en el móvil
 	var a := -hueco + 64.0  # deja libre la franja de la hora y la cámara del móvil
 	var b := 536.0          # justo encima del cuadro de texto
-	var alto_r := 100.0 * zoom
-	var alto_m := 144.0 * zoom
-	var lado: float = clampf((b - a - alto_r - alto_m - 72.0) / 2.0, 224.0, 480.0)
-	lado = UI.lado_entero(128.0, lado)
-	var aire: float = maxf(12.0, (b - a - alto_r - alto_m - 2.0 * lado) / 3.0)
-	var esc := lado / 32.0
-	var y_rival := a + alto_r + aire
-	var y_mia := y_rival + lado + aire
-	return {"alto": true, "arriba": -hueco, "horizonte": y_rival + lado * 0.5, "zoom": zoom,
-		"rival_pie": Vector2(960.0 - 44.0 - lado / 2.0, y_rival + lado - 2.0 * esc), "rival_esc": esc,
-		"mia_pie": Vector2(44.0 + lado / 2.0, y_mia + lado - 2.0 * esc), "mia_esc": esc,
-		"ficha_rival": Rect2(36, a, 420 * zoom, alto_r), "ficha_mia": Rect2(960.0 - 36.0 - 328.0 * zoom, b - alto_m, 328 * zoom, alto_m)}
+	var estira: float = clampf((b - a) / 500.0, 1.0, 2.2)
+	var sube := func(y: float) -> float: return b - (b - y) * estira
+	return {"alto": true, "arriba": -hueco, "horizonte": sube.call(180.0), "zoom": zoom,
+		"rival_pie": Vector2(700, sube.call(330.0)), "rival_esc": 7.0, "mia_pie": Vector2(170, 530), "mia_esc": 8.0,
+		"ficha_rival": Rect2(36, sube.call(36.0), 420 * zoom, 100 * zoom), "ficha_mia": Rect2(336, b - 144.0 * zoom, 328 * zoom, 144 * zoom)}
 
 ## Desplazamiento de quien embiste: un salto corto hacia el contrario y vuelta.
 func _salto(lado: String, esc: float = 7.0) -> Vector2:
