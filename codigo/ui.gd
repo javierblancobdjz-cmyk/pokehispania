@@ -62,6 +62,7 @@ static func alimana(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float,
 	var pedido := 32.0 * escala
 	var lado := lado_entero(float(tex.get_width()), pedido)
 	var p := pos + Vector2((pedido - lado) / 2.0, pedido - lado)
+	p = (p * factor).round() / factor  # empieza en un píxel entero: sin columnas más anchas que otras
 	ci.draw_texture_rect(tex, Rect2(p, Vector2(-lado, lado) if volteada else Vector2(lado, lado)), false, tinte)
 
 static func sprite(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float, volteada: bool = false, tinte: Color = Color.WHITE) -> void:

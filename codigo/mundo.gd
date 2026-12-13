@@ -700,7 +700,10 @@ func _draw() -> void:
 				var tex := Arte.textura(str(c.get("sprite", "")))
 				if tex == null:
 					continue
-				var grande := T * (1.3 + 0.12 * (_azar(x, y, 5) % 3))
+				var grande: float = T * (1.3 + 0.12 * (_azar(x, y, 5) % 3))
+				var kp: float = scale.x * UI.factor  # píxeles de pantalla por unidad del mapa
+				if kp > 0.0 and tex != null:
+					grande = maxf(1.0, roundf(grande * kp / tex.get_width())) * tex.get_width() / kp  # cada punto de la copa, un número entero de píxeles
 				var base := Vector2(x, y) * T - cam + Vector2(T / 2.0, T)
 				draw_texture_rect(tex, Rect2(base - Vector2(grande / 2.0, grande), Vector2(grande, grande)), false)
 		if y == fila_j:

@@ -247,7 +247,7 @@ func _pinta_opciones(d, zona: Rect2) -> void:
 	if d.cancelable:
 		alto_volver = clampf(zona.size.y * 0.18, 76.0, 110.0)
 		hueco -= alto_volver + 12
-	var columnas := 1 if n <= 3 else 2
+	var columnas := 1 if n <= 3 else (2 if n <= 6 else 3)  # los menús largos, en tres columnas para que los botones no queden bajos
 	var filas := int(ceil(float(n) / columnas))
 	var alto := minf((hueco - 12.0 * (filas - 1)) / filas, 150.0)
 	var ancho := (zona.size.x - 12.0 * (columnas - 1)) / columnas
@@ -255,7 +255,10 @@ func _pinta_opciones(d, zona: Rect2) -> void:
 		var r := Rect2(zona.position.x + (k % columnas) * (ancho + 12), zona.position.y + (k / columnas) * (alto + 12), ancho, alto)
 		if columnas == 2 and k == n - 1 and n % 2 == 1:
 			r.size.x = zona.size.x
-		_boton(r, MIEL if d.paginas.is_empty() else UI.PAPEL, str(d.opciones[k]), 32, _elige.bind(d, k), "", k == d.sel)
+		var tam_op := 32
+		while tam_op > 18 and UI.ancho_texto(str(d.opciones[k]), tam_op) > r.size.x - 28.0:
+			tam_op -= 2
+		_boton(r, MIEL if d.paginas.is_empty() else UI.PAPEL, str(d.opciones[k]), tam_op, _elige.bind(d, k), "", k == d.sel)
 	if d.cancelable:
 		_volver(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): d.cerrado.emit(-1))
 
