@@ -22,11 +22,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Comprobar que el paquete del juego existe
+      - name: Comprobar que los paquetes del juego existen
+        id: paquetes
         run: |
           pck=$(grep -oE '"mainPack":"[^"]+"' index.html | cut -d'"' -f4)
-          echo "Paquete: $pck"
+          echo "Paquete por defecto: $pck"
           test -n "$pck" && test -f "$pck" || { echo "index.html apunta a $pck y no está en el repo"; exit 1; }
+          # Canal de probadores: index.html nombra juego-estable-*.pck y juego-pruebas-*.pck.
+          for p in $(grep -oE 'juego-(estable|pruebas)-[A-Za-z0-9_.-]+\.pck' index.html | sort -u); do
+            echo "Paquete de canal: $p"
+            test -f "$p" || { echo "index.html nombra $p y no está en el repo"; exit 1; }
+          done
+          if grep -qE 'juego-pruebas-[A-Za-z0-9_.-]+\.pck' index.html; then
+            echo "pruebas=si" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -48,13 +57,19 @@ jobs:
             echo "url=http://localhost:8080/" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Arrancar el juego en Chromium
+      - name: Arrancar el juego en Chromium (versión de todos)
         run: node .github/comprobacion/arranque.js "${{ steps.destino.outputs.url }}" captura.png
+
+      - name: Arrancar el juego en Chromium (versión de probadores)
+        if: always() && steps.paquetes.outputs.pruebas == 'si'
+        run: node .github/comprobacion/arranque.js "${{ steps.destino.outputs.url }}" captura-pruebas.png pruebas
 
       - name: Guardar captura
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: captura-${{ github.event_name }}-${{ github.run_number }}
-          path: captura.png
+          path: |
+            captura.png
+            captura-pruebas.png
           if-no-files-found: ignore

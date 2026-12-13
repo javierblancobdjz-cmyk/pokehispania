@@ -1,10 +1,13 @@
 // Comprueba que Pokehispania arranca en un navegador: carga la página,
 // espera a que Godot quite la pantalla de carga y que no haya errores.
-// Uso: node arranque.js <url> <captura.png>
+// Uso: node arranque.js <url> <captura.png> [canal]
+// Con canal (p. ej. «pruebas») se pone localStorage pkh_canal antes de cargar,
+// para arrancar el paquete de los probadores.
 const { chromium } = require('playwright');
 
 const url = process.argv[2];
 const captura = process.argv[3] || 'captura.png';
+const canal = process.argv[4] || '';
 const LIMITE_MS = 120000;
 
 (async () => {
@@ -12,6 +15,9 @@ const LIMITE_MS = 120000;
     args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   });
   const pagina = await navegador.newPage({ viewport: { width: 960, height: 540 } });
+  if (canal) {
+    await pagina.addInitScript((c) => { try { localStorage.setItem('pkh_canal', c); } catch (e) {} }, canal);
+  }
   const errores = [];
   const registro = [];
   pagina.on('pageerror', (e) => errores.push('Error de página: ' + e.message));
@@ -38,7 +44,7 @@ const LIMITE_MS = 120000;
   await pagina.screenshot({ path: captura });
   await navegador.close();
 
-  console.log('--- Consola del juego ---\n' + registro.join('\n'));
+  console.log('--- Consola del juego' + (canal ? ' (canal ' + canal + ')' : '') + ' ---\n' + registro.join('\n'));
   if (!registro.some((l) => /Godot Engine v/.test(l))) errores.push('El motor Godot no llegó a iniciarse.');
   if (!arrancado || errores.length) {
     console.error('\nFALLO:\n- ' + errores.join('\n- '));
