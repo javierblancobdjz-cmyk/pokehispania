@@ -22,11 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Comprobar que el paquete del juego existe
+      - name: Comprobar que el paquete del juego existe (versión de todos y de pruebas)
         run: |
-          pck=$(grep -oE '"mainPack":"[^"]+"' index.html | cut -d'"' -f4)
-          echo "Paquete: $pck"
-          test -n "$pck" && test -f "$pck" || { echo "index.html apunta a $pck y no está en el repo"; exit 1; }
+          for dir in . pruebas; do
+            [ -f "$dir/index.html" ] || { echo "Sin $dir/index.html (se salta)"; continue; }
+            pck=$(grep -oE '"mainPack":"[^"]+"' "$dir/index.html" | cut -d'"' -f4)
+            echo "$dir: paquete $pck"
+            test -n "$pck" && test -f "$dir/$pck" || { echo "$dir/index.html apunta a $pck y no está en el repo"; exit 1; }
+          done
 
       - uses: actions/setup-node@v4
         with:
@@ -48,13 +51,19 @@ jobs:
             echo "url=http://localhost:8080/" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Arrancar el juego en Chromium
+      - name: Arrancar el juego en Chromium (versión de todos)
         run: node .github/comprobacion/arranque.js "${{ steps.destino.outputs.url }}" captura.png
+
+      - name: Arrancar el juego en Chromium (versión de pruebas)
+        if: always() && hashFiles('pruebas/index.html') != ''
+        run: node .github/comprobacion/arranque.js "${{ steps.destino.outputs.url }}pruebas/" captura-pruebas.png
 
       - name: Guardar captura
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: captura-${{ github.event_name }}-${{ github.run_number }}
-          path: captura.png
+          path: |
+            captura.png
+            captura-pruebas.png
           if-no-files-found: ignore
