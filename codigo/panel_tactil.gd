@@ -280,17 +280,31 @@ func _pinta_equipo(p, zona: Rect2) -> void:
 		_caja(r, fondo)
 		if k == p.sel:
 			_caja(r.grow(-9), Color(0, 0, 0, 0), 10, 3, UI.PAPEL)
-		var esc := clampf((alto - 24) / 32.0, 1.5, 3.0)
+		var esc := clampf((alto - 16) / 32.0, 1.5, 3.0)
 		UI.alimana(self, Arte.alimana(ind["especie"]), r.position + Vector2(12, (alto - 32 * esc) / 2.0), esc)
 		var x := r.position.x + 20 + 32 * esc
 		var libre := r.end.x - x - 14
-		var tam := 28
-		while tam > 18 and UI.ancho_texto(Alimana.nombre(ind), tam) > libre:
-			tam -= 2
-		UI.texto(self, Vector2(x, r.position.y + 12), Alimana.nombre(ind), tam)
-		UI.barra(self, Rect2(x, r.position.y + alto * 0.46, libre, 20), float(ind["vida"]) / Alimana.vida_max(ind))
-		UI.texto(self, Vector2(x, r.position.y + alto * 0.46 + 26), "Nv %d" % ind["nivel"], 22)
-		UI.texto(self, Vector2(x, r.position.y + alto * 0.46 + 26), "Sin fuerzas" if caida else "%d / %d" % [ind["vida"], Alimana.vida_max(ind)], 22, UI.TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+		var vida_txt: String = "Sin fuerzas" if caida else "%d / %d" % [ind["vida"], Alimana.vida_max(ind)]
+		if alto < 120.0:
+			# Ficha baja: nombre y nivel arriba, barra y vida debajo, sin que nada se salga.
+			var nivel := "Nv %d" % ind["nivel"]
+			var hueco_nombre := libre - UI.ancho_texto(nivel, 20) - 10.0
+			var tam := 26
+			while tam > 16 and UI.ancho_texto(Alimana.nombre(ind), tam) > hueco_nombre:
+				tam -= 2
+			UI.texto(self, Vector2(x, r.position.y + 8), Alimana.nombre(ind), tam)
+			UI.texto(self, Vector2(x, r.position.y + 12), nivel, 20, UI.TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+			var ancho_vida := UI.ancho_texto(vida_txt, 18) + 10.0
+			UI.barra(self, Rect2(x, r.end.y - 30, libre - ancho_vida, 16), float(ind["vida"]) / Alimana.vida_max(ind))
+			UI.texto(self, Vector2(x, r.end.y - 34), vida_txt, 18, UI.TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+		else:
+			var tam := 28
+			while tam > 18 and UI.ancho_texto(Alimana.nombre(ind), tam) > libre:
+				tam -= 2
+			UI.texto(self, Vector2(x, r.position.y + 12), Alimana.nombre(ind), tam)
+			UI.barra(self, Rect2(x, r.position.y + alto * 0.46, libre, 20), float(ind["vida"]) / Alimana.vida_max(ind))
+			UI.texto(self, Vector2(x, r.position.y + alto * 0.46 + 26), "Nv %d" % ind["nivel"], 22)
+			UI.texto(self, Vector2(x, r.position.y + alto * 0.46 + 26), vida_txt, 22, UI.TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
 	_volver(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): p.cerrado.emit(-1))
 
 ## Caminando: cruceta de una pieza a la izquierda y, a la derecha, zapatillas, objeto a mano y hablar.
