@@ -1,0 +1,60 @@
+name: Comprobar que el juego arranca
+
+# Se ejecuta en cada publicación en main (con los ficheros del commit)
+# y cuando GitHub Pages termina de desplegar (contra la web real).
+on:
+  push:
+    branches: [main]
+  page_build:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobar-arranque-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  arranque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar que el paquete del juego existe
+        run: |
+          pck=$(grep -oE '"mainPack":"[^"]+"' index.html | cut -d'"' -f4)
+          echo "Paquete: $pck"
+          test -n "$pck" && test -f "$pck" || { echo "index.html apunta a $pck y no está en el repo"; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar navegador
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Elegir qué probar
+        id: destino
+        run: |
+          if [ "${{ github.event_name }}" = "page_build" ]; then
+            echo "url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          else
+            python3 -m http.server 8080 >/dev/null 2>&1 &
+            sleep 2
+            echo "url=http://localhost:8080/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Arrancar el juego en Chromium
+        run: node .github/comprobacion/arranque.js "${{ steps.destino.outputs.url }}" captura.png
+
+      - name: Guardar captura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captura-${{ github.event_name }}-${{ github.run_number }}
+          path: captura.png
+          if-no-files-found: ignore
