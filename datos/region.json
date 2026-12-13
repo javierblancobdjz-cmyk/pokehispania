@@ -188,6 +188,7 @@
 		"vegas",
 		"merida",
 		"siberia",
+		"llanos",
 		"caceres",
 		"plasencia",
 		"zafra"
@@ -266,11 +267,38 @@
 			"nota": "Embalses, jaras y guardas del coto.",
 			"rotulo": "arriba"
 		},
+		"llanos": {
+			"nombre": "Los Llanos de Cáceres",
+			"x": 0.435,
+			"y": 0.445,
+			"mapa": "llanos",
+			"mapas": [
+				"llanos"
+			],
+			"entrada": {
+				"x": 14,
+				"y": 18,
+				"dir": "arriba"
+			},
+			"nota": "Pasto ralo, piedras, sisones y la charca del Revolcadero.",
+			"pequeno": true,
+			"corto": "Los Llanos"
+		},
 		"caceres": {
 			"nombre": "Cáceres",
 			"x": 0.43,
 			"y": 0.35,
-			"nota": "Vía de la Plata arriba. Todavía sin dibujar."
+			"mapa": "caceres",
+			"mapas": [
+				"caceres"
+			],
+			"entrada": {
+				"x": 12,
+				"y": 13,
+				"dir": "arriba"
+			},
+			"nota": "Murallas, torres y cigüeñas. Arriba, la cetrera.",
+			"rotulo": "arriba"
 		},
 		"plasencia": {
 			"nombre": "Plasencia",
@@ -300,6 +328,10 @@
 		],
 		[
 			"merida",
+			"llanos"
+		],
+		[
+			"llanos",
 			"caceres"
 		],
 		[

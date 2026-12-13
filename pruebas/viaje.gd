@@ -160,7 +160,7 @@ func _correr() -> void:
 	await paso_desde("vegas", 24, 7, "derecha")
 	ok(M.mapa_id == "merida", "de las Vegas se llega andando a Mérida (%s)" % M.mapa_id)
 	ok(Misiones.estado("ovejas_en_la_calzada") == "activa", "al entrar en Mérida empieza sola «Ovejas en la calzada»")
-	ok(not M.transitable(14, 5) and M.objeto_en(14, 1) == null, "las ovejas tapan la calzada del norte y el cartel de la Vía de la Plata aún no está")
+	ok(not M.transitable(14, 5) and M.objeto_en(13, 1) == null, "las ovejas tapan la calzada del norte y el cartel de la Vía de la Plata aún no está")
 	await paso_desde("merida", 26, 10, "derecha")
 	ok(M.mapa_id == "siberia" and M.jx == 1, "de Mérida, por el este, se llega andando a la Siberia (%s)" % M.mapa_id)
 	ok(M.objeto_en(10, 21) != null, "la entrada al jaral está cerrada con cadena antes de hablar con el pastor")
@@ -255,11 +255,11 @@ func _correr() -> void:
 	fina = Partida.cuantos("red_fina")
 	await hablar_con("tio_anselmo")
 	ok(Misiones.estado("cencerro_del_manso") == "hecha" and Partida.bandera("calzada_abierta") and Partida.cuantos("perras") == perras + 60 and Partida.cuantos("red_fina") == fina + 2, "entregar el cencerro cumple la misión 3, da 60 perras y 2 redes finas y abre la calzada")
-	ok(M.transitable(14, 5) and M.objeto_en(14, 1) != null, "las ovejas se han ido de la calzada y está el cartel de la Vía de la Plata")
+	ok(M.transitable(14, 5) and M.objeto_en(13, 1) != null, "las ovejas se han ido de la calzada y está el cartel de la Vía de la Plata")
 
 	# ---- diario, guardar y volver a abrir
 	var diario: Array = Misiones.diario()
-	ok(str(diario.back()).contains("Cumplidas (4 de 4)"), "el diario enseña las cumplidas: %s" % str(diario.back()))
+	ok(str(diario.back()).contains("Cumplidas (4 de %d)" % Misiones.lista().size()), "el diario enseña las cumplidas: %s" % str(diario.back()))
 	Partida.datos["misiones"].erase("perro_del_cazador")
 	await hablar_con("cazador")
 	ok(str(Misiones.diario()[0]).contains("En marcha (1 de 1): «El perro del cazador»"), "el diario enseña la que está abierta: %s" % str(Misiones.diario()[0]))

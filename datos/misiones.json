@@ -91,6 +91,197 @@
 			"bandera": "",
 			"vuelve": true,
 			"persona": "perro_canelo"
+		},
+		{
+			"id": "calzada_arriba",
+			"titulo": "Calzada arriba",
+			"tipo": "llegar",
+			"la_da": "",
+			"despues_de": "cencerro_del_manso",
+			"resumen": "Sigue la Vía de la Plata hacia el norte hasta los Llanos de Cáceres.",
+			"texto_inicio": "La calzada está libre. Solo quedan unas cuantas cagarrutas, que es la manera que tienen las ovejas de firmar. | Al norte, la Vía de la Plata se pierde en el horizonte.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "LOS LLANOS DE CÁCERES. Aquí el cielo empieza en tus zapatillas.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 20
+				}
+			],
+			"bandera": "llanos_visitados",
+			"vuelve": false,
+			"empieza_en": {
+				"mapa": "merida",
+				"x": 14,
+				"y": 3
+			},
+			"lugar": {
+				"mapa": "llanos"
+			}
+		},
+		{
+			"id": "pedorreta_del_llano",
+			"titulo": "La pedorreta del llano",
+			"tipo": "capturar",
+			"la_da": "ulpiano",
+			"despues_de": "calzada_arriba",
+			"resumen": "Captura un sisón (Pedorrín) en la hierba alta de los Llanos y llévaselo a Ulpiano para anillarlo.",
+			"texto_inicio": "Ulpiano: ¡Chsss! Agáchate. Si oyes una pedorreta, no he sido yo. | Ulpiano: Ha sido un sisón. El macho, en primavera, se pone un collar negro y blanco, pega un saltito y hace «prrrt». Así enamora. A mí no me funcionó nunca. | Ulpiano: Llevo cuarenta años poniendo anillas a los pájaros. Cada anilla tiene un número; si alguien lo vuelve a ver, sabemos dónde ha estado, cuánto vive y si le va bien. | Ulpiano: Y al sisón no le va bien. Tráeme uno con la red, sin hacerle daño. Le pongo su anilla y lo soltamos.",
+			"texto_pendiente": "Ulpiano: ¿Nada? Busca en la hierba alta y escucha. Si suena a pedorreta, vas bien. Si suena a mí, también, pero es otra cosa.",
+			"texto_persona": "",
+			"texto_fin": "Ulpiano: ¡Precioso! Mira qué collar. Este es de los que hacen «prrrt» con orgullo. | Ulpiano le pone en la pata una anilla metálica con un número. Pedorrín la mira, ofendido. | Ulpiano: En diez años se ha quedado en la mitad de sisones en España. Faltan barbechos, sobran prisas y el campo es cada vez más de una sola cosa. | Ulpiano: Por eso hay que saber dónde están. ¡Venga, a vivir! Y que te vea alguien con prismáticos. | Pedorrín sale corriendo por la hierba, se para, te mira y suelta un «prrrt». Se entiende como un gracias. | Ulpiano: El camino a Cáceres es todo tuyo. Allí arriba las cigüeñas andan revueltas, que ha soplado mucho.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 50
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "sison_anillado",
+			"vuelve": false,
+			"suelta": true,
+			"marca": "anillado",
+			"alimana": "pedorrin"
+		},
+		{
+			"id": "nido_por_los_suelos",
+			"titulo": "Nido por los suelos",
+			"tipo": "hablar",
+			"la_da": "",
+			"despues_de": "pedorreta_del_llano",
+			"resumen": "Algo pasa en la plaza: hay un montón de ramas al pie del campanario. Habla con el campanero.",
+			"texto_inicio": "Al pie del campanario hay un montón de palos, plumas y un calcetín viejo. Arriba, en lo alto de la torre, dos cigüeñas miran el hueco con cara de mudanza.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Campanero: El viento de anoche. Zas. Cuarenta años de nido, al suelo. | Campanero: Las cigüeñas vuelven al mismo nido cada año y le van añadiendo palos. Este pesaba más que yo. Y yo como mucho. | Campanero: Si no lo rehacemos pronto, se irán a otra torre, y esta campana sin crotoreo no suena igual. | Campanero: Me hacen falta ramas buenas. Pregunta a los vecinos: la frutera, el abuelo del banco y... bueno, el chiquillo del tirachinas. Ese, el último.",
+			"recompensa": [],
+			"bandera": "caceres_visitado",
+			"vuelve": false,
+			"empieza_en": {
+				"mapa": "caceres"
+			},
+			"persona": "campanero"
+		},
+		{
+			"id": "ramas_de_higuera",
+			"titulo": "Ramas de higuera",
+			"tipo": "hablar",
+			"la_da": "campanero",
+			"despues_de": "nido_por_los_suelos",
+			"resumen": "Pídele ramas a la frutera de la plaza y vuelve con el campanero.",
+			"texto_inicio": "Campanero: Empieza por la frutera. Tiene una higuera en el patio que no para quieta.",
+			"texto_pendiente": "Campanero: La frutería es la de los toldos verdes. La que huele a melón.",
+			"texto_persona": "Frutera: ¿Ramas? Hijo, esto es una frutería. Tengo melones, tengo tomates, tengo... | Frutera: ¿Para el nido del campanario? ¡Haberlo dicho! El martes podé la higuera. Llévate todas, que me ocupan medio patio. | Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe.",
+			"texto_fin": "Campanero: Higuera. Flexible y buena. Lo de los melones es mentira. Bueno, uno sí.",
+			"recompensa": [
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "",
+			"vuelve": true,
+			"persona": "frutera"
+		},
+		{
+			"id": "sarmientos_del_banco",
+			"titulo": "Sarmientos del banco",
+			"tipo": "hablar",
+			"la_da": "campanero",
+			"despues_de": "ramas_de_higuera",
+			"resumen": "Pídele ramas al abuelo del banco de la plaza y vuelve con el campanero.",
+			"texto_inicio": "Campanero: Ahora el abuelo del banco. Lleva en ese banco desde que lo pusieron. Antes, en el de al lado.",
+			"texto_pendiente": "Campanero: El abuelo no se mueve de su banco. Es muy fácil de encontrar y muy difícil de convencer.",
+			"texto_persona": "Abuelo: ¿Ramas? Tengo un saco de sarmientos de la parra para hacer unas migas. | Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros. | Abuelo: Llévate los sarmientos. Las migas, mejor con leña de encina, y así no me riñe mi hija.",
+			"texto_fin": "Campanero: ¡Sarmientos! Con esto se trenza el nido como un cesto. El abuelo de joven era muy bueno. Ahora también, pero solo sentado.",
+			"recompensa": [
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": true,
+			"persona": "abuelo_banco"
+		},
+		{
+			"id": "nino_del_tirachinas",
+			"titulo": "El niño del tirachinas",
+			"tipo": "vencer",
+			"la_da": "campanero",
+			"despues_de": "sarmientos_del_banco",
+			"resumen": "Convence al niño del tirachinas, junto a la muralla, y vuelve con el campanero.",
+			"texto_inicio": "Campanero: Queda el chiquillo. Anda todo el día con el tirachinas apuntando a las palomas, a las farolas y a mí. | Campanero: La horquilla de ese tirachinas es de buena madera. A ver si se la sacas. Por las buenas, eh. Que es un crío.",
+			"texto_pendiente": "Campanero: Junto a la muralla. Si oyes ¡fiu! y luego ¡clonc!, es por ahí.",
+			"texto_persona": "",
+			"texto_fin": "Campanero: ¿La horquilla? ¿Por las buenas? Tú tienes mano. | El campanero sube con el saco de ramas. El niño sube detrás con su horquilla. Tú subes detrás del niño, por si acaso. | Un rato después hay un nido nuevo en la torre: higuera, sarmientos y, en el centro, una horquilla de olmo. | Las dos cigüeñas se posan, echan la cabeza atrás y crotoran: clac-clac-clac-clac. Media plaza aplaude. La otra media ya está acostumbrada. | Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle. Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "nido_puesto",
+			"vuelve": false,
+			"rival": "nino_tirachinas"
+		},
+		{
+			"id": "el_revolcadero",
+			"titulo": "El revolcadero",
+			"tipo": "vencer",
+			"la_da": "dra_blanco_charca",
+			"despues_de": "nino_del_tirachinas",
+			"resumen": "Captura con la red a Barrigón, el jabalí del revolcadero, para que la Dra. Blanco le ponga el collar.",
+			"texto_inicio": "Dra. Blanco: ¡Hombre, el de las huellas pisadas! Ya me ha dicho el campanero que tienes buena mano. Yo no lo habría dicho, pero el campanero es muy generoso. | Dra. Blanco: Los de las Vegas eran jabalíes de huerta. Los del llano son otra cosa. Y este revolcadero es el hotel de cinco estrellas de la comarca. Lo descubrí yo. Bueno, lo descubrieron ellos, pero yo lo apunté. | Dra. Blanco: El jabalí apenas suda, así que se revuelca en el barro para refrescarse. Y de paso se quita garrapatas: el barro se seca, luego se rasca en un tronco y se van con él. | Dra. Blanco: Quiero ponerle este collar a Barrigón, el macho grande. Manda dónde está cada hora. Necesito que lo cojas con la red, sin hacerle daño. Lo haría yo, pero entonces ¿para qué estás tú? | Dra. Blanco: Y ojo: es un macho viejo. Los viejos van solos y no tienen paciencia para nada.",
+			"texto_pendiente": "Dra. Blanco: Barrigón está en el barro. Lo reconocerás: es el que parece una roca con orejas. Recuerda, con la red.",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Qué hermosura! Mira qué colmillos. Tranquilo, Barrigón, que esto es un momento. | La Dra. Blanco le abrocha el collar en un periquete. Barrigón resopla, ofendidísimo. | Dra. Blanco: Con el collar sabremos por dónde anda: cuántos kilómetros hace en una noche, si cruza carreteras, si baja a las huertas o si se cuela en la ciudad a mirar contenedores. | Dra. Blanco: Las hembras van en piara con sus rayones, los jabatos de rayas. Los machos viejos como este van a su aire. Saber por dónde se mueven ayuda a evitar accidentes y a convivir con ellos. | Dra. Blanco: ¡Venga, Barrigón, al barro! Barrigón trota hasta la charca, se tira de lado y se queda quieto. Feliz otra vez. | Dra. Blanco: Toma, por el trabajo. No ha estado mal. Para no ser yo. Y ya que estás, sube a la muralla: la cetrera lleva toda la mañana diciendo que se aburre.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 80
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 3
+				}
+			],
+			"bandera": "collar_puesto",
+			"vuelve": false,
+			"rival": "barrigon"
+		},
+		{
+			"id": "cetrera_de_la_muralla",
+			"titulo": "La cetrera de la muralla",
+			"tipo": "vencer",
+			"la_da": "aldonza",
+			"despues_de": "el_revolcadero",
+			"resumen": "Sube a lo alto de la muralla y gánale a la cetrera Aldonza. Nadie pasa al norte sin hacerlo.",
+			"texto_inicio": "Aldonza: ¿Subes con barro hasta las orejas? Entonces tú eres quien le ha puesto el collar al jabalí de la doctora. | Aldonza: Desde aquí arriba se ve todo: el llano, la sierra y el camino del norte. Y por ese camino no pasa nadie sin ganarme a mí. | Aldonza: No es manía. Bueno, un poco sí. Pero quien no sabe llevar a sus alimañas en el llano, en la sierra se pierde.",
+			"texto_pendiente": "Aldonza: ¿Ya has curado a las tuyas? Las mías llevan desde el amanecer calentando las plumas.",
+			"texto_persona": "",
+			"texto_fin": "Aldonza: El camino del norte es tuyo. Sigue la Vía de la Plata y llegarás a Plasencia, a la orilla del río Jerte. | Aldonza: Y detrás, el valle del Jerte: en primavera los cerezos lo ponen todo blanco, como si hubiera nevado hacia arriba. | Aldonza: Dicen que en sus gargantas viven alimañas que aquí no has visto ni en dibujos. Yo nunca he ido: no le gusta a la Gorda. | Aldonza: Toma la Pluma de la muralla. Que se sepa en el Jerte que has pasado por aquí.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 150
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 5
+				}
+			],
+			"bandera": "muralla_ganada",
+			"vuelve": false,
+			"rival": "cetrera_aldonza"
 		}
 	],
 	"personas": {
@@ -123,6 +314,54 @@
 			"mapa": "badajoz",
 			"x": 27,
 			"y": 9
+		},
+		"vecina_caceres": {
+			"nombre": "la vecina de la plaza de Cáceres",
+			"mapa": "caceres",
+			"x": 9,
+			"y": 8
+		},
+		"turista": {
+			"nombre": "la turista del mapa",
+			"mapa": "caceres",
+			"x": 14,
+			"y": 9
+		},
+		"campanero": {
+			"nombre": "el campanero",
+			"mapa": "caceres",
+			"x": 18,
+			"y": 5
+		},
+		"frutera": {
+			"nombre": "la frutera",
+			"mapa": "caceres",
+			"x": 3,
+			"y": 8
+		},
+		"abuelo_banco": {
+			"nombre": "el abuelo del banco",
+			"mapa": "caceres",
+			"x": 20,
+			"y": 9
+		},
+		"nino_tirachinas": {
+			"nombre": "el niño del tirachinas",
+			"mapa": "caceres",
+			"x": 21,
+			"y": 14
+		},
+		"aldonza": {
+			"nombre": "la cetrera Aldonza",
+			"mapa": "caceres",
+			"x": 22,
+			"y": 1
+		},
+		"cetrera_aldonza": {
+			"nombre": "las aves de la cetrera Aldonza",
+			"mapa": "caceres",
+			"x": 21,
+			"y": 0
 		},
 		"mama": {
 			"nombre": "Mamá",
@@ -165,6 +404,30 @@
 			"mapa": "laboratorio",
 			"x": 9,
 			"y": 5
+		},
+		"guarda_campo": {
+			"nombre": "el guarda de campo",
+			"mapa": "llanos",
+			"x": 15,
+			"y": 12
+		},
+		"ulpiano": {
+			"nombre": "Ulpiano, el anillador",
+			"mapa": "llanos",
+			"x": 13,
+			"y": 3
+		},
+		"barrigon": {
+			"nombre": "Barrigón",
+			"mapa": "llanos",
+			"x": 18,
+			"y": 5
+		},
+		"dra_blanco_charca": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "llanos",
+			"x": 19,
+			"y": 8
 		},
 		"tio_anselmo": {
 			"nombre": "el tío Anselmo",

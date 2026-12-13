@@ -47,7 +47,13 @@ python3 herramientas/misiones.py lista
 | `texto_persona` | Con `vuelve: si`: lo que pasa al encontrar a la persona. |
 | `texto_fin` | Lo que se dice al cumplirla (lo dice la persona con la que se cumple). |
 | `recompensa` | `objeto:cantidad`, separados por `|`. Objetos: `perras`, `red`, `red_fina`, `unguento`, `caldo`. |
+| `suelta` | Solo en `capturar`: `si` = al cumplirla la alimaña se suelta (sale del equipo), pero el Cuaderno la deja como capturada. |
+| `marca` | Con `suelta: si`: la marca que queda en el Cuaderno (por ejemplo `anillado`). |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |
+
+Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.
+
+En `recompensa` la cantidad va de 1 a 99 por objeto.
 
 Las casillas se cuentan desde 0, por la izquierda y por arriba.
 
@@ -59,6 +65,14 @@ Las casillas se cuentan desde 0, por la izquierda y por arriba.
 | `02_ovejas_en_la_calzada.txt` | Ovejas en la calzada | Empieza sola al entrar en Mérida | La entrada al jaral de la Siberia |
 | `03_el_cencerro_del_manso.txt` | El cencerro del manso | Tío Anselmo | La calzada del norte de Mérida |
 | `04_el_perro_del_cazador.txt` | El perro del cazador | El cazador perdido del jaral | — |
+| `05_calzada_arriba.txt` | Calzada arriba | Empieza sola al pisar la calzada del norte de Mérida, tras el cencerro | Llegar a los Llanos de Cáceres (bandera `llanos_visitados`) |
+| `06_pedorreta_del_llano.txt` | La pedorreta del llano | Ulpiano, el anillador (Llanos) | El camino a Cáceres (quita el cartel de Ulpiano); el sisón se anilla y se suelta |
+| `07_nido_por_los_suelos.txt` | Nido por los suelos | Empieza sola al entrar en Cáceres | La cadena de las ramas del campanero (bandera `caceres_visitado`) |
+| `08_ramas_de_higuera.txt` | Ramas de higuera | El campanero | — (la siguiente rama) |
+| `09_sarmientos_del_banco.txt` | Sarmientos del banco | El campanero | — (la siguiente rama) |
+| `10_nino_del_tirachinas.txt` | El niño del tirachinas | El campanero | El nido puesto: la Crotora en el campanario, y la Dra. Blanco y el combate de Barrigón en la charca de los Llanos |
+| `11_el_revolcadero.txt` | El revolcadero | La Dra. Blanco, en la charca de los Llanos | La escalera de la muralla de Cáceres (se va el vigilante) |
+| `12_cetrera_de_la_muralla.txt` | La cetrera de la muralla | La cetrera Aldonza, en lo alto de la muralla | El cartel de «Próximamente» en la puerta del norte de Cáceres |
 
 Los diálogos, la historia del cencerro, la tía Paca, las «perras» y los precios son propuesta (del chat coordinador y de la máquina): están aquí y en `datos/tienda.json` para que Javier los cambie. Lo de las flores de jara con y sin lunares y lo de la trashumancia por la calzada no está contrastado: vale para el juego, no como dato.
 

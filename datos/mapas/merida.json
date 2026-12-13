@@ -41,6 +41,14 @@
 			"ax": 1,
 			"ay": 11,
 			"dir": "derecha"
+		},
+		{
+			"x": 14,
+			"y": 0,
+			"a": "llanos",
+			"ax": 14,
+			"ay": 19,
+			"dir": "arriba"
 		}
 	],
 	"objetos": [
@@ -127,13 +135,12 @@
 			]
 		},
 		{
-			"x": 14,
+			"x": 13,
 			"y": 1,
 			"tipo": "cartel",
 			"si_bandera": "calzada_abierta",
 			"texto": [
-				"Vía de la Plata. Al norte, la sierra.",
-				"Todavía no está asfaltado. Ni dibujado."
+				"Vía de la Plata. Al norte, los Llanos de Cáceres."
 			]
 		},
 		{

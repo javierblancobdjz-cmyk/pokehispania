@@ -35,6 +35,7 @@ SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 0,10 -> vegas 24,7 izquierda
 27,10 -> siberia 1,11 derecha
+14,0 -> llanos 14,19 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -87,10 +88,10 @@ id: tio_anselmo
 nombre: el tío Anselmo
 texto: Tío Anselmo: Ya van calzada arriba, a la sierra. Y yo detrás, como siempre. | Las piedras del camino las pusieron los romanos, pero el camino lo hicieron las ovejas.
 
-COSA 14,1
+COSA 13,1
 tipo: cartel
 si_bandera: calzada_abierta
-texto: Vía de la Plata. Al norte, la sierra. | Todavía no está asfaltado. Ni dibujado.
+texto: Vía de la Plata. Al norte, los Llanos de Cáceres.
 
 COSA 14,17
 tipo: cartel

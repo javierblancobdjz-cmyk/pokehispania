@@ -1,0 +1,19 @@
+# Misión 7. Tipo HABLAR. Empieza SOLA al entrar en Cáceres (la_da vacío + empieza_en), después del sisón.
+# Se cumple hablando con el campanero, que a continuación va dando las de las ramas (8, 9 y 10).
+
+id: nido_por_los_suelos
+titulo: Nido por los suelos
+
+tipo: hablar
+la_da:
+empieza_en: caceres
+despues_de: pedorreta_del_llano
+
+persona: campanero
+
+resumen: Algo pasa en la plaza: hay un montón de ramas al pie del campanario. Habla con el campanero.
+texto_inicio: Al pie del campanario hay un montón de palos, plumas y un calcetín viejo. Arriba, en lo alto de la torre, dos cigüeñas miran el hueco con cara de mudanza.
+texto_fin: Campanero: El viento de anoche. Zas. Cuarenta años de nido, al suelo. | Campanero: Las cigüeñas vuelven al mismo nido cada año y le van añadiendo palos. Este pesaba más que yo. Y yo como mucho. | Campanero: Si no lo rehacemos pronto, se irán a otra torre, y esta campana sin crotoreo no suena igual. | Campanero: Me hacen falta ramas buenas. Pregunta a los vecinos: la frutera, el abuelo del banco y... bueno, el chiquillo del tirachinas. Ese, el último.
+
+recompensa:
+bandera: caceres_visitado

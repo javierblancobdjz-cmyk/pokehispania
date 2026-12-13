@@ -1,0 +1,21 @@
+# Misión 5. Tipo LLEGAR: se cumple sola al pisar el sitio.
+# Empieza SOLA en Mérida, al pisar la calzada del norte (la_da vacío + empieza_en), después del cencerro.
+
+id: calzada_arriba
+titulo: Calzada arriba
+
+tipo: llegar
+la_da:
+# empieza_en: la calzada del norte de Mérida, donde estaban las ovejas (vale esa casilla y las de alrededor)
+empieza_en: merida 14,3
+despues_de: cencerro_del_manso
+
+# lugar: mapa (o «mapa columna,fila») al que hay que llegar
+lugar: llanos
+
+resumen: Sigue la Vía de la Plata hacia el norte hasta los Llanos de Cáceres.
+texto_inicio: La calzada está libre. Solo quedan unas cuantas cagarrutas, que es la manera que tienen las ovejas de firmar. | Al norte, la Vía de la Plata se pierde en el horizonte.
+texto_fin: LOS LLANOS DE CÁCERES. Aquí el cielo empieza en tus zapatillas.
+
+recompensa: perras:20
+bandera: llanos_visitados

@@ -1,0 +1,22 @@
+# Misión 12. Tipo VENCER: la jefa del tramo. La da la cetrera Aldonza, en lo alto de la muralla de Cáceres.
+# El combate (rival cetrera_aldonza: tres aves, una detrás de otra) está en la casilla de al lado de Aldonza,
+# en el pretil. Lo que se dice antes, entre ave y ave y al ganar está en el mapa (MAPAS/caceres.txt).
+# Al cumplirla queda la bandera muralla_ganada: sale el cartel de «Próximamente» en la puerta del norte.
+
+id: cetrera_de_la_muralla
+titulo: La cetrera de la muralla
+
+tipo: vencer
+la_da: aldonza
+despues_de: el_revolcadero
+
+rival: cetrera_aldonza
+
+resumen: Sube a lo alto de la muralla y gánale a la cetrera Aldonza. Nadie pasa al norte sin hacerlo.
+texto_inicio: Aldonza: ¿Subes con barro hasta las orejas? Entonces tú eres quien le ha puesto el collar al jabalí de la doctora. | Aldonza: Desde aquí arriba se ve todo: el llano, la sierra y el camino del norte. Y por ese camino no pasa nadie sin ganarme a mí. | Aldonza: No es manía. Bueno, un poco sí. Pero quien no sabe llevar a sus alimañas en el llano, en la sierra se pierde.
+texto_pendiente: Aldonza: ¿Ya has curado a las tuyas? Las mías llevan desde el amanecer calentando las plumas.
+texto_fin: Aldonza: El camino del norte es tuyo. Sigue la Vía de la Plata y llegarás a Plasencia, a la orilla del río Jerte. | Aldonza: Y detrás, el valle del Jerte: en primavera los cerezos lo ponen todo blanco, como si hubiera nevado hacia arriba. | Aldonza: Dicen que en sus gargantas viven alimañas que aquí no has visto ni en dibujos. Yo nunca he ido: no le gusta a la Gorda. | Aldonza: Toma la Pluma de la muralla. Que se sepa en el Jerte que has pasado por aquí.
+
+# El guion pide 150 perras, pero el comprobador de fichas no admite más de 99 por objeto: se queda en 99 hasta que se suba ese tope.
+recompensa: perras:150 | red_fina:5
+bandera: muralla_ganada

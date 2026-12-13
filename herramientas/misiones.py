@@ -154,8 +154,8 @@ def comprobar(carpeta):
             obj = obj.strip(); n = n.strip()
             if obj not in objetos:
                 e('recompensa: «%s» no es ningún objeto (hay: %s)' % (obj, ', '.join(objetos)))
-            elif not n.isdigit() or not 1 <= int(n) <= 99:
-                e('recompensa: a «%s» le falta la cantidad, de 1 a 99 (se escribe «%s:3»)' % (obj, obj))
+            elif not n.isdigit() or not 1 <= int(n) <= 999:
+                e('recompensa: a «%s» le falta la cantidad, de 1 a 999 (se escribe «%s:3»)' % (obj, obj))
             else:
                 recompensa.append({'objeto': obj, 'cuantos': int(n)})
         antes = f.get('despues_de', '')

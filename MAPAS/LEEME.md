@@ -83,7 +83,7 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `nombre` | Nombre del sitio. |
 | `rotulo` | Lo que sale en el cartelito de arriba a la izquierda. |
 | `interior` | `si` dentro de una casa, `no` al aire libre. |
-| `region` | En qué punto del mapa de la región cuenta (badajoz, vegas, merida, siberia). Se puede dejar sin poner. |
+| `region` | En qué punto del mapa de la región cuenta (badajoz, vegas, merida, siberia, llanos, caceres). Se puede dejar sin poner. |
 | `pesca` | Qué sale al pescar. |
 | `hierba j: zona` | Qué alimañas saltan en la hierba alta de letra `j`. Las zonas están en `datos/encuentros.json`. Si el mapa tiene hierba alta, esta línea es obligatoria. |
 | `al_entrar` | Texto que sale la primera vez que se entra. Con `al_entrar_bandera` se apunta que ya salió. |
@@ -121,6 +121,13 @@ texto: Puesto de campo. | No tocar las muestras.
 | `especie`, `nivel`, `mote`, `perras`, `texto_gana`, `texto_despues`, `aviso_red` | Con `guion: combate`: contra qué alimaña, a qué nivel, cuántas perras da y qué se dice. |
 | `ataques` | Con `guion: combate`: los ataques que usa, separados por `|` (si no se pone, los de su ficha a ese nivel). |
 | `al_perder` | Con `guion: combate`: dónde despierta el jugador si pierde, `mapa columna,fila dirección` (si no se pone, en casa). |
+| `texto` | Con `guion: combate`: lo que se dice antes de empezar (si ya se ganó, sale `texto_despues` y no hay combate). |
+| `equipo` | Con `guion: combate`: las alimañas que salen DETRÁS de la primera, `especie:nivel:Mote \| especie:nivel:Mote` (la primera sigue siendo `especie`/`nivel`/`mote`). Así pelea la cetrera de Cáceres. |
+| `texto_entre` | Con `equipo`: lo que dice su dueño al caer cada una, `frase tras caer la 1.ª \| frase tras caer la 2.ª`. |
+| `captura` | Con `guion: combate`: `si` = en ese combate la red funciona y el combate solo cuenta (bandera `vencido_<id>`) si se la CAPTURA; no entra en el equipo. Así es Barrigón, en los Llanos. |
+| `texto_debilitado` | Con `captura: si`: lo que se dice si se la debilita en vez de capturarla (entonces no cuenta y se puede repetir). |
+| `marca` | Con `captura: si`: la marca que queda en el Cuaderno al capturarla (por ejemplo `con collar`). |
+| `entrada` | Con `guion: combate`: `jefe` = entra en combate como los grandes (ver abajo). |
 
 ## Añadir un mapa nuevo
 
@@ -140,6 +147,10 @@ texto: Puesto de campo. | No tocar las muestras.
 - Que las zonas de hierba existen y sus alimañas también.
 - Que los dibujos de las personas existen.
 
+- Que los combates fijos están bien escritos: la especie, las de `equipo`, los `ataques`, `captura` (si o no) y la casilla de `al_perder`.
+
 No comprueba que el mapa sea bonito ni que los textos tengan sentido.
 
 - `entrada: jefe` en una cosa con guion `combate`: entra en combate como los grandes (cencerro, temblor y entrada despacio). Sin esa línea, entra como los guardas, con el cartel de COTO. Lo que dura cada entrada está en `datos/config.json`, en `entrada_combate` (0 la quita).
+- Una misma casilla puede tener varias cosas si no coinciden a la vez: cada una con su `si_bandera` / `si_no_bandera` (una cosa puede llevar las dos líneas). Así está Barrigón en `llanos.txt`: se le mira antes del nido, es combate después y vuelve a su barro con el collar puesto.
+- Quien da una misión de `vencer` no puede ser a la vez el combate: al hablarle diría lo de la misión y no se llegaría a pelear. Por eso en `caceres.txt` la cetrera Aldonza (`aldonza`) da la misión y el combate (`cetrera_aldonza`) está en la casilla de al lado.

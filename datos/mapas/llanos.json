@@ -1,0 +1,234 @@
+{
+	"nombre": "Los Llanos de Cáceres",
+	"rotulo": "LOS LLANOS",
+	"interior": false,
+	"region": "llanos",
+	"encuentros": {
+		"j": "llanos",
+		"r": "llanos_charca"
+	},
+	"filas": [
+		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv",
+		"v......f......R.........f....v",
+		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv",
+		"v.............R....,,,,,,....v",
+		"v..jjjj.......R...,,~~~~,,rr.v",
+		"v.jjjjjj......R...,~~~~~~,rrrv",
+		"v.jjjjjj...E..R...,~~~~~~,rrrv",
+		"v..jjjj.......R...,,~~~~,,rr.v",
+		"v.............R....,,,,,,E...v",
+		"v......f......R..............v",
+		"v...E.........R......jjjj....v",
+		"v.............R.....jjjjjj...v",
+		"v.............R.....jjjjjj...v",
+		"v....jjjjj....R......jjjj....v",
+		"v...jjjjjjj...R..............v",
+		"v...jjjjjjj...R.........f....v",
+		"v....jjjjj....R..E...........v",
+		"v.............R..............v",
+		"v..f..........R..............v",
+		"v.............R..............v",
+		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv"
+	],
+	"salidas": [
+		{
+			"x": 14,
+			"y": 20,
+			"a": "merida",
+			"ax": 14,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 14,
+			"y": 0,
+			"a": "caceres",
+			"ax": 12,
+			"ay": 14,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 15,
+			"y": 18,
+			"tipo": "cartel",
+			"texto": [
+				"LLANOS DE CÁCERES. Zona de especial protección para las aves.",
+				"Aquí viven aves que no quieren árboles: avutardas, sisones, gangas.",
+				"Si pisas el nido de una, no lo verás; ella a ti sí."
+			]
+		},
+		{
+			"x": 13,
+			"y": 16,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"«...MILLIA PASSUUM...».",
+				"Alguien ha añadido a lápiz: «Y lo que queda»."
+			]
+		},
+		{
+			"x": 5,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/pastor",
+			"nombre": "el tío Anselmo",
+			"texto": [
+				"Tío Anselmo: Hombre, el del cencerro. Vamos despacito. El manso se para a leer todos los miliarios.",
+				"Tío Anselmo: Aquí las ovejas comen y el campo lo agradece. Donde pasta el ganado, la hierba no se hace monte y las aves del llano tienen dónde anidar."
+			]
+		},
+		{
+			"x": 3,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"texto": [
+				"Beee."
+			]
+		},
+		{
+			"x": 4,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"texto": [
+				"Beee."
+			]
+		},
+		{
+			"x": 3,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "personas/oveja",
+			"texto": [
+				"Beee."
+			]
+		},
+		{
+			"x": 15,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/guarda_campo",
+			"id": "guarda_campo",
+			"nombre": "el guarda de campo",
+			"guion": "combate",
+			"especie": "patirroja",
+			"nivel": 8,
+			"perras": 40,
+			"texto": [
+				"Guarda de campo: ¡Alto! Esto no es un descampado: es una ZEPA. Que viene a ser un descampado con mucha importancia.",
+				"Guarda de campo: A ver si tus alimañas saben comportarse en el llano. ¡Combate de inspección, versión estepa!"
+			],
+			"texto_gana": [
+				"Guarda de campo: Bien llevadas. Firmo, sello y te pago, que en el llano todo va muy despacio menos el viento."
+			],
+			"texto_despues": [
+				"Guarda de campo: El sisón no se deja ver: se agacha en la hierba y parece un terrón. Hasta que suelta la pedorreta. Entonces parece un terrón maleducado."
+			]
+		},
+		{
+			"x": 13,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/anillador",
+			"id": "ulpiano",
+			"nombre": "Ulpiano, el anillador",
+			"texto": [
+				"Ulpiano: El camino a Cáceres es todo tuyo. Allí arriba las cigüeñas andan revueltas, que ha soplado mucho."
+			]
+		},
+		{
+			"x": 14,
+			"y": 2,
+			"tipo": "cartel",
+			"si_no_bandera": "sison_anillado",
+			"texto": [
+				"Camino de Cáceres. Cortado por el anillador:",
+				"«Paso cuando me traigas un sisón. Ulpiano»."
+			]
+		},
+		{
+			"x": 17,
+			"y": 4,
+			"tipo": "cartel",
+			"texto": [
+				"Charca del Revolcadero.",
+				"Abrevadero de vacas, bañera de jabalíes, piscina de ranas.",
+				"Prohibido el paso a los que no lleven barro."
+			]
+		},
+		{
+			"x": 25,
+			"y": 8,
+			"tipo": "invisible",
+			"texto": [
+				"El tronco de esta encina está liso y lleno de barro seco a la altura de tus rodillas.",
+				"Aquí se rascan los jabalíes después del baño."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "alimanas/hozon",
+			"si_no_bandera": "nido_puesto",
+			"texto": [
+				"Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad.",
+				"Mejor no molestarlo."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "alimanas/hozon",
+			"id": "barrigon",
+			"nombre": "Barrigón",
+			"si_bandera": "nido_puesto",
+			"si_no_bandera": "vencido_barrigon",
+			"guion": "combate",
+			"especie": "hozon",
+			"nivel": 10,
+			"mote": "Barrigón",
+			"captura": "si",
+			"marca": "con collar",
+			"entrada": "jefe",
+			"al_perder": "llanos 18,8 derecha",
+			"texto": [
+				"Barrigón abre un ojo. Luego el otro.",
+				"Luego sale del barro, y no parece contento."
+			],
+			"texto_debilitado": "Barrigón se sacude, te salpica entero y vuelve a su barro. | Para el collar hay que cogerlo con la red.",
+			"texto_gana": [
+				"La Dra. Blanco llega corriendo con el collar."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "alimanas/hozon",
+			"si_bandera": "collar_puesto",
+			"texto": [
+				"Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad.",
+				"Mejor no molestarlo."
+			]
+		},
+		{
+			"x": 19,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_charca",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "nido_puesto",
+			"texto": [
+				"Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste.",
+				"Es un jabalí con las cosas claras."
+			]
+		}
+	]
+}

@@ -1,0 +1,237 @@
+{
+	"nombre": "Cáceres",
+	"rotulo": "CÁCERES",
+	"interior": false,
+	"region": "caceres",
+	"filas": [
+		"mmmmmmmmmmmmmmmmmmmmmmmm",
+		"mRRRRRRRRRRRRRRRRRRRRRRm",
+		"mmmmpmmmmmmmvmmmmTmmmmmm",
+		"m...p.......R....#..TTTm",
+		"m...........R....#..TTTm",
+		"mTTTT.......R.......W#Wm",
+		"mTTTT..RRRRRRRRRRR.....m",
+		"mW#W#..RRRRRRRRRRR.....m",
+		"m......RRRRRRRRRRR..f..m",
+		"m.f....RRRRRRRRRRR.....m",
+		"m......RRRRRRRRRRR.E...m",
+		"m.TTTT......R..........m",
+		"m.TTTT......R....f.....m",
+		"m.W#W#b.....R..........m",
+		"m...........R..........m",
+		"mmmmmmmmmmmmRmmmmmmmmmmm"
+	],
+	"salidas": [
+		{
+			"x": 12,
+			"y": 15,
+			"a": "llanos",
+			"ax": 14,
+			"ay": 1,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 13,
+			"y": 14,
+			"tipo": "cartel",
+			"texto": [
+				"CÁCERES. Ciudad monumental, Patrimonio de la Humanidad desde 1986.",
+				"Murallas, torres y palacios de piedra. Y en cada tejado, alguien con plumas."
+			]
+		},
+		{
+			"x": 16,
+			"y": 5,
+			"tipo": "cartel",
+			"texto": [
+				"Campanario de la iglesia. Inquilinos: una pareja de cigüeñas.",
+				"Contrato: indefinido. Renta: ninguna."
+			]
+		},
+		{
+			"x": 18,
+			"y": 14,
+			"tipo": "cartel",
+			"texto": [
+				"Muralla almohade, del siglo XII.",
+				"Sus torres las vigilan hoy cernícalos primilla, que crían en los huecos de la piedra."
+			]
+		},
+		{
+			"x": 7,
+			"y": 13,
+			"tipo": "cartel",
+			"texto": [
+				"Zona de especial protección para las aves. Sí, en plena ciudad.",
+				"Los cernícalos primilla de estos tejados son de los más importantes de Europa."
+			]
+		},
+		{
+			"x": 9,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "vecina_caceres",
+			"nombre": "la vecina de la plaza de Cáceres",
+			"texto": [
+				"Aquí no ponemos espantapájaros. Los pájaros son los vecinos más antiguos."
+			]
+		},
+		{
+			"x": 14,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "turista",
+			"nombre": "la turista del mapa",
+			"texto": [
+				"¿La torre de Bujaco? ¿O era la de los Bujacos?",
+				"Yo solo sé que todas tienen cigüeña."
+			]
+		},
+		{
+			"x": 17,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "nido_puesto",
+			"texto": [
+				"Al pie del campanario hay un montón de palos, plumas y un calcetín viejo.",
+				"Arriba, en lo alto de la torre, dos cigüeñas miran el hueco con cara de mudanza."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "campanero",
+			"nombre": "el campanero",
+			"texto": [
+				"Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle.",
+				"Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú."
+			]
+		},
+		{
+			"x": 17,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "alimanas/crotora",
+			"si_bandera": "nido_puesto",
+			"texto": [
+				"Clac-clac-clac-clac."
+			]
+		},
+		{
+			"x": 3,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "frutera",
+			"nombre": "la frutera",
+			"texto": [
+				"Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe."
+			]
+		},
+		{
+			"x": 20,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_banco",
+			"nombre": "el abuelo del banco",
+			"texto": [
+				"Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero.",
+				"Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros."
+			]
+		},
+		{
+			"x": 21,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "nino_tirachinas",
+			"nombre": "el niño del tirachinas",
+			"guion": "combate",
+			"especie": "bueyerita",
+			"nivel": 9,
+			"perras": 30,
+			"texto": [
+				"Niño: ¿Mi tirachinas? Ni hablar. Es el mejor de Cáceres. Le di a un cartel a veinte pasos.",
+				"Niño: Si me ganas, a lo mejor. ¡Mi garcilla es la más rápida del barrio!"
+			],
+			"texto_gana": [
+				"Niño: Jo. Vale. Tus alimañas te hacen caso porque las cuidas, ¿no?",
+				"Tú le cuentas que las cigüeñas, los cernícalos y casi todos los pájaros están protegidos, y que una piedra puede romperle un ala a uno para siempre.",
+				"Niño: ...Yo a los pájaros nunca les daba. Casi nunca. Bueno, toma la horquilla. Es de olmo.",
+				"Niño: ¿Me dejas que ponga yo la primera rama?"
+			],
+			"texto_despues": [
+				"Niño: Ahora apunto pájaros en una libreta. Llevo cuarenta y tres cigüeñas.",
+				"Y una paloma con una pata coja, que no sé si cuenta."
+			]
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/vigilante",
+			"nombre": "el vigilante de la escalera",
+			"si_no_bandera": "collar_puesto",
+			"texto": [
+				"Vigilante: La cetrera dice que no sube nadie que no haya hecho algo por la ciudad.",
+				"Y vas lleno de barro, así que algo habrás hecho. Pero de la charca no, ¿eh? De la ciudad."
+			]
+		},
+		{
+			"x": 22,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/cetrera",
+			"id": "aldonza",
+			"nombre": "la cetrera Aldonza",
+			"texto": [
+				"Aldonza: Chispa ha vuelto a su hueco de la torre. Ella es de aquí.",
+				"Las primillas pasan el invierno en África, pero en primavera vuelven al mismo tejado. Como los turistas, pero sin maleta."
+			]
+		},
+		{
+			"x": 21,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "alimanas/granduque",
+			"id": "cetrera_aldonza",
+			"nombre": "las aves de la cetrera Aldonza",
+			"si_no_bandera": "vencido_cetrera_aldonza",
+			"guion": "combate",
+			"especie": "uniblanca",
+			"nivel": 11,
+			"mote": "Chispa",
+			"equipo": "granduque:12:Don Mochuelo | barbona:13:La Gorda",
+			"texto_entre": "Aldonza: Bien. Pero de noche no ves venir a Don Mochuelo. | Aldonza: ¿Tampoco? Pues aquí viene la Gorda. No es de cetrería. Vino sola y no se quiere ir. Come muchísimo.",
+			"perras": 200,
+			"entrada": "jefe",
+			"al_perder": "caceres 4,4 arriba",
+			"texto": [
+				"Aldonza silba. Desde una torre baja Chispa, un cernícalo primilla con las uñas blancas, y se le posa en el guante.",
+				"Aldonza: ¡Combate en la muralla! Las reglas son las del cielo: aquí arriba manda quien mejor vuela."
+			],
+			"texto_gana": [
+				"Aldonza: ...Vale. Me has ganado limpio.",
+				"Aldonza: La Gorda se va a enfadar conmigo. Hoy no le doy el postre, por floja."
+			]
+		},
+		{
+			"x": 12,
+			"y": 3,
+			"tipo": "cartel",
+			"si_bandera": "muralla_ganada",
+			"texto": [
+				"Vía de la Plata. Al norte, Plasencia y el valle del Jerte.",
+				"(Próximamente. Los cerezos ya se están preparando.)"
+			]
+		}
+	]
+}

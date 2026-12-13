@@ -1,0 +1,164 @@
+// Mapa «llanos». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Abajo, la calzada que viene de Mérida. Arriba, la subida a Cáceres (cerrada por la valla y el cartel de Ulpiano hasta anillar el sisón).
+// La charca del Revolcadero es el agua de la derecha; el camino «,» de su orilla hace de barro (todavía no hay casilla de barro).
+// Hierba alta: «j» = el llano (zona llanos); «r» = la de la orilla de la charca (zona llanos_charca, con Hozón).
+
+nombre: Los Llanos de Cáceres
+rotulo: LOS LLANOS
+interior: no
+region: llanos
+hierba j: llanos
+hierba r: llanos_charca
+
+MAPA
+   0         1         2
+   012345678901234567890123456789
+00 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
+01 v......f......R.........f....v
+02 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
+03 v.............R....,,,,,,....v
+04 v..jjjj.......R...,,~~~~,,rr.v
+05 v.jjjjjj......R...,~~~~~~,rrrv
+06 v.jjjjjj...E..R...,~~~~~~,rrrv
+07 v..jjjj.......R...,,~~~~,,rr.v
+08 v.............R....,,,,,,E...v
+09 v......f......R..............v
+10 v...E.........R......jjjj....v
+11 v.............R.....jjjjjj...v
+12 v.............R.....jjjjjj...v
+13 v....jjjjj....R......jjjj....v
+14 v...jjjjjjj...R..............v
+15 v...jjjjjjj...R.........f....v
+16 v....jjjjj....R..E...........v
+17 v.............R..............v
+18 v..f..........R..............v
+19 v.............R..............v
+20 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+14,20 -> merida 14,1 abajo
+14,0 -> caceres 12,14 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// ---- la calzada y la entrada
+
+COSA 15,18
+tipo: cartel
+texto: LLANOS DE CÁCERES. Zona de especial protección para las aves. | Aquí viven aves que no quieren árboles: avutardas, sisones, gangas. | Si pisas el nido de una, no lo verás; ella a ti sí.
+
+COSA 13,16
+tipo: cosa
+sprite: personas/miliario
+texto: «...MILLIA PASSUUM...». | Alguien ha añadido a lápiz: «Y lo que queda».
+
+// ---- el tío Anselmo, de paso, con el rebaño a la sombra de la encina (sin id: el de las misiones es el de Mérida)
+
+COSA 5,10
+tipo: npc
+sprite: personas/pastor
+nombre: el tío Anselmo
+texto: Tío Anselmo: Hombre, el del cencerro. Vamos despacito. El manso se para a leer todos los miliarios. | Tío Anselmo: Aquí las ovejas comen y el campo lo agradece. Donde pasta el ganado, la hierba no se hace monte y las aves del llano tienen dónde anidar.
+
+COSA 3,10
+tipo: cosa
+sprite: personas/oveja
+texto: Beee.
+
+COSA 4,11
+tipo: cosa
+sprite: personas/oveja
+texto: Beee.
+
+COSA 3,11
+tipo: cosa
+sprite: personas/oveja
+texto: Beee.
+
+// ---- el guarda de campo (combate fijo)
+
+COSA 15,12
+tipo: npc
+sprite: personas/guarda_campo
+id: guarda_campo
+nombre: el guarda de campo
+guion: combate
+especie: patirroja
+nivel: 8
+perras: 40
+texto: Guarda de campo: ¡Alto! Esto no es un descampado: es una ZEPA. Que viene a ser un descampado con mucha importancia. | Guarda de campo: A ver si tus alimañas saben comportarse en el llano. ¡Combate de inspección, versión estepa!
+texto_gana: Guarda de campo: Bien llevadas. Firmo, sello y te pago, que en el llano todo va muy despacio menos el viento.
+texto_despues: Guarda de campo: El sisón no se deja ver: se agacha en la hierba y parece un terrón. Hasta que suelta la pedorreta. Entonces parece un terrón maleducado.
+
+// ---- Ulpiano, el anillador (misión 6), y su cartel, que corta el camino a Cáceres hasta anillar el sisón
+
+COSA 13,3
+tipo: npc
+sprite: personas/anillador
+id: ulpiano
+nombre: Ulpiano, el anillador
+texto: Ulpiano: El camino a Cáceres es todo tuyo. Allí arriba las cigüeñas andan revueltas, que ha soplado mucho.
+
+COSA 14,2
+tipo: cartel
+si_no_bandera: sison_anillado
+texto: Camino de Cáceres. Cortado por el anillador: | «Paso cuando me traigas un sisón. Ulpiano».
+
+// ---- la charca del Revolcadero
+
+COSA 17,4
+tipo: cartel
+texto: Charca del Revolcadero. | Abrevadero de vacas, bañera de jabalíes, piscina de ranas. | Prohibido el paso a los que no lleven barro.
+
+// El rascadero: no se ve; sale al mirar la encina de la orilla.
+COSA 25,8
+tipo: invisible
+texto: El tronco de esta encina está liso y lleno de barro seco a la altura de tus rodillas. | Aquí se rascan los jabalíes después del baño.
+
+// Barrigón, en tres tiempos, en la misma casilla:
+// 1) antes de poner el nido en Cáceres: se mira y no se le molesta.
+COSA 18,5
+tipo: cosa
+sprite: alimanas/hozon
+si_no_bandera: nido_puesto
+texto: Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad. | Mejor no molestarlo.
+
+// 2) con el nido puesto (cuando ya está la Dra. Blanco): el combate. Solo cuenta si se le captura con la red.
+COSA 18,5
+tipo: cosa
+sprite: alimanas/hozon
+id: barrigon
+nombre: Barrigón
+si_bandera: nido_puesto
+si_no_bandera: vencido_barrigon
+guion: combate
+especie: hozon
+nivel: 10
+mote: Barrigón
+captura: si
+marca: con collar
+entrada: jefe
+al_perder: llanos 18,8 derecha
+texto: Barrigón abre un ojo. Luego el otro. | Luego sale del barro, y no parece contento.
+texto_debilitado: Barrigón se sacude, te salpica entero y vuelve a su barro. | Para el collar hay que cogerlo con la red.
+texto_gana: La Dra. Blanco llega corriendo con el collar.
+
+// 3) con el collar puesto: otra vez en su barro.
+COSA 18,5
+tipo: cosa
+sprite: alimanas/hozon
+si_bandera: collar_puesto
+texto: Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad. | Mejor no molestarlo.
+
+// La Dra. Blanco de la charca (misión 11). Aparece con el nido puesto. Su id no es el de la de las Vegas.
+COSA 19,8
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_charca
+nombre: la Dra. Blanco
+si_bandera: nido_puesto
+texto: Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste. | Es un jabalí con las cosas claras.

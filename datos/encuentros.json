@@ -164,5 +164,63 @@
 			"nivel_min": 3,
 			"nivel_max": 6
 		}
+	],
+	"llanos": [
+		{
+			"id": "pedorrin",
+			"peso": 30,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "patirroja",
+			"peso": 30,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "uniblanca",
+			"peso": 25,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "barbona",
+			"peso": 4,
+			"nivel_min": 9,
+			"nivel_max": 11
+		}
+	],
+	"llanos_charca": [
+		{
+			"id": "pedorrin",
+			"peso": 30,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "patirroja",
+			"peso": 30,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "uniblanca",
+			"peso": 25,
+			"nivel_min": 7,
+			"nivel_max": 9
+		},
+		{
+			"id": "hozon",
+			"peso": 15,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "barbona",
+			"peso": 4,
+			"nivel_min": 9,
+			"nivel_max": 11
+		}
 	]
 }

@@ -1,0 +1,19 @@
+# Misión 8. Tipo HABLAR con «vuelve: si»: ir a ver a la frutera y VOLVER con el campanero.
+
+id: ramas_de_higuera
+titulo: Ramas de higuera
+
+tipo: hablar
+la_da: campanero
+despues_de: nido_por_los_suelos
+
+persona: frutera
+vuelve: si
+
+resumen: Pídele ramas a la frutera de la plaza y vuelve con el campanero.
+texto_inicio: Campanero: Empieza por la frutera. Tiene una higuera en el patio que no para quieta.
+texto_pendiente: Campanero: La frutería es la de los toldos verdes. La que huele a melón.
+texto_persona: Frutera: ¿Ramas? Hijo, esto es una frutería. Tengo melones, tengo tomates, tengo... | Frutera: ¿Para el nido del campanario? ¡Haberlo dicho! El martes podé la higuera. Llévate todas, que me ocupan medio patio. | Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe.
+texto_fin: Campanero: Higuera. Flexible y buena. Lo de los melones es mentira. Bueno, uno sí.
+
+recompensa: unguento:2
