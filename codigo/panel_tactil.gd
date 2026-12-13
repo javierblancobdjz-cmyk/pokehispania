@@ -191,6 +191,10 @@ func _draw() -> void:
 			_boton(zona, UI.PAPEL, "Seguir<sigue>", 40, func(): P.pulsar("aceptar"))
 	elif t is PantallaEquipo:
 		_pinta_equipo(t, zona)
+	elif t.has_method("saltar_entrada"):
+		# Combate sin texto abierto: es la entrada, que se puede saltar.
+		if t.intro != "":
+			_boton(zona, UI.PAPEL, "Saltar<sigue>", 40, func(): t.saltar_entrada())
 	elif t.has_method("entrada"):
 		# Pantallas sin botones propios todavía (título, Cuaderno, nombre): aceptar y volver.
 		var mitad := (zona.size.x - 12) / 2.0

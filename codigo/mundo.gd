@@ -454,6 +454,8 @@ func rival_de(o: Dictionary) -> Dictionary:
 			propios.append(a.strip_edges())
 	if not propios.is_empty():
 		rival["ataques"] = propios
+	if str(o.get("entrada", "")) != "":
+		rival["entrada"] = str(o["entrada"])  # cómo entra en combate: «coto» (por defecto) o «jefe»
 	return rival
 
 func _guion_combate(o: Dictionary) -> void:

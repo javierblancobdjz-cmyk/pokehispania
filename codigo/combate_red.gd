@@ -30,6 +30,12 @@ func _mi_nombre() -> String:
 
 func _bucle() -> void:
 	var P = principal
+	# El cartel de la sala sale por encima mientras el combate arranca: no hace esperar a nadie.
+	intro_dur = _dur_entrada("sala")
+	if intro_dur > 0.0:
+		intro = "sala"
+		intro_t = 0.0
+		intro_salta = false
 	queue_redraw()
 	await P.decir("¡Combate amistoso contra %s!" % Red.nombre_rival)
 	var fin := ""
@@ -203,3 +209,9 @@ func _draw() -> void:
 	if esperando:
 		UI.panel(self, Rect2(20, 548, 920, 152))
 		UI.texto(self, Vector2(48, 566), "Esperando a %s..." % Red.nombre_rival, 30)
+
+func _pinta_cartel_sala(pl: Dictionary, baja: float) -> void:
+	var y: float = (float(pl["rival_pie"].y) + float(pl["mia_pie"].y)) / 2.0 - 150.0 if pl["alto"] else 150.0
+	var chico := "Sala %s" % Red.codigo if Red.codigo != "" else "Combate amistoso"
+	var z: float = pl["zoom"]
+	_pinta_cartel(Rect2(480.0 - 340.0 * z, y, 680.0 * z, 130.0 * z), baja, "%s contra %s" % [_mi_nombre(), Red.nombre_rival], chico, "", z)

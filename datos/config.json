@@ -18,5 +18,11 @@
 	"nube_clave": "sb_publishable_HA25IyzYYB7sLP2eeKmf_g_kZ1LYzF5",
 	"zoom_movil": 1.6667,
 	"ritmo_combate": 1.0,
-	"perras_iniciales": 30
+	"perras_iniciales": 30,
+	"entrada_combate": {
+		"maleza": 2.0,
+		"coto": 1.6,
+		"jefe": 2.6,
+		"sala": 2.4
+	}
 }

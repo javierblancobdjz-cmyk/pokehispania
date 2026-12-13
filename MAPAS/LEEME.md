@@ -141,3 +141,5 @@ texto: Puesto de campo. | No tocar las muestras.
 - Que los dibujos de las personas existen.
 
 No comprueba que el mapa sea bonito ni que los textos tengan sentido.
+
+- `entrada: jefe` en una cosa con guion `combate`: entra en combate como los grandes (cencerro, temblor y entrada despacio). Sin esa línea, entra como los guardas, con el cartel de COTO. Lo que dura cada entrada está en `datos/config.json`, en `entrada_combate` (0 la quita).

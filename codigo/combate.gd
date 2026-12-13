@@ -20,6 +20,13 @@ var embiste := ""   # "rival" o "mia": quién se lanza a atacar
 var embiste_t := 0.0
 var tiembla_t := 0.0  # la red se menea mientras la alimaña forcejea
 const T_EMBISTE := 0.28
+# Entrada al combate: "maleza" (salvaje), "coto" (guardas), "jefe" (el venado y otros grandes) o "sala" (entre móviles).
+var intro := ""
+var intro_t := 0.0
+var intro_dur := 0.0
+var intro_salta := false
+var _base := Vector2.ZERO  ## temblor de toda la pantalla (entrada de los grandes)
+var nueva := false  ## primera vez que se ve esta especie (con el Cuaderno ya en la mochila)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -28,6 +35,11 @@ func _ready() -> void:
 	_bucle.call_deferred()
 
 func _process(delta: float) -> void:
+	if intro != "":
+		intro_t += delta / principal.ritmo()
+		if intro == "sala" and (intro_t >= intro_dur or intro_salta):
+			intro = ""
+		queue_redraw()
 	if golpe_t > 0.0:
 		golpe_t -= delta
 		queue_redraw()
@@ -61,8 +73,36 @@ func _esperar_barras() -> void:
 	while not (is_equal_approx(vista["rival"], float(rival["vida"])) and is_equal_approx(vista["mia"], float(mia()["vida"]))):
 		await get_tree().process_frame
 
-func entrada(_a: String) -> void:
-	pass
+func entrada(a: String) -> void:
+	if a in ["aceptar", "cancelar"]:
+		saltar_entrada()
+
+func _input(ev: InputEvent) -> void:
+	if intro != "" and ((ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed):
+		saltar_entrada()
+
+## La entrada se salta tocando la pantalla o con aceptar.
+func saltar_entrada() -> void:
+	if intro != "":
+		intro_salta = true
+
+func _dur_entrada(tipo: String) -> float:
+	var d = Datos.cfg("entrada_combate", {})
+	return float(d.get(tipo, 0.0)) if d is Dictionary else 0.0
+
+## Enseña la entrada y espera a que termine (o a que se la salten). Devuelve si la hubo.
+func _entrada(tipo: String) -> bool:
+	intro_dur = _dur_entrada(tipo)
+	if intro_dur <= 0.0:
+		return false
+	intro = tipo
+	intro_t = 0.0
+	intro_salta = false
+	while intro_t < intro_dur and not intro_salta:
+		await get_tree().process_frame
+	intro = ""
+	queue_redraw()
+	return true
 
 func mia() -> Dictionary:
 	return Partida.datos["equipo"][activo]
@@ -74,9 +114,11 @@ func _fin(resultado: String) -> bool:
 func _bucle() -> void:
 	var P = principal
 	var fr := Alimana.ficha(rival)
+	nueva = Partida.tiene_cuaderno() and not Partida.datos["cuaderno"].has(rival["especie"])
 	Partida.marcar_vista(rival["especie"])
 	queue_redraw()
-	if salvaje:
+	var hubo: bool = await _entrada("maleza" if salvaje else str(rival.get("entrada", "coto")))
+	if salvaje and not hubo:
 		await P.decir("¡Te sale al paso %s! (%s)" % [fr["nombre"], fr["nombre_comun"]])
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	while true:
@@ -320,7 +362,7 @@ func _elipse(c: Vector2, r: Vector2, color: Color) -> void:
 
 func _caja_info(donde: Rect2, ind: Dictionary, con_numeros: bool, zoom: float = 1.0) -> void:
 	var r := Rect2(Vector2.ZERO, donde.size / zoom)
-	draw_set_transform(donde.position, 0.0, Vector2(zoom, zoom))
+	draw_set_transform(_base + donde.position, 0.0, Vector2(zoom, zoom))
 	UI.panel(self, r)
 	var f := Alimana.ficha(ind)
 	UI.texto(self, r.position + Vector2(22, 12), Alimana.nombre(ind), 30)
@@ -336,22 +378,135 @@ func _caja_info(donde: Rect2, ind: Dictionary, con_numeros: bool, zoom: float = 
 		var frac := float(ind["exp"]) / Alimana.exp_para_subir(ind["nivel"])
 		draw_rect(Rect2(r.position + Vector2(22, 120), Vector2(r.size.x - 44, 8)), Color("3d4a4c"))
 		draw_rect(Rect2(r.position + Vector2(22, 120), Vector2((r.size.x - 44) * clampf(frac, 0, 1), 8)), Color("3f8fc0"))
-	draw_set_transform(Vector2.ZERO)
+	draw_set_transform(_base)
+
+## Qué se ve en cada momento de la entrada. Sin entrada, todo a la vista.
+func _momento() -> Dictionary:
+	var m := {"fondo": true, "hojas": 0.0, "tinte": Color.WHITE, "dx": Vector2.ZERO, "rival": true, "ficha": true, "cartel": 0.0, "brillo": 0.0, "rotulo": ""}
+	if intro == "" or intro_dur <= 0.0:
+		return m
+	var f := clampf(intro_t / intro_dur, 0.0, 1.0)
+	var oscuro := Color(0.07, 0.12, 0.09)
+	m["ficha"] = intro == "sala"
+	match intro:
+		"maleza":
+			if f < 0.2:
+				m["fondo"] = false
+				m["hojas"] = f / 0.2
+			elif f < 0.4:
+				m["hojas"] = 1.0 - (f - 0.2) / 0.2
+			if f < 0.7:
+				m["tinte"] = oscuro
+				if f > 0.48 and f < 0.64:
+					m["dx"] = Vector2(sin(intro_t * 50.0) * 10.0, 0)
+			else:
+				var g := (f - 0.7) / 0.3
+				m["tinte"] = oscuro.lerp(Color.WHITE, clampf(g * 2.5, 0.0, 1.0))
+				m["cartel"] = clampf(g * 3.0, 0.0, 1.0)
+				if Alimana.ficha(rival)["rareza"] != "comun":
+					m["brillo"] = sin(clampf(g * 1.4, 0.0, 1.0) * PI)
+		"coto":
+			m["cartel"] = clampf(f / 0.25, 0.0, 1.0)
+			m["rival"] = f >= 0.3
+			var g := clampf((f - 0.3) / 0.45, 0.0, 1.0)
+			m["dx"] = Vector2(560.0 * (1.0 - g) * (1.0 - g), 0)
+		"jefe":
+			if f < 0.35:
+				m["rotulo"] = "¡Tolón!  ¡Tolón!"
+			var g := clampf(f / 0.75, 0.0, 1.0)
+			m["dx"] = Vector2(600.0 * (1.0 - g), 0)
+			m["tinte"] = oscuro.lerp(Color.WHITE, clampf((f - 0.5) / 0.3, 0.0, 1.0))
+			m["cartel"] = clampf((f - 0.72) / 0.12, 0.0, 1.0)
+		"sala":
+			m["cartel"] = clampf(f / 0.12, 0.0, 1.0) * clampf((1.0 - f) / 0.12, 0.0, 1.0)
+	return m
+
+## La jara que se cierra sobre la pantalla: cubre 0 = nada, 1 = todo.
+func _pinta_maleza(cubre: float, arriba: float) -> void:
+	if cubre <= 0.0:
+		return
+	var verdes := [Color("25562f"), Color("2f6b3a"), Color("3f8048")]
+	var c := 1.0 - (1.0 - cubre) * (1.0 - cubre)
+	var filas := int((720.0 - arriba) / 104.0) + 2
+	if c > 0.97:
+		draw_rect(Rect2(-40, arriba - 40, 1040, 720 - arriba + 80), verdes[0])
+	for lado in [-1, 1]:
+		for col in [2, 1, 0]:
+			for i in filas:
+				var meneo := sin(intro_t * 22.0 + i * 1.7 + col) * 10.0
+				var x: float = 480.0 + lado * (760.0 - 760.0 * c + col * 230.0 + (i % 2) * 60.0)
+				var y: float = arriba - 30.0 + i * 104.0 + meneo
+				_elipse(Vector2(x, y), Vector2(250, 92), verdes[(i + col) % 3])
+				if (i + col * 2) % 3 == 0:  # flor de jara: blanca, con el centro amarillo
+					var fl := Vector2(x - lado * 150.0, y - 20.0)
+					draw_circle(fl, 22.0, Color("f4f1e4"))
+					draw_circle(fl, 8.0, Color("e0a030"))
+
+## Cartel de madera que cae desde arriba. baja: 0 = fuera, 1 = en su sitio.
+func _pinta_cartel(donde: Rect2, baja: float, grande: String, chico: String, marca: String = "", zoom: float = 1.0) -> void:
+	if baja <= 0.0:
+		return
+	var r := Rect2(Vector2.ZERO, donde.size / zoom)
+	var caida := (1.0 - baja) * (1.0 - baja) * -(donde.size.y + 1200.0)
+	draw_set_transform(_base + donde.position + Vector2(0, caida), 0.0, Vector2(zoom, zoom))
+	for x in [r.position.x + 40.0, r.end.x - 46.0]:
+		draw_rect(Rect2(x, r.position.y - 900.0, 6, 900), Color("4a2e12"))
+	UI.panel(self, r, Color("b9824a"), Color("4a2e12"))
+	draw_rect(Rect2(r.position + Vector2(10, r.size.y * 0.5), Vector2(r.size.x - 20, 3)), Color("a06f3c"))
+	var tam := 40
+	while tam > 22 and UI.ancho_texto(grande, tam) > r.size.x - 40.0:
+		tam -= 2
+	var y := r.position.y + (r.size.y - tam - (30.0 if chico != "" else 0.0)) / 2.0 - 8.0
+	UI.texto(self, Vector2(r.position.x, y), grande, tam, Color("2a1a0a"), r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	if chico != "":
+		UI.texto(self, Vector2(r.position.x, y + tam + 12.0), chico, 24, Color("4a2e12"), r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	if marca != "":
+		var ancho := UI.ancho_texto(marca, 24) + 36.0
+		var rm := Rect2(r.position.x + (r.size.x - ancho) / 2.0, r.end.y + 10.0, ancho, 44)
+		UI.panel(self, rm, UI.OCRE, UI.TINTA, 4.0)
+		UI.texto(self, rm.position + Vector2(0, 6), marca, 24, UI.TINTA, ancho, HORIZONTAL_ALIGNMENT_CENTER)
+	draw_set_transform(_base)
+
+func _pinta_brillo(c: Vector2, radio: float, fuerza: float) -> void:
+	if fuerza <= 0.0:
+		return
+	for k in 6:
+		var p := c + Vector2(cos(k * 1.05 + 0.4), sin(k * 1.05 + 0.4)) * radio * (0.75 + 0.25 * (k % 2))
+		var q := 26.0 * fuerza * (1.0 if k % 2 == 0 else 0.65)
+		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -q), p + Vector2(q * 0.25, -q * 0.25), p + Vector2(q, 0), p + Vector2(q * 0.25, q * 0.25), p + Vector2(0, q), p + Vector2(-q * 0.25, q * 0.25), p + Vector2(-q, 0), p + Vector2(-q * 0.25, -q * 0.25)]), Color("fff3b0"))
+
+## Lo que dice el cartel según la entrada: [grande, chico, marca].
+func _texto_cartel() -> Array:
+	var fr := Alimana.ficha(rival)
+	match intro:
+		"maleza":
+			return ["¡Ha salido %s!" % fr["nombre"], str(fr["nombre_comun"]), "¡Nueva para el Cuaderno!" if nueva else ""]
+		"coto":
+			return ["COTO", "Sale %s" % Alimana.nombre(rival), ""]
+		"jefe":
+			return ["¡%s!" % Alimana.nombre(rival), "No piensa apartarse.", ""]
+	return ["", "", ""]
 
 func _draw() -> void:
 	var pl := plan()
+	var mo := _momento()
 	var arriba: float = pl["arriba"]
 	var hz: float = pl["horizonte"]
+	_base = Vector2(sin(intro_t * 46.0) * 9.0, cos(intro_t * 37.0) * 5.0) if intro == "jefe" and intro_t < intro_dur * 0.35 else Vector2.ZERO
+	draw_set_transform(_base)
+	if not mo["fondo"]:
+		_pinta_maleza(mo["hojas"], arriba)  # la jara se cierra sobre el mapa; el combate aún no se ve
+		return
 	var noche := Datos.es_de_noche()
 	var cielo := ["2a3d5a", "34496a", "3f567a"] if noche else ["c0d8e0", "d3e6e2", "e6efdc"]
-	draw_rect(Rect2(0, arriba - 900, 960, hz - 180 - arriba + 900), Color(cielo[0]))  # el cielo llena lo que haya por arriba
+	draw_rect(Rect2(-40, arriba - 900, 1040, hz - 180 - arriba + 900), Color(cielo[0]))  # el cielo llena lo que haya por arriba
 	for k in 3:
-		draw_rect(Rect2(0, hz - 180 + k * 60, 960, 60), Color(cielo[k]))
+		draw_rect(Rect2(-40, hz - 180 + k * 60, 1040, 60), Color(cielo[k]))
 	_elipse(Vector2(250, hz + 10), Vector2(380, 60), Color("6f8f8c") if noche else Color("a8c0bc"))
 	_elipse(Vector2(760, hz + 16), Vector2(340, 50), Color("5f807c") if noche else Color("98b4ae"))
-	draw_rect(Rect2(0, hz, 960, 720 - hz + 1440), Color("5f8f5a") if noche else Color("dcecc8"))
+	draw_rect(Rect2(-40, hz, 1040, 720 - hz + 1440), Color("5f8f5a") if noche else Color("dcecc8"))
 	for k in int((720.0 - hz) / 40.0) + 30:
-		draw_rect(Rect2(0, hz + 20 + k * 40, 960, 4), Color("557f52") if noche else Color("cfe3b8"))
+		draw_rect(Rect2(-40, hz + 20 + k * 40, 1040, 4), Color("557f52") if noche else Color("cfe3b8"))
 	# Rival, arriba a la derecha
 	var pr: Vector2 = pl["rival_pie"]
 	var er: float = pl["rival_esc"]
@@ -363,15 +518,17 @@ func _draw() -> void:
 		var parpadea := golpe_a == "rival" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
 		if rival_en_red:
 			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0 * kr, 0) if tiembla_t > 0.0 else Vector2.ZERO
-			draw_set_transform(pr + meneo, 0.0, Vector2(kr, kr))
+			draw_set_transform(_base + pr + meneo, 0.0, Vector2(kr, kr))
 			_elipse(Vector2(0, -40), Vector2(70, 56), Color("c9a26b"))
 			for k in 5:
 				draw_line(Vector2(-60 + k * 30, -90), Vector2(-60 + k * 30, 14), Color("5e3d20"), 4)
 				draw_line(Vector2(-68, -80 + k * 22), Vector2(68, -80 + k * 22), Color("5e3d20"), 4)
-			draw_set_transform(Vector2.ZERO)
-		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea:
-			UI.alimana(self, tr, pr - Vector2(16, 30) * er + _salto("rival", er), er)
-		_caja_info(pl["ficha_rival"], rival, false, pl["zoom"])
+			draw_set_transform(_base)
+		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea and mo["rival"]:
+			UI.alimana(self, tr, pr - Vector2(16, 30) * er + _salto("rival", er) + mo["dx"], er, false, mo["tinte"])
+			_pinta_brillo(pr - Vector2(0, 14) * er, 15.0 * er, mo["brillo"])
+		if mo["ficha"]:
+			_caja_info(pl["ficha_rival"], rival, false, pl["zoom"])
 	# La mía, abajo a la izquierda, mirando a la derecha
 	var pm: Vector2 = pl["mia_pie"]
 	var em: float = pl["mia_esc"]
@@ -385,3 +542,18 @@ func _draw() -> void:
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
 			UI.alimana(self, tm, pm - Vector2(16, 30) * em + _salto("mia", em), em, true)
 		_caja_info(pl["ficha_mia"], m, true, pl["zoom"])
+	# Entrada: cartel, cencerro y la jara que se abre
+	if intro != "":
+		var fr_: Rect2 = pl["ficha_rival"]
+		if intro == "sala":
+			_pinta_cartel_sala(pl, mo["cartel"])
+		else:
+			var tx := _texto_cartel()
+			var zc: float = pl["zoom"]
+			_pinta_cartel(Rect2(fr_.position, Vector2(470, 124) * zc), mo["cartel"], tx[0], tx[1], tx[2], zc)
+		if mo["rotulo"] != "":
+			UI.texto(self, Vector2(0, fr_.position.y + 20.0), mo["rotulo"], 52, UI.TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)
+		_pinta_maleza(mo["hojas"], arriba)
+
+func _pinta_cartel_sala(_pl: Dictionary, _baja: float) -> void:
+	pass
