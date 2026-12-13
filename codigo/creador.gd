@@ -98,30 +98,145 @@ static func mapas() -> Array:
 		r.append({"id": id, "nombre": str(m.get("nombre", id)), "x": e[0], "y": e[1], "dir": e[2]})
 	return r
 
+## Lista larga en páginas de 7, para que quepa en el panel del móvil. Devuelve el índice elegido o -1.
+static func elegir_largo(P, titulo: String, nombres: Array) -> int:
+	var pag := 0
+	var total := int(ceil(nombres.size() / 7.0))
+	while true:
+		var trozo: Array = nombres.slice(pag * 7, pag * 7 + 7)
+		var ops: Array = trozo.duplicate()
+		if total > 1:
+			ops.append("Más (%d de %d)" % [pag + 1, total])
+		ops.append("Atrás")
+		var k: int = await P.elegir(titulo, ops, true)
+		if k < 0 or k == ops.size() - 1:
+			return -1
+		if total > 1 and k == trozo.size():
+			pag = (pag + 1) % total
+			continue
+		return pag * 7 + k
+	return -1
+
+static func rapido() -> bool:
+	return Nube.creador and bool(Partida.datos.get("rapido", true))
+
+## Fantasma: pasa también por árboles, agua y paredes (por las cosas y personas pasa siempre).
+static func fantasma() -> bool:
+	return Nube.creador and bool(Partida.datos.get("fantasma", false))
+
+static func _paginas(v) -> Array:
+	var r: Array = []
+	if v is Array:
+		for t in v:
+			r.append(str(t))
+	else:
+		for t in str(v).split("|", false):
+			if t.strip_edges() != "":
+				r.append(t.strip_edges())
+	return r
+
+const _NOMBRE_TEXTO := {"texto": "Lo que dice", "texto_despues": "Después", "texto_gana": "Al ganarle", "texto_entre": "Entre alimaña y alimaña",
+	"texto_debilitado": "Si la debilitas", "texto_inicio": "al darla", "texto_pendiente": "mientras", "texto_persona": "la otra persona", "texto_fin": "al cumplirla"}
+
+## Todos los personajes y cosas con texto del mapa en que se está, también los que ahora no se ven por sus banderas,
+## para leer cualquiera de sus diálogos. Solo leer: no cambia banderas ni misiones.
+static func personajes(P) -> void:
+	var M = P.mundo
+	var lista: Array = []
+	var nombres: Array = []
+	for o in M.mapa.get("objetos", []):
+		var claves: Array = []
+		for k in o:
+			if str(k).begins_with("texto") and not _paginas(o[k]).is_empty():
+				claves.append(k)
+		var id := str(o.get("id", ""))
+		var de_mision := false
+		for m in Datos.misiones:
+			if id != "" and (str(m.get("la_da", "")) == id or str(m.get("persona", "")) == id):
+				de_mision = true
+		if claves.is_empty() and not de_mision:
+			continue
+		var cuando := ""
+		if o.has("si_bandera"):
+			cuando += " · con «%s»" % str(o["si_bandera"])
+		if o.has("si_no_bandera"):
+			cuando += " · sin «%s»" % str(o["si_no_bandera"])
+		var quien := str(o.get("nombre", id if id != "" else str(o.get("tipo", "cosa"))))
+		lista.append(o)
+		nombres.append("%s (%d,%d)%s%s" % [quien, o["x"], o["y"], cuando, "" if M.objeto_visible(o) else " · ahora no está"])
+	if lista.is_empty():
+		await P.decir("En este mapa no hay nadie con texto.")
+		return
+	while true:
+		var k: int = await elegir_largo(P, "Personajes de %s (solo leer)" % str(M.mapa.get("nombre", M.mapa_id)), nombres)
+		if k < 0 or k >= lista.size():
+			return
+		var o: Dictionary = lista[k]
+		var titulos: Array = []
+		var textos: Array = []
+		for c in o:
+			if str(c).begins_with("texto") and not _paginas(o[c]).is_empty():
+				titulos.append(str(_NOMBRE_TEXTO.get(c, c)))
+				textos.append(_paginas(o[c]))
+		var id := str(o.get("id", ""))
+		for m in Datos.misiones:
+			if id == "" or (str(m.get("la_da", "")) != id and str(m.get("persona", "")) != id):
+				continue
+			for c in ["texto_inicio", "texto_pendiente", "texto_persona", "texto_fin"]:
+				if not _paginas(m.get(c, "")).is_empty():
+					titulos.append("«%s»: %s" % [m["titulo"], _NOMBRE_TEXTO[c]])
+					textos.append(_paginas(m[c]))
+		if textos.is_empty():
+			continue
+		titulos.append("Ir a su lado")
+		titulos.append("Atrás")
+		var s2 := 0
+		while true:
+			var t: int = await P.elegir(str(o.get("nombre", id)), titulos, true, s2)
+			if t < 0 or t > textos.size():
+				break
+			s2 = t
+			if t == textos.size():
+				for d in [[0, 1, "arriba"], [1, 0, "izquierda"], [-1, 0, "derecha"], [0, -1, "abajo"]]:
+					if not M.casilla(int(o["x"]) + d[0], int(o["y"]) + d[1]).get("solido", false):
+						M.cargar_mapa(M.mapa_id, int(o["x"]) + d[0], int(o["y"]) + d[1], d[2])
+						break
+				return
+			await P.decir(textos[t])
+
 ## Menú del creador. Devuelve true si ha saltado a otro mapa (y entonces el menú general se cierra).
 static func menu(P) -> bool:
 	var sel := 0
 	while true:
 		var op: int = await P.elegir("Modo creador · %s" % PERSONAJE, [
 			"Ir a un mapa",
+			"Personajes de este mapa",
+			"Andar rápido: %s" % ("sí" if rapido() else "no"),
+			"Fantasma (atravesar todo): %s" % ("sí" if fantasma() else "no"),
 			"Amuleto contra salvajes: %s" % ("sí" if amuleto() else "no"),
 			"Los entrenadores me llaman: %s" % ("no" if sin_retos() else "sí"),
 			"Atrás",
 		], true, sel)
-		if op < 0 or op == 3:
+		if op < 0 or op == 6:
 			return false
 		sel = op
 		if op == 1:
-			Partida.datos["amuleto"] = not amuleto()
+			await personajes(P)
+			return true
 		elif op == 2:
+			Partida.datos["rapido"] = not rapido()
+		elif op == 3:
+			Partida.datos["fantasma"] = not fantasma()
+		elif op == 4:
+			Partida.datos["amuleto"] = not amuleto()
+		elif op == 5:
 			Partida.datos["sin_retos"] = not sin_retos()
 		elif op == 0:
 			var lista: Array = mapas()
 			var nombres: Array = []
 			for m in lista:
 				nombres.append("%s (%s)" % [m["nombre"], m["id"]])
-			nombres.append("Atrás")
-			var k: int = await P.elegir("¿A qué mapa?", nombres, true)
+			var k: int = await elegir_largo(P, "¿A qué mapa?", nombres)
 			if k >= 0 and k < lista.size():
 				var m: Dictionary = lista[k]
 				P.mundo.cargar_mapa(m["id"], m["x"], m["y"], m["dir"])

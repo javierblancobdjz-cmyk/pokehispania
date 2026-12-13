@@ -80,6 +80,8 @@ func objeto_en(x: int, y: int) -> Variant:
 	return null
 
 func transitable(x: int, y: int) -> bool:
+	if Nube.creador and bool(Partida.datos.get("fantasma", false)) and letra(x, y) != "":
+		return true  # creador en modo fantasma: pasa por todo lo que esté dentro del mapa
 	if casilla(x, y).get("solido", false):
 		return false
 	if Nube.creador:
