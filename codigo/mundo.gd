@@ -22,6 +22,7 @@ var pos_visual := Vector2.ZERO
 var moviendo := false
 var bloqueado := false
 var rotulo_t := 0.0
+var _aviso_t := 0.0
 var sin_encuentros := 0
 var _en_salida := {}       ## casillas de salida del mapa actual: Vector2i -> true
 var _flechas: Array = []   ## la flecha de la misión en sus ocho direcciones (0 = derecha, y sigue como el reloj)
@@ -94,6 +95,10 @@ func _process(delta: float) -> void:
 	if rotulo_t > 0.0:
 		rotulo_t -= delta
 		queue_redraw()
+	_aviso_t += delta
+	if _aviso_t > 0.16:
+		_aviso_t = 0.0
+		queue_redraw()  # el vaivén del aviso de misión
 	if moviendo:
 		var destino := Vector2(jx, jy) * T
 		pos_visual = pos_visual.move_toward(destino, VEL * Partida.factor_paso() * T * delta)
@@ -716,44 +721,25 @@ func _pintar_salidas_interior(cam: Vector2) -> void:
 
 ## Flecha de la misión: en el borde de la pantalla, hacia la salida que lleva al siguiente paso; si el paso está
 ## a la vista (una persona, una puerta), encima de él. Se apaga en el menú. Se pinta sin el acercamiento del mapa.
-func _pintar_guia(cam: Vector2, margen_arriba: float) -> void:
+func _pintar_guia(cam: Vector2, _margen_arriba: float) -> void:
+	# Aviso de misión: un bocadillo pequeño con «!» sobre la cabeza de la persona del siguiente paso,
+	# solo si está en pantalla. Sin flechas en el borde ni etiquetas.
 	if not Partida.guia_activa() or bloqueado or principal == null or not principal.pila.is_empty():
 		return
 	var g: Dictionary = Misiones.guia(mapa_id, jx, jy)
-	if g.is_empty():
+	if g.is_empty() or str(g.get("clase", "")) != "meta" or objeto_en(int(g["x"]), int(g["y"])) == null:
+		return
+	var tex: Texture2D = Arte.textura("iconos/aviso_mision")
+	if tex == null:
 		return
 	var z: float = scale.x
 	var vista := pantalla * z
-	var medio := Vector2(T, T) * z / 2.0
-	var meta := (Vector2(int(g["x"]), int(g["y"])) * T - cam) * z + medio
-	var yo := (pos_visual - cam) * z + medio
-	var lado := 33.0
-	var en_borde: bool = str(g.get("clase", "")) == "salida" and lado_de_salida(int(g["x"]), int(g["y"])) != ""
-	if not en_borde and Rect2(Vector2.ZERO, vista).grow(-T * z / 2.0).has_point(meta):
-		# A la vista: una flecha hacia abajo sobre la persona, la puerta o la casilla.
-		var c := Vector2(meta.x, maxf(margen_arriba, meta.y - T * z - 6.0))
-		_pintar_icono(_flecha(2), c, lado)
+	var px := T * z / 16.0   # un punto del dibujo, en pantalla
+	var arriba := (Vector2(int(g["x"]), int(g["y"])) * T - cam) * z
+	if arriba.x < 0.0 or arriba.y < 0.0 or arriba.x + T * z > vista.x or arriba.y + T * z > vista.y:
 		return
-	var v := meta - yo
-	if en_borde:
-		# Las salidas del borde del mapa: la flecha mira hacia fuera, más allá de la salida.
-		v += Vector2(VEC[lado_de_salida(int(g["x"]), int(g["y"]))]) * T * z * 2.0
-	if v.length() < 1.0:
-		return
-	var caja := Rect2(44.0, margen_arriba, vista.x - 88.0, vista.y - margen_arriba - 44.0)
-	var centro := Vector2(clampf(yo.x, caja.position.x, caja.end.x), clampf(yo.y, caja.position.y, caja.end.y))
-	# Punto donde la recta del jugador a la meta corta el borde de la caja.
-	var t := INF
-	if v.x > 0.0:
-		t = minf(t, (caja.end.x - centro.x) / v.x)
-	elif v.x < 0.0:
-		t = minf(t, (caja.position.x - centro.x) / v.x)
-	if v.y > 0.0:
-		t = minf(t, (caja.end.y - centro.y) / v.y)
-	elif v.y < 0.0:
-		t = minf(t, (caja.position.y - centro.y) / v.y)
-	var punto := centro + v * t
-	_pintar_icono(_flecha(int(roundf(v.angle() / (PI / 4.0)))), punto, lado)
+	var vaiven := roundf(sin(Time.get_ticks_msec() / 320.0)) * px   # sube y baja un punto
+	_pintar_icono(tex, Vector2(arriba.x + T * z / 2.0, arriba.y - 4.0 * px + vaiven), tex.get_width() * px)
 
 func _es_edificio(x: int, y: int) -> bool:
 	var l := letra(x, y)
@@ -868,7 +854,6 @@ func _draw() -> void:
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
-	_pintar_rotulos_de_carteles(cam, 112.0 if fijo or rotulo_t > 0.0 else 4.0)
 	if Nube.creador:
 		UI.texto(self, Vector2(10, pantalla.y * scale.y - 30), "Modo creador", 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)

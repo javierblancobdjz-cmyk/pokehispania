@@ -366,13 +366,13 @@ func abrir_menu() -> void:
 	if mundo.bloqueado:
 		return
 	mundo.bloqueado = true
-	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Flecha de misión", "Salir al título", "Cerrar"]
+	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(9, "Creador")
 	var sel := 0
 	while true:
-		opciones[8] = "Flecha de misión: sí" if Partida.guia_activa() else "Flecha de misión: no"
+		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
 		var op: int = await elegir("", opciones, true, sel)
 		if op >= 0:
 			sel = op
@@ -406,7 +406,7 @@ func abrir_menu() -> void:
 		elif que == "Mapa":
 			if await ver_region():
 				break  # ha viajado: el menú se cierra
-		elif que.begins_with("Flecha de misión"):
+		elif que.begins_with("Aviso de misión"):
 			# Se enciende o se apaga la flecha que señala el siguiente paso; queda guardado con la partida.
 			Partida.datos["guia"] = not Partida.guia_activa()
 			Partida.guardar_solo()
