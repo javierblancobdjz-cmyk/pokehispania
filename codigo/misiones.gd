@@ -30,7 +30,16 @@ func disponible(m: Dictionary) -> bool:
 ## Capturar: la alimaña consta como capturada en el Cuaderno. Vencer: se ha ganado ese combate fijo.
 func cumplida(m: Dictionary) -> bool:
 	if m["tipo"] == "capturar":
-		return str(Partida.datos["cuaderno"].get(m.get("alimana", ""), "")) == "capturada"
+		if str(Partida.datos["cuaderno"].get(m.get("alimana", ""), "")) != "capturada":
+			return false
+		if bool(m.get("suelta", false)):
+			# Para marcarla y soltarla hay que traerla: no vale haberla tenido y ya no tenerla.
+			for sitio in ["equipo", "caja"]:
+				for ind in Partida.datos[sitio]:
+					if ind["especie"] == m.get("alimana", ""):
+						return true
+			return false
+		return true
 	if m["tipo"] == "vencer":
 		return Partida.bandera("vencido_" + str(m.get("rival", "")))
 	return false

@@ -53,7 +53,7 @@ python3 herramientas/misiones.py lista
 
 Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.
 
-En `recompensa` la cantidad va de 1 a 99 por objeto.
+En `recompensa` la cantidad va de 1 a 999 por objeto.
 
 Las casillas se cuentan desde 0, por la izquierda y por arriba.
 

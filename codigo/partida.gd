@@ -121,6 +121,10 @@ func aplicar(d: Variant) -> bool:
 	for k in ["cuaderno", "banderas"]:
 		if typeof(d.get(k)) == TYPE_DICTIONARY:
 			datos[k] = d[k]
+	if typeof(d.get("marcas")) == TYPE_DICTIONARY:
+		datos["marcas"] = {}
+		for k in d["marcas"]:
+			datos["marcas"][str(k)] = str(d["marcas"][k])
 	if typeof(d.get("misiones")) == TYPE_DICTIONARY:
 		for k in d["misiones"]:
 			if d["misiones"][k] in ["activa", "vuelta", "hecha"]:

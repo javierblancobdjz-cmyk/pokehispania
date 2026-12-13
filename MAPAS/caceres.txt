@@ -113,7 +113,7 @@ id: nino_tirachinas
 nombre: el niño del tirachinas
 guion: combate
 especie: bueyerita
-nivel: 9
+nivel: 6
 perras: 30
 texto: Niño: ¿Mi tirachinas? Ni hablar. Es el mejor de Cáceres. Le di a un cartel a veinte pasos. | Niño: Si me ganas, a lo mejor. ¡Mi garcilla es la más rápida del barrio!
 texto_gana: Niño: Jo. Vale. Tus alimañas te hacen caso porque las cuidas, ¿no? | Tú le cuentas que las cigüeñas, los cernícalos y casi todos los pájaros están protegidos, y que una piedra puede romperle un ala a uno para siempre. | Niño: ...Yo a los pájaros nunca les daba. Casi nunca. Bueno, toma la horquilla. Es de olmo. | Niño: ¿Me dejas que ponga yo la primera rama?
@@ -147,9 +147,9 @@ nombre: las aves de la cetrera Aldonza
 si_no_bandera: vencido_cetrera_aldonza
 guion: combate
 especie: uniblanca
-nivel: 11
+nivel: 7
 mote: Chispa
-equipo: granduque:12:Don Mochuelo | barbona:13:La Gorda
+equipo: granduque:8:Don Mochuelo | barbona:8:La Gorda
 texto_entre: Aldonza: Bien. Pero de noche no ves venir a Don Mochuelo. | Aldonza: ¿Tampoco? Pues aquí viene la Gorda. No es de cetrería. Vino sola y no se quiere ir. Come muchísimo.
 perras: 200
 entrada: jefe
