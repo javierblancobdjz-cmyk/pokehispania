@@ -9,10 +9,10 @@ Cada fichero `NN_nombre.txt` es una alimaña. Se abre con cualquier editor de te
 
 1. Abre su ficha y cambia lo que va **después de los dos puntos**. No cambies el nombre de la característica (lo de antes de los dos puntos).
 2. Las líneas que empiezan por `#` son notas de ayuda; el juego no las lee.
-3. Cuando acabes, hay que **aplicar** las fichas al juego. Desde la carpeta del juego:
+3. Cuando acabes (de cambiarlas **en Drive**), hay que traerlas al juego. Desde la carpeta del juego:
 
    ```
-   python3 herramientas/alimanas.py aplicar
+   python3 herramientas/alimanas_drive.py traer
    ```
 
    Si algo está mal escrito (un tipo que no existe, un ataque inventado, una letra donde va un número) no aplica nada y dice qué ficha y qué línea arreglar. O dile a Claude «aplica las alimañas» y lo hace y lo sube.
@@ -26,7 +26,7 @@ Cada fichero `NN_nombre.txt` es una alimaña. Se abre con cualquier editor de te
 | `nombre` | El nombre que se ve en el juego. |
 | `nombre_comun`, `nombre_latin` | El animal de verdad. Salen en el Cuaderno de campo. |
 | `tipo` | fuego, agua, planta, tierra, aire, noche, neutro. |
-| `rareza` | comun, muy_rara, rara. Hoy es informativa; lo que decide cuánto sale es `datos/encuentros.json`. |
+| `rareza` | comun, rara, muy_rara. Cuanto más rara, más cuesta capturarla (0,55 / 0,38 / 0,18) y más experiencia da (×1 / ×1,4 / ×2). Cuánto sale por el campo lo decide `datos/encuentros.json`. |
 | `etapa` | adulto, cría, joven. |
 | `evoluciona_a`, `nivel_evolucion` | En qué alimaña se convierte (su `id`) y a qué nivel. Vacío y 0 si no cambia. |
 | `vida`, `ataque`, `defensa`, `velocidad` | Números de base. Más alto = más fuerte. Hoy van de unos 35 a 90. |
@@ -90,7 +90,7 @@ Los dibujos están en `dibujos/` (uno por alimaña y `_todas.png`). Son copias p
 - **Dónde y cuánto sale cada una, y a qué niveles:** `datos/encuentros.json`.
 - **Qué tipo gana a cuál:** `datos/tipos.json`.
 - **Los ataques** (potencia, precisión, tipo): `datos/ataques.csv`.
-- **Añadir una alimaña nueva:** copia una ficha con el número siguiente y un `id` nuevo. Sin dibujo propio sale el genérico; el dibujo se pide aparte.
+- **Añadir una alimaña nueva:** copia una ficha con el número siguiente y un `id` nuevo. Se hace en Drive: un documento nuevo con un `id` nuevo. Sin dibujo propio sale el genérico; para ponerle uno, un PNG cuadrado con el nombre del id en `dibujos/` de Drive (se pasa solo a dibujo de texto), o se le pide a Claude uno hecho a mano. Una alimaña que desaparece de Drive no se quita sola: `traer` se para y lo dice (`--quitar id` si es a propósito y no está en uso).
 
 ## Ojo con las partidas guardadas
 

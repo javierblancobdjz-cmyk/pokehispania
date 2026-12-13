@@ -5,11 +5,13 @@
   python3 herramientas/alimanas.py aplicar   ALIMANAS/*.txt -> datos/alimanas.csv, tras comprobarlas
   python3 herramientas/alimanas.py comprobar solo dice si las fichas están bien, sin tocar nada
 """
-import csv, glob, json, os, sys
+import csv, glob, json, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(RAIZ, 'datos', 'alimanas.csv')
 CARPETA = os.path.join(RAIZ, 'ALIMANAS')
 AVISOS = []   # cosas que no impiden aplicar, pero conviene saber
+RAREZAS = ['comun', 'rara', 'muy_rara']
+ETAPAS = ['cría', 'joven', 'adulto']
 NUMEROS = ['nivel_evolucion', 'vida', 'ataque', 'defensa', 'velocidad']
 AYUDA = {
     'tipo': 'uno de datos/tipos.json',
@@ -68,11 +70,13 @@ def leer_fichas():
             if not linea or linea.startswith('#'):
                 continue
             if ':' not in linea:
-                errores.append('%s, línea %d: falta «clave: valor»' % (nombre, k)); continue
+                errores.append('%s, línea %d: no entiendo «%s». Cada línea es «característica: valor»; si es una nota, tiene que empezar por #' % (nombre, k, linea[:40])); continue
             c, v = linea.split(':', 1)
             c = c.strip(); v = v.strip()
+            if c in fila:
+                errores.append('%s: la característica «%s» está dos veces' % (nombre, c)); continue
             if c not in campos:
-                errores.append('%s, línea %d: no conozco la característica «%s»' % (nombre, k, c)); continue
+                errores.append('%s, línea %d: no conozco la característica «%s» (en la línea «%s»)' % (nombre, k, c, linea[:40])); continue
             fila[c] = '|'.join(p.strip() for p in v.split('|')) if c == 'ataques' else v
         for c in campos:
             if c not in fila:
@@ -87,8 +91,25 @@ def comprobar():
         ataques = {a['id'] for a in csv.DictReader(f)}
     ids = [f.get('id', '') for _, f in filas]
     for nombre, f in filas:
-        if not f.get('id') or ids.count(f.get('id')) > 1:
-            errores.append('%s: id vacío o repetido' % nombre)
+        if not f.get('id'):
+            errores.append('%s: el «id» está vacío' % nombre)
+        elif not re.match(r'^[a-z][a-z0-9_]*$', f['id']):
+            errores.append('%s: el id «%s» tiene que ir en minúsculas, sin tildes, eñes ni espacios (por ejemplo «zorrillo»)' % (nombre, f['id']))
+        elif ids.count(f['id']) > 1:
+            errores.append('%s: el id «%s» está repetido en: %s' % (nombre, f['id'], ', '.join(n for n, g in filas if g.get('id') == f['id'])))
+        if 'nombre' in f and not f['nombre']:
+            errores.append('%s: el «nombre» está vacío' % nombre)
+        if 'rareza' in f and f['rareza'] not in RAREZAS:
+            errores.append('%s: la rareza «%s» no existe (hay: %s)' % (nombre, f['rareza'], ', '.join(RAREZAS)))
+        if 'etapa' in f and f['etapa'] not in ETAPAS:
+            errores.append('%s: la etapa «%s» no existe (hay: %s)' % (nombre, f['etapa'], ', '.join(ETAPAS)))
+        for c in ('vida', 'ataque', 'defensa', 'velocidad'):
+            if f.get(c, '').isdigit() and not 1 <= int(f[c]) <= 200:
+                errores.append('%s: «%s» tiene que estar entre 1 y 200 (pone %s)' % (nombre, c, f[c]))
+        if f.get('evoluciona_a') and f['evoluciona_a'] == f.get('id'):
+            errores.append('%s: evoluciona_a no puede ser ella misma' % nombre)
+        if f.get('evoluciona_a') and f.get('nivel_evolucion', '') in ('', '0'):
+            errores.append('%s: tiene evoluciona_a «%s» pero nivel_evolucion es 0: no cambiaría nunca. Pon el nivel' % (nombre, f['evoluciona_a']))
         for c in NUMEROS:
             if c in f and not f[c].isdigit():
                 errores.append('%s: «%s» tiene que ser un número entero (pone «%s»)' % (nombre, c, f[c]))
@@ -102,10 +123,14 @@ def comprobar():
         niveles = []
         for par in [p for p in f.get('ataques', '').split('|') if p]:
             a, _, niv = par.partition(':')
+            a = a.strip(); niv = niv.strip()
+            if ',' in par:
+                errores.append('%s: en «ataques» los ataques se separan con la barra |, no con comas: «embestida:1 | hojarasca:4»' % nombre)
+                continue
             if a not in ataques:
-                errores.append('%s: el ataque «%s» no está en datos/ataques.csv' % (nombre, a))
+                errores.append('%s: el ataque «%s» no existe (la lista de ataques está en el LEEME)' % (nombre, a))
             if not niv.isdigit():
-                errores.append('%s: al ataque «%s» le falta el nivel (ataque:nivel)' % (nombre, a))
+                errores.append('%s: el ataque «%s» se escribe «%s:nivel», con el nivel en número (pone «%s»)' % (nombre, a, a, par))
             else:
                 niveles.append(int(niv))
         if 1 not in niveles:
@@ -117,7 +142,7 @@ def comprobar():
 def aplicar(escribir=True):
     campos, filas, errores = comprobar()
     if errores:
-        print('NO SE APLICA. Hay %d cosas que arreglar:' % len(errores))
+        print('NO SE APLICA. Cosas que arreglar: %d' % len(errores))
         for e in errores:
             print('  - ' + e)
         return 1
@@ -134,6 +159,8 @@ def aplicar(escribir=True):
 
 if __name__ == '__main__':
     orden = sys.argv[1] if len(sys.argv) > 1 else ''
+    if orden in ('sacar', 'aplicar'):
+        print('OJO: las fichas que mandan son las de Drive. Lo normal es «python3 herramientas/alimanas_drive.py traer»; lo que se cambie solo aquí se pierde en la siguiente traída.')
     if orden == 'sacar': sacar()
     elif orden == 'aplicar': sys.exit(aplicar(True))
     elif orden == 'comprobar': sys.exit(aplicar(False))

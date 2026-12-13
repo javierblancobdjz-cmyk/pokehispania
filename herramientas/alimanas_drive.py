@@ -7,10 +7,11 @@ para poder abrirlas y cambiarlas desde el móvil. Las de Drive mandan; la carpet
   python3 herramientas/alimanas_drive.py subir      ALIMANAS/*.txt del Mac -> Drive (solo si Drive está vacío, o con --pisar)
 
 Con --drive OTRA_CARPETA se usa otra carpeta en lugar de la de Drive (para pruebas).
+Una alimaña que desaparece de Drive no se quita sola: hay que decirlo con --quitar id (y no puede estar en uso).
 Si una ficha tiene un fallo, «traer» no aplica nada y dice qué documento y qué línea.
 Solo biblioteca estándar (y «sips», que viene con el Mac, para pasar un dibujo PNG a dibujo de texto).
 """
-import glob, html, os, re, shutil, struct, subprocess, sys, tempfile, zipfile
+import csv, glob, html, json, os, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zipfile
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'herramientas'))
 import alimanas as A
@@ -60,24 +61,36 @@ def leer_docx(ruta):
     cuerpo = x.split('<w:body', 1)[-1]
     lineas = []
     for p in re.findall(r'<w:p[ >].*?</w:p>|<w:p/>', cuerpo, flags=re.S):
-        p = re.sub(r'<w:br[^>]*/>|<w:cr[^>]*/>', '\n', p)
-        p = re.sub(r'<w:tab[^>]*/>', ' ', p)
-        texto = ''.join(html.unescape(t) if not t.startswith('\n') else t for t in re.findall(r'<w:t(?:\s[^>]*)?>(.*?)</w:t>|(\n)', p, flags=re.S) for t in t if t)
+        p = re.sub(r'<w:delText[^>]*>.*?</w:delText>', '', p, flags=re.S)
+        p = re.sub(r'<w:t(?:\s[^>]*)?/>', '', p)
+        p = re.sub(r'<w:br[^>]*/>|<w:cr[^>]*/>', '<w:t>\n</w:t>', p)
+        p = re.sub(r'<w:tab[^>]*/>', '<w:t> </w:t>', p)
+        p = re.sub(r'<w:noBreakHyphen[^>]*/>', '<w:t>-</w:t>', p)
+        texto = ''.join(html.unescape(t) for t in re.findall(r'<w:t(?:\s[^>]*)?>(.*?)</w:t>', p, flags=re.S))
         lineas.extend(texto.split('\n'))
     return lineas
 
+def sin_tildes(t):
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn' or c == '\u0303').replace('n\u0303', 'ñ')
+
 def limpiar(linea):
-    """Quita lo que mete el teclado del móvil: espacios raros, comillas curvas, mayúscula inicial en la clave."""
-    l = linea.replace(' ', ' ').replace('​', '').replace('﻿', '').replace('“', '"').replace('”', '"').replace('’', "'").strip()
+    """Quita lo que mete el teclado del móvil: espacios raros, mayúscula inicial, tildes del corrector en las claves."""
+    l = linea.replace('\u00a0', ' ').replace('\u202f', ' ').replace('\u200b', '').replace('\ufeff', '').replace('：', ':').strip()
     if not l or l.startswith('#') or ':' not in l:
         return l
     c, v = l.split(':', 1)
-    c = c.strip().lower().replace(' ', '_')
+    c = sin_tildes(c.strip().lower()).replace(' ', '_')
     v = v.strip()
     if c in EN_MINUSCULAS:
         v = v.lower()
     if c in ('capturable', 'salvaje'):
-        v = {'sí': 'si'}.get(v, v)
+        v = sin_tildes(v).rstrip('.')
+    if c == 'rareza':
+        v = sin_tildes(v).rstrip('.').replace(' ', '_')
+    if c == 'etapa':
+        v = {'cria': 'cría'}.get(sin_tildes(v).rstrip('.'), v.rstrip('.'))
+    if c in A.NUMEROS:
+        v = v.rstrip('.')
     return '%s: %s' % (c, v)
 
 # ------------------------------------------------------------------ dibujos: PNG de Drive -> dibujo de texto del juego
@@ -141,6 +154,10 @@ def texto_leeme():
          '4. Cuando acabes, dile a Claude en el Mac «trae las alimañas». Las comprueba y, si están bien, las pasa al juego y lo publica.',
          '   Si una tiene un fallo no se aplica ninguna y te dice qué ficha y qué línea.',
          '',
+         'OJO: NO BORRAR NI CONVERTIR',
+         'Cada alimaña es un documento de Word (.docx) suelto en esta carpeta. Si un documento se borra, se mete en otra carpeta o se convierte a Documento de Google, el Mac deja de verlo: «trae las alimañas» se para y dice cuál falta, sin cambiar nada. Para quitar una alimaña de verdad hay que pedírselo a Claude, porque puede estar en partidas guardadas, en zonas del campo o en una misión.',
+         'No uses tablas ni cuadros de texto: una característica por línea.',
+         '',
          'CÓMO SE AÑADE UNA ALIMAÑA NUEVA',
          '1. Haz una copia de una ficha parecida y cámbiale el nombre al documento (por ejemplo «18_zorrillo»).',
          '2. Dentro, pon un «id» nuevo (en minúsculas, sin tildes ni espacios) y cambia lo demás.',
@@ -152,7 +169,7 @@ def texto_leeme():
          'nombre: el que se ve en el juego.',
          'nombre_comun, nombre_latin: el animal de verdad. Salen en el Cuaderno de campo.',
          'tipo: fuego, agua, planta, tierra, aire, noche, neutro.',
-         'rareza: comun, rara, muy_rara. Es informativa; cuánto sale lo decide la zona.',
+         'rareza: comun, rara, muy_rara. Cuanto más rara, más cuesta capturarla y más experiencia da al vencerla. Cuánto sale por el campo lo decide la zona, no esto.',
          'etapa: cría, joven, adulto.',
          'evoluciona_a, nivel_evolucion: en qué alimaña se convierte (su id) y a qué nivel. Vacío y 0 si no cambia.',
          'vida, ataque, defensa, velocidad: números de base. Más alto, más fuerte. Hoy van de unos 35 a 90.',
@@ -170,7 +187,7 @@ def texto_leeme():
     with open(os.path.join(RAIZ, 'datos', 'ataques.csv'), encoding='utf-8-sig', newline='') as fa:
         for a in csv.DictReader(fa):
             l.append('%s · %s · %s · %s · %s' % (a.get('id', ''), a.get('nombre', ''), a.get('tipo', ''), a.get('potencia', ''), a.get('precision', '')))
-    l += ['', 'Los dibujos de la carpeta «dibujos» son para mirar. El juego pinta con sus propios dibujos de texto.']
+    l += ['', 'Los dibujos de la carpeta «dibujos» de las alimañas que ya existían son para mirar: cambiarlos no cambia el juego, que pinta con sus propios dibujos de texto (se le piden a Claude). Solo el PNG de una alimaña NUEVA se pasa al juego, y si luego lo cambias, se vuelve a pasar.']
     return l
 
 def escribir_leeme(drive):
@@ -179,11 +196,28 @@ def escribir_leeme(drive):
 # ------------------------------------------------------------------ órdenes
 
 def fichas_drive(drive):
-    docs = [d for d in glob.glob(os.path.join(drive, '*.docx')) if not os.path.basename(d).upper().startswith('LEEME') and not os.path.basename(d).startswith('~')]
+    docs = [d for d in glob.glob(os.path.join(drive, '*')) if d.lower().endswith('.docx') and not os.path.basename(d).upper().startswith('LEEME.') and not os.path.basename(d).startswith(('~', '.'))]
     def clave(d):
         m = re.match(r'(\d+)', os.path.basename(d))
         return (int(m.group(1)) if m else 9999, os.path.basename(d).lower())
     return sorted(docs, key=clave)
+
+def raros(drive):
+    """Cosas de la carpeta que no se van a leer y que podrían ser una ficha: se dicen, no se callan."""
+    r = []
+    for d in sorted(glob.glob(os.path.join(drive, '*'))):
+        n = os.path.basename(d)
+        if n.startswith(('~', '.')) or n == 'dibujos' or n.upper().startswith('LEEME.') or n.lower().endswith('.docx'):
+            continue
+        if os.path.isdir(d):
+            dentro = [x for x in glob.glob(os.path.join(d, '**', '*'), recursive=True) if x.lower().endswith(('.docx', '.gdoc', '.doc'))]
+            if dentro:
+                r.append('la carpeta «%s» tiene %d documentos dentro: las fichas tienen que estar sueltas en ALIMANAS, no en subcarpetas' % (n, len(dentro)))
+        elif n.lower().endswith('.gdoc'):
+            r.append('«%s» es un Documento de Google, no un Word: el Mac no puede leerlo. En Documentos de Google: Archivo > Descargar > Microsoft Word, y deja el .docx en la carpeta (o pídeselo a Claude)' % n)
+        else:
+            r.append('«%s» no es un documento de Word (.docx) y no se lee' % n)
+    return r
 
 def subir(drive, pisar):
     if fichas_drive(drive) and not pisar:
@@ -200,60 +234,127 @@ def subir(drive, pisar):
     print('%d fichas subidas a %s, con sus dibujos y el LEEME' % (len(locales), drive))
     return 0
 
-def traer(drive, aplicar):
+def usos_de(idf):
+    """Dónde se usa una alimaña fuera de su ficha: zonas del campo, combates fijos de los mapas, inicial."""
+    usos = []
+    enc = json.load(open(os.path.join(RAIZ, 'datos', 'encuentros.json'), encoding='utf-8'))
+    for zona, lista in enc.items():
+        if isinstance(lista, list) and any(e.get('id') == idf for e in lista):
+            usos.append('la zona «%s»' % zona)
+    for j in glob.glob(os.path.join(RAIZ, 'datos', 'mapas', '*.json')):
+        m = json.load(open(j, encoding='utf-8'))
+        if any(o.get('especie') == idf for o in m.get('objetos', [])):
+            usos.append('un combate del mapa «%s»' % os.path.basename(j)[:-5])
+    if ('"%s"' % idf) in open(os.path.join(RAIZ, 'datos', 'config.json'), encoding='utf-8').read():
+        usos.append('la configuración (¿es una inicial?)')
+    return usos
+
+def cambios(antes, filas):
+    """Dice en claro qué cambia respecto a lo que había en el juego."""
+    viejo = {f['id']: f for f in antes}
+    hay = False
+    for _, g in filas:
+        v = viejo.get(g.get('id'))
+        if v is None:
+            print('  NUEVA: %s (%s)' % (g.get('nombre'), g.get('id'))); hay = True
+            continue
+        for c in g:
+            if g[c] != v.get(c, ''):
+                a, b = v.get(c, ''), g[c]
+                print('  %s · %s: %s -> %s' % (g.get('nombre'), c, a if len(a) < 50 else a[:47] + '…', b if len(b) < 50 else b[:47] + '…')); hay = True
+    for idv in viejo:
+        if idv not in {g.get('id') for _, g in filas}:
+            print('  QUITADA: %s' % idv); hay = True
+    if not hay:
+        print('  Sin cambios respecto a lo que ya había en el juego.')
+
+def traer(drive, aplicar, quitar=()):
     docs = fichas_drive(drive)
     if not docs:
         print('No hay fichas en %s' % drive)
         return 1
     tmp = tempfile.mkdtemp(prefix='alimanas_')
     nombres = {}
-    errores = []
+    errores = ['En la carpeta de Drive: ' + r for r in raros(drive)]
+    ancho = max(2, len(str(len(docs))))
     for n, d in enumerate(docs, 1):
         try:
             lineas = [limpiar(l) for l in leer_docx(d)]
-        except Exception as e:
-            errores.append('%s: no se puede leer el documento (%s)' % (os.path.basename(d), e))
+        except Exception:
+            errores.append('%s: no se puede abrir: no es un documento de Word válido o está estropeado' % os.path.basename(d))
             continue
         idm = ''
         for l in lineas:
             if l.startswith('id:'):
                 idm = l[3:].strip()
         seguro = re.sub(r'[^a-z0-9_]', '_', idm) or 'sin_id'
-        nombre = '%02d_%s.txt' % (n, seguro)
+        nombre = '%0*d_%s.txt' % (ancho, n, seguro)
         nombres[nombre] = os.path.basename(d)
         open(os.path.join(tmp, nombre), 'w', encoding='utf-8').write('\n'.join(lineas).rstrip() + '\n')
     carpeta_real = A.CARPETA
     A.CARPETA = tmp
     A.AVISOS.clear()
-    # Dibujos nuevos que haya en Drive para alimañas que aún no tienen dibujo de texto.
-    dibujos_nuevos = []
-    for png in glob.glob(os.path.join(drive, 'dibujos', '*.png')):
-        idp = os.path.basename(png)[:-4]
-        if idp.startswith('_'):
+    # Dibujos de Drive: solo se pasan al juego los de alimañas que no tienen dibujo hecho a mano.
+    ids_nuevos = set()
+    for nombre in nombres:
+        for l in open(os.path.join(tmp, nombre), encoding='utf-8'):
+            if l.startswith('id:'):
+                ids_nuevos.add(l[3:].strip())
+    dibujos_nuevos, avisos_dibujos = [], []
+    for png in sorted(glob.glob(os.path.join(drive, 'dibujos', '*'))):
+        base = os.path.basename(png)
+        if base.startswith(('_', '.')):
+            continue
+        idp, ext = os.path.splitext(base)
+        if ext.lower() != '.png':
+            avisos_dibujos.append('dibujos/%s no es un PNG: no se usa' % base)
+            continue
+        if idp not in ids_nuevos:
+            avisos_dibujos.append('dibujos/%s no corresponde a ninguna alimaña (el nombre tiene que ser el id, por ejemplo «zorrillo.png»): no se usa' % base)
             continue
         destino = os.path.join(RAIZ, 'arte', 'alimanas', idp + '.txt')
         if not os.path.exists(destino):
             dibujos_nuevos.append((png, destino))
+        elif open(destino, encoding='utf-8').readline().startswith('// Dibujo traído de Drive') and os.path.getmtime(png) > os.path.getmtime(destino):
+            dibujos_nuevos.append((png, destino))     # un dibujo que vino de Drive y ha cambiado allí
     hechos = []
-    if aplicar:
+    campos, filas, errs = A.comprobar()
+    errores += errs
+    # Una alimaña que estaba en el juego y ya no está en Drive: no se quita sola.
+    _, antes = A.leer_csv()
+    faltan = [f['id'] for f in antes if f['id'] not in {g.get('id') for _, g in filas}]
+    for idf in faltan:
+        if idf in quitar:
+            continue
+        usos = usos_de(idf)
+        errores.append('La alimaña «%s» está en el juego pero su ficha ya no está en Drive (¿se ha borrado, movido, convertido a Documento de Google, o se le ha cambiado el id?). No se quita sola%s. Si de verdad hay que quitarla, pídeselo a Claude' % (idf, ('; además sale en: ' + ', '.join(usos)) if usos else ''))
+    for idf in quitar:
+        usos = usos_de(idf)
+        if idf in faltan and usos:
+            errores.append('No se puede quitar «%s»: todavía sale en %s' % (idf, ', '.join(usos)))
+    respaldo = {}
+    if aplicar and not errores:
         for png, destino in dibujos_nuevos:
+            if os.path.exists(destino):
+                respaldo[destino] = open(destino, 'rb').read()
             e = png_a_texto(png, destino)
             if e:
                 errores.append(e)
             else:
                 hechos.append(destino)
-    campos, filas, errs = A.comprobar()
-    errores += errs
     def con_nombre_de_drive(t):
         for temporal, real in nombres.items():
             t = t.replace(temporal, real)
         return t
     if errores:
-        for h in hechos:
-            os.remove(h)  # no se aplica nada: tampoco los dibujos
+        for h in hechos:      # no se aplica nada: tampoco los dibujos
+            if h in respaldo:
+                open(h, 'wb').write(respaldo[h])
+            else:
+                os.remove(h)
         A.CARPETA = carpeta_real
         shutil.rmtree(tmp)
-        print('NO SE APLICA NADA. Hay %d cosas que arreglar en las fichas de Drive:' % len(errores))
+        print('NO SE APLICA NADA. Cosas que arreglar en las fichas de Drive: %d' % len(errores))
         for e in errores:
             print('  - ' + con_nombre_de_drive(e))
         return 1
@@ -263,9 +364,16 @@ def traer(drive, aplicar):
         print('%d fichas de Drive bien. No se ha tocado nada.' % len(filas))
         for png, _ in dibujos_nuevos:
             print('  dibujo nuevo que se pasaría al juego: %s' % os.path.basename(png))
+        for a in avisos_dibujos + sorted(set(A.AVISOS)):
+            print('  aviso: ' + a)
+        cambios(antes, filas)
         return 0
     # Todo bien: la copia del Mac se rehace con lo de Drive y se aplica al juego.
+    A.AVISOS[:] = sorted(set(A.AVISOS))
     A.aplicar(True)
+    for a in avisos_dibujos:
+        print('  aviso: ' + a)
+    cambios(antes, filas)
     for viejo in glob.glob(os.path.join(carpeta_real, '[0-9][0-9]_*.txt')):
         os.remove(viejo)
     for nombre in sorted(nombres):
@@ -275,8 +383,9 @@ def traer(drive, aplicar):
     for h in hechos:
         print('  dibujo nuevo pasado al juego: arte/alimanas/%s' % os.path.basename(h))
     try:
-        escribir_leeme(drive)
-    except OSError as e:
+        if leer_docx(os.path.join(drive, 'LEEME.docx')) != texto_leeme():
+            escribir_leeme(drive)
+    except Exception as e:
         print('  aviso: no se ha podido poner al día el LEEME de Drive (%s)' % e)
     print('Traídas de Drive: %d fichas. La carpeta ALIMANAS del Mac y datos/alimanas.csv quedan iguales que Drive.' % len(nombres))
     print('Para que llegue al móvil: bash herramientas/publicar_web.sh')
@@ -285,8 +394,15 @@ def traer(drive, aplicar):
 if __name__ == '__main__':
     args = sys.argv[1:]
     drive = carpeta_drive()
-    if '--drive' in args:
-        i = args.index('--drive'); drive = os.path.abspath(args[i + 1]); del args[i:i + 2]
+    quitar = ()
+    for op in ('--drive', '--quitar'):
+        if op in args:
+            i = args.index(op)
+            if i + 1 >= len(args):
+                print('Falta el valor de %s' % op); sys.exit(2)
+            if op == '--drive': drive = os.path.abspath(args[i + 1])
+            else: quitar = tuple(args[i + 1].split(','))
+            del args[i:i + 2]
     pisar = '--pisar' in args
     args = [a for a in args if a != '--pisar']
     orden = args[0] if args else ''
@@ -296,4 +412,4 @@ if __name__ == '__main__':
         print('No encuentro la carpeta de Drive POKEHISPANIA/ALIMANAS. ¿Está Drive abierto en el Mac?'); sys.exit(1)
     if orden == 'subir':
         sys.exit(subir(drive, pisar))
-    sys.exit(traer(drive, orden == 'traer'))
+    sys.exit(traer(drive, orden == 'traer', quitar))
