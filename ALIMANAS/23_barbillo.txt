@@ -1,0 +1,37 @@
+# Barbillo · Barbo comizo
+# Dibujo: dibujos/barbillo.png (se pinta en arte/alimanas/barbillo.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: barbillo
+nombre: Barbillo
+nombre_comun: Barbo comizo
+nombre_latin: Luciobarbus comizo
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 54
+ataque: 50
+defensa: 52
+velocidad: 48
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: chapuzon:1  |  embestida:5  |  coletazo:12  |  remolino:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Ríos anchos y profundos y embalses, como el Guadiana
+comportamiento: Come plancton, bichos pequeños, plantas, semillas y algún pez, según la época y su tamaño
+dato: Solo vive en el Tajo y el Guadiana, en ningún otro lugar del mundo, y puede medir más de 90 cm
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha luccom), abierta el 13-12-2026. Categoría de amenaza (Vulnerable) de 2002-2006, sin actualizar

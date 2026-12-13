@@ -18,9 +18,9 @@ persona: dra_blanco
 # resumen: lo que sale en el diario. Vacío = lo escribe el juego solo.
 resumen: Sal de Badajoz por el este y busca a la Dra. Blanco en las Vegas del Guadiana.
 # Los textos: la barra | separa una pantalla de la siguiente.
-texto_inicio: Profesora Encina: Con una alimaña no vas a ningún lado si no apuntas lo que ves. | Busca a la doctora Blanco, anda por las vegas del Guadiana contando garzas. Dile que vas de mi parte, y no le toques las muestras.
-texto_pendiente: Profesora Encina: ¿Todavía aquí? La doctora Blanco está en las vegas, saliendo por el camino del este. Y no le toques las muestras.
-texto_fin: Dra. Blanco: ¡Quieto! No pises ahí. | Vale, ya lo has pisado. Era una huella de nutria preciosa. | ¿De parte de Encina? Haber empezado por ahí. | Toma. Lo que veas, lo apuntas; lo que captures, lo apuntas mejor. Y si te sobran alimañas, me las traes, que aquí están mejor que en tu mochila. | ¡Tienes el Cuaderno de campo! La tía Paca ya te venderá redes en su espartería de Badajoz.
+texto_inicio: Profesora Encina: Con una alimaña no vas a ningún lado si no apuntas lo que ves. | Busca a la doctora Blanco. Anda por las vegas del Guadiana, junto a las huertas, siguiéndoles el rastro a los jabalíes. Dile que vas de mi parte, y no le pises las huellas.
+texto_pendiente: Profesora Encina: ¿Todavía aquí? La doctora Blanco está en las vegas, saliendo por el camino del este. Y no le pises las huellas.
+texto_fin: Dra. Blanco: ¡Quieto! No pises ahí. | Vale, ya lo has pisado. Era una huella de jabalí preciosa, recién hecha. | Bajan de noche del monte a las huertas y al río. Hozan la tierra con la jeta buscando raíces, bellotas y lombrices, y la dejan como si hubiera pasado un arado. | ¿De parte de Encina? Haber empezado por ahí. | Toma. Lo que veas, lo apuntas; lo que captures, lo apuntas mejor. Y si te sobran alimañas, me las traes, que aquí están mejor que en tu mochila. | ¡Tienes el Cuaderno de campo! La tía Paca ya te venderá redes en su espartería de Badajoz.
 
 # recompensa: objeto:cantidad, separados por |   (perras, red, red_fina, unguento, caldo)
 recompensa: red:5

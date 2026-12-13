@@ -3,21 +3,40 @@
 	"badajoz_rio": [
 		{
 			"id": "crotora",
-			"peso": 40,
+			"peso": 28,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
-			"id": "bueyerita",
-			"peso": 40,
+			"id": "gazapin",
+			"peso": 28,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "charquera",
+			"peso": 28,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "galapozo",
-			"peso": 20,
+			"peso": 10,
 			"nivel_min": 3,
 			"nivel_max": 5
+		},
+		{
+			"id": "pinchurro",
+			"peso": 7,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "hozon",
+			"peso": 8,
+			"nivel_min": 3,
+			"nivel_max": 5,
+			"solo_noche": true
 		}
 	],
 	"siberia_jaras": [
@@ -64,21 +83,39 @@
 	"vegas_rio": [
 		{
 			"id": "bueyerita",
-			"peso": 45,
+			"peso": 28,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
+			"id": "garzona",
+			"peso": 24,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "orejarroja",
+			"peso": 18,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
 			"id": "crotora",
-			"peso": 35,
+			"peso": 14,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "galapozo",
-			"peso": 20,
+			"peso": 10,
 			"nivel_min": 3,
 			"nivel_max": 4
+		},
+		{
+			"id": "pescadin",
+			"peso": 7,
+			"nivel_min": 3,
+			"nivel_max": 5
 		}
 	],
 	"jaral": [
@@ -106,6 +143,26 @@
 			"nivel_min": 6,
 			"nivel_max": 8,
 			"solo_noche": true
+		}
+	],
+	"vegas_pesca": [
+		{
+			"id": "barbillo",
+			"peso": 60,
+			"nivel_min": 3,
+			"nivel_max": 6
+		},
+		{
+			"id": "galapozo",
+			"peso": 22,
+			"nivel_min": 3,
+			"nivel_max": 6
+		},
+		{
+			"id": "orejarroja",
+			"peso": 18,
+			"nivel_min": 3,
+			"nivel_max": 6
 		}
 	]
 }

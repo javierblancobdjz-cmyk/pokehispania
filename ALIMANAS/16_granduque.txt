@@ -1,6 +1,6 @@
 # Granduque · Búho real
 # Dibujo: dibujos/granduque.png (se pinta en arte/alimanas/granduque.txt)
-# Sale en: siberia_jaras (niveles 3 a 5, solo de noche)
+# Sale en: siberia_jaras (niveles 3 a 5, solo de noche); jaral (niveles 6 a 8, solo de noche)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: granduque

@@ -1,0 +1,37 @@
+# Charquera · Rana común
+# Dibujo: dibujos/charquera.png (se pinta en arte/alimanas/charquera.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: charquera
+nombre: Charquera
+nombre_comun: Rana común
+nombre_latin: Pelophylax perezi
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 42
+ataque: 42
+defensa: 40
+velocidad: 56
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: chapuzon:1  |  embestida:4  |  coletazo:12  |  remolino:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Charcas, acequias y orillas del río, mejor si tienen agua todo el año
+comportamiento: Toma el sol junto al agua y allí caza; los machos cantan para atraer a las hembras y defender su trozo de charca
+dato: Come sobre todo insectos, pero a veces se come a otras ranas de su misma especie
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha pelper), abierta el 13-12-2026

@@ -1,0 +1,37 @@
+# Pedorrín · Sisón común
+# Dibujo: dibujos/pedorrin.png (se pinta en arte/alimanas/pedorrin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: pedorrin
+nombre: Pedorrín
+nombre_comun: Sisón común
+nombre_latin: Tetrax tetrax
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 46
+ataque: 46
+defensa: 44
+velocidad: 68
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1  |  pedorreta:5  |  polvareda:12  |  aleteo:18
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Llanuras de cereal, barbechos y pastizales con la hierba no muy alta
+comportamiento: En primavera el macho estrena un collar negro y blanco, da un saltito y suelta un «prrrt» seco; al volar, una pluma del ala le silba
+dato: En España quedan muchos menos sisones que hace unos años, por la pérdida de barbechos y los cambios en el campo. Su nombre viene del siseo de sus alas
+fuente: SEO/BirdLife, seo.org/ave/sison-comun, y Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha tettet), abiertas el 13-12-2026. «Pedorreta» es palabra nuestra: las fuentes escriben «prreet»

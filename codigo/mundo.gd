@@ -458,6 +458,28 @@ func rival_de(o: Dictionary) -> Dictionary:
 		rival["entrada"] = str(o["entrada"])  # cómo entra en combate: «coto» (por defecto) o «jefe»
 	return rival
 
+## «a | b» o ["a", "b"] -> ["a", "b"]
+func _trozos(v) -> Array:
+	if v is Array:
+		return v
+	var r: Array = []
+	for t in str(v).split("|"):
+		if t.strip_edges() != "":
+			r.append(t.strip_edges())
+	return r
+
+## Las alimañas que salen detrás de la primera en un combate fijo: «equipo: especie:nivel:Mote | especie:nivel:Mote».
+func _reserva_de(o: Dictionary) -> Array:
+	var r: Array = []
+	for t in _trozos(o.get("equipo", "")):
+		var p: PackedStringArray = str(t).split(":")
+		if p.size() >= 2 and Datos.alimanas.has(p[0].strip_edges()):
+			var ind := Alimana.crear(p[0].strip_edges(), int(p[1]))
+			if p.size() >= 3 and p[2].strip_edges() != "":
+				ind["mote"] = p[2].strip_edges()
+			r.append(ind)
+	return r
+
 func _guion_combate(o: Dictionary) -> void:
 	var P = principal
 	var b := "vencido_" + str(o.get("id", ""))
@@ -469,8 +491,17 @@ func _guion_combate(o: Dictionary) -> void:
 		await P.decir("Tus alimañas no están para combatir.")
 		return
 	var rival := rival_de(o)
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", "")))
-	if res != "victoria":
+	var captura: bool = str(o.get("captura", "")) == "si"
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", "")), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura})
+	if captura:
+		# Combate para capturar, marcar y soltar: debilitarla no vale.
+		if res == "victoria":
+			await P.decir(_trozos(o.get("texto_debilitado", "Se sacude y se aparta. Para esto hace falta la red.")))
+		if res != "captura":
+			return
+		if str(o.get("marca", "")) != "":
+			Partida.poner_marca(str(o.get("especie", "")), str(o["marca"]))
+	elif res != "victoria":
 		return
 	Partida.poner_bandera(b)
 	print("COMBATE vencido ", o.get("id", ""))

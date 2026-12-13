@@ -79,7 +79,7 @@ func _draw() -> void:
 	draw_rect(Rect2(540, 216, 110, 30), Datos.color_tipo(f["tipo"]))
 	UI.texto(self, Vector2(540, 218), Datos.nombre_tipo(f["tipo"]), 22, UI.PAPEL, 110, HORIZONTAL_ALIGNMENT_CENTER)
 	UI.texto(self, Vector2(664, 218), Datos.nombre_rareza(f["rareza"]), 22)
-	UI.texto(self, Vector2(540, 252), "Capturada" if _estado(ids) == "capturada" else "Vista, sin capturar", 20, UI.VERDE_OSC if _estado(ids) == "capturada" else UI.GRIS)
+	UI.texto(self, Vector2(540, 252), ("Capturada" + ((" · " + Partida.marca_de(ids)) if Partida.marca_de(ids) != "" else "")) if _estado(ids) == "capturada" else "Vista, sin capturar", 20, UI.VERDE_OSC if _estado(ids) == "capturada" else UI.GRIS)
 	var y := 296.0
 	var etapa := "Etapa: %s" % f["etapa"]
 	var destino := str(f.get("evoluciona_a", ""))

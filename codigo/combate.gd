@@ -9,6 +9,9 @@ const Alimana = preload("res://codigo/alimana.gd")
 var principal
 var rival: Dictionary = {}
 var salvaje := true
+var reserva: Array = []       ## combate fijo con varias alimañas: las que quedan por salir
+var frases_entre: Array = []  ## lo que dice su dueño al caer cada una
+var captura_fija := false     ## combate fijo en el que la red sí funciona (capturar para marcar y soltar)
 var aviso_red := ""  ## lo que se dice al intentar capturar en un combate que no es salvaje
 var activo := 0
 var rival_en_red := false
@@ -143,7 +146,7 @@ func _bucle() -> void:
 			if await _ronda(atqs[e]):
 				return
 		elif op == 1:
-			if not salvaje:
+			if not salvaje and not captura_fija:
 				await P.decir(aviso_red if aviso_red != "" else "No se captura la alimaña de otra persona.")
 				continue
 			var redes: Array = []
@@ -263,6 +266,16 @@ func _rival_cae() -> bool:
 	else:
 		await P.decir("%s no puede seguir." % Alimana.nombre(rival))
 	await _dar_exp(Alimana.exp_que_da(rival))
+	if not reserva.is_empty():
+		# Su dueño saca la siguiente.
+		if not frases_entre.is_empty():
+			await P.decir(str(frases_entre.pop_front()))
+		rival = reserva.pop_front()
+		vista["rival"] = -1.0
+		Partida.marcar_vista(rival["especie"])
+		queue_redraw()
+		await P.decir("¡Sale %s!" % Alimana.nombre(rival))
+		return false
 	return _fin("victoria")
 
 func _dar_exp(cantidad: int) -> void:
@@ -308,6 +321,11 @@ func _intento_captura(factor: float = 1.0) -> bool:
 	P.cerrar(aviso)
 	if dentro:
 		var nombre := Alimana.nombre(rival)
+		if captura_fija:
+			# Se captura para marcarla y soltarla: no va al equipo, pero consta en el Cuaderno.
+			await P.decir("¡%s está en la red!" % nombre)
+			Partida.marcar_capturada(rival["especie"])
+			return _fin("captura")
 		await P.decir("¡%s queda dentro de la red! La has capturado." % nombre)
 		var donde := Partida.aniadir(rival)
 		if Partida.tiene_cuaderno():

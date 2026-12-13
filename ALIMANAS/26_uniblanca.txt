@@ -1,0 +1,37 @@
+# Uñiblanca · Cernícalo primilla
+# Dibujo: dibujos/uniblanca.png (se pinta en arte/alimanas/uniblanca.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: uniblanca
+nombre: Uñiblanca
+nombre_comun: Cernícalo primilla
+nombre_latin: Falco naumanni
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 46
+ataque: 60
+defensa: 40
+velocidad: 76
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1  |  aleteo:5  |  cernido:12  |  picado:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Tejados, torres y muros viejos de pueblos y ciudades, junto a campos abiertos
+comportamiento: Vive en colonias; caza saltamontes, grillos y escarabajos en el llano y se queda parado en el aire, cerniéndose, antes de lanzarse
+dato: Pasa el invierno en África, al sur del Sáhara, y las colonias de la ciudad monumental de Cáceres están protegidas como zona para las aves. Tiene las uñas blancas (el cernícalo vulgar, negras)
+fuente: SEO/BirdLife, seo.org/ave/cernicalo-primilla; Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha falnau); Junta de Extremadura (ZEPA urbanas), abiertas el 13-12-2026. Uñas blancas y cernido: sin contrastar por el Mac

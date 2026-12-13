@@ -1,6 +1,6 @@
 # Patirroja · Perdiz roja
 # Dibujo: dibujos/patirroja.png (se pinta en arte/alimanas/patirroja.txt)
-# Sale en: siberia_jaras (niveles 2 a 4)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: patirroja

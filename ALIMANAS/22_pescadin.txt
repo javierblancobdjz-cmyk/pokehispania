@@ -1,0 +1,37 @@
+# Pescadín · Martín pescador
+# Dibujo: dibujos/pescadin.png (se pinta en arte/alimanas/pescadin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: pescadin
+nombre: Pescadín
+nombre_comun: Martín pescador
+nombre_latin: Alcedo atthis
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 40
+ataque: 58
+defensa: 38
+velocidad: 78
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1  |  chapuzon:4  |  coletazo:11  |  picado:19
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Tramos de río con agua limpia, ramas donde posarse y taludes de arena
+comportamiento: Vigila desde una rama y se lanza en picado para atrapar peces con el pico
+dato: Anida en un túnel largo que excava en un talud de arena. Está en peligro: en veinte años se ha quedado en la mitad
+fuente: SEO/BirdLife, seo.org/ave/martin-pescador-comun (Libro Rojo de las Aves de España 2021), abierta el 13-12-2026

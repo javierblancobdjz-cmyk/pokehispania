@@ -5,7 +5,7 @@ nombre: Vegas del Guadiana
 rotulo: VEGAS DEL GUADIANA
 interior: no
 region: vegas
-pesca: badajoz_pesca
+pesca: vegas_pesca
 hierba r: vegas_rio
 
 MAPA
@@ -41,11 +41,11 @@ sprite: personas/dra
 id: dra_blanco
 nombre: la Dra. Blanco
 guion: arca
-texto: Dra. Blanco: Ciento doce garzas. O ciento trece. Una no se estaba quieta.
+texto: Dra. Blanco: ¿Ves ese charco removido? Es un revolcadero. El jabalí se baña en barro; se cree que así se refresca y se quita los parásitos. | Anoche pasaron siete por aquí. O el mismo siete veces. Con el barro no se distingue.
 
 COSA 14,6
 tipo: cartel
-texto: Puesto de campo de la Dra. Blanco. Aquí se cuentan garzas. No tocar las muestras.
+texto: Puesto de campo de la Dra. Blanco. Aquí se siguen jabalíes: huellas, hozaduras y revolcaderos. No pisar las huellas.
 
 COSA 7,10
 tipo: npc

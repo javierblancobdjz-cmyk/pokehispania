@@ -18,7 +18,7 @@ TIPOS = {
     'llevar': 'llevarle algo (objeto) a alguien (persona)',
     'llegar': 'llegar a un sitio (lugar)',
 }
-CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve',
+CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
           'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar']}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve'],
@@ -167,6 +167,9 @@ def comprobar(carpeta):
              'resumen': f.get('resumen', ''), 'texto_inicio': f.get('texto_inicio', ''),
              'texto_pendiente': f.get('texto_pendiente', ''), 'texto_persona': f.get('texto_persona', ''),
              'texto_fin': f.get('texto_fin', ''), 'recompensa': recompensa, 'bandera': f.get('bandera', ''), 'vuelve': vuelve == 'si'}
+        if tipo == 'capturar' and f.get('suelta', '') == 'si':
+            m['suelta'] = True
+            m['marca'] = f.get('marca', '')
         if empieza is not None:
             m['empieza_en'] = empieza
         if tipo == 'vencer':

@@ -1,6 +1,6 @@
 # Bueyerita · Garcilla bueyera
 # Dibujo: dibujos/bueyerita.png (se pinta en arte/alimanas/bueyerita.txt)
-# Sale en: badajoz_rio (niveles 2 a 4)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: bueyerita

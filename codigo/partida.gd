@@ -213,6 +213,27 @@ func marcar_capturada(especie: String) -> void:
 		datos["cuaderno"][especie] = "capturada"
 
 ## Añade una alimaña: al equipo si hay hueco (6), si no a la caja del laboratorio. Devuelve dónde ha ido.
+## Marca de campo de una especie en el Cuaderno («anillado», «con collar»).
+func poner_marca(especie: String, marca: String) -> void:
+	if not datos.has("marcas"):
+		datos["marcas"] = {}
+	datos["marcas"][especie] = marca
+
+func marca_de(especie: String) -> String:
+	return str(datos.get("marcas", {}).get(especie, ""))
+
+## Suelta una alimaña de esa especie (la de menos nivel; antes las del arca que las del equipo). Devuelve si la había.
+func soltar(especie: String) -> bool:
+	for sitio in ["caja", "equipo"]:
+		var k := -1
+		for i in datos[sitio].size():
+			if datos[sitio][i]["especie"] == especie and (k < 0 or int(datos[sitio][i]["nivel"]) < int(datos[sitio][k]["nivel"])):
+				k = i
+		if k >= 0 and (sitio == "caja" or datos["equipo"].size() > 1):
+			datos[sitio].remove_at(k)
+			return true
+	return false
+
 func aniadir(ind: Dictionary) -> String:
 	marcar_capturada(ind["especie"])
 	if datos["equipo"].size() < 6:

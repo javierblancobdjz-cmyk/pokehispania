@@ -279,6 +279,12 @@ def comprobar(carpeta):
                 r = re.match(r'^([a-z0-9_]+) (\d+),(\d+)( (arriba|abajo|izquierda|derecha))?$', o['al_perder'])
                 if not r or r.group(1) not in mapas or not pisable(mapas[r.group(1)], int(r.group(2)), int(r.group(3))):
                     errores.append('%s: «al_perder» tiene que ser «mapa columna,fila dirección» y caer en una casilla que se pueda pisar (pone «%s»)' % (L, o['al_perder']))
+            for t in [x.strip() for x in o.get('equipo', '').split('|') if x.strip()]:
+                trozos = [x.strip() for x in t.split(':')]
+                if len(trozos) < 2 or trozos[0] not in especies or not trozos[1].isdigit():
+                    errores.append('%s: «equipo» va como «especie:nivel:Mote | especie:nivel:Mote» (pone «%s»)' % (L, t))
+            if o.get('captura') and o['captura'] not in ('si', 'no'):
+                errores.append('%s: «captura» tiene que ser si o no' % L)
             for at in [x.strip() for x in o.get('ataques', '').split('|') if x.strip()]:
                 if at not in ataques_validos:
                     errores.append('%s: el ataque «%s» no existe' % (L, at))

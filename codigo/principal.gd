@@ -526,7 +526,8 @@ func iniciar_encuentro(zona: String) -> void:
 	await combatir(rival, true)
 
 ## al_perder: «mapa columna,fila» donde se despierta el jugador si pierde (vacío = en casa).
-func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perder: String = "") -> String:
+## extra: {"reserva": [más rivales], "frases": [entre una y otra], "captura": true si la red funciona en un combate fijo}.
+func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perder: String = "", extra: Dictionary = {}) -> String:
 	var antes: bool = mundo.bloqueado
 	mundo.bloqueado = true
 	var c := Combate.new()
@@ -534,6 +535,9 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	c.rival = rival
 	c.salvaje = salvaje
 	c.aviso_red = aviso_red
+	c.reserva = (extra.get("reserva", []) as Array).duplicate()
+	c.frases_entre = (extra.get("frases", []) as Array).duplicate()
+	c.captura_fija = bool(extra.get("captura", false))
 	abrir(c)
 	var res: String = await c.terminado
 	cerrar(c)

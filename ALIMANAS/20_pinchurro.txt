@@ -1,0 +1,37 @@
+# Pinchurro · Erizo europeo
+# Dibujo: dibujos/pinchurro.png (se pinta en arte/alimanas/pinchurro.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: pinchurro
+nombre: Pinchurro
+nombre_comun: Erizo europeo
+nombre_latin: Erinaceus europaeus
+
+# tipo: uno de datos/tipos.json
+tipo: noche
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 52
+ataque: 48
+defensa: 72
+velocidad: 36
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1  |  acecho:4  |  mordisco:12  |  garra_sigilosa:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Sotos de ribera, setos, bosques y también parques y jardines
+comportamiento: Solitario y sobre todo nocturno; pasa el invierno dormido en un nido que hace él
+dato: Su mayor peligro son los coches: es de los animales que más mueren atropellados
+fuente: Atlas y Libro Rojo de los Mamíferos Terrestres de España (SECEM) y Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha erieur), abiertas el 13-12-2026

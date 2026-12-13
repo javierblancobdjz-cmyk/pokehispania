@@ -1,6 +1,6 @@
 # Galapozo · Galápago leproso
 # Dibujo: dibujos/galapozo.png (se pinta en arte/alimanas/galapozo.txt)
-# Sale en: badajoz_rio (niveles 3 a 5); badajoz_pesca (niveles 3 a 6)
+# Sale en: badajoz_rio (niveles 3 a 5); badajoz_pesca (niveles 3 a 6); vegas_rio (niveles 3 a 4)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: galapozo

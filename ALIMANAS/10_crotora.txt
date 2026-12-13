@@ -1,6 +1,6 @@
 # Crotora · Cigüeña blanca
 # Dibujo: dibujos/crotora.png (se pinta en arte/alimanas/crotora.txt)
-# Sale en: badajoz_rio (niveles 2 a 4)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: crotora

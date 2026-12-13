@@ -101,6 +101,11 @@ func completar(P, m: Dictionary) -> void:
 		Partida.poner_bandera(str(m["bandera"]))
 	for r in m.get("recompensa", []):
 		Partida.sumar(str(r["objeto"]), int(r["cuantos"]))
+	if m["tipo"] == "capturar" and bool(m.get("suelta", false)):
+		# Capturar para marcar y soltar: la alimaña se va, pero queda en el Cuaderno con su marca.
+		Partida.soltar(str(m.get("alimana", "")))
+		if str(m.get("marca", "")) != "":
+			Partida.poner_marca(str(m.get("alimana", "")), str(m["marca"]))
 	print("MISION hecha ", m["id"])
 	var texto: Array = paginas(str(m.get("texto_fin", ""))) if str(m.get("texto_fin", "")) != "" else []
 	var premio := _texto_recompensa(m)
