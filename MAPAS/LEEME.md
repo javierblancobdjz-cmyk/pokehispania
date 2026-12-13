@@ -1,3 +1,50 @@
+# Mapas de Pokehispania: dibujados con letras
+
+Cada fichero `nombre.txt` de esta carpeta es un mapa. Se abre con cualquier editor de texto. **Los que mandan son estos**: el juego se rehace a partir de ellos.
+
+## Cómo es un fichero
+
+```
+// Las líneas que empiezan por // son notas: el juego no las lee.
+nombre: Espartería de la tía Paca
+rotulo: ESPARTERÍA
+interior: si
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xLLLLLLLLx
+02 xssssssssx
+03 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,3 -> badajoz 13,16 abajo
+
+COSAS
+COSA 4,1
+tipo: npc
+texto: Buenas. | ¿Qué va a ser?
+```
+
+Entre `MAPA` y `FIN` está el dibujo: **una letra por casilla**. Los números de la izquierda (fila) y la regla de arriba (columna) son solo para contar: da igual si se descolocan o si faltan. `FIN` va solo en su línea.
+
+## Cómo se cambia uno
+
+1. Abre el fichero y cambia letras del dibujo. Todas las filas tienen que medir lo mismo.
+2. Pásalo al juego, desde la carpeta del juego:
+
+   ```
+   python3 herramientas/mapas.py aplicar
+   ```
+
+   Si algo está mal **no aplica nada** y dice qué mapa, qué línea y qué casilla. `comprobar` hace lo mismo sin tocar nada. O dile a Claude «aplica los mapas».
+3. Para que llegue al móvil: `bash herramientas/publicar_web.sh`.
+
+Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), luego la fila (de arriba abajo). `12,6` es la columna 12 de la fila 6.
+
+## Las letras
+
 | Letra | Qué es | |
 |---|---|---|
 | `.` | hierba |  |
@@ -49,7 +96,7 @@ Debajo de `SALIDAS`, una línea por casilla de salida:
 0,7 -> badajoz 28,10 izquierda
 ```
 
-«Quien pise la casilla 0,7 aparece en el mapa `badajoz`, casilla 28,10, mirando a la izquierda.» Una salida ancha son varias líneas, una por casilla. Para que se pueda volver, el otro mapa necesita su propia salida hacia este. No dejes al jugador encima de una salida del otro mapa: una casilla más adentro.
+«Quien pise la casilla 0,7 aparece en el mapa `badajoz`, casilla 28,10, mirando a la izquierda.» Una salida ancha son varias líneas, una por casilla. Para que se pueda volver, el otro mapa necesita su propia salida hacia este (una salida de un solo sentido vale si desde donde deja se puede seguir hasta el resto del juego, como en el laberinto del jaral). No dejes al jugador encima de una salida del otro mapa: una casilla más adentro.
 
 Las puertas de las casas (letra `P`) tienen que tener su línea en SALIDAS.
 
@@ -65,7 +112,7 @@ texto: Puesto de campo. | No tocar las muestras.
 
 | Clave | Qué es |
 |---|---|
-| `tipo` | `npc` (persona o animal) o `cartel`. |
+| `tipo` | `npc` (persona o animal), `cartel`, `cosa` (un objeto que se mira: una cesta, una cadena) o `invisible` (no se ve, pero al mirar esa casilla sale su texto). |
 | `sprite` | Su dibujo, de `arte/` (por ejemplo `personas/pastor`). |
 | `id`, `nombre` | Para que las misiones puedan nombrarla (`persona: tio_anselmo`). |
 | `texto` | Lo que dice. La barra `|` pasa de pantalla. |
@@ -86,6 +133,7 @@ texto: Puesto de campo. | No tocar las muestras.
 - Que cada salida lleva a un mapa que existe y a una casilla que se puede pisar.
 - Que ninguna puerta se queda sin salida.
 - Que desde una salida se llega andando a las demás, a cada persona o cartel y a toda la hierba alta (que no queden zonas cerradas).
+- Que donde otro mapa deja al jugador no se queda encerrado, y que de cada mapa se puede volver andando al resto.
 - Que a cada mapa se llega desde el principio del juego.
 - Que las zonas de hierba existen y sus alimañas también.
 - Que los dibujos de las personas existen.

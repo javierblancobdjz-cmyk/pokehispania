@@ -20,6 +20,7 @@ LISTAS = ['texto', 'texto_gana', 'texto_despues']        # campos de varias pant
 NUMEROS = ['nivel', 'perras']
 DIRS = ['arriba', 'abajo', 'izquierda', 'derecha']
 CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca']
+TIPOS = ['npc', 'cartel', 'cosa', 'invisible']
 PUERTAS = 'P'                                             # letras que son puerta: tienen que llevar a algún sitio
 
 def cargar_json(rel):
@@ -113,7 +114,9 @@ def leer_txt(ruta):
         else:
             e(n, 'no conozco «%s» (arriba del mapa valen: %s, hierba <letra>, al_entrar, al_entrar_bandera)' % (c, ', '.join(CABECERA)))
     if modo == 'MAPA':
-        errores.append('%s: el dibujo no acaba con una línea «FIN»' % nombre)
+        errores = ['%s: el dibujo no acaba con una línea «FIN». Ponla sola, debajo de la última fila del mapa' % nombre]
+        m['_roto'] = True
+        filas = []
     if encuentros: m['encuentros'] = encuentros
     if al_entrar: m['al_entrar'] = al_entrar
     m['filas'] = [f for _, f in filas]
@@ -202,6 +205,8 @@ def comprobar(carpeta):
         filas = m['filas']
         if not m.get('nombre'):
             errores.append('%s: falta «nombre:»' % F)
+        if m.get('_roto'):
+            continue
         if not filas:
             errores.append('%s: no tiene dibujo (entre MAPA y FIN)' % F)
             continue
@@ -221,7 +226,7 @@ def comprobar(carpeta):
                 continue
             for a in zonas[zona]:
                 if a.get('id') not in especies:
-                    errores.append('%s: en la zona «%s» sale «%s», que no es ninguna alimaña' % (F, zona, a.get('id')))
+                    errores.append('%s: en la zona «%s» sale «%s», que no es ninguna alimaña (las zonas se cambian en datos/encuentros.json)' % (F, zona, a.get('id')))
         usadas = {c for f in filas for c in f}
         for letra in sorted(usadas & hierba):
             if letra not in m.get('encuentros', {}):
@@ -229,7 +234,7 @@ def comprobar(carpeta):
         if m.get('pesca') and pesca is not None and m['pesca'] not in pesca:
             errores.append('%s: la zona de pesca «%s» no existe' % (F, m['pesca']))
         # salidas
-        en_salida = set()
+        en_salida, vistas_sal = set(), set()
         for s in m['salidas']:
             L = '%s, línea %d' % (F, s['_linea'])
             en_salida.add((s['x'], s['y']))
@@ -238,10 +243,17 @@ def comprobar(carpeta):
             elif not pisable(m, s['x'], s['y']):
                 errores.append('%s: la salida de %d,%d está sobre una casilla que no se puede pisar («%s»)' % (L, s['x'], s['y'], filas[s['y']][s['x']]))
             d = mapas.get(s['a'])
+            if (s['x'], s['y']) in vistas_sal:
+                errores.append('%s: hay dos salidas en la casilla %d,%d; solo valdría la primera' % (L, s['x'], s['y']))
+            vistas_sal.add((s['x'], s['y']))
+            if d is not None and d.get('_roto'):
+                continue
             if d is None:
                 errores.append('%s: la salida de %d,%d lleva al mapa «%s», que no existe (hay: %s)' % (L, s['x'], s['y'], s['a'], ', '.join(sorted(mapas))))
             elif d['filas'] and not pisable(d, s['ax'], s['ay']):
                 errores.append('%s: la salida de %d,%d deja al jugador en %s %d,%d, que no se puede pisar o está fuera' % (L, s['x'], s['y'], s['a'], s['ax'], s['ay']))
+            elif any(o['x'] == s['ax'] and o['y'] == s['ay'] and not o.get('si_bandera') and not o.get('si_no_bandera') for o in d['objetos']):
+                errores.append('%s: la salida de %d,%d deja al jugador en %s %d,%d, donde hay una persona o un cartel' % (L, s['x'], s['y'], s['a'], s['ax'], s['ay']))
             elif d['filas'] and any(t['x'] == s['ax'] and t['y'] == s['ay'] for t in d['salidas']):
                 errores.append('%s: la salida de %d,%d deja al jugador en %s %d,%d, justo encima de otra salida. Ponlo una casilla más adentro' % (L, s['x'], s['y'], s['a'], s['ax'], s['ay']))
         for y, f in enumerate(filas):
@@ -255,8 +267,8 @@ def comprobar(carpeta):
             if not (0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho):
                 errores.append('%s: la cosa de %d,%d está fuera del dibujo' % (L, o['x'], o['y']))
                 continue
-            if not o.get('tipo'):
-                errores.append('%s: a la cosa de %d,%d le falta «tipo:» (npc, cartel…)' % (L, o['x'], o['y']))
+            if o.get('tipo') not in TIPOS:
+                errores.append('%s: el tipo de la cosa de %d,%d tiene que ser uno de estos: %s (pone «%s»)' % (L, o['x'], o['y'], ', '.join(TIPOS), o.get('tipo', '')))
             if o.get('sprite') and not os.path.exists(os.path.join(RAIZ, 'arte', o['sprite'] + '.txt')):
                 errores.append('%s: el dibujo «%s» no existe en arte/' % (L, o['sprite']))
             if o.get('guion') == 'combate' and o.get('especie') not in especies:
@@ -266,8 +278,8 @@ def comprobar(carpeta):
             if not o.get('si_no_bandera') and not o.get('si_bandera'):
                 fijas.add((o['x'], o['y']))
         # zonas sin salida: desde las salidas, andando, se tiene que llegar a todo
-        if not m['salidas']:
-            errores.append('%s: el mapa no tiene ninguna salida: quien entre no puede volver' % F)
+        if not [s for s in m['salidas'] if s['a'] != idm]:
+            errores.append('%s: el mapa no tiene ninguna salida a otro mapa: quien entre no puede volver' % F)
             continue
         alcanzado, cola = set(), [(s['x'], s['y']) for s in m['salidas'] if pisable(m, s['x'], s['y'])]
         if cola:
@@ -286,6 +298,10 @@ def comprobar(carpeta):
             if 0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho:
                 if not any((o['x'] + dx, o['y'] + dy) in alcanzado for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (o['x'], o['y']) not in alcanzado:
                     errores.append('%s, línea %d: no se puede llegar andando hasta la cosa de %d,%d (%s)' % (F, o['_linea'], o['x'], o['y'], o.get('nombre', o.get('tipo', ''))))
+        for otro, mo in mapas.items():
+            for s in mo['salidas']:
+                if s['a'] == idm and pisable(m, s['ax'], s['ay']) and (s['ax'], s['ay']) not in alcanzado:
+                    errores.append('%s, línea %d: la salida de %d,%d deja al jugador en %s %d,%d, y desde ahí no se llega andando a ninguna salida: se quedaría encerrado' % (otro + '.txt', s['_linea'], s['x'], s['y'], idm, s['ax'], s['ay']))
         sueltas = [(x, y) for y, f in enumerate(filas) for x, c in enumerate(f) if pisable(m, x, y) and (x, y) not in alcanzado and (x, y) not in fijas]
         con_hierba = [p for p in sueltas if filas[p[1]][p[0]] in hierba]
         if con_hierba:
@@ -301,6 +317,16 @@ def comprobar(carpeta):
                     vistos.add(s['a']); cola.append(s['a'])
         for idm in sorted(set(mapas) - vistos):
             errores.append('%s.txt: a este mapa no se llega desde ningún otro. Falta una salida hacia él en el mapa de al lado' % idm)
+        # y de vuelta: desde cada mapa se tiene que poder volver andando al principio
+        vuelve, cambio = {inicial}, True
+        while cambio:
+            cambio = False
+            for idm, m in mapas.items():
+                if idm not in vuelve and any(s['a'] in vuelve for s in m['salidas']):
+                    vuelve.add(idm); cambio = True
+        for idm in sorted(set(mapas) - vuelve):
+            if not mapas[idm].get('_roto'):
+                errores.append('%s.txt: de este mapa no se puede volver andando al resto del juego. Le falta una salida de vuelta' % idm)
     else:
         errores.append('Falta el mapa inicial «%s.txt»' % inicial)
     return mapas, errores, avisos
