@@ -46,6 +46,8 @@
 			"guion": "combate",
 			"especie": "berreon",
 			"nivel": 8,
+			"ataques": "embestida",
+			"al_perder": "claro 7,10 arriba",
 			"mote": "Venado viejo",
 			"si_no_bandera": "vencido_venado_viejo",
 			"aviso_red": "Es demasiado viejo y demasiado grande para una red. Y además lleva puesto algo que no es suyo.",

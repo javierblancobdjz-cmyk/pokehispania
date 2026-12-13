@@ -20,4 +20,4 @@ func _draw() -> void:
 	UI.panel(self, Rect2(20, 548, 920, 152))
 	UI.parrafo(self, Vector2(48, 562), texto, 864, 28)
 	if cancelable:
-		UI.texto(self, Vector2(48, 660), "X o Volver: cancelar", 20, UI.GRIS)
+		UI.texto(self, Vector2(48, 660), Partida.ayuda("", "cancelar"), 20, UI.GRIS)

@@ -9,6 +9,16 @@ var ruta_guardado := "user://partida.json"
 var args := {}
 
 var _antigua := false
+var manejo := "teclado"  ## cómo se maneja ahora: teclado, botones (táctil en horizontal) o panel (táctil en vertical)
+
+## Ayuda de manejo según cómo se esté jugando: en el móvil no se habla de teclas.
+func ayuda(elegir: String, volver: String) -> String:
+	match manejo:
+		"panel":
+			return ""
+		"botones":
+			return "%s%s" % [("A: %s   " % elegir) if elegir != "" else "", "B: %s" % volver]
+	return "%s%s" % [("Z: %s   " % elegir) if elegir != "" else "", "X: %s" % volver]
 
 func _ready() -> void:
 	rng.randomize()

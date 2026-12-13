@@ -443,6 +443,19 @@ func _guion_tienda() -> void:
 
 ## Combate fijo contra alguien del mapa (un guarda, un animal que cierra el paso). No se puede capturar ni huir.
 ## Al vencer queda la bandera «vencido_<id>» y, si el objeto lo dice, se cobran perras.
+## La alimaña de un combate fijo. «ataques: embestida | cornada» en el mapa le pone esos ataques en vez de los de su ficha.
+func rival_de(o: Dictionary) -> Dictionary:
+	var rival := Alimana.crear(str(o.get("especie", "")), int(o.get("nivel", 5)))
+	if str(o.get("mote", "")) != "":
+		rival["mote"] = str(o["mote"])
+	var propios: Array = []
+	for a in str(o.get("ataques", "")).split("|"):
+		if Datos.ataques.has(a.strip_edges()):
+			propios.append(a.strip_edges())
+	if not propios.is_empty():
+		rival["ataques"] = propios
+	return rival
+
 func _guion_combate(o: Dictionary) -> void:
 	var P = principal
 	var b := "vencido_" + str(o.get("id", ""))
@@ -453,10 +466,8 @@ func _guion_combate(o: Dictionary) -> void:
 	if Partida.primera_en_pie() < 0:
 		await P.decir("Tus alimañas no están para combatir.")
 		return
-	var rival := Alimana.crear(str(o.get("especie", "")), int(o.get("nivel", 5)))
-	if str(o.get("mote", "")) != "":
-		rival["mote"] = str(o["mote"])
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")))
+	var rival := rival_de(o)
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", "")))
 	if res != "victoria":
 		return
 	Partida.poner_bandera(b)

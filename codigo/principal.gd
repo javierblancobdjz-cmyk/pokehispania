@@ -165,6 +165,7 @@ func _recolocar() -> void:
 	var sobra := v - JUEGO
 	var vertical: bool = sobra.y >= 320
 	var con_panel: bool = tactil != null and vertical
+	Partida.manejo = "panel" if con_panel else ("botones" if tactil != null else "teclado")
 	# En el móvil en vertical el mapa se ve más alto y el panel táctil va debajo, compacto.
 	var alto_juego: float = JUEGO.y
 	if con_panel:
@@ -269,6 +270,12 @@ func elegir(pregunta: String, opciones: Array, cancelable: bool = false, inicial
 	var d := Dialogo.new()
 	d.extra = extra
 	d.lista_fuera = panel != null and panel.visible
+	if extra.has("evita"):
+		d.evita = extra["evita"]
+	else:
+		for n in pila:
+			if n is Combate:
+				d.evita = Rect2(336, 392, 328, 144)  # la ficha de la alimaña propia: la lista no la tapa
 	d.paginas = [pregunta] if pregunta != "" else []
 	d.opciones = opciones
 	d.cancelable = cancelable
@@ -500,7 +507,8 @@ func iniciar_encuentro(zona: String) -> void:
 		return
 	await combatir(rival, true)
 
-func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "") -> String:
+## al_perder: «mapa columna,fila» donde se despierta el jugador si pierde (vacío = en casa).
+func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perder: String = "") -> String:
 	var antes: bool = mundo.bloqueado
 	mundo.bloqueado = true
 	var c := Combate.new()
@@ -513,8 +521,14 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "") -> Strin
 	cerrar(c)
 	if res == "derrota":
 		Partida.curar_equipo()
-		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
-		await decir("Tus alimañas no pueden más. Vuelves a casa para que descansen.")
+		var sitio := al_perder.strip_edges().split(" ", false)
+		var xy := (sitio[1] if sitio.size() > 1 else "").split(",")
+		if sitio.size() >= 2 and xy.size() == 2 and Datos.mapa(sitio[0]).has("filas"):
+			mundo.cargar_mapa(sitio[0], int(xy[0]), int(xy[1]), sitio[2] if sitio.size() > 2 else "arriba")
+			await decir("Tus alimañas no pueden más. Te apartas a un lado y esperáis a que se repongan.")
+		else:
+			mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
+			await decir("Tus alimañas no pueden más. Vuelves a casa para que descansen.")
 	mundo.bloqueado = antes
 	Partida.guardar_solo()
 	return res

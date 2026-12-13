@@ -33,7 +33,7 @@ func _draw() -> void:
 	draw_rect(Rect2(0, -900, 960, 2520), Color("2f6b3a"))
 	UI.panel(self, Rect2(20, 16, 920, 64))
 	UI.texto(self, Vector2(44, 28), {"ver": "Equipo", "ofrecer": "¿A quién ofreces?", "dejar": "¿Quién se queda en el laboratorio?"}.get(modo, "¿Quién sale a combatir?"), 34)
-	UI.texto(self, Vector2(500, 36), "Z: elegir   X: volver", 22, UI.GRIS, 416, HORIZONTAL_ALIGNMENT_RIGHT)
+	UI.texto(self, Vector2(500, 36), Partida.ayuda("elegir", "volver"), 22, UI.GRIS, 416, HORIZONTAL_ALIGNMENT_RIGHT)
 	var equipo: Array = Partida.datos["equipo"]
 	for i in 6:
 		var r := Rect2(20, 92 + i * 102, 920, 96)

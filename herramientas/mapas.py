@@ -179,6 +179,8 @@ def comprobar(carpeta):
     pesca = cargar_json('datos/pesca.json') if os.path.exists(os.path.join(RAIZ, 'datos', 'pesca.json')) else None
     with open(os.path.join(RAIZ, 'datos', 'alimanas.csv'), encoding='utf-8-sig', newline='') as f:
         especies = {r['id'] for r in csv.DictReader(f)}
+    with open(os.path.join(RAIZ, 'datos', 'ataques.csv'), encoding='utf-8-sig', newline='') as f:
+        ataques_validos = {r['id'] for r in csv.DictReader(f)}
     try:
         regiones = set(cargar_json('datos/region.json').get('sitios', {}))
     except Exception:
@@ -273,6 +275,13 @@ def comprobar(carpeta):
                 errores.append('%s: el dibujo «%s» no existe en arte/' % (L, o['sprite']))
             if o.get('guion') == 'combate' and o.get('especie') not in especies:
                 errores.append('%s: el combate de %d,%d es contra «%s», que no es ninguna alimaña' % (L, o['x'], o['y'], o.get('especie')))
+            if o.get('al_perder'):
+                r = re.match(r'^([a-z0-9_]+) (\d+),(\d+)( (arriba|abajo|izquierda|derecha))?$', o['al_perder'])
+                if not r or r.group(1) not in mapas or not pisable(mapas[r.group(1)], int(r.group(2)), int(r.group(3))):
+                    errores.append('%s: «al_perder» tiene que ser «mapa columna,fila dirección» y caer en una casilla que se pueda pisar (pone «%s»)' % (L, o['al_perder']))
+            for at in [x.strip() for x in o.get('ataques', '').split('|') if x.strip()]:
+                if at not in ataques_validos:
+                    errores.append('%s: el ataque «%s» no existe' % (L, at))
             if (o['x'], o['y']) in en_salida:
                 errores.append('%s: la cosa de %d,%d está encima de una salida' % (L, o['x'], o['y']))
             if not o.get('si_no_bandera') and not o.get('si_bandera'):
