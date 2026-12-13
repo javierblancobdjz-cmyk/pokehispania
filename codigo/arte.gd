@@ -42,7 +42,14 @@ func textura(rel: String) -> Texture2D:
 	return tex
 
 ## Dibujo de una alimaña; si no tiene, uno genérico (para que una fila nueva en la tabla ya funcione).
+## Si hay un PNG (arte/alimanas/<id>.png, hecho con herramientas/dibujo_png.gd) manda sobre el dibujo de texto.
 func alimana(id: String) -> Texture2D:
+	var clave := "png:" + id
+	if not _cache.has(clave):
+		var ruta := "res://arte/alimanas/%s.png" % id
+		_cache[clave] = load(ruta) if ResourceLoader.exists(ruta) else null
+	if _cache[clave] != null:
+		return _cache[clave]
 	var t := textura("alimanas/" + id)
 	if t == null:
 		t = textura("alimanas/_generica")

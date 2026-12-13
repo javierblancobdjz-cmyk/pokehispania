@@ -337,7 +337,7 @@ func _draw() -> void:
 				draw_line(Vector2(632, 250 + k * 22), Vector2(768, 250 + k * 22), Color("5e3d20"), 4)
 			draw_set_transform(Vector2.ZERO)
 		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea:
-			UI.sprite(self, tr, Vector2(700 - 16 * 7, 330 - 30 * 7) + _salto("rival"), 7.0)
+			UI.alimana(self, tr, Vector2(700 - 16 * 7, 330 - 30 * 7) + _salto("rival"), 7.0)
 		_caja_info(Rect2(36, 36, 420, 100), rival, false)
 	# La mía, abajo a la izquierda, mirando a la derecha
 	_elipse(Vector2(170, 530), Vector2(200, 46), Color("5a9a52"))
@@ -347,5 +347,5 @@ func _draw() -> void:
 		var tm := Arte.alimana(m["especie"])
 		var parp := golpe_a == "mia" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
-			UI.sprite(self, tm, Vector2(170 - 16 * 8, 530 - 30 * 8) + _salto("mia"), 8.0, true)
+			UI.alimana(self, tm, Vector2(170 - 16 * 8, 530 - 30 * 8) + _salto("mia"), 8.0, true)
 		_caja_info(Rect2(336, 392, 328, 144), m, true)

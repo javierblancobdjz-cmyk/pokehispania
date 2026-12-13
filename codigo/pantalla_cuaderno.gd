@@ -72,7 +72,7 @@ func _draw() -> void:
 		UI.texto(self, Vector2(324, 360), "Todavía no la has visto.", 28, UI.GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	draw_rect(Rect2(344, 100, 176, 176), Color("dcecc8"))
-	UI.sprite(self, Arte.alimana(ids), Vector2(352, 108), 5.0)
+	UI.alimana(self, Arte.alimana(ids), Vector2(352, 108), 5.0)
 	UI.texto(self, Vector2(540, 98), f["nombre"], 38)
 	UI.texto(self, Vector2(540, 146), f["nombre_comun"], 24)
 	UI.texto(self, Vector2(540, 178), f["nombre_latin"], 22, UI.GRIS)

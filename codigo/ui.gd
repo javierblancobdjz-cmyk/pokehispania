@@ -44,6 +44,13 @@ static func cursor(ci: CanvasItem, pos: Vector2, color: Color = TINTA) -> void:
 	ci.draw_colored_polygon(PackedVector2Array([pos, pos + Vector2(0, 24), pos + Vector2(18, 12)]), color)
 
 ## Dibuja una textura ampliada a píxel gordo. volteada: mirando al otro lado.
+## Dibujo de una alimaña: siempre ocupa un cuadro de 32 x 32 puntos por la escala, mida lo que mida el dibujo.
+static func alimana(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float, volteada: bool = false) -> void:
+	if tex == null:
+		return
+	var tam := Vector2(32, 32) * escala
+	ci.draw_texture_rect(tex, Rect2(pos, Vector2(-tam.x, tam.y) if volteada else tam), false)
+
 static func sprite(ci: CanvasItem, tex: Texture2D, pos: Vector2, escala: float, volteada: bool = false, tinte: Color = Color.WHITE) -> void:
 	if tex == null:
 		return

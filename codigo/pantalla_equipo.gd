@@ -43,7 +43,7 @@ func _draw() -> void:
 		var ind: Dictionary = equipo[i]
 		var f := Alimana.ficha(ind)
 		UI.panel(self, r, Color("f2e3a0") if i == sel else UI.PAPEL)
-		UI.sprite(self, Arte.alimana(ind["especie"]), r.position + Vector2(34, 8), 2.5)
+		UI.alimana(self, Arte.alimana(ind["especie"]), r.position + Vector2(34, 8), 2.5)
 		if i == sel:
 			UI.cursor(self, r.position + Vector2(12, 36))
 		UI.texto(self, r.position + Vector2(130, 8), Alimana.nombre(ind), 30)

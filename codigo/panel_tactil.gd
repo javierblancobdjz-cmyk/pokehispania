@@ -277,7 +277,7 @@ func _pinta_equipo(p, zona: Rect2) -> void:
 		if k == p.sel:
 			_caja(r.grow(-9), Color(0, 0, 0, 0), 10, 3, UI.PAPEL)
 		var esc := clampf((alto - 24) / 32.0, 1.5, 3.0)
-		UI.sprite(self, Arte.alimana(ind["especie"]), r.position + Vector2(12, (alto - 32 * esc) / 2.0), esc)
+		UI.alimana(self, Arte.alimana(ind["especie"]), r.position + Vector2(12, (alto - 32 * esc) / 2.0), esc)
 		var x := r.position.x + 20 + 32 * esc
 		var libre := r.end.x - x - 14
 		var tam := 28
