@@ -58,8 +58,8 @@ func cumplida(m: Dictionary) -> bool:
 			# Para marcarla y soltarla hay que traerla: no vale haberla tenido y ya no tenerla.
 			for sitio in ["equipo", "caja"]:
 				for ind in Partida.datos[sitio]:
-					if ind["especie"] == m.get("alimana", ""):
-						return true
+					if ind["especie"] == m.get("alimana", "") and not bool(ind.get("mia", false)):
+						return true  # las que ya eran del jugador al empezar la misión («mia») no cuentan ni se sueltan
 			return false
 		return true
 	if m["tipo"] == "vencer":
@@ -168,6 +168,12 @@ func _empezar(P, m: Dictionary) -> void:
 	_poner(m["id"], "activa")
 	if str(m.get("bandera_inicio", "")) != "":
 		Partida.poner_bandera(str(m["bandera_inicio"]))  # marca que queda puesta ya al EMPEZAR (abre una puerta para poder cumplirla)
+	if m["tipo"] == "capturar" and bool(m.get("suelta", false)):
+		# Las que el jugador ya tenía son suyas: hay que capturar otra para la misión, y la que se suelta es esa.
+		for sitio in ["equipo", "caja"]:
+			for ind in Partida.datos[sitio]:
+				if ind["especie"] == m.get("alimana", ""):
+					ind["mia"] = true
 	print("MISION activa ", m["id"])
 	if str(m.get("fundido", "")) != "" and P.mundo != null:
 		await P.mundo.fundido(str(m["fundido"]))  # «Al día siguiente»: la pantalla se va a negro antes de lo que se dice
@@ -306,6 +312,22 @@ func encargos() -> Array:
 	return r
 
 ## Páginas del diario de misiones del menú.
+## Parte una lista larga de títulos en páginas que caben en la caja de texto (tres líneas en el móvil vertical).
+func _en_paginas(cabecera: String, titulos: Array, letras: int = 80) -> Array:
+	var trozos: Array = []
+	var linea := ""
+	for t in titulos:
+		if linea != "" and linea.length() + 2 + str(t).length() > letras:
+			trozos.append(linea)
+			linea = ""
+		linea += (", " if linea != "" else "") + str(t)
+	if linea != "":
+		trozos.append(linea)
+	var pags: Array = []
+	for i in trozos.size():
+		pags.append("%s%s: %s%s" % [cabecera, "" if trozos.size() == 1 else " · %d/%d" % [i + 1, trozos.size()], trozos[i], "." if i == trozos.size() - 1 else "…"])
+	return pags
+
 func diario() -> Array:
 	var activas: Array = []
 	var hechas: Array = []
@@ -334,9 +356,9 @@ func diario() -> Array:
 			que2 = "Hecho lo difícil: vuelve a ver %s." % _a(sec_marcha[i]["la_da"])
 		pags.append("Secundaria en marcha (%d de %d): «%s». %s" % [i + 1, sec_marcha.size(), sec_marcha[i]["titulo"], que2])
 	if not sec_hechas.is_empty():
-		pags.append("Secundarias cumplidas (%d de %d): %s." % [sec_hechas.size(), secundarias().size(), ", ".join(sec_hechas)])
+		pags.append_array(_en_paginas("Secundarias cumplidas (%d de %d)" % [sec_hechas.size(), secundarias().size()], sec_hechas))
 	if not hechas.is_empty():
-		pags.append("Cumplidas (%d de %d): %s." % [hechas.size(), lista().size(), ", ".join(hechas)])
+		pags.append_array(_en_paginas("Cumplidas (%d de %d)" % [hechas.size(), lista().size()], hechas))
 	return pags
 
 ## Las líneas que las misiones cumplidas han dejado en el Cuaderno de campo («apunte:» en la ficha).

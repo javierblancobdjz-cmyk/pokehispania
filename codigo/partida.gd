@@ -233,11 +233,12 @@ func marca_de(especie: String) -> String:
 	return str(datos.get("marcas", {}).get(especie, ""))
 
 ## Suelta una alimaña de esa especie (la de menos nivel; antes las del arca que las del equipo). Devuelve si la había.
+## Suelta la de menor nivel de esa especie (primero del arca). Nunca una marcada «mia» (ya era del jugador antes de la misión).
 func soltar(especie: String) -> bool:
 	for sitio in ["caja", "equipo"]:
 		var k := -1
 		for i in datos[sitio].size():
-			if datos[sitio][i]["especie"] == especie and (k < 0 or int(datos[sitio][i]["nivel"]) < int(datos[sitio][k]["nivel"])):
+			if datos[sitio][i]["especie"] == especie and not bool(datos[sitio][i].get("mia", false)) and (k < 0 or int(datos[sitio][i]["nivel"]) < int(datos[sitio][k]["nivel"])):
 				k = i
 		if k >= 0 and (sitio == "caja" or datos["equipo"].size() > 1):
 			datos[sitio].remove_at(k)

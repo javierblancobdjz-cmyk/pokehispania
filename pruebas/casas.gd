@@ -539,7 +539,15 @@ func _correr() -> void:
 	ok(historia() == historia0 and Misiones.lista().size() == n_historia, "la historia está como antes: sus %d misiones, cada una en el mismo estado" % n_historia)
 	ok(paso_de_historia() == paso0 and paso0.begins_with("camino_cortado"), "el aviso de misión y la marca del mapa siguen señalando lo mismo de la historia (%s)" % paso_de_historia())
 	var d: Array = Misiones.diario()
-	ok(str(d.back()) == ultima0 and str(d[d.size() - 2]).begins_with("Secundarias cumplidas (5 de 5): El melón del campanero, Por San Blas, El campeón del barrio, Visita guiada, La revancha."), "diario: las secundarias en su página y la última, la de la historia, igual que antes (%s)" % str(d.back()))
+	# El diario va por páginas que caben en la caja: las secundarias cumplidas delante y, al final, las de la historia.
+	var sec_txt := ""
+	for pag in d:
+		if str(pag).begins_with("Secundarias cumplidas (5 de 5)"):
+			sec_txt += str(pag)
+	var sec_bien := true
+	for t in ["El melón del campanero", "Por San Blas", "El campeón del barrio", "Visita guiada", "La revancha"]:
+		sec_bien = sec_bien and sec_txt.contains(t)
+	ok(str(d.back()) == ultima0 and sec_bien, "diario: las secundarias en su página y la última, la de la historia, igual que antes (%s)" % str(d.back()))
 	var reg := PantallaRegion.new()
 	P.abrir(reg)
 	await cuadros(2)
