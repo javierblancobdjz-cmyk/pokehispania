@@ -129,6 +129,7 @@ guion: combate
 especie: hozon
 nivel: 14
 mote: Barrigón
+ataques: embestida
 entrada: jefe
 al_perder: parque 23,7 arriba
 texto: Entre las zarzas del arroyo, algo grande resopla. Una luz verde parpadea en su cuello. | Es Barrigón. Te reconoce. No parece que se alegre.
@@ -151,9 +152,10 @@ si_bandera: arroyo_cerrado
 si_no_bandera: vencido_matriarca_parque
 guion: combate
 especie: rayon
-nivel: 13
+nivel: 12
 mote: Rayitas
-equipo: rayon:14:Trufa | hozon:16:La Matriarca
+equipo: rayon:13:Trufa | hozon:15:La Matriarca
+ataques: embestida
 texto_entre: Rayitas da un brinco y se esconde detrás de su madre. Sale Trufa, gruñendo muy serio. | La matriarca da un bufido que se oye hasta en la muralla. Ahora va en serio.
 perras: 150
 entrada: jefe

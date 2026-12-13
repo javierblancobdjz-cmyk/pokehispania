@@ -482,6 +482,13 @@ func _reserva_de(o: Dictionary) -> Array:
 			var ind := Alimana.crear(p[0].strip_edges(), int(p[1]))
 			if p.size() >= 3 and p[2].strip_edges() != "":
 				ind["mote"] = p[2].strip_edges()
+			# «ataques:» vale para todas las del combate, no solo para la primera.
+			var propios: Array = []
+			for at in str(o.get("ataques", "")).split("|"):
+				if Datos.ataques.has(at.strip_edges()):
+					propios.append(at.strip_edges())
+			if not propios.is_empty():
+				ind["ataques"] = propios
 			r.append(ind)
 	return r
 

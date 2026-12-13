@@ -135,7 +135,7 @@ texto: Puesto de campo. | No tocar las muestras.
 | `si_bandera` / `si_no_bandera` | Solo está si se ha cumplido (o si no se ha cumplido) algo. Las banderas las ponen las misiones. |
 | `guion` | Algo especial: `tienda`, `arca`, `combate`… |
 | `especie`, `nivel`, `mote`, `perras`, `texto_gana`, `texto_despues`, `aviso_red` | Con `guion: combate`: contra qué alimaña, a qué nivel, cuántas perras da y qué se dice. |
-| `ataques` | Con `guion: combate`: los ataques que usa, separados por `|` (si no se pone, los de su ficha a ese nivel). |
+| `ataques` | Con `guion: combate`: los ataques que usan todas las del combate (también las de `equipo`), separados por `|` (si no se pone, los de su ficha a ese nivel). |
 | `al_perder` | Con `guion: combate`: dónde despierta el jugador si pierde, `mapa columna,fila dirección` (si no se pone, en casa). |
 | `texto` | Con `guion: combate`: lo que se dice antes de empezar (si ya se ganó, sale `texto_despues` y no hay combate). |
 | `equipo` | Con `guion: combate`: las alimañas que salen DETRÁS de la primera, `especie:nivel:Mote \| especie:nivel:Mote` (la primera sigue siendo `especie`/`nivel`/`mote`). Así pelea la cetrera de Cáceres. |
