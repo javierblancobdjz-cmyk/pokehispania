@@ -51,8 +51,8 @@
 			"nombre": "la Dra. Blanco",
 			"guion": "arca",
 			"texto": [
-				"Dra. Blanco: ¿Ves ese charco removido? Es un revolcadero. El jabalí se baña en barro; se cree que así se refresca y se quita los parásitos.",
-				"Anoche pasaron siete por aquí. O el mismo siete veces. Con el barro no se distingue."
+				"Dra. Blanco: ¿Ves ese charco removido? Es un revolcadero. El jabalí se baña en barro; se cree que así se refresca y se quita los parásitos. Yo lo probé un verano. No preguntes.",
+				"Anoche pasaron siete por aquí. O el mismo siete veces. Con el barro no se distingue, y eso que yo distingo muchísimo."
 			]
 		},
 		{
@@ -60,7 +60,7 @@
 			"y": 6,
 			"tipo": "cartel",
 			"texto": [
-				"Puesto de campo de la Dra. Blanco. Aquí se siguen jabalíes: huellas, hozaduras y revolcaderos. No pisar las huellas."
+				"Puesto de campo de la Dra. Blanco. Aquí se siguen jabalíes: huellas, hozaduras y revolcaderos. No pisar las huellas. Sí, va por ti."
 			]
 		},
 		{

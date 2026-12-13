@@ -4,6 +4,7 @@ extends SceneTree
 ##
 ##   godot --headless --path . -s herramientas/dibujo_png.gd -- <origen.png> <id> suave      (ilustración: se reduce con suavizado a 128 px)
 ##   godot --headless --path . -s herramientas/dibujo_png.gd -- <origen.png> <id> pixel 8    (pixel art ampliado ×8: se devuelve a su punto exacto)
+##   godot --headless --path . -s herramientas/dibujo_png.gd -- <origen.png> <id> pixelar 48 (ilustración pasada a pixel art de ese lado: borde duro y pocos colores)
 ##
 ## El dibujo tiene que ser transparente por fuera y mirar a la izquierda. Después: godot --headless --path . --import
 
@@ -33,6 +34,34 @@ func _init() -> void:
 	if a[2] == "pixel":
 		lado = int(ceil(float(max(r.size.x, r.size.y)) / 0.94))
 		lado += lado % 2
+	elif a[2] == "pixelar":
+		var n := int(a[3]) if a.size() > 3 else 48
+		var fp: float = float(n) * 0.94 / float(max(r.size.x, r.size.y))
+		rec.resize(max(1, int(round(r.size.x * fp))), max(1, int(round(r.size.y * fp))), Image.INTERPOLATE_LANCZOS)
+		var tinta := Color("14201b")
+		for y in rec.get_height():
+			for x in rec.get_width():
+				var c := rec.get_pixel(x, y)
+				if c.a < 0.5:
+					rec.set_pixel(x, y, Color(0, 0, 0, 0))
+					continue
+				# pocos colores: cada canal a 10 escalones
+				rec.set_pixel(x, y, Color(roundf(c.r * 9.0) / 9.0, roundf(c.g * 9.0) / 9.0, roundf(c.b * 9.0) / 9.0, 1.0))
+		# contorno limpio con la tinta del juego: todo punto del borde, y lo ya muy oscuro
+		var copia: Image = rec.duplicate()
+		for y in rec.get_height():
+			for x in rec.get_width():
+				var c: Color = copia.get_pixel(x, y)
+				if c.a < 0.5:
+					continue
+				var borde: bool = x == 0 or y == 0 or x == rec.get_width() - 1 or y == rec.get_height() - 1
+				if not borde:
+					for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+						if copia.get_pixel(x + d.x, y + d.y).a < 0.5:
+							borde = true
+				if borde or c.get_luminance() < 0.17:
+					rec.set_pixel(x, y, tinta)
+		lado = n + n % 2
 	else:
 		lado = 128
 		var f: float = 120.0 / float(max(r.size.x, r.size.y))
