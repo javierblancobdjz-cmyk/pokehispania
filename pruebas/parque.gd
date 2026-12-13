@@ -433,10 +433,10 @@ func _correr() -> void:
 	marca = vistos.size()
 	await hablar_desde("parque", 12, 13, "arriba")
 	var c19 = el_combate()
-	var bien19: bool = c19 != null and not c19.captura_fija and c19.rival["especie"] == "rayon" and c19.rival["nivel"] == 13 and Alimana.nombre(c19.rival) == "Rayitas" and c19.reserva.size() == 2
+	var bien19: bool = c19 != null and not c19.captura_fija and c19.rival["especie"] == "rayon" and c19.rival["nivel"] == 12 and c19.rival["ataques"] == ["embestida"] and Alimana.nombre(c19.rival) == "Rayitas" and c19.reserva.size() == 2
 	if bien19:
-		bien19 = c19.reserva[0]["especie"] == "rayon" and c19.reserva[0]["nivel"] == 14 and Alimana.nombre(c19.reserva[0]) == "Trufa" and c19.reserva[1]["especie"] == "hozon" and c19.reserva[1]["nivel"] == 16 and Alimana.nombre(c19.reserva[1]) == "La Matriarca"
-	ok(bien19, "la piara: Rayitas (Rayón 13), Trufa (Rayón 14) y La Matriarca (Hozón 16)")
+		bien19 = c19.reserva[0]["especie"] == "rayon" and c19.reserva[0]["nivel"] == 13 and Alimana.nombre(c19.reserva[0]) == "Trufa" and c19.reserva[1]["especie"] == "hozon" and c19.reserva[1]["nivel"] == 15 and c19.reserva[1]["ataques"] == ["embestida"] and Alimana.nombre(c19.reserva[1]) == "La Matriarca"
+	ok(bien19, "la piara: Rayitas (Rayón 12), Trufa (Rayón 13) y La Matriarca (Hozón 15), solo con Embestida")
 	ok(dicho("¡La matriarca y su piara no piensan moverse del parque!", marca), "con su texto de antes")
 	var rm: String = await combatir()
 	ok(rm == "victoria" and Partida.bandera("vencido_matriarca_parque") and Partida.cuantos("perras") == perras + 150, "ganar a los tres da 150 perras (%s)" % rm)
