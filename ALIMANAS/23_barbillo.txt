@@ -1,6 +1,6 @@
 # Barbillo · Barbo comizo
 # Dibujo: dibujos/barbillo.png (se pinta en arte/alimanas/barbillo.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: vegas_pesca (niveles 3 a 6); dehesa_charca (niveles 8 a 11); tajo_pesca (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: barbillo
@@ -13,11 +13,11 @@ tipo: agua
 # rareza: comun, muy_rara, rara
 rareza: comun
 # etapa: adulto, cría, joven
-etapa: adulto
+etapa: joven
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
-evoluciona_a: 
+evoluciona_a: barbazon
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 0
+nivel_evolucion: 12
 
 vida: 54
 ataque: 50

@@ -1,0 +1,41 @@
+// Mapa «cueva_san_pedro». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+
+nombre: Cueva de San Pedro
+rotulo: CUEVA DE SAN PEDRO
+interior: si
+oscuro: si
+region: sierra_san_pedro
+al_perder: alburquerque 4,4 arriba
+hierba z: cueva_san_pedro
+
+MAPA
+   0         1         2 
+   0123456789012345678901
+00 qqqqqqqqqqqqqqqqqqqqqq
+01 qqwwwwwqqqqqqwwwwwqqqq
+02 qqwqqqwqqwwqqwqqqwwqqq
+03 qqwqwwwqwwwqqwqwqqwwqq
+04 qqwqwqqqwqwqqwqwwqqwqq
+05 qqwqwwwwwqwwwwqqwwqwqq
+06 qqwqqqqqqqqqqqwqqwwwqq
+07 qqwwwzzzzwwwwqwwqqqwqq
+08 qqqqwzzzzwqqwqqwqwwwqq
+09 qqwwwqqqqwwqwwwwqwqqqq
+10 qqwqwwwwwwqqwqqwqwwwqq
+11 qqwqqqqqqqqwwwqwqqqwqq
+12 qlwwwwwqqqqqqqqwwwwwlq
+13 qqqqqqqqqqqqqqqqqqqqqq
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+1,12 -> sierra_san_pedro 3,11 arriba
+20,12 -> sierra_san_pedro 32,26 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+COSA 12,11
+tipo: objeto
+objeto: caldo

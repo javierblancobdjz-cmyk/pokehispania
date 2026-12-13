@@ -1,0 +1,130 @@
+{
+	"nombre": "Alburquerque",
+	"rotulo": "ALBURQUERQUE",
+	"interior": false,
+	"region": "alburquerque",
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEE,EEE",
+		"EKAAAAAQE.....TTTT....,..E",
+		"Em,,,,,mE.f...TTTT....,..E",
+		"Em,,,,,mE.....W##W..,,,..E",
+		"Em,,,,,mE.........,,,....E",
+		"EKAA,AAKE..TTTT...,......E",
+		"E...,......TTTT...,..b...E",
+		"E.b.,,,,,..W##W...,......E",
+		"E.......,.........,..TTT.E",
+		"ETTTT...,,,,,,,,,,,..TTT.E",
+		"ETTTT......,.........#W#.E",
+		"EW##W..f...,....b........E",
+		"E......,,,,,..........f..E",
+		"E.b....,.................E",
+		"E......,,,,,,............E",
+		"EEEEEEEEEEEE,EEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 12,
+			"y": 15,
+			"a": "dehesa_norte",
+			"ax": 5,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 22,
+			"y": 0,
+			"a": "sierra_san_pedro",
+			"ax": 3,
+			"ay": 28,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 13,
+			"y": 14,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Badajoz",
+			"texto": [
+				"Al sur, la dehesa y Badajoz."
+			]
+		},
+		{
+			"x": 23,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Sierra de San Pedro",
+			"texto": [
+				"Al norte, la Sierra de San Pedro. Más allá, Alcántara."
+			]
+		},
+		{
+			"x": 5,
+			"y": 6,
+			"rotulo": "Castillo de Luna",
+			"tipo": "cartel",
+			"texto": [
+				"Castillo de Luna, siglo XV. Desde la torre se ve Portugal."
+			]
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vigilante",
+			"id": "guardesa_castillo",
+			"nombre": "la guardesa del castillo",
+			"guion": "curar",
+			"texto": [
+				"Guardesa: En el patio del castillo se descansa. Sentaos un rato a la sombra."
+			]
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_castillo",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "parque_limpio",
+			"guion": "arca",
+			"texto": [
+				"Dra. Blanco: Hay furtivos en la sierra, vestidos de guardas. Ve con ojo. El arca la tengo aquí."
+			]
+		},
+		{
+			"x": 9,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "tendera_alburquerque",
+			"nombre": "la tendera del puesto",
+			"guion": "tienda",
+			"puesto": "alburquerque"
+		},
+		{
+			"x": 15,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_alburquerque",
+			"nombre": "el abuelo de la cuesta",
+			"texto": [
+				"Abuelo: Aquí todas las calles suben al castillo. Y luego hay que bajarlas."
+			]
+		},
+		{
+			"x": 20,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_alburquerque",
+			"nombre": "el niño de la plaza",
+			"texto": [
+				"Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada."
+			]
+		}
+	]
+}

@@ -455,6 +455,54 @@
 		}
 	],
 	"personas": {
+		"guardesa_castillo": {
+			"nombre": "la guardesa del castillo",
+			"mapa": "alburquerque",
+			"x": 3,
+			"y": 2
+		},
+		"dra_blanco_castillo": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "alburquerque",
+			"x": 5,
+			"y": 2
+		},
+		"tendera_alburquerque": {
+			"nombre": "la tendera del puesto",
+			"mapa": "alburquerque",
+			"x": 9,
+			"y": 8
+		},
+		"abuelo_alburquerque": {
+			"nombre": "el abuelo de la cuesta",
+			"mapa": "alburquerque",
+			"x": 15,
+			"y": 8
+		},
+		"nino_alburquerque": {
+			"nombre": "el niño de la plaza",
+			"mapa": "alburquerque",
+			"x": 20,
+			"y": 12
+		},
+		"barquero_alcantara": {
+			"nombre": "el barquero de Alcántara",
+			"mapa": "alcantara",
+			"x": 14,
+			"y": 5
+		},
+		"hospedera_alcantara": {
+			"nombre": "la hospedera de Alcántara",
+			"mapa": "alcantara",
+			"x": 16,
+			"y": 12
+		},
+		"turista_alcantara": {
+			"nombre": "el turista del puente",
+			"mapa": "alcantara",
+			"x": 8,
+			"y": 11
+		},
 		"vecino_salida": {
 			"nombre": "el vecino del camino",
 			"mapa": "badajoz",
@@ -556,6 +604,30 @@
 			"mapa": "claro",
 			"x": 7,
 			"y": 3
+		},
+		"vaquero_paso": {
+			"nombre": "el vaquero del paso canadiense",
+			"mapa": "dehesa_norte",
+			"x": 26,
+			"y": 18
+		},
+		"pastora_dehesa": {
+			"nombre": "la pastora de la dehesa",
+			"mapa": "dehesa_norte",
+			"x": 8,
+			"y": 5
+		},
+		"pescador_charca": {
+			"nombre": "el pescador de la charca",
+			"mapa": "dehesa_norte",
+			"x": 20,
+			"y": 13
+		},
+		"cortijera": {
+			"nombre": "la cortijera",
+			"mapa": "dehesa_norte",
+			"x": 6,
+			"y": 15
 		},
 		"botanica": {
 			"nombre": "la botánica",
@@ -676,6 +748,36 @@
 			"mapa": "siberia",
 			"x": 11,
 			"y": 21
+		},
+		"corchero": {
+			"nombre": "el corchero",
+			"mapa": "sierra_san_pedro",
+			"x": 26,
+			"y": 20
+		},
+		"furtivo_granito": {
+			"nombre": "el furtivo del campo de granito",
+			"mapa": "sierra_san_pedro",
+			"x": 16,
+			"y": 15
+		},
+		"furtivo_paso": {
+			"nombre": "el furtivo del paso",
+			"mapa": "sierra_san_pedro",
+			"x": 8,
+			"y": 13
+		},
+		"furtivo_charca": {
+			"nombre": "el furtivo de la charca",
+			"mapa": "sierra_san_pedro",
+			"x": 12,
+			"y": 9
+		},
+		"pastor_sierra": {
+			"nombre": "el pastor de la sierra",
+			"mapa": "sierra_san_pedro",
+			"x": 31,
+			"y": 5
 		},
 		"tia_paca": {
 			"nombre": "la tía Paca",

@@ -1,0 +1,17 @@
+// Cancela de campo cerrada
+................
+................
+................
+..kkkk....kkkk..
+..ktbk....ktbk..
+kkktbkkkkkktbkkk
+TTTtbTTTTTTtbTTT
+tttbbttttttbbttt
+kkktbkkkkkktbkkk
+..ktbk....ktbk..
+kkktbkkkkkktbkkk
+TTTtbTTTTTTtbTTT
+tttbbttttttbbttt
+kkktbkkkkkktbkkk
+..ktbk....ktbk..
+..kkkk....kkkk..

@@ -11,12 +11,12 @@ hierba r: badajoz_rio
 MAPA
    0         1         2         
    012345678901234567890123456789
-00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
-01 ~~~rr.....KAAAAAAAAQ.........E
-02 ~~~rr.....m,,,,,,,,m...f.....E
-03 ~~~r.....bKAAK,,KAAKb........E
-04 ~~~rr.........,,.........f...E
-05 ~~~rr..f......,,.............E
+00 EEEEEEEEEEEEEEEEEEEEEEEE,EEEEE
+01 ~~~rr.....KAAAAAAAAQ....,....E
+02 ~~~rr.....m,,,,,,,,m...f,....E
+03 ~~~r.....bKAAK,,KAAKb...,....E
+04 ~~~rr.........,,........,f...E
+05 ~~~rr..f......,,,,,,,,,,,....E
 06 ~~~r...TTTT...,,....TTTTTT...E
 07 ~~~rr..TTTT...,,....TTTTTT...E
 08 ~~~rr.bWP#Wb..,,...bW#P#WWb..E
@@ -41,6 +41,7 @@ SALIDAS
 22,8 -> laboratorio 5,7 arriba
 29,10 -> vegas 1,7 derecha
 13,15 -> tienda 4,6 arriba
+24,0 -> dehesa_norte 21,30 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -119,3 +120,16 @@ tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Las Vegas
 texto: Al este, las Vegas del Guadiana.
+
+// ---- salida del norte: a la dehesa y Alburquerque. La cancela se abre al ganar a la cetrera de Cáceres (muralla_ganada).
+COSA 24,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: muralla_ganada
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 23,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Alburquerque
+texto: Al norte, la dehesa y Alburquerque.

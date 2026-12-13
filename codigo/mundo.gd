@@ -26,6 +26,11 @@ var _aviso_t := 0.0
 var sin_encuentros := 0
 var _en_salida := {}       ## casillas de salida del mapa actual: Vector2i -> true
 var _flechas: Array = []   ## la flecha de la misión en sus ocho direcciones (0 = derecha, y sigue como el reloj)
+var _tropezado = null      ## cosa contra la que ya se ha chocado (para no repetir su texto mientras se aprieta la flecha)
+var _alerta = null         ## entrenador que acaba de ver al jugador: lleva un «!» encima
+var _anda_cosa = null      ## cosa que anda de una casilla a otra (un entrenador que se acerca o se aparta)
+var _anda_pos := Vector2.ZERO
+var _tex_oscuro: Texture2D = null
 
 func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	mapa_id = id
@@ -36,6 +41,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	_en_salida.clear()
 	for s in mapa.get("salidas", []):
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
+	_recolocar_cosas()
 	jx = x
 	jy = y
 	if d != "":
@@ -67,6 +73,8 @@ func casilla(x: int, y: int) -> Dictionary:
 	return Datos.casillas.get(l, {})
 
 func objeto_visible(o: Dictionary) -> bool:
+	if o.has("tipo") and not _sigue_ahi(o):
+		return false
 	if o.has("si_bandera") and not Partida.bandera(o["si_bandera"]):
 		return false
 	if o.has("si_no_bandera") and Partida.bandera(o["si_no_bandera"]):
@@ -86,7 +94,8 @@ func transitable(x: int, y: int) -> bool:
 		return false
 	if Nube.creador:
 		return true  # perfil de creador: atraviesa cadenas, vallas, ovejas y personas
-	return objeto_en(x, y) == null
+	var o = objeto_en(x, y)
+	return o == null or str(o.get("oculto", "")) == "si"  # un objeto escondido no estorba
 
 func activo() -> bool:
 	return visible and not bloqueado and not moviendo and principal.pila.is_empty()
@@ -120,10 +129,15 @@ func mover(d: String) -> bool:
 	dir = d
 	var v: Vector2i = VEC[d]
 	queue_redraw()
-	if not transitable(jx + v.x, jy + v.y):
+	var salto := 1
+	if d == "abajo" and casilla(jx, jy + 1).get("bancal", false) and transitable(jx, jy + 2):
+		salto = 2  # bancal: se baja de un salto a la casilla de debajo; desde abajo y de lado es un muro
+	elif not transitable(jx + v.x, jy + v.y):
+		_tropezar(jx + v.x, jy + v.y)
 		return false
-	jx += v.x
-	jy += v.y
+	jx += v.x * salto
+	jy += v.y * salto
+	_tropezado = null
 	moviendo = true
 	return true
 
@@ -145,8 +159,11 @@ func _al_llegar() -> void:
 			Partida.guardar_solo()
 			await _al_entrar()
 			await _misiones_al_pisar()
+			await _vigilancia()
 			return
 	if await _misiones_al_pisar():
+		return
+	if await _pisar_escondido() or await _vigilancia():
 		return
 	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
@@ -290,6 +307,8 @@ func _guion(o: Dictionary) -> void:
 	var P = principal
 	if await Misiones.al_hablar(P, o):
 		return
+	if await _guion_de_ruta(o):
+		return
 	match str(o.get("guion", "")):
 		"curar":
 			await P.decir(o.get("texto", ["Descansáis un rato."]))
@@ -303,7 +322,7 @@ func _guion(o: Dictionary) -> void:
 		"ayudante":
 			await _guion_ayudante()
 		"tienda":
-			await _guion_tienda()
+			await _guion_tienda(str(o.get("puesto", "")))
 		"arca":
 			await P.decir(o.get("texto", ["..."]))
 			await _arca()
@@ -418,10 +437,12 @@ func _arca() -> void:
 			await P.decir("%s se queda en el arca y %s vuelve contigo." % [Alimana.nombre(caja[k]), Alimana.nombre(elegida)])
 
 ## Tienda: artículos, precios y lo que dice quien vende están en datos/tienda.json.
-func _guion_tienda() -> void:
+func _guion_tienda(puesto: String = "") -> void:
 	var P = principal
 	var t: Dictionary = Datos.tienda
 	var txt: Dictionary = t.get("textos", {})
+	if puesto != "" and t.has("textos_" + puesto):
+		txt = t["textos_" + puesto]  # otro puesto, otra tendera (Alburquerque)
 	var moneda := str(t.get("moneda", "perras"))
 	var arts: Array = t.get("articulos", [])
 	await P.decir(str(txt.get("entrar", "¿Qué va a ser?")))
@@ -513,7 +534,7 @@ func _guion_combate(o: Dictionary) -> void:
 		return
 	var rival := rival_de(o)
 	var captura: bool = str(o.get("captura", "")) == "si"
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", "")), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura})
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura})
 	if captura:
 		# Combate para capturar, marcar y soltar: debilitarla no vale.
 		if res == "victoria":
@@ -533,7 +554,274 @@ func _guion_combate(o: Dictionary) -> void:
 		texto.append("Recibes %d perras." % premio)
 	if not texto.is_empty():
 		await P.decir(texto)
+	await _apartar(o)
 	Partida.guardar_solo()
+
+# ---------------------------------------------------------------- mecánicas de ruta (MAPAS/LEEME.md, «Mapas con barreras»)
+
+## Dónde se despierta quien pierde en este mapa («al_perder:» en la cabecera): solo vale si ya se ha estado en ese sitio
+## (si no, perder a propósito serviría para saltarse el camino); "" = en casa.
+func al_perder_del_mapa() -> String:
+	var sitio := str(mapa.get("al_perder", ""))
+	var v = Partida.datos.get("visitados", {})
+	if sitio == "" or typeof(v) != TYPE_DICTIONARY or not v.has(sitio.split(" ")[0]):
+		return ""
+	return sitio
+
+## Cosas que se quitan solas: lo recogido, el objeto del suelo ya cogido, el paso oculto ya abierto y la prueba
+## cumplida que no tiene dónde apartarse (una cancela).
+func _sigue_ahi(o: Dictionary) -> bool:
+	match str(o["tipo"]):
+		"recoger", "objeto":
+			return not Partida.bandera(str(o.get("bandera", "")))
+		"paso_oculto":
+			return not _cumple(o)
+		"prueba":
+			return o.has("se_aparta") or not Partida.bandera(str(o.get("bandera", "")))
+	return true
+
+## Cuántas cosas de misión de esa clase se llevan recogidas (ovejas, panas, huellas).
+func cuenta(clase: String) -> int:
+	return int(Partida.datos["banderas"].get("cuenta_" + clase, 0))
+
+## «pide: oveja x3» (cosas de misión recogidas) o «pide: bandera». Devuelve [clase, cuántas] o ["", 0] si pide una bandera.
+func _pide(o: Dictionary) -> Array:
+	var p := str(o.get("pide", "")).strip_edges().split(" x")
+	if p.size() == 2 and p[1].is_valid_int():
+		return [p[0].strip_edges(), int(p[1])]
+	return ["", 0]
+
+func _cumple(o: Dictionary) -> bool:
+	var p := _pide(o)
+	if p[0] != "":
+		return cuenta(p[0]) >= int(p[1])
+	return str(o.get("pide", "")) == "" or Partida.bandera(str(o["pide"]))
+
+## ¿Se ha apartado ya? El entrenador, al perder; la prueba, al cumplirla.
+func _apartado(o: Dictionary) -> bool:
+	if str(o.get("tipo", "")) == "prueba":
+		return Partida.bandera(str(o.get("bandera", "")))
+	return Partida.bandera("vencido_" + str(o.get("id", "")))
+
+func _casilla_de(texto: String) -> Vector2i:
+	var p := texto.split(",")
+	return Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i(-1, -1)
+
+## Al cargar el mapa, cada cosa en su sitio: en su puesto o, si ya se apartó, en su casilla de «se_aparta».
+func _recolocar_cosas() -> void:
+	_tropezado = null
+	_alerta = null
+	_anda_cosa = null
+	for o in mapa.get("objetos", []):
+		if o.has("_x0"):
+			o["x"] = o["_x0"]
+			o["y"] = o["_y0"]
+		if o.has("se_aparta") and _apartado(o):
+			var c := _casilla_de(str(o["se_aparta"]))
+			if c.x >= 0:
+				_mover_cosa(o, c)
+
+func _mover_cosa(o: Dictionary, c: Vector2i) -> void:
+	if not o.has("_x0"):
+		o["_x0"] = o["x"]
+		o["_y0"] = o["y"]
+	o["x"] = c.x
+	o["y"] = c.y
+
+## Una cosa anda, casilla a casilla, hasta c (si no hay camino, aparece allí).
+func _andar_cosa(o: Dictionary, c: Vector2i) -> void:
+	var ini := Vector2i(int(o["x"]), int(o["y"]))
+	var previo := {ini: ini}
+	var cola: Array = [ini]
+	while not cola.is_empty() and not previo.has(c):
+		var p: Vector2i = cola.pop_front()
+		for d in VEC:
+			var q: Vector2i = p + VEC[d]
+			if not previo.has(q) and (q == c or transitable(q.x, q.y)) and not casilla(q.x, q.y).get("solido", false):
+				previo[q] = p
+				cola.append(q)
+	var camino: Array = []
+	if previo.has(c):
+		var k := c
+		while k != ini:
+			camino.push_front(k)
+			k = previo[k]
+	var dur: float = 0.16 * principal.ritmo()
+	for q in camino:
+		var desde := Vector2(int(o["x"]), int(o["y"])) * T
+		_mover_cosa(o, q)
+		_anda_cosa = o
+		var t := 0.0
+		while t < dur:
+			_anda_pos = desde.lerp(Vector2(q) * T, t / dur)
+			queue_redraw()
+			await get_tree().process_frame
+			t += get_process_delta_time()
+	_anda_cosa = null
+	_mover_cosa(o, c)
+	queue_redraw()
+
+## Tras perder el combate o cumplirse la prueba, quien tapaba el paso se va a su casilla de «se_aparta».
+func _apartar(o: Dictionary) -> void:
+	if not o.has("se_aparta") or not _apartado(o):
+		return
+	var c := _casilla_de(str(o["se_aparta"]))
+	if c.x < 0 or c == Vector2i(int(o["x"]), int(o["y"])):
+		return
+	if c == Vector2i(jx, jy):
+		_mover_cosa(o, c)  # no debería pasar (el comprobador de mapas no deja poner «se_aparta» pegado al puesto)
+		return
+	await _andar_cosa(o, c)
+
+## Chocar con algo que tapa el paso o que se recoge vale como mirarlo (en el móvil se anda con la flecha apretada).
+func _tropezar(x: int, y: int) -> void:
+	var o = objeto_en(x, y)
+	if o == null or is_same(o, _tropezado) or bloqueado or (principal != null and not principal.pila.is_empty()):
+		return
+	if str(o.get("bloquea", "")) != "si" and not str(o.get("tipo", "")) in ["recoger", "objeto", "prueba"]:
+		return
+	_tropezado = o
+	interactuar()
+
+## El primer entrenador con «vista» que tiene al jugador delante, en línea recta y sin nada en medio (null si ninguno).
+func quien_me_ve() -> Variant:
+	for o in mapa.get("objetos", []):
+		var n := int(o.get("vista", 0))
+		if n <= 0 or str(o.get("guion", "")) != "combate" or not objeto_visible(o) or Partida.bandera("vencido_" + str(o.get("id", ""))):
+			continue
+		var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
+		for k in range(1, n + 1):
+			var c := Vector2i(int(o["x"]), int(o["y"])) + v * k
+			if c == Vector2i(jx, jy):
+				return o
+			if not transitable(c.x, c.y):
+				break
+	return null
+
+## Si un entrenador ve al jugador: «!», se acerca hasta ponerse a su lado y hay combate. Luego vuelve a su puesto.
+func _vigilancia() -> bool:
+	var o = quien_me_ve()
+	if o == null or Partida.primera_en_pie() < 0:
+		return false
+	if Nube.creador and bool(Partida.datos.get("sin_retos", true)):
+		return false  # perfil de creador: los entrenadores no le llaman
+	var antes := bloqueado
+	bloqueado = true
+	var puesto := Vector2i(int(o["x"]), int(o["y"]))
+	var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
+	_alerta = o
+	queue_redraw()
+	print("VISTA ", o.get("id", ""))
+	await principal.pausa(0.8)
+	_alerta = null
+	if Vector2i(jx, jy) - v != puesto:
+		await _andar_cosa(o, Vector2i(jx, jy) - v)
+	for d in VEC:
+		if VEC[d] == -v:
+			dir = d
+	queue_redraw()
+	var aqui := mapa_id
+	await _guion_combate(o)
+	if mapa_id == aqui and Vector2i(jx, jy) != puesto and Partida.bandera("vencido_" + str(o.get("id", ""))):
+		await _andar_cosa(o, puesto)
+	o["x"] = puesto.x
+	o["y"] = puesto.y
+	bloqueado = antes
+	queue_redraw()
+	return true
+
+## Un objeto escondido también se encuentra al pisar su casilla.
+func _pisar_escondido() -> bool:
+	for o in mapa.get("objetos", []):
+		if o["x"] == jx and o["y"] == jy and str(o.get("tipo", "")) == "objeto" and objeto_visible(o):
+			var antes := bloqueado
+			bloqueado = true
+			await _guion_de_ruta(o)
+			bloqueado = antes
+			queue_redraw()
+			return true
+	return false
+
+## Cosas de ruta: lo que se recoge para una prueba, los objetos del suelo, las pruebas que tapan el paso y el paso oculto.
+## Devuelve si la cosa era de estas.
+func _guion_de_ruta(o: Dictionary) -> bool:
+	var P = principal
+	match str(o.get("tipo", "")):
+		"recoger":
+			var clase := str(o.get("objeto_mision", ""))
+			var abiertos_antes: Array = []
+			for q in mapa.get("objetos", []):
+				if str(q.get("tipo", "")) == "paso_oculto" and _cumple(q):
+					abiertos_antes.append(q)
+			Partida.poner_bandera(str(o.get("bandera", "")))
+			Partida.datos["banderas"]["cuenta_" + clase] = cuenta(clase) + 1
+			print("RECOGIDO ", clase, " ", cuenta(clase))
+			queue_redraw()
+			await P.decir(o.get("texto", ["Lo recoges."]))
+			for q in mapa.get("objetos", []):
+				if str(q.get("tipo", "")) == "paso_oculto" and _cumple(q) and not abiertos_antes.has(q):
+					await P.decir(q.get("texto_abre", ["Se ha abierto un paso."]))
+			Partida.guardar_solo()
+			return true
+		"objeto":
+			var id := str(o.get("objeto", ""))
+			var n: int = max(1, int(o.get("cantidad", 1)))
+			Partida.poner_bandera(str(o.get("bandera", "")))
+			Partida.sumar(id, n)
+			print("OBJETO ", id, " ", n)
+			queue_redraw()
+			var texto: Array = (o.get("texto", []) as Array).duplicate()
+			texto.append("Encuentras %s." % Misiones._texto_recompensa({"recompensa": [{"objeto": id, "cuantos": n}]}))
+			await P.decir(texto)
+			Partida.guardar_solo()
+			return true
+		"paso_oculto":
+			await P.decir(o.get("texto", ["Por aquí no se pasa."]))
+			return true
+		"prueba":
+			if Partida.bandera(str(o.get("bandera", ""))):
+				await P.decir(o.get("texto_despues", ["..."]))
+				return true
+			if not _cumple(o):
+				var falta: Array = (o.get("texto", ["Todavía no."]) as Array).duplicate()
+				var p := _pide(o)
+				if p[0] != "":
+					falta.append("Llevas %d de %d." % [cuenta(p[0]), int(p[1])])
+				await P.decir(falta)
+				return true
+			Partida.poner_bandera(str(o.get("bandera", "")))
+			print("PRUEBA cumplida ", o.get("id", ""))
+			var dicho: Array = (o.get("texto_cumple", ["Puedes pasar."]) as Array).duplicate()
+			var premio := str(o.get("premio", "")).split(":")
+			if premio.size() == 2 and premio[1].strip_edges().is_valid_int():
+				Partida.sumar(premio[0].strip_edges(), int(premio[1]))
+				dicho.append("Recibes %s." % Misiones._texto_recompensa({"recompensa": [{"objeto": premio[0].strip_edges(), "cuantos": int(premio[1])}]}))
+			await P.decir(dicho)
+			await _apartar(o)
+			queue_redraw()
+			Partida.guardar_solo()
+			return true
+	return false
+
+## Cueva oscura («oscuro: si» en el mapa): solo se ve un círculo alrededor del jugador.
+func _pintar_oscuridad(pj: Vector2) -> void:
+	if _tex_oscuro == null:
+		var n := 96
+		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+		for y in n:
+			for x in n:
+				var d := Vector2(x + 0.5 - n / 2.0, y + 0.5 - n / 2.0).length() / (n / 2.0)
+				img.set_pixel(x, y, Color(0.02, 0.03, 0.05, clampf((d - 0.5) / 0.45, 0.0, 1.0) * 0.96))
+		_tex_oscuro = ImageTexture.create_from_image(img)
+	var negro := Color(0.02, 0.03, 0.05, 0.96)
+	var radio := T * 3.4
+	var c := pj + Vector2(T, T) / 2.0
+	var r := Rect2(c - Vector2(radio, radio), Vector2(radio, radio) * 2.0)
+	draw_texture_rect(_tex_oscuro, r, false)
+	draw_rect(Rect2(-T, -T, pantalla.x + 2 * T, r.position.y + T), negro)
+	draw_rect(Rect2(-T, r.end.y, pantalla.x + 2 * T, pantalla.y - r.end.y + T), negro)
+	draw_rect(Rect2(-T, r.position.y, r.position.x + T, r.size.y), negro)
+	draw_rect(Rect2(r.end.x, r.position.y, pantalla.x - r.end.x + T, r.size.y), negro)
 
 # ---------------------------------------------------------------- pintar
 
@@ -776,7 +1064,7 @@ func _perfilar(l: String, x: int, y: int, p: Vector2) -> void:
 
 func _es_hierba(x: int, y: int) -> bool:
 	var l := letra(x, y)
-	return l != "" and ".fjrbEviyGntu".contains(l)
+	return l != "" and ".fjrbEviyGntuYZ".contains(l)
 
 func _draw() -> void:
 	if not bool(mapa.get("interior", false)):
@@ -805,10 +1093,12 @@ func _draw() -> void:
 		_pintar_salidas_interior(cam)
 	for o in mapa.get("objetos", []):
 		var tipo := str(o.get("tipo", ""))
-		if tipo == "invisible" or not objeto_visible(o):
+		if tipo == "invisible" or not objeto_visible(o) or str(o.get("oculto", "")) == "si":
 			continue
 		var p := Vector2(o["x"], o["y"]) * T - cam
-		var ruta := str(o.get("sprite", "casillas/cartel" if tipo == "cartel" else ""))
+		if is_same(o, _anda_cosa):
+			p = _anda_pos - cam  # va de una casilla a otra
+		var ruta := str(o.get("sprite", "casillas/cartel" if tipo == "cartel" else ("casillas/bolsa" if tipo == "objeto" else "")))
 		var tex := Arte.textura(ruta)
 		if tex != null:
 			draw_texture_rect(tex, Rect2(p, Vector2(T, T)), false)
@@ -853,6 +1143,15 @@ func _draw() -> void:
 			draw_texture_rect_region(th, Rect2(pj + Vector2(0, T * 0.62), Vector2(T, T * 0.38)), Rect2(0, tw.y * 0.62, tw.x, tw.y * 0.38))
 	if not mapa.get("interior", false) and Datos.es_de_noche():
 		draw_rect(Rect2(Vector2.ZERO, pantalla), Color(0.04, 0.07, 0.28, 0.42))
+	if bool(mapa.get("oscuro", false)):
+		_pintar_oscuridad(pj)
+	if _alerta != null:
+		# «!» rojo: este entrenador acaba de ver al jugador (encima de las copas de los árboles, para que se vea siempre).
+		var ca := Vector2(_alerta["x"], _alerta["y"]) * T - cam + Vector2(T / 2.0, -T * 0.3)
+		draw_rect(Rect2(ca - Vector2(T * 0.24, T * 0.34), Vector2(T * 0.48, T * 0.68)), UI.TINTA)
+		draw_rect(Rect2(ca - Vector2(T * 0.18, T * 0.28), Vector2(T * 0.36, T * 0.56)), UI.PAPEL)
+		draw_rect(Rect2(ca + Vector2(-T * 0.05, -T * 0.21), Vector2(T * 0.1, T * 0.26)), UI.ROJO)
+		draw_rect(Rect2(ca + Vector2(-T * 0.05, T * 0.11), Vector2(T * 0.1, T * 0.1)), UI.ROJO)
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible

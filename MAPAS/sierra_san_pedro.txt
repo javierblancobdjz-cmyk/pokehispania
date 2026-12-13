@@ -1,0 +1,283 @@
+// Mapa «sierra_san_pedro». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+
+nombre: Sierra de San Pedro
+rotulo: SIERRA DE SAN PEDRO
+interior: no
+region: sierra_san_pedro
+al_perder: alburquerque 4,4 arriba
+hierba j: sierra_san_pedro
+
+MAPA
+   0         1         2         3     
+   012345678901234567890123456789012345
+00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,YYY
+01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,YY
+02 YYY.....jjjj.....YYYYYYYZ.....Z..,YY
+03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,YY
+04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
+05 YY......YYYYYY...YYYY....ZZ.ZZY.YYYY
+06 YYYYY...YYYYYY...........jjjjj..YYYY
+07 YYYYY...YYYYYYYYYYYYYY...jjjjj....YY
+08 Y.......YYYYYYYYYYYYYY...jjjjjYYYYYY
+09 Y..jjjjjYYY..........Y...jjjjjYYYYYY
+10 Y..jjjjjYYY..~~~~~...Y.......YYYYYYY
+11 Y..jjjjj.....~~~~~.......f...YYYYYYY
+12 Y..o.YYY.YY..~~~~~...Y.......YYYYYYY
+13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
+14 YZZZZZZZ.......jjjjjj.......ZZZZ...Y
+15 YZ.....Z.......jjjjjj.......Z..Z...Y
+16 YZ.f...Z..YYY..jjjjjj..YYY..Z......Y
+17 YZ.....ZZ.YYY..........YYY..ZZZZ...Y
+18 YZZ...........ZZZZZZZZ.............Y
+19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj..YYYYYYYY
+20 YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY
+21 Y.........jjjjZZZ..ZZZjjjj.ZYY.....Y
+22 YZjjjZ.............f........YY.jjj.Y
+23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.jjj.Y
+24 YZjjjZYYYYYYYYY.............YY.jjj.Y
+25 YZjjjZ.........jjjjjjjjjjj..YY..o..Y
+26 YZjjjZ.YY......jjjjjjjjjjj..YYY...YY
+27 YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY
+28 YZ...Z.YY..ZZ.....................YY
+29 YYY,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+3,29 -> alburquerque 22,1 abajo
+32,0 -> alcantara 14,16 arriba
+3,12 -> cueva_san_pedro 2,12 derecha
+32,25 -> cueva_san_pedro 19,12 izquierda
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+COSA 4,28
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Alburquerque
+texto: Al sur, Alburquerque.
+
+COSA 31,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Alcántara
+texto: Al norte, Alcántara y el Tajo.
+
+// ---- 1. el corchero: prueba que tapa el paso al campo de granito. Pide las tres panas de corcho.
+COSA 26,20
+tipo: prueba
+sprite: personas/corchero
+id: corchero
+nombre: el corchero
+pide: pana x3
+bloquea: si
+se_aparta: 27,19
+premio: unguento:2
+// PROVISIONAL
+texto: Corchero: Se me han caído tres panas de corcho monte abajo. Sin ellas no me muevo de aquí.
+// PROVISIONAL
+texto_cumple: Corchero: ¡Las tres! Buen descorche. Pasa, y toma, para el camino.
+// PROVISIONAL
+texto_despues: Corchero: El alcornoque se pela cada nueve años. Sin prisa.
+
+COSA 19,22
+tipo: recoger
+sprite: casillas/pana
+objeto_mision: pana
+// PROVISIONAL
+texto: Una pana de corcho. Te la echas al hombro.
+
+COSA 14,28
+tipo: recoger
+sprite: casillas/pana
+objeto_mision: pana
+// PROVISIONAL
+texto: Una pana de corcho. Te la echas al hombro.
+
+COSA 25,28
+tipo: recoger
+sprite: casillas/pana
+objeto_mision: pana
+// PROVISIONAL
+texto: Una pana de corcho. Te la echas al hombro.
+
+// ---- 2. furtivo del campo de granito: mira hacia abajo desde la jara (se le esquiva por arriba, por la jara)
+COSA 16,15
+tipo: npc
+sprite: personas/furtivo
+id: furtivo_granito
+nombre: el furtivo del campo de granito
+guion: combate
+vista: 4
+mira: abajo
+especie: meloncin
+nivel: 10
+mote: Rastrero
+equipo: ginetilla:10:Sombra
+perras: 70
+// PROVISIONAL
+texto: Guarda: ¡Alto! ¿Qué has visto? Nada, ¿verdad? Pues por si acaso.
+// PROVISIONAL
+texto_entre: Furtivo: ¡A por él!
+// PROVISIONAL
+texto_gana: Furtivo: Yo soy guarda. De toda la vida. Circula.
+// PROVISIONAL
+texto_despues: Furtivo: Que soy guarda, te digo. La gorra es de mi talla.
+
+// ---- 3. furtivo del paso: tapa la subida al claro de la charca y se aparta al perder
+COSA 8,13
+tipo: npc
+sprite: personas/furtivo
+id: furtivo_paso
+nombre: el furtivo del paso
+guion: combate
+bloquea: si
+se_aparta: 9,14
+especie: meloncin
+nivel: 10
+mote: Hurón
+equipo: ginetilla:10:Mota | hozon:11:Tocino
+ataques: zarpazo | embestida
+perras: 90
+// PROVISIONAL
+texto: Guarda: Paso cerrado por orden de... de mí. Si quieres subir, combate.
+// PROVISIONAL
+texto_entre: Furtivo: ¡Otra! | Furtivo: ¡Suelta al gordo!
+// PROVISIONAL
+texto_gana: Furtivo: Sube, sube. Pero no has visto ningún lazo.
+// PROVISIONAL
+texto_despues: Furtivo: Yo no he puesto ningún lazo. Se habrá caído solo.
+
+// ---- 4. furtivo de la charca: vigila toda la orilla norte
+COSA 12,9
+tipo: npc
+sprite: personas/furtivo
+id: furtivo_charca
+nombre: el furtivo de la charca
+guion: combate
+vista: 5
+mira: derecha
+especie: ginetilla
+nivel: 10
+mote: Listada
+equipo: hozon:11:Barro
+perras: 70
+// PROVISIONAL
+texto: Guarda: ¡Eh! Los ciervos son míos. Digo, los vigilo yo. ¡Combate!
+// PROVISIONAL
+texto_entre: Furtivo: ¡Sal tú!
+// PROVISIONAL
+texto_gana: Furtivo: Me voy a quejar al guarda. Al de verdad.
+// PROVISIONAL
+texto_despues: Furtivo: Estoy de descanso. Los guardas descansamos mucho.
+
+COSA 19,10
+tipo: cosa
+sprite: alimanas/berreon
+// PROVISIONAL
+texto: Un ciervo bebe en la charca. Te mira y sigue a lo suyo.
+
+COSA 20,12
+tipo: cosa
+sprite: alimanas/berreon
+// PROVISIONAL
+texto: Una cierva. Mueve las orejas hacia ti.
+
+// ---- 5. las huellas del lince: con las tres se abre la mata de jara que tapa la boca de la cueva
+COSA 18,11
+tipo: recoger
+sprite: casillas/huella
+objeto_mision: huella
+// PROVISIONAL
+texto: Una huella redonda en el barro, sin uñas. Es de lince. Apunta al oeste.
+
+COSA 10,11
+tipo: recoger
+sprite: casillas/huella
+objeto_mision: huella
+// PROVISIONAL
+texto: Otra huella de lince. Va hacia las jaras.
+
+COSA 5,11
+tipo: recoger
+sprite: casillas/huella
+objeto_mision: huella
+// PROVISIONAL
+texto: Otra huella de lince, entre las jaras. Sigue hacia el sur.
+
+COSA 3,12
+tipo: paso_oculto
+sprite: casillas/jara_alta
+pide: huella x3
+// PROVISIONAL
+texto: Una mata de jara muy cerrada. No se ve qué hay detrás.
+// PROVISIONAL
+texto_abre: Las huellas acaban en una mata de jara. La apartas: detrás hay una boca de cueva.
+
+// ---- 6. el risco de los buitres (paisaje)
+COSA 26,1
+tipo: cosa
+sprite: casillas/buitre
+// PROVISIONAL
+texto: Un buitre negro, posado en la peña. Ni se inmuta.
+
+COSA 28,1
+tipo: cosa
+sprite: casillas/buitre
+// PROVISIONAL
+texto: Otro buitre negro. Abre las alas para secárselas al sol.
+
+// ---- 7. el pastor: prueba que tapa la cancela del cercado. Pide las tres ovejas perdidas (una, en el bolsillo de la cueva).
+COSA 31,5
+tipo: prueba
+sprite: personas/pastor
+id: pastor_sierra
+nombre: el pastor de la sierra
+pide: oveja x3
+bloquea: si
+se_aparta: 30,6
+premio: red_fina:2
+// PROVISIONAL
+texto: Pastor: Me faltan tres ovejas. Hasta que no vuelvan no abro la cancela.
+// PROVISIONAL
+texto_cumple: Pastor: ¡Las tres! Ya puedo abrir. Alcántara está pasada la cancela.
+// PROVISIONAL
+texto_despues: Pastor: Las ovejas, a lo suyo. Alcántara, todo recto.
+
+COSA 14,3
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+// PROVISIONAL
+texto: Una oveja perdida. Te sigue un rato y echa a andar hacia su pastor.
+
+COSA 27,3
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+// PROVISIONAL
+texto: Una oveja perdida, entre las peñas. Echa a andar hacia su pastor.
+
+COSA 32,23
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+// PROVISIONAL
+texto: Una oveja perdida, junto al arroyo. Echa a andar hacia su pastor.
+
+// ---- objetos
+COSA 3,16
+tipo: objeto
+objeto: unguento
+cantidad: 2
+oculto: si
+
+COSA 14,4
+tipo: objeto
+objeto: red_fina
+
+COSA 15,19
+tipo: objeto
+objeto: caldo

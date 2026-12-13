@@ -1,0 +1,54 @@
+{
+	"nombre": "Cueva de San Pedro",
+	"rotulo": "CUEVA DE SAN PEDRO",
+	"interior": true,
+	"oscuro": true,
+	"region": "sierra_san_pedro",
+	"al_perder": "alburquerque 4,4 arriba",
+	"encuentros": {
+		"z": "cueva_san_pedro"
+	},
+	"filas": [
+		"qqqqqqqqqqqqqqqqqqqqqq",
+		"qqwwwwwqqqqqqwwwwwqqqq",
+		"qqwqqqwqqwwqqwqqqwwqqq",
+		"qqwqwwwqwwwqqwqwqqwwqq",
+		"qqwqwqqqwqwqqwqwwqqwqq",
+		"qqwqwwwwwqwwwwqqwwqwqq",
+		"qqwqqqqqqqqqqqwqqwwwqq",
+		"qqwwwzzzzwwwwqwwqqqwqq",
+		"qqqqwzzzzwqqwqqwqwwwqq",
+		"qqwwwqqqqwwqwwwwqwqqqq",
+		"qqwqwwwwwwqqwqqwqwwwqq",
+		"qqwqqqqqqqqwwwqwqqqwqq",
+		"qlwwwwwqqqqqqqqwwwwwlq",
+		"qqqqqqqqqqqqqqqqqqqqqq"
+	],
+	"salidas": [
+		{
+			"x": 1,
+			"y": 12,
+			"a": "sierra_san_pedro",
+			"ax": 3,
+			"ay": 11,
+			"dir": "arriba"
+		},
+		{
+			"x": 20,
+			"y": 12,
+			"a": "sierra_san_pedro",
+			"ax": 32,
+			"ay": 26,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 12,
+			"y": 11,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"bandera": "cogido_cueva_san_pedro_12_11"
+		}
+	]
+}

@@ -1,0 +1,37 @@
+# Negrota · Cigüeña negra
+# Dibujo: provisional, pintado a mano en arte/alimanas/negrota.txt
+# Sale en: ninguna zona: la lleva el barquero de Alcántara
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: negrota
+nombre: Negrota
+nombre_comun: Cigüeña negra
+nombre_latin: Ciconia nigra
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 60
+ataque: 58
+defensa: 50
+velocidad: 56
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:5 | chapuzon:9 | picado:18
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Cortados de roca sobre los ríos y dehesas tranquilas con charcas
+comportamiento: Huidiza: cría lejos de la gente, en repisas de roca o en árboles grandes, y pesca andando por el agua somera
+dato: Es negra con brillos, con el vientre blanco y el pico y las patas rojos. Hay muchas menos que cigüeñas blancas
+fuente: Sin contrastar

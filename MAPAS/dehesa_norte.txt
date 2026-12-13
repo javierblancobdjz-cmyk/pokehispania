@@ -1,0 +1,155 @@
+// Mapa «dehesa_norte». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+
+nombre: Dehesa del norte
+rotulo: DEHESA DEL NORTE
+interior: no
+region: dehesa_norte
+pesca: dehesa_charca
+al_perder: alburquerque 4,4 arriba
+hierba j: dehesa
+
+MAPA
+   0         1         2         
+   012345678901234567890123456789
+00 EEEEE,EEEEEEEEEEEEEEEEEEEEEEEE
+01 EEEE.,.EEEEEEEEEEEE...f..EEEEE
+02 EEE..,..EEjjjjjjj........EEEEE
+03 EE...,,,,,jjjjjjj..EE.E....EEE
+04 EE.E....b,jjjjjjj..EE..jjj..EE
+05 E........,,,,,,,,,,,,..jjj...E
+06 E..Ef...bbbbbbbb...,...jjj.E.E
+07 EE......b.....Eb...,EE.......E
+08 EEE.jjjjb.jjj..b...,EE.EEEE..E
+09 E...jjjjb.jjj..b...,.......,,E
+10 E...jjjj..jjj......,,,,,,,,,.E
+11 EE..........~~~~.......E.....E
+12 E.TTTT.....~~~~~~..jjjjj..E..E
+13 E.TTTT.....~~~~~~..jjjjj.....E
+14 E.W#W#.E....~~~~...jjjjj..E..E
+15 E......,,,,,,,,,,,,,,,,,,,,.jE
+16 EE..f.,....E.........E....,.jE
+17 E.....,..........f........,..E
+18 UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE
+19 E.....,...................,.EE
+20 E.jjj.,,,,,,,,,,,,,,,,,,,,,..E
+21 E.jjj....E.......E.......E...E
+22 E.jjj..EEEEEEbbbbbbbEEEEEE..EE
+23 EEjjjbEE..jjjjjjjjjj....EE...E
+24 EEjjjbEE..jjjjjjjjjj.........E
+25 EE.j.bEE..jjjjjjjjjj..E..f...E
+26 EEjjjbEE..jjjj.......EEE.....E
+27 EEjjjbEE..bbbbbbbbbbbbbbbbbbbE
+28 E.jjj....................,...E
+29 EE.f......E....E.....,,,,,...E
+30 EEEEE.....EEEEEE.....,EEEEEEEE
+31 EEEEEEEEEEEEEEEEEEEEE,EEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+21,31 -> badajoz 24,1 abajo
+5,0 -> alburquerque 12,14 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+COSA 20,30
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Badajoz
+texto: Badajoz, al sur.
+
+COSA 6,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Alburquerque
+texto: Alburquerque, al norte.
+
+// ---- el vaquero del paso canadiense: tapa el único paso del bancal y se aparta al perder
+COSA 26,18
+tipo: npc
+sprite: personas/vaquero
+id: vaquero_paso
+nombre: el vaquero del paso canadiense
+guion: combate
+bloquea: si
+se_aparta: 27,19
+especie: gazapin
+nivel: 8
+mote: Liebre
+equipo: crotora:8:Garza | hozon:9:Cencerro
+perras: 70
+// PROVISIONAL
+texto: Vaquero: ¡Quieto! Por el paso canadiense no cruza nadie sin medirse conmigo.
+// PROVISIONAL
+texto_entre: Vaquero: ¡Arrea! | Vaquero: Me queda el grande.
+// PROVISIONAL
+texto_gana: Vaquero: Vale, vale. Pasa. Y cierra al salir.
+// PROVISIONAL
+texto_despues: Vaquero: Pasa, pasa. Las vacas ni se han enterado.
+
+// ---- la pastora: te ve venir por el camino (se la esquiva dando un rodeo por la jara)
+COSA 8,5
+tipo: npc
+sprite: personas/pastora
+id: pastora_dehesa
+nombre: la pastora de la dehesa
+guion: combate
+vista: 5
+mira: derecha
+especie: crotora
+nivel: 9
+mote: Zancuda
+equipo: meloncin:9:Rabilargo
+perras: 60
+// PROVISIONAL
+texto: Pastora: ¡Eh, tú! Por mi camino se pasa combatiendo.
+// PROVISIONAL
+texto_entre: Pastora: Todavía me queda otra.
+// PROVISIONAL
+texto_gana: Pastora: Pues sí que vienes preparado.
+// PROVISIONAL
+texto_despues: Pastora: Alburquerque está ahí arriba, tras la cuesta.
+
+// ---- el pescador: mira hacia la charca (se le esquiva yendo por el otro lado)
+COSA 20,13
+tipo: npc
+sprite: personas/pescador
+id: pescador_charca
+nombre: el pescador de la charca
+guion: combate
+vista: 4
+mira: izquierda
+especie: charquera
+nivel: 8
+mote: Croá
+equipo: galapozo:9:Tostón
+perras: 60
+// PROVISIONAL
+texto: Pescador: ¡Chsss! Me espantas los peces. Esto se arregla combatiendo.
+// PROVISIONAL
+texto_entre: Pescador: Aún tengo otra en el cubo.
+// PROVISIONAL
+texto_gana: Pescador: Bueno. Hoy tampoco picaban.
+// PROVISIONAL
+texto_despues: Pescador: En la charca hay ranas, galápagos y algún barbo.
+
+COSA 6,15
+tipo: npc
+sprite: personas/madre
+id: cortijera
+nombre: la cortijera
+// PROVISIONAL
+texto: Cortijera: El cortijo está cerrado. Si buscas Alburquerque, sigue el camino al norte.
+
+// ---- callejón del sureste: premio a la vista
+COSA 25,25
+tipo: objeto
+objeto: red_fina
+
+// ---- rincón de flores del norte: escondido
+COSA 22,1
+tipo: objeto
+objeto: unguento
+oculto: si

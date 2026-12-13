@@ -238,5 +238,145 @@
 			"nivel_max": 14,
 			"solo_noche": true
 		}
+	],
+	"dehesa": [
+		{
+			"id": "gazapin",
+			"peso": 26,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "patirroja",
+			"peso": 24,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "crotora",
+			"peso": 18,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "meloncin",
+			"peso": 14,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "hozon",
+			"peso": 14,
+			"nivel_min": 9,
+			"nivel_max": 11,
+			"solo_noche": true
+		},
+		{
+			"id": "pinchurro",
+			"peso": 10,
+			"nivel_min": 9,
+			"nivel_max": 11,
+			"solo_noche": true
+		}
+	],
+	"dehesa_charca": [
+		{
+			"id": "charquera",
+			"peso": 45,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "galapozo",
+			"peso": 30,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "barbillo",
+			"peso": 25,
+			"nivel_min": 8,
+			"nivel_max": 11
+		}
+	],
+	"sierra_san_pedro": [
+		{
+			"id": "berreon",
+			"peso": 26,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "hozon",
+			"peso": 22,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "meloncin",
+			"peso": 18,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "gazapin",
+			"peso": 16,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "ginetilla",
+			"peso": 16,
+			"nivel_min": 10,
+			"nivel_max": 12,
+			"solo_noche": true
+		},
+		{
+			"id": "granduque",
+			"peso": 12,
+			"nivel_min": 10,
+			"nivel_max": 12,
+			"solo_noche": true
+		}
+	],
+	"cueva_san_pedro": [
+		{
+			"id": "pinchurro",
+			"peso": 40,
+			"nivel_min": 10,
+			"nivel_max": 12
+		},
+		{
+			"id": "ginetilla",
+			"peso": 35,
+			"nivel_min": 10,
+			"nivel_max": 12
+		},
+		{
+			"id": "granduque",
+			"peso": 25,
+			"nivel_min": 10,
+			"nivel_max": 12
+		}
+	],
+	"tajo_pesca": [
+		{
+			"id": "barbillo",
+			"peso": 60,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "galapozo",
+			"peso": 28,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "barbazon",
+			"peso": 12,
+			"nivel_min": 12,
+			"nivel_max": 13
+		}
 	]
 }

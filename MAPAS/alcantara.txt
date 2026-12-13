@@ -1,0 +1,106 @@
+// Mapa «alcantara». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+
+nombre: Alcántara
+rotulo: ALCÁNTARA
+interior: no
+region: alcantara
+pesca: tajo_pesca
+al_perder: alcantara 16,13 arriba
+
+MAPA
+   0         1         2         
+   012345678901234567890123456789
+00 EEEEEEEEEEEEvvvvvvEEEEEEEEEEEE
+01 EEEEEEEEEEEE......EEEEEEEEEEEE
+02 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
+03 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
+04 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
+05 E..bb......mm.,,.mm......bb..E
+06 E.....TTTT....,,....TTTT.....E
+07 E.....TTTT....,,....TTTT.....E
+08 E.b...W##W..,,,,....W##W..b..E
+09 E...........,mmmmmmmmmmmmmmmmE
+10 E..,,,,,,,,,,.....f....TTTT..E
+11 E..,......n....n.......TTTT..E
+12 E..,........f..........W##W..E
+13 E..,..TTTT...................E
+14 E..,..TTTT.bbbbbbbbbbbbbbbbbbE
+15 E..,..W##W...........b.......E
+16 E..,,,,,,,,,,,,..............E
+17 EEEEEEEEEEEEEE,EEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+14,17 -> sierra_san_pedro 32,1 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+COSA 15,16
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Sierra de San Pedro
+texto: Al sur, la Sierra de San Pedro.
+
+COSA 16,7
+rotulo: Puente romano
+tipo: cartel
+texto: Puente de Alcántara, año 104, en tiempos del emperador Trajano. | Casi dos mil años sobre el Tajo.
+
+COSA 17,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Monfragüe
+texto: Monfragüe, río arriba (próximamente).
+
+// ---- el jefe: el barquero, en la cabecera del puente. Su barca tapa la otra mitad hasta que pierde.
+COSA 14,5
+tipo: npc
+sprite: personas/barquero
+id: barquero_alcantara
+nombre: el barquero de Alcántara
+guion: combate
+bloquea: si
+se_aparta: 16,6
+entrada: jefe
+especie: nutrio
+nivel: 10
+mote: Remos
+equipo: negrota:10:Viuda | barbazon:10:El Abuelo
+ataques: embestida | picotazo
+perras: 250
+// PROVISIONAL
+texto: Barquero: Este puente lleva dos mil años aquí y yo casi. | Barquero: Antes cruzabais en mi barca. Ahora, si quieres pasar, gánamelo.
+// PROVISIONAL
+texto_entre: Barquero: Esa era la del río. Ahora, la del cortado. | Barquero: Y ahora el abuelo de todos los barbos.
+// PROVISIONAL
+texto_gana: Barquero: Pues sí que sabes remar tú. El puente es tuyo.
+// PROVISIONAL
+texto_despues: Barquero: Río arriba está Monfragüe. Cuando abran el camino, avísame.
+
+COSA 15,5
+tipo: cosa
+sprite: casillas/barca
+si_no_bandera: vencido_barquero_alcantara
+// PROVISIONAL
+texto: La barca del barquero, varada en mitad del paso.
+
+// ---- la plaza: punto de curación (y donde se despierta quien pierde con el barquero)
+COSA 16,12
+tipo: npc
+sprite: personas/madre
+id: hospedera_alcantara
+nombre: la hospedera de Alcántara
+guion: curar
+// PROVISIONAL
+texto: Hospedera: Sentaos en el banco, que del puente se vuelve cansado.
+
+COSA 8,11
+tipo: npc
+sprite: personas/turista
+id: turista_alcantara
+nombre: el turista del puente
+// PROVISIONAL
+texto: Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra.

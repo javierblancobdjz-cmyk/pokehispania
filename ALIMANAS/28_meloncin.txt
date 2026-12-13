@@ -1,0 +1,37 @@
+# Meloncín · Meloncillo
+# Dibujo: provisional, pintado a mano en arte/alimanas/meloncin.txt
+# Sale en: dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: meloncin
+nombre: Meloncín
+nombre_comun: Meloncillo
+nombre_latin: Herpestes ichneumon
+
+# tipo: uno de datos/tipos.json
+tipo: tierra
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 52
+ataque: 56
+defensa: 46
+velocidad: 62
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | hozada:4 | mordisco:10 | polvareda:16
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Matorral espeso, dehesas con monte bajo y sotos de los ríos
+comportamiento: Anda de día, con el cuerpo pegado al suelo; las crías siguen a la madre en fila, cada una con el hocico en la cola de la de delante
+dato: Es la única mangosta que vive en Europa. Tiene la cola larga, acabada en un pincel de pelo oscuro
+fuente: Sin contrastar

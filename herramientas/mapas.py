@@ -16,11 +16,13 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'MAPAS')
 DESTINO = os.path.join(RAIZ, 'datos', 'mapas')
 DESTINO_JUEGO = DESTINO
-LISTAS = ['texto', 'texto_gana', 'texto_despues']        # campos de varias pantallas, separadas con |
-NUMEROS = ['nivel', 'perras']
+LISTAS = ['texto', 'texto_gana', 'texto_despues', 'texto_cumple', 'texto_abre']   # campos de varias pantallas, separadas con |
+NUMEROS = ['nivel', 'perras', 'vista', 'cantidad']
 DIRS = ['arriba', 'abajo', 'izquierda', 'derecha']
-CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca']
-TIPOS = ['npc', 'cartel', 'cosa', 'invisible']
+CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca', 'oscuro', 'al_perder']
+TIPOS = ['npc', 'cartel', 'cosa', 'invisible', 'prueba', 'recoger', 'paso_oculto', 'objeto']
+DE_RUTA = ['prueba', 'recoger', 'paso_oculto', 'objeto']  # cosas que tapan el paso hasta que se resuelven (LEEME, «Mapas con barreras»)
+AL_PERDER = r'^([a-z0-9_]+) (\d+),(\d+)( (arriba|abajo|izquierda|derecha))?$'
 PUERTAS = 'P'                                             # letras que son puerta: tienen que llevar a algún sitio
 
 def cargar_json(rel):
@@ -100,6 +102,11 @@ def leer_txt(ruta):
             if v not in ('si', 'sí', 'no'):
                 e(n, '«interior» tiene que ser si o no')
             m['interior'] = v in ('si', 'sí')
+        elif c == 'oscuro':
+            if v not in ('si', 'sí', 'no'):
+                e(n, '«oscuro» tiene que ser si o no')
+            if v in ('si', 'sí'):
+                m['oscuro'] = True
         elif c.startswith('hierba '):
             letra = c[7:].strip()
             if len(letra) != 1:
@@ -126,7 +133,7 @@ def leer_txt(ruta):
 def limpio(m):
     """El mapa tal como va al juego, sin las marcas de línea, con las claves en orden fijo."""
     r = {}
-    for k in ['nombre', 'rotulo', 'interior', 'region', 'pesca', 'encuentros', 'al_entrar']:
+    for k in ['nombre', 'rotulo', 'interior', 'oscuro', 'region', 'pesca', 'al_perder', 'encuentros', 'al_entrar']:
         if k in m: r[k] = m[k]
     r['filas'] = m['filas']
     r['salidas'] = [{k: v for k, v in s.items() if not k.startswith('_')} for s in m['salidas']]
@@ -143,7 +150,8 @@ def escribir_txt(idm, m, ruta, cas):
     for k in ['nombre', 'rotulo']:
         l.append('%s: %s' % (k, m.get(k, '')))
     l.append('interior: %s' % ('si' if m.get('interior') else 'no'))
-    for k in ['region', 'pesca']:
+    if m.get('oscuro'): l.append('oscuro: si')
+    for k in ['region', 'pesca', 'al_perder']:
         if k in m: l.append('%s: %s' % (k, m[k]))
     for letra, zona in m.get('encuentros', {}).items():
         l.append('hierba %s: %s' % (letra, zona))
@@ -169,6 +177,168 @@ def escribir_txt(idm, m, ruta, cas):
             l.append('%s: %s' % (k, ' | '.join(v) if isinstance(v, list) else v))
     open(ruta, 'w', encoding='utf-8').write('\n'.join(l) + '\n')
 
+# ------------------------------------------------------------------ recorrido con barreras
+
+def pide_de(o):
+    """«pide: oveja x3» -> ('oveja', 3); None si pide una bandera (o nada)."""
+    r = re.match(r'^([a-z0-9_]+) x(\d+)$', str(o.get('pide', '')).strip())
+    return (r.group(1), int(r.group(2))) if r else None
+
+def casilla_de(texto):
+    r = re.match(r'^(\d+)\s*,\s*(\d+)$', str(texto).strip())
+    return (int(r.group(1)), int(r.group(2))) if r else None
+
+def clase_de(o):
+    """Cómo estorba una cosa: fija (siempre), libre (va y viene con banderas de las misiones), nada (objeto escondido),
+    coger (se quita al cogerla), prueba, paso (paso oculto) o aparta (entrenador que tapa el paso y se aparta al perder)."""
+    t = o.get('tipo')
+    if t == 'objeto' and o.get('oculto') == 'si': return 'nada'
+    if t in ('recoger', 'objeto'): return 'coger'
+    if t == 'prueba': return 'prueba'
+    if t == 'paso_oculto': return 'paso'
+    if o.get('guion') == 'combate' and o.get('se_aparta'): return 'aparta'
+    if o.get('si_bandera') or o.get('si_no_bandera'): return 'libre'
+    return 'fija'
+
+def recorrido(mapas, cas, inicio):
+    """Juega el juego entero «en seco»: sale del principio y va cogiendo lo que se recoge, ganando a quien tapa el paso y
+    cumpliendo las pruebas, hasta que no puede hacer nada más. Devuelve (casillas alcanzadas por mapa, errores).
+    Errores: cosas a las que no se llega nunca, pruebas que no se pueden cumplir y sitios de los que no se puede volver
+    (un bancal que deja encerrado)."""
+    solido = {k for k, v in cas.items() if v.get('solido')}
+    bancal = {k for k, v in cas.items() if v.get('bancal')}
+    cosas, salidas, todas = {}, {}, []
+    for idm, m in mapas.items():
+        if m.get('_roto') or not m['filas']: continue
+        for k, o in enumerate(m['objetos']):
+            cosas.setdefault((idm, o['x'], o['y']), []).append((idm, k))
+            todas.append((idm, k))
+        for sal in m['salidas']:
+            salidas.setdefault((idm, sal['x'], sal['y']), (sal['a'], sal['ax'], sal['ay']))
+    producidas = {mapas[i]['objetos'][k].get('bandera') for i, k in todas if mapas[i]['objetos'][k].get('tipo') == 'prueba'}
+    cosa = lambda c: mapas[c[0]]['objetos'][c[1]]
+
+    def letra(idm, x, y):
+        f = mapas[idm]['filas'] if idm in mapas else []
+        return f[y][x] if 0 <= y < len(f) and 0 <= x < len(f[y]) else ''
+
+    def cumple(o, est):
+        pd = pide_de(o)
+        if pd: return est['cuenta'].get(pd[0], 0) >= pd[1]
+        b = str(o.get('pide', '')).strip()
+        return b == '' or b not in producidas or b in est['banderas']
+
+    def tapada(n, est):
+        l = letra(*n)
+        if l == '' or l in solido or l not in cas: return True
+        if n in est['ocupadas']: return True
+        for c in cosas.get(n, ()):
+            cl = clase_de(cosa(c))
+            if cl == 'fija': return True
+            if cl in ('coger', 'prueba', 'aparta') and c not in est['hechas']: return True
+            if cl == 'paso' and not cumple(cosa(c), est): return True
+        return False
+
+    def siguientes(n, est):
+        idm, x, y = n
+        r = []
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            t = (idm, x + dx, y + dy)
+            if dy == 1 and letra(*t) in bancal:
+                t = (idm, x, y + 2)          # bancal: se salta hacia abajo
+            if tapada(t, est): continue
+            if t in salidas:
+                d = salidas[t]
+                r.append(t)
+                if d[0] in mapas: r.append(d)
+            else:
+                r.append(t)
+        return r
+
+    def alcance(est, origen):
+        vistos, cola, arcos = {origen}, [origen], {}
+        while cola:
+            n = cola.pop()
+            if n in salidas and n != origen: continue      # una salida no se cruza andando: lleva a otro mapa
+            for t in siguientes(n, est):
+                arcos.setdefault(t, []).append(n)
+                if t not in vistos:
+                    vistos.add(t); cola.append(t)
+        # las casillas de salida llevan a su destino
+        for n in list(vistos):
+            if n in salidas and salidas[n][0] in mapas:
+                arcos.setdefault(salidas[n], []).append(n)
+        return vistos, arcos
+
+    def avanzar(est, R):
+        cambio = False
+        for c in todas:
+            if c in est['hechas']: continue
+            o = cosa(c); cl = clase_de(o)
+            if cl not in ('coger', 'prueba', 'aparta', 'nada'): continue
+            idm, x, y = c[0], o['x'], o['y']
+            cerca = any((idm, x + dx, y + dy) in R for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (0, 0)))
+            if not cerca: continue
+            if cl == 'prueba':
+                if not cumple(o, est): continue
+                est['banderas'].add(o.get('bandera'))
+            if o.get('tipo') == 'recoger':
+                k = o.get('objeto_mision', '')
+                est['cuenta'][k] = est['cuenta'].get(k, 0) + 1
+            if cl in ('prueba', 'aparta') and casilla_de(o.get('se_aparta', '')):
+                est['ocupadas'].add((idm,) + casilla_de(o['se_aparta']))
+            est['hechas'].add(c); cambio = True
+        return cambio
+
+    def copia(est):
+        return {'hechas': set(est['hechas']), 'cuenta': dict(est['cuenta']), 'banderas': set(est['banderas']), 'ocupadas': set(est['ocupadas'])}
+
+    def vuelve(n, est):
+        e = copia(est)
+        while True:
+            R, _ = alcance(e, n)
+            if inicio in R: return True
+            if not avanzar(e, R): return False
+
+    est = {'hechas': set(), 'cuenta': {}, 'banderas': set(), 'ocupadas': set()}
+    total, errores, avisadas = set(), [], set()
+    while True:
+        R, arcos = alcance(est, inicio)
+        total |= R
+        # de dónde se puede volver al principio tal como están ahora las barreras
+        atras, cola = {inicio}, [inicio]
+        while cola:
+            for a in arcos.get(cola.pop(), ()):
+                if a not in atras:
+                    atras.add(a); cola.append(a)
+        for n in sorted(R - atras):
+            if n in avisadas: continue
+            if vuelve(n, est):
+                # quien llegue hasta n también sale
+                cola = [n]; avisadas.add(n)
+                while cola:
+                    for a in arcos.get(cola.pop(), ()):
+                        if a not in avisadas and a not in atras:
+                            avisadas.add(a); cola.append(a)
+                continue
+            encerrado, _ = alcance(est, n)
+            avisadas |= encerrado
+            errores.append('%s.txt: quien llegue a la casilla %d,%d se queda encerrado: desde ahí no se puede volver al resto del juego (mira los bancales y las salidas de un solo sentido)' % n)
+        if not avanzar(est, R): break
+    for c in todas:
+        o = cosa(c); cl = clase_de(o)
+        donde = '%s.txt, línea %d' % (c[0], o.get('_linea', 0))
+        if cl in ('coger', 'nada', 'aparta') and c not in est['hechas']:
+            errores.append('%s: no se puede llegar andando hasta la cosa de %d,%d (%s)' % (donde, o['x'], o['y'], o.get('nombre', o.get('tipo', ''))))
+        elif cl == 'prueba' and c not in est['hechas']:
+            errores.append('%s: la prueba de %d,%d no se puede cumplir: no se llega hasta ella o no se puede reunir lo que pide («%s»)' % (donde, o['x'], o['y'], o.get('pide', '')))
+        elif cl == 'paso' and not cumple(o, est):
+            errores.append('%s: el paso oculto de %d,%d no se abre nunca: no se puede reunir lo que pide («%s»)' % (donde, o['x'], o['y'], o.get('pide', '')))
+    por_mapa = {}
+    for idm, x, y in total:
+        por_mapa.setdefault(idm, set()).add((x, y))
+    return por_mapa, errores
+
 # ------------------------------------------------------------------ comprobaciones
 
 def comprobar(carpeta):
@@ -185,7 +355,9 @@ def comprobar(carpeta):
         regiones = set(cargar_json('datos/region.json').get('sitios', {}))
     except Exception:
         regiones = set()
-    inicial = str(cargar_json('datos/config.json').get('mapa_inicial', 'casa'))
+    config = cargar_json('datos/config.json')
+    inicial = str(config.get('mapa_inicial', 'casa'))
+    se_dan = {'perras'} | {a['id'] for a in cargar_json('datos/tienda.json').get('articulos', [])}   # lo que puede haber en el suelo
     mapas, errores, avisos = {}, [], []
     for ruta in sorted(glob.glob(os.path.join(carpeta, '*.txt'))):
         idm = os.path.basename(ruta)[:-4]
@@ -197,6 +369,22 @@ def comprobar(carpeta):
         mapas[idm] = m
     if not mapas:
         return {}, ['No hay ningún mapa (.txt) en %s' % carpeta], []
+    # Banderas que se ponen solas: lo recogido, el objeto del suelo y la prueba cumplida.
+    recogibles = {}
+    for idm, m in mapas.items():
+        for o in m['objetos']:
+            if o.get('tipo') in ('recoger', 'objeto') and not o.get('bandera'):
+                o['bandera'] = 'cogido_%s_%d_%d' % (idm, o['x'], o['y'])
+            if o.get('tipo') == 'prueba' and not o.get('bandera') and o.get('id'):
+                o['bandera'] = 'hecha_' + o['id']
+            if o.get('tipo') == 'recoger':
+                recogibles[o.get('objeto_mision', '')] = recogibles.get(o.get('objeto_mision', ''), 0) + 1
+    alcances, errores_recorrido = {}, []
+    if not errores and inicial in mapas:
+        try:
+            alcances, errores_recorrido = recorrido(mapas, cas, (inicial, int(config.get('x_inicial', 4)), int(config.get('y_inicial', 4))))
+        except Exception as ex:                               # un mapa roto se dice abajo, con su línea
+            alcances, errores_recorrido = None, []
 
     def pisable(m, x, y):
         f = m['filas']
@@ -235,6 +423,10 @@ def comprobar(carpeta):
                 errores.append('%s: hay hierba alta «%s» pero no dice qué alimañas salen. Falta arriba una línea «hierba %s: zona» (zonas: %s)' % (F, letra, letra, ', '.join(sorted(zonas))))
         if m.get('pesca') and pesca is not None and m['pesca'] not in pesca:
             errores.append('%s: la zona de pesca «%s» no existe' % (F, m['pesca']))
+        if m.get('al_perder'):
+            r = re.match(AL_PERDER, m['al_perder'])
+            if not r or r.group(1) not in mapas or not pisable(mapas[r.group(1)], int(r.group(2)), int(r.group(3))):
+                errores.append('%s: «al_perder» tiene que ser «mapa columna,fila dirección» y caer en una casilla que se pueda pisar (pone «%s»)' % (F, m['al_perder']))
         # salidas
         en_salida, vistas_sal = set(), set()
         for s in m['salidas']:
@@ -276,7 +468,7 @@ def comprobar(carpeta):
             if o.get('guion') == 'combate' and o.get('especie') not in especies:
                 errores.append('%s: el combate de %d,%d es contra «%s», que no es ninguna alimaña' % (L, o['x'], o['y'], o.get('especie')))
             if o.get('al_perder'):
-                r = re.match(r'^([a-z0-9_]+) (\d+),(\d+)( (arriba|abajo|izquierda|derecha))?$', o['al_perder'])
+                r = re.match(AL_PERDER, o['al_perder'])
                 if not r or r.group(1) not in mapas or not pisable(mapas[r.group(1)], int(r.group(2)), int(r.group(3))):
                     errores.append('%s: «al_perder» tiene que ser «mapa columna,fila dirección» y caer en una casilla que se pueda pisar (pone «%s»)' % (L, o['al_perder']))
             for t in [x.strip() for x in o.get('equipo', '').split('|') if x.strip()]:
@@ -288,27 +480,73 @@ def comprobar(carpeta):
             for at in [x.strip() for x in o.get('ataques', '').split('|') if x.strip()]:
                 if at not in ataques_validos:
                     errores.append('%s: el ataque «%s» no existe' % (L, at))
-            if (o['x'], o['y']) in en_salida:
-                errores.append('%s: la cosa de %d,%d está encima de una salida' % (L, o['x'], o['y']))
-            if not o.get('si_no_bandera') and not o.get('si_bandera'):
+            if (o['x'], o['y']) in en_salida and o.get('tipo') != 'paso_oculto':
+                errores.append('%s: la cosa de %d,%d está encima de una salida (solo puede estarlo un «paso_oculto»)' % (L, o['x'], o['y']))
+            if clase_de(o) == 'fija':
                 fijas.add((o['x'], o['y']))
+            # --- mecánicas de ruta
+            t = o.get('tipo')
+            if o.get('vista') is not None:
+                if o.get('guion') != 'combate':
+                    errores.append('%s: «vista» solo vale en una cosa con «guion: combate»' % L)
+                if not 1 <= o['vista'] <= 12:
+                    errores.append('%s: «vista» va de 1 a 12 casillas (pone %s)' % (L, o['vista']))
+                if o.get('mira') not in DIRS:
+                    errores.append('%s: con «vista» hace falta «mira: %s» (pone «%s»)' % (L, ' | '.join(DIRS), o.get('mira', '')))
+                if not o.get('id'):
+                    errores.append('%s: un entrenador con «vista» necesita «id» (para apuntar que ya se le ha ganado)' % L)
+            elif o.get('mira'):
+                errores.append('%s: «mira» solo se usa junto con «vista»' % L)
+            if o.get('bloquea') and o['bloquea'] not in ('si', 'no'):
+                errores.append('%s: «bloquea» tiene que ser si o no' % L)
+            if o.get('bloquea') == 'si' and o.get('guion') != 'combate' and t != 'prueba':
+                errores.append('%s: «bloquea: si» solo vale en un combate o en una prueba' % L)
+            if o.get('se_aparta'):
+                c = casilla_de(o['se_aparta'])
+                if o.get('guion') != 'combate' and t != 'prueba':
+                    errores.append('%s: «se_aparta» solo vale en un combate o en una prueba' % L)
+                elif not o.get('id'):
+                    errores.append('%s: quien se aparta necesita «id»' % L)
+                if c is None or not pisable(m, *c) or c in en_salida:
+                    errores.append('%s: «se_aparta» tiene que ser «columna,fila» de una casilla que se pueda pisar y no sea una salida (pone «%s»)' % (L, o['se_aparta']))
+                elif abs(c[0] - o['x']) + abs(c[1] - o['y']) == 1:
+                    errores.append('%s: «se_aparta: %s» está pegada a su puesto: el jugador puede estar justo ahí al hablarle. Ponla en diagonal o más lejos' % (L, o['se_aparta']))
+                elif any(q is not o and (q['x'], q['y']) == c and clase_de(q) != 'libre' for q in m['objetos']):
+                    errores.append('%s: en la casilla de «se_aparta: %s» ya hay otra cosa' % (L, o['se_aparta']))
+            if t in ('prueba', 'paso_oculto'):
+                pd = pide_de(o)
+                if not o.get('pide'):
+                    errores.append('%s: a esta cosa de tipo «%s» le falta «pide: cosa xN» (cosas de misión recogidas) o «pide: bandera»' % (L, t))
+                elif pd is None and not re.match(r'^[a-z0-9_]+$', o['pide']):
+                    errores.append('%s: «pide» se escribe «oveja x3» o el nombre de una bandera (pone «%s»)' % (L, o['pide']))
+                elif pd is not None and recogibles.get(pd[0], 0) < pd[1]:
+                    errores.append('%s: pide %d de «%s», pero en los mapas solo hay %d para recoger (cosas con «tipo: recoger» y «objeto_mision: %s»)' % (L, pd[1], pd[0], recogibles.get(pd[0], 0), pd[0]))
+                if t == 'prueba' and not o.get('id'):
+                    errores.append('%s: una prueba necesita «id»' % L)
+                if o.get('premio') and not re.match(r'^(%s):[1-9]\d{0,2}$' % '|'.join(sorted(se_dan)), o['premio'].replace(' ', '')):
+                    errores.append('%s: «premio» se escribe «objeto:cantidad» (objetos: %s)' % (L, ', '.join(sorted(se_dan))))
+            if t == 'recoger' and not re.match(r'^[a-z0-9_]+$', o.get('objeto_mision', '')):
+                errores.append('%s: a una cosa de tipo «recoger» le falta «objeto_mision: nombre» (oveja, pana, huella…), en minúsculas y sin espacios' % L)
+            if t == 'objeto':
+                if o.get('objeto') not in se_dan:
+                    errores.append('%s: «objeto» tiene que ser uno de estos: %s (pone «%s»)' % (L, ', '.join(sorted(se_dan)), o.get('objeto', '')))
+                if o.get('oculto', 'no') not in ('si', 'no'):
+                    errores.append('%s: «oculto» tiene que ser si o no' % L)
+                if o.get('cantidad') is not None and not 1 <= o['cantidad'] <= 999:
+                    errores.append('%s: «cantidad» va de 1 a 999' % L)
         # zonas sin salida: desde las salidas, andando, se tiene que llegar a todo
         if not [s for s in m['salidas'] if s['a'] != idm]:
             errores.append('%s: el mapa no tiene ninguna salida a otro mapa: quien entre no puede volver' % F)
             continue
-        alcanzado, cola = set(), [(s['x'], s['y']) for s in m['salidas'] if pisable(m, s['x'], s['y'])]
-        if cola:
-            cola = cola[:1]
-        alcanzado.update(cola)
-        while cola:
-            x, y = cola.pop()
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                p = (x + dx, y + dy)
-                if p not in alcanzado and pisable(m, *p) and p not in fijas:
-                    alcanzado.add(p); cola.append(p)
+        if alcances is None or (not alcances and errores):
+            continue                                          # con fallos de escritura no se puede recorrer: primero esos
+        if idm not in alcances:
+            continue                                          # no se llega a este mapa: se dice abajo
+        # Casillas a las que se llega jugando desde el principio (recorrido(): con bancales, pruebas y pasos ocultos).
+        alcanzado = alcances[idm]
         for s in m['salidas']:
             if pisable(m, s['x'], s['y']) and (s['x'], s['y']) not in alcanzado:
-                errores.append('%s, línea %d: no se puede ir andando de la salida de %d,%d a las demás salidas: queda una zona sin salida' % (F, s['_linea'], s['x'], s['y']))
+                errores.append('%s, línea %d: no se puede llegar andando a la salida de %d,%d: queda una zona sin salida' % (F, s['_linea'], s['x'], s['y']))
         for o in m['objetos']:
             if 0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho:
                 if not any((o['x'] + dx, o['y'] + dy) in alcanzado for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (o['x'], o['y']) not in alcanzado:
@@ -317,12 +555,14 @@ def comprobar(carpeta):
             for s in mo['salidas']:
                 if s['a'] == idm and pisable(m, s['ax'], s['ay']) and (s['ax'], s['ay']) not in alcanzado:
                     errores.append('%s, línea %d: la salida de %d,%d deja al jugador en %s %d,%d, y desde ahí no se llega andando a ninguna salida: se quedaría encerrado' % (otro + '.txt', s['_linea'], s['x'], s['y'], idm, s['ax'], s['ay']))
-        sueltas = [(x, y) for y, f in enumerate(filas) for x, c in enumerate(f) if pisable(m, x, y) and (x, y) not in alcanzado and (x, y) not in fijas]
+        apartes = {casilla_de(o['se_aparta']) for o in m['objetos'] if o.get('se_aparta')}   # ahí acaba quien se aparta: no es una zona cerrada
+        sueltas = [(x, y) for y, f in enumerate(filas) for x, c in enumerate(f) if pisable(m, x, y) and (x, y) not in alcanzado and (x, y) not in fijas and (x, y) not in apartes]
         con_hierba = [p for p in sueltas if filas[p[1]][p[0]] in hierba]
         if con_hierba:
             errores.append('%s: hay hierba alta a la que no se puede llegar andando (por ejemplo la casilla %d,%d)' % (F, con_hierba[0][0], con_hierba[0][1]))
         elif sueltas:
             avisos.append('%s: hay %d casillas pisables a las que no se llega andando (por ejemplo %d,%d). Si es adorno, no pasa nada' % (F, len(sueltas), sueltas[0][0], sueltas[0][1]))
+    errores += errores_recorrido
     # mapas a los que no se llega desde el principio
     if inicial in mapas:
         vistos, cola = {inicial}, [inicial]
@@ -393,7 +633,7 @@ def leyenda():
     c = cargar_json('datos/casillas.json')
     for k, v in c.items():
         if k == '_leeme': continue
-        notas = [x for x, si in (('no se pisa', v.get('solido')), ('hierba alta: saltan alimañas', v.get('encuentro')), ('agua: se pesca', v.get('agua'))) if si]
+        notas = [x for x, si in (('no se pisa', v.get('solido') and not v.get('bancal')), ('solo se cruza bajando', v.get('bancal')), ('hierba alta: saltan alimañas', v.get('encuentro')), ('agua: se pesca', v.get('agua'))) if si]
         print('  %s   %-28s %s' % (k, v.get('nombre', v.get('sprite', '').split('/')[-1]), ', '.join(notas)))
     return 0
 

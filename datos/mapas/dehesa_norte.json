@@ -1,0 +1,189 @@
+{
+	"nombre": "Dehesa del norte",
+	"rotulo": "DEHESA DEL NORTE",
+	"interior": false,
+	"region": "dehesa_norte",
+	"pesca": "dehesa_charca",
+	"al_perder": "alburquerque 4,4 arriba",
+	"encuentros": {
+		"j": "dehesa"
+	},
+	"filas": [
+		"EEEEE,EEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEEE.,.EEEEEEEEEEEE...f..EEEEE",
+		"EEE..,..EEjjjjjjj........EEEEE",
+		"EE...,,,,,jjjjjjj..EE.E....EEE",
+		"EE.E....b,jjjjjjj..EE..jjj..EE",
+		"E........,,,,,,,,,,,,..jjj...E",
+		"E..Ef...bbbbbbbb...,...jjj.E.E",
+		"EE......b.....Eb...,EE.......E",
+		"EEE.jjjjb.jjj..b...,EE.EEEE..E",
+		"E...jjjjb.jjj..b...,.......,,E",
+		"E...jjjj..jjj......,,,,,,,,,.E",
+		"EE..........~~~~.......E.....E",
+		"E.TTTT.....~~~~~~..jjjjj..E..E",
+		"E.TTTT.....~~~~~~..jjjjj.....E",
+		"E.W#W#.E....~~~~...jjjjj..E..E",
+		"E......,,,,,,,,,,,,,,,,,,,,.jE",
+		"EE..f.,....E.........E....,.jE",
+		"E.....,..........f........,..E",
+		"UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE",
+		"E.....,...................,.EE",
+		"E.jjj.,,,,,,,,,,,,,,,,,,,,,..E",
+		"E.jjj....E.......E.......E...E",
+		"E.jjj..EEEEEEbbbbbbbEEEEEE..EE",
+		"EEjjjbEE..jjjjjjjjjj....EE...E",
+		"EEjjjbEE..jjjjjjjjjj.........E",
+		"EE.j.bEE..jjjjjjjjjj..E..f...E",
+		"EEjjjbEE..jjjj.......EEE.....E",
+		"EEjjjbEE..bbbbbbbbbbbbbbbbbbbE",
+		"E.jjj....................,...E",
+		"EE.f......E....E.....,,,,,...E",
+		"EEEEE.....EEEEEE.....,EEEEEEEE",
+		"EEEEEEEEEEEEEEEEEEEEE,EEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 21,
+			"y": 31,
+			"a": "badajoz",
+			"ax": 24,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"a": "alburquerque",
+			"ax": 12,
+			"ay": 14,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 20,
+			"y": 30,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Badajoz",
+			"texto": [
+				"Badajoz, al sur."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Alburquerque",
+			"texto": [
+				"Alburquerque, al norte."
+			]
+		},
+		{
+			"x": 26,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/vaquero",
+			"id": "vaquero_paso",
+			"nombre": "el vaquero del paso canadiense",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "27,19",
+			"especie": "gazapin",
+			"nivel": 8,
+			"mote": "Liebre",
+			"equipo": "crotora:8:Garza | hozon:9:Cencerro",
+			"perras": 70,
+			"texto": [
+				"Vaquero: ¡Quieto! Por el paso canadiense no cruza nadie sin medirse conmigo."
+			],
+			"texto_entre": "Vaquero: ¡Arrea! | Vaquero: Me queda el grande.",
+			"texto_gana": [
+				"Vaquero: Vale, vale. Pasa. Y cierra al salir."
+			],
+			"texto_despues": [
+				"Vaquero: Pasa, pasa. Las vacas ni se han enterado."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "pastora_dehesa",
+			"nombre": "la pastora de la dehesa",
+			"guion": "combate",
+			"vista": 5,
+			"mira": "derecha",
+			"especie": "crotora",
+			"nivel": 9,
+			"mote": "Zancuda",
+			"equipo": "meloncin:9:Rabilargo",
+			"perras": 60,
+			"texto": [
+				"Pastora: ¡Eh, tú! Por mi camino se pasa combatiendo."
+			],
+			"texto_entre": "Pastora: Todavía me queda otra.",
+			"texto_gana": [
+				"Pastora: Pues sí que vienes preparado."
+			],
+			"texto_despues": [
+				"Pastora: Alburquerque está ahí arriba, tras la cuesta."
+			]
+		},
+		{
+			"x": 20,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "pescador_charca",
+			"nombre": "el pescador de la charca",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "izquierda",
+			"especie": "charquera",
+			"nivel": 8,
+			"mote": "Croá",
+			"equipo": "galapozo:9:Tostón",
+			"perras": 60,
+			"texto": [
+				"Pescador: ¡Chsss! Me espantas los peces. Esto se arregla combatiendo."
+			],
+			"texto_entre": "Pescador: Aún tengo otra en el cubo.",
+			"texto_gana": [
+				"Pescador: Bueno. Hoy tampoco picaban."
+			],
+			"texto_despues": [
+				"Pescador: En la charca hay ranas, galápagos y algún barbo."
+			]
+		},
+		{
+			"x": 6,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "cortijera",
+			"nombre": "la cortijera",
+			"texto": [
+				"Cortijera: El cortijo está cerrado. Si buscas Alburquerque, sigue el camino al norte."
+			]
+		},
+		{
+			"x": 25,
+			"y": 25,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"bandera": "cogido_dehesa_norte_25_25"
+		},
+		{
+			"x": 22,
+			"y": 1,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_dehesa_norte_22_1"
+		}
+	]
+}

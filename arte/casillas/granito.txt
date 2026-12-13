@@ -1,0 +1,17 @@
+// Bolo de granito (berrocal): no se pasa
+................
+....kkkkkkk.....
+..kkSSSSSSakk...
+.kSSSSSSSSaaak..
+.kSSmSSSSSaaaAk.
+kSSSSSSSaSaaaAAk
+kSSSSSSSSaaaaAAk
+kSSaSSSSaaaaAAAk
+kSSSSSSaaaAaAAAk
+kaSSSaaaaaaAAAek
+kaaaaaaaAaAAAAek
+kaaAaaaaaAAAAeek
+.kaaaaAAAAAAeek.
+.kkAAAAAAAeeekk.
+...kkkkkkkkkk...
+................

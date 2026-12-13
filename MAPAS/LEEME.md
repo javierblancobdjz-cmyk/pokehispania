@@ -88,6 +88,14 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `n` | banco | no se pisa |
 | `t` | tobogán | no se pisa |
 | `u` | columpio | no se pisa |
+| `Y` | alcornoque | no se pisa |
+| `Z` | granito | no se pisa |
+| `U` | bancal | solo se cruza bajando (ver «Mapas con barreras») |
+| `o` | boca de cueva |  |
+| `q` | pared de cueva | no se pisa |
+| `w` | suelo de cueva |  |
+| `z` | pedregal de cueva | hierba alta: saltan alimañas |
+| `l` | salida de la cueva (la luz de fuera) |  |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 
@@ -98,9 +106,11 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `nombre` | Nombre del sitio. |
 | `rotulo` | Lo que sale en el cartelito de arriba a la izquierda. |
 | `interior` | `si` dentro de una casa, `no` al aire libre. |
-| `region` | En qué punto del mapa de la región cuenta (badajoz, vegas, merida, siberia, llanos, caceres). Se puede dejar sin poner. |
+| `region` | En qué punto del mapa de la región cuenta (badajoz, vegas, merida, siberia, llanos, caceres, dehesa_norte, alburquerque, sierra_san_pedro, alcantara). Se puede dejar sin poner. |
 | `pesca` | Qué sale al pescar. |
 | `hierba j: zona` | Qué alimañas saltan en la hierba alta de letra `j`. Las zonas están en `datos/encuentros.json`. Si el mapa tiene hierba alta, esta línea es obligatoria. |
+| `oscuro` | `si` = cueva: solo se ve un círculo alrededor del jugador. |
+| `al_perder` | Dónde despierta quien pierde un combate en este mapa (`al_perder: alburquerque 4,4 arriba`), si el combate no dice otra cosa. Solo vale cuando ya se ha estado en ese sitio; si no, en casa. |
 | `al_entrar` | Texto que sale la primera vez que se entra. Con `al_entrar_bandera` se apunta que ya salió. |
 
 ## Salidas: cómo se conecta un mapa con otro
@@ -144,6 +154,29 @@ texto: Puesto de campo. | No tocar las muestras.
 | `texto_debilitado` | Con `captura: si`: lo que se dice si se la debilita en vez de capturarla (entonces no cuenta y se puede repetir). |
 | `marca` | Con `captura: si`: la marca que queda en el Cuaderno al capturarla (por ejemplo `con collar`). |
 | `entrada` | Con `guion: combate`: `jefe` = entra en combate como los grandes (ver abajo). |
+
+## Mapas con barreras: entrenadores que te ven, pruebas, cosas que se recogen, bancales y cuevas
+
+Sirven para cualquier mapa (se estrenaron en la ruta de Alcántara: `dehesa_norte.txt`, `sierra_san_pedro.txt`, `cueva_san_pedro.txt`). Todo son líneas de una COSA, menos el bancal (una letra) y `oscuro` (arriba del dibujo).
+
+| Línea | Qué hace |
+|---|---|
+| `vista: 4` y `mira: abajo` | Con `guion: combate`: el entrenador vigila cuatro casillas en línea recta hacia donde mira (`arriba`, `abajo`, `izquierda`, `derecha`). Si el jugador pisa una, le sale un «!», se acerca andando y hay combate sin pulsar nada. Lo que no se pisa (y otras cosas) le tapa la vista. Vencido, ya no llama. Se le esquiva no pisando su línea. |
+| `bloquea: si` | Tapa el paso: chocar con ella es como hablarle (no hace falta pulsar). |
+| `se_aparta: 9,14` | Con `bloquea: si`: al perder el combate (o al cumplirse la prueba) se va andando a esa casilla y se queda allí para siempre. No puede ser una casilla pegada a su puesto en línea recta (ahí puede estar el jugador): en diagonal o más lejos. Sin esta línea, se queda donde está. |
+| `tipo: recoger` y `objeto_mision: pana` | Algo que se coge al chocar con ello (una pana de corcho, una oveja, una huella). Desaparece y suma uno a la cuenta de `pana`. `texto` es lo que se dice al cogerlo. |
+| `tipo: prueba` y `pide: pana x3` | Alguien que no deja pasar hasta que se le lleven tres `pana`. Mientras faltan dice `texto` y «Llevas 1 de 3.». Al cumplir dice `texto_cumple`, da el `premio` y, si lleva `se_aparta`, se aparta. Después dice `texto_despues`. Deja la bandera `hecha_<id>`. |
+| `premio: unguento:2` | Con `tipo: prueba`: lo que regala al cumplirla (un artículo de `datos/tienda.json` o de `datos/objetos.json` y cuántos). |
+| `tipo: paso_oculto` y `pide: huella x3` | Algo que tapa una casilla (una mata de jara) hasta reunir lo que pide; entonces desaparece sola y, quien recoge la última, lee `texto_abre`. Puede estar encima de una salida. Mientras tanto, al mirarla dice `texto`. |
+| `tipo: objeto`, `objeto: red_fina`, `cantidad: 2` | Un objeto en el suelo (una bolsa): se coge una vez, al chocar con él. Sin `cantidad` es uno. Sin `sprite` se pinta la bolsa. |
+| `oculto: si` | Con `tipo: objeto`: no se ve ni estorba; se encuentra al pisar su casilla o al mirarla. |
+| `equipo` | Como en cualquier combate: las que salen detrás de la primera (dos o tres alimañas por entrenador). |
+| `puesto: alburquerque` | Con `guion: tienda`: vende lo mismo que la tía Paca, pero dice los textos de `textos_alburquerque` de `datos/tienda.json`. |
+
+- **Bancal (`U`)**: un escalón. Desde arriba se baja de un salto (el jugador cae dos casillas más abajo); desde abajo es un muro. Debajo de cada `U` tiene que haber una casilla que se pise.
+- **Cueva**: `oscuro: si` e `interior: si` arriba del dibujo, paredes `q`, suelo `w`, pedregal `z` (con su línea `hierba z: zona`) y salidas `l`. Fuera, la boca es la letra `o` con su salida.
+- Lo recogido, las pruebas cumplidas y los que se han apartado se guardan en la partida (banderas `cogido_<mapa>_<x>_<y>`, `hecha_<id>`, `vencido_<id>` y la cuenta `cuenta_<clase>`).
+- `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás del corchero), que nadie se queda encerrado al bajar un bancal o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
 
 ## Que las salidas se vean
 

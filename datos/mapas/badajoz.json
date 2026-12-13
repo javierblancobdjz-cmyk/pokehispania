@@ -8,12 +8,12 @@
 		"r": "badajoz_rio"
 	},
 	"filas": [
-		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
-		"~~~rr.....KAAAAAAAAQ.........E",
-		"~~~rr.....m,,,,,,,,m...f.....E",
-		"~~~r.....bKAAK,,KAAKb........E",
-		"~~~rr.........,,.........f...E",
-		"~~~rr..f......,,.............E",
+		"EEEEEEEEEEEEEEEEEEEEEEEE,EEEEE",
+		"~~~rr.....KAAAAAAAAQ....,....E",
+		"~~~rr.....m,,,,,,,,m...f,....E",
+		"~~~r.....bKAAK,,KAAKb...,....E",
+		"~~~rr.........,,........,f...E",
+		"~~~rr..f......,,,,,,,,,,,....E",
 		"~~~r...TTTT...,,....TTTTTT...E",
 		"~~~rr..TTTT...,,....TTTTTT...E",
 		"~~~rr.bWP#Wb..,,...bW#P#WWb..E",
@@ -62,6 +62,14 @@
 			"a": "tienda",
 			"ax": 4,
 			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 24,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 21,
+			"ay": 30,
 			"dir": "arriba"
 		}
 	],
@@ -194,6 +202,26 @@
 			"rotulo": "Las Vegas",
 			"texto": [
 				"Al este, las Vegas del Guadiana."
+			]
+		},
+		{
+			"x": 24,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "muralla_ganada",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 23,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Alburquerque",
+			"texto": [
+				"Al norte, la dehesa y Alburquerque."
 			]
 		}
 	]

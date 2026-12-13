@@ -1,5 +1,5 @@
 {
-	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier.",
+	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier. textos_<puesto>: lo que dice quien vende en otro puesto (una cosa del mapa con «guion: tienda» y «puesto: <puesto>»).",
 	"moneda": "perras",
 	"articulos": [
 		{
@@ -40,5 +40,13 @@
 		"otra": "Tía Paca: Otra para el zurrón.",
 		"sin_dinero": "Tía Paca: Con eso no te llega ni para el nudo. Vuelve cuando tengas perras.",
 		"salir": "Tía Paca: Y abrígate, que en la Siberia refresca."
+	},
+	"textos_alburquerque": {
+		"entrar": "Tendera: Redes y ungüentos, lo mismo que en Badajoz y al mismo precio.",
+		"sin_bandera": "Tendera: Sin cuaderno no te puedo vender redes.",
+		"compra": "Tendera: Aquí tienes.",
+		"otra": "Tendera: Otra.",
+		"sin_dinero": "Tendera: No te llega. Vuelve con más perras.",
+		"salir": "Tendera: Ojo en la sierra."
 	}
 }

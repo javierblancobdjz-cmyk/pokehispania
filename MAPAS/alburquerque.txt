@@ -1,0 +1,98 @@
+// Mapa «alburquerque». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Ruta de Alcántara (piloto de mapas con barreras, 13-12-2026). Los textos marcados «PROVISIONAL» los sustituye el guion.
+
+nombre: Alburquerque
+rotulo: ALBURQUERQUE
+interior: no
+region: alburquerque
+
+MAPA
+   0         1         2     
+   01234567890123456789012345
+00 EEEEEEEEEEEEEEEEEEEEEE,EEE
+01 EKAAAAAQE.....TTTT....,..E
+02 Em,,,,,mE.f...TTTT....,..E
+03 Em,,,,,mE.....W##W..,,,..E
+04 Em,,,,,mE.........,,,....E
+05 EKAA,AAKE..TTTT...,......E
+06 E...,......TTTT...,..b...E
+07 E.b.,,,,,..W##W...,......E
+08 E.......,.........,..TTT.E
+09 ETTTT...,,,,,,,,,,,..TTT.E
+10 ETTTT......,.........#W#.E
+11 EW##W..f...,....b........E
+12 E......,,,,,..........f..E
+13 E.b....,.................E
+14 E......,,,,,,............E
+15 EEEEEEEEEEEE,EEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+12,15 -> dehesa_norte 5,1 abajo
+22,0 -> sierra_san_pedro 3,28 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+COSA 13,14
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Badajoz
+texto: Al sur, la dehesa y Badajoz.
+
+COSA 23,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Sierra de San Pedro
+texto: Al norte, la Sierra de San Pedro. Más allá, Alcántara.
+
+COSA 5,6
+rotulo: Castillo de Luna
+tipo: cartel
+texto: Castillo de Luna, siglo XV. Desde la torre se ve Portugal.
+
+// ---- el patio del castillo: aquí se descansa y aquí se despierta quien pierde en la dehesa, la sierra o la cueva
+COSA 3,2
+tipo: npc
+sprite: personas/vigilante
+id: guardesa_castillo
+nombre: la guardesa del castillo
+guion: curar
+// PROVISIONAL
+texto: Guardesa: En el patio del castillo se descansa. Sentaos un rato a la sombra.
+
+COSA 5,2
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_castillo
+nombre: la Dra. Blanco
+si_bandera: parque_limpio
+guion: arca
+// PROVISIONAL
+texto: Dra. Blanco: Hay furtivos en la sierra, vestidos de guardas. Ve con ojo. El arca la tengo aquí.
+
+// ---- el puesto: redes y ungüentos
+COSA 9,8
+tipo: npc
+sprite: personas/frutera
+id: tendera_alburquerque
+nombre: la tendera del puesto
+guion: tienda
+puesto: alburquerque
+
+COSA 15,8
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_alburquerque
+nombre: el abuelo de la cuesta
+// PROVISIONAL
+texto: Abuelo: Aquí todas las calles suben al castillo. Y luego hay que bajarlas.
+
+COSA 20,12
+tipo: npc
+sprite: personas/nino
+id: nino_alburquerque
+nombre: el niño de la plaza
+// PROVISIONAL
+texto: Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada.

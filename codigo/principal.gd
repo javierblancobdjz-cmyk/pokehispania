@@ -547,6 +547,8 @@ func iniciar_encuentro(zona: String) -> void:
 func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perder: String = "", extra: Dictionary = {}) -> String:
 	var antes: bool = mundo.bloqueado
 	mundo.bloqueado = true
+	if al_perder == "":
+		al_perder = mundo.al_perder_del_mapa()  # el mapa dice dónde se despierta (el castillo de Alburquerque)
 	var c := Combate.new()
 	c.principal = self
 	c.rival = rival

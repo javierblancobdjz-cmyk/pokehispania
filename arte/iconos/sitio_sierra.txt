@@ -1,0 +1,10 @@
+// Mapa de la región: sierra (dos peñas)
+.........
+....k....
+...kAk...
+..kAAAk.k
+.kAaAAAkA
+kAaaAAkAA
+kaaaAkAaA
+kaaaAAaaA
+kkkkkkkkk

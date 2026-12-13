@@ -1,0 +1,132 @@
+{
+	"nombre": "Alcántara",
+	"rotulo": "ALCÁNTARA",
+	"interior": false,
+	"region": "alcantara",
+	"pesca": "tajo_pesca",
+	"al_perder": "alcantara 16,13 arriba",
+	"filas": [
+		"EEEEEEEEEEEEvvvvvvEEEEEEEEEEEE",
+		"EEEEEEEEEEEE......EEEEEEEEEEEE",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"E..bb......mm.,,.mm......bb..E",
+		"E.....TTTT....,,....TTTT.....E",
+		"E.....TTTT....,,....TTTT.....E",
+		"E.b...W##W..,,,,....W##W..b..E",
+		"E...........,mmmmmmmmmmmmmmmmE",
+		"E..,,,,,,,,,,.....f....TTTT..E",
+		"E..,......n....n.......TTTT..E",
+		"E..,........f..........W##W..E",
+		"E..,..TTTT...................E",
+		"E..,..TTTT.bbbbbbbbbbbbbbbbbbE",
+		"E..,..W##W...........b.......E",
+		"E..,,,,,,,,,,,,..............E",
+		"EEEEEEEEEEEEEE,EEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 14,
+			"y": 17,
+			"a": "sierra_san_pedro",
+			"ax": 32,
+			"ay": 1,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 15,
+			"y": 16,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Sierra de San Pedro",
+			"texto": [
+				"Al sur, la Sierra de San Pedro."
+			]
+		},
+		{
+			"x": 16,
+			"y": 7,
+			"rotulo": "Puente romano",
+			"tipo": "cartel",
+			"texto": [
+				"Puente de Alcántara, año 104, en tiempos del emperador Trajano.",
+				"Casi dos mil años sobre el Tajo."
+			]
+		},
+		{
+			"x": 17,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Monfragüe",
+			"texto": [
+				"Monfragüe, río arriba (próximamente)."
+			]
+		},
+		{
+			"x": 14,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/barquero",
+			"id": "barquero_alcantara",
+			"nombre": "el barquero de Alcántara",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "16,6",
+			"entrada": "jefe",
+			"especie": "nutrio",
+			"nivel": 10,
+			"mote": "Remos",
+			"equipo": "negrota:10:Viuda | barbazon:10:El Abuelo",
+			"ataques": "embestida | picotazo",
+			"perras": 250,
+			"texto": [
+				"Barquero: Este puente lleva dos mil años aquí y yo casi.",
+				"Barquero: Antes cruzabais en mi barca. Ahora, si quieres pasar, gánamelo."
+			],
+			"texto_entre": "Barquero: Esa era la del río. Ahora, la del cortado. | Barquero: Y ahora el abuelo de todos los barbos.",
+			"texto_gana": [
+				"Barquero: Pues sí que sabes remar tú. El puente es tuyo."
+			],
+			"texto_despues": [
+				"Barquero: Río arriba está Monfragüe. Cuando abran el camino, avísame."
+			]
+		},
+		{
+			"x": 15,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_no_bandera": "vencido_barquero_alcantara",
+			"texto": [
+				"La barca del barquero, varada en mitad del paso."
+			]
+		},
+		{
+			"x": 16,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "hospedera_alcantara",
+			"nombre": "la hospedera de Alcántara",
+			"guion": "curar",
+			"texto": [
+				"Hospedera: Sentaos en el banco, que del puente se vuelve cansado."
+			]
+		},
+		{
+			"x": 8,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "turista_alcantara",
+			"nombre": "el turista del puente",
+			"texto": [
+				"Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra."
+			]
+		}
+	]
+}

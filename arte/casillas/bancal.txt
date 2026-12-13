@@ -1,0 +1,17 @@
+// Bancal de piedra: se baja de un salto, no se sube
+hhhhhhhhhhhhhhhh
+hHhhhhhhHhhhhhhh
+kkkkkkkkkkkkkkkk
+SSSkSSSSSkSSSSkS
+SaakSSaaakSSaakS
+kkkkkkkkkkkkkkkk
+aakSSSSakSSSakSS
+AakSaaAakSaaakSa
+kkkkkkkkkkkkkkkk
+SSSkSSSSSkSSSSkS
+AaakSaaaakSaaakA
+kkkkkkkkkkkkkkkk
+eeeeeeeeeeeeeeee
+HHHHHHHHHHHHHHHH
+hhHhhhhhhhhHhhhh
+hhhhhhhhhhhhhhhh

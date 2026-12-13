@@ -1,5 +1,5 @@
 {
-	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo o jaral (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo.",
+	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo, jaral o sierra (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo.",
 	"nombre": "Extremadura",
 	"silueta": [
 		[
@@ -190,6 +190,10 @@
 		"siberia",
 		"llanos",
 		"caceres",
+		"dehesa_norte",
+		"alburquerque",
+		"sierra_san_pedro",
+		"alcantara",
 		"plasencia",
 		"zafra"
 	],
@@ -322,6 +326,79 @@
 			"y": 0.76,
 			"nota": "Al sur. Carretera cortada.",
 			"tipo": "ciudad"
+		},
+		"dehesa_norte": {
+			"nombre": "Dehesa del norte",
+			"x": 0.185,
+			"y": 0.505,
+			"mapa": "dehesa_norte",
+			"mapas": [
+				"dehesa_norte"
+			],
+			"entrada": {
+				"x": 21,
+				"y": 29,
+				"dir": "arriba"
+			},
+			"nota": "Encinas, cercas, una charca y un vaquero en el paso.",
+			"pequeno": true,
+			"corto": "Dehesa",
+			"tipo": "campo",
+			"rotulo": "derecha"
+		},
+		"alburquerque": {
+			"nombre": "Alburquerque",
+			"x": 0.2,
+			"y": 0.44,
+			"mapa": "alburquerque",
+			"mapas": [
+				"alburquerque"
+			],
+			"entrada": {
+				"x": 12,
+				"y": 13,
+				"dir": "arriba"
+			},
+			"nota": "Calles en cuesta y el castillo de Luna. Allí se descansa.",
+			"tipo": "ciudad",
+			"rotulo": "derecha"
+		},
+		"sierra_san_pedro": {
+			"nombre": "Sierra de San Pedro",
+			"x": 0.265,
+			"y": 0.385,
+			"mapa": "sierra_san_pedro",
+			"mapas": [
+				"sierra_san_pedro",
+				"cueva_san_pedro"
+			],
+			"entrada": {
+				"x": 3,
+				"y": 28,
+				"dir": "arriba"
+			},
+			"nota": "Alcornoques, bolos de granito y una cueva.",
+			"pequeno": true,
+			"corto": "S. San Pedro",
+			"tipo": "sierra",
+			"rotulo": "derecha"
+		},
+		"alcantara": {
+			"nombre": "Alcántara",
+			"x": 0.23,
+			"y": 0.295,
+			"mapa": "alcantara",
+			"mapas": [
+				"alcantara"
+			],
+			"entrada": {
+				"x": 14,
+				"y": 15,
+				"dir": "arriba"
+			},
+			"nota": "El puente romano sobre el Tajo.",
+			"tipo": "ciudad",
+			"rotulo": "derecha"
 		}
 	},
 	"caminos": [
@@ -352,6 +429,22 @@
 		[
 			"merida",
 			"zafra"
+		],
+		[
+			"badajoz",
+			"dehesa_norte"
+		],
+		[
+			"dehesa_norte",
+			"alburquerque"
+		],
+		[
+			"alburquerque",
+			"sierra_san_pedro"
+		],
+		[
+			"sierra_san_pedro",
+			"alcantara"
 		]
 	],
 	"salidas": [

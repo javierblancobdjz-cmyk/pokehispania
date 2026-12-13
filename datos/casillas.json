@@ -1,5 +1,5 @@
 {
-	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas. alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio.",
+	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas. alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio. Y: alcornoque (árbol alto). Z: bolo de granito. U: bancal (bancal: solo se cruza bajando, de un salto a la casilla de debajo; desde abajo y de lado es un muro). o: boca de cueva (se pisa: lleva su salida). q: pared de cueva. w: suelo de cueva. z: pedregal de cueva (saltan alimañas). l: salida de la cueva, con luz.",
 	".": {
 		"sprite": "casillas/hierba",
 		"color": "74c365",
@@ -248,5 +248,55 @@
 		"base": ".",
 		"color": "3f8fc0",
 		"solido": true
+	},
+	"Y": {
+		"sprite": "casillas/alcornoque",
+		"base": ".",
+		"color": "2f6b3a",
+		"solido": true,
+		"alto": true,
+		"nombre": "alcornoque"
+	},
+	"Z": {
+		"sprite": "casillas/granito",
+		"base": ".",
+		"color": "a8b5b2",
+		"solido": true,
+		"nombre": "granito"
+	},
+	"U": {
+		"sprite": "casillas/bancal",
+		"color": "d6dcde",
+		"solido": true,
+		"bancal": true,
+		"nombre": "bancal (solo se baja)"
+	},
+	"o": {
+		"sprite": "casillas/boca_cueva",
+		"base": ".",
+		"color": "14201b",
+		"nombre": "boca de cueva"
+	},
+	"q": {
+		"sprite": "casillas/cueva_pared",
+		"color": "3d4a4c",
+		"solido": true,
+		"nombre": "pared de cueva"
+	},
+	"w": {
+		"sprite": "casillas/cueva_suelo",
+		"color": "6f7d7c",
+		"nombre": "suelo de cueva"
+	},
+	"z": {
+		"sprite": "casillas/cueva_pedregal",
+		"color": "6f7d7c",
+		"encuentro": true,
+		"nombre": "pedregal de cueva"
+	},
+	"l": {
+		"sprite": "casillas/cueva_salida",
+		"color": "f2e3a0",
+		"nombre": "salida de la cueva"
 	}
 }
