@@ -537,13 +537,13 @@
 			"nombre": "la vecina de la plaza de Cáceres",
 			"mapa": "caceres",
 			"x": 9,
-			"y": 8
+			"y": 12
 		},
 		"turista": {
 			"nombre": "la turista del mapa",
 			"mapa": "caceres",
-			"x": 14,
-			"y": 9
+			"x": 13,
+			"y": 13
 		},
 		"campanero": {
 			"nombre": "el campanero",
@@ -555,19 +555,19 @@
 			"nombre": "la frutera",
 			"mapa": "caceres",
 			"x": 3,
-			"y": 8
+			"y": 12
 		},
 		"abuelo_banco": {
 			"nombre": "el abuelo del banco",
 			"mapa": "caceres",
-			"x": 20,
-			"y": 9
+			"x": 12,
+			"y": 10
 		},
 		"nino_tirachinas": {
 			"nombre": "el niño del tirachinas",
 			"mapa": "caceres",
 			"x": 21,
-			"y": 14
+			"y": 28
 		},
 		"aldonza": {
 			"nombre": "la cetrera Aldonza",
@@ -591,7 +591,7 @@
 			"nombre": "la Dra. Blanco",
 			"mapa": "caceres",
 			"x": 2,
-			"y": 9
+			"y": 13
 		},
 		"mama": {
 			"nombre": "Mamá",

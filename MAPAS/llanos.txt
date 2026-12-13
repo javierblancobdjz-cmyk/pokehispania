@@ -40,7 +40,7 @@ FIN
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 14,20 -> merida 14,1 abajo
-14,0 -> caceres 12,14 arriba
+14,0 -> caceres 12,28 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

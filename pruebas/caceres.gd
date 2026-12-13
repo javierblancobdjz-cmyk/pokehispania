@@ -122,6 +122,19 @@ func a_redes(intentos: int = 80) -> String:
 	await pasar_textos()
 	return res[0]
 
+## Casillas a las que se llega andando desde esa, tal como está ahora el mapa (con sus personas y cosas).
+func _alcance(x: int, y: int) -> Dictionary:
+	var vistos := {Vector2i(x, y): true}
+	var cola: Array = [Vector2i(x, y)]
+	while not cola.is_empty():
+		var p: Vector2i = cola.pop_back()
+		for v in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var q: Vector2i = p + v
+			if not vistos.has(q) and M.transitable(q.x, q.y):
+				vistos[q] = true
+				cola.append(q)
+	return vistos
+
 func _correr() -> void:
 	await cuadros(5)
 	P.pulsar("aceptar")  # Continuar
@@ -188,7 +201,7 @@ func _correr() -> void:
 
 	# ---- misión 7: Cáceres
 	await paso_desde("llanos", 14, 1, "arriba")
-	ok(M.mapa_id == "caceres" and M.jx == 12 and M.jy == 14, "por el norte de los Llanos se entra en Cáceres (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "caceres" and M.jx == 12 and M.jy == 28, "por el norte de los Llanos se entra en Cáceres (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 	ok(Misiones.estado("nido_por_los_suelos") == "activa", "al entrar en Cáceres empieza sola «Nido por los suelos»")
 	ok(not M.transitable(4, 3) and M.objeto_en(12, 3) == null and M.objeto_en(17, 2) == null and M.objeto_en(17, 5) != null, "el vigilante tapa la escalera, no hay cartel del norte ni Crotora, y el nido está en el suelo")
 	var sale := false
@@ -196,6 +209,16 @@ func _correr() -> void:
 		if s["a"] != "llanos" and s["a"] != "parque":
 			sale = true
 	ok(not sale, "Cáceres no tiene salida a ningún mapa que no exista")
+	# ---- la ciudad: plaza con fuente, bancos y soportales; reja del norte; escalera de piedra; calles que conectan; premio del callejón
+	ok(M.letra(11, 12) == "F" and not M.transitable(11, 12) and not M.transitable(9, 10) and not M.transitable(13, 10) and not M.transitable(10, 9), "la plaza: la fuente, los dos bancos y los soportales no se atraviesan")
+	ok(M.letra(12, 2) == "V" and not M.transitable(12, 2) and M.letra(4, 2) == "H" and M.letra(4, 3) == "H", "la puerta del norte es un arco con reja cerrada y la escalera de la muralla es de piedra")
+	ok(not M.transitable(5, 12) and not M.transitable(13, 28) and not M.transitable(7, 17) and not M.transitable(1, 13), "el contenedor y los carteles no se atraviesan")
+	var llega := _alcance(12, 28)
+	ok(llega.has(Vector2i(11, 13)) and llega.has(Vector2i(12, 4)) and llega.has(Vector2i(18, 6)) and llega.has(Vector2i(4, 4)) and llega.has(Vector2i(2, 14)) and llega.has(Vector2i(20, 28)) and llega.has(Vector2i(19, 16)), "desde el arco se llega andando a la plaza, a la puerta del norte, al campanario, al pie de la escalera, a la puerta del parque, al niño y al callejón")
+	ok(not llega.has(Vector2i(5, 1)) and not llega.has(Vector2i(0, 14)), "y ni a lo alto de la muralla (vigilante) ni al parque (cadena) se pasa todavía")
+	var finas: int = Partida.cuantos("red_fina")
+	await paso_desde("caceres", 19, 16, "derecha")
+	ok(Partida.cuantos("red_fina") == finas + 2 and Partida.bandera("cogido_caceres_20_16") and M.transitable(20, 16), "el premio del callejón: una bolsa con 2 redes finas, que se coge una vez")
 	await hablar_con("campanero")
 	ok(Misiones.estado("nido_por_los_suelos") == "hecha" and Partida.bandera("caceres_visitado") and Misiones.estado("ramas_de_higuera") == "activa", "el campanero cumple la 7 y da la 8 en la misma conversación")
 
@@ -212,7 +235,7 @@ func _correr() -> void:
 	await hablar_con("campanero")
 	ok(Misiones.estado("nino_del_tirachinas") == "activa", "sin ganar al niño, el campanero espera")
 	perras = Partida.cuantos("perras")
-	await hablar_desde("caceres", 20, 14, "derecha")
+	await hablar_desde("caceres", 20, 28, "derecha")
 	var rn: String = await combatir()
 	ok(rn == "victoria" and Partida.bandera("vencido_nino_tirachinas") and Partida.cuantos("perras") == perras + 30, "ganar al niño del tirachinas da 30 perras (%s)" % rn)
 	await hablar_con("campanero")

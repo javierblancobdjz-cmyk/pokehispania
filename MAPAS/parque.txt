@@ -37,7 +37,7 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-25,7 -> caceres 1,10 derecha
+25,7 -> caceres 1,14 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

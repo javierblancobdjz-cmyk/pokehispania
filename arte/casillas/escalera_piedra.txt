@@ -1,0 +1,17 @@
+// Escalera de piedra (la de la muralla de Cáceres): peldaños entre dos pretiles
+kASSSSSSSSSSSSAk
+kASmSSSSSSSSSSAk
+kAaaaaaaaaaaaaAk
+kAeeeeeeeeeeeeAk
+kASSSSSSSSSSSSAk
+kASSSSSSSSmSSSAk
+kAaaaaaaaaaaaaAk
+kAeeeeeeeeeeeeAk
+kASSSSSSSSSSSSAk
+kASSSmSSSSSSSSAk
+kAaaaaaaaaaaaaAk
+kAeeeeeeeeeeeeAk
+kASSSSSSSSSSSSAk
+kASSSSSSSmSSSSAk
+kAaaaaaaaaaaaaAk
+kAeeeeeeeeeeeeAk

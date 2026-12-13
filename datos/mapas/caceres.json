@@ -6,25 +6,39 @@
 	"filas": [
 		"KAAAKAAAAAANAAAANAAAAAAK",
 		"mRRRRRRRRRRRRRRRRRRRRRRm",
-		"mmmmpmmmmmmKvKmmmTmmmmmm",
-		"m...p.......R....#..TTTm",
-		"m...........R....#..TTTm",
-		"mTTTT.......R.......W#Wm",
-		"mTTTT..RRRRRRRRRRR.....m",
-		"mW#W#..RRRRRRRRRRR.....m",
-		"m......RRRRRRRRRRR..f..m",
-		"m.f....RRRRRRRRRRR.....m",
-		",,,,,,,RRRRRRRRRRR.E...m",
-		"m.TTTT......R..........m",
-		"m.TTTT......R....f.....m",
-		"m.W#W#b.....R..........m",
-		"m...........R..........m",
+		"mmmmHmmmmmmKVKmmmTmmmmmm",
+		"m...H.......R....#..TTTm",
+		"m.n.R..f....R....#..TTTm",
+		"m...RRRRR...R.......W#Wm",
+		"m.f.....RRRRRRRRRRRR..bm",
+		"mdddddddTTTTTTTddddSdddm",
+		"m.......TTTTTTT....S...m",
+		"mTTTT...IIIIIII....R.f.m",
+		"mTTTT...RkRRRkR....R...m",
+		"mW#W#...RRRRRRRRRRRR...m",
+		"m.....RRRRRFRRRTTTRTTTTm",
+		"m.....RRRRRRRRRTTTRTTTTm",
+		",,,,,,RRRRRRRRRW#WR#W#Wm",
+		"m.TTTT.....R...d.fR.fZdm",
+		"m.TTTT.....S...dn.....dm",
+		"m.W#W#b....R...ddddddddm",
+		"m..........R...E.......m",
+		"m.E...RRRRRR.......hhh.m",
+		"m.....S........f...hhh.m",
+		"mdddddSddddddddddddddddm",
+		"m.....R.TTTT...........m",
+		"m.b...R.TTTT.E..TTTT...m",
+		"m.....R.W#W#....TTTT...m",
+		"m..f..RRRRRRR...W#W#...m",
+		"m.E....TTTT.R.......Z..m",
+		"m......TTTT.S..f.......m",
+		"m......W#W#.R..........m",
 		"KAAAANAAAAAKRKAAAANAAAAK"
 	],
 	"salidas": [
 		{
 			"x": 12,
-			"y": 15,
+			"y": 29,
 			"a": "llanos",
 			"ax": 14,
 			"ay": 1,
@@ -32,7 +46,7 @@
 		},
 		{
 			"x": 0,
-			"y": 10,
+			"y": 14,
 			"a": "parque",
 			"ax": 24,
 			"ay": 7,
@@ -42,7 +56,7 @@
 	"objetos": [
 		{
 			"x": 13,
-			"y": 14,
+			"y": 28,
 			"tipo": "cartel",
 			"texto": [
 				"CÁCERES. Ciudad monumental, Patrimonio de la Humanidad desde 1986.",
@@ -60,7 +74,7 @@
 		},
 		{
 			"x": 18,
-			"y": 14,
+			"y": 28,
 			"tipo": "cartel",
 			"texto": [
 				"Muralla almohade, del siglo XII.",
@@ -69,7 +83,7 @@
 		},
 		{
 			"x": 7,
-			"y": 13,
+			"y": 17,
 			"tipo": "cartel",
 			"texto": [
 				"Zona de especial protección para las aves. Sí, en plena ciudad.",
@@ -78,7 +92,7 @@
 		},
 		{
 			"x": 9,
-			"y": 8,
+			"y": 12,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "vecina_caceres",
@@ -88,8 +102,8 @@
 			]
 		},
 		{
-			"x": 14,
-			"y": 9,
+			"x": 13,
+			"y": 13,
 			"tipo": "npc",
 			"sprite": "personas/turista",
 			"id": "turista",
@@ -161,7 +175,7 @@
 		},
 		{
 			"x": 3,
-			"y": 8,
+			"y": 12,
 			"tipo": "npc",
 			"sprite": "personas/frutera",
 			"id": "frutera",
@@ -171,8 +185,8 @@
 			]
 		},
 		{
-			"x": 20,
-			"y": 9,
+			"x": 12,
+			"y": 10,
 			"tipo": "npc",
 			"sprite": "personas/abuelo",
 			"id": "abuelo_banco",
@@ -184,8 +198,8 @@
 			]
 		},
 		{
-			"x": 20,
-			"y": 9,
+			"x": 12,
+			"y": 10,
 			"tipo": "npc",
 			"sprite": "personas/abuelo",
 			"id": "abuelo_banco",
@@ -197,8 +211,8 @@
 			]
 		},
 		{
-			"x": 20,
-			"y": 9,
+			"x": 12,
+			"y": 10,
 			"tipo": "npc",
 			"sprite": "personas/abuelo",
 			"id": "abuelo_banco",
@@ -211,7 +225,7 @@
 		},
 		{
 			"x": 21,
-			"y": 14,
+			"y": 28,
 			"tipo": "npc",
 			"sprite": "personas/nino_tirachinas",
 			"id": "nino_tirachinas",
@@ -224,7 +238,7 @@
 		},
 		{
 			"x": 21,
-			"y": 14,
+			"y": 28,
 			"tipo": "npc",
 			"sprite": "personas/nino_tirachinas",
 			"id": "nino_tirachinas",
@@ -236,7 +250,7 @@
 		},
 		{
 			"x": 21,
-			"y": 14,
+			"y": 28,
 			"tipo": "npc",
 			"sprite": "personas/nino_tirachinas",
 			"id": "nino_tirachinas",
@@ -347,7 +361,7 @@
 		},
 		{
 			"x": 11,
-			"y": 14,
+			"y": 28,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
 			"rotulo": "Los Llanos",
@@ -357,7 +371,7 @@
 		},
 		{
 			"x": 1,
-			"y": 9,
+			"y": 13,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Parque del Príncipe",
@@ -367,7 +381,7 @@
 		},
 		{
 			"x": 1,
-			"y": 10,
+			"y": 14,
 			"tipo": "cosa",
 			"sprite": "personas/cadena",
 			"si_no_bandera": "llave_parque",
@@ -377,7 +391,7 @@
 		},
 		{
 			"x": 2,
-			"y": 9,
+			"y": 13,
 			"tipo": "npc",
 			"sprite": "personas/dra",
 			"id": "dra_blanco_puerta",
@@ -387,7 +401,7 @@
 		},
 		{
 			"x": 5,
-			"y": 8,
+			"y": 12,
 			"tipo": "cosa",
 			"sprite": "casillas/contenedor",
 			"si_no_bandera": "mesa_quitada",
@@ -397,13 +411,24 @@
 		},
 		{
 			"x": 5,
-			"y": 8,
+			"y": 12,
 			"tipo": "cosa",
 			"sprite": "casillas/contenedor_tapa",
 			"si_bandera": "mesa_quitada",
 			"texto": [
 				"Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado."
 			]
+		},
+		{
+			"x": 20,
+			"y": 16,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"cantidad": 2,
+			"texto": [
+				"Al fondo del callejón, entre dos macetas, alguien se dejó una bolsa de esparto."
+			],
+			"bandera": "cogido_caceres_20_16"
 		}
 	]
 }

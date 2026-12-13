@@ -1,12 +1,20 @@
 // Mapa «caceres». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Abajo, el Arco de la Estrella (la salida a los Llanos). Arriba, la muralla: la fila 1 es su paseo de ronda («lo alto de la muralla»),
-// al que se sube por la escalera de tablas «p» de la columna 4. El campanario es la torre de la columna 17 (su tejado asoma al paseo).
-// La puerta del norte (columna 12) está cerrada con una valla: todavía no hay mapa de Plasencia.
-// Tercera parte (misiones 13 a 19): a la izquierda, por el camino de la fila 10, la puerta del Parque del Príncipe (mapa «parque»),
+// La ciudad sube en tres niveles, separados por tapias («d») y unidos por cuestas de escalones («S»):
+//  - abajo (filas 22 a 28), el Arco de la Estrella (la salida a los Llanos, 12,29) y el barrio del arco;
+//  - en medio (filas 8 a 20), la plaza (columnas 8 a 14, filas 10 a 14): soportales arriba («I»), la fuente en el centro («F», 11,12),
+//    dos bancos («k») y, al este, el callejón de la columna 18, que acaba en un corral con una bolsa (el premio);
+//  - arriba (filas 3 a 6), la calle alta: el campanario (torre de la columna 17; su tejado asoma al paseo), la puerta del norte y la escalera.
+// La calle principal no va recta: arco, a la izquierda por la fila 25, cuesta de la columna 6, fila 19, columna 11, plaza,
+// fila 11 hacia el este, cuesta de la columna 19, calle alta (fila 6) y puerta del norte (columna 12).
+// La fila 1 es el paseo de ronda («lo alto de la muralla»), al que se sube por la escalera de piedra «H» de la columna 4.
+// La puerta del norte (12,2) es un arco con reja de hierro cerrada («V»): todavía no hay mapa de Plasencia.
+// La misión 13 empieza sola al pisar junto a 12,4 (MISIONES/13_camino_cortado.txt): esa casilla no se mueve.
+// Tercera parte (misiones 13 a 19): a la izquierda, por el camino de la fila 14, la puerta del Parque del Príncipe (mapa «parque»),
 // cerrada con una cadena hasta que la Dra. Blanco da la llave (bandera llave_parque, al empezar la misión 14).
 // Entre muralla_ganada y parque_limpio, la agente municipal y su valla cortan la puerta del norte, y el campanero, el abuelo
 // y el niño dicen otra cosa: por eso están tres veces en la misma casilla (antes, mientras y después).
+// Lo que parece sólido lo es: fuente, bancos, tapias, soportales, reja, contenedor y carteles no se atraviesan.
 
 nombre: Cáceres
 rotulo: CÁCERES
@@ -18,33 +26,47 @@ MAPA
    012345678901234567890123
 00 KAAAKAAAAAANAAAANAAAAAAK
 01 mRRRRRRRRRRRRRRRRRRRRRRm
-02 mmmmpmmmmmmKvKmmmTmmmmmm
-03 m...p.......R....#..TTTm
-04 m...........R....#..TTTm
-05 mTTTT.......R.......W#Wm
-06 mTTTT..RRRRRRRRRRR.....m
-07 mW#W#..RRRRRRRRRRR.....m
-08 m......RRRRRRRRRRR..f..m
-09 m.f....RRRRRRRRRRR.....m
-10 ,,,,,,,RRRRRRRRRRR.E...m
-11 m.TTTT......R..........m
-12 m.TTTT......R....f.....m
-13 m.W#W#b.....R..........m
-14 m...........R..........m
-15 KAAAANAAAAAKRKAAAANAAAAK
+02 mmmmHmmmmmmKVKmmmTmmmmmm
+03 m...H.......R....#..TTTm
+04 m.n.R..f....R....#..TTTm
+05 m...RRRRR...R.......W#Wm
+06 m.f.....RRRRRRRRRRRR..bm
+07 mdddddddTTTTTTTddddSdddm
+08 m.......TTTTTTT....S...m
+09 mTTTT...IIIIIII....R.f.m
+10 mTTTT...RkRRRkR....R...m
+11 mW#W#...RRRRRRRRRRRR...m
+12 m.....RRRRRFRRRTTTRTTTTm
+13 m.....RRRRRRRRRTTTRTTTTm
+14 ,,,,,,RRRRRRRRRW#WR#W#Wm
+15 m.TTTT.....R...d.fR.fZdm
+16 m.TTTT.....S...dn.....dm
+17 m.W#W#b....R...ddddddddm
+18 m..........R...E.......m
+19 m.E...RRRRRR.......hhh.m
+20 m.....S........f...hhh.m
+21 mdddddSddddddddddddddddm
+22 m.....R.TTTT...........m
+23 m.b...R.TTTT.E..TTTT...m
+24 m.....R.W#W#....TTTT...m
+25 m..f..RRRRRRR...W#W#...m
+26 m.E....TTTT.R.......Z..m
+27 m......TTTT.S..f.......m
+28 m......W#W#.R..........m
+29 KAAAANAAAAAKRKAAAANAAAAK
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-12,15 -> llanos 14,1 abajo
-0,10 -> parque 24,7 izquierda
+12,29 -> llanos 14,1 abajo
+0,14 -> parque 24,7 izquierda
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
 // ---- carteles y gente suelta
 
-COSA 13,14
+COSA 13,28
 tipo: cartel
 texto: CÁCERES. Ciudad monumental, Patrimonio de la Humanidad desde 1986. | Murallas, torres y palacios de piedra. Y en cada tejado, alguien con plumas.
 
@@ -52,22 +74,22 @@ COSA 16,5
 tipo: cartel
 texto: Campanario de la iglesia. Inquilinos: una pareja de cigüeñas. | Contrato: indefinido. Renta: ninguna.
 
-COSA 18,14
+COSA 18,28
 tipo: cartel
 texto: Muralla almohade, del siglo XII. | Sus torres las vigilan hoy cernícalos primilla, que crían en los huecos de la piedra.
 
-COSA 7,13
+COSA 7,17
 tipo: cartel
 texto: Zona de especial protección para las aves. Sí, en plena ciudad. | Los cernícalos primilla de estos tejados son de los más importantes de Europa.
 
-COSA 9,8
+COSA 9,12
 tipo: npc
 sprite: personas/madre
 id: vecina_caceres
 nombre: la vecina de la plaza de Cáceres
 texto: Aquí no ponemos espantapájaros. Los pájaros son los vecinos más antiguos.
 
-COSA 14,9
+COSA 13,13
 tipo: npc
 sprite: personas/turista
 id: turista
@@ -116,7 +138,7 @@ texto: Clac-clac-clac-clac.
 
 // ---- los vecinos de las ramas (misiones 8, 9 y 10)
 
-COSA 3,8
+COSA 3,12
 tipo: npc
 sprite: personas/frutera
 id: frutera
@@ -124,7 +146,7 @@ nombre: la frutera
 texto: Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe.
 
 // El abuelo del banco, en tres tiempos (como el campanero).
-COSA 20,9
+COSA 12,10
 tipo: npc
 sprite: personas/abuelo
 id: abuelo_banco
@@ -132,7 +154,7 @@ nombre: el abuelo del banco
 si_no_bandera: muralla_ganada
 texto: Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros.
 
-COSA 20,9
+COSA 12,10
 tipo: npc
 sprite: personas/abuelo
 id: abuelo_banco
@@ -141,7 +163,7 @@ si_bandera: muralla_ganada
 si_no_bandera: parque_limpio
 texto: Abuelo: Anoche me dejé las migas en el alféizar para que se enfriaran. Esta mañana, ni migas ni alféizar. Bueno, el alféizar sí, pero chupado.
 
-COSA 20,9
+COSA 12,10
 tipo: npc
 sprite: personas/abuelo
 id: abuelo_banco
@@ -150,7 +172,7 @@ si_bandera: parque_limpio
 texto: Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros.
 
 // El niño, en tres tiempos: el combate de siempre (hasta ganar a la cetrera), con la libreta contando jabalíes y después.
-COSA 21,14
+COSA 21,28
 tipo: npc
 sprite: personas/nino_tirachinas
 id: nino_tirachinas
@@ -159,7 +181,7 @@ si_bandera: muralla_ganada
 si_no_bandera: parque_limpio
 texto: Niño: Llevo cuarenta y tres cigüeñas y once jabalíes. Los jabalíes son más fáciles de contar: no vuelan y hacen muchísimo ruido.
 
-COSA 21,14
+COSA 21,28
 tipo: npc
 sprite: personas/nino_tirachinas
 id: nino_tirachinas
@@ -167,7 +189,7 @@ nombre: el niño del tirachinas
 si_bandera: parque_limpio
 texto: Niño: Esta noche he contado cero jabalíes. Es la cuenta más aburrida que he hecho nunca. Y la mejor.
 
-COSA 21,14
+COSA 21,28
 tipo: npc
 sprite: personas/nino_tirachinas
 id: nino_tirachinas
@@ -219,7 +241,7 @@ al_perder: caceres 4,4 arriba
 texto: Aldonza silba. Desde una torre baja Chispa, un cernícalo primilla con las uñas blancas, y se le posa en el guante. | Aldonza: ¡Combate en la muralla! Las reglas son las del cielo: aquí arriba manda quien mejor vuela.
 texto_gana: Aldonza: ...Vale. Me has ganado limpio. | Aldonza: La Gorda se va a enfadar conmigo. Hoy no le doy el postre, por floja.
 
-// ---- la puerta del norte: cerrada. El cartel sale al ganar a la cetrera.
+// ---- la puerta del norte: cerrada con su reja. El cartel sale al limpiar el parque.
 
 // Tercera parte: desde muralla_ganada hasta parque_limpio la agente municipal y su valla cortan la puerta; la valla tapa el cartel.
 COSA 12,3
@@ -243,29 +265,29 @@ si_bandera: muralla_ganada
 si_no_bandera: parque_limpio
 texto: Agente municipal: Sin la doctora no hay plan, y sin plan no hay camino. Lo dice el reglamento. Lo he escrito yo esta mañana, pero lo dice.
 
-COSA 11,14
+COSA 11,28
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Los Llanos
 texto: Al sur, por el Arco de la Estrella, los Llanos de Cáceres.
 
-// ---- tercera parte: la puerta del Parque del Príncipe (salida 0,10), el contenedor de la plaza y la Dra. Blanco
+// ---- tercera parte: la puerta del Parque del Príncipe (salida 0,14), el contenedor de la plaza y la Dra. Blanco
 
-COSA 1,9
+COSA 1,13
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Parque del Príncipe
 texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
 
 // La cadena de la puerta: se quita cuando la Dra. Blanco da la llave (al EMPEZAR la misión 14, bandera_inicio llave_parque).
-COSA 1,10
+COSA 1,14
 tipo: cosa
 sprite: personas/cadena
 si_no_bandera: llave_parque
 texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
 
 // La Dra. Blanco de la puerta del parque (da la misión 14). Llega con dra_en_caceres y entra en el parque con parque_abierto.
-COSA 2,9
+COSA 2,13
 tipo: npc
 sprite: personas/dra
 id: dra_blanco_puerta
@@ -274,14 +296,21 @@ si_bandera: dra_en_caceres
 si_no_bandera: parque_abierto
 
 // El contenedor de la plaza, junto a la frutería: sin tapa hasta la misión 16.
-COSA 5,8
+COSA 5,12
 tipo: cosa
 sprite: casillas/contenedor
 si_no_bandera: mesa_quitada
 texto: Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña.
 
-COSA 5,8
+COSA 5,12
 tipo: cosa
 sprite: casillas/contenedor_tapa
 si_bandera: mesa_quitada
 texto: Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado.
+
+// ---- el premio del callejón: una bolsa en el corral del fondo (se coge una vez; bandera cogido_caceres_20_16)
+COSA 20,16
+tipo: objeto
+objeto: red_fina
+cantidad: 2
+texto: Al fondo del callejón, entre dos macetas, alguien se dejó una bolsa de esparto.

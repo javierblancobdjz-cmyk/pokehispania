@@ -1,0 +1,17 @@
+// Tapia: muro bajo de piedra con albardilla, entre un nivel de la calle y otro. No se pasa
+................
+kkkkkkkkkkkkkkkk
+TTTTTTTTTTTTTTTT
+tttttQttttttQttt
+kkkkkkkkkkkkkkkk
+SSSkSSSSSkSSSSkS
+SaakSaaaakSaaakS
+kkkkkkkkkkkkkkkk
+akSSSSSakSSSSakS
+AkSaaaAakSaaAakS
+kkkkkkkkkkkkkkkk
+SSSkSSSSSkSSSSkS
+AaakSaaaakSaaakA
+kkkkkkkkkkkkkkkk
+HHHHHHHHHHHHHHHH
+................

@@ -1,0 +1,17 @@
+// Fuente de piedra de la plaza (va encima de la calzada): no se pasa
+......kwwk......
+.....kwmmwk.....
+....kkSSSSkk....
+....kSaaaaSk....
+..kkkkkAAkkkkk..
+.kSSSkcAAckSSSk.
+kSSkkccwAcckkSSk
+kSkccccwmcccckSk
+kSkcmcccccCcckSk
+kSkccccCcccmckSk
+kSSkkccccCckkSSk
+kaSSSkkkkkkSSSak
+kaaSSSSSSSSSSaak
+.kAaaaaaaaaaaAk.
+..kkAAAAAAAAkk..
+....kkkkkkkk....

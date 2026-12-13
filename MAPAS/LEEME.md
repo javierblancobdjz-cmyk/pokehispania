@@ -96,6 +96,13 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `w` | suelo de cueva |  |
 | `z` | pedregal de cueva | hierba alta: saltan alimañas |
 | `l` | salida de la cueva (la luz de fuera) |  |
+| `H` | escalera de piedra (la de la muralla de Cáceres) |  |
+| `S` | cuesta: calle en escalones |  |
+| `V` | puerta de muralla con reja de hierro, cerrada | no se pisa |
+| `F` | fuente (va sobre calzada) | no se pisa |
+| `I` | soportal: arco de la plaza, bajo un tejado | no se pisa |
+| `d` | tapia: muro bajo entre dos niveles de calle | no se pisa |
+| `k` | banco sobre calzada (el `n` va sobre hierba) | no se pisa |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 
@@ -213,6 +220,10 @@ En las casas no hace falta: el felpudo de la salida lleva su flecha solo. Fuera 
 - Que los combates fijos están bien escritos: la especie, las de `equipo`, los `ataques`, `captura` (si o no) y la casilla de `al_perder`.
 
 No comprueba que el mapa sea bonito ni que los textos tengan sentido.
+
+## Lo que parece sólido lo es
+
+Regla de todo el juego: un contenedor, una piedra, una fuente, un banco, un poste o un cartel no se atraviesan. Cualquier persona, cartel o cosa de `COSAS` tapa su casilla mientras se ve (menos un `objeto` con `oculto: si`). Los adornos que salen solos sobre la hierba (`adornos` en `datos/casillas.json`) son solo matas y flores: nada con bulto. Una piedra de verdad es la casilla `Z`. `pruebas/obstaculos.gd` lo comprueba en todos los mapas.
 
 - `entrada: jefe` en una cosa con guion `combate`: entra en combate como los grandes (cencerro, temblor y entrada despacio). Sin esa línea, entra como los guardas, con el cartel de COTO. Lo que dura cada entrada está en `datos/config.json`, en `entrada_combate` (0 la quita).
 - Una misma casilla puede tener varias cosas si no coinciden a la vez: cada una con su `si_bandera` / `si_no_bandera` (una cosa puede llevar las dos líneas). Así está Barrigón en `llanos.txt`: se le mira antes del nido, es combate después y vuelve a su barro con el collar puesto.

@@ -1,0 +1,17 @@
+// Puerta de la muralla: arco de piedra con reja de hierro de dos hojas, cerrada con candado
+AAAAAAAAAAAAAAAA
+SSSSkkkkkkkkSSSA
+aakkSSSSSSSSkkaA
+akSSkkkkkkkkSSkA
+kSSkAkAkkAkAkSSk
+kSSkAkAkkAkAkSSk
+kSakAAAAAAAAkSak
+kSSkAkAkkAkAkSSk
+kSSkAkAkkAkAkSSk
+kSSkAkAYYAkAkSSk
+kSakAkAYYAkAkSak
+kSSkAAAAAAAAkSSk
+kSSkAkAkkAkAkSSk
+kSSkAeAeeAeAkSSk
+kSakAeAeeAeAkSak
+kkkkAAAAAAAAkkkk
