@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de un sitio que todavía no tiene mapa (gris, con tres puntos)
+kkkkkkkkkkkkkkkk
+kSSSSSSSSSSSSSak
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaeeaaeeaaeeaAk
+kSaeeaaeeaaeeaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaaaaaaaaAk
+kaAAAAAAAAAAAAAk
+kkkkkkkkkkkkkkkk

@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de campo (ocre, con surcos)
+kkkkkkkkkkkkkkkk
+kyyyyyyyyyyyyyYk
+kyYYYYYYYYYYYYok
+kyYYYYYYYYYYYYok
+kyYooooooooooYok
+kyYYYYYYYYYYYYok
+kyYYYYYYYYYYYYok
+kyYooooooooooYok
+kyYYYYYYYYYYYYok
+kyYYYYYYYYYYYYok
+kyYooooooooooYok
+kyYYYYYYYYYYYYok
+kyYYYYYYYYYYYYok
+kyYYYYYYYYYYYYok
+kYoooooooooooook
+kkkkkkkkkkkkkkkk

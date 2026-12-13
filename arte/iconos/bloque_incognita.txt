@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de un sitio sin descubrir (gris, con interrogación)
+kkkkkkkkkkkkkkkk
+kSSSSSSSSSSSSSak
+kSaaaaaaaaaaaaAk
+kSaaaaeeeeaaaaAk
+kSaaaeeaaeeaaaAk
+kSaaaeeaaeeaaaAk
+kSaaaaaaaeeaaaAk
+kSaaaaaaeeaaaaAk
+kSaaaaaeeaaaaaAk
+kSaaaaaeeaaaaaAk
+kSaaaaaaaaaaaaAk
+kSaaaaaeeaaaaaAk
+kSaaaaaeeaaaaaAk
+kSaaaaaaaaaaaaAk
+kaAAAAAAAAAAAAAk
+kkkkkkkkkkkkkkkk

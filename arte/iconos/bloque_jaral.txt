@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de jaral (malva, con flores de jara)
+kkkkkkkkkkkkkkkk
+kppppppppppppppk
+kpPPPPPPPPPPPPek
+kpPPwPPPPPPPPPek
+kpPwYwPPPPPwPPek
+kpPPwPPPPPwYwPek
+kpPPPPPPPPPwPPek
+kpPPPPPwPPPPPPek
+kpPPPPwYwPPPPPek
+kpPPPPPwPPPPPPek
+kpPPwPPPPPPwPPek
+kpPwYwPPPPwYwPek
+kpPPwPPPPPPwPPek
+kpPPPPPPPPPPPPek
+kPeeeeeeeeeeeeek
+kkkkkkkkkkkkkkkk

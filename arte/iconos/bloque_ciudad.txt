@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de ciudad (rojo, con almenas y puerta)
+kkkkkkkkkkkkkkkk
+kiiiiiiiiiiiiijk
+kijjjjjjjjjjjjRk
+kijRRjjRRjjRRjRk
+kijRRjjRRjjRRjRk
+kijRRRRRRRRRRjRk
+kijjjjjjjjjjjjRk
+kijjjjjjjjjjjjRk
+kijjjjjjjjjjjjRk
+kijjjjkkkkjjjjRk
+kijjjkllllkjjjRk
+kijjjkllllkjjjRk
+kijjjkllllkjjjRk
+kijjjkllllkjjjRk
+kjRRRRRRRRRRRRRk
+kkkkkkkkkkkkkkkk

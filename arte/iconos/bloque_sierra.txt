@@ -1,0 +1,17 @@
+// Mapa de la región: bloque de sierra o cueva (malva, con dos peñas)
+kkkkkkkkkkkkkkkk
+kppppppppppppppk
+kpPPPPPPPPPPPPek
+kpPPPPPPPPPPPPek
+kpPPPPPkPPPPPPek
+kpPPPPkSkPPPPPek
+kpPPPkSSSkPPPPek
+kpPPkSSaSSkPkPek
+kpPkSSaaSSSkSkek
+kpkSSaaaSSkSSSek
+kpkSaaaaSkSSaSek
+kpkaaaaaSSSaaSek
+kpkkkkkkkkkkkkek
+kpPPPPPPPPPPPPek
+kPeeeeeeeeeeeeek
+kkkkkkkkkkkkkkkk

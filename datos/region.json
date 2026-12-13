@@ -1,5 +1,5 @@
 {
-	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo, jaral o sierra (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo.",
+	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo, jaral o sierra (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo. DESDE EL MAPA ESQUEMÁTICO (pantalla_region.gd): rejilla: columnas y filas del mapa (una celda = 8 puntos de dibujo). celda [columna, fila] de cada sitio y de cada salida: dónde va su bloque (los sitios, a 3 celdas o más unos de otros); un sitio sin celda se coloca solo por su x, y. fondo: bloques rectos del dibujo, cada uno {tipo: rio, embalse, sierra, monte o fuera; nombre; celdas [columna, fila, ancho, alto]; rotulo [columna, fila] (valen decimales) si su nombre se escribe dentro}. caminos: cada uno une dos sitios con una tubería de tramos horizontales y verticales; si no están en línea hace una L sola, o pasa por los codos que se le den como tercer elemento: [a, b, [[columna, fila], …]]. El cursor salta por el lado por el que sale cada camino. Ya no se usan (se dejan por si acaso): silueta, rios, embalses, y en los sitios x, y (salvo si falta celda), rotulo y pequeno.",
 	"nombre": "Extremadura",
 	"silueta": [
 		[
@@ -195,7 +195,9 @@
 		"sierra_san_pedro",
 		"alcantara",
 		"plasencia",
-		"zafra"
+		"zafra",
+		"monfrague",
+		"jerte"
 	],
 	"sitios": {
 		"badajoz": {
@@ -215,7 +217,11 @@
 				"dir": "abajo"
 			},
 			"nota": "Tu casa, el laboratorio y la espartería.",
-			"tipo": "ciudad"
+			"tipo": "ciudad",
+			"celda": [
+				5,
+				17
+			]
 		},
 		"vegas": {
 			"nombre": "Vegas del Guadiana",
@@ -234,7 +240,11 @@
 			"pequeno": true,
 			"rotulo": "arriba",
 			"corto": "Vegas",
-			"tipo": "campo"
+			"tipo": "campo",
+			"celda": [
+				9,
+				17
+			]
 		},
 		"merida": {
 			"nombre": "Mérida",
@@ -250,7 +260,11 @@
 				"dir": "derecha"
 			},
 			"nota": "Cruce de caminos. Puente romano y Vía de la Plata.",
-			"tipo": "ciudad"
+			"tipo": "ciudad",
+			"celda": [
+				14,
+				17
+			]
 		},
 		"siberia": {
 			"nombre": "La Siberia",
@@ -273,7 +287,11 @@
 			},
 			"nota": "Embalses, jaras y guardas del coto.",
 			"rotulo": "arriba",
-			"tipo": "jaral"
+			"tipo": "jaral",
+			"celda": [
+				19,
+				17
+			]
 		},
 		"llanos": {
 			"nombre": "Los Llanos de Cáceres",
@@ -292,7 +310,11 @@
 			"pequeno": true,
 			"corto": "Los Llanos",
 			"tipo": "campo",
-			"rotulo": "derecha"
+			"rotulo": "derecha",
+			"celda": [
+				14,
+				14
+			]
 		},
 		"caceres": {
 			"nombre": "Cáceres",
@@ -310,7 +332,11 @@
 			},
 			"nota": "Murallas, torres y cigüeñas. Arriba, la cetrera.",
 			"rotulo": "arriba",
-			"tipo": "ciudad"
+			"tipo": "ciudad",
+			"celda": [
+				14,
+				11
+			]
 		},
 		"plasencia": {
 			"nombre": "Plasencia",
@@ -318,14 +344,22 @@
 			"y": 0.16,
 			"nota": "Puerta del Jerte. Todavía sin dibujar.",
 			"tipo": "ciudad",
-			"rotulo": "arriba"
+			"rotulo": "arriba",
+			"celda": [
+				14,
+				2
+			]
 		},
 		"zafra": {
 			"nombre": "Zafra",
 			"x": 0.43,
 			"y": 0.76,
 			"nota": "Al sur. Carretera cortada.",
-			"tipo": "ciudad"
+			"tipo": "ciudad",
+			"celda": [
+				14,
+				22
+			]
 		},
 		"dehesa_norte": {
 			"nombre": "Dehesa del norte",
@@ -344,7 +378,11 @@
 			"pequeno": true,
 			"corto": "Dehesa",
 			"tipo": "campo",
-			"rotulo": "derecha"
+			"rotulo": "derecha",
+			"celda": [
+				5,
+				14
+			]
 		},
 		"alburquerque": {
 			"nombre": "Alburquerque",
@@ -361,7 +399,11 @@
 			},
 			"nota": "Calles en cuesta y el castillo de Luna. Allí se descansa.",
 			"tipo": "ciudad",
-			"rotulo": "derecha"
+			"rotulo": "derecha",
+			"celda": [
+				5,
+				11
+			]
 		},
 		"sierra_san_pedro": {
 			"nombre": "Sierra de San Pedro",
@@ -381,7 +423,11 @@
 			"pequeno": true,
 			"corto": "S. San Pedro",
 			"tipo": "sierra",
-			"rotulo": "derecha"
+			"rotulo": "derecha",
+			"celda": [
+				9,
+				11
+			]
 		},
 		"alcantara": {
 			"nombre": "Alcántara",
@@ -398,7 +444,34 @@
 			},
 			"nota": "El puente romano sobre el Tajo.",
 			"tipo": "ciudad",
-			"rotulo": "derecha"
+			"rotulo": "derecha",
+			"celda": [
+				9,
+				7
+			]
+		},
+		"monfrague": {
+			"nombre": "Monfragüe",
+			"x": 0.66,
+			"y": 0.3,
+			"celda": [
+				14,
+				7
+			],
+			"nota": "Río arriba por el Tajo, tierra de buitres. Todavía sin dibujar.",
+			"tipo": "sierra"
+		},
+		"jerte": {
+			"nombre": "Valle del Jerte",
+			"x": 0.64,
+			"y": 0.07,
+			"celda": [
+				18,
+				2
+			],
+			"nota": "Cerezos y gargantas. Todavía sin dibujar.",
+			"corto": "El Jerte",
+			"tipo": "campo"
 		}
 	},
 	"caminos": [
@@ -424,6 +497,10 @@
 		],
 		[
 			"caceres",
+			"monfrague"
+		],
+		[
+			"monfrague",
 			"plasencia"
 		],
 		[
@@ -445,6 +522,14 @@
 		[
 			"sierra_san_pedro",
 			"alcantara"
+		],
+		[
+			"alcantara",
+			"monfrague"
+		],
+		[
+			"plasencia",
+			"jerte"
 		]
 	],
 	"salidas": [
@@ -452,13 +537,11 @@
 			"nombre": "Portugal",
 			"x": 0.035,
 			"y": 0.575,
-			"desde": "badajoz"
-		},
-		{
-			"nombre": "Jerte",
-			"x": 0.64,
-			"y": 0.07,
-			"desde": "plasencia"
+			"desde": "badajoz",
+			"celda": [
+				0,
+				17
+			]
 		}
 	],
 	"embalses": [
@@ -495,6 +578,154 @@
 			],
 			"fondo": [
 				"claro"
+			]
+		}
+	],
+	"rejilla": {
+		"columnas": 22,
+		"filas": 24
+	},
+	"fondo": [
+		{
+			"tipo": "fuera",
+			"nombre": "Portugal",
+			"celdas": [
+				0,
+				0,
+				3,
+				24
+			],
+			"rotulo": [
+				1,
+				8
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Sistema Central",
+			"celdas": [
+				9,
+				0,
+				13,
+				1
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Sistema Central",
+			"celdas": [
+				20,
+				1,
+				2,
+				2
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Las Villuercas",
+			"celdas": [
+				18,
+				9,
+				3,
+				3
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Sierra de San Pedro",
+			"celdas": [
+				7,
+				12,
+				5,
+				2
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Sierra Morena",
+			"celdas": [
+				17,
+				22,
+				5,
+				2
+			]
+		},
+		{
+			"tipo": "sierra",
+			"nombre": "Sierra Morena",
+			"celdas": [
+				6,
+				22,
+				6,
+				2
+			]
+		},
+		{
+			"tipo": "rio",
+			"nombre": "Tajo",
+			"celdas": [
+				0,
+				5,
+				22,
+				2
+			],
+			"rotulo": [
+				17,
+				5.5
+			]
+		},
+		{
+			"tipo": "embalse",
+			"nombre": "Embalse de Alcántara",
+			"celdas": [
+				10,
+				4,
+				3,
+				1
+			]
+		},
+		{
+			"tipo": "rio",
+			"nombre": "Guadiana",
+			"celdas": [
+				3,
+				18,
+				19,
+				2
+			],
+			"rotulo": [
+				6.3,
+				19.1
+			]
+		},
+		{
+			"tipo": "rio",
+			"nombre": "Guadiana",
+			"celdas": [
+				3,
+				20,
+				2,
+				4
+			]
+		},
+		{
+			"tipo": "embalse",
+			"nombre": "Embalses de la Siberia",
+			"celdas": [
+				20,
+				14,
+				2,
+				4
+			]
+		},
+		{
+			"tipo": "embalse",
+			"nombre": "Embalse de la Serena",
+			"celdas": [
+				17,
+				20,
+				5,
+				1
 			]
 		}
 	]
