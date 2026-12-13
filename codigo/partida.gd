@@ -302,4 +302,6 @@ func cuantos(objeto: String) -> int:
 	return int(datos["objetos"].get(objeto, 0))
 
 func sumar(objeto: String, n: int) -> void:
+	if n < 0 and Nube.creador:
+		return  # perfil de creador: nada se gasta
 	datos["objetos"][objeto] = max(0, cuantos(objeto) + n)

@@ -81,6 +81,8 @@ func objeto_en(x: int, y: int) -> Variant:
 func transitable(x: int, y: int) -> bool:
 	if casilla(x, y).get("solido", false):
 		return false
+	if Nube.creador:
+		return true  # perfil de creador: atraviesa cadenas, vallas, ovejas y personas
 	return objeto_en(x, y) == null
 
 func activo() -> bool:
@@ -139,7 +141,7 @@ func _al_llegar() -> void:
 			return
 	if await _misiones_al_pisar():
 		return
-	if casilla(jx, jy).get("encuentro", false):
+	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
 			sin_encuentros -= 1
 			return
@@ -867,6 +869,8 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
 	_pintar_rotulos_de_carteles(cam, 112.0 if fijo or rotulo_t > 0.0 else 4.0)
+	if Nube.creador:
+		UI.texto(self, Vector2(10, pantalla.y * scale.y - 30), "Modo creador", 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34

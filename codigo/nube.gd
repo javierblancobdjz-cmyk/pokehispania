@@ -1,4 +1,5 @@
 extends Node
+const Creador = preload("res://codigo/creador.gd")
 ## Guardado en internet: cada jugador tiene un nombre y un PIN de 4 cifras, y su partida se sube sola.
 ## El servidor es un proyecto de Supabase; la dirección y la clave pública están en datos/config.json.
 ## El servidor solo acepta dos llamadas (guardar y cargar) y nunca devuelve una partida sin su PIN.
@@ -8,6 +9,7 @@ signal subida(estado)  ## "ok", "pin", "bloqueada", "lleno", "datos" o "sin_cone
 var _subiendo := false
 var _pendiente := false
 var ultimo_estado := ""
+var creador := false  ## el servidor ha dicho «creador: true» para la partida cargada. Solo en memoria: nunca se guarda.
 
 func activa() -> bool:
 	if Partida.args.has("prueba") and not Partida.args.has("nube"):
@@ -42,7 +44,24 @@ func cargar(nombre: String, pin: String) -> Dictionary:
 	var r = await llamar("pkh_cargar", {"p_nombre": nombre, "p_pin": pin})
 	if typeof(r) != TYPE_DICTIONARY:
 		return {"estado": "sin_conexion"}
+	if str(r.get("estado", "")) in ["ok", "nuevo"]:
+		creador = str(r.get("estado", "")) == "ok" and typeof(r.get("creador")) == TYPE_BOOL and r["creador"] == true
 	return r
+
+## Al continuar una partida con cuenta guardada en el aparato: pregunta al servidor si es la de creador.
+## No cambia la partida: solo mira la marca.
+func comprobar_creador() -> void:
+	creador = false
+	if not con_cuenta():
+		return
+	var n: Dictionary = Partida.datos["nube"]
+	var nombre := str(n["nombre"])
+	var r = await llamar("pkh_cargar", {"p_nombre": nombre, "p_pin": n["pin"]})
+	if not con_cuenta() or str(Partida.datos["nube"]["nombre"]) != nombre:
+		return  # mientras tanto se ha cambiado de partida
+	creador = typeof(r) == TYPE_DICTIONARY and str(r.get("estado", "")) == "ok" and typeof(r.get("creador")) == TYPE_BOOL and r["creador"] == true
+	if creador:
+		Creador.preparar()
 
 ## Sube la partida actual y espera la respuesta.
 func guardar() -> String:

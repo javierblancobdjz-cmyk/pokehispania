@@ -1,6 +1,7 @@
 extends Node
 ## Arranque y director: teclas, pila de pantallas, diálogos, menú y encuentros.
 
+const Creador = preload("res://codigo/creador.gd")
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
@@ -314,6 +315,7 @@ func abrir_titulo() -> void:
 	abrir(t)
 	var op: String = await t.cerrado
 	cerrar(t)
+	Nube.creador = false  # se vuelve a preguntar al servidor con la partida que se abra
 	var es_nueva := true
 	if op == "recuperar":
 		Partida.nueva()
@@ -324,6 +326,7 @@ func abrir_titulo() -> void:
 	elif op == "continuar":
 		if Partida.cargar():
 			es_nueva = false
+			Nube.comprobar_creador()  # sin esperar: si es la de creador, se enciende al contestar el servidor
 		else:
 			var copia := Partida.apartar_guardado()
 			Partida.nueva()
@@ -364,6 +367,9 @@ func abrir_menu() -> void:
 		return
 	mundo.bloqueado = true
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Flecha de misión", "Salir al título", "Cerrar"]
+	if Nube.creador:
+		Creador.preparar()
+		opciones.insert(9, "Creador")
 	var sel := 0
 	while true:
 		opciones[8] = "Flecha de misión: sí" if Partida.guia_activa() else "Flecha de misión: no"
@@ -371,7 +377,10 @@ func abrir_menu() -> void:
 		if op >= 0:
 			sel = op
 		var que: String = opciones[op] if op >= 0 and op < opciones.size() else "Cerrar"
-		if que == "Equipo":
+		if que == "Creador":
+			if await Creador.menu(self):
+				break
+		elif que == "Equipo":
 			await gestionar_equipo()
 		elif que == "Cuaderno de campo":
 			if Partida.tiene_cuaderno():
@@ -653,6 +662,7 @@ func entrar_en_cuenta() -> bool:
 		await decir("No se ha podido entrar: %s." % texto_estado_nube(estado if estado != "ok" else "datos"))
 		return false
 	Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
+	Creador.preparar()
 	Partida.guardar()
 	return true
 
@@ -742,6 +752,9 @@ func esperar_red(texto: String, condicion: Callable, cancelable: bool = true) ->
 	return r
 
 func menu_conexion() -> void:
+	if Nube.creador:
+		await decir("El perfil de creador no combate ni intercambia con amigos. Para eso, entra con tu partida normal.")
+		return
 	if Partida.datos["equipo"].is_empty():
 		await decir("Para conectar con otro jugador necesitas al menos una alimaña.")
 		return
