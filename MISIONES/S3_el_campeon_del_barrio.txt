@@ -1,5 +1,5 @@
 # Secundaria S3. Tipo VENCER: el campeón del barrio, en su mesa de la posada de Cáceres.
-# El combate (rival campeon_del_barrio: Orejas, Gazapín de nivel 9; Púas, Pinchurro de nivel 9; Sombra, Ginetilla de nivel 10)
+# El combate (rival campeon_del_barrio: Orejas, Gazapín de nivel 9; Púas, Pinchurro de nivel 9; Sombra, Anillona de nivel 10)
 # está al otro lado de la mesa. Los niveles son una propuesta. Lo que se dice antes, entre una y otra y al ganar está en el
 # mapa (MAPAS/posada.txt).
 

@@ -1,7 +1,7 @@
 # Secundaria S5. Tipo VENCER: la revancha de Aldonza, en su halconera de Cáceres.
 # necesita_bandera: solo se ofrece con esa marca puesta (aquí, haber ganado ya a la cetrera en la muralla).
 # El combate (rival revancha_aldonza: Chispa, Uñiblanca de nivel 10; Don Mochuelo, Granduque de nivel 11; La Gorda, Barbona
-# de nivel 11; y una cuarta, Sotana, Negrota de nivel 11) está en la percha de al lado. Los niveles son una propuesta:
+# de nivel 11; y una cuarta, Sotana, Zancanegra de nivel 11) está en la percha de al lado. Los niveles son una propuesta:
 # unos tres más que en la muralla (7, 8 y 8). Lo que se dice antes, entre ave y ave y al ganar está en MAPAS/halconera.txt.
 
 id: la_revancha
