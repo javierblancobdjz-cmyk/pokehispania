@@ -49,6 +49,7 @@ python3 herramientas/misiones.py lista
 | `recompensa` | `objeto:cantidad`, separados por `|`. Objetos: `perras`, `red`, `red_fina`, `unguento`, `caldo`. |
 | `suelta` | Solo en `capturar`: `si` = al cumplirla la alimaña se suelta (sale del equipo), pero el Cuaderno la deja como capturada. |
 | `marca` | Con `suelta: si`: la marca que queda en el Cuaderno (por ejemplo `anillado`). |
+| `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |
 
 Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.
@@ -72,7 +73,14 @@ Las casillas se cuentan desde 0, por la izquierda y por arriba.
 | `09_sarmientos_del_banco.txt` | Sarmientos del banco | El campanero | — (la siguiente rama) |
 | `10_nino_del_tirachinas.txt` | El niño del tirachinas | El campanero | El nido puesto: la Crotora en el campanario, y la Dra. Blanco y el combate de Barrigón en la charca de los Llanos |
 | `11_el_revolcadero.txt` | El revolcadero | La Dra. Blanco, en la charca de los Llanos | La escalera de la muralla de Cáceres (se va el vigilante) |
-| `12_cetrera_de_la_muralla.txt` | La cetrera de la muralla | La cetrera Aldonza, en lo alto de la muralla | El cartel de «Próximamente» en la puerta del norte de Cáceres |
+| `12_cetrera_de_la_muralla.txt` | La cetrera de la muralla | La cetrera Aldonza, en lo alto de la muralla | La tercera parte: la agente municipal corta la puerta del norte de Cáceres y la Dra. Blanco vuelve a las Vegas (bandera `muralla_ganada`) |
+| `13_camino_cortado.txt` | Camino cortado | Empieza sola en la puerta del norte de Cáceres, tras la cetrera | La Dra. Blanco deja las Vegas y espera en la puerta del Parque del Príncipe (`dra_en_caceres`) |
+| `14_plan_periurbano.txt` | El Plan Periurbano | La Dra. Blanco, en la puerta del parque (plaza de Cáceres) | La cadena del parque al empezarla (`llave_parque`); al entrar, la Dra. Blanco pasa dentro (`parque_abierto`) |
+| `15_senora_de_las_migas.txt` | La señora de las migas | La Dra. Blanco, en el parque | El cartel de «Prohibido dar de comer» (`migas_quitadas`) |
+| `16_mesa_puesta.txt` | Mesa puesta | La Dra. Blanco, en el parque | Contenedores con tapa en el parque y en la plaza (`mesa_quitada`) |
+| `17_rayones_en_el_tobogan.txt` | Rayones en el tobogán | La Dra. Blanco, en el parque | Barrigón en la entrada del arroyo (`rayones_contados`); el Rayón solo sale de noche |
+| `18_barrigon_otra_vez.txt` | Barrigón, otra vez | La Dra. Blanco, en el parque | La valla del arroyo, la matriarca y el capturadero (`arroyo_cerrado`) |
+| `19_matriarca_del_parque.txt` | La matriarca del parque | La Dra. Blanco, en el parque | Se van la agente y su valla de la puerta del norte; la gente vuelve a sus frases (`parque_limpio`) |
 
 Los diálogos, la historia del cencerro, la tía Paca, las «perras» y los precios son propuesta (del chat coordinador y de la máquina): están aquí y en `datos/tienda.json` para que Javier los cambie. Lo de las flores de jara con y sin lunares y lo de la trashumancia por la calzada no está contrastado: vale para el juego, no como dato.
 

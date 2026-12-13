@@ -1,0 +1,17 @@
+// Tobogán: escalera a la derecha y rampa roja
+................
+..........kkkk..
+..........kYYk..
+.........kkAAkk.
+........kjjkAkk.
+.......kjjJkkAk.
+......kjjJk.kAk.
+.....kjjJk..kkk.
+....kjjJk...kAk.
+...kjjJk....kkk.
+..kjjJk.....kAk.
+.kjjJk......kkk.
+kjjJk.......kAk.
+kJJk........kAk.
+kkk.........kkk.
+................

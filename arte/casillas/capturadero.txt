@@ -1,0 +1,17 @@
+// Capturadero: corral de malla con puerta que se cierra sola
+.kk..........kk.
+kbbkkkkkkkkkkbbk
+kbbkAkAkAkAkkbbk
+kbbkkAkAkAkAkbbk
+kbbkAkAkAkAkkbbk
+kbbkkkkkkkkkkbbk
+kbbk........kbbk
+kbbkkkkkkkkkkbbk
+kbbkAkAkAkAkkbbk
+kbbkkAkAkAkAkbbk
+kbbkAkAkAkAkkbbk
+kbbkkAkAkAkAkbbk
+kbbkAkAkAkAkkbbk
+kbbkkkkkkkkkkbbk
+kbbk........kbbk
+kkkk........kkkk

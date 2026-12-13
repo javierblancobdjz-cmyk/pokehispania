@@ -1,0 +1,177 @@
+// Mapa «parque». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El Parque del Príncipe de Cáceres (tercera parte, misiones 14 a 19). Se entra por la derecha, desde la plaza de Cáceres.
+// A la izquierda, el arroyo de la Ribera del Marco entre zarzas (b); el camino de la fila 7 acaba en su orilla: la entrada del arroyo.
+// Arriba, el parque infantil (tobogán t, columpio u) con el césped alto «y» (zona parque: Rayón y Hozón, SOLO DE NOCHE).
+// Abajo, el estanque bajo los pinos (i). «G» es césped hozado por los jabalíes; «n», los bancos.
+// La situación es inventada para el juego: no hay datos de jabalíes en el Parque del Príncipe.
+
+nombre: Parque del Príncipe
+rotulo: PARQUE DEL PRÍNCIPE
+interior: no
+region: caceres
+hierba y: parque
+
+MAPA
+   0         1         2
+   01234567890123456789012345
+00 ii~~iiiiiiiiiiiiiiiiiiiiii
+01 ib~~b...G....yyyyyyyyy...i
+02 ib~~b........yyytyuyyy.i.i
+03 ib~~b..i.....yyyyyyyyy...i
+04 ib~~b.........yyyyyyy..G.i
+05 ib~~b...G................i
+06 ib~~b....................i
+07 ib~~,,,,,,,,,,,,,,,,,,,,,,
+08 ib~~b....,...............i
+09 ib~~b....,.....n..n...G..i
+10 ib~~b..G.,..i............i
+11 ib~~b....,.i..~~~~~..i...i
+12 ib~~b....,...~~~~~~~.....i
+13 ib~~b....,,,,~~~~~~~.....i
+14 ib~~b..i......~~~~~.G....i
+15 ib~~b.......i............i
+16 ib~~b....................i
+17 ii~~iiiiiiiiiiiiiiiiiiiiii
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+25,7 -> caceres 1,10 derecha
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// ---- la puerta
+
+COSA 24,8
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: Cáceres
+texto: Al este, Cáceres.
+
+// La Dra. Blanco del parque: da las misiones 15 a 19 y a ella se vuelve. Entra con parque_abierto.
+// Lleva el arca (como en su puesto de las Vegas, que deja al venirse a Cáceres). Su frase es la de después de la misión 19.
+COSA 23,6
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_parque
+nombre: la Dra. Blanco
+si_bandera: parque_abierto
+guion: arca
+texto: Dra. Blanco: La matriarca ya ha mandado su primera posición desde el monte. Está hozando debajo de una encina, lejos de todo. Como tiene que ser.
+
+// ---- los bancos: la señora de las migas (misión 15) y el cartel que sale después
+
+COSA 16,9
+tipo: npc
+sprite: personas/senora_migas
+id: senora_migas
+nombre: la señora de las migas
+si_no_bandera: migas_quitadas
+texto: Señora: ¡Pobrecitos! Con el hambre que tienen. Mira qué morritos.
+
+COSA 16,9
+tipo: npc
+sprite: personas/senora_migas
+id: senora_migas
+nombre: la señora de las migas
+si_bandera: migas_quitadas
+texto: Señora: Pues las migas, a las palomas. ...Tampoco, ¿verdad? Vale. A mi nieto.
+
+COSA 17,9
+tipo: cartel
+si_bandera: migas_quitadas
+texto: Prohibido dar de comer a los animales silvestres. Un jabalí alimentado es un jabalí que vuelve.
+
+// ---- los contenedores: sin tapa hasta la misión 16
+
+COSA 12,6
+tipo: cosa
+sprite: casillas/contenedor
+si_no_bandera: mesa_quitada
+texto: Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña.
+
+COSA 12,6
+tipo: cosa
+sprite: casillas/contenedor_tapa
+si_bandera: mesa_quitada
+texto: Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado.
+
+COSA 13,6
+tipo: cosa
+sprite: casillas/contenedor
+si_no_bandera: mesa_quitada
+texto: Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña.
+
+COSA 13,6
+tipo: cosa
+sprite: casillas/contenedor_tapa
+si_bandera: mesa_quitada
+texto: Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado.
+
+// ---- el arroyo: Barrigón (misión 18) y, cuando se va, la valla
+
+COSA 5,6
+tipo: cartel
+texto: Ribera del Marco. Un arroyo con zarzas y árboles que entra en la ciudad desde el campo. Para un jabalí, una autopista con sombra.
+
+// Barrigón con su collar, en la entrada del arroyo. Aparece al cumplir la misión 17 (la 18 se da en esa misma conversación).
+// No es de captura: basta con ganarle. Quien da la misión es la Dra. Blanco (dra_blanco_parque).
+COSA 4,7
+tipo: cosa
+sprite: personas/barrigon_collar
+id: barrigon_parque
+nombre: Barrigón
+si_bandera: rayones_contados
+si_no_bandera: vencido_barrigon_parque
+guion: combate
+especie: hozon
+nivel: 14
+mote: Barrigón
+entrada: jefe
+al_perder: parque 23,7 arriba
+texto: Entre las zarzas del arroyo, algo grande resopla. Una luz verde parpadea en su cuello. | Es Barrigón. Te reconoce. No parece que se alegre.
+texto_gana: Barrigón se sacude, te mira largo rato y da media vuelta arroyo arriba, hacia el llano. | Se para un momento, como pensando en el tobogán. Luego sigue andando.
+
+COSA 4,7
+tipo: cosa
+sprite: casillas/valla
+si_bandera: arroyo_cerrado
+texto: Una valla en la entrada del arroyo.
+
+// ---- el estanque: la matriarca y su piara (misión 19, la jefa) y el capturadero de la Dra. Blanco
+
+COSA 12,12
+tipo: cosa
+sprite: alimanas/hozon
+id: matriarca_parque
+nombre: la matriarca del parque
+si_bandera: arroyo_cerrado
+si_no_bandera: vencido_matriarca_parque
+guion: combate
+especie: rayon
+nivel: 13
+mote: Rayitas
+equipo: rayon:14:Trufa | hozon:16:La Matriarca
+texto_entre: Rayitas da un brinco y se esconde detrás de su madre. Sale Trufa, gruñendo muy serio. | La matriarca da un bufido que se oye hasta en la muralla. Ahora va en serio.
+perras: 150
+entrada: jefe
+al_perder: parque 23,7 arriba
+texto: Bajo los pinos, tres jabalíes levantan la cabeza a la vez. La grande se pone delante de los pequeños. | ¡La matriarca y su piara no piensan moverse del parque!
+texto_gana: La matriarca retrocede paso a paso, sin dejar de mirarte. Los rayones van pegados a ella. | Uno, dos, tres. Entran en el capturadero. ¡Clac! La Dra. Blanco cierra la puerta.
+
+COSA 20,13
+tipo: cosa
+sprite: casillas/capturadero
+si_bandera: arroyo_cerrado
+si_no_bandera: parque_limpio
+texto: Capturadero: un corral con una puerta que se cierra sola.
+
+// ---- después de todo (parque_limpio): niños en el tobogán
+
+COSA 17,2
+tipo: cosa
+sprite: personas/nino
+si_bandera: parque_limpio
+texto: Hay niños en el tobogán.

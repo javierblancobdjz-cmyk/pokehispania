@@ -1,0 +1,17 @@
+// Césped sin segar del parque (hierba alta: de noche saltan jabalíes)
+................
+..v....v.....v..
+..vu..vvu...vvu.
+.vvu.vvvu..vvvu.
+.vuu.vvuu.vvuuv.
+vvuuvvuuuvvuuvvu
+vvuuvvuuvvuuuvvu
+vuuuvvuuvuuuvvuu
+vuuvvuuuvuuvuvuu
+vuuvuuDuvuuuvuuD
+uuDvuuDuuuDuvuDD
+uuDuuDDuuDDuuuDD
+uDDDuDDDuDDDuDDD
+.DDD.DDD.DDD.DD.
+................
+................

@@ -1,0 +1,20 @@
+# Misión 14. Tipo LLEGAR: entrar en el Parque del Príncipe. La da la Dra. Blanco en la puerta del parque (plaza de Cáceres).
+# bandera_inicio: la marca que queda puesta ya al EMPEZAR la misión. Aquí es la llave del parque: quita la cadena de la puerta
+# (sin eso no se podría entrar para cumplirla). Al cumplirla (al pisar el parque) queda parque_abierto: la Dra. Blanco pasa dentro.
+
+id: plan_periurbano
+titulo: El Plan Periurbano
+
+tipo: llegar
+la_da: dra_blanco_puerta
+despues_de: camino_cortado
+
+lugar: parque
+
+resumen: Entra con la Dra. Blanco en el Parque del Príncipe.
+texto_inicio: Dra. Blanco: Bienvenido al Plan Periurbano del Jabalí. De momento somos tú, yo y este cuaderno. | Dra. Blanco: Tiene cuatro pasos: que nadie les dé de comer, que la basura no sea un bufé, | saber cuántos hay y por dónde entran, y sacar a los que ya se han quedado a vivir aquí. | Dra. Blanco: El ayuntamiento me ha dado la llave del parque. Pasa, que tú tienes buena mano y yo tengo las botas.
+texto_fin: Huele a césped mojado y a cubo de basura. Por todas partes hay tierra levantada: los jabalíes han hozado el césped buscando lombrices y raíces.
+
+recompensa:
+bandera_inicio: llave_parque
+bandera: parque_abierto

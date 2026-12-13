@@ -212,6 +212,18 @@
 			"tipo": "cosa",
 			"sprite": "alimanas/hozon",
 			"si_bandera": "collar_puesto",
+			"si_no_bandera": "rayones_contados",
+			"texto": [
+				"Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad.",
+				"Mejor no molestarlo."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "alimanas/hozon",
+			"si_bandera": "vencido_barrigon_parque",
 			"texto": [
 				"Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad.",
 				"Mejor no molestarlo."
@@ -225,6 +237,7 @@
 			"id": "dra_blanco_charca",
 			"nombre": "la Dra. Blanco",
 			"si_bandera": "nido_puesto",
+			"si_no_bandera": "muralla_ganada",
 			"texto": [
 				"Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste.",
 				"Es un jabalí con las cosas claras."

@@ -97,6 +97,8 @@ func _texto_recompensa(m: Dictionary) -> String:
 
 func _empezar(P, m: Dictionary) -> void:
 	_poner(m["id"], "activa")
+	if str(m.get("bandera_inicio", "")) != "":
+		Partida.poner_bandera(str(m["bandera_inicio"]))  # marca que queda puesta ya al EMPEZAR (abre una puerta para poder cumplirla)
 	print("MISION activa ", m["id"])
 	var texto: Array = paginas(str(m.get("texto_inicio", ""))) if str(m.get("texto_inicio", "")) != "" else []
 	texto.append("Misión nueva: «%s». %s" % [m["titulo"], resumen(m)])

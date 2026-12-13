@@ -296,7 +296,8 @@
 			"y": 0.35,
 			"mapa": "caceres",
 			"mapas": [
-				"caceres"
+				"caceres",
+				"parque"
 			],
 			"entrada": {
 				"x": 12,

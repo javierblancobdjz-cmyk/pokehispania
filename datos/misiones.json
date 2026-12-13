@@ -282,6 +282,176 @@
 			"bandera": "muralla_ganada",
 			"vuelve": false,
 			"rival": "cetrera_aldonza"
+		},
+		{
+			"id": "camino_cortado",
+			"titulo": "Camino cortado",
+			"tipo": "hablar",
+			"la_da": "",
+			"despues_de": "cetrera_de_la_muralla",
+			"resumen": "La Vía de la Plata está cortada por los jabalíes. Vuelve a las Vegas del Guadiana y avisa a la Dra. Blanco.",
+			"texto_inicio": "Agente municipal: ¡Alto! Camino del norte cerrado. | Agente municipal: ¿Obras? No. ¿Ovejas? Tampoco. Jabalíes. | Anoche se cruzó una piara entera por la carretera, y esta mañana había uno en el Parque del Príncipe columpiándose. | Bueno, columpiándose no. Comiéndose el columpio. | Agente municipal: El alcalde dice que hasta que no haya un plan, de aquí no sale nadie. Y para el plan hace falta alguien que sepa de jabalíes de verdad. | Agente municipal: Dicen que la doctora del collar se ha vuelto a las Vegas del Guadiana. ¿La conoces? Pues ya estás tardando.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Tú otra vez! Mira, justo estaba mirando a Barrigón en el ordenador. | Dra. Blanco: Anoche su collar marcó el llano, la charca y... ¿el Parque del Príncipe? ¿Al lado del tobogán? | Dra. Blanco: Ya me lo temía. Los jabalíes no entran en una ciudad por gusto: entran porque allí alguien les pone la mesa. | Basura abierta, comida de gatos, gente que les tira pan. | Dra. Blanco: Y un jabalí que aprende que en la ciudad se come fácil, vuelve. Y trae a la familia. | Dra. Blanco: Recojo el barro y me vuelvo a Cáceres. Esto pide un Plan Periurbano: el jabalí de las afueras, gestionado con cabeza. Te espero en la puerta del parque.",
+			"recompensa": [
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "dra_en_caceres",
+			"vuelve": false,
+			"empieza_en": {
+				"mapa": "caceres",
+				"x": 12,
+				"y": 4
+			},
+			"persona": "dra_blanco"
+		},
+		{
+			"id": "plan_periurbano",
+			"titulo": "El Plan Periurbano",
+			"tipo": "llegar",
+			"la_da": "dra_blanco_puerta",
+			"despues_de": "camino_cortado",
+			"resumen": "Entra con la Dra. Blanco en el Parque del Príncipe.",
+			"texto_inicio": "Dra. Blanco: Bienvenido al Plan Periurbano del Jabalí. De momento somos tú, yo y este cuaderno. | Dra. Blanco: Tiene cuatro pasos: que nadie les dé de comer, que la basura no sea un bufé, | saber cuántos hay y por dónde entran, y sacar a los que ya se han quedado a vivir aquí. | Dra. Blanco: El ayuntamiento me ha dado la llave del parque. Pasa, que tú tienes buena mano y yo tengo las botas.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Huele a césped mojado y a cubo de basura. Por todas partes hay tierra levantada: los jabalíes han hozado el césped buscando lombrices y raíces.",
+			"recompensa": [],
+			"bandera": "parque_abierto",
+			"vuelve": false,
+			"bandera_inicio": "llave_parque",
+			"lugar": {
+				"mapa": "parque"
+			}
+		},
+		{
+			"id": "senora_de_las_migas",
+			"titulo": "La señora de las migas",
+			"tipo": "hablar",
+			"la_da": "dra_blanco_parque",
+			"despues_de": "plan_periurbano",
+			"resumen": "Alguien da de comer a los jabalíes en los bancos del parque. Convéncela de que no lo haga y vuelve con la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Paso uno. Hay una señora que viene cada tarde con una bolsa de pan. Con la mejor intención del mundo está montando un comedor de jabalíes.",
+			"texto_pendiente": "Dra. Blanco: En los bancos, la que lleva la bolsa de pan. Las palomas la siguen; los jabalíes, también.",
+			"texto_persona": "Señora: ¡Pobrecitos! Con el hambre que tienen. Mira qué morritos. | Tú le cuentas lo que te ha dicho la doctora: si les das de comer pierden el miedo a la gente, se acostumbran y vuelven cada noche con toda la familia. | Tú: Y un jabalí sin miedo que espera pan, cuando no se lo das, empuja. Pesa como un armario. | Señora: ...Ya me pareció que el grande me miraba raro. Y además, ¿multan por esto? | Tú: En muchas ciudades, sí. | Señora: Pues las migas, a las palomas. ...Tampoco, ¿verdad? Vale. A mi nieto.",
+			"texto_fin": "Dra. Blanco: ¡Paso uno! El jabalí no necesita nuestra ayuda para comer: necesita que no se la demos.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				}
+			],
+			"bandera": "migas_quitadas",
+			"vuelve": true,
+			"persona": "senora_migas"
+		},
+		{
+			"id": "mesa_puesta",
+			"titulo": "Mesa puesta",
+			"tipo": "hablar",
+			"la_da": "dra_blanco_parque",
+			"despues_de": "senora_de_las_migas",
+			"resumen": "La basura de la plaza es un bufé para los jabalíes. Habla con la frutera y vuelve con la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Paso dos: la basura. La frutera deja las cajas de fruta pasada en la calle por la noche y el contenedor no tiene tapa. | Para un jabalí, eso es un restaurante con estrella.",
+			"texto_pendiente": "Dra. Blanco: La frutería de los toldos verdes. Ya sabes, la de los melones que te debe el campanero.",
+			"texto_persona": "Frutera: ¡Me han comido tres melones! Y una sandía. Y la caja. Y el cartel de «ofertas». | Tú le explicas que, mientras haya fruta en la calle, volverán cada noche. | Frutera: ¿Y dónde pongo yo la fruta pasada? ¿En mi casa? ...Bueno, al compostador del patio, con tapa. | Y el ayuntamiento que me ponga un contenedor de los que se cierran. | Frutera: Y si el campanero me paga los melones, le invito al compost.",
+			"texto_fin": "Dra. Blanco: Contenedores cerrados, fruta dentro. Hay ciudades que han reducido mucho los problemas con jabalíes solo con esto: quitándoles la comida fácil.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				}
+			],
+			"bandera": "mesa_quitada",
+			"vuelve": true,
+			"persona": "frutera"
+		},
+		{
+			"id": "rayones_en_el_tobogan",
+			"titulo": "Rayones en el tobogán",
+			"tipo": "capturar",
+			"la_da": "dra_blanco_parque",
+			"despues_de": "mesa_puesta",
+			"resumen": "De noche, captura un Rayón en la hierba del parque y enséñaselo a la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Paso tres: contarlos. De noche bajan las madres con los rayones, los jabatos de rayas. | Dra. Blanco: El niño del tirachinas dice que ha visto once. Yo me fío, pero me fío más si me traes uno.",
+			"texto_pendiente": "Dra. Blanco: De noche, en la hierba junto al parque infantil. Si oyes gruñiditos agudos, son ellos. Si oyes uno grave, es la madre: sal de ahí.",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Mira qué rayas! Las pierden a los pocos meses y se ponen de color rojizo; luego, pardos como sus padres. | Dra. Blanco: Con comida de sobra, las jabalinas crían más y antes. Por eso en la ciudad cada año hay más. | Dra. Blanco: Este se viene con nosotros al campo, lejos de los coches. Quédatelo, que contigo va a estar mejor que en un tobogán.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "rayones_contados",
+			"vuelve": false,
+			"alimana": "rayon"
+		},
+		{
+			"id": "barrigon_otra_vez",
+			"titulo": "Barrigón, otra vez",
+			"tipo": "vencer",
+			"la_da": "dra_blanco_parque",
+			"despues_de": "rayones_en_el_tobogan",
+			"resumen": "Sigue la señal del collar de Barrigón por la Ribera del Marco y cérrale el paso.",
+			"texto_inicio": "Dra. Blanco: Paso cuatro, primera parte. El collar de Barrigón entra siempre por el mismo sitio: el arroyo de la Ribera del Marco. | Dra. Blanco: Los jabalíes usan los arroyos como pasillos: hay agua, hay zarzas para esconderse y llegan sin cruzar ni una calle. Barrigón abre camino y los demás le siguen. | Dra. Blanco: No te pido que lo captures: ya tiene collar. Te pido que le quites las ganas de entrar. Con respeto, que es un señor mayor.",
+			"texto_pendiente": "Dra. Blanco: El arroyo, al fondo del parque. Busca la roca con orejas. Ahora con collar.",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: Ya está en la charca otra vez. Mira: el punto del collar vuelve a su barro. | Dra. Blanco: Ahora el ayuntamiento limpiará de basura la orilla y pondrá una valla en la entrada del arroyo. | Sin pasillo y sin comida, el campo vuelve a ser más cómodo que la ciudad. | Dra. Blanco: Para eso sirven los collares: sin el de Barrigón habríamos puesto la valla en el sitio equivocado.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 60
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "arroyo_cerrado",
+			"vuelve": false,
+			"rival": "barrigon_parque"
+		},
+		{
+			"id": "matriarca_del_parque",
+			"titulo": "La matriarca del parque",
+			"tipo": "vencer",
+			"la_da": "dra_blanco_parque",
+			"despues_de": "barrigon_otra_vez",
+			"resumen": "Lleva a la matriarca y a sus rayones hasta el capturadero de la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Paso cuatro, segunda parte. Y la más difícil. | Hay una jabalina con sus dos rayones que ya no sale del parque: duermen bajo los pinos y comen de lo que encuentran. | Dra. Blanco: Estos ya no se van solos aunque cerremos el arroyo. Hay que capturarlos y llevárnoslos lejos, al monte. | Dra. Blanco: He montado un capturadero junto al estanque: un corral con una puerta que se cierra sola. Tú encarázalos hacia allí. Yo cierro.",
+			"texto_pendiente": "Dra. Blanco: La matriarca duerme junto al estanque, bajo los pinos. Cura bien a tus alimañas antes: una madre jabalina defiende a los suyos como nadie.",
+			"texto_persona": "",
+			"texto_fin": "Dra. Blanco: ¡Hecho! Capturar es el último paso, no el primero. Si no hubiéramos quitado el pan y la basura, dentro de un año tendríamos otra piara. | Dra. Blanco: Los técnicos de medio ambiente se los llevan esta noche a una finca del monte, lejos de carreteras y de toboganes. | A la matriarca le pongo collar, para saber si se queda allí. | Dra. Blanco: ¿Y sabes qué es lo mejor del plan? Que no lo he hecho yo sola. La señora de las migas, la frutera, el niño de la libreta... | Una ciudad sin comida fácil es una ciudad sin jabalíes en el tobogán. | Agente municipal (que llega corriendo): ¡Plan aprobado! El camino del norte, abierto. Bueno, abierto cuando lo dibujen. | Dra. Blanco: Yo me quedo un tiempo en Cáceres, por si acaso. Y tú, al Jerte. Dicen que allí los jabalíes comen cerezas. Ya me contarás.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 150
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 3
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "parque_limpio",
+			"vuelve": false,
+			"rival": "matriarca_parque"
 		}
 	],
 	"personas": {
@@ -362,6 +532,18 @@
 			"mapa": "caceres",
 			"x": 21,
 			"y": 0
+		},
+		"agente": {
+			"nombre": "la agente municipal",
+			"mapa": "caceres",
+			"x": 13,
+			"y": 3
+		},
+		"dra_blanco_puerta": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "caceres",
+			"x": 2,
+			"y": 9
 		},
 		"mama": {
 			"nombre": "Mamá",
@@ -446,6 +628,30 @@
 			"mapa": "merida",
 			"x": 20,
 			"y": 8
+		},
+		"dra_blanco_parque": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "parque",
+			"x": 23,
+			"y": 6
+		},
+		"senora_migas": {
+			"nombre": "la señora de las migas",
+			"mapa": "parque",
+			"x": 16,
+			"y": 9
+		},
+		"barrigon_parque": {
+			"nombre": "Barrigón",
+			"mapa": "parque",
+			"x": 4,
+			"y": 7
+		},
+		"matriarca_parque": {
+			"nombre": "la matriarca del parque",
+			"mapa": "parque",
+			"x": 12,
+			"y": 12
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",

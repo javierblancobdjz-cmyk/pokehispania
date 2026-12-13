@@ -14,7 +14,7 @@
 		"mW#W#..RRRRRRRRRRR.....m",
 		"m......RRRRRRRRRRR..f..m",
 		"m.f....RRRRRRRRRRR.....m",
-		"m......RRRRRRRRRRR.E...m",
+		",,,,,,,RRRRRRRRRRR.E...m",
 		"m.TTTT......R..........m",
 		"m.TTTT......R....f.....m",
 		"m.W#W#b.....R..........m",
@@ -29,6 +29,14 @@
 			"ax": 14,
 			"ay": 1,
 			"dir": "abajo"
+		},
+		{
+			"x": 0,
+			"y": 10,
+			"a": "parque",
+			"ax": 24,
+			"ay": 7,
+			"dir": "izquierda"
 		}
 	],
 	"objetos": [
@@ -109,6 +117,33 @@
 			"sprite": "personas/campanero",
 			"id": "campanero",
 			"nombre": "el campanero",
+			"si_no_bandera": "muralla_ganada",
+			"texto": [
+				"Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle.",
+				"Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "campanero",
+			"nombre": "el campanero",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Campanero: Desde la torre se ven. Bajan por el arroyo cuando se hace de noche, en fila, como si fueran a misa."
+			]
+		},
+		{
+			"x": 18,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "campanero",
+			"nombre": "el campanero",
+			"si_bandera": "parque_limpio",
 			"texto": [
 				"Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle.",
 				"Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú."
@@ -142,6 +177,33 @@
 			"sprite": "personas/abuelo",
 			"id": "abuelo_banco",
 			"nombre": "el abuelo del banco",
+			"si_no_bandera": "muralla_ganada",
+			"texto": [
+				"Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero.",
+				"Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros."
+			]
+		},
+		{
+			"x": 20,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_banco",
+			"nombre": "el abuelo del banco",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Abuelo: Anoche me dejé las migas en el alféizar para que se enfriaran. Esta mañana, ni migas ni alféizar. Bueno, el alféizar sí, pero chupado."
+			]
+		},
+		{
+			"x": 20,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_banco",
+			"nombre": "el abuelo del banco",
+			"si_bandera": "parque_limpio",
 			"texto": [
 				"Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero.",
 				"Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros."
@@ -154,6 +216,32 @@
 			"sprite": "personas/nino_tirachinas",
 			"id": "nino_tirachinas",
 			"nombre": "el niño del tirachinas",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Niño: Llevo cuarenta y tres cigüeñas y once jabalíes. Los jabalíes son más fáciles de contar: no vuelan y hacen muchísimo ruido."
+			]
+		},
+		{
+			"x": 21,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "nino_tirachinas",
+			"nombre": "el niño del tirachinas",
+			"si_bandera": "parque_limpio",
+			"texto": [
+				"Niño: Esta noche he contado cero jabalíes. Es la cuenta más aburrida que he hecho nunca. Y la mejor."
+			]
+		},
+		{
+			"x": 21,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "nino_tirachinas",
+			"nombre": "el niño del tirachinas",
+			"si_no_bandera": "muralla_ganada",
 			"guion": "combate",
 			"especie": "bueyerita",
 			"nivel": 6,
@@ -227,10 +315,34 @@
 			"x": 12,
 			"y": 3,
 			"tipo": "cartel",
-			"si_bandera": "muralla_ganada",
+			"si_bandera": "parque_limpio",
 			"texto": [
 				"Vía de la Plata. Al norte, Plasencia y el valle del Jerte.",
 				"(Próximamente. Los cerezos ya se están preparando.)"
+			]
+		},
+		{
+			"x": 12,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Camino del norte cerrado."
+			]
+		},
+		{
+			"x": 13,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/agente",
+			"id": "agente",
+			"nombre": "la agente municipal",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Agente municipal: Sin la doctora no hay plan, y sin plan no hay camino. Lo dice el reglamento. Lo he escrito yo esta mañana, pero lo dice."
 			]
 		},
 		{
@@ -241,6 +353,56 @@
 			"rotulo": "Los Llanos",
 			"texto": [
 				"Al sur, por el Arco de la Estrella, los Llanos de Cáceres."
+			]
+		},
+		{
+			"x": 1,
+			"y": 9,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Parque del Príncipe",
+			"texto": [
+				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
+			]
+		},
+		{
+			"x": 1,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"si_no_bandera": "llave_parque",
+			"texto": [
+				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
+			]
+		},
+		{
+			"x": 2,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_puerta",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "dra_en_caceres",
+			"si_no_bandera": "parque_abierto"
+		},
+		{
+			"x": 5,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor",
+			"si_no_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña."
+			]
+		},
+		{
+			"x": 5,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor_tapa",
+			"si_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado."
 			]
 		}
 	]

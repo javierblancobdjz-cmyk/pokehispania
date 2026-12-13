@@ -49,6 +49,7 @@
 			"sprite": "personas/dra",
 			"id": "dra_blanco",
 			"nombre": "la Dra. Blanco",
+			"si_no_bandera": "dra_en_caceres",
 			"guion": "arca",
 			"texto": [
 				"Dra. Blanco: ¿Ves ese charco removido? Es un revolcadero. El jabalí se baña en barro; se cree que así se refresca y se quita los parásitos. Yo lo probé un verano. No preguntes.",
@@ -70,6 +71,33 @@
 			"sprite": "personas/hortelano",
 			"id": "hortelano",
 			"nombre": "el hortelano",
+			"si_no_bandera": "muralla_ganada",
+			"texto": [
+				"Este año los tomates han salido como puños.",
+				"Como puños pequeños, pero puños."
+			]
+		},
+		{
+			"x": 7,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "hortelano",
+			"nombre": "el hortelano",
+			"si_bandera": "muralla_ganada",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Hortelano: ¿A Cáceres por jabalíes? Aquí bajan todas las noches a las huertas. Yo ya planto un surco para ellos y otro para mí. Ellos se comen los dos."
+			]
+		},
+		{
+			"x": 7,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "hortelano",
+			"nombre": "el hortelano",
+			"si_bandera": "parque_limpio",
 			"texto": [
 				"Este año los tomates han salido como puños.",
 				"Como puños pequeños, pero puños."

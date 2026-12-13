@@ -1,0 +1,19 @@
+# Misión 17. Tipo CAPTURAR: un Rayón, que solo sale DE NOCHE en el césped alto del parque (zona «parque» de datos/encuentros.json).
+# No se suelta: se queda en el equipo (o en el arca). Al cumplirla queda rayones_contados: aparece Barrigón en la entrada del arroyo.
+
+id: rayones_en_el_tobogan
+titulo: Rayones en el tobogán
+
+tipo: capturar
+la_da: dra_blanco_parque
+despues_de: mesa_puesta
+
+alimana: rayon
+
+resumen: De noche, captura un Rayón en la hierba del parque y enséñaselo a la Dra. Blanco.
+texto_inicio: Dra. Blanco: Paso tres: contarlos. De noche bajan las madres con los rayones, los jabatos de rayas. | Dra. Blanco: El niño del tirachinas dice que ha visto once. Yo me fío, pero me fío más si me traes uno.
+texto_pendiente: Dra. Blanco: De noche, en la hierba junto al parque infantil. Si oyes gruñiditos agudos, son ellos. Si oyes uno grave, es la madre: sal de ahí.
+texto_fin: Dra. Blanco: ¡Mira qué rayas! Las pierden a los pocos meses y se ponen de color rojizo; luego, pardos como sus padres. | Dra. Blanco: Con comida de sobra, las jabalinas crían más y antes. Por eso en la ciudad cada año hay más. | Dra. Blanco: Este se viene con nosotros al campo, lejos de los coches. Quédatelo, que contigo va a estar mejor que en un tobogán.
+
+recompensa: perras:30 | red_fina:2
+bandera: rayones_contados

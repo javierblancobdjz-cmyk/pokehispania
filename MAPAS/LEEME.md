@@ -82,6 +82,12 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `e` | escena del teatro | no se pisa |
 | `g` | gradas del teatro | no se pisa |
 | `D` | presa del embalse | no se pisa |
+| `i` | pino | no se pisa |
+| `y` | césped alto del parque | hierba alta: saltan alimañas |
+| `G` | césped hozado por los jabalíes |  |
+| `n` | banco | no se pisa |
+| `t` | tobogán | no se pisa |
+| `u` | columpio | no se pisa |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 
@@ -177,4 +183,7 @@ No comprueba que el mapa sea bonito ni que los textos tengan sentido.
 
 - `entrada: jefe` en una cosa con guion `combate`: entra en combate como los grandes (cencerro, temblor y entrada despacio). Sin esa línea, entra como los guardas, con el cartel de COTO. Lo que dura cada entrada está en `datos/config.json`, en `entrada_combate` (0 la quita).
 - Una misma casilla puede tener varias cosas si no coinciden a la vez: cada una con su `si_bandera` / `si_no_bandera` (una cosa puede llevar las dos líneas). Así está Barrigón en `llanos.txt`: se le mira antes del nido, es combate después y vuelve a su barro con el collar puesto.
+- Una zona de hierba puede dar encuentros solo de noche: en `datos/encuentros.json`, todas sus alimañas con `"solo_noche": true` (así es la zona `parque` del Parque del Príncipe: de día el césped alto no da nada).
+- Una puerta que solo se abre al EMPEZAR una misión: se cierra con una cosa con `si_no_bandera: <marca>` y la ficha de la misión lleva `bandera_inicio: <marca>` (así es la cadena del Parque del Príncipe en `caceres.txt`, con la misión 14).
+- Una persona que dice otra cosa durante un tramo de la historia va varias veces en la misma casilla, con el mismo `id`: antes (`si_no_bandera: A`), mientras (`si_bandera: A` y `si_no_bandera: B`) y después (`si_bandera: B`). Así están el campanero, el abuelo y el niño de Cáceres y el hortelano de las Vegas en la tercera parte.
 - Quien da una misión de `vencer` no puede ser a la vez el combate: al hablarle diría lo de la misión y no se llegaría a pelear. Por eso en `caceres.txt` la cetrera Aldonza (`aldonza`) da la misión y el combate (`cetrera_aldonza`) está en la casilla de al lado.

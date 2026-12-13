@@ -19,7 +19,7 @@ TIPOS = {
     'llegar': 'llegar a un sitio (lugar)',
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
-          'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera']
+          'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar']}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve'],
           'hablar': ['alimana', 'rival', 'objeto', 'lugar'], 'llevar': ['alimana', 'rival', 'lugar'],
@@ -170,6 +170,10 @@ def comprobar(carpeta):
         if tipo == 'capturar' and f.get('suelta', '') == 'si':
             m['suelta'] = True
             m['marca'] = f.get('marca', '')
+        if f.get('bandera_inicio'):
+            if not re.fullmatch(r'[a-z0-9_]+', f['bandera_inicio']):
+                e('bandera_inicio: en minúsculas, sin tildes ni espacios (pone «%s»)' % f['bandera_inicio'])
+            m['bandera_inicio'] = f['bandera_inicio']
         if empieza is not None:
             m['empieza_en'] = empieza
         if tipo == 'vencer':

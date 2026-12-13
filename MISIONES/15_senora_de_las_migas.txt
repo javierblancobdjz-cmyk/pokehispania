@@ -1,0 +1,21 @@
+# Misión 15. Tipo HABLAR con vuelta: convencer a la señora de las migas (bancos del parque) y volver con la Dra. Blanco.
+# Al cumplirla queda migas_quitadas: sale el cartel de «Prohibido dar de comer» junto a los bancos.
+
+id: senora_de_las_migas
+titulo: La señora de las migas
+
+tipo: hablar
+la_da: dra_blanco_parque
+despues_de: plan_periurbano
+
+persona: senora_migas
+vuelve: si
+
+resumen: Alguien da de comer a los jabalíes en los bancos del parque. Convéncela de que no lo haga y vuelve con la Dra. Blanco.
+texto_inicio: Dra. Blanco: Paso uno. Hay una señora que viene cada tarde con una bolsa de pan. Con la mejor intención del mundo está montando un comedor de jabalíes.
+texto_pendiente: Dra. Blanco: En los bancos, la que lleva la bolsa de pan. Las palomas la siguen; los jabalíes, también.
+texto_persona: Señora: ¡Pobrecitos! Con el hambre que tienen. Mira qué morritos. | Tú le cuentas lo que te ha dicho la doctora: si les das de comer pierden el miedo a la gente, se acostumbran y vuelven cada noche con toda la familia. | Tú: Y un jabalí sin miedo que espera pan, cuando no se lo das, empuja. Pesa como un armario. | Señora: ...Ya me pareció que el grande me miraba raro. Y además, ¿multan por esto? | Tú: En muchas ciudades, sí. | Señora: Pues las migas, a las palomas. ...Tampoco, ¿verdad? Vale. A mi nieto.
+texto_fin: Dra. Blanco: ¡Paso uno! El jabalí no necesita nuestra ayuda para comer: necesita que no se la demos.
+
+recompensa: perras:40
+bandera: migas_quitadas

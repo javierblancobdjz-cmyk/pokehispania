@@ -1,0 +1,20 @@
+# Misión 18. Tipo VENCER: Barrigón (rival barrigon_parque, Hozón de nivel 14 con su collar) en la entrada del arroyo del parque.
+# Aquí no es de captura: basta con ganarle. Lo que se dice antes y al ganar está en el mapa (MAPAS/parque.txt).
+# Al cumplirla queda arroyo_cerrado: sale la valla en la entrada del arroyo, y la matriarca y el capturadero junto al estanque.
+
+id: barrigon_otra_vez
+titulo: Barrigón, otra vez
+
+tipo: vencer
+la_da: dra_blanco_parque
+despues_de: rayones_en_el_tobogan
+
+rival: barrigon_parque
+
+resumen: Sigue la señal del collar de Barrigón por la Ribera del Marco y cérrale el paso.
+texto_inicio: Dra. Blanco: Paso cuatro, primera parte. El collar de Barrigón entra siempre por el mismo sitio: el arroyo de la Ribera del Marco. | Dra. Blanco: Los jabalíes usan los arroyos como pasillos: hay agua, hay zarzas para esconderse y llegan sin cruzar ni una calle. Barrigón abre camino y los demás le siguen. | Dra. Blanco: No te pido que lo captures: ya tiene collar. Te pido que le quites las ganas de entrar. Con respeto, que es un señor mayor.
+texto_pendiente: Dra. Blanco: El arroyo, al fondo del parque. Busca la roca con orejas. Ahora con collar.
+texto_fin: Dra. Blanco: Ya está en la charca otra vez. Mira: el punto del collar vuelve a su barro. | Dra. Blanco: Ahora el ayuntamiento limpiará de basura la orilla y pondrá una valla en la entrada del arroyo. | Sin pasillo y sin comida, el campo vuelve a ser más cómodo que la ciudad. | Dra. Blanco: Para eso sirven los collares: sin el de Barrigón habríamos puesto la valla en el sitio equivocado.
+
+recompensa: perras:60 | red_fina:2
+bandera: arroyo_cerrado

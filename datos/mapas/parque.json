@@ -1,0 +1,227 @@
+{
+	"nombre": "Parque del Príncipe",
+	"rotulo": "PARQUE DEL PRÍNCIPE",
+	"interior": false,
+	"region": "caceres",
+	"encuentros": {
+		"y": "parque"
+	},
+	"filas": [
+		"ii~~iiiiiiiiiiiiiiiiiiiiii",
+		"ib~~b...G....yyyyyyyyy...i",
+		"ib~~b........yyytyuyyy.i.i",
+		"ib~~b..i.....yyyyyyyyy...i",
+		"ib~~b.........yyyyyyy..G.i",
+		"ib~~b...G................i",
+		"ib~~b....................i",
+		"ib~~,,,,,,,,,,,,,,,,,,,,,,",
+		"ib~~b....,...............i",
+		"ib~~b....,.....n..n...G..i",
+		"ib~~b..G.,..i............i",
+		"ib~~b....,.i..~~~~~..i...i",
+		"ib~~b....,...~~~~~~~.....i",
+		"ib~~b....,,,,~~~~~~~.....i",
+		"ib~~b..i......~~~~~.G....i",
+		"ib~~b.......i............i",
+		"ib~~b....................i",
+		"ii~~iiiiiiiiiiiiiiiiiiiiii"
+	],
+	"salidas": [
+		{
+			"x": 25,
+			"y": 7,
+			"a": "caceres",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 24,
+			"y": 8,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Cáceres",
+			"texto": [
+				"Al este, Cáceres."
+			]
+		},
+		{
+			"x": 23,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_parque",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "parque_abierto",
+			"guion": "arca",
+			"texto": [
+				"Dra. Blanco: La matriarca ya ha mandado su primera posición desde el monte. Está hozando debajo de una encina, lejos de todo. Como tiene que ser."
+			]
+		},
+		{
+			"x": 16,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "senora_migas",
+			"nombre": "la señora de las migas",
+			"si_no_bandera": "migas_quitadas",
+			"texto": [
+				"Señora: ¡Pobrecitos! Con el hambre que tienen. Mira qué morritos."
+			]
+		},
+		{
+			"x": 16,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "senora_migas",
+			"nombre": "la señora de las migas",
+			"si_bandera": "migas_quitadas",
+			"texto": [
+				"Señora: Pues las migas, a las palomas. ...Tampoco, ¿verdad? Vale. A mi nieto."
+			]
+		},
+		{
+			"x": 17,
+			"y": 9,
+			"tipo": "cartel",
+			"si_bandera": "migas_quitadas",
+			"texto": [
+				"Prohibido dar de comer a los animales silvestres. Un jabalí alimentado es un jabalí que vuelve."
+			]
+		},
+		{
+			"x": 12,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor",
+			"si_no_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña."
+			]
+		},
+		{
+			"x": 12,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor_tapa",
+			"si_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado."
+			]
+		},
+		{
+			"x": 13,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor",
+			"si_no_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña."
+			]
+		},
+		{
+			"x": 13,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/contenedor_tapa",
+			"si_bandera": "mesa_quitada",
+			"texto": [
+				"Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado."
+			]
+		},
+		{
+			"x": 5,
+			"y": 6,
+			"tipo": "cartel",
+			"texto": [
+				"Ribera del Marco. Un arroyo con zarzas y árboles que entra en la ciudad desde el campo. Para un jabalí, una autopista con sombra."
+			]
+		},
+		{
+			"x": 4,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "personas/barrigon_collar",
+			"id": "barrigon_parque",
+			"nombre": "Barrigón",
+			"si_bandera": "rayones_contados",
+			"si_no_bandera": "vencido_barrigon_parque",
+			"guion": "combate",
+			"especie": "hozon",
+			"nivel": 14,
+			"mote": "Barrigón",
+			"entrada": "jefe",
+			"al_perder": "parque 23,7 arriba",
+			"texto": [
+				"Entre las zarzas del arroyo, algo grande resopla. Una luz verde parpadea en su cuello.",
+				"Es Barrigón. Te reconoce. No parece que se alegre."
+			],
+			"texto_gana": [
+				"Barrigón se sacude, te mira largo rato y da media vuelta arroyo arriba, hacia el llano.",
+				"Se para un momento, como pensando en el tobogán. Luego sigue andando."
+			]
+		},
+		{
+			"x": 4,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_bandera": "arroyo_cerrado",
+			"texto": [
+				"Una valla en la entrada del arroyo."
+			]
+		},
+		{
+			"x": 12,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "alimanas/hozon",
+			"id": "matriarca_parque",
+			"nombre": "la matriarca del parque",
+			"si_bandera": "arroyo_cerrado",
+			"si_no_bandera": "vencido_matriarca_parque",
+			"guion": "combate",
+			"especie": "rayon",
+			"nivel": 13,
+			"mote": "Rayitas",
+			"equipo": "rayon:14:Trufa | hozon:16:La Matriarca",
+			"texto_entre": "Rayitas da un brinco y se esconde detrás de su madre. Sale Trufa, gruñendo muy serio. | La matriarca da un bufido que se oye hasta en la muralla. Ahora va en serio.",
+			"perras": 150,
+			"entrada": "jefe",
+			"al_perder": "parque 23,7 arriba",
+			"texto": [
+				"Bajo los pinos, tres jabalíes levantan la cabeza a la vez. La grande se pone delante de los pequeños.",
+				"¡La matriarca y su piara no piensan moverse del parque!"
+			],
+			"texto_gana": [
+				"La matriarca retrocede paso a paso, sin dejar de mirarte. Los rayones van pegados a ella.",
+				"Uno, dos, tres. Entran en el capturadero. ¡Clac! La Dra. Blanco cierra la puerta."
+			]
+		},
+		{
+			"x": 20,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/capturadero",
+			"si_bandera": "arroyo_cerrado",
+			"si_no_bandera": "parque_limpio",
+			"texto": [
+				"Capturadero: un corral con una puerta que se cierra sola."
+			]
+		},
+		{
+			"x": 17,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "personas/nino",
+			"si_bandera": "parque_limpio",
+			"texto": [
+				"Hay niños en el tobogán."
+			]
+		}
+	]
+}

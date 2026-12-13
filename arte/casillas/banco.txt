@@ -1,0 +1,17 @@
+// Banco de madera del parque
+................
+................
+................
+.kkkkkkkkkkkkkk.
+.kttttttttttttk.
+.kbbbbbbbbbbbbk.
+.kkkkkkkkkkkkkk.
+.kttttttttttttk.
+.kbbbbbbbbbbbbk.
+.kkkkkkkkkkkkkk.
+kTTTTTTTTTTTTTTk
+kttttttttttttttk
+kkkkkkkkkkkkkkkk
+.kek........kek.
+.kek........kek.
+.kkk........kkk.

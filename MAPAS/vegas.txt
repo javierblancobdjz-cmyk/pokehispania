@@ -35,11 +35,13 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
+// La Dra. Blanco deja su puesto y se va a Cáceres al cumplir la misión 13 (bandera dra_en_caceres).
 COSA 12,6
 tipo: npc
 sprite: personas/dra
 id: dra_blanco
 nombre: la Dra. Blanco
+si_no_bandera: dra_en_caceres
 guion: arca
 texto: Dra. Blanco: ¿Ves ese charco removido? Es un revolcadero. El jabalí se baña en barro; se cree que así se refresca y se quita los parásitos. Yo lo probé un verano. No preguntes. | Anoche pasaron siete por aquí. O el mismo siete veces. Con el barro no se distingue, y eso que yo distingo muchísimo.
 
@@ -47,11 +49,30 @@ COSA 14,6
 tipo: cartel
 texto: Puesto de campo de la Dra. Blanco. Aquí se siguen jabalíes: huellas, hozaduras y revolcaderos. No pisar las huellas. Sí, va por ti.
 
+// El hortelano, en tres tiempos: antes de ganar a la cetrera de Cáceres, mientras hay jabalíes en el parque y después.
 COSA 7,10
 tipo: npc
 sprite: personas/hortelano
 id: hortelano
 nombre: el hortelano
+si_no_bandera: muralla_ganada
+texto: Este año los tomates han salido como puños. | Como puños pequeños, pero puños.
+
+COSA 7,10
+tipo: npc
+sprite: personas/hortelano
+id: hortelano
+nombre: el hortelano
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Hortelano: ¿A Cáceres por jabalíes? Aquí bajan todas las noches a las huertas. Yo ya planto un surco para ellos y otro para mí. Ellos se comen los dos.
+
+COSA 7,10
+tipo: npc
+sprite: personas/hortelano
+id: hortelano
+nombre: el hortelano
+si_bandera: parque_limpio
 texto: Este año los tomates han salido como puños. | Como puños pequeños, pero puños.
 
 COSA 3,6

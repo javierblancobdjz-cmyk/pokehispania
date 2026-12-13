@@ -222,5 +222,21 @@
 			"nivel_min": 9,
 			"nivel_max": 11
 		}
+	],
+	"parque": [
+		{
+			"id": "rayon",
+			"peso": 70,
+			"nivel_min": 11,
+			"nivel_max": 13,
+			"solo_noche": true
+		},
+		{
+			"id": "hozon",
+			"peso": 30,
+			"nivel_min": 12,
+			"nivel_max": 14,
+			"solo_noche": true
+		}
 	]
 }

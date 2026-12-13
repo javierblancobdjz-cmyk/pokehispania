@@ -1,0 +1,37 @@
+# Rayón · Jabalí (cría)
+# Dibujo: dibujos/rayon.png (se pinta en arte/alimanas/rayon.txt)
+# Sale en: parque (niveles 11 a 13, solo de noche)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: rayon
+nombre: Rayón
+nombre_comun: Jabalí (cría)
+nombre_latin: Sus scrofa
+
+# tipo: uno de datos/tipos.json
+tipo: tierra
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: hozon
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 14
+
+vida: 46
+ataque: 44
+defensa: 42
+velocidad: 52
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hozada:4 | polvareda:12
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Encinares y monte cerrado; cada vez más, parques y afueras de las ciudades
+comportamiento: Nace con rayas claras a lo largo del cuerpo que lo esconden entre la hojarasca; va siempre pegado a su madre y a sus hermanos, en piara
+dato: Pierde las rayas a los pocos meses y se vuelve rojizo antes de ser pardo. Con comida de sobra, las jabalinas crían más y antes
+fuente: Sin contrastar

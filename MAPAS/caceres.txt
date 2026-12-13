@@ -3,6 +3,10 @@
 // Abajo, el Arco de la Estrella (la salida a los Llanos). Arriba, la muralla: la fila 1 es su paseo de ronda («lo alto de la muralla»),
 // al que se sube por la escalera de tablas «p» de la columna 4. El campanario es la torre de la columna 17 (su tejado asoma al paseo).
 // La puerta del norte (columna 12) está cerrada con una valla: todavía no hay mapa de Plasencia.
+// Tercera parte (misiones 13 a 19): a la izquierda, por el camino de la fila 10, la puerta del Parque del Príncipe (mapa «parque»),
+// cerrada con una cadena hasta que la Dra. Blanco da la llave (bandera llave_parque, al empezar la misión 14).
+// Entre muralla_ganada y parque_limpio, la agente municipal y su valla cortan la puerta del norte, y el campanero, el abuelo
+// y el niño dicen otra cosa: por eso están tres veces en la misma casilla (antes, mientras y después).
 
 nombre: Cáceres
 rotulo: CÁCERES
@@ -22,7 +26,7 @@ MAPA
 07 mW#W#..RRRRRRRRRRR.....m
 08 m......RRRRRRRRRRR..f..m
 09 m.f....RRRRRRRRRRR.....m
-10 m......RRRRRRRRRRR.E...m
+10 ,,,,,,,RRRRRRRRRRR.E...m
 11 m.TTTT......R..........m
 12 m.TTTT......R....f.....m
 13 m.W#W#b.....R..........m
@@ -33,6 +37,7 @@ FIN
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 12,15 -> llanos 14,1 abajo
+0,10 -> parque 24,7 izquierda
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -77,11 +82,30 @@ sprite: casillas/cesta
 si_no_bandera: nido_puesto
 texto: Al pie del campanario hay un montón de palos, plumas y un calcetín viejo. | Arriba, en lo alto de la torre, dos cigüeñas miran el hueco con cara de mudanza.
 
+// El campanero, en tres tiempos: antes de ganar a la cetrera, mientras hay jabalíes en el parque y después.
 COSA 18,5
 tipo: npc
 sprite: personas/campanero
 id: campanero
 nombre: el campanero
+si_no_bandera: muralla_ganada
+texto: Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle. | Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú.
+
+COSA 18,5
+tipo: npc
+sprite: personas/campanero
+id: campanero
+nombre: el campanero
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Campanero: Desde la torre se ven. Bajan por el arroyo cuando se hace de noche, en fila, como si fueran a misa.
+
+COSA 18,5
+tipo: npc
+sprite: personas/campanero
+id: campanero
+nombre: el campanero
+si_bandera: parque_limpio
 texto: Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle. | Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú.
 
 COSA 17,2
@@ -99,18 +123,56 @@ id: frutera
 nombre: la frutera
 texto: Frutera: Y dile al campanero que me debe dos melones del verano pasado. Él sabe.
 
+// El abuelo del banco, en tres tiempos (como el campanero).
 COSA 20,9
 tipo: npc
 sprite: personas/abuelo
 id: abuelo_banco
 nombre: el abuelo del banco
+si_no_bandera: muralla_ganada
 texto: Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros.
+
+COSA 20,9
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_banco
+nombre: el abuelo del banco
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Abuelo: Anoche me dejé las migas en el alféizar para que se enfriaran. Esta mañana, ni migas ni alféizar. Bueno, el alféizar sí, pero chupado.
+
+COSA 20,9
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_banco
+nombre: el abuelo del banco
+si_bandera: parque_limpio
+texto: Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros.
+
+// El niño, en tres tiempos: el combate de siempre (hasta ganar a la cetrera), con la libreta contando jabalíes y después.
+COSA 21,14
+tipo: npc
+sprite: personas/nino_tirachinas
+id: nino_tirachinas
+nombre: el niño del tirachinas
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Niño: Llevo cuarenta y tres cigüeñas y once jabalíes. Los jabalíes son más fáciles de contar: no vuelan y hacen muchísimo ruido.
 
 COSA 21,14
 tipo: npc
 sprite: personas/nino_tirachinas
 id: nino_tirachinas
 nombre: el niño del tirachinas
+si_bandera: parque_limpio
+texto: Niño: Esta noche he contado cero jabalíes. Es la cuenta más aburrida que he hecho nunca. Y la mejor.
+
+COSA 21,14
+tipo: npc
+sprite: personas/nino_tirachinas
+id: nino_tirachinas
+nombre: el niño del tirachinas
+si_no_bandera: muralla_ganada
 guion: combate
 especie: bueyerita
 nivel: 6
@@ -159,13 +221,67 @@ texto_gana: Aldonza: ...Vale. Me has ganado limpio. | Aldonza: La Gorda se va a 
 
 // ---- la puerta del norte: cerrada. El cartel sale al ganar a la cetrera.
 
+// Tercera parte: desde muralla_ganada hasta parque_limpio la agente municipal y su valla cortan la puerta; la valla tapa el cartel.
 COSA 12,3
 tipo: cartel
-si_bandera: muralla_ganada
+si_bandera: parque_limpio
 texto: Vía de la Plata. Al norte, Plasencia y el valle del Jerte. | (Próximamente. Los cerezos ya se están preparando.)
+
+COSA 12,3
+tipo: cosa
+sprite: casillas/valla
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Camino del norte cerrado.
+
+COSA 13,3
+tipo: npc
+sprite: personas/agente
+id: agente
+nombre: la agente municipal
+si_bandera: muralla_ganada
+si_no_bandera: parque_limpio
+texto: Agente municipal: Sin la doctora no hay plan, y sin plan no hay camino. Lo dice el reglamento. Lo he escrito yo esta mañana, pero lo dice.
 
 COSA 11,14
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Los Llanos
 texto: Al sur, por el Arco de la Estrella, los Llanos de Cáceres.
+
+// ---- tercera parte: la puerta del Parque del Príncipe (salida 0,10), el contenedor de la plaza y la Dra. Blanco
+
+COSA 1,9
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Parque del Príncipe
+texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
+
+// La cadena de la puerta: se quita cuando la Dra. Blanco da la llave (al EMPEZAR la misión 14, bandera_inicio llave_parque).
+COSA 1,10
+tipo: cosa
+sprite: personas/cadena
+si_no_bandera: llave_parque
+texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
+
+// La Dra. Blanco de la puerta del parque (da la misión 14). Llega con dra_en_caceres y entra en el parque con parque_abierto.
+COSA 2,9
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_puerta
+nombre: la Dra. Blanco
+si_bandera: dra_en_caceres
+si_no_bandera: parque_abierto
+
+// El contenedor de la plaza, junto a la frutería: sin tapa hasta la misión 16.
+COSA 5,8
+tipo: cosa
+sprite: casillas/contenedor
+si_no_bandera: mesa_quitada
+texto: Contenedor sin tapa. Dentro: pieles de melón, media pizza, un zapato. Fuera: huellas de pezuña.
+
+COSA 5,8
+tipo: cosa
+sprite: casillas/contenedor_tapa
+si_bandera: mesa_quitada
+texto: Contenedor con tapa y cierre. Un jabalí lo ha intentado; se nota por los mordiscos. No lo ha conseguido; se nota por el enfado.

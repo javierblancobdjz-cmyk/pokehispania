@@ -119,7 +119,7 @@ COSA 25,8
 tipo: invisible
 texto: El tronco de esta encina está liso y lleno de barro seco a la altura de tus rodillas. | Aquí se rascan los jabalíes después del baño.
 
-// Barrigón, en tres tiempos, en la misma casilla:
+// Barrigón, en cuatro tiempos, en la misma casilla:
 // 1) antes de poner el nido en Cáceres: se mira y no se le molesta.
 COSA 18,5
 tipo: cosa
@@ -147,20 +147,30 @@ texto: Barrigón abre un ojo. Luego el otro. | Luego sale del barro, y no parece
 texto_debilitado: Barrigón se sacude, te salpica entero y vuelve a su barro. | Para el collar hay que cogerlo con la red.
 texto_gana: La Dra. Blanco llega corriendo con el collar.
 
-// 3) con el collar puesto: otra vez en su barro.
+// 3) con el collar puesto: otra vez en su barro... hasta que la misión 17 lo descubre en el Parque del Príncipe (rayones_contados).
 COSA 18,5
 tipo: cosa
 sprite: alimanas/hozon
 si_bandera: collar_puesto
+si_no_bandera: rayones_contados
+texto: Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad. | Mejor no molestarlo.
+
+// 4) tercera parte: mientras anda por el parque de Cáceres (misión 18) no está aquí; al ganarle allí, vuelve a su barro.
+COSA 18,5
+tipo: cosa
+sprite: alimanas/hozon
+si_bandera: vencido_barrigon_parque
 texto: Un jabalí enorme se revuelca en el barro con los ojos cerrados. Es la imagen misma de la felicidad. | Mejor no molestarlo.
 
 // La Dra. Blanco de la charca (misión 11). Aparece con el nido puesto. Su id no es el de la de las Vegas.
+// Al ganar a la cetrera (muralla_ganada) se vuelve a su puesto de las Vegas (tercera parte).
 COSA 19,8
 tipo: npc
 sprite: personas/dra
 id: dra_blanco_charca
 nombre: la Dra. Blanco
 si_bandera: nido_puesto
+si_no_bandera: muralla_ganada
 texto: Dra. Blanco: Barrigón ya ha mandado su primera posición. Está exactamente donde lo dejaste. | Es un jabalí con las cosas claras.
 
 COSA 15,3

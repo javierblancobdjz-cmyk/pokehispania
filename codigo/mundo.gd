@@ -779,7 +779,7 @@ func _perfilar(l: String, x: int, y: int, p: Vector2) -> void:
 
 func _es_hierba(x: int, y: int) -> bool:
 	var l := letra(x, y)
-	return l != "" and ".fjrbEv".contains(l)
+	return l != "" and ".fjrbEviyGntu".contains(l)
 
 func _draw() -> void:
 	if not bool(mapa.get("interior", false)):

@@ -1,0 +1,17 @@
+// Columpio: armazón azul y dos asientos
+................
+kkkkkkkkkkkkkkkk
+kCCCCCCCCCCCCCCk
+kkkkkkkkkkkkkkkk
+kCk.A..A.A..AkCk
+kCk.A..A.A..AkCk
+kCk.A..A.A..AkCk
+kCk.A..A.A..AkCk
+kCk.A..A.A..AkCk
+kCk.kkkk.kkkkkCk
+kCk.krrk.krrkkCk
+kCk.kkkk.kkkkkCk
+kCk..........kCk
+kCk..........kCk
+kCk..........kCk
+kkk..........kkk

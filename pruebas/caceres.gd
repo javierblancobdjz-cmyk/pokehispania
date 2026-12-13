@@ -138,7 +138,7 @@ func _correr() -> void:
 	Partida.datos["objetos"]["red_fina"] = 90
 	print("       (la prueba da por hechas las misiones 2 y 3, sube el equipo a nivel 30 y lleva 90 redes finas)")
 	var total: int = Misiones.lista().size()
-	ok(total == 12, "hay 12 misiones (%d)" % total)
+	ok(total == 19, "hay 19 misiones (%d)" % total)
 
 	# ---- misión 5: calzada arriba
 	M.cargar_mapa("merida", 14, 8, "arriba")
@@ -193,7 +193,7 @@ func _correr() -> void:
 	ok(not M.transitable(4, 3) and M.objeto_en(12, 3) == null and M.objeto_en(17, 2) == null and M.objeto_en(17, 5) != null, "el vigilante tapa la escalera, no hay cartel del norte ni Crotora, y el nido está en el suelo")
 	var sale := false
 	for s in M.mapa["salidas"]:
-		if s["a"] != "llanos":
+		if s["a"] != "llanos" and s["a"] != "parque":
 			sale = true
 	ok(not sale, "Cáceres no tiene salida a ningún mapa que no exista")
 	await hablar_con("campanero")
@@ -269,7 +269,7 @@ func _correr() -> void:
 	ok(Misiones.estado("cetrera_de_la_muralla") == "hecha" and Partida.bandera("muralla_ganada"), "al volver a hablarle, misión 12 cumplida")
 	M.cargar_mapa("caceres", 12, 4, "arriba")
 	await cuadros(2)
-	ok(M.objeto_en(12, 3) != null and not M.transitable(12, 2), "sale el cartel de «Próximamente» y la puerta del norte sigue cerrada")
+	ok(M.objeto_en(12, 3) != null and not M.transitable(12, 2), "la puerta del norte sigue cerrada: ahora la tapa la valla de la agente municipal (tercera parte, pruebas/parque.gd)")
 
 	# ---- región y diario
 	var reg := PantallaRegion.new()
@@ -277,6 +277,6 @@ func _correr() -> void:
 	await cuadros(2)
 	ok(reg.sitio_actual() == "caceres" and reg.visitado("llanos") and reg.se_puede_viajar("llanos") and not reg.se_puede_viajar("plasencia"), "región: Cáceres y los Llanos visitados; Plasencia sigue sin mapa")
 	P.cerrar(reg)
-	ok(str(Misiones.diario().back()).contains("Cumplidas (11 de 12)"), "diario: %s" % str(Misiones.diario().back()))
+	ok(str(Misiones.diario().back()).contains("Cumplidas (11 de 19)"), "diario: %s" % str(Misiones.diario().back()))
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit()
