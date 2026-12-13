@@ -665,7 +665,7 @@ func _pintar_icono(tex: Texture2D, c: Vector2, lado: float, tinte: Color = Color
 	draw_texture_rect(tex, Rect2(p, Vector2(l, l * tex.get_height() / tex.get_width())), false, tinte)
 
 ## Cartelitos con nombre encima de los carteles que llevan «rotulo:» en el mapa (los de las salidas).
-func _pintar_rotulos_de_carteles(cam: Vector2) -> void:
+func _pintar_rotulos_de_carteles(cam: Vector2, margen_arriba: float = 4.0) -> void:
 	var z: float = scale.x
 	var vista := pantalla * z
 	var tam := int(roundf(14.0 * z))   # letra pequeña, en proporción a la casilla
@@ -675,12 +675,18 @@ func _pintar_rotulos_de_carteles(cam: Vector2) -> void:
 		if nombre == "" or str(o.get("tipo", "")) == "invisible" or not objeto_visible(o):
 			continue
 		var arriba := (Vector2(o["x"], o["y"]) * T - cam) * z   # esquina de la casilla, en pantalla
-		if arriba.x < -T * z or arriba.y < -T * z or arriba.x > vista.x or arriba.y > vista.y:
-			continue
+		if arriba.x < 0.0 or arriba.y < 0.0 or arriba.x + T * z > vista.x or arriba.y + T * z > vista.y:
+			continue   # el cartel no se ve entero: sin rótulo suelto en el borde
 		var w := UI.ancho_texto(nombre, tam) + 20.0
 		var r := Rect2(arriba.x + T * z / 2.0 - w / 2.0, arriba.y - alto_r + 4.0, w, alto_r)
-		if r.position.y < 4.0:
-			r.position.y = arriba.y + T * z - 4.0   # sin sitio arriba (borde de la pantalla): va debajo del cartel
+		# Va debajo del cartel si arriba taparía al jugador, a alguien, o quedaría tras el nombre del mapa y el botón Menú.
+		var gente_arriba: bool = jy == int(o["y"]) - 1 and absi(jx - int(o["x"])) <= 2
+		for k in [-1, 0, 1]:
+			var v = objeto_en(int(o["x"]) + k, int(o["y"]) - 1)
+			if v != null and objeto_visible(v):
+				gente_arriba = true
+		if r.position.y < margen_arriba or gente_arriba:
+			r.position.y = arriba.y + T * z - 4.0
 		r.position.x = clampf(r.position.x, 4.0, maxf(4.0, vista.x - w - 4.0))
 		r.position = (r.position * UI.factor).round() / UI.factor
 		UI.panel(self, r, UI.PAPEL, UI.TINTA, 3)
@@ -853,7 +859,7 @@ func _draw() -> void:
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
-	_pintar_rotulos_de_carteles(cam)
+	_pintar_rotulos_de_carteles(cam, 112.0 if fijo or rotulo_t > 0.0 else 4.0)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34
