@@ -20,9 +20,9 @@
 	"ritmo_combate": 1.0,
 	"perras_iniciales": 30,
 	"entrada_combate": {
-		"maleza": 2.0,
-		"coto": 1.6,
-		"jefe": 2.6,
-		"sala": 2.4
+		"maleza": 1.0,
+		"coto": 1.0,
+		"jefe": 1.0,
+		"sala": 1.2
 	}
 }

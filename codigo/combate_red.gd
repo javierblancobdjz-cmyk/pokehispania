@@ -212,6 +212,6 @@ func _draw() -> void:
 
 func _pinta_cartel_sala(pl: Dictionary, baja: float) -> void:
 	var y: float = (float(pl["rival_pie"].y) + float(pl["mia_pie"].y)) / 2.0 - 150.0 if pl["alto"] else 150.0
-	var chico := "Sala %s" % Red.codigo if Red.codigo != "" else "Combate amistoso"
+	var chico := ""  # solo «X contra Y»
 	var z: float = pl["zoom"]
 	_pinta_cartel(Rect2(480.0 - 340.0 * z, y, 680.0 * z, 130.0 * z), baja, "%s contra %s" % [_mi_nombre(), Red.nombre_rival], chico, "", z)

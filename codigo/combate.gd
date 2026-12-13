@@ -29,6 +29,7 @@ var intro_t := 0.0
 var intro_dur := 0.0
 var intro_salta := false
 var _base := Vector2.ZERO  ## temblor de toda la pantalla (entrada de los grandes)
+var participantes: Array = []  ## las mías que han salido al campo en este combate
 var nueva := false  ## primera vez que se ve esta especie (con el Cuaderno ya en la mochila)
 
 func _ready() -> void:
@@ -107,6 +108,14 @@ func _entrada(tipo: String) -> bool:
 	queue_redraw()
 	return true
 
+## Apunta a la que está en el campo como participante del combate.
+func _apunta() -> void:
+	var ind := mia()
+	for p in participantes:
+		if is_same(p, ind):
+			return
+	participantes.append(ind)
+
 func mia() -> Dictionary:
 	return Partida.datos["equipo"][activo]
 
@@ -120,9 +129,10 @@ func _bucle() -> void:
 	nueva = Partida.tiene_cuaderno() and not Partida.datos["cuaderno"].has(rival["especie"])
 	Partida.marcar_vista(rival["especie"])
 	queue_redraw()
-	var hubo: bool = await _entrada("maleza" if salvaje else str(rival.get("entrada", "coto")))
-	if salvaje and not hubo:
-		await P.decir("¡Te sale al paso %s! (%s)" % [fr["nombre"], fr["nombre_comun"]])
+	await _entrada("maleza" if salvaje else str(rival.get("entrada", "coto")))
+	if salvaje:
+		await P.decir("¡Ha salido %s!" % fr["nombre"])
+	_apunta()
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	while true:
 		queue_redraw()
@@ -185,6 +195,7 @@ func _bucle() -> void:
 				await P.decir("%s no está para combatir." % Alimana.nombre(Partida.datos["equipo"][i]))
 				continue
 			activo = i
+			_apunta()
 			queue_redraw()
 			await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 			if await _ataque_rival():
@@ -276,22 +287,37 @@ func _rival_cae() -> bool:
 		queue_redraw()
 		await P.decir("¡Sale %s!" % Alimana.nombre(rival))
 		return false
+	if salvaje and nueva:
+		await P.decir("%s queda apuntada en el Cuaderno como vista." % Alimana.ficha(rival)["nombre"])
 	return _fin("victoria")
 
+## La experiencia entera para cada una de las mías que ha salido a este combate y sigue en pie
+## (aunque la cambiaran por otra); las debilitadas no ganan nada.
 func _dar_exp(cantidad: int) -> void:
 	var P = principal
-	var ind := mia()
-	await P.decir("%s gana %d puntos de experiencia." % [Alimana.nombre(ind), cantidad])
-	for e in Alimana.ganar_exp(ind, cantidad):
-		queue_redraw()
-		match e["tipo"]:
-			"nivel":
-				await P.decir("¡%s sube al nivel %d!" % [e["nombre"], e["nivel"]])
-			"ataque":
-				await P.decir("¡%s aprende %s!" % [e["nombre"], Datos.ataques[e["ataque"]]["nombre"]])
-			"etapa":
-				Partida.marcar_capturada(e["especie"])
-				await P.decir(["¡%s ha crecido!" % e["de"], "Ahora es %s." % e["a"]])
+	_apunta()
+	var ganan: Array = []
+	for ind in participantes:
+		if Alimana.en_pie(ind) and Partida.datos["equipo"].has(ind):
+			ganan.append(ind)
+	if ganan.is_empty():
+		return
+	var nombres: Array = []
+	for ind in ganan:
+		nombres.append(Alimana.nombre(ind))
+	var quienes: String = nombres[0] if nombres.size() == 1 else ", ".join(nombres.slice(0, nombres.size() - 1)) + " y " + nombres[-1]
+	await P.decir("%s %s %d puntos de experiencia." % [quienes, "gana" if nombres.size() == 1 else "ganan", cantidad])
+	for ind in ganan:
+		for e in Alimana.ganar_exp(ind, cantidad):
+			queue_redraw()
+			match e["tipo"]:
+				"nivel":
+					await P.decir("¡%s sube al nivel %d!" % [e["nombre"], e["nivel"]])
+				"ataque":
+					await P.decir("¡%s aprende %s!" % [e["nombre"], Datos.ataques[e["ataque"]]["nombre"]])
+				"etapa":
+					Partida.marcar_capturada(e["especie"])
+					await P.decir(["¡%s ha crecido!" % e["de"], "Ahora es %s." % e["a"]])
 
 func _mia_cae() -> bool:
 	await principal.pausa(0.4)
@@ -301,6 +327,7 @@ func _mia_cae() -> bool:
 	if sig < 0:
 		return _fin("derrota")
 	activo = sig
+	_apunta()
 	queue_redraw()
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	return false
@@ -395,43 +422,21 @@ func _caja_info(donde: Rect2, ind: Dictionary, con_numeros: bool, zoom: float = 
 
 ## Qué se ve en cada momento de la entrada. Sin entrada, todo a la vista.
 func _momento() -> Dictionary:
+	# Entrada única y corta: la jara se cierra sobre el mapa y se abre sobre el combate. Nada más.
 	var m := {"fondo": true, "hojas": 0.0, "tinte": Color.WHITE, "dx": Vector2.ZERO, "rival": true, "ficha": true, "cartel": 0.0, "brillo": 0.0, "rotulo": ""}
 	if intro == "" or intro_dur <= 0.0:
 		return m
 	var f := clampf(intro_t / intro_dur, 0.0, 1.0)
-	var oscuro := Color(0.07, 0.12, 0.09)
-	m["ficha"] = intro == "sala"
-	match intro:
-		"maleza":
-			if f < 0.2:
-				m["fondo"] = false
-				m["hojas"] = f / 0.2
-			elif f < 0.4:
-				m["hojas"] = 1.0 - (f - 0.2) / 0.2
-			if f < 0.7:
-				m["tinte"] = oscuro
-				if f > 0.48 and f < 0.64:
-					m["dx"] = Vector2(sin(intro_t * 50.0) * 10.0, 0)
-			else:
-				var g := (f - 0.7) / 0.3
-				m["tinte"] = oscuro.lerp(Color.WHITE, clampf(g * 2.5, 0.0, 1.0))
-				m["cartel"] = clampf(g * 3.0, 0.0, 1.0)
-				if Alimana.ficha(rival)["rareza"] != "comun":
-					m["brillo"] = sin(clampf(g * 1.4, 0.0, 1.0) * PI)
-		"coto":
-			m["cartel"] = clampf(f / 0.25, 0.0, 1.0)
-			m["rival"] = f >= 0.3
-			var g := clampf((f - 0.3) / 0.45, 0.0, 1.0)
-			m["dx"] = Vector2(560.0 * (1.0 - g) * (1.0 - g), 0)
-		"jefe":
-			if f < 0.35:
-				m["rotulo"] = "¡Tolón!  ¡Tolón!"
-			var g := clampf(f / 0.75, 0.0, 1.0)
-			m["dx"] = Vector2(600.0 * (1.0 - g), 0)
-			m["tinte"] = oscuro.lerp(Color.WHITE, clampf((f - 0.5) / 0.3, 0.0, 1.0))
-			m["cartel"] = clampf((f - 0.72) / 0.12, 0.0, 1.0)
-		"sala":
-			m["cartel"] = clampf(f / 0.12, 0.0, 1.0) * clampf((1.0 - f) / 0.12, 0.0, 1.0)
+	if intro == "sala":
+		m["cartel"] = clampf(f / 0.15, 0.0, 1.0) * clampf((1.0 - f) / 0.15, 0.0, 1.0)
+		return m
+	if f < 0.4:
+		m["fondo"] = false
+		m["hojas"] = f / 0.4
+	else:
+		m["hojas"] = clampf(1.0 - (f - 0.4) / 0.45, 0.0, 1.0)
+	if intro == "jefe" and str(rival.get("especie", "")) == "berreon":
+		m["rotulo"] = "¡Tolón!  ¡Tolón!"  # el manso del cencerro: lo único que cambia en su entrada
 	return m
 
 ## La jara que se cierra sobre la pantalla: cubre 0 = nada, 1 = todo.
@@ -488,24 +493,12 @@ func _pinta_brillo(c: Vector2, radio: float, fuerza: float) -> void:
 		var q := 26.0 * fuerza * (1.0 if k % 2 == 0 else 0.65)
 		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -q), p + Vector2(q * 0.25, -q * 0.25), p + Vector2(q, 0), p + Vector2(q * 0.25, q * 0.25), p + Vector2(0, q), p + Vector2(-q * 0.25, q * 0.25), p + Vector2(-q, 0), p + Vector2(-q * 0.25, -q * 0.25)]), Color("fff3b0"))
 
-## Lo que dice el cartel según la entrada: [grande, chico, marca].
-func _texto_cartel() -> Array:
-	var fr := Alimana.ficha(rival)
-	match intro:
-		"maleza":
-			return ["¡Ha salido %s!" % fr["nombre"], str(fr["nombre_comun"]), "¡Nueva para el Cuaderno!" if nueva else ""]
-		"coto":
-			return ["COTO", "Sale %s" % Alimana.nombre(rival), ""]
-		"jefe":
-			return ["¡%s!" % Alimana.nombre(rival), "No piensa apartarse.", ""]
-	return ["", "", ""]
-
 func _draw() -> void:
 	var pl := plan()
 	var mo := _momento()
 	var arriba: float = pl["arriba"]
 	var hz: float = pl["horizonte"]
-	_base = Vector2(sin(intro_t * 46.0) * 9.0, cos(intro_t * 37.0) * 5.0) if intro == "jefe" and intro_t < intro_dur * 0.35 else Vector2.ZERO
+	_base = Vector2.ZERO
 	draw_set_transform(_base)
 	if not mo["fondo"]:
 		_pinta_maleza(mo["hojas"], arriba)  # la jara se cierra sobre el mapa; el combate aún no se ve
@@ -560,13 +553,9 @@ func _draw() -> void:
 		var fr_: Rect2 = pl["ficha_rival"]
 		if intro == "sala":
 			_pinta_cartel_sala(pl, mo["cartel"])
-		else:
-			var tx := _texto_cartel()
-			var zc: float = pl["zoom"]
-			_pinta_cartel(Rect2(fr_.position, Vector2(470, 124) * zc), mo["cartel"], tx[0], tx[1], tx[2], zc)
-		if mo["rotulo"] != "":
-			UI.texto(self, Vector2(0, fr_.position.y + 20.0), mo["rotulo"], 52, UI.TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)
 		_pinta_maleza(mo["hojas"], arriba)
+		if mo["rotulo"] != "":
+			UI.texto(self, Vector2(0, fr_.end.y + 30.0), mo["rotulo"], 52, UI.PAPEL if mo["hojas"] > 0.5 else UI.TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _pinta_cartel_sala(_pl: Dictionary, _baja: float) -> void:
 	pass
