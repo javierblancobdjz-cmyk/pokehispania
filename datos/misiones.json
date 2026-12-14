@@ -724,6 +724,24 @@
 			"rival": "barquero_lucio"
 		},
 		{
+			"id": "correo_herminia",
+			"titulo": "El correo de Herminia",
+			"tipo": "llevar",
+			"la_da": "herminia_buitrera",
+			"despues_de": "",
+			"resumen": "Lleva la carta de Herminia a su hermano Lucio, el barquero de Alcántara, y vuelve con la respuesta.",
+			"texto_inicio": "Herminia: Toma la Insignia del Tajo. Y llévale a Lucio esta carta, que yo del correo no me fío.",
+			"texto_pendiente": "Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas.",
+			"texto_persona": "Tío Lucio: ¿Que las perrunillas, bien, pero que no me crea nada? Esta es mi hermana. | Tío Lucio: Toma, llévale esto: que le guardo la barca para cuando baje.",
+			"texto_fin": "Herminia: ¿Eso dice el tozudo de mi hermano? Anda, tira para Plasencia, que el camino ya es tuyo.",
+			"recompensa": [],
+			"bandera": "hecha_correo_herminia",
+			"vuelve": true,
+			"persona": "barquero_lucio",
+			"objeto": "la carta de Herminia",
+			"necesita_bandera": "vencido_herminia_buitrera"
+		},
+		{
 			"id": "melon_del_campanero",
 			"titulo": "El melón del campanero",
 			"tipo": "llevar",

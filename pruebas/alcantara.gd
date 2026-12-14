@@ -346,9 +346,9 @@ func _correr() -> void:
 	ok(sitios.has("dehesa_norte") and sitios["alburquerque"]["tipo"] == "ciudad" and sitios["sierra_san_pedro"]["tipo"] == "sierra" and (sitios["sierra_san_pedro"]["mapas"] as Array).has("cueva_san_pedro") and sitios["alcantara"]["tipo"] == "ciudad" and Arte.textura("iconos/sitio_sierra") != null, "el mapa de la región tiene la dehesa, Alburquerque, la sierra (con su cueva) y Alcántara, cada uno con su tipo")
 	var lista: Array = Misiones.lista()
 	var ids: Array = []
-	for m in lista.slice(19):
+	for m in lista.slice(19, 29):
 		ids.append(m["id"])
-	ok(lista.size() == 29 and ids == ["cancela_del_norte", "paso_canadiense", "castillo_de_alburquerque", "sin_conejos_no_hay_lince", "el_descorche", "pistas_y_lazos", "siguiendo_las_huellas", "la_foto", "ovejas_de_anselmo", "barquero_del_tajo"], "hay 29 misiones: las diez de la ruta van de la 20 a la 29, por su orden (%d)" % lista.size())
+	ok(lista.size() == 30 and str(lista[29]["id"]) == "correo_herminia" and ids == ["cancela_del_norte", "paso_canadiense", "castillo_de_alburquerque", "sin_conejos_no_hay_lince", "el_descorche", "pistas_y_lazos", "siguiendo_las_huellas", "la_foto", "ovejas_de_anselmo", "barquero_del_tajo"], "hay 30 misiones (la 30, el correo de Herminia, ya en Monfragüe): las diez de la ruta van de la 20 a la 29, por su orden (%d)" % lista.size())
 	var cadena := true
 	for k in range(19, 29):
 		if str(lista[k].get("despues_de", "")) != str(lista[k - 1]["id"]):
@@ -376,7 +376,7 @@ func _correr() -> void:
 		if UI.alto_parrafo(str(Datos.tienda["textos_alburquerque"][k]), 864, 30) > 134.0:
 			largos.append("tienda " + str(k))
 	var paginas_mision := 0
-	for m in lista.slice(19):
+	for m in lista.slice(19, 29):
 		for k in ["texto_inicio", "texto_pendiente", "texto_persona", "texto_fin"]:
 			for pag in str(m.get(k, "")).split("|", false):
 				var t := pag.strip_edges()
@@ -931,9 +931,9 @@ func _correr() -> void:
 	ok(r == "llega" and str(M.objeto_en(17, 1).get("texto", [""])[0]) == "Al norte, los Riberos del Tajo. Río arriba, Monfragüe." and M.transitable(14, 0) and Datos.mapa("alcantara")["salidas"].any(func(s): return int(s["x"]) == 14 and int(s["y"]) == 0 and str(s["a"]) == "riberos_tajo"), "se cruza el puente andando hasta el cartel y el camino, ya abierto, a los Riberos del Tajo (%s)" % r)
 	var todas := true
 	for m in Misiones.lista():
-		if Misiones.estado(m["id"]) != "hecha":
+		if Misiones.estado(m["id"]) != "hecha" and str(m["id"]) != "correo_herminia":   # la 30 es de Monfragüe: aún no se ha ganado a Herminia
 			todas = false
-	ok(todas and Misiones.paso_siguiente("alcantara").is_empty(), "las 29 misiones están hechas y la flecha ya no señala nada")
+	ok(todas and Misiones.paso_siguiente("alcantara").is_empty(), "las 29 misiones hasta Alcántara están hechas y la flecha ya no señala nada")
 
 	# ---- después: la partida guardada y vuelta a cargar recuerda todo
 	ok(Partida.guardar() and Partida.cargar(), "la partida se guarda y se vuelve a cargar")

@@ -925,6 +925,8 @@ func _guion_combate(o: Dictionary) -> void:
 	if not texto.is_empty():
 		await P.decir(texto)
 	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)
+	# Si quien pierde tiene una misión que dar en cuanto se le gana (Herminia y su carta), la da ya, sin tener que volver a hablarle.
+	await Misiones._ofrecer(P, str(o.get("id", "")))
 	await _apartar(o)
 	Partida.guardar_solo()
 

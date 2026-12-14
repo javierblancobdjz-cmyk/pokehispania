@@ -33,6 +33,8 @@ python3 herramientas/misiones.py lista
 | `prueba` | Cumplir una prueba del mapa (alguien que tapa el paso y pide cosas: las panas, las ovejas) | `prueba`: el `id` de esa cosa del mapa (`tipo: prueba`) |
 | `recoger` | Reunir cosas de misión del mapa y volver a quien dio la misión | `pide`: `pista x3 \| lazo x1` (la clase de `objeto_mision` y cuántas) |
 
+**Misión que se da al ganar un combate** (30): si quien pierde un combate del mapa tiene una misión que dar y ya está disponible (por su `necesita_bandera: vencido_<id>`), la da en el acto, detrás de lo que dice al perder.
+
 **Misiones «de frente»** (21, 24, 28 y 29): en `vencer` y en `prueba`, si `la_da` es el propio rival o la propia prueba, la misión empieza al topárselo (lo que dice antes es `texto_inicio`), el combate o la prueba siguen como siempre y la misión se cumple sola al ganar o al llevarle lo que pide (lo que dice entonces es `texto_fin`): no hay que volver a nadie. En el mapa, ese combate no lleva `texto`, `texto_gana` ni `perras`: lo dice y lo paga la misión.
 
 **`hablar` con quien la da** (20): si `persona` es la misma que `la_da` (y sin `vuelve`), la misión empieza y se cumple en la misma conversación.
@@ -149,6 +151,7 @@ Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier e
 | `27_la_foto.txt` | La foto | La cámara trampa del arroyo | Al empezarla (`foto_vista`), la Dra. Blanco en el arroyo y el cabecilla en el paso del norte; al cumplirla (`foto_lince`), Anselmo ya atiende |
 | `28_las_ovejas_de_anselmo.txt` | Las ovejas de Anselmo | Anselmo, el pastor (su propia prueba) | Las ovejas al empezarla (`ovejas_buscadas`); la cancela final de la sierra (`ovejas_anselmo`) |
 | `29_el_barquero_del_tajo.txt` | El barquero del Tajo | El tío Lucio (su propio combate, en Alcántara) | El puente de Alcántara (`vencido_barquero_lucio`) |
+| `30_el_correo_de_herminia.txt` | El correo de Herminia (`llevar` con vuelta; no va `despues_de` ninguna: solo `necesita_bandera: vencido_herminia_buitrera`) | Herminia la Buitrera, nada más ganarle (o al volver a hablarle si ya se le ganó) | Las tres vallas del camino a Plasencia (`hecha_correo_herminia`) |
 
 Los diálogos, la historia del cencerro, la tía Paca, las «perras» y los precios son propuesta (del chat coordinador y de la máquina): están aquí y en `datos/tienda.json` para que Javier los cambie. Lo de las flores de jara con y sin lunares y lo de la trashumancia por la calzada no está contrastado: vale para el juego, no como dato.
 

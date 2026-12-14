@@ -156,11 +156,14 @@ texto: Ayudante: Para ver a Herminia hay que ganarme a mí. Es la norma del mira
 texto_gana: Ayudante: Pasa. Y no le digas que me has ganado tan rápido.
 
 // ---- JEFA DEL TRAMO (misión 38): Herminia la Buitrera. Equipo con las alimañas NUEVAS (calvorote, abantillo, capuchon) en cuanto existan; hoy, sustitutas. Niveles a medir.
+// Herminia va dos veces: hasta que se le trae la respuesta de Lucio (misión 30, MISIONES/30_el_correo_de_herminia.txt: la carta la
+// da la misión nada más ganarle, o al volver a hablarle si ya se le había ganado) y después, con el camino a Plasencia abierto.
 COSA 33,14
 tipo: npc
 sprite: personas/guia
 id: herminia_buitrera
 nombre: Herminia la Buitrera
+si_no_bandera: hecha_correo_herminia
 guion: combate
 entrada: jefe
 especie: granduque
@@ -169,9 +172,27 @@ mote: Calvorote
 equipo: zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra
 texto: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
 texto_entre: Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.
-texto_gana: Herminia: Ganas como mi hermano rema: sin parar. | Herminia: Toma la Insignia del Tajo. Y llévale a Lucio mi respuesta, que yo no me fío del correo.
+texto_gana: Herminia: Ganas como mi hermano rema: sin parar.
 perras: 300
 texto_despues: Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas.
+
+COSA 33,14
+tipo: npc
+sprite: personas/guia
+id: herminia_buitrera
+nombre: Herminia la Buitrera
+si_bandera: hecha_correo_herminia
+guion: combate
+entrada: jefe
+especie: granduque
+nivel: 15
+mote: Calvorote
+equipo: zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra
+texto: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
+texto_entre: Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.
+texto_gana: Herminia: Ganas como mi hermano rema: sin parar.
+perras: 300
+texto_despues: Herminia: El camino a Plasencia es tuyo. Y si bajas a Alcántara, dile a mi hermano que la barca la quiero limpia.
 
 // ---- el castillo: Aldonza busca su búho (secundaria), revancha después, y el fotógrafo te ve en la cuesta
 COSA 4,24
