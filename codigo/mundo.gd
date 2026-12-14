@@ -83,6 +83,31 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	_anotar()
 	queue_redraw()
 
+## Al continuar una partida: si donde se guardó ya no se puede estar (el mapa ha cambiado y ahí hay ahora una casa o
+## una persona), deja al jugador en la casilla pisable más cercana, sin tocar nada más de la partida.
+func desatascar() -> bool:
+	if ancho <= 0 or (letra(jx, jy) != "" and not casilla(jx, jy).get("solido", false) and objeto_en(jx, jy) == null):
+		return false
+	var vistas := {Vector2i(jx, jy): true}
+	var cola: Array = [Vector2i(jx, jy)]
+	while not cola.is_empty():
+		var p: Vector2i = cola.pop_front()
+		for d in ["abajo", "izquierda", "derecha", "arriba"]:
+			var q: Vector2i = p + VEC[d]
+			if q.x < 0 or q.y < 0 or q.x >= ancho or q.y >= alto or vistas.has(q):
+				continue
+			vistas[q] = true
+			if not casilla(q.x, q.y).get("solido", false) and objeto_en(q.x, q.y) == null and not _en_salida.has(q):
+				print("DESATASCADO %s %d,%d -> %d,%d" % [mapa_id, jx, jy, q.x, q.y])
+				jx = q.x
+				jy = q.y
+				pos_visual = Vector2(jx, jy) * T
+				_anotar()
+				queue_redraw()
+				return true
+			cola.append(q)
+	return false
+
 func _anotar() -> void:
 	Partida.datos["mapa"] = mapa_id
 	Partida.datos["x"] = jx

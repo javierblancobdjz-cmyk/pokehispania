@@ -191,3 +191,10 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Repaso de las misiones 1-29 y S1-S5:** hablaban sin estar la Dra. Blanco tras el Viejo del Risco (ahora sube por la boca de la cueva y se va), el cazador al encontrar a Canelo (misión 4: entra por el camino del jaral) y, apareciendo de golpe, la Dra. Blanco al mirar la cámara y Tomasa al ganar al cabecilla (misión 27: llegan andando a su sitio). En las demás habla la persona con la que se está o alguien que está al lado. No hay ninguna llamada en los textos de hoy.
 - **No hay escena** en combate, con otra pantalla abierta, en las hojas de mochila y misiones ni cuando el creador lee «Personajes de este mapa».
 - Código: `codigo/escena.gd`; enganches en `Principal.decir()` y `hay_escena()`, `Dialogo` (`escena`, `en_escena`, `_pagina_nueva`), `Mundo` (`sin_escena`; limpia al cargar un mapa) y el panel táctil (sin botones mientras alguien anda). Prueba: `pruebas/escena.gd`.
+
+## Cambios del 14-12: casas con puerta y gente dentro, en extremeño (para todos)
+
+- **Decisión de Javier** (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA): toda casa que se ve tiene puerta y se entra. Las 11 que faltaban (4 en Alburquerque, 4 en Alcántara, 2 en Mérida y el cortijo de la dehesa del norte) tienen interior propio, con una o dos personas que hablan en **extremeño** y cuentan cosas del juego y de Extremadura; tres de ellas regalan algo una vez. Tabla y normas de esa habla en `MAPAS/LEEME.md`.
+- La cortijera ya no dice que el cortijo está cerrado.
+- **Partidas guardadas:** nada cambia en la partida. Solo si alguien guardó en una casilla donde ahora hay una casa (Alcántara, fila 5), al continuar aparece en la casilla libre más cercana (`Mundo.desatascar()`, llamado al cargar la partida).
+- Prueba: `pruebas/casas_extremeno.gd` (todas las casas de todos los mapas tienen puerta a un interior; entra andando en las 11 nuevas, habla con las 19 personas, coge los 3 regalos y sale por el felpudo).

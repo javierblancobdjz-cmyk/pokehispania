@@ -252,7 +252,9 @@
 			"y": 0.54,
 			"mapa": "merida",
 			"mapas": [
-				"merida"
+				"merida",
+				"casa_marcial",
+				"casa_maestra"
 			],
 			"entrada": {
 				"x": 12,
@@ -372,7 +374,8 @@
 			"y": 0.505,
 			"mapa": "dehesa_norte",
 			"mapas": [
-				"dehesa_norte"
+				"dehesa_norte",
+				"cortijo"
 			],
 			"entrada": {
 				"x": 21,
@@ -395,7 +398,11 @@
 			"y": 0.44,
 			"mapa": "alburquerque",
 			"mapas": [
-				"alburquerque"
+				"alburquerque",
+				"casa_corchero",
+				"casa_cuesta",
+				"casa_sabina",
+				"casa_pastores"
 			],
 			"entrada": {
 				"x": 12,
@@ -440,7 +447,11 @@
 			"y": 0.295,
 			"mapa": "alcantara",
 			"mapas": [
-				"alcantara"
+				"alcantara",
+				"casa_cantero",
+				"casa_benita",
+				"casa_nicasio",
+				"casa_lucrecia"
 			],
 			"entrada": {
 				"x": 14,

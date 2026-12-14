@@ -268,3 +268,26 @@ Regla de todo el juego: un contenedor, una piedra, una fuente, un banco, un post
 ## Personajes en escena (14-12)
 
 En los textos de las cosas (`texto`, `texto_gana`, `texto_cierre`…) vale lo mismo que en las misiones: quien habla sin estar junto al jugador entra andando y luego se va, y delante de una pantalla se pueden poner las órdenes `{entra=quién [desde columna,fila|borde]}`, `{sale}` y `{voz}`. Está explicado en `MISIONES/LEEME.md`, «Personajes en escena». `mapas.py` comprueba que estén bien escritas.
+
+## Casas con puerta y gente que habla en extremeño (14-12)
+
+Desde el 14-12 **no queda ninguna casa sin puerta** en los mapas de fuera (lo comprueba `pruebas/casas_extremeno.gd` en todos los mapas). Las 11 que faltaban tienen interior propio de 10 × 8, como los de Cáceres:
+
+| Fuera | Puerta | Interior | Quién hay |
+|---|---|---|---|
+| Alburquerque | 15,3 | `casa_corchero` | el tío Fabián (corchero) y la tía Ramona |
+| Alburquerque | 12,7 | `casa_cuesta` | el abuelo Celedonio y su nieto |
+| Alburquerque | 22,10 | `casa_sabina` | la tía Sabina (regalo: un ungüento) |
+| Alburquerque | 2,11 | `casa_pastores` | el tío Goro y la Chelo |
+| Alcántara | 7,8 | `casa_cantero` | el tío Quico (cantero) |
+| Alcántara | 21,7 | `casa_benita` | la tía Benita y el Lolo |
+| Alcántara | 24,12 | `casa_nicasio` | el tío Nicasio (regalo: una red fina) |
+| Alcántara | 7,15 | `casa_lucrecia` | la tía Lucrecia y el Chiqui |
+| Mérida | 9,15 | `casa_marcial` | el tío Marcial y la tía Olalla |
+| Mérida | 21,15 | `casa_maestra` | doña Rufina (maestra) y el Tito |
+| Dehesa del norte | 3,14 | `cortijo` | el tío Ventura y la agüela Visita (regalo: un caldo) |
+
+- **Cómo hablan:** en extremeño (castúo) suave y legible: `er` (el), `der`, `pa`, `mu`, `ondi`, `jacel`/`jizo`, `ehtá`/`fehtival` (la s aspirada dentro de palabra), `-ao`, `poquino`, `dicin`, `mia tú`, `mejol`/`cogel`. Una idea por pantalla, de una a tres pantallas por persona. Cada persona cuenta algo del juego (tipos, redes, dónde y cuándo salen alimañas, el cuaderno, la caña) y algo de Extremadura (datos verdaderos). La prueba exige que cada pantalla lleve al menos un rasgo de esa habla.
+- **Regalos:** son `tipo: objeto` dentro de la casa (se cogen una vez, bandera `cogido_<mapa>_<x>_<y>`); el texto dice quién lo regala.
+- En Alcántara la casa del nordeste estaba pegada a la muralla y no cabía la puerta: **sube una fila** (ahora filas 5 a 7). Si alguien guardó la partida justo ahí, al continuar aparece en la casilla libre de al lado (`Mundo.desatascar()`).
+- Los interiores están en la lista `mapas` de su sitio en `datos/region.json`.

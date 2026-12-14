@@ -24,7 +24,7 @@ MAPA
 12 E...~~~.......,............E
 13 E...~~~.TTTT..,....TTTTT...E
 14 E...~~~.TTTT..,....TTTTT...E
-15 E...~~~bW#W#b.,...bW#W#Wb..E
+15 E...~~~bWPW#b.,...bW#P#Wb..E
 16 E.E.~~~.......,.........E..E
 17 E...~~~...E...,..E.........E
 18 E...~~~.......,............E
@@ -42,6 +42,9 @@ SALIDAS
 14,0 -> llanos 14,19 arriba
 15,0 -> llanos 15,19 arriba
 16,0 -> llanos 16,19 arriba
+// Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
+9,15 -> casa_marcial 4,6 arriba
+21,15 -> casa_maestra 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

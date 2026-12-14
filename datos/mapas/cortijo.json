@@ -1,0 +1,98 @@
+{
+	"nombre": "Cortijo de la dehesa",
+	"rotulo": "CORTIJO",
+	"interior": true,
+	"region": "dehesa_norte",
+	"filas": [
+		"xxxxxxWxxx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsMMsssssx",
+		"xssssssssx",
+		"xsssssssLx",
+		"xCssssssLx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "dehesa_norte",
+			"ax": 3,
+			"ay": 15,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "dehesa_norte",
+			"ax": 3,
+			"ay": 15,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "tio_ventura",
+			"nombre": "el tío Ventura",
+			"texto": [
+				"Tío Ventura: La dehesa no es monte ni es campo: es las dos cosas. Encinas, pahto y ganao, to junto.",
+				"Tío Ventura: En otoño bajan las grullas der norte de Europa a comel bellota. Las oyes antes de vellas.",
+				"Tío Ventura: En la charca de ahí al lao pican Charqueras, Galapozos y Barbillos. Pero jace falta caña."
+			]
+		},
+		{
+			"x": 3,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "aguela_visita",
+			"nombre": "la agüela Visita",
+			"texto": [
+				"Agüela Visita: Er gazpacho de aquí lleva tomate, pimiento, ajo, pan y aceite. Y jambre, que es lo que mejol sabe.",
+				"Agüela Visita: Si se te cae una alimaña en un combate, un caldo la levanta. Se da dende la Mochila."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/chimenea",
+			"texto": [
+				"La lumbre del cortijo, con leña de encina. De la campana cuelgan chorizos."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/barril",
+			"texto": [
+				"Un barril de agua fresca del pozo, con su cazo."
+			]
+		},
+		{
+			"x": 1,
+			"y": 4,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"cantidad": 1,
+			"texto": [
+				"Un puchero pequeño de caldo, todavía caliente. «Ese es pa ti, pa er camino», dice la agüela Visita."
+			],
+			"bandera": "cogido_cortijo_1_4"
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Aperos: una vara de varear bellota, unas tijeras de esquilar y un candil."
+			]
+		}
+	]
+}

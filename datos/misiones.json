@@ -986,17 +986,131 @@
 			"x": 6,
 			"y": 4
 		},
+		"tia_benita": {
+			"nombre": "la tía Benita",
+			"mapa": "casa_benita",
+			"x": 3,
+			"y": 2
+		},
+		"lolo_alcantara": {
+			"nombre": "el Lolo",
+			"mapa": "casa_benita",
+			"x": 7,
+			"y": 5
+		},
+		"tio_quico": {
+			"nombre": "el tío Quico, el cantero",
+			"mapa": "casa_cantero",
+			"x": 4,
+			"y": 3
+		},
+		"tio_fabian": {
+			"nombre": "el tío Fabián, el corchero",
+			"mapa": "casa_corchero",
+			"x": 6,
+			"y": 3
+		},
+		"tia_ramona": {
+			"nombre": "la tía Ramona",
+			"mapa": "casa_corchero",
+			"x": 4,
+			"y": 2
+		},
+		"abuelo_celedonio": {
+			"nombre": "el abuelo Celedonio",
+			"mapa": "casa_cuesta",
+			"x": 3,
+			"y": 3
+		},
+		"nieto_celedonio": {
+			"nombre": "el nieto del abuelo Celedonio",
+			"mapa": "casa_cuesta",
+			"x": 6,
+			"y": 5
+		},
+		"tia_lucrecia": {
+			"nombre": "la tía Lucrecia",
+			"mapa": "casa_lucrecia",
+			"x": 3,
+			"y": 2
+		},
+		"chiqui_alcantara": {
+			"nombre": "el Chiqui",
+			"mapa": "casa_lucrecia",
+			"x": 7,
+			"y": 4
+		},
+		"dona_rufina": {
+			"nombre": "doña Rufina, la maestra",
+			"mapa": "casa_maestra",
+			"x": 5,
+			"y": 2
+		},
+		"tito_merida": {
+			"nombre": "el Tito",
+			"mapa": "casa_maestra",
+			"x": 6,
+			"y": 5
+		},
+		"tio_marcial": {
+			"nombre": "el tío Marcial",
+			"mapa": "casa_marcial",
+			"x": 4,
+			"y": 2
+		},
+		"tia_olalla": {
+			"nombre": "la tía Olalla",
+			"mapa": "casa_marcial",
+			"x": 6,
+			"y": 5
+		},
+		"tio_nicasio": {
+			"nombre": "el tío Nicasio",
+			"mapa": "casa_nicasio",
+			"x": 6,
+			"y": 3
+		},
+		"tio_goro": {
+			"nombre": "el tío Goro, el pastor",
+			"mapa": "casa_pastores",
+			"x": 2,
+			"y": 3
+		},
+		"chelo_pastora": {
+			"nombre": "la Chelo, la pastora",
+			"mapa": "casa_pastores",
+			"x": 7,
+			"y": 5
+		},
 		"abuela_petra": {
 			"nombre": "la abuela Petra",
 			"mapa": "casa_petra",
 			"x": 3,
 			"y": 3
 		},
+		"tia_sabina": {
+			"nombre": "la tía Sabina",
+			"mapa": "casa_sabina",
+			"x": 5,
+			"y": 2
+		},
 		"venado_viejo": {
 			"nombre": "el venado viejo",
 			"mapa": "claro",
 			"x": 7,
 			"y": 3
+		},
+		"tio_ventura": {
+			"nombre": "el tío Ventura",
+			"mapa": "cortijo",
+			"x": 5,
+			"y": 2
+		},
+		"aguela_visita": {
+			"nombre": "la agüela Visita",
+			"mapa": "cortijo",
+			"x": 3,
+			"y": 5
 		},
 		"vaquero_cipriano": {
 			"nombre": "Cipriano, el vaquero",

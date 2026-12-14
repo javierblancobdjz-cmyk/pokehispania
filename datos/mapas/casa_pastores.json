@@ -1,0 +1,78 @@
+{
+	"nombre": "Casa de los pastores",
+	"rotulo": "CASA DE LOS PASTORES",
+	"interior": true,
+	"region": "alburquerque",
+	"filas": [
+		"xxWxxxxxxx",
+		"xssssssCCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssMMssx",
+		"xssssssssx",
+		"xsLssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alburquerque",
+			"ax": 2,
+			"ay": 12,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alburquerque",
+			"ax": 2,
+			"ay": 12,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/pastor",
+			"id": "tio_goro",
+			"nombre": "el tío Goro, el pastor",
+			"texto": [
+				"Tío Goro: En la sierra de San Pedro cría er buitre negro, er pájaro más grande que vas a vel volando por aquí.",
+				"Tío Goro: Y er águila imperial, que de esas quedan mu poquinas en er mundo y aquí tenemos unas cuantas.",
+				"Tío Goro: Si vas pa la sierra, lleva algo de Fuego: las alimañas de Noche lo llevan mu mal."
+			]
+		},
+		{
+			"x": 7,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "chelo_pastora",
+			"nombre": "la Chelo, la pastora",
+			"texto": [
+				"Chelo: La Torta der Casar es un queso de oveja tan blandino que se come a cucharás.",
+				"Chelo: Y pa cuajala se le echa la flor de un cardo. No te creas que es cuento."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"texto": [
+				"Una cesta con quesos tapados con un paño. Uno ya tiene una cucharada de menos."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"En la repisa, un cencerro viejo y una foto de un mastín muy serio."
+			]
+		}
+	]
+}

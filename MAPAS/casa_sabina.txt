@@ -1,0 +1,56 @@
+// Mapa «casa_sabina». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa de la tía Sabina, en Alburquerque (casa de las filas 8 a 10, puerta 22,10). Jamones, barriles y un tarro de regalo.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa de la tía Sabina
+rotulo: CASA DE LA TÍA SABINA
+interior: si
+region: alburquerque
+
+MAPA
+   0123456789
+00 xxxxxxxWxx
+01 xssssssssx
+02 xssssssssx
+03 xsMMMssssx
+04 xssssssssx
+05 xssssssssx
+06 xLsssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alburquerque 22,11 abajo
+5,7 -> alburquerque 22,11 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/madre
+id: tia_sabina
+nombre: la tía Sabina
+texto: Tía Sabina: Pasa, hijo, pasa. Aquí er que entra no se va sin probá er jamón. | Tía Sabina: Los guarros andan sueltos por la dehesa y engordan con la bellota, de otoño a febrero. A eso le dicimos la montanera. | Tía Sabina: Y pa cogel una alimaña, déjala antes con poca vida: asina la red agarra mejol.
+
+COSA 7,1
+tipo: cosa
+sprite: casillas/barril
+texto: Un barril de aceitunas machadas. Con su ajo y su tomillo.
+
+COSA 8,1
+tipo: cosa
+sprite: casillas/barril
+texto: Otro barril. Este es de vino de pitarra, y está más vacío.
+
+COSA 8,5
+tipo: objeto
+objeto: unguento
+cantidad: 1
+texto: Un tarro de ungüento. «Llévatelo, hijo, que a mí me sobra», dice la tía Sabina.
+
+COSA 2,3
+tipo: invisible
+texto: En la mesa, un jamón empezado en su jamonero. La tía Sabina te vigila el cuchillo.

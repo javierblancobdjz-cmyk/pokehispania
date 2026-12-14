@@ -1,0 +1,77 @@
+{
+	"nombre": "Casa del tío Nicasio",
+	"rotulo": "CASA DEL TÍO NICASIO",
+	"interior": true,
+	"region": "alcantara",
+	"filas": [
+		"xxxxWxxxxx",
+		"xCsssssLLx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssMMssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 24,
+			"ay": 13,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 24,
+			"ay": 13,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/guarda_campo",
+			"id": "tio_nicasio",
+			"nombre": "el tío Nicasio",
+			"texto": [
+				"Tío Nicasio: Río abajo, er Tajo jace de raya con Portugal. A eso le dicin er Tajo Internacional, y es parque natural.",
+				"Tío Nicasio: Allí cría la cigüeña negra, que no quiere pueblos ni torres: anida en los riscos, ondi no la vea naide.",
+				"Tío Nicasio: Con los prismáticos sabes qué alimañas viven en ca sitio. Mira antes de metete en la hierba."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"cantidad": 1,
+			"texto": [
+				"Una red fina, bien doblada. «Era de cuando yo andaba por er monte. Pa ti», dice er tío Nicasio."
+			],
+			"bandera": "cogido_casa_nicasio_1_5"
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_vacia",
+			"texto": [
+				"Una percha vacía. Aquí se curó una vez un águila con un ala rota. Luego se fue volando."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Mapas del río, cuadernos de campo y unos prismáticos gastados por el uso."
+			]
+		}
+	]
+}

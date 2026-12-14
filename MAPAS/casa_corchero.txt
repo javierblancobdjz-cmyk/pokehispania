@@ -1,0 +1,56 @@
+// Mapa «casa_corchero». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa del corchero de Alburquerque (casa de las filas 1 a 3, puerta 15,3). Lumbre con migas y corcho apilado.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa del corchero
+rotulo: CASA DEL CORCHERO
+interior: si
+region: alburquerque
+
+MAPA
+   0123456789
+00 xxxWxxWxxx
+01 xLLssssssx
+02 xsssssssCx
+03 xssssssssx
+04 xsMMsssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alburquerque 15,4 abajo
+5,7 -> alburquerque 15,4 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/corchero
+id: tio_fabian
+nombre: el tío Fabián, el corchero
+texto: Tío Fabián: Mia tú: er corcho se le saca al arcornoque ca nueve años. Ni uno antes. | Tío Fabián: Y er árbol no se muere: echa corcho nuevo. Por eso en la sierra de San Pedro hay tanto. | Tío Fabián: Si una alimaña de Planta te da mucha guerra, tú sácale una de Fuego o una de Aire. Mu pronto se achanta.
+
+COSA 4,2
+tipo: npc
+sprite: personas/senora_migas
+id: tia_ramona
+nombre: la tía Ramona
+texto: Tía Ramona: Ehtoy jaciendo migas: pan duro, ajo, pimentón y pacencia. | Tía Ramona: Er pimentón, de la Vera, que allí lo secan con jumo de leña de encina.
+
+COSA 5,1
+tipo: cosa
+sprite: casillas/chimenea
+texto: La lumbre. En la sartén, unas migas a medio hacer. Huele que alimenta.
+
+COSA 1,1
+tipo: invisible
+texto: Planchas de corcho apiladas hasta el techo. Pesan menos de lo que parece.
+
+COSA 2,4
+tipo: invisible
+texto: Sobre la mesa, un hacha corchera. El mango está gastado de tanta mano.

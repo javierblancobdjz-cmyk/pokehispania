@@ -1,0 +1,86 @@
+{
+	"nombre": "Casa de la tía Lucrecia",
+	"rotulo": "CASA DE LA TÍA LUCRECIA",
+	"interior": true,
+	"region": "alcantara",
+	"filas": [
+		"xxxxxxxxxx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xLsssssssx",
+		"xLssssssCx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 7,
+			"ay": 16,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 7,
+			"ay": 16,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "tia_lucrecia",
+			"nombre": "la tía Lucrecia",
+			"texto": [
+				"Tía Lucrecia: La perdiz al modo de Alcántara dicin que es receta de los frailes der conventual. Jahta en libros de cocina franceses viene.",
+				"Tía Lucrecia: Pero a las Patirrojas der monte no se las guisa, ¿eh? A esas se las cuida."
+			]
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "chiqui_alcantara",
+			"nombre": "el Chiqui",
+			"texto": [
+				"Chiqui: Mi Crotorín se jizo Crotora al nivel 12. ¡Pegó un ehtirón...!",
+				"Chiqui: Y er Perdigón se jace Patirroja al 9. Tú no dejes de entrenal."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/chimenea",
+			"texto": [
+				"La lumbre, con un puchero grande. La tía Lucrecia no dice qué lleva. «Tú come y calla»."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/barril",
+			"texto": [
+				"Un barril con aceite de la tierra. Verde y espeso."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Tarros de especias y un recetario escrito a mano, con manchas de haberse usado mucho."
+			]
+		}
+	]
+}

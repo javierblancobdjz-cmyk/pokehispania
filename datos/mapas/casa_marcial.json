@@ -1,0 +1,78 @@
+{
+	"nombre": "Casa del tío Marcial",
+	"rotulo": "CASA DEL TÍO MARCIAL",
+	"interior": true,
+	"region": "merida",
+	"filas": [
+		"xxxWxxxxxx",
+		"xssssssssx",
+		"xLsssssssx",
+		"xLsssssssx",
+		"xssssssMMx",
+		"xssssssssx",
+		"xCsssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "merida",
+			"ax": 9,
+			"ay": 16,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "merida",
+			"ax": 9,
+			"ay": 16,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "tio_marcial",
+			"nombre": "el tío Marcial",
+			"texto": [
+				"Tío Marcial: Mérida la fundaron los romanos er año 25 antes de Cristo, pa los soldaos viejos que ya se retiraban.",
+				"Tío Marcial: Por eso la llamaron Emerita Augusta: la de los eméritos der emperador Augusto.",
+				"Tío Marcial: Y er puente romano mide casi ochocientos metros. Crúzalo andando y verás si es largo."
+			]
+		},
+		{
+			"x": 6,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "tia_olalla",
+			"nombre": "la tía Olalla",
+			"texto": [
+				"Tía Olalla: En verano jacen teatro en er teatro romano, como jace dos mil años. Er fehtival lleva dende 1933.",
+				"Tía Olalla: Las alimañas de Agua pueden con las de Fuego y con las de Tierra. En las Vegas, río abajo, las hay a puñaos."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"texto": [
+				"Una cesta con cacharros de barro. Parecen romanos. «Son de la feria», aclara el tío Marcial."
+			]
+		},
+		{
+			"x": 1,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Libros de historia, una lucerna de barro y una moneda con la cara de un emperador. De chocolate."
+			]
+		}
+	]
+}

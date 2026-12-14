@@ -1,0 +1,52 @@
+// Mapa «casa_marcial». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa del tío Marcial, en Mérida (casa de las filas 13 a 15, puerta 9,15). Cacharros romanos de pega y la tía Olalla.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa del tío Marcial
+rotulo: CASA DEL TÍO MARCIAL
+interior: si
+region: merida
+
+MAPA
+   0123456789
+00 xxxWxxxxxx
+01 xssssssssx
+02 xLsssssssx
+03 xLsssssssx
+04 xssssssMMx
+05 xssssssssx
+06 xCsssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> merida 9,16 abajo
+5,7 -> merida 9,16 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,2
+tipo: npc
+sprite: personas/vecino
+id: tio_marcial
+nombre: el tío Marcial
+texto: Tío Marcial: Mérida la fundaron los romanos er año 25 antes de Cristo, pa los soldaos viejos que ya se retiraban. | Tío Marcial: Por eso la llamaron Emerita Augusta: la de los eméritos der emperador Augusto. | Tío Marcial: Y er puente romano mide casi ochocientos metros. Crúzalo andando y verás si es largo.
+
+COSA 6,5
+tipo: npc
+sprite: personas/madre
+id: tia_olalla
+nombre: la tía Olalla
+texto: Tía Olalla: En verano jacen teatro en er teatro romano, como jace dos mil años. Er fehtival lleva dende 1933. | Tía Olalla: Las alimañas de Agua pueden con las de Fuego y con las de Tierra. En las Vegas, río abajo, las hay a puñaos.
+
+COSA 8,1
+tipo: cosa
+sprite: casillas/cesta
+texto: Una cesta con cacharros de barro. Parecen romanos. «Son de la feria», aclara el tío Marcial.
+
+COSA 1,2
+tipo: invisible
+texto: Libros de historia, una lucerna de barro y una moneda con la cara de un emperador. De chocolate.

@@ -1,0 +1,52 @@
+// Mapa «casa_cuesta». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa de la cuesta de Alburquerque (casa de las filas 5 a 7, puerta 12,7). El abuelo, el nieto y una mecedora.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa de la cuesta
+rotulo: CASA DE LA CUESTA
+interior: si
+region: alburquerque
+
+MAPA
+   0123456789
+00 xxxxWWxxxx
+01 xCsssssssx
+02 xCssssssLx
+03 xsssssssLx
+04 xssssssssx
+05 xsssMssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alburquerque 12,8 abajo
+5,7 -> alburquerque 12,8 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 3,3
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_celedonio
+nombre: el abuelo Celedonio
+texto: Abuelo Celedonio: Er cahtillo se llama de Luna por don Álvaro de Luna, que lo jizo grande allá por er siglo quince. | Abuelo Celedonio: En agohto, er pueblo entero se vihte de la Edá Media. Jahta yo, mia tú.
+
+COSA 6,5
+tipo: npc
+sprite: personas/nino
+id: nieto_celedonio
+nombre: el nieto del abuelo Celedonio
+texto: Nieto: De noche salen alimañas que de día no ves. En la dehesa, er Hozón y er Pinchurro. | Nieto: Yo las apunto en er cuaderno, que se queda con toas las que ves.
+
+COSA 2,3
+tipo: cosa
+sprite: casillas/mecedora
+texto: La mecedora del abuelo. Tiene la forma del abuelo.
+
+COSA 8,2
+tipo: invisible
+texto: Una estantería con tebeos del nieto y un pregón enmarcado de las fiestas medievales.

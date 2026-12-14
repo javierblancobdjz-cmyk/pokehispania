@@ -23,7 +23,7 @@
 		"EE..........~~~~.......E.....E",
 		"E.TTTT.....~~~~~~..jjjjj..E..E",
 		"E.TTTT.....~~~~~~..jjjjj.....E",
-		"E.W#W#.E....~~~~...jjjjj..E..E",
+		"E.WPW#.E....~~~~...jjjjj..E..E",
 		"E......,,,,,,,,,,,,,,,,,,,,.jE",
 		"EE..f.,....E.........E....,.jE",
 		"E.....,..........f........,..E",
@@ -89,6 +89,14 @@
 			"a": "alburquerque",
 			"ax": 12,
 			"ay": 14,
+			"dir": "arriba"
+		},
+		{
+			"x": 3,
+			"y": 14,
+			"a": "cortijo",
+			"ax": 4,
+			"ay": 6,
 			"dir": "arriba"
 		}
 	],
@@ -213,7 +221,7 @@
 			"id": "cortijera",
 			"nombre": "la cortijera",
 			"texto": [
-				"Cortijera: El cortijo está cerrado. Si buscas Alburquerque, sigue el camino al norte."
+				"Cortijera: Er cortijo ehtá abierto: pasa y saluda. Si buscas Alburquerque, tira por er camino pal norte."
 			]
 		},
 		{

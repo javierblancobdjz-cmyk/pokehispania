@@ -7,15 +7,15 @@
 		"EEEEEEEEEEEEEEEEEEEE,,,EEE",
 		"EKAAAAAQE.....TTTT..,,,..E",
 		"Em,,,,,mE.f...TTTT..,,,..E",
-		"Em,,,,,mE.....W##W..,,,..E",
+		"Em,,,,,mE.....WP#W..,,,..E",
 		"Em,,,,,mE.........,,,....E",
 		"EKAA,AAKE..TTTT...,......E",
 		"E...,......TTTT...,..b...E",
-		"E.b.,,,,,..W##W...,......E",
+		"E.b.,,,,,..WP#W...,......E",
 		"E.......,.........,..TTT.E",
 		"ETTTT...,,,,,,,,,,,..TTT.E",
-		"ETTTT......,.........#W#.E",
-		"EW##W..f...,....b........E",
+		"ETTTT......,.........WPW.E",
+		"EWP#W..f...,....b........E",
 		"E......,,,,,..........f..E",
 		"E.b....,.................E",
 		"E......,,,,,,............E",
@@ -68,6 +68,38 @@
 			"a": "sierra_san_pedro",
 			"ax": 3,
 			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 15,
+			"y": 3,
+			"a": "casa_corchero",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 7,
+			"a": "casa_cuesta",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 22,
+			"y": 10,
+			"a": "casa_sabina",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 2,
+			"y": 11,
+			"a": "casa_pastores",
+			"ax": 4,
+			"ay": 6,
 			"dir": "arriba"
 		}
 	],

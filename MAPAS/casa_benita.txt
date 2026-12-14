@@ -1,0 +1,52 @@
+// Mapa «casa_benita». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa de la tía Benita, en Alcántara (casa de las filas 5 a 7, puerta 21,7). Costura, cañas de pescar y el conventual.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa de la tía Benita
+rotulo: CASA DE LA TÍA BENITA
+interior: si
+region: alcantara
+
+MAPA
+   0123456789
+00 xxWxxxxWxx
+01 xLssssssCx
+02 xssssssssx
+03 xssssssssx
+04 xsssMMsssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alcantara 21,8 abajo
+5,7 -> alcantara 21,8 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 3,2
+tipo: npc
+sprite: personas/senora_migas
+id: tia_benita
+nombre: la tía Benita
+texto: Tía Benita: Aquí nació San Pedro de Alcántara, en 1499. Dicin que dormía sentao, y mu poquino. | Tía Benita: En agohto jacen teatro clásico en er conventual de San Benito. Al fresco, debajo de las ehtrellas.
+
+COSA 7,5
+tipo: npc
+sprite: personas/mozo
+id: lolo_alcantara
+nombre: el Lolo
+texto: Lolo: Con la caña se pesca mirando al agua. En er Tajo pican Barbillos y Galapozos. | Lolo: Y si no pica a la primera, tú echa otra vez. Er río no tiene prisa.
+
+COSA 2,3
+tipo: cosa
+sprite: casillas/mecedora
+texto: La mecedora de la tía Benita, con la costura encima. No te sientes: hay alfileres.
+
+COSA 1,1
+tipo: invisible
+texto: Una estantería con ovillos, un costurero y tres cañas de pescar del Lolo, muy bien puestas.

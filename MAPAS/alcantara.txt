@@ -17,17 +17,17 @@ MAPA
 02 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
 03 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
 04 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
-05 E..bb......mm.,,.mm......bb..E
+05 E..bb......mm.,,.mm.TTTT.bb..E
 06 E.....TTTT....,,....TTTT.....E
-07 E.....TTTT....,,....TTTT.....E
-08 E.b...W##W..,,,,....W##W..b..E
+07 E.....TTTT....,,....WP#W.....E
+08 E.b...WP#W..,,,,..........b..E
 09 E...........,mmmmmmmmmmmmmmmmE
 10 E..,,,,,,,,,,.....f....TTTT..E
 11 E..,......n....n.......TTTT..E
-12 E..,........f..........W##W..E
+12 E..,........f..........WP#W..E
 13 E..,..TTTT...................E
 14 E..,..TTTT.bbUUUbbbbbbbbbbbbbE
-15 E..,..W##W...........b.......E
+15 E..,..WP#W...........b.......E
 16 E..,,,,,,,,,,,,..............E
 17 EEEEEEEEEEEE,,,EEEEEEEEEEEEEEE
 FIN
@@ -37,6 +37,11 @@ SALIDAS
 13,17 -> sierra_san_pedro 33,1 abajo
 14,17 -> sierra_san_pedro 34,1 abajo
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+// Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
+7,8 -> casa_cantero 4,6 arriba
+21,7 -> casa_benita 4,6 arriba
+24,12 -> casa_nicasio 4,6 arriba
+7,15 -> casa_lucrecia 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

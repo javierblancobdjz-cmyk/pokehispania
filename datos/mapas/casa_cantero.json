@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del cantero",
+	"rotulo": "CASA DEL CANTERO",
+	"interior": true,
+	"region": "alcantara",
+	"filas": [
+		"xxxxxWxxxx",
+		"xssssssLLx",
+		"xssssssssx",
+		"xMsssssssx",
+		"xMsssssssx",
+		"xssssssssx",
+		"xsssssssCx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 7,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 7,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"id": "tio_quico",
+			"nombre": "el tío Quico, el cantero",
+			"texto": [
+				"Tío Quico: «Alcántara» quiere decí «er puente» en árabe. Mia tú si será importante er puente.",
+				"Tío Quico: Tiene seis arcos, y en er medio un arco de triunfo. Lo jicieron los romanos y ahí sigue.",
+				"Tío Quico: Las alimañas de Tierra son duras como er granito. Tú échales Agua o Planta."
+			]
+		},
+		{
+			"x": 1,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Un banco de cantero con mazas y cinceles. Y un sillar a medio labrar que lleva así años."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Dibujos del puente, arco por arco, con todas las medidas apuntadas a lápiz."
+			]
+		}
+	]
+}

@@ -1,0 +1,57 @@
+// Mapa «casa_lucrecia». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa de la tía Lucrecia, cocinera, en Alcántara (casa de las filas 13 a 15, puerta 7,15). Lumbre, pucheros y el niño.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa de la tía Lucrecia
+rotulo: CASA DE LA TÍA LUCRECIA
+interior: si
+region: alcantara
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xssssssssx
+02 xssssssssx
+03 xsssMMsssx
+04 xssssssssx
+05 xLsssssssx
+06 xLssssssCx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alcantara 7,16 abajo
+5,7 -> alcantara 7,16 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 3,2
+tipo: npc
+sprite: personas/madre
+id: tia_lucrecia
+nombre: la tía Lucrecia
+texto: Tía Lucrecia: La perdiz al modo de Alcántara dicin que es receta de los frailes der conventual. Jahta en libros de cocina franceses viene. | Tía Lucrecia: Pero a las Patirrojas der monte no se las guisa, ¿eh? A esas se las cuida.
+
+COSA 7,4
+tipo: npc
+sprite: personas/nino
+id: chiqui_alcantara
+nombre: el Chiqui
+texto: Chiqui: Mi Crotorín se jizo Crotora al nivel 12. ¡Pegó un ehtirón...! | Chiqui: Y er Perdigón se jace Patirroja al 9. Tú no dejes de entrenal.
+
+COSA 2,1
+tipo: cosa
+sprite: casillas/chimenea
+texto: La lumbre, con un puchero grande. La tía Lucrecia no dice qué lleva. «Tú come y calla».
+
+COSA 8,1
+tipo: cosa
+sprite: casillas/barril
+texto: Un barril con aceite de la tierra. Verde y espeso.
+
+COSA 1,5
+tipo: invisible
+texto: Tarros de especias y un recetario escrito a mano, con manchas de haberse usado mucho.

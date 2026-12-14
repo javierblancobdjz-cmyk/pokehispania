@@ -1,0 +1,44 @@
+// Mapa «casa_cantero». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa del cantero de Alcántara (casa de las filas 6 a 8, puerta 7,8). Piedra, cinceles y el puente.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa del cantero
+rotulo: CASA DEL CANTERO
+interior: si
+region: alcantara
+
+MAPA
+   0123456789
+00 xxxxxWxxxx
+01 xssssssLLx
+02 xssssssssx
+03 xMsssssssx
+04 xMsssssssx
+05 xssssssssx
+06 xsssssssCx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> alcantara 7,9 abajo
+5,7 -> alcantara 7,9 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,3
+tipo: npc
+sprite: personas/obrero
+id: tio_quico
+nombre: el tío Quico, el cantero
+texto: Tío Quico: «Alcántara» quiere decí «er puente» en árabe. Mia tú si será importante er puente. | Tío Quico: Tiene seis arcos, y en er medio un arco de triunfo. Lo jicieron los romanos y ahí sigue. | Tío Quico: Las alimañas de Tierra son duras como er granito. Tú échales Agua o Planta.
+
+COSA 1,3
+tipo: invisible
+texto: Un banco de cantero con mazas y cinceles. Y un sillar a medio labrar que lleva así años.
+
+COSA 7,1
+tipo: invisible
+texto: Dibujos del puente, arco por arco, con todas las medidas apuntadas a lápiz.

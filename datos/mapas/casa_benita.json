@@ -1,0 +1,77 @@
+{
+	"nombre": "Casa de la tía Benita",
+	"rotulo": "CASA DE LA TÍA BENITA",
+	"interior": true,
+	"region": "alcantara",
+	"filas": [
+		"xxWxxxxWxx",
+		"xLssssssCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 21,
+			"ay": 8,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alcantara",
+			"ax": 21,
+			"ay": 8,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "tia_benita",
+			"nombre": "la tía Benita",
+			"texto": [
+				"Tía Benita: Aquí nació San Pedro de Alcántara, en 1499. Dicin que dormía sentao, y mu poquino.",
+				"Tía Benita: En agohto jacen teatro clásico en er conventual de San Benito. Al fresco, debajo de las ehtrellas."
+			]
+		},
+		{
+			"x": 7,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "lolo_alcantara",
+			"nombre": "el Lolo",
+			"texto": [
+				"Lolo: Con la caña se pesca mirando al agua. En er Tajo pican Barbillos y Galapozos.",
+				"Lolo: Y si no pica a la primera, tú echa otra vez. Er río no tiene prisa."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/mecedora",
+			"texto": [
+				"La mecedora de la tía Benita, con la costura encima. No te sientes: hay alfileres."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una estantería con ovillos, un costurero y tres cañas de pescar del Lolo, muy bien puestas."
+			]
+		}
+	]
+}

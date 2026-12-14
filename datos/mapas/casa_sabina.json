@@ -1,0 +1,86 @@
+{
+	"nombre": "Casa de la tía Sabina",
+	"rotulo": "CASA DE LA TÍA SABINA",
+	"interior": true,
+	"region": "alburquerque",
+	"filas": [
+		"xxxxxxxWxx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsMMMssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xLsssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "alburquerque",
+			"ax": 22,
+			"ay": 11,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alburquerque",
+			"ax": 22,
+			"ay": 11,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "tia_sabina",
+			"nombre": "la tía Sabina",
+			"texto": [
+				"Tía Sabina: Pasa, hijo, pasa. Aquí er que entra no se va sin probá er jamón.",
+				"Tía Sabina: Los guarros andan sueltos por la dehesa y engordan con la bellota, de otoño a febrero. A eso le dicimos la montanera.",
+				"Tía Sabina: Y pa cogel una alimaña, déjala antes con poca vida: asina la red agarra mejol."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/barril",
+			"texto": [
+				"Un barril de aceitunas machadas. Con su ajo y su tomillo."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/barril",
+			"texto": [
+				"Otro barril. Este es de vino de pitarra, y está más vacío."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Un tarro de ungüento. «Llévatelo, hijo, que a mí me sobra», dice la tía Sabina."
+			],
+			"bandera": "cogido_casa_sabina_8_5"
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"En la mesa, un jamón empezado en su jamonero. La tía Sabina te vigila el cuchillo."
+			]
+		}
+	]
+}

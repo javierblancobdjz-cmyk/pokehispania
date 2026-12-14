@@ -1,0 +1,63 @@
+// Mapa «cortijo». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El cortijo de la dehesa del norte (casa de las filas 12 a 14, puerta 3,14). Lumbre, aperos y un caldo de regalo.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Cortijo de la dehesa
+rotulo: CORTIJO
+interior: si
+region: dehesa_norte
+
+MAPA
+   0123456789
+00 xxxxxxWxxx
+01 xssssssssx
+02 xssssssssx
+03 xsMMsssssx
+04 xssssssssx
+05 xsssssssLx
+06 xCssssssLx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> dehesa_norte 3,15 abajo
+5,7 -> dehesa_norte 3,15 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/hortelano
+id: tio_ventura
+nombre: el tío Ventura
+texto: Tío Ventura: La dehesa no es monte ni es campo: es las dos cosas. Encinas, pahto y ganao, to junto. | Tío Ventura: En otoño bajan las grullas der norte de Europa a comel bellota. Las oyes antes de vellas. | Tío Ventura: En la charca de ahí al lao pican Charqueras, Galapozos y Barbillos. Pero jace falta caña.
+
+COSA 3,5
+tipo: npc
+sprite: personas/senora_migas
+id: aguela_visita
+nombre: la agüela Visita
+texto: Agüela Visita: Er gazpacho de aquí lleva tomate, pimiento, ajo, pan y aceite. Y jambre, que es lo que mejol sabe. | Agüela Visita: Si se te cae una alimaña en un combate, un caldo la levanta. Se da dende la Mochila.
+
+COSA 7,1
+tipo: cosa
+sprite: casillas/chimenea
+texto: La lumbre del cortijo, con leña de encina. De la campana cuelgan chorizos.
+
+COSA 8,1
+tipo: cosa
+sprite: casillas/barril
+texto: Un barril de agua fresca del pozo, con su cazo.
+
+COSA 1,4
+tipo: objeto
+objeto: caldo
+cantidad: 1
+texto: Un puchero pequeño de caldo, todavía caliente. «Ese es pa ti, pa er camino», dice la agüela Visita.
+
+COSA 8,5
+tipo: invisible
+texto: Aperos: una vara de varear bellota, unas tijeras de esquilar y un candil.

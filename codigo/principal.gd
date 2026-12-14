@@ -342,6 +342,7 @@ func abrir_titulo() -> void:
 	mundo.visible = true
 	mundo.bloqueado = false
 	mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+	mundo.desatascar()
 	if mundo.casilla(mundo.jx, mundo.jy).get("solido", false) or mundo.objeto_en(mundo.jx, mundo.jy) != null:
 		# El guardado apunta a una casilla que ya no se puede pisar (mapa cambiado): a casa.
 		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
@@ -354,6 +355,7 @@ func abrir_titulo() -> void:
 		elif not Partida.datos["equipo"].is_empty():
 			# El nombre y el PIN eran de una partida que ya existía: se ha cargado esa.
 			mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+			mundo.desatascar()
 			mundo.bloqueado = false
 			return
 		await decir([
@@ -800,6 +802,7 @@ func recuperar_con_codigo() -> bool:
 	Partida.guardar()
 	if mundo.visible:
 		mundo.cargar_mapa(Partida.datos["mapa"], Partida.datos["x"], Partida.datos["y"], Partida.datos["dir"])
+		mundo.desatascar()
 	return true
 
 # ---------------------------------------------------------------- conexión entre dos jugadores

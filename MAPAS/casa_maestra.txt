@@ -1,0 +1,51 @@
+// Mapa «casa_maestra». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La casa de doña Rufina, la maestra, en Mérida (casa de las filas 13 a 15, puerta 21,15). Libros, pizarra y un alumno.
+// Casas con puerta y gente dentro que habla en extremeño (D-POKEHISPANIA-TODOS-HASTA-ALCANTARA, 14-12).
+
+nombre: Casa de la maestra
+rotulo: CASA DE LA MAESTRA
+interior: si
+region: merida
+
+MAPA
+   0123456789
+00 xxWxxxxWxx
+01 xLLLsssssx
+02 xssssssssx
+03 xssssssssx
+04 xssMsssssx
+05 xssssssMsx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> merida 21,16 abajo
+5,7 -> merida 21,16 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/profesora
+id: dona_rufina
+nombre: doña Rufina, la maestra
+texto: Doña Rufina: Ehto que hablo yo es extremeño. Castúo, le dicin algunos. Lo hablaban mis agüelos y no se me cae de la boca. | Doña Rufina: En diciembre, por Santa Olalla, vienen las nieblas. «Las nieblas de la Mártir», le dicimos en Mérida. | Doña Rufina: Y apunta ehta lección: er Aire puede con la Planta, y la Noche puede con er Aire.
+
+COSA 6,5
+tipo: npc
+sprite: personas/nino
+id: tito_merida
+nombre: el Tito
+texto: Tito: Los Llanos de Cáceres ehtán calzada arriba. Allí vive la Barbona. | Tito: Dice la maehtra que la avutarda de verdá es de los pájaros que más pesan de tos los que vuelan.
+
+COSA 2,1
+tipo: invisible
+texto: Libros hasta el techo. En el lomo de uno gordo se lee: «Vocabulario extremeño».
+
+COSA 3,4
+tipo: invisible
+texto: En la mesa, cuadernos por corregir. El de arriba tiene un diez y un dibujo de una cigüeña.
