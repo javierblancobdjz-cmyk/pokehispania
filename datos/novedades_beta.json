@@ -5,7 +5,7 @@
 		{"que": "Remigio y la riada, en el puente", "donde": "Puente de Palmas, al lado de tu casa. Remigio está junto a la Puerta de Palmas.", "mirar": "Que los galápagos, el camalote y Vicente se encuentren bien en el puente nuevo.", "mapa": "badajoz 31,30"},
 		{"que": "Catedral, hospital y Alimaña", "donde": "Los edificios grandes ya se entran. Te llevo delante de La Alimaña Inglesa, con la Fermina.", "mirar": "Que la puerta esté donde la pintaste. En la Catedral y el hospital la he puesto a ojo.", "mapa": "badajoz 45,101"},
 		{"que": "Salidas de la ciudad", "donde": "Al este las Vegas (por San Roque), al norte la dehesa y al sur la carretera de Olivenza.", "mirar": "Que la salida a las Vegas, arriba a la derecha, te parezca bien ahí. Se puede mover.", "mapa": "badajoz 96,12"},
-		{"que": "Faltan carteles de barrio", "donde": "Al entrar en Santa Marina o Valdepasillas ya no sale su cartel con refrán.", "mirar": "Es lo siguiente que hago, con el plano de la ciudad. No hace falta que lo apuntes."}
+		{"que": "Lo de fuera del casco cambiará", "donde": "Viene tu plano nuevo: Puente de Palmas largo, Alcazaba en alto y la Alimaña de 5 plantas.", "mirar": "No apuntes fallos de fuera del casco: ese trozo lo rehago. Tampoco hay carteles de barrio."}
 	],
 	"0.6.2": [
 		{"que": "Las misiones tardan en volver", "donde": "Remigio, junto a la Puerta de Palmas del Badajoz de siempre: cumple una de la riada y háblale.", "mirar": "Que 150 pasos no se hagan largos. Con Creador > Probar > «Pasar el tiempo» no hace falta andar.", "mapa": "badajoz 9,11"},
