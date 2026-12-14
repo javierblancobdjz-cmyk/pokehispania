@@ -277,8 +277,8 @@ func primera_en_pie() -> int:
 func dar_especiales() -> Array:
 	var nuevos: Array = []
 	for id in Datos.objetos:
-		if str(id).begins_with("_") or cuantos(id) > 0 or str(Datos.objetos[id].get("clase", "")) == "recuerdo":
-			continue  # un recuerdo (el pincel del lince) no se reparte: se gana
+		if str(id).begins_with("_") or cuantos(id) > 0 or str(Datos.objetos[id].get("clase", "")) in ["recuerdo", "calzado", "montura"]:
+			continue  # un recuerdo (el pincel del lince) no se reparte: se gana. Las zapatillas se regalan en Badajoz y la bici llegará aparte.
 		datos["objetos"][id] = 1
 		nuevos.append(str(Datos.objetos[id].get("nombre", id)))
 	if str(datos.get("atajo", "")) == "" and not especiales().is_empty():
@@ -293,10 +293,13 @@ func especiales() -> Array:
 			r.append(id)
 	return r
 
-## Cuánto multiplica el paso lo que se lleva puesto (zapatillas).
+## Cuánto multiplica el paso lo que se lleva puesto. TRES VELOCIDADES (decisión de Javier, 14-12 18:16):
+## a pie sin zapatillas 4 casillas por segundo (la de serie); con las zapatillas puestas, 7; en bici, 9.
 func factor_paso() -> float:
 	if Nube.creador and bool(datos.get("rapido", true)):
 		return 4.5  # perfil de creador: andar rápido (18 casillas por segundo)
+	if en_bici():
+		return factor_bici()
 	if not bool(datos.get("corriendo", false)):
 		# Con las zapatillas quitadas se anda despacio (modo lento). Quien aún no tiene zapatillas, al paso de siempre.
 		return clampf(float(Datos.cfg("paso_lento", 0.55)), 0.3, 1.0) if tiene_calzado() else 1.0
@@ -305,6 +308,18 @@ func factor_paso() -> float:
 		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado" and cuantos(id) > 0:
 			f = max(f, float(Datos.objetos[id].get("velocidad", 1.0)))
 	return f
+
+## La bici: la tercera velocidad, siempre por encima de las zapatillas (datos/config.json, «velocidad_bici»).
+func factor_bici() -> float:
+	var zap := 1.0
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado":
+			zap = max(zap, float(Datos.objetos[id].get("velocidad", 1.0)))
+	return maxf(float(Datos.cfg("velocidad_bici", 2.25)), zap + 0.25)
+
+## ¿Va montado en la bici? (La bici todavía no se consigue en ningún sitio: llega con su encargo.)
+func en_bici() -> bool:
+	return bool(datos.get("en_bici", false)) and cuantos("bici") > 0
 
 func tiene_calzado() -> bool:
 	for id in Datos.objetos:

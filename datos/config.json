@@ -24,6 +24,7 @@
 	"zoom_movil": 1.6667,
 	"ritmo_combate": 1.0,
 	"paso_lento": 1.0,
+	"velocidad_bici": 2.25,
 	"perras_iniciales": 30,
 	"efectos": {
 		"_leeme": "Efectos de los ataques. tope: cuántas veces se puede subir o bajar ataque, defensa o puntería en un combate. paso: cuánto cambia cada vez (0.5 = x1,5 al subir y x0,67 al bajar; dos veces, x2 y x0,5). prob_aturde: de 0 a 1.",

@@ -1063,6 +1063,12 @@
 			"x": 37,
 			"y": 22
 		},
+		"vecina_zapatillas": {
+			"nombre": "la Fermina",
+			"mapa": "badajoz",
+			"x": 19,
+			"y": 22
+		},
 		"posadera_cabezuela": {
 			"nombre": "la posadera de Cabezuela",
 			"mapa": "cabezuela",

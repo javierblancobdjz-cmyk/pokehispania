@@ -359,6 +359,22 @@ sprite: casillas/cartel_derecha
 rotulo: Las Vegas
 texto: Al este, las Vegas del Guadiana.
 
+// La que regala las zapatillas (decisión de Javier, 14-12 18:16). Está en el cruce por el que se pasa al salir hacia
+// las Vegas o hacia el puente. Cuando exista la plaza de «La Alimaña Inglesa» (Santa Marina), se muda allí.
+COSA 19,22
+tipo: npc
+sprite: personas/vecino
+id: vecina_zapatillas
+nombre: la Fermina
+guion: regalo
+objeto: zapatillas
+bandera: zapatillas_regaladas
+vista: 2
+mira: abajo
+texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
+texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
+texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 // Los nueve textos del diseño aprobado por Javier (14-12), tal cual. Si dos zonas se pisan, gana la de arriba.

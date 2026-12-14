@@ -16,7 +16,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'MAPAS')
 DESTINO = os.path.join(RAIZ, 'datos', 'mapas')
 DESTINO_JUEGO = DESTINO
-LISTAS = ['texto', 'texto_gana', 'texto_despues', 'texto_cumple', 'texto_abre', 'texto_cierre', 'texto_pierde']   # campos de varias pantallas, separadas con |
+LISTAS = ['texto', 'texto_como', 'texto_gana', 'texto_despues', 'texto_cumple', 'texto_abre', 'texto_cierre', 'texto_pierde']   # campos de varias pantallas, separadas con |
 NUMEROS = ['nivel', 'perras', 'vista', 'cantidad']
 DIRS = ['arriba', 'abajo', 'izquierda', 'derecha']
 CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca', 'oscuro', 'al_perder']
@@ -600,8 +600,8 @@ def comprobar(carpeta):
             # --- mecánicas de ruta
             t = o.get('tipo')
             if o.get('vista') is not None:
-                if o.get('guion') != 'combate':
-                    errores.append('%s: «vista» solo vale en una cosa con «guion: combate»' % L)
+                if o.get('guion') not in ('combate', 'regalo'):
+                    errores.append('%s: «vista» solo vale en una cosa con «guion: combate» o «guion: regalo»' % L)
                 if not 1 <= o['vista'] <= 12:
                     errores.append('%s: «vista» va de 1 a 12 casillas (pone %s)' % (L, o['vista']))
                 if o.get('mira') not in DIRS:

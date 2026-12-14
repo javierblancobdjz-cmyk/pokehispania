@@ -316,3 +316,5 @@ MIRAR
 - Una COSA puesta en esa casilla (un cartel, una persona, un `invisible`) sigue mandando sobre todo esto.
 - «Cambiar frase» y `frases.py buscar` encuentran estos textos en su fichero y línea.
 - Los datos de verdad (fechas, medidas, nombres) se contrastan antes de escribirlos; la lista de lo contrastado y lo que no está en Drive: `POKEHISPANIA/mirar_cosas_textos_2026-12-14.md`.
+
+- **Alguien que regala algo una sola vez** (la Fermina y las zapatillas, en `badajoz.txt`): `guion: regalo`, `objeto: <id de datos/objetos.json>`, `bandera: <marca>`, `texto` (lo que dice antes de darlo), `texto_como` (cómo se usa, una línea) y `texto_despues` (lo que dice las demás veces). Si además lleva `vista` y `mira`, llama al jugador al pasar, como un entrenador pero sin combate. Nunca se dan dos.

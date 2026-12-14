@@ -594,6 +594,29 @@
 			"texto": [
 				"Al este, las Vegas del Guadiana."
 			]
+		},
+		{
+			"x": 19,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "vecina_zapatillas",
+			"nombre": "la Fermina",
+			"guion": "regalo",
+			"objeto": "zapatillas",
+			"bandera": "zapatillas_regaladas",
+			"vista": 2,
+			"mira": "abajo",
+			"texto": [
+				"La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas.",
+				"Para ti, chacho, que tienes pinta de andar mucho."
+			],
+			"texto_como": [
+				"Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio."
+			],
+			"texto_despues": [
+				"La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante."
+			]
 		}
 	],
 	"mirar": [

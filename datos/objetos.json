@@ -4,7 +4,7 @@
 		"nombre": "Zapatillas",
 		"clase": "calzado",
 		"velocidad": 1.75,
-		"descripcion": "Con ellas puestas se va al trote; quitadas, despacio.",
+		"descripcion": "Te las regala la Fermina en Badajoz. Con ellas puestas se va al trote; quitadas, despacio.",
 		"icono": "iconos/zapatillas"
 	},
 	"cana": {

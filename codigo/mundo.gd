@@ -596,6 +596,8 @@ func _guion(o: Dictionary) -> void:
 			await _guion_tienda(str(o.get("puesto", "")))
 		"instancia":
 			await _guion_instancia()
+		"regalo":
+			await _guion_regalo(o)
 		"arca":
 			await P.decir(o.get("texto", ["..."]))
 			await _arca()
@@ -710,6 +712,36 @@ func _arca() -> void:
 			await P.decir("%s se queda en el arca y %s vuelve contigo." % [Alimana.nombre(caja[k]), Alimana.nombre(elegida)])
 
 ## Tienda: artículos, precios y lo que dice quien vende están en datos/tienda.json.
+## Alguien que regala un objeto una sola vez (las zapatillas, en Badajoz). En el mapa: «guion: regalo», «objeto»,
+## «bandera» (para que no se repita), «texto» (antes de darlo), «texto_como» (cómo se usa) y «texto_despues».
+## Con «vista» y «mira», llama al jugador al pasar, como un entrenador, pero sin combate.
+func _guion_regalo(o: Dictionary) -> void:
+	var P = principal
+	var id := str(o.get("objeto", ""))
+	var b := str(o.get("bandera", ""))
+	if id == "" or not Datos.objetos.has(id) or (b != "" and Partida.bandera(b)) or Partida.cuantos(id) > 0:
+		await P.decir(o.get("texto_despues", ["..."]))
+		return
+	await P.decir(o.get("texto", ["Toma, para ti."]))
+	if Partida.cuantos(id) > 0:
+		return  # ya se lo han dado mientras hablaba (no se dan dos)
+	Partida.datos["objetos"][id] = 1
+	Partida.poner_bandera(b)
+	print("REGALO ", id)
+	var despues: Array = ["Recibes: %s." % str(Datos.objetos[id].get("nombre", id))]
+	despues.append_array(o.get("texto_como", []))
+	await P.decir(despues)
+	if str(Datos.objetos[id].get("clase", "")) == "calzado":
+		Partida.datos["corriendo"] = true  # se las pone en el momento
+		_avisa_calzado()
+	Partida.guardar_solo()
+	queue_redraw()
+
+## ¿Tiene todavía algo que regalar? (para que llame al jugador al pasar)
+func _regalo_pendiente(o: Dictionary) -> bool:
+	var id := str(o.get("objeto", ""))
+	return str(o.get("guion", "")) == "regalo" and Datos.objetos.has(id) and Partida.cuantos(id) <= 0 and not Partida.bandera(str(o.get("bandera", "")))
+
 ## La ventanilla del Ayuntamiento: el funcionario ofrece rellenar una instancia (codigo/instancia.gd).
 func _guion_instancia() -> void:
 	var P = principal
@@ -989,7 +1021,9 @@ func _tropezar(x: int, y: int) -> void:
 func quien_me_ve() -> Variant:
 	for o in mapa.get("objetos", []):
 		var n := int(o.get("vista", 0))
-		if n <= 0 or str(o.get("guion", "")) != "combate" or not objeto_visible(o) or Partida.bandera("vencido_" + str(o.get("id", ""))):
+		if n <= 0 or not objeto_visible(o):
+			continue
+		if not _regalo_pendiente(o) and (str(o.get("guion", "")) != "combate" or Partida.bandera("vencido_" + str(o.get("id", "")))):
 			continue
 		var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
 		for k in range(1, n + 1):
@@ -1002,10 +1036,15 @@ func quien_me_ve() -> Variant:
 
 ## Si un entrenador ve al jugador: «!», se acerca hasta ponerse a su lado y hay combate. Luego vuelve a su puesto.
 func _vigilancia() -> bool:
+	if _alerta != null:
+		return false  # ya hay alguien llamando al jugador
 	var o = quien_me_ve()
-	if o == null or Partida.primera_en_pie() < 0:
+	if o == null:
 		return false
-	if Nube.creador and bool(Partida.datos.get("sin_retos", true)):
+	var regala: bool = _regalo_pendiente(o)  # quien regala algo llama a cualquiera, tenga o no alimañas
+	if not regala and Partida.primera_en_pie() < 0:
+		return false
+	if not regala and Nube.creador and bool(Partida.datos.get("sin_retos", true)):
 		return false  # perfil de creador: los entrenadores no le llaman
 	var antes := bloqueado
 	bloqueado = true
@@ -1030,7 +1069,7 @@ func _vigilancia() -> bool:
 	if o.has("se_aparta") and _apartado(o):
 		pass  # tapaba el paso y ha perdido: ya se ha ido a su casilla de «se_aparta»
 	else:
-		if mapa_id == aqui and Vector2i(jx, jy) != puesto and Partida.bandera("vencido_" + str(o.get("id", ""))) and objeto_visible(o):
+		if mapa_id == aqui and Vector2i(jx, jy) != puesto and (regala or Partida.bandera("vencido_" + str(o.get("id", "")))) and objeto_visible(o):
 			await _andar_cosa(o, puesto)  # (quien al perder desaparece, porque huye, no vuelve andando)
 		o["x"] = puesto.x
 		o["y"] = puesto.y
