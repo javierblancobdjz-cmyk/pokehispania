@@ -6,6 +6,7 @@ extends RefCounted
 const Alimana = preload("res://codigo/alimana.gd")
 const Laboratorio = preload("res://codigo/laboratorio.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")  ## pantalla aparte: decidir qué pasa a todos y qué se corrige
+const Obras = preload("res://codigo/obras.gd")  ## lista «Qué hay y qué falta»: solo se lee
 const UI = preload("res://codigo/ui.gd")
 const EditorMapas = preload("res://codigo/editor_mapas.gd")  ## editor de mapas de la beta: solo manda una nota al Mac
 const PERSONAJE := "Anton van Leeuwenhoek"
@@ -270,6 +271,7 @@ static func filas_menu(P) -> Array:
 		{"id": "laboratorio", "bloque": "Probar", "titulo": "Laboratorio de combates", "ayuda": "Peleas de prueba con el equipo y nivel que quieras. Tu partida no cambia.", "icono": [UI.TEJA_SUAVE, "espadas"], "tipo": "abre"},
 		{"id": "personajes", "bloque": "Probar", "titulo": "Personajes de este mapa", "ayuda": "Lee lo que dice cada uno y ve a su lado.", "icono": [UI.PIZARRA, "cara"], "tipo": "abre"},
 		{"id": "panel", "bloque": "Decidir y corregir", "titulo": "Panel de la beta", "ayuda": "Lo nuevo: dale «Vale» o «A corregir», y pásalo a todos.", "icono": [UI.MIEL, "visto"], "tipo": "abre"},
+		{"id": "obras", "bloque": "Decidir y corregir", "titulo": "Qué hay y qué falta", "ayuda": "Todo lo que has pedido y en qué punto está.", "icono": [UI.OLIVA, "visto"], "tipo": "abre"},
 		{"id": "editor", "bloque": "Decidir y corregir", "titulo": "Editor de mapas", "ayuda": "Pon o quita arbustos, piedras o personas aquí y mándalo al Mac." if editor else "Ábrelo andando por un mapa", "icono": [UI.MIEL, "rejilla"], "tipo": "abre", "gris": not editor},
 	]
 
@@ -296,6 +298,8 @@ static func menu(P) -> bool:
 				return true
 			"laboratorio":
 				await Laboratorio.menu(P)
+			"obras":
+				await Obras.abrir(P)  # como el panel: sin la marca del servidor no hace nada
 			"panel":
 				await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada
 			"personajes":

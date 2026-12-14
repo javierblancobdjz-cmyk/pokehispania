@@ -266,3 +266,9 @@ Todo en `codigo/mundo.gd` (la cruceta del panel no se ha tocado). Prueba: `prueb
 - **Servidor:** `supabase/20261214155020_pkh_instancias_ayuntamiento.sql` (copia idéntica de la migración que aplicó el coordinador; md5 comprobado).
 - **Panel de la beta:** tercera pestaña «Jugadores · N» (N = sin leer; se pide al abrir el panel). Tarjetas con firma, sitio, hora, versión y chapa de asunto; «Leído» y «Mandar al Mac» (crea una nota de tipo `instancia`, que sale en «Tus notas»). Las leídas, apagadas y sin botones.
 - **Prueba:** `pruebas/instancia.gd` (52 comprobaciones con el servidor simulado de `pruebas/panel_beta.gd`).
+
+## «Qué hay y qué falta» (14-12, solo beta)
+
+- **Qué es:** Modo creador > Decidir y corregir > «Qué hay y qué falta»: todo lo pedido para el juego y su estado (para todos, en tu beta, en marcha, pedido, parado). Solo se lee. `codigo/obras.gd`; prueba `pruebas/obras.gd`.
+- **De dónde sale:** tabla `pkh_obras` (migración copiada en `supabase/20261214172758_pkh_obras_lista.sql`), leída con `pkh_panel_obras` (nombre + PIN + creador). Sin la marca no hay opción ni llamadas.
+- **Quién la mantiene:** el Mac, en cada vuelta, a partir de la cola: DECIDIDO sin empezar = pedido; EN_CURSO = en_marcha; publicado en beta = en_beta; pasado a la estable = para_todos; esperando a Javier = parado, con el motivo. Una fila por encargo que vería un jugador, con título y resumen sin ids ni jerga.

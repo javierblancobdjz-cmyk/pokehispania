@@ -305,7 +305,7 @@ func _con_marca(filas_antes: Array) -> void:
 	await cuadros(4)
 	await elige("Creador")
 	var ops: Array = opciones()
-	comprobar(ops.has("Editor de mapas") and ops.find("Editor de mapas") == ops.find("Panel de la beta") + 1, "con la marca, el menú del creador lleva «Editor de mapas» (después del Panel de la beta)")
+	comprobar(ops.has("Editor de mapas") and ops.find("Editor de mapas") == ops.find("Panel de la beta") + 2, "con la marca, el menú del creador lleva «Editor de mapas» (después del Panel de la beta y de «Qué hay y qué falta»)")
 	await foto("0_menu_creador")
 	await elige("Editor de mapas")
 	await esperar(func(): return editor() != null, 90)

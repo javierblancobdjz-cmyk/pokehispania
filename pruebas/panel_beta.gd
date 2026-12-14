@@ -26,6 +26,7 @@ class Servidor:
 	var instancias: Array = []  ## filas de pkh_instancias (supabase/20261214155020_pkh_instancias_ayuntamiento.sql)
 	var inst_viejas := 0     ## de esas, cuántas son de hace más de un día (no cuentan para los topes)
 	var _id_inst := 0
+	var obras: Array = []    ## filas de pkh_obras (supabase/20261214172758_pkh_obras_lista.sql)
 	var llamadas: Array = [] ## nombre de cada función llamada, en orden
 	var cortado := false     ## sin conexión: no contesta
 	var reloj := 0
@@ -50,6 +51,7 @@ class Servidor:
 			"pkh_instancia_entregar": r = instancia_entregar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_asunto"), cuerpo.get("p_texto"), cuerpo.get("p_mapa"), cuerpo.get("p_sello"))
 			"pkh_panel_instancias": r = panel_instancias(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_instancia_marcar": r = panel_instancia_marcar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
+			"pkh_panel_obras": r = panel_obras(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			_: return null  # función que no existe: el servidor de verdad daría un error, y el juego lo toma como sin conexión
 		return JSON.parse_string(JSON.stringify(r))  # como llega de verdad: pasado por JSON
 
@@ -237,6 +239,22 @@ class Servidor:
 					return {"estado": "accion"}
 				return {"estado": "ok"}
 		return {"estado": "no_existe"}
+
+	func panel_obras(nombre, pin) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		var orden := ["parado", "en_beta", "en_marcha", "pedido", "para_todos"]
+		var r := obras.duplicate()
+		r.sort_custom(func(a, b): return orden.find(a["estado"]) < orden.find(b["estado"]) if a["estado"] != b["estado"] else str(a["estado_desde"]) > str(b["estado_desde"]))
+		var al_dia = null
+		for o in obras:
+			if al_dia == null or str(o["actualizado"]) > str(al_dia):
+				al_dia = o["actualizado"]
+		var filas: Array = []
+		for o in r:
+			filas.append({"id": o["id"], "titulo": o["titulo"], "resumen": o["resumen"], "estado": o["estado"], "motivo": o["motivo"], "pedido_en": o["pedido_en"], "estado_desde": o["estado_desde"]})
+		return {"estado": "ok", "puesto_al_dia": al_dia, "obras": filas}
 
 	func panel_notas(nombre, pin) -> Dictionary:
 		var e := panel_acceso(nombre, pin)
@@ -475,7 +493,7 @@ func _con_marca() -> void:
 	await cuadros(4)
 	comprobar(opciones().has("Creador"), "con la marca, el menú tiene «Creador»")
 	await elige("Creador")
-	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 10, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
+	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 11, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
 	await foto("0_menu_creador")
 	await elige("Panel de la beta")
 	await cuadros(4)

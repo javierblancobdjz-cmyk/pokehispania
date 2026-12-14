@@ -58,6 +58,7 @@ const FUNCIONES := {
 	"nota_foto": "pkh_panel_nota_foto",
 	"instancias": "pkh_panel_instancias",
 	"instancia_marcar": "pkh_panel_instancia_marcar",
+	"obras": "pkh_panel_obras",
 }
 
 ## Notas del creador: lo mismo que exige el servidor.
