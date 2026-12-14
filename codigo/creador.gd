@@ -5,6 +5,7 @@ extends RefCounted
 
 const Alimana = preload("res://codigo/alimana.gd")
 const Laboratorio = preload("res://codigo/laboratorio.gd")
+const PanelBeta = preload("res://codigo/panel_beta.gd")  ## pantalla aparte: decidir qué pasa a todos y qué se corrige
 const PERSONAJE := "Anton van Leeuwenhoek"
 
 static func activo() -> bool:
@@ -219,13 +220,16 @@ static func menu(P) -> bool:
 			"Amuleto contra salvajes: %s" % ("sí" if amuleto() else "no"),
 			"Los entrenadores me llaman: %s" % ("no" if sin_retos() else "sí"),
 			"Laboratorio de combates",
+			"Panel de la beta",
 			"Atrás",
 		], true, sel)
-		if op < 0 or op == 7:
+		if op < 0 or op == 8:
 			return false
 		sel = op
 		if op == 6:
 			await Laboratorio.menu(P)
+		elif op == 7:
+			await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada
 		elif op == 1:
 			await personajes(P)
 			return true
