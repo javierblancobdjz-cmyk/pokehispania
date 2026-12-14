@@ -261,6 +261,14 @@ static func pestana_nombre(ci: CanvasItem, x: float, y_borde: float, nombre: Str
 	texto_t(ci, Vector2(r.position.x, r.get_center().y - tam * 0.7), nombre, tam, BLANCO, r.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
 	return r
 
+## Teléfono pequeño en blanco (auricular): marca en la pestaña del nombre que quien habla lo hace por una llamada.
+static func telefono(ci: CanvasItem, c: Vector2, q: float) -> void:
+	ci.draw_arc(c + Vector2(0, q * 0.55), q * 1.05, PI * 1.18, PI * 1.82, 12, BLANCO, q * 0.42, true)
+	ci.draw_circle(c + Vector2(-q * 0.82, -q * 0.05), q * 0.34, BLANCO, true, -1.0, true)
+	ci.draw_circle(c + Vector2(q * 0.82, -q * 0.05), q * 0.34, BLANCO, true, -1.0, true)
+	for dx in [-1.0, 0.0, 1.0]:
+		ci.draw_circle(c + Vector2(q * 0.42 * dx, q * 0.62), q * 0.13, BLANCO, true, -1.0, true)
+
 ## Barra de vida redondeada del tema (la de combate, barra(), no cambia).
 static func barra_t(ci: CanvasItem, r: Rect2, frac: float) -> void:
 	frac = clampf(frac, 0.0, 1.0)

@@ -463,7 +463,7 @@
 				"Donde estaba, enganchado en una jara, queda un mechón negro: el pincel de su oreja."
 			],
 			"texto_cierre": [
-				"Al rato sube la Dra. Blanco por el sendero, con los prismáticos al cuello: lo ha visto todo desde el arroyo.",
+				"{entra=Dra. Blanco} Al rato sube la Dra. Blanco por el sendero, con los prismáticos al cuello: lo ha visto todo desde el arroyo.",
 				"Dra. Blanco: ¿Lo has visto irse? Así tiene que ser.",
 				"Dra. Blanco: Al lince no se le tiene: se le deja vivir. Que siga siendo el amo de su risco."
 			],

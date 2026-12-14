@@ -64,6 +64,7 @@ python3 herramientas/misiones.py lista
 | `sola` | `si` = en `vencer` y `prueba`, se cumple sola al ganar o al cumplir la prueba, sin volver a quien la dio (la 27: la da la cámara y se cumple al ganar al cabecilla). |
 | `fundido` | Un letrero (por ejemplo `Al día siguiente`): al empezar la misión la pantalla se va a negro con ese letrero y vuelve, antes de `texto_inicio`. |
 | `{inicial=pincelin}` | Delante de una pantalla de un texto: esa pantalla solo sale a quien eligió esa inicial. Desde el 14-12 la Profesora da Raposín (zorro) en vez de Pincelín (lince): cada pantalla `{inicial=pincelin}` (para las partidas de antes) va con su versión `{inicial=raposin}`; `misiones.py` lo comprueba. |
+| `{entra=…}`, `{sale}`, `{voz}` | Órdenes de escena, delante de una pantalla de un texto (no se ven). Ver abajo, «Personajes en escena». |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |
 
 Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.
@@ -71,6 +72,21 @@ Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volvi
 En `recompensa` la cantidad va de 1 a 999 por objeto.
 
 Las casillas se cuentan desde 0, por la izquierda y por arriba.
+
+## Personajes en escena (14-12)
+
+Nadie habla «desde la nada». Si una pantalla empieza por un nombre (`Dra. Blanco: …`) y ese personaje no es con quien se está hablando ni está a tres casillas o menos, **entra andando** antes de que se lea (desde su sitio si está en el mapa; por la salida, la puerta o el borde más cercano si no), habla junto al jugador y al acabar el texto **se va por donde vino**. Lo hace el juego solo, con cualquier texto de misiones y de mapas; no hay que escribir nada.
+
+Para afinar, se pone una orden delante de la pantalla (como `{inicial=…}`):
+
+| Orden | Qué hace |
+|---|---|
+| `{entra=Dra. Blanco}` | Entra ya, antes de esta pantalla, aunque sea de narrador («Al rato sube la Dra. Blanco…»). Vale el nombre con que habla o el `id` de la cosa del mapa. |
+| `{entra=tomasa desde 20,29}` | Lo mismo, apareciendo en esa casilla (`desde borde`: por el borde del mapa). |
+| `{sale}` · `{sale=Dra. Blanco}` | Se va antes de esta pantalla (todos los que entraron, o solo ese). |
+| `{voz}` | Esta pantalla es una llamada (teléfono, emisora): quien habla no entra y su nombre lleva un teléfono. Úsalo solo si el texto dice que es una llamada. |
+
+Si quien entra con `{entra=…}` es una cosa del mapa cuyo sitio queda al lado (acaba de aparecer por una bandera, como Tomasa al ganar al cabecilla), llega andando a **su sitio** y se queda. `misiones.py` y `mapas.py` comprueban que la orden esté bien escrita y que la persona exista. Hoy llevan orden: el cierre del Viejo del Risco (`MAPAS/sierra_san_pedro.txt`) y la misión 27 (la Dra. Blanco y Tomasa). Código: `codigo/escena.gd`.
 
 ## Misiones secundarias
 

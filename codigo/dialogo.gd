@@ -16,6 +16,8 @@ var auto := false         ## true: texto que pasa solo (no espera a que se toque
 var evita := Rect2()      ## zona que la lista no debe tapar (la ficha en combate): si la taparía, la lista va dentro de la caja, en columnas
 const FILAS_REJILLA := 3
 var lista_fuera := false  ## true: las opciones las pinta el panel táctil, no la caja
+var escena = null         ## Escena (codigo/escena.gd): quien habla sin estar entra andando antes de su página; null = sin escena
+var en_escena := false    ## alguien está entrando o saliendo: la caja se esconde y no se atiende a nada
 var origen := {}          ## de dónde sale el texto (opcional; lo usa la chapa «Cambiar frase», codigo/cambiar_frase.gd)
 
 # Tema común (ui.gd, D-POKEHISPANIA-TEMA-PANELES). La caja y el texto no se mueven de sitio: la chapa
@@ -37,12 +39,32 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	CambiarFrase.enganchar(self)  # solo con la marca de creador; si no, no hace nada
+	_pagina_nueva()
+
+## Antes de enseñar la página i: si quien habla no está, entra en escena (la caja se esconde mientras anda).
+func _pagina_nueva() -> void:
+	if escena == null or opciones.size() > 0 or not escena.necesita(i):
+		return
+	en_escena = true
+	visible = false
+	await escena.antes(i)
+	visible = true
+	en_escena = false
+	queue_redraw()
+
+## Última página leída: los que entraron se van por donde vinieron y entonces se cierra.
+func _cerrar_con_escena() -> void:
+	en_escena = true
+	visible = false
+	await escena.final()
+	en_escena = false
+	cerrado.emit(-1)
 
 func _ultima() -> bool:
 	return i >= paginas.size() - 1
 
 func entrada(a: String) -> void:
-	if auto:
+	if auto or en_escena:
 		return
 	if not opciones.is_empty() and _ultima():
 		var n := opciones.size()
@@ -64,9 +86,13 @@ func entrada(a: String) -> void:
 					cerrado.emit(-1)
 	elif a == "aceptar" or a == "cancelar":
 		if _ultima():
-			cerrado.emit(-1)
+			if escena != null and opciones.is_empty() and escena.hay_final():
+				_cerrar_con_escena()
+			else:
+				cerrado.emit(-1)
 		else:
 			i += 1
+			_pagina_nueva()
 	queue_redraw()
 
 func _rect_lista() -> Rect2:
@@ -168,7 +194,10 @@ func _draw() -> void:
 		var n := quien(t)
 		UI.parrafo_t(self, TEXTO_POS, cuerpo(), TEXTO_ANCHO, TEXTO_TAM, UI.T_TINTA, PESO_TEXTO)
 		if n != "":
-			UI.pestana_nombre(self, CAJA.position.x + 22.0 * k, CAJA.position.y, n, 28 if UI.movil() else 24)
+			var voz: bool = escena != null and escena.es_voz(i)   # una llamada: el nombre lleva un teléfono delante
+			var rn := UI.pestana_nombre(self, CAJA.position.x + 22.0 * k, CAJA.position.y, ("      " + n) if voz else n, 28 if UI.movil() else 24)
+			if voz:
+				UI.telefono(self, Vector2(rn.position.x + rn.size.y * 0.62, rn.get_center().y), rn.size.y * 0.3)
 		if (not _ultima() or opciones.is_empty()) and not auto:
 			UI.seguir(self, TRIANGULO)
 	if con_lista:

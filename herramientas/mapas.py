@@ -25,6 +25,61 @@ DE_RUTA = ['prueba', 'recoger', 'paso_oculto', 'objeto']  # cosas que tapan el p
 AL_PERDER = r'^([a-z0-9_]+) (\d+),(\d+)( (arriba|abajo|izquierda|derecha))?$'
 PUERTAS = 'P'                                             # letras que son puerta: tienen que llevar a algún sitio
 
+ORDEN_ESCENA = re.compile(r'\{\s*([a-z_]+)\s*(?:=([^}]*))?\}')
+
+
+def errores_de_escena(texto, ids, nombres, ancho=None, alto=None):
+    """Órdenes de escena delante de una pantalla: {entra=quién [desde col,fila|borde]}, {sale[=quién]}, {voz}.
+    quién: id de una cosa de los mapas o un nombre que case con el de una persona. Devuelve la lista de pegas."""
+    def palabras(s):
+        s = s.lower()
+        for a, b in (('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ü', 'u'), ('.', ' '), (',', ' ')):
+            s = s.replace(a, b)
+        return [p for p in s.split() if p not in ('el', 'la', 'los', 'las', 'de', 'del', 'un', 'una')]
+    def todas(s):
+        s = s.lower()
+        for a, b in (('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ü', 'u'), ('.', ' '), (',', ' ')):
+            s = s.replace(a, b)
+        return s.split()
+    def conocido(q):
+        # como Escena.casa() del juego: las palabras seguidas en el nombre y no detrás de un «de»
+        if q in ids:
+            return True
+        h = todas(q)
+        while h and h[0] in ('el', 'la', 'los', 'las'):
+            h.pop(0)
+        for n in nombres:
+            t = todas(n)
+            for k in range(0, len(t) - len(h) + 1):
+                if h and t[k:k + len(h)] == h and (k == 0 or t[k - 1] not in ('de', 'del')):
+                    return True
+        return False
+    pegas = []
+    for que, resto in ORDEN_ESCENA.findall(texto):
+        resto = (resto or '').strip()
+        if que == 'inicial':
+            continue
+        if que not in ('entra', 'sale', 'voz'):
+            pegas.append('«{%s…}» no es ninguna orden (valen {inicial=…}, {entra=…}, {sale} y {voz})' % que)
+            continue
+        if que == 'voz':
+            continue
+        desde = ''
+        if ' desde ' in resto:
+            resto, desde = [t.strip() for t in resto.split(' desde ', 1)]
+        if que == 'entra' and not resto:
+            pegas.append('«{entra=…}» tiene que decir quién entra: {entra=Dra. Blanco} o {entra=tomasa desde 20,29}')
+        elif resto and not conocido(resto):
+            pegas.append('«{%s=%s}»: no hay ninguna persona con ese id o ese nombre en los mapas' % (que, resto))
+        if desde and desde not in ('borde', 'puerta'):
+            m = re.match(r'^(\d+)\s*,\s*(\d+)$', desde)
+            if not m:
+                pegas.append('«desde %s»: se escribe «desde columna,fila», «desde borde» o «desde puerta»' % desde)
+            elif ancho is not None and (int(m.group(1)) >= ancho or int(m.group(2)) >= alto):
+                pegas.append('«desde %s» cae fuera del mapa (mide %d por %d)' % (desde, ancho, alto))
+    return pegas
+
+
 def cargar_json(rel):
     with open(os.path.join(RAIZ, rel), encoding='utf-8') as f:
         return json.load(f)
@@ -381,6 +436,9 @@ def comprobar(carpeta):
         mapas[idm] = m
     if not mapas:
         return {}, ['No hay ningún mapa (.txt) en %s' % carpeta], []
+    # Para las órdenes de escena ({entra=…}): ids y nombres de todas las cosas de los mapas.
+    ids_escena = {o['id'] for m in mapas.values() for o in m['objetos'] if o.get('id')}
+    nombres_escena = [o['nombre'] for m in mapas.values() for o in m['objetos'] if o.get('nombre')]
     # Banderas que se ponen solas: lo recogido, el objeto del suelo y la prueba cumplida.
     recogibles = {}
     for idm, m in mapas.items():
@@ -486,6 +544,10 @@ def comprobar(carpeta):
                 continue
             if o.get('tipo') not in TIPOS:
                 errores.append('%s: el tipo de la cosa de %d,%d tiene que ser uno de estos: %s (pone «%s»)' % (L, o['x'], o['y'], ', '.join(TIPOS), o.get('tipo', '')))
+            for c, v in o.items():
+                if str(c).startswith('texto'):
+                    for pega in errores_de_escena(' | '.join(v) if isinstance(v, list) else str(v), ids_escena, nombres_escena, ancho, len(filas)):
+                        errores.append('%s: %s: %s' % (L, c, pega))
             if o.get('sprite') and not os.path.exists(os.path.join(RAIZ, 'arte', o['sprite'] + '.txt')):
                 errores.append('%s: el dibujo «%s» no existe en arte/' % (L, o['sprite']))
             if o.get('guion') == 'combate' and o.get('especie') not in especies:

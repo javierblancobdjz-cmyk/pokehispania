@@ -643,10 +643,10 @@
 			"la_da": "camara_trampa",
 			"despues_de": "siguiendo_las_huellas",
 			"resumen": "Vuelve con la foto por la sierra, hacia el paso del norte.",
-			"texto_inicio": "En la tarjeta hay una foto: una lince con dos cachorros bebiendo en el arroyo. Por arriba pasan unos buitres negros. | Dra. Blanco: ¡Una hembra con crías! Eso quiere decir que no está de paso: vive aquí. | Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo. | Dra. Blanco: Y esos buitres negros anidan en lo alto de los alcornoques de esta sierra. | {inicial=pincelin} Dra. Blanco: ...ahora entiendo por qué tu Pincelín estaba tan inquieto. | {inicial=raposin} Dra. Blanco: ...ahora entiendo por qué tu Raposín no quitaba el hocico del arroyo: el zorro sabe muy bien quién manda en esta sierra.",
+			"texto_inicio": "En la tarjeta hay una foto: una lince con dos cachorros bebiendo en el arroyo. Por arriba pasan unos buitres negros. | {entra=dra_blanco_arroyo} Dra. Blanco: ¡Una hembra con crías! Eso quiere decir que no está de paso: vive aquí. | Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo. | Dra. Blanco: Y esos buitres negros anidan en lo alto de los alcornoques de esta sierra. | {inicial=pincelin} Dra. Blanco: ...ahora entiendo por qué tu Pincelín estaba tan inquieto. | {inicial=raposin} Dra. Blanco: ...ahora entiendo por qué tu Raposín no quitaba el hocico del arroyo: el zorro sabe muy bien quién manda en esta sierra.",
 			"texto_pendiente": "",
 			"texto_persona": "",
-			"texto_fin": "Tomasa: Quieto ahí. Ya están denunciados los cuatro, y los lazos, recogidos. Gracias a tu lazo los hemos pillado. | Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.",
+			"texto_fin": "{entra=tomasa} Tomasa: Quieto ahí. Ya están denunciados los cuatro, y los lazos, recogidos. Gracias a tu lazo los hemos pillado. | Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.",
 			"recompensa": [
 				{
 					"objeto": "perras",

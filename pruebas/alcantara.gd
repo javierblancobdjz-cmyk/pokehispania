@@ -284,7 +284,8 @@ func mision(id: String) -> Dictionary:
 ## ¿Han salido en pantalla, desde la marca, todas las pantallas de ese texto de la ficha (texto_inicio, texto_fin), enteras y por su orden?
 func dichas(id: String, campo: String, desde: int) -> bool:
 	var k := desde
-	for pag in Misiones.paginas(str(mision(id).get(campo, ""))):
+	# sin las órdenes de escena de delante ({entra=…}, {sale}, {voz}), que no se ven (codigo/escena.gd)
+	for pag in load("res://codigo/escena.gd").separar(Misiones.paginas(str(mision(id).get(campo, ""))))["paginas"]:
 		var esta := false
 		while k < vistos.size():
 			k += 1

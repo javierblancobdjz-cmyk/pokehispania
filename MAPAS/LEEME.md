@@ -264,3 +264,7 @@ Regla de todo el juego: un contenedor, una piedra, una fuente, un banco, un post
 - Una puerta que solo se abre al EMPEZAR una misión: se cierra con una cosa con `si_no_bandera: <marca>` y la ficha de la misión lleva `bandera_inicio: <marca>` (así es la cadena del Parque del Príncipe en `caceres.txt`, con la misión 14).
 - Una persona que dice otra cosa durante un tramo de la historia va varias veces en la misma casilla, con el mismo `id`: antes (`si_no_bandera: A`), mientras (`si_bandera: A` y `si_no_bandera: B`) y después (`si_bandera: B`). Así están el campanero, el abuelo y el niño de Cáceres y el hortelano de las Vegas en la tercera parte.
 - Quien da una misión de `vencer` no puede ser a la vez el combate: al hablarle diría lo de la misión y no se llegaría a pelear. Por eso en `caceres.txt` la cetrera Aldonza (`aldonza`) da la misión y el combate (`cetrera_aldonza`) está en la casilla de al lado.
+
+## Personajes en escena (14-12)
+
+En los textos de las cosas (`texto`, `texto_gana`, `texto_cierre`…) vale lo mismo que en las misiones: quien habla sin estar junto al jugador entra andando y luego se va, y delante de una pantalla se pueden poner las órdenes `{entra=quién [desde columna,fila|borde]}`, `{sale}` y `{voz}`. Está explicado en `MISIONES/LEEME.md`, «Personajes en escena». `mapas.py` comprueba que estén bien escritas.

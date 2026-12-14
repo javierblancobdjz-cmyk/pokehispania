@@ -218,10 +218,12 @@ static func _en_piezas(r: Dictionary, clave: String, valor, t: String) -> bool:
 
 ## «{inicial=pincelin} Hola» -> «Hola».
 static func _sin_inicial(s: String) -> String:
-	if s.begins_with("{inicial="):
+	# también las órdenes de escena de delante: {entra=…}, {sale}, {voz} (codigo/escena.gd)
+	while s.begins_with("{inicial=") or s.begins_with("{entra=") or s.begins_with("{sale") or s.begins_with("{voz"):
 		var fin := s.find("}")
-		if fin >= 0:
-			return s.substr(fin + 1).strip_edges()
+		if fin < 0:
+			break
+		s = s.substr(fin + 1).strip_edges()
 	return s
 
 static func _en_misiones(r: Dictionary, t: String, quien: String) -> bool:

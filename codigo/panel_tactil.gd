@@ -113,7 +113,7 @@ func _calcular_huella() -> String:
 		return "mundo:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, Partida.datos.get("corriendo", false), Partida.datos.get("atajo", "")]
 	var h := str(t.get_instance_id())
 	if t is Dialogo:
-		h += ":%d:%d" % [t.i, t.sel]
+		h += ":%d:%d:%s" % [t.i, t.sel, t.en_escena]
 	elif t is PantallaEquipo:
 		h += ":%d" % t.sel
 		for ind in Partida.datos["equipo"]:
@@ -413,8 +413,8 @@ func _draw() -> void:
 		return  # nada abierto, o una pantalla que para el juego y no quiere botones aquí («Esto está mal»)
 	var combate := _combate()  # la pantalla de combate se queda con su aspecto (fuera del tema común)
 	if t is Dialogo:
-		if t.auto:
-			return  # texto que pasa solo: no hay nada que tocar
+		if t.auto or t.en_escena:
+			return  # texto que pasa solo, o alguien entrando en escena: no hay nada que tocar
 		if not t.opciones.is_empty() and t._ultima():
 			match str(t.extra.get("estilo", "")):
 				"acciones": _pinta_acciones(t, zona)

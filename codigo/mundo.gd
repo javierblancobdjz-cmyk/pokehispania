@@ -3,12 +3,14 @@ extends Node2D
 
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
+const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
 
 const T := 48
 const VEL := 6.0  # casillas por segundo
 var pantalla := Vector2(960, 720)  ## trozo de mapa que se ve; en el móvil en vertical es más alto
 var tapa := 0.0  ## alto de pantalla (unidades del mapa) que tapa el panel táctil por abajo: la cámara centra sin él
+var sin_escena := false  ## true: los textos se leen sin que nadie entre en escena (el creador leyendo personajes)
 var desplazo_editor := Vector2.ZERO  ## editor de mapas (codigo/editor_mapas.gd): corre la cámara sin mover al jugador
 const VEC := {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}
 
@@ -725,6 +727,7 @@ func _recolocar_cosas() -> void:
 	_tropezado = null
 	_alerta = null
 	_anda_cosa = null
+	Escena.limpiar(self)
 	for o in mapa.get("objetos", []):
 		if o.has("_x0"):
 			o["x"] = o["_x0"]

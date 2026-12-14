@@ -29,10 +29,12 @@ COSA = re.compile(r'^(?:COSA|PERSONA|CARTEL)?\s*(\d+)\s*,\s*(\d+)$')
 
 def sin_inicial(s):
     s = s.strip()
-    if s.startswith('{inicial='):
+    # también las órdenes de escena de delante: {entra=…}, {sale}, {voz}
+    while s.startswith(('{inicial=', '{entra=', '{sale', '{voz')):
         fin = s.find('}')
-        if fin >= 0:
-            return s[fin + 1:].strip()
+        if fin < 0:
+            break
+        s = s[fin + 1:].strip()
     return s
 
 

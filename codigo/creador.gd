@@ -298,7 +298,9 @@ static func menu(P) -> bool:
 			"panel":
 				await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada
 			"personajes":
+				P.mundo.sin_escena = true   # solo leer: nadie entra en escena
 				await personajes(P)
+				P.mundo.sin_escena = false
 				return true
 			"rapido":
 				Partida.datos["rapido"] = not rapido()

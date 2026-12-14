@@ -31,6 +31,61 @@ SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba'
           'prueba': ['alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'pide'],
           'recoger': ['alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba']}
 
+ORDEN_ESCENA = re.compile(r'\{\s*([a-z_]+)\s*(?:=([^}]*))?\}')
+
+
+def errores_de_escena(texto, ids, nombres, ancho=None, alto=None):
+    """Órdenes de escena delante de una pantalla: {entra=quién [desde col,fila|borde]}, {sale[=quién]}, {voz}.
+    quién: id de una cosa de los mapas o un nombre que case con el de una persona. Devuelve la lista de pegas."""
+    def palabras(s):
+        s = s.lower()
+        for a, b in (('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ü', 'u'), ('.', ' '), (',', ' ')):
+            s = s.replace(a, b)
+        return [p for p in s.split() if p not in ('el', 'la', 'los', 'las', 'de', 'del', 'un', 'una')]
+    def todas(s):
+        s = s.lower()
+        for a, b in (('á', 'a'), ('é', 'e'), ('í', 'i'), ('ó', 'o'), ('ú', 'u'), ('ü', 'u'), ('.', ' '), (',', ' ')):
+            s = s.replace(a, b)
+        return s.split()
+    def conocido(q):
+        # como Escena.casa() del juego: las palabras seguidas en el nombre y no detrás de un «de»
+        if q in ids:
+            return True
+        h = todas(q)
+        while h and h[0] in ('el', 'la', 'los', 'las'):
+            h.pop(0)
+        for n in nombres:
+            t = todas(n)
+            for k in range(0, len(t) - len(h) + 1):
+                if h and t[k:k + len(h)] == h and (k == 0 or t[k - 1] not in ('de', 'del')):
+                    return True
+        return False
+    pegas = []
+    for que, resto in ORDEN_ESCENA.findall(texto):
+        resto = (resto or '').strip()
+        if que == 'inicial':
+            continue
+        if que not in ('entra', 'sale', 'voz'):
+            pegas.append('«{%s…}» no es ninguna orden (valen {inicial=…}, {entra=…}, {sale} y {voz})' % que)
+            continue
+        if que == 'voz':
+            continue
+        desde = ''
+        if ' desde ' in resto:
+            resto, desde = [t.strip() for t in resto.split(' desde ', 1)]
+        if que == 'entra' and not resto:
+            pegas.append('«{entra=…}» tiene que decir quién entra: {entra=Dra. Blanco} o {entra=tomasa desde 20,29}')
+        elif resto and not conocido(resto):
+            pegas.append('«{%s=%s}»: no hay ninguna persona con ese id o ese nombre en los mapas' % (que, resto))
+        if desde and desde not in ('borde', 'puerta'):
+            m = re.match(r'^(\d+)\s*,\s*(\d+)$', desde)
+            if not m:
+                pegas.append('«desde %s»: se escribe «desde columna,fila», «desde borde» o «desde puerta»' % desde)
+            elif ancho is not None and (int(m.group(1)) >= ancho or int(m.group(2)) >= alto):
+                pegas.append('«desde %s» cae fuera del mapa (mide %d por %d)' % (desde, ancho, alto))
+    return pegas
+
+
 def mundo():
     """Lo que hay en el juego y una misión puede nombrar."""
     mapas, personas, rivales = {}, {}, set()
@@ -135,6 +190,8 @@ def comprobar(carpeta):
             for ini in iniciales:
                 if ini.strip() not in alimanas:
                     e('%s: «{inicial=%s}» no es ninguna alimaña' % (c, ini))
+            for pega in errores_de_escena(v, set(personas), [p['nombre'] for p in personas.values()]):
+                e('%s: %s' % (c, pega))
             if 'pincelin' in [i.strip() for i in iniciales] and 'raposin' not in [i.strip() for i in iniciales]:
                 e('%s: hay una pantalla «{inicial=pincelin}» sin su versión «{inicial=raposin}» (el zorro es la inicial de fuego desde el 14-12)' % c)
         if tipo != 'recoger':

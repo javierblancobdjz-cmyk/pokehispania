@@ -16,6 +16,7 @@ const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
 const NotaMal = preload("res://codigo/nota_mal.gd")  ## «Esto está mal» del creador (botón sobre el mapa y tecla F8)
 const Vuelo = preload("res://codigo/vuelo.gd")
+const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena cuando hablan
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## «Cambiar frase» del creador (chapa en los bocadillos y tecla F7)
 
 const TECLAS := {
@@ -256,18 +257,25 @@ func cerrar(n: Node) -> void:
 ## extra (opcional): solo aspecto, p. ej. {"hoja": …} para enseñar las páginas como una hoja de filas (ver dialogo.gd).
 func decir(texto: Variant, origen: Dictionary = {}, extra: Dictionary = {}) -> void:
 	var d := Dialogo.new()
-	d.paginas = texto if texto is Array else [texto]
+	var partes := Escena.separar(texto if texto is Array else [texto])  # fuera las órdenes {entra=…}, {sale}, {voz}
+	d.paginas = partes["paginas"]
 	d.origen = origen
 	d.extra = extra
+	if hay_escena() and not extra.has("hoja"):
+		d.escena = Escena.new(mundo, d.paginas, partes["ordenes"])
 	abrir(d)
 	await d.cerrado
 	cerrar(d)
+
+## ¿Pueden entrar y salir personajes mientras se lee un texto? Con el mapa a la vista y nada más abierto.
+func hay_escena() -> bool:
+	return mundo != null and mundo.visible and mundo.ancho > 0 and pila.is_empty() and not mundo.sin_escena
 
 ## Texto que se queda en pantalla sin esperar a que se toque nada. Quien lo abre lo cierra con cerrar().
 func mostrar(texto: String) -> Dialogo:
 	var d := Dialogo.new()
 	d.auto = true
-	d.paginas = [texto]
+	d.paginas = Escena.separar([texto])["paginas"]
 	abrir(d)
 	return d
 
