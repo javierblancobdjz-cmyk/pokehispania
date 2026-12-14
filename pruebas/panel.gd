@@ -81,8 +81,11 @@ func _correr() -> void:
 	for z in P.panel.zonas:
 		ids.append(str(z.get("id", "")))
 	ok(ids.size() == 5 and ids.has("cruceta") and ids.has("hablar") and ids.has("herr1") and ids.has("herr2") and ids.has("menu"), "caminando: cruceta, Hablar · Ver, zapatillas, objeto a mano y Menú en el panel (%s)" % ", ".join(ids))
+	Partida.datos["corriendo"] = false
+	ok(Partida.factor_paso() < 0.8, "con las zapatillas quitadas se anda despacio (x%.2f)" % Partida.factor_paso())
 	var antes := bool(Partida.datos["corriendo"])
 	P.panel.tocar(P.panel.zona_id("herr1"))  # Zapatillas
+	ok(P.mundo.aviso_corto == "Zapatillas puestas: al trote" and P.mundo.aviso_corto_t > 0.0, "al cambiar sale un aviso corto: «%s»" % P.mundo.aviso_corto)
 	ok(bool(Partida.datos["corriendo"]) != antes and Partida.factor_paso() > 1.0, "las zapatillas se ponen y se anda más deprisa (x%.1f)" % Partida.factor_paso())
 	await foto("0b_trote")
 	P.panel.zonas[P.panel.zona_id("herr2")]["largo"].call()  # mantener pulsado el objeto a mano: cambiarlo

@@ -29,6 +29,8 @@ var pos_visual := Vector2.ZERO
 var moviendo := false
 var bloqueado := false
 var rotulo_t := 0.0
+var aviso_corto := ""       ## aviso de un momento abajo del mapa («Zapatillas quitadas: despacio»)
+var aviso_corto_t := 0.0
 var banda := {}            ## cartel del sitio cuyo nombre se enseña en una banda (al volver a un sitio ya presentado)
 var banda_t := 0.0
 var _beta := ""  # letrero de la versión beta; "-" si no toca
@@ -191,6 +193,9 @@ func _process(delta: float) -> void:
 		queue_redraw()
 	if banda_t > 0.0:
 		banda_t -= delta
+		queue_redraw()
+	if aviso_corto_t > 0.0:
+		aviso_corto_t -= delta
 		queue_redraw()
 	_aviso_t += delta
 	if _aviso_t > 0.16:
@@ -368,15 +373,23 @@ func alternar_calzado() -> void:
 	if not activo() or not Partida.tiene_calzado():
 		return
 	Partida.datos["corriendo"] = not bool(Partida.datos.get("corriendo", false))
+	_avisa_calzado()
+
+## Aviso corto de cómo se va ahora (se ve un momento abajo del mapa).
+func _avisa_calzado() -> void:
+	aviso_corto = "Zapatillas puestas: al trote" if Partida.datos.get("corriendo", false) else "Zapatillas quitadas: despacio"
+	aviso_corto_t = 1.6
+	queue_redraw()
 
 ## Desplegable del calzado: puesto o quitado.
 func elegir_calzado() -> void:
 	if not activo() or not Partida.tiene_calzado():
 		return
 	bloqueado = true
-	var k: int = await principal.elegir("¿Cómo vas calzado?", ["Zapatillas puestas (al trote)", "Zapatillas quitadas (al paso)"], true, 0 if Partida.datos.get("corriendo", false) else 1)
+	var k: int = await principal.elegir("¿Cómo vas calzado?", ["Zapatillas puestas (al trote)", "Zapatillas quitadas (despacio)"], true, 0 if Partida.datos.get("corriendo", false) else 1)
 	if k >= 0:
 		Partida.datos["corriendo"] = k == 0
+		_avisa_calzado()
 	bloqueado = false
 
 ## Usa el objeto especial del atajo rápido.
@@ -1672,6 +1685,15 @@ func _draw() -> void:
 	if _fundido > 0.0:
 		var vista := pantalla * scale
 		draw_rect(Rect2(Vector2.ZERO, vista), Color(0.02, 0.03, 0.05, _fundido))
+	if aviso_corto_t > 0.0 and aviso_corto != "":
+		var ka := UI.u()
+		var tam_a := int(round(13.0 * ka))
+		var wa := UI.ancho_t(aviso_corto, tam_a, 800) + 28.0 * ka
+		var va := Vector2(pantalla.x, pantalla.y - tapa) * scale
+		var ra := Rect2((va.x - wa) / 2.0, va.y - 46.0 * ka, wa, 28.0 * ka)
+		var aa := clampf(aviso_corto_t / 0.3, 0.0, 1.0)
+		draw_style_box(UI._estilo(Color(UI.T_TINTA, aa), ra.size.y / 2.0, 0, UI.T_TINTA), ra)
+		UI.texto_t(self, Vector2(ra.position.x, ra.get_center().y - tam_a * 0.7), aviso_corto, tam_a, Color(UI.TARJETA, aa), wa, HORIZONTAL_ALIGNMENT_CENTER, 800)
 	if banda_t > 0.0 and not banda.is_empty():
 		CartelSitio.pinta_banda(self, banda, Vector2(pantalla.x, pantalla.y - tapa) * scale, clampf(banda_t / 0.3, 0.0, 1.0))
 	if _fundido > 0.0:

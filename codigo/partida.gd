@@ -298,7 +298,8 @@ func factor_paso() -> float:
 	if Nube.creador and bool(datos.get("rapido", true)):
 		return 3.0  # perfil de creador: andar rápido
 	if not bool(datos.get("corriendo", false)):
-		return 1.0
+		# Con las zapatillas quitadas se anda despacio (modo lento). Quien aún no tiene zapatillas, al paso de siempre.
+		return clampf(float(Datos.cfg("paso_lento", 0.55)), 0.3, 1.0) if tiene_calzado() else 1.0
 	var f := 1.0
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado" and cuantos(id) > 0:

@@ -1030,7 +1030,7 @@ func _pinta_mundo() -> void:
 			calzado = id
 	if calzado != "":
 		var puestas: bool = bool(Partida.datos.get("corriendo", false))
-		_herramienta("herr1", m["herr1"], m["d_herr"], TEJA if puestas else ACEITUNA, str(Datos.objetos[calzado]["nombre"]), str(Datos.objetos[calzado].get("icono", "")), puestas, func(): P.mundo.alternar_calzado(), func(): P.mundo.elegir_calzado())
+		_herramienta("herr1", m["herr1"], m["d_herr"], TEJA if puestas else ACEITUNA, "Al trote" if puestas else "Despacio", str(Datos.objetos[calzado].get("icono", "")), puestas, func(): P.mundo.alternar_calzado(), func(): P.mundo.elegir_calzado())
 	else:
 		_hueco_redondo(m["herr1"], m["d_herr"])
 	var atajo := str(Partida.datos.get("atajo", ""))

@@ -227,3 +227,4 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Un sitio nuevo:** otra entrada en `datos/carteles.json` con sus `mapas` de fuera; mientras no tenga textos, solo sale la banda.
 - En las pruebas los carteles están apagados salvo con `--carteles=1`. Prueba: `pruebas/carteles.gd` (parte de la partida que deja humo.gd; con ventana y `--cap=<carpeta>` deja capturas).
 - `pruebas/tanda1.gd` falla en «la mata saca raras bastante más a menudo» desde antes de estos cambios (4 de 4 pasadas sobre la fuente 2a13647): pendiente de mirar.
+- **Zapatillas y modo lento (14-12, tarde):** con las zapatillas puestas se va al trote (×1,8, como antes) y con ellas quitadas, despacio (`paso_lento` en `datos/config.json`, ×0,55). Quien todavía no tiene zapatillas anda al paso de siempre (×1). El botón del panel dice «Al trote» o «Despacio» y al cambiar sale un aviso corto abajo del mapa.
