@@ -1,6 +1,7 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
 	"0.6.6": [
+		{"que": "Arreglada la valla a Plasencia", "donde": "Salto del Gitano. Háblale a Herminia (si ya le ganaste, otra vez): da la carta para Lucio.", "mirar": "Que Lucio, en Alcántara, la recoja, y que al volver con Herminia se quite la valla.", "mapa": "salto_gitano 33,16"},
 		{"que": "Tres recados nuevos en Badajoz", "donde": "La conserje del Ayuntamiento, el Chano en la Plaza de España y la arqueóloga, arriba en la Alcazaba.", "mirar": "Que las cosas se encuentren sin desesperar y que la copla de la murga te haga gracia.", "mapa": "badajoz 33,49"},
 		{"que": "El tío Ceferino y Morales", "donde": "En el banco de la Plaza de España, delante de la estatua. Mira la estatua y háblale dos veces.", "mirar": "Que lo de la estatua se lea como «cuentan que». Los textos de monumentos son los que aprobaste.", "mapa": "badajoz 33,48"}
 	],
