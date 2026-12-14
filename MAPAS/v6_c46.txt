@@ -43,3 +43,11 @@ texto: La boca del horno, todavía caliente. Huele a pan como para quedarse a vi
 COSA 9,6
 tipo: invisible
 texto: Tablas con hogazas reposando bajo un paño.
+
+COSA 2,7
+tipo: recoger
+objeto_mision: instrumento_murga
+sprite: casillas/pito_murga
+si_bandera: murga_busca
+texto: El pito de caña de la murga, encima de un saco de harina. Soplas: suena a pato con catarro.
+

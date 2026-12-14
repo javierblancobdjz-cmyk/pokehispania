@@ -881,7 +881,7 @@ texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mos
 COSA 16,39
 tipo: cosa
 sprite: casillas/estatua_marwan
-texto: Ibn Marwán. Cuentan que fundó Badajoz en este cerro hace más de mil años. | Mira hacia el río, como quien vigila todavía.
+texto: Ibn Marwán, al que llamaban «el hijo del Gallego». Fundó Badajoz en el año 875, en este cerro junto al Guadiana. | La estatua es del escultor Estanislao García.
 
 COSA 17,39
 tipo: npc
@@ -1654,7 +1654,7 @@ texto: Obrero: Cortado por obras. ¿A Portugal? Vuelve cuando acabemos. | Calcul
 COSA 2,65
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 32,65
 tipo: cosa
@@ -1687,7 +1687,7 @@ texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu la
 COSA 2,66
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 5,66
 tipo: cosa
@@ -1705,7 +1705,7 @@ nombre: el vecino del camino
 COSA 2,67
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 23,67
 tipo: cosa
@@ -2475,12 +2475,12 @@ texto: Una farola. Todavía está apagada.
 COSA 2,104
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 2,105
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 4,105
 tipo: cosa
@@ -2492,7 +2492,7 @@ adorno: si
 COSA 2,106
 tipo: cosa
 sprite: casillas/valla_obras
-texto: CORTADO POR OBRAS. | Al otro lado del río están arreglando el camino. De momento no se pasa.
+texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
 COSA 2,108
 tipo: cosa
@@ -2532,12 +2532,77 @@ tipo: cosa
 sprite: casillas/marquesina
 texto: Una parada de autobús. El horario está borrado por el sol.
 
+COSA 32,47
+tipo: npc
+sprite: personas/abuelo
+id: tio_ceferino
+nombre: el tío Ceferino
+texto: Tío Ceferino: ¿El Divino? Ese está enfadado desde 1925, criatura. | Cuentan, y yo lo cuento como me lo contaron, que la estatua la pagaron los vecinos de su bolsillo, a perra chica, y que el Ayuntamiento no puso ni para el pincel. | Así que, dicen, la pusieron mirando a la Catedral y con el trasero para el Ayuntamiento. Y ahí sigue, cien años sin perdonar. | ¿Que si es verdad? Mira, eso no lo ha demostrado nadie. Pero que no se ha dado la vuelta, eso lo ves tú mismo.
+texto_despues: Tío Ceferino: ¿Otra vez tú? Mira a Morales: cien años ahí sentao y ni se menea. Yo igual: de este banco no me levanta nadie. | Así que tómatelo con calma, chiquinino, que para algo estás en Badajoz. Desabróchate esas zapatillas y date un paseo tranquilo, que esto es muy bonito para ir corriendo.
+
+COSA 31,44
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Una cagada de paloma en el pedestal de Morales. La limpias con el trapo de la conserje.
+
+COSA 32,45
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Otra, en la losa, al pie de la estatua. Frotas hasta que sale.
+
+COSA 33,44
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Y otra más, debajo del naranjo. Las palomas de la plaza no perdonan.
+
+COSA 40,48
+tipo: npc
+sprite: personas/mozo
+id: murguista_chano
+nombre: el Chano, el del bombo
+texto: Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas.
+
+COSA 33,24
+tipo: npc
+sprite: personas/profesora
+id: arqueologa_alcazaba
+nombre: la arqueóloga
+texto: Arqueóloga: Aquí debajo hay mil años de Badajoz, uno encima de otro. Pisa con cuidado.
+
+COSA 23,26
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Entre la tierra removida asoma un trozo de cerámica vidriada, verde y melada. Lo guardas con cuidado.
+
+COSA 35,26
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Una moneda pequeña, negra de tierra. Tiene letras que no sabes leer. La guardas.
+
+COSA 38,22
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.
-38,30: Puerta del Capitel, la entrada de la Alcazaba desde la Plaza Alta.
+38,30: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
 24,19-33,21: El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta.
-16,16-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa.
+16,16-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla.
 18,30-37,32: Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros. | Fíjate en las fachadas coloradas y en los soportales.
 0,2-86,14 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.
-31,45: Luis de Morales, el pintor. En Badajoz lo llamaron «el Divino». | Tiene la paleta en la mano y una paloma en la cabeza.
+31,45: Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad. | La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento. | ¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente.
+58,40-70,52 ~ň: Parque de Castelar, de 1903. Palmeras altas, un estanque con patos y pavos reales que se pasean como si fuera suyo.

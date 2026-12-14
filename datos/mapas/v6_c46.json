@@ -60,6 +60,18 @@
 			"texto": [
 				"Tablas con hogazas reposando bajo un paño."
 			]
+		},
+		{
+			"x": 2,
+			"y": 7,
+			"tipo": "recoger",
+			"objeto_mision": "instrumento_murga",
+			"sprite": "casillas/pito_murga",
+			"si_bandera": "murga_busca",
+			"texto": [
+				"El pito de caña de la murga, encima de un saco de harina. Soplas: suena a pato con catarro."
+			],
+			"bandera": "cogido_v6_c46_2_7"
 		}
 	]
 }

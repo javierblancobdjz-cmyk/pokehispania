@@ -45,3 +45,11 @@ texto: Seis fotos de primera comunión en fila. Todos con la misma cara de susto
 COSA 9,5
 tipo: invisible
 texto: Una caja de galletas de lata. Dentro hay hilos y botones, como en todas.
+
+COSA 9,7
+tipo: recoger
+objeto_mision: instrumento_murga
+sprite: casillas/bombo
+si_bandera: murga_busca
+texto: El bombo de la murga, detrás de la puerta. La tía Milagros lo usaba de mesilla. Te lo llevas rodando.
+

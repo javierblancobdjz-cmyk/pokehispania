@@ -60,6 +60,18 @@
 			"texto": [
 				"Un barbo disecado sobre una tabla. La placa dice: «Casi»."
 			]
+		},
+		{
+			"x": 8,
+			"y": 7,
+			"tipo": "recoger",
+			"objeto_mision": "instrumento_murga",
+			"sprite": "casillas/bombo",
+			"si_bandera": "murga_busca",
+			"texto": [
+				"La caja de la murga, con sus baquetas dentro. El Salmonete la tenía de cubo para el cebo. Huele a río."
+			],
+			"bandera": "cogido_v6_c45_8_7"
 		}
 	]
 }

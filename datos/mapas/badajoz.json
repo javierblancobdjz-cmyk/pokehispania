@@ -1929,8 +1929,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/estatua_marwan",
 			"texto": [
-				"Ibn Marwán. Cuentan que fundó Badajoz en este cerro hace más de mil años.",
-				"Mira hacia el río, como quien vigila todavía."
+				"Ibn Marwán, al que llamaban «el hijo del Gallego». Fundó Badajoz en el año 875, en este cerro junto al Guadiana.",
+				"La estatua es del escultor Estanislao García."
 			]
 		},
 		{
@@ -3234,8 +3234,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -3294,8 +3294,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -3326,8 +3326,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -4611,8 +4611,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -4621,8 +4621,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -4642,8 +4642,8 @@
 			"tipo": "cosa",
 			"sprite": "casillas/valla_obras",
 			"texto": [
-				"CORTADO POR OBRAS.",
-				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
 			]
 		},
 		{
@@ -4709,6 +4709,118 @@
 			"texto": [
 				"Una parada de autobús. El horario está borrado por el sol."
 			]
+		},
+		{
+			"x": 32,
+			"y": 47,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "tio_ceferino",
+			"nombre": "el tío Ceferino",
+			"texto": [
+				"Tío Ceferino: ¿El Divino? Ese está enfadado desde 1925, criatura.",
+				"Cuentan, y yo lo cuento como me lo contaron, que la estatua la pagaron los vecinos de su bolsillo, a perra chica, y que el Ayuntamiento no puso ni para el pincel.",
+				"Así que, dicen, la pusieron mirando a la Catedral y con el trasero para el Ayuntamiento. Y ahí sigue, cien años sin perdonar.",
+				"¿Que si es verdad? Mira, eso no lo ha demostrado nadie. Pero que no se ha dado la vuelta, eso lo ves tú mismo."
+			],
+			"texto_despues": [
+				"Tío Ceferino: ¿Otra vez tú? Mira a Morales: cien años ahí sentao y ni se menea. Yo igual: de este banco no me levanta nadie.",
+				"Así que tómatelo con calma, chiquinino, que para algo estás en Badajoz. Desabróchate esas zapatillas y date un paseo tranquilo, que esto es muy bonito para ir corriendo."
+			]
+		},
+		{
+			"x": 31,
+			"y": 44,
+			"tipo": "recoger",
+			"objeto_mision": "cagada_paloma",
+			"sprite": "casillas/cagada_paloma",
+			"si_bandera": "palomas_morales",
+			"texto": [
+				"Una cagada de paloma en el pedestal de Morales. La limpias con el trapo de la conserje."
+			],
+			"bandera": "cogido_badajoz_31_44"
+		},
+		{
+			"x": 32,
+			"y": 45,
+			"tipo": "recoger",
+			"objeto_mision": "cagada_paloma",
+			"sprite": "casillas/cagada_paloma",
+			"si_bandera": "palomas_morales",
+			"texto": [
+				"Otra, en la losa, al pie de la estatua. Frotas hasta que sale."
+			],
+			"bandera": "cogido_badajoz_32_45"
+		},
+		{
+			"x": 33,
+			"y": 44,
+			"tipo": "recoger",
+			"objeto_mision": "cagada_paloma",
+			"sprite": "casillas/cagada_paloma",
+			"si_bandera": "palomas_morales",
+			"texto": [
+				"Y otra más, debajo del naranjo. Las palomas de la plaza no perdonan."
+			],
+			"bandera": "cogido_badajoz_33_44"
+		},
+		{
+			"x": 40,
+			"y": 48,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "murguista_chano",
+			"nombre": "el Chano, el del bombo",
+			"texto": [
+				"Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas."
+			]
+		},
+		{
+			"x": 33,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "arqueologa_alcazaba",
+			"nombre": "la arqueóloga",
+			"texto": [
+				"Arqueóloga: Aquí debajo hay mil años de Badajoz, uno encima de otro. Pisa con cuidado."
+			]
+		},
+		{
+			"x": 23,
+			"y": 26,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Entre la tierra removida asoma un trozo de cerámica vidriada, verde y melada. Lo guardas con cuidado."
+			],
+			"bandera": "cogido_badajoz_23_26"
+		},
+		{
+			"x": 35,
+			"y": 26,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Una moneda pequeña, negra de tierra. Tiene letras que no sabes leer. La guardas."
+			],
+			"bandera": "cogido_badajoz_35_26"
+		},
+		{
+			"x": 38,
+			"y": 22,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo."
+			],
+			"bandera": "cogido_badajoz_38_22"
 		}
 	],
 	"mirar": [
@@ -4728,7 +4840,7 @@
 			"x2": 38,
 			"y2": 30,
 			"texto": [
-				"Puerta del Capitel, la entrada de la Alcazaba desde la Plaza Alta."
+				"Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano."
 			]
 		},
 		{
@@ -4747,7 +4859,7 @@
 			"y2": 18,
 			"texto": [
 				"Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875.",
-				"Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa."
+				"Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla."
 			]
 		},
 		{
@@ -4776,8 +4888,19 @@
 			"x2": 31,
 			"y2": 45,
 			"texto": [
-				"Luis de Morales, el pintor. En Badajoz lo llamaron «el Divino».",
-				"Tiene la paleta en la mano y una paloma en la cabeza."
+				"Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad.",
+				"La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento.",
+				"¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente."
+			]
+		},
+		{
+			"x1": 58,
+			"y1": 40,
+			"x2": 70,
+			"y2": 52,
+			"solo": "~ň",
+			"texto": [
+				"Parque de Castelar, de 1903. Palmeras altas, un estanque con patos y pavos reales que se pasean como si fuera suyo."
 			]
 		}
 	]

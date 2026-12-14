@@ -110,6 +110,9 @@ Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloq
 | `S7_los_ojos_del_puente.txt` | Los ojos del puente (`recoger` cuatro matas de camalote desde el puente; después de la S6) | Remigio | 2 ungüentos y un apunte |
 | `S8_el_que_suelta_tortugas.txt` | El que suelta tortugas (`vencer` a Vicente en el puente, `sola: si`; después de la S7) | Remigio | 2 redes finas y 150 perras; deja `riada_palmas` (se van los charcos) |
 | `S9_la_campana_de_espantaperros.txt` | La campana de Espantaperros (`recoger`: mirar tres piezas) | La guía del museo de la Alcazaba | 2 ungüentos |
+| `S10_de_espaldas_al_ayuntamiento.txt` | De espaldas al Ayuntamiento (`recoger`: limpiar tres manchas de paloma de la estatua de Morales) | La conserje del Ayuntamiento de Badajoz | 30 perras |
+| `S12_la_murga_sin_bombo.txt` | La murga sin bombo (`recoger`: bombo, caja y pito en tres casas del casco; al final, una copla) | El Chano, en la Plaza de España | 40 perras y un ungüento |
+| `S13_lo_que_guarda_la_tierra.txt` | Lo que guarda la tierra (`recoger`: cerámica, moneda y azulejo en la Alcazaba) | La arqueóloga de la Alcazaba | 1 red fina, 30 perras y un apunte |
 
 Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier el 14-12). Una secundaria puede ir `despues_de` otra secundaria (nunca de una de la historia, ni al revés) y poner una `bandera` que solo usen los mapas. Una secundaria de `vencer` solo se cumple sola al ganar si su ficha dice `sola: si`; las demás siguen volviendo a quien las dio. Quien da varias seguidas (Remigio) ofrece la siguiente en la misma conversación en que se cumple la anterior.
 

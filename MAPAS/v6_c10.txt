@@ -31,10 +31,10 @@ COSAS
 
 COSA 6,3
 tipo: npc
-sprite: personas/abuelo
+sprite: personas/senora_migas
 id: v6_c10_vecino
-nombre: el tío Ceferino
-texto: Tío Ceferino: Yo de aquí no me he movido en ochenta años. ¿Para qué? Todo lo que quiero ver pasa por delante de mi ventana. | Tú también has pasado. Dos veces.
+nombre: la tía Leandra
+texto: Tía Leandra: ¿El Ceferino? En su banco de la Plaza de España, mirando al Divino. Lleva ahí desde que se jubiló. | Yo de esta casa no me he movido en ochenta años. ¿Para qué? Todo lo que quiero ver pasa por delante de mi ventana.
 
 COSA 5,1
 tipo: invisible

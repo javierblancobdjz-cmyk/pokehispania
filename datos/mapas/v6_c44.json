@@ -64,6 +64,18 @@
 			"texto": [
 				"Una caja de galletas de lata. Dentro hay hilos y botones, como en todas."
 			]
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "recoger",
+			"objeto_mision": "instrumento_murga",
+			"sprite": "casillas/bombo",
+			"si_bandera": "murga_busca",
+			"texto": [
+				"El bombo de la murga, detrás de la puerta. La tía Milagros lo usaba de mesilla. Te lo llevas rodando."
+			],
+			"bandera": "cogido_v6_c44_9_7"
 		}
 	]
 }

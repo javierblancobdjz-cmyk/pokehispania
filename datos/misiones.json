@@ -956,6 +956,93 @@
 			"necesita_bandera": "inicial_elegido"
 		},
 		{
+			"id": "de_espaldas_al_ayuntamiento",
+			"titulo": "De espaldas al Ayuntamiento",
+			"tipo": "recoger",
+			"la_da": "conserje_ayuntamiento",
+			"despues_de": "",
+			"resumen": "Limpia las tres manchas de paloma de la estatua de Morales y vuelve con la conserje.",
+			"texto_inicio": "Conserje: Tú, que tienes piernas nuevas: las palomas me han puesto perdido al Divino, ahí fuera. | Conserje: Toma el trapo. Son tres manchas: en el pedestal, en la losa y debajo del naranjo. Yo con la fregona no llego.",
+			"texto_pendiente": "Conserje: Te quedan manchas. Mira el pedestal, la losa de al lado y el naranjo.",
+			"texto_persona": "",
+			"texto_fin": "Conserje: Reluciente. Y eso que a esta casa le da la espalda desde 1925. | Conserje: Cuentan que la estatua la pagaron los vecinos y que por eso mira a la Catedral y no a nosotros. Yo no lo he visto escrito en ningún papel, y aquí hay muchos. | Conserje: Si quieres la versión larga, pregúntale al tío Ceferino, el del banco.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "palomas_morales",
+			"pide": [],
+			"cosa": "cagada_paloma",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "inicial_elegido"
+		},
+		{
+			"id": "la_murga_sin_bombo",
+			"titulo": "La murga sin bombo",
+			"tipo": "recoger",
+			"la_da": "murguista_chano",
+			"despues_de": "",
+			"resumen": "Busca el bombo, la caja y el pito en tres casas bajo la Plaza de España y llévaselos al Chano.",
+			"texto_inicio": "Chano: Chacho, una desgracia. Después del último ensayo cada uno se llevó un instrumento a casa «para que no se perdiera». | Chano: Y ya nadie se acuerda de quién tiene qué. El bombo, la caja y el pito andan por las casas de la calle de aquí abajo. | Chano: Tráemelos y te cantamos una. Sin bombo no hay murga: hay tres señores dando palmas.",
+			"texto_pendiente": "Chano: Faltan instrumentos. Mira en las casas de la calle de abajo: la Milagros, el Salmonete y el horno.",
+			"texto_persona": "",
+			"texto_fin": "Chano: ¡El bombo! ¡La caja! ¡Y el pito, que es el que manda! Atento, que va por ti: | «Badajoz tiene un río que no cabe en un puente, / una torre que espanta y una plaza colorá… | …y un forastero nuevo, que ha venido con su bicho, / ha encontrado en tres casas lo que no encontró nadie más.» | Chano: En febrero, al López de Ayala. Tú, en primera fila.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "murga_busca",
+			"pide": [],
+			"cosa": "instrumento_murga",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "inicial_elegido"
+		},
+		{
+			"id": "lo_que_guarda_la_tierra",
+			"titulo": "Lo que guarda la tierra",
+			"tipo": "recoger",
+			"la_da": "arqueologa_alcazaba",
+			"despues_de": "",
+			"resumen": "Busca en la Alcazaba de Badajoz un trozo de cerámica, una moneda y un azulejo y llévaselos a la arqueóloga.",
+			"texto_inicio": "Arqueóloga: Ha llovido y la tierra ha soltado cosas. Me faltan manos y me sobran turistas. | Arqueóloga: Por la Alcazaba han asomado un trozo de cerámica, una moneda y un azulejo. Tráemelos sin limpiarlos: la tierra también cuenta.",
+			"texto_pendiente": "Arqueóloga: Faltan piezas. Mira donde la tierra está removida, dentro de la muralla.",
+			"texto_persona": "",
+			"texto_fin": "Arqueóloga: Cerámica vidriada, de cuando esto era la ciudad de los almohades. La moneda, por las letras, también. | Arqueóloga: Y el azulejo es más nuevo: de alguna casa que hubo aquí arriba cuando la Alcazaba era un barrio. | Arqueóloga: Van al museo, con su ficha y tu nombre de quien las encontró. Las cosas son de todos, pero encontrarlas es de uno.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				},
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "excavacion_alcazaba",
+			"pide": [],
+			"cosa": "hallazgo_alcazaba",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "inicial_elegido",
+			"apunte": "En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa."
+		},
+		{
 			"id": "el_balon_del_vivero",
 			"titulo": "El balón del Nuevo Vivero",
 			"tipo": "recoger",
@@ -1140,6 +1227,12 @@
 			"mapa": "ayuntamiento",
 			"x": 5,
 			"y": 2
+		},
+		"conserje_ayuntamiento": {
+			"nombre": "la conserje",
+			"mapa": "ayuntamiento",
+			"x": 8,
+			"y": 5
 		},
 		"vicente_tortugas": {
 			"nombre": "Vicente, el del cubo",
@@ -1848,6 +1941,24 @@
 			"mapa": "badajoz",
 			"x": 49,
 			"y": 125
+		},
+		"tio_ceferino": {
+			"nombre": "el tío Ceferino",
+			"mapa": "badajoz",
+			"x": 32,
+			"y": 47
+		},
+		"murguista_chano": {
+			"nombre": "el Chano, el del bombo",
+			"mapa": "badajoz",
+			"x": 40,
+			"y": 48
+		},
+		"arqueologa_alcazaba": {
+			"nombre": "la arqueóloga",
+			"mapa": "badajoz",
+			"x": 33,
+			"y": 24
 		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
@@ -2942,7 +3053,7 @@
 			"y": 3
 		},
 		"v6_c10_vecino": {
-			"nombre": "el tío Ceferino",
+			"nombre": "la tía Leandra",
 			"mapa": "v6_c10",
 			"x": 6,
 			"y": 3

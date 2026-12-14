@@ -73,6 +73,17 @@
 			"texto": [
 				"Archivadores hasta el techo. Cuentan que aquí no se ha perdido un papel desde que se inventó el papel."
 			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "conserje_ayuntamiento",
+			"nombre": "la conserje",
+			"texto": [
+				"Conserje: Aquí se entra con una instancia o con una fregona. Yo soy la de la fregona."
+			]
 		}
 	]
 }

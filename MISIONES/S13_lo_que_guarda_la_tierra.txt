@@ -1,0 +1,24 @@
+# Secundaria S13. Tipo RECOGER: tres hallazgos del yacimiento de la Alcazaba de Badajoz (MAPAS/badajoz.txt): un trozo de cerámica,
+# una moneda y un azulejo. La da la arqueóloga, dentro de la Alcazaba. Al empezar queda excavacion_alcazaba, con la que aparecen
+# los hallazgos. Diseño aprobado por Javier el 14-12. Lo encontrado va al museo: no se queda en la mochila.
+
+id: lo_que_guarda_la_tierra
+titulo: Lo que guarda la tierra
+secundaria: si
+
+tipo: recoger
+la_da: arqueologa_alcazaba
+despues_de: 
+necesita_bandera: inicial_elegido
+
+cosa: hallazgo_alcazaba
+cuantas: 3
+bandera_inicio: excavacion_alcazaba
+
+resumen: Busca en la Alcazaba de Badajoz un trozo de cerámica, una moneda y un azulejo y llévaselos a la arqueóloga.
+texto_inicio: Arqueóloga: Ha llovido y la tierra ha soltado cosas. Me faltan manos y me sobran turistas. | Arqueóloga: Por la Alcazaba han asomado un trozo de cerámica, una moneda y un azulejo. Tráemelos sin limpiarlos: la tierra también cuenta.
+texto_pendiente: Arqueóloga: Faltan piezas. Mira donde la tierra está removida, dentro de la muralla.
+texto_fin: Arqueóloga: Cerámica vidriada, de cuando esto era la ciudad de los almohades. La moneda, por las letras, también. | Arqueóloga: Y el azulejo es más nuevo: de alguna casa que hubo aquí arriba cuando la Alcazaba era un barrio. | Arqueóloga: Van al museo, con su ficha y tu nombre de quien las encontró. Las cosas son de todos, pero encontrarlas es de uno.
+
+recompensa: red_fina:1 | perras:30
+apunte: En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa.

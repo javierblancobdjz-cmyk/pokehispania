@@ -37,12 +37,12 @@
 			"x": 6,
 			"y": 3,
 			"tipo": "npc",
-			"sprite": "personas/abuelo",
+			"sprite": "personas/senora_migas",
 			"id": "v6_c10_vecino",
-			"nombre": "el tío Ceferino",
+			"nombre": "la tía Leandra",
 			"texto": [
-				"Tío Ceferino: Yo de aquí no me he movido en ochenta años. ¿Para qué? Todo lo que quiero ver pasa por delante de mi ventana.",
-				"Tú también has pasado. Dos veces."
+				"Tía Leandra: ¿El Ceferino? En su banco de la Plaza de España, mirando al Divino. Lleva ahí desde que se jubiló.",
+				"Yo de esta casa no me he movido en ochenta años. ¿Para qué? Todo lo que quiero ver pasa por delante de mi ventana."
 			]
 		},
 		{

@@ -627,7 +627,14 @@ func _guion(o: Dictionary) -> void:
 		"combate":
 			await _guion_combate(o)
 		_:
-			await P.decir(o.get("texto", ["..."]))
+			# Quien lleva «texto_despues» (y un id) dice «texto» la primera vez y lo otro desde entonces (el tío Ceferino).
+			var idh := str(o.get("id", ""))
+			if o.has("texto_despues") and idh != "" and Partida.bandera("hablado_" + idh):
+				await P.decir(o["texto_despues"])
+			else:
+				await P.decir(o.get("texto", ["..."]))
+				if o.has("texto_despues") and idh != "":
+					Partida.poner_bandera("hablado_" + idh)
 
 func _guion_profesora() -> void:
 	var P = principal

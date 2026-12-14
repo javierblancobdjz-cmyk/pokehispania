@@ -43,3 +43,11 @@ texto: Cañas apoyadas en la pared, de la más corta a la más larga.
 COSA 2,6
 tipo: invisible
 texto: Un barbo disecado sobre una tabla. La placa dice: «Casi».
+
+COSA 8,7
+tipo: recoger
+objeto_mision: instrumento_murga
+sprite: casillas/bombo
+si_bandera: murga_busca
+texto: La caja de la murga, con sus baquetas dentro. El Salmonete la tenía de cubo para el cebo. Huele a río.
+
