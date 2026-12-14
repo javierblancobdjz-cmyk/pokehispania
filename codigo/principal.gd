@@ -253,10 +253,12 @@ func cerrar(n: Node) -> void:
 	mundo.queue_redraw()
 
 ## origen (opcional): de dónde sale el texto, para la chapa «Cambiar frase» (codigo/cambiar_frase.gd).
-func decir(texto: Variant, origen: Dictionary = {}) -> void:
+## extra (opcional): solo aspecto, p. ej. {"hoja": …} para enseñar las páginas como una hoja de filas (ver dialogo.gd).
+func decir(texto: Variant, origen: Dictionary = {}, extra: Dictionary = {}) -> void:
 	var d := Dialogo.new()
 	d.paginas = texto if texto is Array else [texto]
 	d.origen = origen
+	d.extra = extra
 	abrir(d)
 	await d.cerrado
 	cerrar(d)
@@ -372,7 +374,7 @@ func abrir_menu() -> void:
 			for i in opciones.size():
 				if str(opciones[i]).begins_with("Vibración"):
 					opciones[i] = "Vibración: sí" if panel.vibracion_activa() else "Vibración: no"
-		var op: int = await elegir("", opciones, true, sel)
+		var op: int = await elegir("", opciones, true, sel, cabecera_menu())
 		if op >= 0:
 			sel = op
 		var que: String = opciones[op] if op >= 0 and op < opciones.size() else "Cerrar"
@@ -402,7 +404,8 @@ func abrir_menu() -> void:
 		elif que == "Conexión":
 			await menu_conexion()
 		elif que == "Misiones":
-			await decir(Misiones.diario())
+			var diario: Array = Misiones.diario()
+			await decir(diario, {}, {"hoja": hoja_misiones(diario)})
 		elif que == "Mapa":
 			if await ver_region():
 				break  # ha viajado: el menú se cierra
@@ -427,6 +430,60 @@ func abrir_menu() -> void:
 			break
 	mundo.bloqueado = false
 
+## Cabecera del menú (tema común): «Menú» y, a la derecha, el sitio y la hora. Solo aspecto.
+func cabecera_menu() -> Dictionary:
+	var sitio := str(mundo.mapa.get("nombre", "")) if mundo.visible else ""
+	var t := Time.get_datetime_dict_from_system()
+	var hora := "%d:%02d" % [t["hour"], t["minute"]]
+	return {"titulo": "Menú", "dato": (sitio + " · " + hora) if sitio != "" else hora, "iconos": true}
+
+## La mochila como hoja de filas (tema común): las mismas páginas de siempre; cada página marca su fila.
+## La primera página (el resumen) no marca ninguna; las siguientes, la de su objeto o encargo, en el mismo orden.
+func hoja_mochila(paginas: int) -> Dictionary:
+	var filas: Array = []
+	var basicos := [["red", "Redes de esparto", ["4a6f8c", "enlace"]], ["red_fina", "Redes finas", ["3f5f8f", "enlace"]], ["unguento", "Ungüentos", ["b4583a", "cruz"]], ["caldo", "Caldos de la abuela", ["b98a35", "cuenco"]]]
+	for b in basicos:
+		filas.append({"titulo": b[1], "sub": str(Datos.articulo(b[0]).get("descripcion", "")), "cnt": str(Partida.cuantos(b[0])), "icono": [Color(b[2][0]), b[2][1]]})
+	var de_pagina: Array = [-1]
+	for id in Datos.objetos:
+		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
+			de_pagina.append(filas.size())
+			filas.append({"titulo": str(Datos.objetos[id]["nombre"]), "sub": str(Datos.objetos[id].get("descripcion", "")), "icono": [UI.OLIVA, "estrella"]})
+	for e in Misiones.encargos():
+		de_pagina.append(filas.size())
+		filas.append({"titulo": "Encargo", "sub": str(e), "icono": [UI.PIZARRA, "bolsa"]})
+	while de_pagina.size() < paginas:
+		de_pagina.append(-1)
+	return {"titulo": "Mochila", "dato": "%d perras" % Partida.cuantos("perras"), "filas": filas, "fila_de_pagina": de_pagina}
+
+## El diario de misiones como hoja (tema común): una fila por página, la que se lee marcada; las pestañas
+## (Historia, Secundarias, Cumplidas) solo dicen en qué parte del diario se está.
+func hoja_misiones(paginas: Array) -> Dictionary:
+	var filas: Array = []
+	var de_pagina: Array = []
+	var pest_de: Array = []
+	var marcha := 0
+	for p in paginas:
+		var t := str(p)
+		var f := {"titulo": t, "sub": ""}
+		var a := t.find("«")
+		var b := t.find("»")
+		if a >= 0 and b > a:
+			f = {"titulo": t.substr(a + 1, b - a - 1), "sub": t.substr(b + 1).trim_prefix(".").strip_edges(), "cnt": t.substr(0, a).get_slice("(", 1).get_slice(")", 0).replace(" de ", "/")}
+		elif t.find(": ") > 0 and t.find(": ") < 40 and not t.substr(0, t.find(": ")).contains(". "):
+			f = {"titulo": t.substr(0, t.find(": ")), "sub": t.substr(t.find(": ") + 2)}
+		elif t.find(". ") > 0:
+			f = {"titulo": t.substr(0, t.find(". ") + 1), "sub": t.substr(t.find(". ") + 2)}  # primera frase arriba
+		var secundaria := t.begins_with("Secundaria")
+		var cumplida := t.begins_with("Cumplidas") or t.begins_with("Secundarias cumplidas")
+		f["icono"] = [UI.OLIVA if cumplida else (UI.TEJA if secundaria else UI.PIZARRA), "escudo"]
+		if (t.begins_with("En marcha") or t.begins_with("Secundaria en marcha")):
+			marcha += 1
+		pest_de.append(2 if cumplida else (1 if secundaria else 0))
+		de_pagina.append(filas.size())
+		filas.append(f)
+	return {"titulo": "Misiones", "dato": "%d en marcha" % marcha, "filas": filas, "fila_de_pagina": de_pagina, "pestanas": ["Historia", "Secundarias", "Cumplidas"], "pestana_de_pagina": pest_de}
+
 func ver_mochila() -> void:
 	var lineas: Array = ["Mochila: %d perras. %d redes de esparto, %d redes finas, %d ungüentos y %d caldos de la abuela." % [Partida.cuantos("perras"), Partida.cuantos("red"), Partida.cuantos("red_fina"), Partida.cuantos("unguento"), Partida.cuantos("caldo")]]
 	for id in Datos.objetos:
@@ -434,7 +491,7 @@ func ver_mochila() -> void:
 			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], Datos.objetos[id].get("descripcion", "")])
 	for e in Misiones.encargos():
 		lineas.append("Encargo: %s." % e)
-	await decir(lineas)
+	await decir(lineas, {}, {"hoja": hoja_mochila(lineas.size())})
 	# Caldo de la abuela: levanta a una alimaña caída.
 	while Partida.cuantos("caldo") > 0:
 		var caidas: Array = []

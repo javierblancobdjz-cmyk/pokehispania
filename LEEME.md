@@ -154,3 +154,14 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Origen de la frase:** la nota lleva en `contexto` el fichero (`MAPAS/<mapa>.txt`, `MISIONES/<n>_….txt` o `datos/tienda.json`…), la línea, la clave (`texto`, `texto_entre`, `texto_inicio`, `al_entrar`…), la página dentro de esa clave, la frase tal cual se ve y tal cual está en el fichero (con su `{inicial=…}`), y `origen`: `completo`, `parcial` o `desconocido` (frases escritas en el código).
 - **En el Mac:** `python3 herramientas/frases.py buscar "<frase>"` dice fichero, línea, clave y página; `python3 herramientas/frases.py aplicar <fichero> <linea> "<antigua>" "<nueva>"` cambia solo esa frase y falla si no está exacta (después, `mapas.py aplicar` o `misiones.py aplicar` y publicar la beta).
 - Código: `codigo/cambiar_frase.gd`. Prueba: `pruebas/cambiar_frase.gd` (con ventana, `--resolution 540x1170 --tactil=1` o `960x720`; parte de la partida que deja humo.gd).
+
+## Cambios del 14-12: tema común de los paneles (solo beta)
+
+- **Un solo tema** (D-POKEHISPANIA-TEMA-PANELES, maqueta `tema_paneles_2026-12-14`): colores, medidas y piezas de dibujo comunes al final de `codigo/ui.gd` (`caja`, `tarjeta`, `fila`, `pastilla`, `contador`, `hoja`, `velo`, `cabecera`, `seguir`, `pestana_nombre`, `barra_t`, `icono`, `filas`, `pinta_hoja`). `PanelBeta.TEMA` (y con él «Esto está mal» y «Cambiar frase») toma de ahí sus colores de base; el panel táctil también.
+- **Menú:** hoja que sube desde abajo con el mapa oscurecido, «Menú» y sitio · hora, las mismas opciones en el mismo orden con su icono redondo, y «Volver al juego» (en el ordenador, tarjeta a la derecha con la misma cabecera).
+- **Diálogos:** el nombre de quien habla («Dra. Blanco: …») va en una pestaña oliva y el triángulo de seguir es azul. Respuestas en tarjeta, la elegida en miel con «▸».
+- **Mochila y Misiones:** las mismas páginas de siempre, enseñadas como hoja de filas (contadores en pastilla negra; en Misiones, pestañas Historia / Secundarias / Cumplidas); la página que se lee marca su fila.
+- **Equipo, Cuaderno, título, nombre y PIN, espera:** fondo claro, tarjetas de borde fino con sombra plana, fila elegida en amarillo claro.
+- **Letra:** el proyecto no trae Nunito; se usa la del juego (Open Sans de Godot) engordada con `FontVariation` (`UI.letra(peso)`).
+- **Sin cambiar:** la pantalla de combate (y los textos y menús mientras hay un combate abierto) conserva su aspecto; teclas, opciones y textos son los de antes.
+- Prueba: `pruebas/tema.gd` (con ventana y `--cap=<carpeta>`) abre cada panel y saca su captura.

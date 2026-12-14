@@ -1535,16 +1535,12 @@ func _draw() -> void:
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	Revanchas.pintar(self, cam)  # bocadillo de los vencidos que piden la revancha
 	if rot != "" and (rotulo_t > 0.0 or fijo):
+		# Rótulo del sitio con el tema común (ui.gd): tarjeta clara, borde de tinta y sombra plana.
 		var tam := 34
-		var w := UI.ancho_texto(rot, tam) + 104
-		var caja := StyleBoxFlat.new()
-		caja.bg_color = UI.PAPEL
-		caja.border_color = UI.TINTA
-		caja.set_border_width_all(5)
-		caja.set_corner_radius_all(16)
-		draw_style_box(caja, Rect2(16, 16, w, 76))
-		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 30), 4.0)
-		UI.texto(self, Vector2(88, 32), rot, tam)
+		var w := UI.ancho_t(rot, tam, 900) + 104
+		UI.caja(self, Rect2(16, 16, w, 72), UI.TARJETA, 18.0, 5.0, 4.5)
+		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 28), 4.0)
+		UI.texto_t(self, Vector2(88, 28), rot, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 	if _fundido > 0.0:
 		var vista := pantalla * scale
 		draw_rect(Rect2(Vector2.ZERO, vista), Color(0.02, 0.03, 0.05, _fundido))

@@ -18,6 +18,21 @@ const FILAS_REJILLA := 3
 var lista_fuera := false  ## true: las opciones las pinta el panel táctil, no la caja
 var origen := {}          ## de dónde sale el texto (opcional; lo usa la chapa «Cambiar frase», codigo/cambiar_frase.gd)
 
+# Tema común (ui.gd, D-POKEHISPANIA-TEMA-PANELES). La caja y el texto no se mueven de sitio: la chapa
+# «Cambiar frase» (codigo/cambiar_frase.gd) copia estas medidas en sus constantes.
+const CAJA := Rect2(20, 548, 920, 152)
+const TEXTO_POS := Vector2(48, 562)
+const TEXTO_ANCHO := 864.0
+const TEXTO_TAM := 30
+const PESO_TEXTO := 700
+const TRIANGULO := Vector2(906, 684)   ## punta del triángulo azul de «seguir»
+const FILA := 44.0                      ## alto de cada respuesta en la lista (ordenador)
+## extra que cambian el aspecto (no el manejo):
+##   titulo, dato   cabecera de la lista cuando no hay pregunta (el menú: «Menú» y «Sitio · hora»)
+##   iconos         true: cada opción con su icono redondo (UI.icono_de)
+##   hoja           {titulo, dato, filas: [...], fila_de_pagina: [...], pestanas: [...], pestana_de_pagina: [...]}:
+##                  las páginas se enseñan como una hoja de filas (mochila, misiones); la página que toca, marcada
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,18 +70,141 @@ func entrada(a: String) -> void:
 	queue_redraw()
 
 func _rect_lista() -> Rect2:
+	if _viejo():
+		var w := 0.0
+		for o in opciones:
+			w = max(w, UI.ancho_texto(str(o), 28))
+		w += 84
+		var h := opciones.size() * 42.0 + 30
+		return Rect2(940 - w, (548 - h - 8) if not paginas.is_empty() else 20.0, w, h)
+	return _rect_lista_t()
+
+## Lista de respuestas del tema: tarjeta a la derecha, encima de la caja de texto (o arriba si no hay pregunta).
+func _rect_lista_t() -> Rect2:
+	var k := UI.u()
 	var w := 0.0
 	for o in opciones:
-		w = max(w, UI.ancho_texto(str(o), 28))
-	w += 84
-	var h := opciones.size() * 42.0 + 30
-	return Rect2(940 - w, (548 - h - 8) if not paginas.is_empty() else 20.0, w, h)
+		w = maxf(w, UI.ancho_t(str(o), 28))
+	w += 88.0 + (44.0 if extra.get("iconos", false) else 0.0)
+	var cab := 0.0
+	if str(extra.get("titulo", "")) != "":
+		cab = 56.0
+		w = maxf(w, UI.ancho_t(str(extra["titulo"]), 34, 900) + UI.ancho_t(str(extra.get("dato", "")), 20) + 60.0)
+	var h := opciones.size() * FILA + 16.0 * k + cab
+	var y := (CAJA.position.y - h - 14.0 - UI.SOMBRA * k) if not paginas.is_empty() else 20.0
+	return Rect2(940 - w, y, w, h)
+
+## Aspecto de antes: en combate (la pantalla de combate queda fuera del tema) y en la rejilla de la ficha.
+func _viejo() -> bool:
+	var P = get_tree().current_scene if is_inside_tree() else null
+	if P == null or P.get("pila") == null:
+		return false
+	for n in P.pila:
+		if n.has_method("saltar_entrada"):
+			return true  # Combate o CombateRed
+	return false
+
+## Quien habla: «Dra. Blanco» si la página empieza por «Dra. Blanco: …», como en CambiarFrase._quien, pero
+## dejando el punto de «Dra.» y quitando lo que es una frase y no un nombre («Parque del Príncipe. Horario: …»,
+## «Una foto de boda: …»): hasta tres palabras, sin «. », sin ¡ ¿ ( «, y que no empiece por Un/Una/No. "" si no.
+static func quien(t: String) -> String:
+	var dos := t.find(": ")
+	if dos <= 0 or dos > 28:
+		return ""
+	var n := t.substr(0, dos)
+	for malo in ["¡", "¿", "(", "«", ","]:
+		if n.contains(malo):
+			return ""
+	var palabras := n.split(" ")
+	for j in palabras.size() - 1:
+		if palabras[j].ends_with(".") and palabras[j].length() > 4:
+			return ""  # «Parque del Príncipe. Horario»: frase, no nombre (vale «Dra.», «Sr.»)
+	if n.ends_with(".") or palabras.size() > 3 or palabras[0] in ["Un", "Una", "No"]:
+		return ""
+	return n
+
+## Lo que dice la página que se ve, sin el nombre si va en la pestaña.
+func cuerpo() -> String:
+	if paginas.is_empty():
+		return ""
+	var t := str(paginas[i])
+	if _viejo():
+		return t
+	var n := quien(t)
+	return t.substr(n.length() + 2) if n != "" else t
+
+## La letra con que se pinta el texto (la chapa «Cambiar frase» la usa para medir).
+func letra() -> Font:
+	return UI.fuente() if _viejo() else UI.letra(PESO_TEXTO)
+
+## ¿Pinta el panel táctil esta hoja (móvil en vertical)?
+func _hoja_en_panel() -> bool:
+	return UI.movil() and not _viejo()
 
 ## La lista taparía la zona a evitar y cabe en la caja de texto: se pinta ahí dentro, en columnas.
 func _en_rejilla() -> bool:
 	return evita.has_area() and not lista_fuera and opciones.size() <= FILAS_REJILLA * 2 and _rect_lista().intersects(evita)
 
 func _draw() -> void:
+	if _viejo() or _en_rejilla():
+		_draw_viejo()
+		return
+	var hay_texto := not paginas.is_empty()
+	var con_lista := not opciones.is_empty() and _ultima() and not lista_fuera
+	if extra.has("hoja") and not (opciones.size() > 0 and _ultima()):
+		if not _hoja_en_panel():
+			_pinta_hoja()
+		return
+	if con_lista and not hay_texto:
+		UI.velo(self, Rect2(0, -900, 960, 2520))  # un menú sin pregunta: el mapa se oscurece detrás
+	if hay_texto:
+		var k := UI.u()
+		UI.caja(self, CAJA)
+		var t := str(paginas[i])
+		var n := quien(t)
+		UI.parrafo_t(self, TEXTO_POS, cuerpo(), TEXTO_ANCHO, TEXTO_TAM, UI.T_TINTA, PESO_TEXTO)
+		if n != "":
+			UI.pestana_nombre(self, CAJA.position.x + 22.0 * k, CAJA.position.y, n, 28 if UI.movil() else 24)
+		if (not _ultima() or opciones.is_empty()) and not auto:
+			UI.seguir(self, TRIANGULO)
+	if con_lista:
+		_pinta_lista()
+
+## Respuestas en una tarjeta: la elegida en miel con «▸» (maqueta «Diálogo con respuesta»).
+func _pinta_lista() -> void:
+	var k := UI.u()
+	var r := _rect_lista_t()
+	UI.caja(self, r)
+	var y := r.position.y + 8.0 * k
+	var titulo := str(extra.get("titulo", ""))
+	if titulo != "":
+		UI.texto_t(self, Vector2(r.position.x + 24, y + 4), titulo, 34, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+		UI.texto_t(self, Vector2(r.position.x, y + 16), str(extra.get("dato", "")), 20, UI.T_GRIS, r.size.x - 24, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 56.0
+	for o in opciones.size():
+		var fr := Rect2(r.position.x + 8.0 * k, y + o * FILA, r.size.x - 16.0 * k, FILA)
+		if o == sel:
+			UI.fila(self, fr.grow(-1), UI.MIEL)
+			UI.marca(self, Vector2(fr.position.x + 18, fr.get_center().y), 28)
+		var x := fr.position.x + 36
+		if extra.get("iconos", false):
+			var ic := UI.icono_de(str(opciones[o]))
+			if not ic.is_empty():
+				UI.icono(self, Vector2(x + 15, fr.get_center().y), 15, ic[0], ic[1])
+			x += 44
+		UI.texto_t(self, Vector2(x, fr.get_center().y - 28 * 0.68), str(opciones[o]), 28)
+
+## Hoja de filas en el ordenador (en el móvil la pinta el panel táctil): sube desde abajo, centrada.
+func _pinta_hoja() -> void:
+	UI.velo(self, Rect2(0, -900, 960, 2520))
+	var h := UI.alto_hoja(extra["hoja"], 700.0, 30.0)
+	var arriba := maxf(30.0, 720.0 - h)
+	var r := Rect2(130, arriba, 700, 720.0 - arriba)
+	UI.pinta_hoja(self, r, extra["hoja"], i, 30.0)
+	if not auto:
+		UI.seguir(self, Vector2(r.end.x - 40, r.end.y - 14))
+
+func _draw_viejo() -> void:
 	var hay_texto := not paginas.is_empty()
 	if not opciones.is_empty() and _ultima() and _en_rejilla():
 		UI.panel(self, Rect2(20, 548, 920, 152))

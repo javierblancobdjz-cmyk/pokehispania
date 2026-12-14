@@ -12,16 +12,16 @@ const Dialogo = preload("res://codigo/dialogo.gd")
 const PantallaEquipo = preload("res://codigo/pantalla_equipo.gd")
 
 # ---------------------------------------------------------------- tema y medidas
-# Colores de la maqueta v3 (luego pasarán a un tema común en ui.gd). Minimalista, sin degradados.
-const FONDO := Color("efefea")      ## fondo claro del panel
-const HUESO := Color("f8f7ef")      ## cara de los botones claros (cruceta, Hablar, Seguir)
-const TINTA := Color("2a2a2a")      ## bordes, sombra plana y letras
-const MIEL := Color("f2e08a")       ## Menú y opciones de los menús
-const ACEITUNA := Color("8a9a45")
-const PIZARRA := Color("4a6f8c")
-const TEJA := Color("b4583a")
-const AZUL := Color("3f5f8f")       ## flechas de la cruceta
-const GRIS := Color("8b8b84")       ## letras secundarias y huecos
+# Colores del tema común (ui.gd, maqueta v3 y tema de paneles del 14-12). Minimalista, sin degradados.
+const FONDO := UI.FONDO             ## fondo claro del panel
+const HUESO := UI.TARJETA           ## cara de los botones claros (cruceta, Hablar, Seguir)
+const TINTA := UI.T_TINTA           ## bordes, sombra plana y letras
+const MIEL := UI.MIEL               ## Menú y opciones de los menús
+const ACEITUNA := UI.OLIVA
+const PIZARRA := UI.PIZARRA
+const TEJA := UI.TEJA
+const AZUL := UI.AZUL               ## flechas de la cruceta
+const GRIS := UI.T_GRIS             ## letras secundarias y huecos
 const MARCO := GRIS
 
 # Medidas en proporción de la pantalla del móvil en vertical (W = ancho, H = alto).
@@ -78,6 +78,7 @@ var _cruz_c := Vector2.ZERO
 var _cruz_lado := 0.0
 var _u := 1.0              ## unidades por píxel de la maqueta
 var _k := 1.0              ## encogido de los botones en pantallas bajas
+var _alcance_arriba := 0.0 ## una hoja que sube por encima del panel (menú, mochila): hasta dónde se puede tocar (y < 0)
 var vibraciones := 0       ## para pruebas: vibraciones pedidas (con el interruptor encendido)
 var ultima_vibracion := 0  ## y la duración de la última
 
@@ -151,7 +152,8 @@ func _input(ev: InputEvent) -> void:
 
 ## Un dedo se apoya en p (coordenadas del panel). Devuelve si el toque era del panel.
 func dedo_pulsa(idx: int, p: Vector2) -> bool:
-	if not Rect2(Vector2.ZERO, size).has_point(p):
+	var alcance := minf(0.0, _alcance_arriba)
+	if not Rect2(Vector2(0, alcance), size - Vector2(0, alcance)).has_point(p):
 		return false
 	if _dedos.has(idx) or idx == _dedo_cruceta:
 		dedo_suelta(idx, p)  # un toque que no se soltó (no debería pasar): se da por soltado
@@ -390,6 +392,7 @@ func _medir() -> void:
 
 func _draw() -> void:
 	zonas.clear()
+	_alcance_arriba = 0.0
 	_medir()
 	var w := size.x
 	var h := size.y
@@ -400,13 +403,15 @@ func _draw() -> void:
 		_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)
 		_pinta_mundo()
 		return
-	draw_rect(Rect2(0, 0, w, h), UI.TINTA)
-	_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)
+	if _combate():
+		draw_rect(Rect2(0, 0, w, h), UI.TINTA)  # en combate, como siempre (fuera del tema común)
+	_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)  # fuera de combate, tras las esquinas se ve lo de arriba
 	# Los botones de menús y combate, en una franja de alto razonable centrada en el panel.
 	var alto_zona := minf(h - 60.0, ALTO_ZONA_MAX)
 	var zona := Rect2(44, 30 + (h - 60.0 - alto_zona) / 2.0, w - 88, alto_zona)
 	if t == null or t.get("panel_quieto") == true:
 		return  # nada abierto, o una pantalla que para el juego y no quiere botones aquí («Esto está mal»)
+	var combate := _combate()  # la pantalla de combate se queda con su aspecto (fuera del tema común)
 	if t is Dialogo:
 		if t.auto:
 			return  # texto que pasa solo: no hay nada que tocar
@@ -414,9 +419,17 @@ func _draw() -> void:
 			match str(t.extra.get("estilo", "")):
 				"acciones": _pinta_acciones(t, zona)
 				"ataques": _pinta_ataques(t, zona)
-				_: _pinta_opciones(t, zona)
-		else:
+				_:
+					if combate:
+						_pinta_opciones(t, zona)
+					else:
+						_pinta_lista_t(t, zona)
+		elif combate:
 			_boton(zona, HUESO, "Seguir<sigue>", 40, func(): P.pulsar("aceptar"))
+		elif t.extra.has("hoja"):
+			_pinta_hoja_t(t)
+		else:
+			_boton_t(zona, HUESO, "Seguir", 44, func(): P.pulsar("aceptar"), [], false, "seguir")
 	elif t is PantallaEquipo:
 		_pinta_equipo(t, zona)
 	elif t.has_method("saltar_entrada"):
@@ -427,10 +440,186 @@ func _draw() -> void:
 		# Pantallas sin botones propios todavía (título, Cuaderno, nombre): aceptar y volver.
 		var mitad := (zona.size.x - 12) / 2.0
 		var alto := minf(170.0, (zona.size.y - 24) / 3.0)
-		_boton(Rect2(zona.position, Vector2(zona.size.x, alto)), HUESO, "<arriba>", 44, func(): P.pulsar("arriba"))
-		_boton(Rect2(zona.position + Vector2(0, alto + 12), Vector2(zona.size.x, alto)), HUESO, "<abajo>", 44, func(): P.pulsar("abajo"))
-		_volver(Rect2(zona.position + Vector2(0, 2 * alto + 24), Vector2(mitad, alto)), func(): P.pulsar("cancelar"))
-		_boton(Rect2(zona.position + Vector2(mitad + 12, 2 * alto + 24), Vector2(mitad, alto)), ACEITUNA, "Aceptar", 36, func(): P.pulsar("aceptar"))
+		_boton_t(Rect2(zona.position, Vector2(zona.size.x, alto)), HUESO, "", 44, func(): P.pulsar("arriba"), [], false, "arriba")
+		_boton_t(Rect2(zona.position + Vector2(0, alto + 12), Vector2(zona.size.x, alto)), HUESO, "", 44, func(): P.pulsar("abajo"), [], false, "abajo")
+		_volver_t(Rect2(zona.position + Vector2(0, 2 * alto + 24), Vector2(mitad, alto)), func(): P.pulsar("cancelar"))
+		_boton_t(Rect2(zona.position + Vector2(mitad + 12, 2 * alto + 24), Vector2(mitad, alto)), ACEITUNA, "Aceptar", 40, func(): P.pulsar("aceptar"))
+
+## ¿Hay un combate abierto? (su aspecto no entra en el tema común)
+func _combate() -> bool:
+	for n in P.pila:
+		if n.has_method("saltar_entrada"):
+			return true
+	return false
+
+# ---------------------------------------------------------------- tema común (menús, respuestas, hojas)
+
+## Botón del tema: tarjeta con borde de tinta, esquinas de 16 y sombra plana; se hunde al apretarlo.
+## icono: [color, dibujo] a la izquierda; elegido: fondo de fila elegida (o «▸» si es una respuesta en miel);
+## flecha: "volver" (← delante), "seguir" (triángulo azul detrás), "arriba" / "abajo" (solo flecha).
+func _boton_t(r: Rect2, fondo: Color, titulo: String, tam: int, f: Callable, icono: Array = [], elegido: bool = false, flecha: String = "") -> void:
+	var kz := zonas.size()
+	zonas.append({"r": r, "f": f})
+	var u := UI.u()
+	var s := UI.SOMBRA * u
+	var hundido := HUNDIDO_PX * _u if _apretada(kz) else 0.0
+	var cara := Rect2(r.position + Vector2(0, hundido), r.size - Vector2(0, s))
+	var color := UI.ELEGIDA if elegido and fondo == HUESO else fondo
+	if hundido > 0.0:
+		color = color.darkened(OSCURO_PULSADO)
+	UI.caja(self, cara, color, -2.0, s - hundido)
+	var tinta := UI.BLANCO if color.get_luminance() < 0.62 else TINTA
+	var cy := cara.get_center().y
+	var x := cara.position.x + 18 * u
+	var ancho := cara.size.x - 36 * u
+	if icono.size() == 2:
+		var rad := minf(17 * u, cara.size.y * 0.3)
+		UI.icono(self, Vector2(x + rad, cy), rad, icono[0], icono[1])
+		x += rad * 2.0 + 12 * u
+		ancho = cara.end.x - 14 * u - x
+	if flecha == "arriba" or flecha == "abajo":
+		var q := tam * 0.5
+		var v := -1.0 if flecha == "arriba" else 1.0
+		var c := cara.get_center()
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, v * q), c + Vector2(q * 1.2, -v * q * 0.8), c + Vector2(-q * 1.2, -v * q * 0.8)]), UI.AZUL)
+		return
+	var marca_sel := elegido and fondo == MIEL
+	if marca_sel:
+		# Respuesta elegida: «▸» pegado a la izquierda y el rótulo centrado en lo que queda.
+		UI.marca(self, Vector2(x + tam * 0.3, cy), tam * 1.2, tinta)
+		x += tam * 0.9
+		ancho -= tam * 1.8
+		marca_sel = false
+	var w_extra := tam * 1.3 if flecha != "" else 0.0
+	# Un rótulo largo («Cuaderno de campo») va en dos líneas con la letra de los demás, si cabe en alto.
+	if flecha == "" and not marca_sel and UI.ancho_t(titulo, tam, 900) > ancho and titulo.contains(" ") and cara.size.y > tam * 2.5:
+		var corte := _corte(titulo)
+		var l1 := titulo.substr(0, corte)
+		var l2 := titulo.substr(corte + 1)
+		var t2 := UI.cabe_t(l1 if UI.ancho_t(l1, tam, 900) > UI.ancho_t(l2, tam, 900) else l2, tam, ancho, 18, 900)
+		if t2 >= tam * 0.8:
+			var al := HORIZONTAL_ALIGNMENT_LEFT if icono.size() == 2 else HORIZONTAL_ALIGNMENT_CENTER
+			UI.texto_t(self, Vector2(x, cy - t2 * 1.35), l1, t2, tinta, ancho, al, 900)
+			UI.texto_t(self, Vector2(x, cy - t2 * 0.1), l2, t2, tinta, ancho, al, 900)
+			return
+	tam = UI.cabe_t(titulo, tam, ancho - w_extra, 18, 900)
+	var wt := UI.ancho_t(titulo, tam, 900)
+	var x0 := x if icono.size() == 2 else x + (ancho - wt - w_extra) / 2.0
+	if flecha == "volver":
+		var g := maxf(3.0, 3.0 * u * 0.9)
+		var a := Vector2(x0, cy)
+		var b := Vector2(x0 + tam * 0.9, cy)
+		draw_line(a, b, tinta, g, true)
+		draw_polyline(PackedVector2Array([a + Vector2(tam * 0.38, -tam * 0.38), a, a + Vector2(tam * 0.38, tam * 0.38)]), tinta, g, true)
+		x0 += w_extra
+	UI.texto_t(self, Vector2(x0, cy - tam * 0.7), titulo, tam, tinta, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	if flecha == "seguir":
+		UI.seguir(self, Vector2(x0 + wt + tam * 0.75, cy + tam * 0.3), tam * 0.8)
+
+func _volver_t(r: Rect2, f: Callable, rotulo: String = "Volver", fondo: Color = HUESO) -> void:
+	_boton_t(r, fondo, rotulo, 40, f, [], false, "volver")
+
+## Hoja que sube por encima del panel hasta «arriba» (coordenadas del panel, < 0 si pasa del mapa):
+## el mapa se oscurece detrás y lo que queda de hoja se puede tocar.
+func _hoja_desde(arriba: float) -> Rect2:
+	var alto_mapa := position.y
+	arriba = clampf(arriba, -alto_mapa + 60.0, 0.0)
+	_alcance_arriba = arriba
+	UI.velo(self, Rect2(0, -alto_mapa, size.x, alto_mapa + arriba + RADIO_PANEL_PX * _u))
+	return UI.hoja(self, Rect2(0, arriba, size.x, size.y - arriba + 2.0))
+
+## Menús y respuestas del tema. Sin pregunta (el menú): hoja que sube con su cabecera, opciones de dos en
+## dos con su icono y «Volver» abajo. Con pregunta (que se lee en la caja de texto del mapa): las respuestas
+## en tarjetas dentro del panel, la elegida en miel con «▸». Los botones van en el orden de las opciones y
+## «Volver» el último (las pruebas tocan por posición).
+func _pinta_lista_t(d, zona: Rect2) -> void:
+	var u := UI.u()
+	var n: int = d.opciones.size()
+	if d.cancelable and n > 1 and str(d.opciones[n - 1]) in ["Cerrar", "Atrás", "Dejarlo así"]:
+		n -= 1  # «Cerrar» o «Atrás» al final sobran: ya está «Volver»
+	var hueco := 12.0 * u
+	var m := 18.0 * u
+	var sombra := UI.SOMBRA * u
+	var alto_volver := 50.0 * u + sombra if d.cancelable else 0.0
+	if d.paginas.is_empty():
+		# Hoja que sube (maqueta «Menú»).
+		var cols := 1 if n <= 3 else 2
+		var filas := int(ceil(float(n) / cols))
+		var titulo := str(d.extra.get("titulo", ""))
+		var cab := (22.0 * u * 1.35 + 12.0 * u) if titulo != "" else 0.0
+		var fijo := 27.0 * u + cab + (hueco + alto_volver if d.cancelable else 0.0) + m
+		var maximo := get_viewport_rect().size.y * 0.64
+		var alto_fila := clampf((maximo - fijo - hueco * (filas - 1)) / filas, 84.0, 58.0 * u + sombra)
+		var necesita := fijo + filas * alto_fila + hueco * (filas - 1)
+		var dentro := _hoja_desde(minf(0.0, size.y - necesita))
+		if titulo != "":
+			UI.cabecera(self, dentro, titulo, str(d.extra.get("dato", "")))
+		var y0 := dentro.position.y + cab
+		var ancho := (dentro.size.x - hueco * (cols - 1)) / cols
+		var iconos: bool = d.extra.get("iconos", false)
+		var tam_h := _tam_comun(d, n, ancho - (36.0 * u + (46.0 * u if iconos else 0.0)), int(round(14.5 * u)))
+		for k in n:
+			var r := Rect2(dentro.position.x + (k % cols) * (ancho + hueco), y0 + (k / cols) * (alto_fila + hueco), ancho, alto_fila)
+			if cols == 2 and k == n - 1 and n % 2 == 1:
+				r.size.x = dentro.size.x
+			_boton_t(r, HUESO, str(d.opciones[k]), tam_h, _elige.bind(d, k), UI.icono_de(str(d.opciones[k])) if iconos else [], k == d.sel)
+		if d.cancelable:
+			var rv := Rect2(dentro.position.x, y0 + filas * (alto_fila + hueco), dentro.size.x, alto_volver)
+			_volver_t(rv, func(): d.cerrado.emit(-1), "Volver al juego" if titulo == "Menú" else "Volver", MIEL if titulo == "Menú" else HUESO)
+		return
+	# Con pregunta: respuestas en tarjetas dentro del panel, que aquí usan todo su alto (con márgenes de hoja).
+	zona = Rect2(m, 24.0 * u, size.x - 2.0 * m, size.y - 24.0 * u - m)
+	var cols2 := 1 if n <= 5 else (2 if n <= 10 else 3)
+	var filas2 := int(ceil(float(n) / cols2))
+	var hueco_y := zona.size.y - (alto_volver + hueco if d.cancelable else 0.0)
+	var alto2 := minf((hueco_y - hueco * (filas2 - 1)) / filas2, 58.0 * u + sombra)
+	var ancho2 := (zona.size.x - hueco * (cols2 - 1)) / cols2
+	var tam2 := _tam_comun(d, n, ancho2 - 36.0 * u - 16.0 * u * 1.8, int(round(16 * u)))
+	for k in n:
+		var r := Rect2(zona.position.x + (k % cols2) * (ancho2 + hueco), zona.position.y + (k / cols2) * (alto2 + hueco), ancho2, alto2)
+		_boton_t(r, MIEL if k == d.sel else HUESO, str(d.opciones[k]), tam2, _elige.bind(d, k), [], k == d.sel)
+	if d.cancelable:
+		_volver_t(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): d.cerrado.emit(-1))
+
+## Una sola letra para todos los botones de una lista: la mayor con la que cabe cada rótulo en una línea o,
+## si tiene espacios, partido en dos (ver _boton_t, que lo parte si el botón es bastante alto). Nunca menos de 24.
+func _tam_comun(d, n: int, ancho: float, tam: int) -> int:
+	var t := tam
+	for k in n:
+		var o := str(d.opciones[k])
+		var una := UI.cabe_t(o, tam, ancho, 24, 900)
+		var dos := 0
+		var corte := _corte(o)
+		if corte > 0:
+			var l1 := o.substr(0, corte)
+			var l2 := o.substr(corte + 1)
+			dos = UI.cabe_t(l1 if l1.length() > l2.length() else l2, tam, ancho, 24, 900)
+		t = mini(t, maxi(una, dos))
+	return t
+
+## Espacio más cercano a la mitad de un rótulo (-1 si no tiene).
+static func _corte(o: String) -> int:
+	var corte := -1
+	for j in o.length():
+		if o[j] == " " and (corte < 0 or absi(j - o.length() / 2) < absi(corte - o.length() / 2)):
+			corte = j
+	return corte
+
+## Texto por páginas enseñado como hoja de filas (mochila, misiones): la hoja sube, la página que se lee
+## marca su fila y abajo va «Seguir» (o «Volver» en la última página).
+func _pinta_hoja_t(d) -> void:
+	var u := UI.u()
+	var alto_boton := 50.0 * u + UI.SOMBRA * u
+	var pie := alto_boton + 12.0 * u
+	var necesita := UI.alto_hoja(d.extra["hoja"], size.x, pie)
+	var arriba := minf(0.0, size.y - maxf(necesita, get_viewport_rect().size.y * 0.5))
+	arriba = clampf(arriba, -position.y + 60.0, 0.0)
+	_alcance_arriba = arriba
+	UI.velo(self, Rect2(0, -position.y, size.x, position.y + arriba + RADIO_PANEL_PX * _u))
+	UI.pinta_hoja(self, Rect2(0, arriba, size.x, size.y - arriba + 2.0), d.extra["hoja"], d.i, pie)
+	var m := 18.0 * u
+	var ultima: bool = d._ultima()
+	_boton_t(Rect2(m, size.y - m - alto_boton, size.x - 2 * m, alto_boton), MIEL if ultima else HUESO, "Volver" if ultima else "Seguir", 40, func(): P.pulsar("aceptar"), [], false, "volver" if ultima else "seguir")
 
 func _elige(d, k: int) -> void:
 	d.sel = k
@@ -490,52 +679,51 @@ func _pinta_opciones(d, zona: Rect2) -> void:
 	if d.cancelable:
 		_volver(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): d.cerrado.emit(-1))
 
-## Equipo: seis fichas de dos en dos con su barra de vida.
+## Equipo: seis fichas de dos en dos con su barra de vida (tema común: tarjetas claras, la elegida en
+## amarillo claro, la que no puede más en teja suave; huecos vacíos con borde gris).
 func _pinta_equipo(p, zona: Rect2) -> void:
+	var u := UI.u()
 	var equipo: Array = Partida.datos["equipo"]
-	var alto_volver := clampf(zona.size.y * 0.16, 72.0, 104.0)
+	var alto_volver := clampf(zona.size.y * 0.16, 72.0, 50.0 * u + UI.SOMBRA * u)
 	var alto := minf((zona.size.y - alto_volver - 36.0) / 3.0, 190.0)
 	var ancho := (zona.size.x - 12) / 2.0
 	for k in 6:
 		var r := Rect2(zona.position.x + (k % 2) * (ancho + 12), zona.position.y + (k / 2) * (alto + 12), ancho, alto)
 		if k >= equipo.size():
-			_hueco(r)
+			_hueco(Rect2(r.position, r.size - Vector2(0, UI.SOMBRA * u)))
 			continue
 		var ind: Dictionary = equipo[k]
 		var caida: bool = int(ind["vida"]) <= 0
 		var zk := zonas.size()
 		zonas.append({"r": r, "f": func(): p.sel = k; p.cerrado.emit(k)})
-		var fondo: Color = TEJA.lightened(0.35) if caida else ACEITUNA.lightened(0.45)
-		r = _relieve(r, fondo, RADIO_BOTON_PX * _u, _apretada(zk))
-		if k == p.sel:
-			_caja(r.grow(-11), Color(0, 0, 0, 0), 10, 3, TINTA)
+		var s := UI.SOMBRA * u
+		var hundido := HUNDIDO_PX * _u if _apretada(zk) else 0.0
+		r = Rect2(r.position + Vector2(0, hundido), r.size - Vector2(0, s))
+		var fondo: Color = Color("f3dcd2") if caida else (UI.ELEGIDA if k == p.sel else HUESO)
+		UI.caja(self, r, fondo.darkened(OSCURO_PULSADO) if hundido > 0.0 else fondo, -2.0, s - hundido)
 		var alto_c := r.size.y
 		var esc := clampf((alto_c - 16) / 32.0, 1.5, 3.0)
 		UI.alimana(self, Arte.alimana(ind["especie"]), r.position + Vector2(12, (alto_c - 32 * esc) / 2.0), esc)
 		var x := r.position.x + 30 + 32 * esc
-		var libre := r.end.x - x - 14
+		var libre := r.end.x - x - 16
 		var vida_txt: String = "Sin fuerzas" if caida else "%d / %d" % [ind["vida"], Alimana.vida_max(ind)]
+		var nivel := "Nv %d" % ind["nivel"]
 		if alto_c < 120.0:
 			# Ficha baja: nombre y nivel arriba, barra y vida debajo, sin que nada se salga.
-			var nivel := "Nv %d" % ind["nivel"]
-			var hueco_nombre := libre - UI.ancho_texto(nivel, 20) - 10.0
-			var tam := 26
-			while tam > 16 and UI.ancho_texto(Alimana.nombre(ind), tam) > hueco_nombre:
-				tam -= 2
-			UI.texto(self, Vector2(x, r.position.y + 8), Alimana.nombre(ind), tam, TINTA)
-			UI.texto(self, Vector2(x, r.position.y + 12), nivel, 20, TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
-			var ancho_vida := UI.ancho_texto(vida_txt, 18) + 10.0
-			UI.barra(self, Rect2(x, r.end.y - 30, libre - ancho_vida, 16), float(ind["vida"]) / Alimana.vida_max(ind))
-			UI.texto(self, Vector2(x, r.end.y - 34), vida_txt, 18, TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+			var hueco_nombre := libre - UI.ancho_t(nivel, 20) - 10.0
+			var tam := UI.cabe_t(Alimana.nombre(ind), 26, hueco_nombre, 16, 900)
+			UI.texto_t(self, Vector2(x, r.position.y + 8), Alimana.nombre(ind), tam, TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			UI.texto_t(self, Vector2(x, r.position.y + 12), nivel, 20, UI.T_GRIS, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+			var ancho_vida := UI.ancho_t(vida_txt, 18) + 10.0
+			UI.barra_t(self, Rect2(x, r.end.y - 30, libre - ancho_vida, 16), float(ind["vida"]) / Alimana.vida_max(ind))
+			UI.texto_t(self, Vector2(x, r.end.y - 34), vida_txt, 18, TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
 		else:
-			var tam := 28
-			while tam > 18 and UI.ancho_texto(Alimana.nombre(ind), tam) > libre:
-				tam -= 2
-			UI.texto(self, Vector2(x, r.position.y + 12), Alimana.nombre(ind), tam, TINTA)
-			UI.barra(self, Rect2(x, r.position.y + alto_c * 0.46, libre, 20), float(ind["vida"]) / Alimana.vida_max(ind))
-			UI.texto(self, Vector2(x, r.position.y + alto_c * 0.46 + 26), "Nv %d" % ind["nivel"], 22, TINTA)
-			UI.texto(self, Vector2(x, r.position.y + alto_c * 0.46 + 26), vida_txt, 22, TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
-	_volver(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): p.cerrado.emit(-1))
+			var tam := UI.cabe_t(Alimana.nombre(ind), 30, libre - UI.ancho_t(nivel, 22) - 12.0, 18, 900)
+			UI.texto_t(self, Vector2(x, r.position.y + 12), Alimana.nombre(ind), tam, TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			UI.texto_t(self, Vector2(x, r.position.y + 16), nivel, 22, UI.T_GRIS, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+			UI.barra_t(self, Rect2(x, r.position.y + alto_c * 0.48, libre, 22), float(ind["vida"]) / Alimana.vida_max(ind))
+			UI.texto_t(self, Vector2(x, r.position.y + alto_c * 0.48 + 28), vida_txt, 22, TINTA, libre, HORIZONTAL_ALIGNMENT_RIGHT)
+	_volver_t(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): p.cerrado.emit(-1))
 
 # ---------------------------------------------------------------- caminando (maqueta v3)
 
@@ -673,4 +861,4 @@ func _circulo_pulgar(c: Vector2, radio: float, color: Color = TEJA) -> void:
 			draw_arc(c, radio, a0, a0 + TAU / n, 4, Color(color, 0.75), 1.6 * _u, true)
 
 func _hueco(r: Rect2) -> void:
-	_caja(r, FONDO.darkened(0.08), 14, 3, MARCO)
+	UI.caja(self, r, FONDO.darkened(0.04), -2.0, 0.0, UI.BORDE * UI.u() * 0.7, Color("d9d9d2"))

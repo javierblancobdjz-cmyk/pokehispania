@@ -50,22 +50,25 @@ func _draw() -> void:
 		draw_rect(Rect2(p.x - 10, p.y, 20, 60), Color("5e3d20"))
 		_elipse(p + Vector2(0, -20), Vector2(70, 50), Color("1f4a2c"))
 		_elipse(p + Vector2(-14, -30), Vector2(40, 26), Color("2f6b3a"))
-	UI.panel(self, Rect2(130, 90, 700, 190))
-	UI.texto(self, Vector2(130, 112), str(Datos.cfg("titulo", "Pokehispania")).to_upper(), 84, UI.TINTA, 700, HORIZONTAL_ALIGNMENT_CENTER)
-	UI.texto(self, Vector2(130, 214), str(Datos.cfg("subtitulo", "")), 34, UI.VERDE_OSC, 700, HORIZONTAL_ALIGNMENT_CENTER)
-	var h := opciones.size() * 50.0 + 30
+	# Tema común (ui.gd): tarjeta del título y tarjeta de opciones, la elegida en miel con «▸».
+	UI.caja_p(self, Rect2(130, 90, 700, 190))
+	UI.texto_t(self, Vector2(130, 108), str(Datos.cfg("titulo", "Pokehispania")).to_upper(), 84, UI.T_TINTA, 700, HORIZONTAL_ALIGNMENT_CENTER, 900)
+	UI.texto_t(self, Vector2(130, 214), str(Datos.cfg("subtitulo", "")), 32, UI.OLIVA.darkened(0.3), 700, HORIZONTAL_ALIGNMENT_CENTER)
+	var h := opciones.size() * 50.0 + 24
 	var w := 320.0
 	for o in opciones:
-		w = max(w, UI.ancho_texto(o[0], 32) + 100)
+		w = max(w, UI.ancho_t(o[0], 32) + 100)
 	var x := (960 - w) / 2.0
-	UI.panel(self, Rect2(x, 350, w, h))
+	UI.caja_p(self, Rect2(x, 350, w, h))
 	for k in opciones.size():
+		var fr := Rect2(x + 10, 350 + 12 + k * 50, w - 20, 50)
 		if k == sel:
-			UI.cursor(self, Vector2(x + 26, 350 + 22 + k * 50))
-		UI.texto(self, Vector2(x + 60, 350 + 14 + k * 50), opciones[k][0], 32)
+			UI.fila(self, fr, UI.MIEL, 14.0)
+			UI.marca(self, Vector2(x + 34, fr.get_center().y), 32)
+		UI.texto_t(self, Vector2(x + 60, fr.get_center().y - 32 * 0.7), opciones[k][0], 32)
 	# Versión, para saber si el aparato enseña la última
 	var fv := FileAccess.open("res://datos/version.txt", FileAccess.READ)
 	if fv != null:
-		UI.texto(self, Vector2(0, 640), ("versión beta " if Nube.en_beta() else "versión ") + fv.get_as_text().strip_edges(), 20, UI.VERDE_OSC, 960, HORIZONTAL_ALIGNMENT_CENTER)
+		UI.texto_t(self, Vector2(0, 640), ("versión beta " if Nube.en_beta() else "versión ") + fv.get_as_text().strip_edges(), 20, UI.OLIVA.darkened(0.4), 960, HORIZONTAL_ALIGNMENT_CENTER)
 	var ayuda := ("Toca los botones de abajo" if principal.panel.visible else "Cruceta: moverse  ·  A: aceptar  ·  B: atrás  ·  M: menú") if principal != null and principal.tactil != null else "Flechas: moverse  ·  Z o Intro: aceptar  ·  X o Esc: atrás  ·  M: menú"
-	UI.texto(self, Vector2(0, 674), ayuda, 22, UI.TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)
+	UI.texto_t(self, Vector2(0, 674), ayuda, 22, UI.T_TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)

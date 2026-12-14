@@ -440,7 +440,8 @@ static func abrir(d) -> void:
 # 3. LA CHAPA (pastilla ocre abajo a la derecha del bocadillo; también atiende la tecla)
 # =====================================================================================================
 
-## La caja del bocadillo y su triángulo de «seguir», tal como los pinta codigo/dialogo.gd.
+## La caja del bocadillo y su triángulo de «seguir», tal como los pinta codigo/dialogo.gd (Dialogo.CAJA,
+## TEXTO_POS, TEXTO_ANCHO, TEXTO_TAM y TRIANGULO: si se mueven allí, se mueven aquí).
 const CAJA := Rect2(20, 548, 920, 152)
 const TEXTO_POS := Vector2(48, 562)
 const TEXTO_ANCHO := 864.0
@@ -507,11 +508,14 @@ class Chapa extends Control:
 		return r
 
 	func _texto_toca(r: Rect2) -> bool:
+		# Mide lo que pinta el bocadillo: con el tema común, el texto sin el nombre (que va en su pestaña)
+		# y con la letra del tema (Dialogo.cuerpo() y Dialogo.letra()).
+		var letra: Font = d.letra() if d.has_method("letra") else UI.fuente()
 		var p := TextParagraph.new()
-		p.add_string(str(d.paginas[d.i]), UI.fuente(), CF.TEXTO_TAM)
+		p.add_string(d.cuerpo() if d.has_method("cuerpo") else str(d.paginas[d.i]), letra, CF.TEXTO_TAM)
 		p.width = CF.TEXTO_ANCHO
 		p.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND
-		var y := CF.TEXTO_POS.y + CF.TEXTO_TAM - UI.fuente().get_ascent(CF.TEXTO_TAM)
+		var y := CF.TEXTO_POS.y + CF.TEXTO_TAM - letra.get_ascent(CF.TEXTO_TAM)
 		for i in p.get_line_count():
 			var lt := p.get_line_size(i)
 			var fila := Rect2(CF.TEXTO_POS.x, y, lt.x, lt.y)

@@ -164,18 +164,20 @@ const MENSAJES := {
 
 # -----------------------------------------------------------------------------------------------------
 # TEMA (el aspecto). Es el de los controles v3 (maqueta/tema_paneles_2026-12-14.css): claro, borde fino
+# (los colores de base salen ya del tema común de codigo/ui.gd; aquí quedan los usos propios del panel)
 # de esquinas redondeadas y sombra dura abajo. TODOS los colores y medidas de aspecto de este fichero
 # salen de este bloque: cuando el juego tenga un tema común, se cambia este bloque por el común y no hay
 # que buscar colores sueltos. Las medidas van en puntos de la maqueta (un móvil de 540 de ancho) y al
 # pintar se multiplican por «k» (ver plan()).
 # -----------------------------------------------------------------------------------------------------
 const TEMA := {
-	# colores de base
-	"tinta": Color("2a2a2a"), "papel": Color("efefea"), "carta": Color("f8f7ef"), "blanco": Color("ffffff"),
-	"amarillo": Color("f2e08a"), "oliva": Color("8a9a45"), "pizarra": Color("4a6f8c"), "teja": Color("d98a62"),
-	"gris": Color("8b8b86"),
+	# colores de base: los del tema común de ui.gd (un solo sitio para todo el juego). «teja» aquí es la clara
+	# de los botones del panel (su CSS, maqueta/tema_paneles_2026-12-14.css); la del tema común es UI.TEJA.
+	"tinta": UI.T_TINTA, "papel": UI.FONDO, "carta": UI.TARJETA, "blanco": UI.BLANCO,
+	"amarillo": UI.MIEL, "oliva": UI.OLIVA, "pizarra": UI.PIZARRA, "teja": UI.TEJA_SUAVE,
+	"gris": UI.T_GRIS,
 	# dónde se usa cada uno
-	"fondo": Color("dfedd0"), "fondo_raya": Color("d7e8c6"),       # detrás de las cajas
+	"fondo": Color("e4e4dd"), "fondo_raya": Color("e4e4dd"),       # detrás de las cajas (tema común: liso, sin rayas)
 	"pie": Color("efefea"),                                        # franja del botón grande (el claro del panel de botones v3)
 	"boton_principal": Color("f2e08a"), "boton_apagado": Color("d9d9d2"), "texto_apagado": Color("a6a69f"),
 	"boton_vale": Color("8a9a45"), "boton_corregir": Color("d98a62"), "boton_neutro": Color("f8f7ef"),

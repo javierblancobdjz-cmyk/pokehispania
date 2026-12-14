@@ -16,8 +16,9 @@ func entrada(a: String) -> void:
 	if a == "cancelar" and cancelable:
 		cerrado.emit(false)
 
+## Tema común: la caja de los diálogos (codigo/dialogo.gd), en el mismo sitio.
 func _draw() -> void:
-	UI.panel(self, Rect2(20, 548, 920, 152))
-	UI.parrafo(self, Vector2(48, 562), texto, 864, 28)
+	UI.caja(self, Rect2(20, 548, 920, 152))
+	UI.parrafo_t(self, Vector2(48, 562), texto, 864, 28)
 	if cancelable:
-		UI.texto(self, Vector2(48, 660), Partida.ayuda("", "cancelar"), 20, UI.GRIS)
+		UI.texto_t(self, Vector2(48, 660), Partida.ayuda("", "cancelar"), 20, UI.T_GRIS)
