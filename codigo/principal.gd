@@ -687,6 +687,7 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	c.reserva = (extra.get("reserva", []) as Array).duplicate()
 	c.frases_entre = (extra.get("frases", []) as Array).duplicate()
 	c.captura_fija = bool(extra.get("captura", false))
+	c.retador = (extra.get("retador", {}) as Dictionary).duplicate()
 	abrir(c)
 	var res: String = await c.terminado
 	cerrar(c)

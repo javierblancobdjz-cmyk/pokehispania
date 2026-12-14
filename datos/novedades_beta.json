@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.5": [
+		{"que": "Música propia de cada comarca", "donde": "13 músicas nuevas: Badajoz, Olivenza, Mérida, Vegas, Cáceres, Llanos, Alcántara, Plasencia, Jerte…", "mirar": "Que cambie al pasar de comarca y que ninguna canse. Combates, sierra y casas siguen como estaban.", "mapa": "badajoz 21,42"},
+		{"que": "Quién te reta y cuántas lleva", "donde": "Al empezar un combate contra un entrenador: su dibujo, el tuyo y «¡Fulano te reta! Lleva 3 alimañas»", "mirar": "Que no estorbe y se pase con un toque. Contra salvajes no sale. Te llevo a las Vegas, que hay dos.", "mapa": "vegas 19,6"},
+		{"que": "Bolitas: cuántas le quedan", "donde": "En combate: bajo la ficha del rival y sobre la tuya, una bolita por alimaña; gris si ha caído.", "mirar": "Tamaño y sitio en tu móvil. En salvajes solo salen las tuyas. En red, sin probar con dos móviles.", "mapa": "vegas 19,6"}
+	],
 	"0.6.4": [
 		{"que": "Tu plano nuevo de Badajoz", "donde": "Sal de tu casa. Solo esta orilla: paseo del río, casco, ronda, Santa Marina y huertas.", "mirar": "Que se parezca a tu plano y que el casco siga igual que antes, solo que corrido de sitio.", "mapa": "badajoz 21,42"},
 		{"que": "Puente y Puerta de Palmas", "donde": "El puente va ahora de norte a sur, con tajamares y faroles. Remigio sigue junto a la puerta.", "mirar": "Tamaño de puente y puerta. Palmas, Universidad y Real están cortados: dime a dónde llevan.", "mapa": "badajoz 12,25"},

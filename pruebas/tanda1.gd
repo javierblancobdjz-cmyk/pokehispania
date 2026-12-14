@@ -141,7 +141,7 @@ func _sonido() -> void:
 	var mal: Array = []
 	var datos_m: Array = []
 	var t0 := Time.get_ticks_msec()
-	for m in Sonido.MUSICAS:
+	for m in Sonido.nombres_musicas():
 		var voces: Array = Sonido.partituras.get("musicas", {}).get(m, {}).get("voces", [])
 		var negras: Array = []
 		for v in voces:
@@ -163,8 +163,8 @@ func _sonido() -> void:
 			mal.append(m)
 		datos_m.append("%s %.1f s" % [m, float(n) / Sonido.FREC])
 	var ms := Time.get_ticks_msec() - t0
-	ok(mal.is_empty(), "las cinco músicas (ciudad, campo, sierra, combate salvaje, combate de entrenador) se montan con tres voces igual de largas y en bucle: %s %s" % [", ".join(datos_m), str(mal)])
-	ok(ms < 3000, "montar las cinco músicas cuesta %d ms en total" % ms)
+	ok(mal.is_empty() and datos_m.size() == 18, "las 18 músicas (ciudad, campo, sierra, los dos combates y las 13 de comarca) se montan con tres voces igual de largas y en bucle: %s %s" % [", ".join(datos_m), str(mal)])
+	ok(ms < 10000, "montar las 18 músicas cuesta %d ms en total (en el juego se monta cada una al entrar en su zona)" % ms)
 	# cada mapa tiene su música
 	var d := DirAccess.open("res://datos/mapas")
 	var sin_zona: Array = []
@@ -172,9 +172,9 @@ func _sonido() -> void:
 	for f in d.get_files():
 		if f.ends_with(".json"):
 			cuantos += 1
-			if not Sonido.zona_de(f.get_basename()) in ["ciudad", "campo", "sierra"]:
+			if not Sonido.partituras.get("musicas", {}).has(Sonido.zona_de(f.get_basename())) or Sonido.zona_de(f.get_basename()).begins_with("combate"):
 				sin_zona.append(f)
-	ok(sin_zona.is_empty() and Sonido.zona_de("badajoz") == "ciudad" and Sonido.zona_de("vegas") == "campo" and Sonido.zona_de("cueva_san_pedro") == "sierra" and Sonido.zona_de("sierra_san_pedro") == "sierra", "los %d mapas tienen música de ciudad, campo o sierra (Badajoz ciudad, Vegas campo, sierra y cueva sierra)" % cuantos)
+	ok(sin_zona.is_empty() and Sonido.zona_de("badajoz") == "badajoz" and Sonido.zona_de("vegas") == "vegas" and Sonido.zona_de("cueva_san_pedro") == "sierra" and Sonido.zona_de("sierra_san_pedro") == "sierra_san_pedro" and Sonido.zona_de("casa") == "ciudad" and Sonido.zona_de("alimana_inglesa_2") == "ciudad" and Sonido.zona_de("siberia") == "campo", "los %d mapas tienen su música (Badajoz y las Vegas, la suya; casas y tiendas, ciudad; la Siberia, campo; la cueva, sierra)" % cuantos)
 	# un grito por alimaña, todos distintos
 	var recetas := {}
 	var sin_grito: Array = []
@@ -187,13 +187,13 @@ func _sonido() -> void:
 	# el director: la música sigue al mapa
 	M.cargar_mapa("vegas", int(Partida.datos["x"]), int(Partida.datos["y"]), "abajo")
 	await cuadros(3)
-	ok(Sonido.pedida == "campo" and Sonido.sonando == "campo", "en las Vegas toca la música de campo (%s)" % Sonido.pedida)
+	ok(Sonido.pedida == "vegas" and Sonido.sonando == "vegas", "en las Vegas toca la música de las Vegas (%s)" % Sonido.pedida)
 	Sonido.musica("sierra")
 	await cuadros(2)
 	var fijada: String = Sonido.pedida
 	Sonido.musica("")
 	await cuadros(2)
-	ok(fijada == "sierra" and Sonido.pedida == "campo", "Sonido.musica(\"sierra\") la fija y Sonido.musica(\"\") devuelve el mando al mapa")
+	ok(fijada == "sierra" and Sonido.pedida == "vegas", "Sonido.musica(\"sierra\") la fija y Sonido.musica(\"\") devuelve el mando al mapa")
 	# sin ventana
 	if DisplayServer.get_name() == "headless":
 		ok(Sonido.sin_aparato and Sonido.get_child_count() == 0, "sin ventana no se crea ningún reproductor")
@@ -215,7 +215,7 @@ func _sonido() -> void:
 	ev.pressed = true
 	Input.parse_input_event(ev)
 	await cuadros(3)
-	ok(antes_toque and Sonido.puede_sonar() and Sonido.sonando == "campo", "como en el navegador: nada suena hasta la primera tecla o toque, y después sí")
+	ok(antes_toque and Sonido.puede_sonar() and Sonido.sonando == "vegas", "como en el navegador: nada suena hasta la primera tecla o toque, y después sí")
 	Sonido.exige_toque = false
 	# la opción del menú
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://pruebas/_tmp"))  # la carpeta de temporales puede no existir
@@ -236,7 +236,7 @@ func _sonido() -> void:
 	ok(not Sonido.activo, "al volver a abrir el juego se lee del aparato: sigue en «no»")
 	await elige("Sonido: no")
 	await cuadros(3)
-	ok(Sonido.activo and Sonido.sonando == "campo", "se vuelve a poner en «sí» y vuelve la música")
+	ok(Sonido.activo and Sonido.sonando == "vegas", "se vuelve a poner en «sí» y vuelve la música")
 	await pulsar("cancelar")
 	Sonido.ruta_ajustes = ""
 
@@ -343,7 +343,7 @@ func _hierba() -> void:
 	ok(seguros == 5, "pisar la mata mientras se mueve da encuentro seguro, de la zona y sin gastar el azar de la partida: 5 de 5 (%s)" % ", ".join(especies))
 	ok(musica_combate == "combate_salvaje", "en ese combate toca la música de combate salvaje")
 	await cuadros(3)
-	ok(Sonido.pedida == "campo", "y al acabar vuelve la de campo")
+	ok(Sonido.pedida == "vegas", "y al acabar vuelve la de las Vegas")
 	ok(int(Sonido.cuenta.get("grito", 0)) >= 5 and int(Sonido.cuenta.get("golpe", 0)) >= 1 and int(Sonido.cuenta.get("captura", 0)) >= 1, "en los combates se piden el sonido de la alimaña al aparecer (%d), el golpe (%d) y la captura (%d)" % [int(Sonido.cuenta.get("grito", 0)), int(Sonido.cuenta.get("golpe", 0)), int(Sonido.cuenta.get("captura", 0))])
 	# la mata que no se pisa a tiempo no da nada seguro
 	M.cargar_mapa("vegas", pie[0].x, pie[0].y, pie[1])

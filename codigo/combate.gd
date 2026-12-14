@@ -36,6 +36,11 @@ var nueva := false  ## primera vez que se ve esta especie (con el Cuaderno ya en
 ## No van en la partida: se borran al acabar el combate, y las de un lado al cambiar o caer su alimaña.
 var estados := {"mia": Alimana.estado_nuevo(), "rival": Alimana.estado_nuevo()}
 var ultimo_rival := ""  ## último ataque que usó el rival (para que no repita uno de solo efecto)
+## Quién reta y cuántas le quedan (D-POKEHISPANIA-COMBATE-CUANTAS-QUEDAN): solo contra entrenadores y en red.
+var retador: Dictionary = {}  ## {nombre, sprite} de quien reta (la cosa del mapa); vacío = «Te retan»
+var total_rival := 0          ## alimañas que traía el rival al empezar
+var caidas_rival := 0         ## las que ya no pueden seguir
+var presenta := false         ## se está enseñando la pantalla de presentación
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -147,12 +152,45 @@ func _elige_rival() -> String:
 	ultimo_rival = Alimana.ataque_de_maquina(rival, estados["rival"], estados["mia"], ultimo_rival, Partida.rng)
 	return ultimo_rival
 
+## Las bolitas de un lado ("mia" o "rival"): una por alimaña, true = en pie. Contra salvajes el rival no lleva.
+func bolitas(lado: String) -> Array:
+	var r: Array = []
+	if lado == "mia":
+		for ind in Partida.datos["equipo"]:
+			r.append(Alimana.en_pie(ind))
+	elif not salvaje:
+		for i in maxi(total_rival, 1):
+			r.append(i >= caidas_rival)
+	return r
+
+func _nombre_retador() -> String:
+	var n := str(retador.get("nombre", "")).strip_edges()
+	return n.substr(0, 1).to_upper() + n.substr(1) if n != "" else ""
+
+func _frase_reto() -> String:
+	var n := bolitas("rival").size()
+	var lleva := "Lleva %d alimaña%s." % [n, "" if n == 1 else "s"]
+	return ("¡%s te reta! %s" % [_nombre_retador(), lleva]) if _nombre_retador() != "" else ("¡Te retan! %s" % lleva)
+
+## Antes del primer turno contra un entrenador: quién reta, tú, y las bolitas de cada equipo. Se pasa tocando.
+func _presentacion() -> void:
+	presenta = true
+	queue_redraw()
+	await principal.decir(_frase_reto())
+	presenta = false
+	queue_redraw()
+
 func _bucle() -> void:
 	var P = principal
 	var fr := Alimana.ficha(rival)
 	nueva = Partida.tiene_cuaderno() and not Partida.datos["cuaderno"].has(rival["especie"])
 	Partida.marcar_vista(rival["especie"])
 	queue_redraw()
+	if not salvaje:
+		total_rival = 1 + reserva.size()
+		# Presentación solo si reta una persona (o no se sabe quién): un animal que cierra el paso no «reta».
+		if retador.is_empty() or str(retador.get("sprite", "")).begins_with("personas/"):
+			await _presentacion()
 	await _entrada("maleza" if salvaje else str(rival.get("entrada", "coto")))
 	Sonido.grito(rival["especie"])
 	if salvaje:
@@ -328,6 +366,8 @@ func _rival_cae() -> bool:
 	else:
 		await P.decir("%s no puede seguir." % Alimana.nombre(rival))
 	Laboratorio.cae(rival)  # solo apunta, y solo en el laboratorio del creador
+	caidas_rival += 1
+	queue_redraw()
 	await _dar_exp(Alimana.exp_que_da(rival))
 	if not reserva.is_empty():
 		# Su dueño saca la siguiente.
@@ -617,6 +657,66 @@ func _caja_info(donde: Rect2, ind: Dictionary, con_numeros: bool, zoom: float = 
 		draw_rect(Rect2(r.position + Vector2(22, 120), Vector2((r.size.x - 44) * clampf(frac, 0, 1), 8)), Color("3f8fc0"))
 	draw_set_transform(_base)
 
+## Fila de bolitas (tema de siempre: borde de tinta de 3 px): llena = en pie, gris = debilitada. «pos» es la esquina
+## de arriba a la izquierda de la fila o, con a_la_derecha, la de arriba a la derecha.
+const BOLA_VIVA := Color("b4583a")
+const BOLA_CAIDA := Color("c4c1b4")
+func _pinta_bolitas(pos: Vector2, flags: Array, radio: float, a_la_derecha: bool = false) -> void:
+	if flags.is_empty():
+		return
+	var paso := radio * 2.0 + maxf(4.0, radio * 0.6)
+	var x0 := pos.x - (paso * flags.size() - (paso - radio * 2.0)) if a_la_derecha else pos.x
+	for i in flags.size():
+		var c := Vector2(x0 + radio + paso * i, pos.y + radio)
+		draw_circle(c + Vector2(0, 2), radio + 3.0, UI.T_TINTA)  # sombra plana
+		draw_circle(c, radio + 3.0, UI.T_TINTA)
+		draw_circle(c, radio, BOLA_VIVA if bool(flags[i]) else BOLA_CAIDA)
+		if bool(flags[i]):
+			draw_circle(c - Vector2(radio, radio) * 0.3, radio * 0.28, Color(1, 1, 1, 0.75))
+
+## Las dos filas durante el combate: la del rival debajo de su ficha y la mía encima de la mía.
+func _pinta_filas(pl: Dictionary, con_rival: bool) -> void:
+	var fr_: Rect2 = pl["ficha_rival"]
+	var fm_: Rect2 = pl["ficha_mia"]
+	var radio: float = 6.5 * float(pl.get("u", 1.6)) if pl.get("movil", false) else 11.0
+	var sep := radio * 0.9 + 6.0
+	if con_rival:
+		_pinta_bolitas(Vector2(fr_.position.x + 6.0, fr_.end.y + sep), bolitas("rival"), radio)
+	_pinta_bolitas(Vector2(fm_.end.x - 6.0, fm_.position.y - sep - radio * 2.0), bolitas("mia"), radio, true)
+
+## La presentación: tarjeta crema con borde de tinta; a la izquierda quien reta (su dibujo del mapa, en grande) con su
+## nombre y sus bolitas; a la derecha tú, con las tuyas.
+func _pinta_presentacion(pl: Dictionary) -> void:
+	var arriba: float = pl["arriba"]
+	var abajo: float = float(pl.get("abajo", 536.0))
+	draw_rect(Rect2(-40, arriba - 900, 1040, abajo - arriba + 900 + 400), Color("e9e4d0"))
+	var alto := abajo - arriba
+	var lado := clampf(alto * 0.36, 128.0, 320.0)
+	var tam := 34 if lado > 200.0 else 26
+	var radio := 18.0 if lado > 200.0 else 13.0
+	var r := Rect2(40.0, arriba + maxf(70.0, (alto - lado) * 0.22), 880.0, lado + tam + radio * 2.0 + 110.0)
+	UI.caja(self, r, UI.TARJETA, 18.0, 6.0, 3.0)
+	var partes := [[_nombre_retador() if _nombre_retador() != "" else "Te retan", str(retador.get("sprite", "")), bolitas("rival"), r.position.x + r.size.x * 0.27],
+		[str(Partida.datos.get("nombre", "")) if str(Partida.datos.get("nombre", "")) != "" else "Tú", "personas/jugador_abajo", bolitas("mia"), r.position.x + r.size.x * 0.73]]
+	for p in partes:
+		var cx: float = p[3]
+		var y := r.position.y + 30.0
+		var tex: Texture2D = Arte.textura(str(p[1])) if str(p[1]) != "" else null
+		if tex != null:
+			var esc := floorf(lado / float(maxi(tex.get_width(), tex.get_height())))
+			var tw := tex.get_size() * maxf(esc, 1.0)
+			draw_texture_rect(tex, Rect2(Vector2(cx - tw.x / 2.0, y + (lado - tw.y)), tw), false)
+		y += lado + 14.0
+		var nombre := str(p[0])
+		var t := UI.cabe_t(nombre, tam, r.size.x * 0.42, 14, 900)
+		UI.texto_t(self, Vector2(cx - r.size.x * 0.21, y), nombre, t, UI.T_TINTA, r.size.x * 0.42, HORIZONTAL_ALIGNMENT_CENTER, 900)
+		y += tam + 22.0
+		var fl: Array = p[2]
+		var hueco_b := maxf(4.0, radio * 0.6)
+		var ancho := (radio * 2.0 + hueco_b) * fl.size() - hueco_b
+		_pinta_bolitas(Vector2(cx - ancho / 2.0, y), fl, radio)
+	UI.texto_t(self, Vector2(r.position.x, r.position.y + 30.0 + lado * 0.45), "VS", tam + 10, UI.TEJA, r.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
+
 ## Qué se ve en cada momento de la entrada. Sin entrada, todo a la vista.
 func _momento() -> Dictionary:
 	# Entrada única y corta: la jara se cierra sobre el mapa y se abre sobre el combate. Nada más.
@@ -697,11 +797,15 @@ func _draw() -> void:
 	var hz: float = pl["horizonte"]
 	_base = Vector2.ZERO
 	draw_set_transform(_base)
+	if presenta:
+		_pinta_presentacion(pl)
+		return
 	if not mo["fondo"]:
 		_pinta_maleza(mo["hojas"], arriba)  # la jara se cierra sobre el mapa; el combate aún no se ve
 		return
 	if pl.get("movil", false):
 		_draw_movil(pl, mo)
+		_pinta_filas(pl, bool(mo["ficha"]))
 		_pinta_entrada(pl, mo, arriba)
 		return
 	var noche := Datos.es_de_noche()
@@ -749,6 +853,7 @@ func _draw() -> void:
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
 			UI.alimana(self, tm, pm - Vector2(16, 30) * em + _salto("mia", em), em, true)
 		_caja_info(pl["ficha_mia"], m, true, pl["zoom"])
+	_pinta_filas(pl, bool(mo["ficha"]))
 	_pinta_entrada(pl, mo, arriba)
 
 ## Entrada: cartel, cencerro y la jara que se abre.

@@ -884,7 +884,7 @@ func _guion_combate(o: Dictionary) -> void:
 		return
 	var rival := rival_de(o)
 	var captura: bool = str(o.get("captura", "")) == "si"
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura})
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura, "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
 	if captura:
 		# Combate para capturar, marcar y soltar: debilitarla no vale.
 		if res == "victoria":

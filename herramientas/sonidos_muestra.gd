@@ -1,5 +1,5 @@
 extends Node
-## Saca a ficheros .wav todo lo que el juego sintetiza, para oírlo fuera: las cinco músicas (voces mezcladas, una
+## Saca a ficheros .wav todo lo que el juego sintetiza, para oírlo fuera: todas las músicas (las cinco de siempre y las de comarca; voces mezcladas, una
 ## vuelta), los efectos y el grito de cada alimaña. El juego NO usa estos ficheros: lo monta todo al arrancar.
 ## Uso: godot --headless --path . -- --prueba=res://herramientas/sonidos_muestra.gd --guardado=/dev/null --muestras=<carpeta>
 
@@ -12,7 +12,7 @@ func _ready() -> void:
 	for sub in ["musica", "efectos", "alimanas"]:
 		DirAccess.make_dir_recursive_absolute(carpeta.path_join(sub))
 	var n := 0
-	for m in Sonido.MUSICAS:
+	for m in Sonido.nombres_musicas():
 		Sonido.mezcla(m).save_to_wav(carpeta.path_join("musica/%s.wav" % m))
 		n += 1
 	for e in Sonido.EFECTOS:

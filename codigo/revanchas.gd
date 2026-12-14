@@ -124,7 +124,7 @@ func ofrecer(M, o: Dictionary) -> String:
 		for ind in equipo:
 			niveles.append("%s:%d" % [ind["especie"], ind["nivel"]])
 		print("REVANCHA combate ", id, " ", " ".join(niveles))
-		res = await P.combatir(equipo[0], false, "", str(o.get("al_perder", M.al_perder_del_mapa())), {"reserva": equipo.slice(1), "frases": M._trozos(o.get("texto_entre", ""))})
+		res = await P.combatir(equipo[0], false, "", str(o.get("al_perder", M.al_perder_del_mapa())), {"reserva": equipo.slice(1), "frases": M._trozos(o.get("texto_entre", "")), "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
 		if res == "victoria":
 			var b: Dictionary = Partida.datos["banderas"]
 			Tiempo.apuntar("rev_" + id)

@@ -28,6 +28,13 @@ func _primera(equipo: Array) -> int:
 			return i
 	return -1
 
+## En red se sabe el equipo entero de cada uno: una bolita por alimaña, llena si le queda vida.
+func bolitas(lado: String) -> Array:
+	var r: Array = []
+	for ind in (mi_equipo if lado == "mia" else su_equipo):
+		r.append(int(ind["vida"]) > 0)
+	return r
+
 func _mi_nombre() -> String:
 	return str(Partida.datos.get("nombre", "Viajero"))
 
@@ -40,6 +47,8 @@ func _bucle() -> void:
 		intro_t = 0.0
 		intro_salta = false
 	queue_redraw()
+	retador = {"nombre": str(Red.nombre_rival), "sprite": "personas/jugador_abajo"}
+	await _presentacion()
 	await P.decir("¡Combate amistoso contra %s!" % Red.nombre_rival)
 	var fin := ""
 	while fin == "":

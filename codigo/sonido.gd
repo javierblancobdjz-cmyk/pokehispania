@@ -151,9 +151,17 @@ func grito(especie: String) -> void:
 		return
 	_tocar(onda_grito(especie))
 
-## Fija una música a mano (una de MUSICAS). "" la suelta y vuelve a mandar el mapa.
+## Todas las músicas que hay en las partituras: las cinco de siempre (MUSICAS) y, detrás, las de comarca (14-12).
+func nombres_musicas() -> Array:
+	var r: Array = MUSICAS.duplicate()
+	for m in partituras.get("musicas", {}):
+		if not r.has(str(m)):
+			r.append(str(m))
+	return r
+
+## Fija una música a mano (una de las partituras). "" la suelta y vuelve a mandar el mapa.
 func musica(nombre: String) -> void:
-	fijada = nombre if MUSICAS.has(nombre) else ""
+	fijada = nombre if nombres_musicas().has(nombre) else ""
 
 ## Tecla o botón: en un menú abierto, las flechas hacen el «paso de menú».
 func tecla(a: String, en_menu: bool) -> void:
@@ -411,6 +419,9 @@ func frecuencia(nota: String) -> float:
 		st -= 1
 		resto = resto.substr(1)
 	if not resto.is_valid_int():
+		return 0.0
+	if int(resto) < 0 or int(resto) > 8:
+		push_warning("Partitura: octava imposible en «%s»" % nota)  # una errata («C32») colgaba el montaje
 		return 0.0
 	return 440.0 * pow(2.0, (st - 9 + (int(resto) - 4) * 12) / 12.0)
 
