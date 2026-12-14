@@ -1,0 +1,17 @@
+// Mesa del bar con sombrilla y dos sillas, en la plaza (no se pisa)
+aSSSSaSASSaSSSSA
+SSkkkkkkkkkkkkaA
+SkwrwrwrwrwrwrkA
+kwrwrwrwrwrwrwrk
+kkkkkkkkkkkkkkkk
+aSSSSaSkkSaSSSSA
+SSSSaSSkkaSSSSaA
+AAkAAAAkkAAAAkAA
+SkbkSkkkkkkAkbkS
+SkbkkwwwwwwkkbkS
+akbkkTyTTyTkkbka
+SkBkakkkkkkAkBkS
+SkSkSSkkkkSAkakS
+SSaASSkaSkSAaSSS
+SaSASSaSSSSASSSS
+AAAAAAAAAAAAAAAA

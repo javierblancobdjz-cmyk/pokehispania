@@ -1,0 +1,17 @@
+// Cerca de piedra seca, la de las dehesas (borde de mapa que no es fila de árboles)
+................
+................
+................
+..kkkk...kkkkk..
+.kaHaAk.kaaaaAk.
+.kaaAAkkkaaAAAk.
+kkkkkkkaakkkkkkk
+kaaaAkaaaAkHaaAk
+kaaAAkaaAAkaAAAk
+kAAAkkkAAkkkAAkk
+kkkaaaHkkaaaaAkk
+kaaaaAAkaaaaAAAk
+kaAAAAkkaAAAAAkk
+kkkkkkkkkkkkkkkk
+................
+................

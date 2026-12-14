@@ -1,0 +1,17 @@
+// Berrocal: bolos de granito amontonados (bordes y rincones del mapa)
+......kkkk......
+....kkaaaakk....
+...kaaaaaaaAk...
+..kaawaaaaaAAk..
+..kawaaaaaaAAk..
+.kaaaaaaaAAAAAk.
+.kaaaaaaAAAAAkk.
+kkkaaaaAAAAAkaak
+kaakkAAAAAkkaaAk
+kawaakkkkkaaaAAk
+kaaaaaaAkaaaaAAk
+kaaaaaAAkaaAAAAk
+kAaaaAAAkaAAAAAk
+kAAAAAAAkAAAAAek
+.keeeeeek.eeeek.
+..kkkkkk..kkkk..

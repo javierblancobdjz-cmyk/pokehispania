@@ -1,0 +1,98 @@
+{
+	"nombre": "Museo de la Alcazaba",
+	"rotulo": "MUSEO DE LA ALCAZABA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLsssssLLLx",
+		"xssssssssssx",
+		"xscsMssMscsx",
+		"xssssssssssx",
+		"xscsssssscsx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 45,
+			"ay": 14,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 45,
+			"ay": 14,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "v6_arqueologa_museo",
+			"nombre": "la arqueóloga",
+			"texto": [
+				"Arqueóloga: Todo lo que ves ha salido de este cerro: cada vez que se abre una zanja en la Alcazaba, aparece algo.",
+				"Cuentan que Ibn Marwán fundó aquí la ciudad hace más de mil años. Lo que no cuentan es la de cacharros que dejaron tirados.",
+				"Mira lo que quieras, pero con los ojos, criatura."
+			]
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con candiles de barro. Cada uno alumbró una noche de hace mil años."
+			]
+		},
+		{
+			"x": 7,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con monedas pequeñas y verdes. Alguien las perdió y alguien, siglos después, las encontró."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una columna de mármol con letras antiguas. Es anterior a la Alcazaba: los que la hicieron ya aprovechaban piedras de otros."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un capitel tallado con hojas. Estuvo siglos bocabajo, haciendo de escalón."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Estanterías con cajas numeradas. En cada una, trocitos de vasija esperando a que alguien tenga paciencia."
+			]
+		},
+		{
+			"x": 9,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un plano de la Alcazaba con las tres puertas y la torre de Espantaperros. Tú estás donde pone «usted está aquí»."
+			]
+		}
+	]
+}

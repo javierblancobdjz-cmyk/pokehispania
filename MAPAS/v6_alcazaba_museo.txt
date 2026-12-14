@@ -1,0 +1,61 @@
+// Mapa «v6_alcazaba_museo». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: el palacio de dentro de la Alcazaba, que hace de museo de lo que sale en las excavaciones.
+
+nombre: Museo de la Alcazaba
+rotulo: MUSEO DE LA ALCAZABA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLsssssLLLx
+02 xssssssssssx
+03 xscsMssMscsx
+04 xssssssssssx
+05 xscsssssscsx
+06 xssssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 45,14 abajo
+6,8 -> badajoz_v6 45,14 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,2
+tipo: npc
+sprite: personas/profesora
+id: v6_arqueologa_museo
+nombre: la arqueóloga
+texto: Arqueóloga: Todo lo que ves ha salido de este cerro: cada vez que se abre una zanja en la Alcazaba, aparece algo. | Cuentan que Ibn Marwán fundó aquí la ciudad hace más de mil años. Lo que no cuentan es la de cacharros que dejaron tirados. | Mira lo que quieras, pero con los ojos, criatura.
+
+COSA 4,3
+tipo: invisible
+texto: Una vitrina con candiles de barro. Cada uno alumbró una noche de hace mil años.
+
+COSA 7,3
+tipo: invisible
+texto: Una vitrina con monedas pequeñas y verdes. Alguien las perdió y alguien, siglos después, las encontró.
+
+COSA 2,3
+tipo: invisible
+texto: Una columna de mármol con letras antiguas. Es anterior a la Alcazaba: los que la hicieron ya aprovechaban piedras de otros.
+
+COSA 9,5
+tipo: invisible
+texto: Un capitel tallado con hojas. Estuvo siglos bocabajo, haciendo de escalón.
+
+COSA 2,1
+tipo: invisible
+texto: Estanterías con cajas numeradas. En cada una, trocitos de vasija esperando a que alguien tenga paciencia.
+
+COSA 9,1
+tipo: invisible
+texto: Un plano de la Alcazaba con las tres puertas y la torre de Espantaperros. Tú estás donde pone «usted está aquí».

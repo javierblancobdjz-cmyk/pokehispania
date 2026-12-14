@@ -38,7 +38,7 @@
 		"E..,,,,,,.......E.,,,.....jjj....EE....E",
 		"E..f...jj..b...EE.,,,......b...jj......E",
 		"E.................,,,...EE....jjj......E",
-		"EEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEE"
+		"EEEEEEEEE,,,EEEEEE,,,EEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -112,6 +112,30 @@
 			"ax": 1,
 			"ay": 9,
 			"dir": "derecha"
+		},
+		{
+			"x": 9,
+			"y": 29,
+			"a": "badajoz_v6",
+			"ax": 84,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 10,
+			"y": 29,
+			"a": "badajoz_v6",
+			"ax": 85,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 11,
+			"y": 29,
+			"a": "badajoz_v6",
+			"ax": 86,
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 9,
@@ -594,6 +618,16 @@
 			"rotulo": "Santa Marina",
 			"texto": [
 				"Calle San Juan. Abajo, Santa Marina y La Alimaña Inglesa."
+			]
+		},
+		{
+			"x": 12,
+			"y": 28,
+			"tipo": "cartel",
+			"rotulo": "Badajoz nuevo",
+			"texto": [
+				"OBRAS. Por aquí se baja al Badajoz nuevo, el del plano grande.",
+				"Está a medio poner: las casas aún tienen la puerta cerrada."
 			]
 		}
 	],

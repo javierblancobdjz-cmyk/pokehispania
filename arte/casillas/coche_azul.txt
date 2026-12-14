@@ -1,0 +1,17 @@
+// Coche azul
+................
+................
+................
+....kkkkkkkk....
+kkkkkmmmmmmkkkkk
+kCCCkmmmmmmkCCCk
+kCCCkmmmmmmkCCCk
+kCCCkkkkkkkkCCCk
+kyCCCCCCCCCCCCrk
+kyCCCCCCCCCCCCrk
+kCCCCCCCCCCCCCCk
+knnnnnnnnnnnnnnk
+knkkknnnnnnkkknk
+kkkkkkkkkkkkkkkk
+..kkk......kkk..
+..kkk......kkk..

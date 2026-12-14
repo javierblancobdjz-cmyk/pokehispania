@@ -1,0 +1,17 @@
+// Valla de obras roja y blanca: carretera cortada
+................
+................
+................
+................
+................
+kkkkkkkkkkkkkkkk
+krrwwwrrrwwwrrrk
+krrwwwrrrwwwrrrk
+krrwwwrrrwwwrrrk
+kkkkkkkkkkkkkkkk
+..kk........kk..
+..kk........kk..
+..kk........kk..
+..kk........kk..
+.kkkk......kkkk.
+.kkkk......kkkk.

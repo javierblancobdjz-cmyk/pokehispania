@@ -1,0 +1,17 @@
+// Paso de cebra (cruza una calle vertical)
+eeeeeeeeeeeeeeee
+ewwwwwwwwwwwwwwe
+ewwwwwwwwwwwwwwe
+eeeeeeeeeeeAeeee
+eeeeeeeeeeeeeeee
+ewwwwwwwwwwwwwwe
+ewwwwwwwwwwwwwwe
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeAe
+ewwwwwwwwwwwwwwe
+ewwwwwwwwwwwwwwe
+eeeeAeeeeeeeeeee
+eeeeeeeeeeeeeeee
+ewwwwwwwwwwwwwwe
+ewwwwwwwwwwwwwwe
+eeeeeeeeeeeeeeee

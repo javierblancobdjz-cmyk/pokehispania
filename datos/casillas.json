@@ -513,5 +513,486 @@
 			"Un carrizal espeso. Algo se mueve dentro, pero desde aquí no se llega."
 		]
 	},
-	"=": {"sprite": "casillas/banco", "base": "s", "color": "9a6a3c", "solido": true, "nombre": "banco (interior)", "mirar": ["Un banco de madera, gastado de tanto esperar turno."]}
+	"=": {
+		"sprite": "casillas/banco",
+		"base": "s",
+		"color": "9a6a3c",
+		"solido": true,
+		"nombre": "banco (interior)",
+		"mirar": [
+			"Un banco de madera, gastado de tanto esperar turno."
+		]
+	},
+	"1": {
+		"sprite": "casillas/pared_cal",
+		"solido": true,
+		"color": "f3e4c2",
+		"nombre": "pared cal"
+	},
+	"2": {
+		"sprite": "casillas/ventana_reja",
+		"solido": true,
+		"color": "b9ac90",
+		"nombre": "ventana reja"
+	},
+	"3": {
+		"sprite": "casillas/puerta_verde",
+		"color": "7f9070",
+		"nombre": "puerta verde"
+	},
+	"4": {
+		"sprite": "casillas/puerta_cortina",
+		"color": "a5afa9",
+		"nombre": "puerta cortina"
+	},
+	"5": {
+		"sprite": "casillas/balcon",
+		"solido": true,
+		"color": "9da49c",
+		"nombre": "balcon"
+	},
+	"6": {
+		"sprite": "casillas/esquina_granito",
+		"solido": true,
+		"color": "d5ceb6",
+		"nombre": "esquina granito"
+	},
+	"7": {
+		"sprite": "casillas/tejado_chimenea",
+		"solido": true,
+		"color": "c85741",
+		"nombre": "tejado chimenea"
+	},
+	"8": {
+		"sprite": "casillas/tejado_viejo",
+		"solido": true,
+		"color": "cd4934",
+		"nombre": "tejado viejo"
+	},
+	"9": {
+		"sprite": "casillas/cerca_piedra",
+		"base": ".",
+		"solido": true,
+		"color": "505e59",
+		"nombre": "cerca piedra (sobre hierba)"
+	},
+	"0": {
+		"sprite": "casillas/berrocal",
+		"base": ".",
+		"solido": true,
+		"color": "677471",
+		"nombre": "berrocal (sobre hierba)"
+	},
+	"^": {
+		"sprite": "casillas/olivo",
+		"base": ".",
+		"solido": true,
+		"alto": true,
+		"color": "5a6d53",
+		"nombre": "olivo (sobre hierba)"
+	},
+	"*": {
+		"sprite": "casillas/maceta",
+		"base": ",",
+		"solido": true,
+		"color": "694f2f",
+		"nombre": "maceta (sobre camino)"
+	},
+	"¡": {
+		"sprite": "casillas/farola",
+		"base": "R",
+		"solido": true,
+		"alto": true,
+		"color": "4c5242",
+		"nombre": "farola (sobre calzada)"
+	},
+	"µ": {
+		"sprite": "casillas/mesa_terraza",
+		"solido": true,
+		"base": "R",
+		"color": "82837d",
+		"nombre": "mesa terraza (sobre calzada)"
+	},
+	"ç": {
+		"sprite": "casillas/empedrado",
+		"color": "a2adad",
+		"nombre": "empedrado"
+	},
+	"ñ": {
+		"sprite": "casillas/naranjo",
+		"base": "R",
+		"solido": true,
+		"alto": true,
+		"color": "456638",
+		"nombre": "naranjo (sobre calzada)"
+	},
+	"§": {
+		"sprite": "casillas/hierba",
+		"solido": true,
+		"color": "73c264",
+		"nombre": "hierba que no se pisa (debajo de algo)"
+	},
+	"ø": {
+		"sprite": "casillas/hierba",
+		"solido": true,
+		"color": "73c264",
+		"nombre": "hierba que no se pisa (debajo de algo)"
+	},
+	"ª": {
+		"sprite": "casillas/pared_colorada",
+		"solido": true,
+		"color": "af3f2d",
+		"nombre": "pared colorada"
+	},
+	"º": {
+		"sprite": "casillas/balcon_colorado",
+		"solido": true,
+		"color": "7e5954",
+		"nombre": "balcon colorado"
+	},
+	"«": {
+		"sprite": "casillas/puerta_colorada",
+		"color": "9c5743",
+		"nombre": "puerta colorada"
+	},
+	"ŧ": {
+		"sprite": "casillas/estatua",
+		"base": "R",
+		"solido": true,
+		"alto": true,
+		"color": "4f6351",
+		"nombre": "estatua (sobre calzada)"
+	},
+	"þ": {
+		"sprite": "casillas/palmera",
+		"base": ".",
+		"solido": true,
+		"alto": true,
+		"color": "3b4d2d",
+		"nombre": "palmera (sobre hierba)"
+	},
+	"Þ": {
+		"sprite": "casillas/palmera",
+		"base": "R",
+		"solido": true,
+		"alto": true,
+		"color": "3b4d2d",
+		"nombre": "palmera (sobre calzada)"
+	},
+	"á": {
+		"sprite": "casillas/calzada",
+		"color": "b6bfc0",
+		"nombre": "calzada"
+	},
+	"ŋ": {
+		"sprite": "casillas/valla_obras",
+		"base": "R",
+		"solido": true,
+		"color": "5a493f",
+		"nombre": "valla obras (sobre calzada)"
+	},
+	"ā": {
+		"sprite": "casillas/asfalto",
+		"color": "3e4b4d",
+		"nombre": "asfalto"
+	},
+	"ē": {
+		"sprite": "casillas/asfalto_raya_h",
+		"color": "4b5758",
+		"nombre": "asfalto raya h"
+	},
+	"ī": {
+		"sprite": "casillas/asfalto_raya_v",
+		"color": "4b5758",
+		"nombre": "asfalto raya v"
+	},
+	"ō": {
+		"sprite": "casillas/cebra_h",
+		"color": "8c9590",
+		"nombre": "cebra h"
+	},
+	"ū": {
+		"sprite": "casillas/cebra_v",
+		"color": "8b948f",
+		"nombre": "cebra v"
+	},
+	"ǎ": {
+		"sprite": "casillas/acera",
+		"color": "cdd4d5",
+		"nombre": "acera"
+	},
+	"ě": {
+		"sprite": "casillas/aparcamiento",
+		"color": "546060",
+		"nombre": "aparcamiento"
+	},
+	"ǒ": {
+		"sprite": "casillas/cesped",
+		"adornos": [
+			{
+				"sprite": "casillas/mata",
+				"de_cada_100": 7
+			},
+			{
+				"sprite": "casillas/flor_blanca",
+				"de_cada_100": 3
+			},
+			{
+				"sprite": "casillas/flor_rosa",
+				"de_cada_100": 3
+			},
+			{
+				"sprite": "casillas/flor_amarilla",
+				"de_cada_100": 2
+			}
+		],
+		"color": "7fca6d",
+		"nombre": "cesped"
+	},
+	"ǐ": {
+		"sprite": "casillas/seto",
+		"solido": true,
+		"base": "ǒ",
+		"color": "2e763b",
+		"nombre": "seto (sobre cesped)"
+	},
+	"ǔ": {
+		"sprite": "casillas/parterre",
+		"solido": true,
+		"base": "ǒ",
+		"color": "a37f4f",
+		"nombre": "parterre (sobre cesped)"
+	},
+	"ṫ": {
+		"sprite": "casillas/tomatera",
+		"solido": true,
+		"color": "906639",
+		"nombre": "tomatera"
+	},
+	"ḷ": {
+		"sprite": "casillas/lechuga",
+		"solido": true,
+		"color": "927a43",
+		"nombre": "lechuga"
+	},
+	"ẽ": {
+		"sprite": "casillas/contenedor",
+		"solido": true,
+		"base": "ǎ",
+		"color": "41633a",
+		"nombre": "contenedor (sobre acera)"
+	},
+	"ỹ": {
+		"sprite": "casillas/pozo",
+		"solido": true,
+		"base": ".",
+		"color": "6a6e67",
+		"nombre": "pozo (sobre hierba)"
+	},
+	"ǹ": {
+		"sprite": "casillas/naranjo",
+		"base": "ǎ",
+		"solido": true,
+		"alto": true,
+		"color": "456638",
+		"nombre": "naranjo (sobre acera)"
+	},
+	"ű": {
+		"sprite": "casillas/naranjo",
+		"base": "ǒ",
+		"solido": true,
+		"alto": true,
+		"color": "456638",
+		"nombre": "naranjo (sobre cesped)"
+	},
+	"ő": {
+		"sprite": "casillas/pino",
+		"solido": true,
+		"base": "ǒ",
+		"alto": true,
+		"color": "3c6d38",
+		"nombre": "pino (sobre cesped)"
+	},
+	"ǘ": {
+		"sprite": "casillas/banco",
+		"solido": true,
+		"base": "ǒ",
+		"color": "64583f",
+		"nombre": "banco (sobre cesped)"
+	},
+	"ǚ": {
+		"sprite": "casillas/columpio",
+		"solido": true,
+		"base": "ǒ",
+		"color": "2c444b",
+		"nombre": "columpio (sobre cesped)"
+	},
+	"ǜ": {
+		"sprite": "casillas/tobogan",
+		"solido": true,
+		"base": "ǒ",
+		"color": "58372b",
+		"nombre": "tobogan (sobre cesped)"
+	},
+	"ȁ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "ǎ",
+		"color": "cdd4d5",
+		"nombre": "hueco de un edificio grande (no se pisa) (sobre acera)"
+	},
+	"ȅ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "ǒ",
+		"color": "7fca6d",
+		"nombre": "hueco de un edificio grande (no se pisa) (sobre cesped)"
+	},
+	"ǅ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "ā",
+		"color": "3e4b4d",
+		"nombre": "hueco de un edificio grande (no se pisa) (sobre asfalto)"
+	},
+	"ṙ": {
+		"sprite": "casillas/calzada",
+		"color": "b6bfc0",
+		"nombre": "calzada"
+	},
+	"ụ": {
+		"sprite": "casillas/calzada",
+		"color": "b6bfc0",
+		"nombre": "calzada"
+	},
+	"ŵ": {
+		"sprite": "casillas/pared_azul",
+		"solido": true,
+		"color": "9ebac4",
+		"nombre": "pared azul"
+	},
+	"Ŵ": {
+		"sprite": "casillas/balcon_azul",
+		"solido": true,
+		"color": "839ea8",
+		"nombre": "balcon azul"
+	},
+	"ŝ": {
+		"sprite": "casillas/pared_rosa",
+		"solido": true,
+		"color": "c5826e",
+		"nombre": "pared rosa"
+	},
+	"Ŝ": {
+		"sprite": "casillas/balcon_rosa",
+		"solido": true,
+		"color": "a0766a",
+		"nombre": "balcon rosa"
+	},
+	"ǧ": {
+		"sprite": "casillas/losa",
+		"color": "f1e5c9",
+		"nombre": "losa"
+	},
+	"ĥ": {
+		"sprite": "casillas/parra",
+		"base": "R",
+		"color": "405739",
+		"nombre": "parra (sobre calzada)"
+	},
+	"ň": {
+		"sprite": "casillas/nenufar",
+		"base": "~",
+		"solido": true,
+		"color": "3a6239",
+		"nombre": "nenufar (sobre agua)"
+	},
+	"ķ": {
+		"sprite": "casillas/banco",
+		"base": "ǧ",
+		"solido": true,
+		"color": "64583f",
+		"nombre": "banco (sobre losa)"
+	},
+	"ļ": {
+		"sprite": "casillas/naranjo",
+		"base": "ǧ",
+		"solido": true,
+		"alto": true,
+		"color": "456638",
+		"nombre": "naranjo (sobre losa)"
+	},
+	"ƒ": {
+		"sprite": "casillas/fuente",
+		"base": "ǧ",
+		"solido": true,
+		"color": "74888c",
+		"nombre": "fuente (sobre losa)"
+	},
+	"ŀ": {
+		"sprite": "casillas/mesa_terraza",
+		"base": "ǧ",
+		"solido": true,
+		"color": "82837d",
+		"nombre": "mesa terraza (sobre losa)"
+	},
+	"ĺ": {
+		"sprite": "casillas/farola",
+		"base": "ǧ",
+		"solido": true,
+		"alto": true,
+		"color": "4c5242",
+		"nombre": "farola (sobre losa)"
+	},
+	"ƥ": {
+		"sprite": "casillas/puerta_verde",
+		"solido": true,
+		"color": "5e3d20",
+		"nombre": "puerta verde (cerrada)",
+		"mirar": [
+			"Una puerta cerrada. Dentro se oye una radio.",
+			"La puerta está cerrada. Huele a puchero.",
+			"Llamas. Nadie contesta: es la hora de la siesta."
+		]
+	},
+	"ƈ": {
+		"sprite": "casillas/puerta_cortina",
+		"solido": true,
+		"color": "5e3d20",
+		"nombre": "puerta con cortina (cerrada)",
+		"mirar": [
+			"Una puerta cerrada. Dentro se oye una radio.",
+			"La puerta está cerrada. Huele a puchero.",
+			"Llamas. Nadie contesta: es la hora de la siesta."
+		]
+	},
+	"ƙ": {
+		"sprite": "casillas/puerta_colorada",
+		"solido": true,
+		"color": "5e3d20",
+		"nombre": "puerta colorada (cerrada)",
+		"mirar": [
+			"Una puerta cerrada. Dentro se oye una radio.",
+			"La puerta está cerrada. Huele a puchero.",
+			"Llamas. Nadie contesta: es la hora de la siesta."
+		]
+	},
+	"Ƥ": {
+		"sprite": "casillas/puerta",
+		"solido": true,
+		"color": "5e3d20",
+		"nombre": "puerta (cerrada)",
+		"mirar": [
+			"Una puerta cerrada. Dentro se oye una radio.",
+			"La puerta está cerrada. Huele a puchero.",
+			"Llamas. Nadie contesta: es la hora de la siesta."
+		]
+	},
+	"ǥ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "ǧ",
+		"color": "f1e5c9",
+		"nombre": "hueco de un edificio grande (sobre losa)"
+	}
 }

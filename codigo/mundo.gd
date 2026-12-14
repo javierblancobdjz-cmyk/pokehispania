@@ -1524,6 +1524,17 @@ func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 		if ta != null:
 			draw_texture_rect(ta, Rect2(p, Vector2(T, T)), false)
 
+## Dónde se pinta el dibujo de una cosa. Los de una casilla (16 × 16) y los de alimañas, en su casilla. Los más grandes
+## (maqueta v6 de Badajoz), a su tamaño —16 puntos, una casilla— y apoyados en su casilla: centrados, o desde su esquina
+## inferior izquierda si la cosa dice «ancla: esquina» (los edificios).
+func _rect_cosa(o: Dictionary, ruta: String, tex: Texture2D, p: Vector2) -> Rect2:
+	if ruta.begins_with("alimanas/") or (tex.get_width() == 16 and tex.get_height() == 16):
+		return Rect2(p, Vector2(T, T))
+	var tam := Vector2(tex.get_width(), tex.get_height()) * (T / 16.0)
+	if str(o.get("ancla", "")) == "esquina":
+		return Rect2(p + Vector2(0, T - tam.y), tam)
+	return Rect2(p + Vector2((T - tam.x) / 2.0, T - tam.y), tam)
+
 func _es_puente(x: int, y: int) -> bool:
 	return casilla(x, y).get("puente", false)
 
@@ -1717,11 +1728,14 @@ func _draw() -> void:
 	if not exterior:
 		_pintar_salidas_interior(cam)
 	HierbaViva.pintar(self, cam)  # la mata de hierba alta que se agita
+	var grandes: Array = []  # [fila en la que se apoya, dibujo, rectángulo]
 	for o in mapa.get("objetos", []):
+		var p := Vector2(o["x"], o["y"]) * T - cam
+		if p.x < -19.0 * T or p.y < -T or p.x > pantalla.x + T or p.y > pantalla.y + 19.0 * T:
+			continue  # lejos de la pantalla (el dibujo más grande mide 18 casillas): ni se mira
 		var tipo := str(o.get("tipo", ""))
 		if tipo == "invisible" or not objeto_visible(o) or str(o.get("oculto", "")) == "si":
 			continue
-		var p := Vector2(o["x"], o["y"]) * T - cam
 		if is_same(o, _anda_cosa):
 			p = _anda_pos - cam  # va de una casilla a otra
 		var ruta := str(o.get("sprite", "casillas/cartel" if tipo == "cartel" else ("casillas/bolsa" if tipo == "objeto" else "")))
@@ -1734,7 +1748,14 @@ func _draw() -> void:
 			else:
 				p.y -= T / 16.0
 		if tex != null:
-			draw_texture_rect(tex, Rect2(p, Vector2(T, T)), false)
+			var rc := _rect_cosa(o, ruta, tex, p)
+			if not rc.intersects(Rect2(Vector2.ZERO, pantalla)):
+				continue  # fuera de la pantalla
+			if (rc.size.x > T + 0.5 or rc.size.y > T + 0.5) and str(o.get("plano", "")) != "si":  # «plano: si» = pintado en el suelo (una rotonda)
+				# Dibujo grande (una farola, una torre, la catedral): se pinta luego, por filas, para que el jugador pase por detrás.
+				grandes.append([int(o["y"]), tex, rc])
+			else:
+				draw_texture_rect(tex, rc, false)
 		else:
 			draw_rect(Rect2(p + Vector2(8, 4), Vector2(T - 16, T - 8)), Color("e6cfa3") if tipo == "cartel" else Color("8a5a9a"))
 		if Misiones.marca(o) != "":
@@ -1750,7 +1771,15 @@ func _draw() -> void:
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))
 	var pintado := false
+	grandes.sort_custom(func(a, b): return a[0] < b[0])
+	var ig := 0
+	while ig < grandes.size() and grandes[ig][0] < y0:
+		draw_texture_rect(grandes[ig][1], grandes[ig][2], false)  # se apoyan por encima de la pantalla y asoman
+		ig += 1
 	for y in range(y0, y1 + 2):
+		while ig < grandes.size() and grandes[ig][0] <= y:
+			draw_texture_rect(grandes[ig][1], grandes[ig][2], false)
+			ig += 1
 		if exterior:
 			for x in range(x0 - 1, x1 + 2):
 				var c: Dictionary = Datos.casillas.get(_letra_vista(x, y), {})
@@ -1764,12 +1793,20 @@ func _draw() -> void:
 				if kp > 0.0 and tex != null:
 					grande = maxf(1.0, roundf(grande * kp / tex.get_width())) * tex.get_width() / kp  # cada punto de la copa, un número entero de píxeles
 				var base := Vector2(x, y) * T - cam + Vector2(T / 2.0, T)
-				draw_texture_rect(tex, Rect2(base - Vector2(grande / 2.0, grande), Vector2(grande, grande)), false)
+				if tex.get_width() != tex.get_height():
+					# Dibujo alto y estrecho (farola, palmera, estatua): a su tamaño, apoyado en su casilla.
+					var tam := Vector2(tex.get_width(), tex.get_height()) * (T / 16.0)
+					draw_texture_rect(tex, Rect2(base - Vector2(tam.x / 2.0, tam.y), tam), false)
+				else:
+					draw_texture_rect(tex, Rect2(base - Vector2(grande / 2.0, grande), Vector2(grande, grande)), false)
 		if y == fila_j:
 			_pintar_jugador(pj)
 			pintado = true
 	if not pintado:
 		_pintar_jugador(pj)
+	while ig < grandes.size():
+		draw_texture_rect(grandes[ig][1], grandes[ig][2], false)  # se apoyan por debajo de la pantalla: tapan lo que haya
+		ig += 1
 	_pintar_polvo(cam)
 	# La hierba alta tapa los pies
 	if not moviendo and casilla(jx, jy).get("encuentro", false):

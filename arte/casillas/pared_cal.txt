@@ -1,0 +1,17 @@
+// Pared encalada lisa, con su zócalo (para casas más anchas sin ventanas repetidas)
+llllllllllllllll
+llllllllllllllll
+lllqllllllllllll
+llllllllllllllll
+llllllllllllllll
+lllllllllllqllll
+llllllllllllllll
+llllllllllllllll
+llllllqlllllllll
+lllllllllllllqll
+llllllllllllllll
+YYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYY
+llllllllllllllll
+lqlllllllqllllll
+llllllllllllllll

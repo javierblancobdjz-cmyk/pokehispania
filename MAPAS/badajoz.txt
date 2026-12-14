@@ -46,7 +46,7 @@ MAPA
 26 E..,,,,,,.......E.,,,.....jjj....EE....E
 27 E..f...jj..b...EE.,,,......b...jj......E
 28 E.................,,,...EE....jjj......E
-29 EEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEE
+29 EEEEEEEEE,,,EEEEEE,,,EEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
@@ -60,6 +60,10 @@ SALIDAS
 39,23 -> vegas 1,7 derecha
 39,24 -> vegas 1,8 derecha
 39,25 -> vegas 1,9 derecha
+// Paso provisional al Badajoz nuevo de la maqueta v6 (se entra por el Puente de la Autonomía) mientras se muda la historia.
+9,29 -> badajoz_v6 84,1 abajo
+10,29 -> badajoz_v6 85,1 abajo
+11,29 -> badajoz_v6 86,1 abajo
 9,0 -> vivero 49,16 arriba
 10,0 -> vivero 50,16 arriba
 11,0 -> vivero 51,16 arriba
@@ -332,6 +336,12 @@ tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Santa Marina
 texto: Calle San Juan. Abajo, Santa Marina y La Alimaña Inglesa.
+
+// Aviso del paso provisional al Badajoz de la maqueta v6 (14-12). Se quitará cuando la historia se mude al mapa nuevo.
+COSA 12,28
+tipo: cartel
+rotulo: Badajoz nuevo
+texto: OBRAS. Por aquí se baja al Badajoz nuevo, el del plano grande. | Está a medio poner: las casas aún tienen la puerta cerrada.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
