@@ -1,0 +1,56 @@
+// Mapa «pena_blanquinegra». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La peña del Badajoz en Valdepasillas (inventada para el juego). De aquí saldrá el recado del balón del Nuevo Vivero.
+
+nombre: Peña blanquinegra
+rotulo: PEÑA BLANQUINEGRA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLssssLLLx
+02 xssssssssssx
+03 xssMMMMMMssx
+04 xssssssssssx
+05 x=ssssssss=x
+06 xssssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> valdepasillas 4,17 abajo
+6,8 -> valdepasillas 4,17 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/barrigon_collar
+id: presidente_pena
+nombre: el presidente de la peña
+texto: Presidente: Bienvenido a la peña blanquinegra. Aquí se viene a sufrir en compañía. | Los domingos, al Nuevo Vivero. El resto de la semana, a hablar del domingo.
+
+COSA 8,6
+tipo: npc
+sprite: personas/abuelo
+id: socio_pena
+nombre: el tío Curro
+texto: Tío Curro: Soy el socio número cuatro. Los tres primeros ya no vienen: uno se mudó, otro se enfadó y el otro soy yo, que me apunté dos veces.
+
+COSA 2,1
+tipo: invisible
+texto: Bufandas blancas y negras de todas las temporadas. La más vieja está zurcida.
+
+COSA 9,1
+tipo: invisible
+texto: Una vitrina con una copa. La placa dice: «Trofeo de verano. Subcampeones».
+
+COSA 5,3
+tipo: invisible
+texto: La mesa de la junta: una quiniela a medio rellenar y un plato de aceitunas.

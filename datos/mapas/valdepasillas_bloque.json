@@ -1,0 +1,65 @@
+{
+	"nombre": "Piso de Valdepasillas",
+	"rotulo": "PISO DE LA TÍA REMEDIOS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLsssssCCsx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xLsssssssaax",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "valdepasillas",
+			"ax": 16,
+			"ay": 7,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "valdepasillas",
+			"ax": 16,
+			"ay": 7,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "tia_remedios",
+			"nombre": "la tía Remedios",
+			"texto": [
+				"Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas.",
+				"El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Siete jaulas en fila. En la séptima, un canario muy gordo te mira sin cantar."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Alpiste, lechuga y una revista: «El canario feliz. Número 214»."
+			]
+		}
+	]
+}

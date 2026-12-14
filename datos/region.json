@@ -231,7 +231,12 @@
 				"torre1_piso2",
 				"torre2_portal",
 				"torre2_piso1",
-				"torre2_piso2"
+				"torre2_piso2",
+				"valdepasillas",
+				"valdepasillas_bloque",
+				"pena_blanquinegra",
+				"cerro_casa",
+				"churreria"
 			],
 			"entrada": {
 				"x": 10,

@@ -753,5 +753,39 @@
 			"nivel_min": 16,
 			"nivel_max": 18
 		}
+	],
+	"valdepasillas_parque": [
+		{
+			"id": "gazapin",
+			"peso": 30,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "pinchurro",
+			"peso": 25,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotora",
+			"peso": 25,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "rayon",
+			"peso": 14,
+			"nivel_min": 4,
+			"nivel_max": 6,
+			"solo_noche": true
+		},
+		{
+			"id": "hozon",
+			"peso": 8,
+			"nivel_min": 5,
+			"nivel_max": 6,
+			"solo_noche": true
+		}
 	]
 }

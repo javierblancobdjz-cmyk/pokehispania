@@ -4,7 +4,7 @@
 // Marina (8-10, viene del Puente de la Universidad por el Paseo Fluvial) y la calle San Juan (30-32, baja de la Plaza de
 // España). «La Alimaña Inglesa» es la tienda grande del juego (parodia inventada, sin logo): cinco plantas. Dos torres de
 // pisos, con portal, ascensor y un vecino en cada piso. En la plaza, la Fermina regala las zapatillas a quien pasa.
-// La avenida de abajo seguirá al oeste hacia el Cerro de Reyes y Valdepasillas (etapa siguiente): hoy la cierran setos.
+// La avenida de abajo sale al oeste (0,12-14) al Cerro de Reyes, en Valdepasillas.
 
 nombre: Santa Marina
 rotulo: SANTA MARINA
@@ -26,9 +26,9 @@ MAPA
 09 E.i.....,,,RRRRRFRRRRRRRRRRRRR,,,....i.....E
 10 E.......,,,RRRRRRRRRRRRRRRkRRR,,,........E.E
 11 E.......,,,.RRRRRRRRRRRRRRRR..,,,..........E
-12 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
-13 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
-14 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+13 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+14 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
 15 E...b.....b.,,.b.....b..,,..............,..E
 16 E....TTTTT..,,..TTTTT...,,..i.n..i...n..,,.E
 17 E.f..TTTTT..,,..TTTTT.i.,,...f......f.i..,.E
@@ -44,6 +44,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,12 -> valdepasillas 40,23 izquierda
+0,13 -> valdepasillas 40,24 izquierda
+0,14 -> valdepasillas 40,25 izquierda
 8,0 -> paseo_oeste 27,20 arriba
 9,0 -> paseo_oeste 28,20 arriba
 10,0 -> paseo_oeste 29,20 arriba
@@ -135,7 +138,9 @@ texto: Torre 2 de Santa Marina. «Prohibido jugar a la pelota en el portal. Y a 
 
 COSA 3,11
 tipo: cartel
-texto: Al Cerro de Reyes y Valdepasillas. Acera levantada: de momento no se pasa.
+sprite: casillas/cartel_izquierda
+rotulo: Cerro de Reyes
+texto: Al oeste, el Cerro de Reyes y Valdepasillas.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
@@ -145,4 +150,3 @@ MIRAR
 16,9 F: La fuente de la plaza. Los gorriones la usan de piscina municipal.
 31,18-32,18 u: Columpios del barrio.
 35,18 t: Un tobogán. Tiene cola.
-1,12-2,14 b: Setos y una acera levantada. Por aquí seguirá la avenida hacia el Cerro de Reyes.

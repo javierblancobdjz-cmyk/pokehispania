@@ -149,6 +149,13 @@
 			],
 			"nombre": "SANTA MARINA",
 			"subtitulo": "Quien sube en ascensor, baja con bolsas"
+		},
+		"valdepasillas": {
+			"mapas": [
+				"valdepasillas"
+			],
+			"nombre": "VALDEPASILLAS",
+			"subtitulo": "En diagonal se llega antes"
 		}
 	}
 }

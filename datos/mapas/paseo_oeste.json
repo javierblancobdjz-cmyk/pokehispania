@@ -16,17 +16,17 @@
 		"~~&RRRRRRRRRRRkRRRRRRRkRRRRRRRRRkRRRRRRR",
 		"~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
 		"~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-		"~~&.............i..,,...b..,,,...b...,,E",
-		"~~&.i....i...i.....,,TTTTTT,,,TTTTTTT,,E",
-		"~~&f.............i.,,TTTTTT,,,TTTTTTT,,E",
-		"~~&...uu....n......,,TTTTTT,,,TTTTTTT,,E",
-		"~~&.......t....i...,,W#P#WW,,,WW#P#WW,,E",
-		"~~&..i..........f..,,,,,,,,,,,,,,,,,,,,E",
-		"~~&....n.f.i..n....,,,,,,,,,,,,,,,,,,,,E",
-		"~~&..............i.......b.,,,....b....E",
-		"~~&.i...i....i....f..b.....,,,b......b.E",
-		"~~&E......E.......E...E....,,,...E....EE",
-		"~~&EEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEE"
+		"~~&,,,..........i..,,...b..,,,...b...,,E",
+		"~~&,,,...i...i.....,,TTTTTT,,,TTTTTTT,,E",
+		"~~&,,,...........i.,,TTTTTT,,,TTTTTTT,,E",
+		"~~&,,,uu....n......,,TTTTTT,,,TTTTTTT,,E",
+		"~~&,,,....t....i...,,W#P#WW,,,WW#P#WW,,E",
+		"~~&,,,..........f..,,,,,,,,,,,,,,,,,,,,E",
+		"~~&,,,.n.f.i..n....,,,,,,,,,,,,,,,,,,,,E",
+		"~~&,,,...........i.......b.,,,....b....E",
+		"~~&,,,..i....i....f..b.....,,,b......b.E",
+		"~~&,,,....E.......E...E....,,,...E....EE",
+		"~~&,,,EEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -76,6 +76,30 @@
 			"ax": 28,
 			"ay": 16,
 			"dir": "arriba"
+		},
+		{
+			"x": 3,
+			"y": 21,
+			"a": "valdepasillas",
+			"ax": 3,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 4,
+			"y": 21,
+			"a": "valdepasillas",
+			"ax": 4,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 21,
+			"a": "valdepasillas",
+			"ax": 5,
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 27,
@@ -227,6 +251,16 @@
 			"tipo": "invisible",
 			"texto": [
 				"Puente de la Universidad, de arcos de hormigón, de 1960."
+			]
+		},
+		{
+			"x": 6,
+			"y": 20,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Valdepasillas",
+			"texto": [
+				"Avenida de Sinforiano Madroñero. Abajo, Valdepasillas y el Cerro de Reyes."
 			]
 		},
 		{

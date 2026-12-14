@@ -3,7 +3,7 @@
 // Badajoz grande, etapa 1 (plano v8 de Javier, 14-12): el Paseo Fluvial, la calle-paseo de la orilla del casco. Dos puentes:
 // el Real (6-8) y el de la Universidad (26-28). Tramo de pinos con columpios cerca del Real y tramo de bares y discotecas
 // hacia Palmas. Al este (filas 8-10) sigue al Badajoz del Puente de Palmas. Al oeste el Guadiana gira y baja al sur.
-// La avenida de Santa Marina sale hacia el sur (27-29) al barrio de Santa Marina. La de Sinforiano Madroñero, en la etapa siguiente.
+// La avenida de Santa Marina sale hacia el sur (27-29) al barrio de Santa Marina. La de Sinforiano Madroñero sale junto al Puente Real (3-5) hacia Valdepasillas.
 
 nombre: Paseo Fluvial
 rotulo: PASEO FLUVIAL
@@ -25,17 +25,17 @@ MAPA
 08 ~~&RRRRRRRRRRRkRRRRRRRkRRRRRRRRRkRRRRRRR
 09 ~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
 10 ~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
-11 ~~&.............i..,,...b..,,,...b...,,E
-12 ~~&.i....i...i.....,,TTTTTT,,,TTTTTTT,,E
-13 ~~&f.............i.,,TTTTTT,,,TTTTTTT,,E
-14 ~~&...uu....n......,,TTTTTT,,,TTTTTTT,,E
-15 ~~&.......t....i...,,W#P#WW,,,WW#P#WW,,E
-16 ~~&..i..........f..,,,,,,,,,,,,,,,,,,,,E
-17 ~~&....n.f.i..n....,,,,,,,,,,,,,,,,,,,,E
-18 ~~&..............i.......b.,,,....b....E
-19 ~~&.i...i....i....f..b.....,,,b......b.E
-20 ~~&E......E.......E...E....,,,...E....EE
-21 ~~&EEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEE
+11 ~~&,,,..........i..,,...b..,,,...b...,,E
+12 ~~&,,,...i...i.....,,TTTTTT,,,TTTTTTT,,E
+13 ~~&,,,...........i.,,TTTTTT,,,TTTTTTT,,E
+14 ~~&,,,uu....n......,,TTTTTT,,,TTTTTTT,,E
+15 ~~&,,,....t....i...,,W#P#WW,,,WW#P#WW,,E
+16 ~~&,,,..........f..,,,,,,,,,,,,,,,,,,,,E
+17 ~~&,,,.n.f.i..n....,,,,,,,,,,,,,,,,,,,,E
+18 ~~&,,,...........i.......b.,,,....b....E
+19 ~~&,,,..i....i....f..b.....,,,b......b.E
+20 ~~&,,,....E.......E...E....,,,...E....EE
+21 ~~&,,,EEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEE
 FIN
 
 SALIDAS
@@ -46,6 +46,9 @@ SALIDAS
 26,0 -> vivero 26,16 arriba
 27,0 -> vivero 27,16 arriba
 28,0 -> vivero 28,16 arriba
+3,21 -> valdepasillas 3,1 abajo
+4,21 -> valdepasillas 4,1 abajo
+5,21 -> valdepasillas 5,1 abajo
 27,21 -> santa_marina 8,1 abajo
 28,21 -> santa_marina 9,1 abajo
 29,21 -> santa_marina 10,1 abajo
@@ -110,6 +113,12 @@ texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 45
 COSA 25,7
 tipo: invisible
 texto: Puente de la Universidad, de arcos de hormigón, de 1960.
+
+COSA 6,20
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Valdepasillas
+texto: Avenida de Sinforiano Madroñero. Abajo, Valdepasillas y el Cerro de Reyes.
 
 COSA 26,19
 tipo: cartel

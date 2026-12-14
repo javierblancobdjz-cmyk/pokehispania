@@ -1,0 +1,52 @@
+// Mapa «churreria». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Churrería de Valdepasillas (inventada para el juego).
+
+nombre: Churrería La Diagonal
+rotulo: CHURRERÍA LA DIAGONAL
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLLLLLLLLx
+02 xMMMMMMMsssx
+03 xssssssssssx
+04 x=ssMMsss=sx
+05 xssssssssssx
+06 x=ssssMMs=sx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> valdepasillas 33,20 abajo
+6,8 -> valdepasillas 33,20 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 3,3
+tipo: npc
+sprite: personas/posadera
+id: churrera
+nombre: la Loli
+texto: La Loli: Churros y porras. Chocolate, también. Lo que no hay es prisa. | A las alimañas no les des, que luego no quieren otra cosa. Me lo dijo una señora con un hurón muy redondo.
+
+COSA 8,5
+tipo: npc
+sprite: personas/guarda_campo
+id: cliente_churros
+nombre: el Tomás
+texto: El Tomás: Vengo del turno de noche en el parque. Jabalíes, tres. Churros, seis. | Cada uno lleva sus cuentas.
+
+COSA 4,2
+tipo: invisible
+texto: El mostrador. Una rueda de churros del tamaño de un volante.
+
+COSA 6,6
+tipo: invisible
+texto: Una mesa con azúcar por todas partes. Alguien ha dibujado en ella un escudo del Badajoz con el dedo.

@@ -16,9 +16,9 @@
 		"E.i.....,,,RRRRRFRRRRRRRRRRRRR,,,....i.....E",
 		"E.......,,,RRRRRRRRRRRRRRRkRRR,,,........E.E",
 		"E.......,,,.RRRRRRRRRRRRRRRR..,,,..........E",
-		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
-		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
-		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
 		"E...b.....b.,,.b.....b..,,..............,..E",
 		"E....TTTTT..,,..TTTTT...,,..i.n..i...n..,,.E",
 		"E.f..TTTTT..,,..TTTTT.i.,,...f......f.i..,.E",
@@ -32,6 +32,30 @@
 		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
+		{
+			"x": 0,
+			"y": 12,
+			"a": "valdepasillas",
+			"ax": 40,
+			"ay": 23,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 13,
+			"a": "valdepasillas",
+			"ax": 40,
+			"ay": 24,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 14,
+			"a": "valdepasillas",
+			"ax": 40,
+			"ay": 25,
+			"dir": "izquierda"
+		},
 		{
 			"x": 8,
 			"y": 0,
@@ -238,8 +262,10 @@
 			"x": 3,
 			"y": 11,
 			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Cerro de Reyes",
 			"texto": [
-				"Al Cerro de Reyes y Valdepasillas. Acera levantada: de momento no se pasa."
+				"Al oeste, el Cerro de Reyes y Valdepasillas."
 			]
 		}
 	],
@@ -302,16 +328,6 @@
 			"solo": "t",
 			"texto": [
 				"Un tobogán. Tiene cola."
-			]
-		},
-		{
-			"x1": 1,
-			"y1": 12,
-			"x2": 2,
-			"y2": 14,
-			"solo": "b",
-			"texto": [
-				"Setos y una acera levantada. Por aquí seguirá la avenida hacia el Cerro de Reyes."
 			]
 		}
 	]

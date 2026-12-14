@@ -1369,6 +1369,24 @@
 			"x": 5,
 			"y": 2
 		},
+		"chelo_disfraces": {
+			"nombre": "la Chelo",
+			"mapa": "cerro_casa",
+			"x": 6,
+			"y": 2
+		},
+		"churrera": {
+			"nombre": "la Loli",
+			"mapa": "churreria",
+			"x": 3,
+			"y": 3
+		},
+		"cliente_churros": {
+			"nombre": "el Tomás",
+			"mapa": "churreria",
+			"x": 8,
+			"y": 5
+		},
 		"venado_viejo": {
 			"nombre": "el venado viejo",
 			"mapa": "claro",
@@ -1729,6 +1747,18 @@
 			"x": 13,
 			"y": 14
 		},
+		"presidente_pena": {
+			"nombre": "el presidente de la peña",
+			"mapa": "pena_blanquinegra",
+			"x": 5,
+			"y": 2
+		},
+		"socio_pena": {
+			"nombre": "el tío Curro",
+			"mapa": "pena_blanquinegra",
+			"x": 8,
+			"y": 6
+		},
 		"posadera_plasencia": {
 			"nombre": "la posadera de la plaza",
 			"mapa": "plasencia",
@@ -2058,6 +2088,54 @@
 			"mapa": "torre_reloj",
 			"x": 4,
 			"y": 2
+		},
+		"corredor_sinforiano": {
+			"nombre": "el Fali",
+			"mapa": "valdepasillas",
+			"x": 12,
+			"y": 9
+		},
+		"vecina_valdepasillas": {
+			"nombre": "la Mamen",
+			"mapa": "valdepasillas",
+			"x": 19,
+			"y": 15
+		},
+		"abuela_patos": {
+			"nombre": "la tía Felisa",
+			"mapa": "valdepasillas",
+			"x": 31,
+			"y": 6
+		},
+		"nino_jabalies": {
+			"nombre": "un niño",
+			"mapa": "valdepasillas",
+			"x": 27,
+			"y": 8
+		},
+		"pajarero_parque": {
+			"nombre": "el Emilio",
+			"mapa": "valdepasillas",
+			"x": 36,
+			"y": 8
+		},
+		"abuelo_cerro": {
+			"nombre": "el tío Baldomero",
+			"mapa": "valdepasillas",
+			"x": 34,
+			"y": 22
+		},
+		"vecino_bufanda": {
+			"nombre": "el Manolín",
+			"mapa": "valdepasillas",
+			"x": 14,
+			"y": 18
+		},
+		"tia_remedios": {
+			"nombre": "la tía Remedios",
+			"mapa": "valdepasillas_bloque",
+			"x": 6,
+			"y": 3
 		},
 		"cuadrilla_abajo": {
 			"nombre": "la cuadrilla del bancal de abajo",

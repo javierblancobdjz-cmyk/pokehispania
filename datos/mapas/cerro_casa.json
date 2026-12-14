@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del Cerro de Reyes",
+	"rotulo": "CASA DEL CERRO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLsssssLLLsx",
+		"xssssssssssx",
+		"xssssMMssssx",
+		"xssssssssssx",
+		"xsaaasssssCx",
+		"xsaaasssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "valdepasillas",
+			"ax": 7,
+			"ay": 24,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "valdepasillas",
+			"ax": 7,
+			"ay": 24,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/tomasa",
+			"id": "chelo_disfraces",
+			"nombre": "la Chelo",
+			"texto": [
+				"La Chelo: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río.",
+				"El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Rollos de tela verde, blanca y negra. Y una caja que dice «LENTEJUELAS (NO ABRIR CON VENTILADOR)»."
+			]
+		},
+		{
+			"x": 5,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una máquina de coser con un pico de cigüeña a medio hacer."
+			]
+		}
+	]
+}
