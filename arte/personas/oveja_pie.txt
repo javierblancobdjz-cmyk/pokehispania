@@ -1,0 +1,17 @@
+// Oveja de pie, de lado (mira a la izquierda): así va detrás del jugador cuando se para
+................
+................
+................
+.....kkkkkkkk...
+..kkkwwwwwwwwkk.
+.keekwwwwwwwwwwk
+kekeekwwwwwwwwwk
+keeeekwwwwwwwwwk
+.kkkkwwwwwwwwwwk
+...kwwwwwwwwwwwk
+..kwwwwwwwwwwwSk
+..kSwwwwwwwwwSSk
+.kAAkkkkkkkkAAk.
+.kAAk......kAAk.
+.kAAk......kAAk.
+.kkkk......kkkk.

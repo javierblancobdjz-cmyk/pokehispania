@@ -1,0 +1,17 @@
+// Oveja andando, paso 2: patas segunda y cuarta en el suelo
+................
+................
+................
+.....kkkkkkkk...
+..kkkwwwwwwwwkk.
+.keekwwwwwwwwwwk
+kekeekwwwwwwwwwk
+keeeekwwwwwwwwwk
+.kkkkwwwwwwwwwwk
+...kwwwwwwwwwwwk
+..kwwwwwwwwwwwSk
+..kSwwwwwwwwwSSk
+.kAAkAAkkAAkAAk.
+.kkkkAAkkkkkAAk.
+....kAAk...kAAk.
+....kkkk...kkkk.

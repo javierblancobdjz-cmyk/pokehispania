@@ -112,13 +112,10 @@ func combatir() -> String:
 
 # ---------------------------------------------------------------- andar
 
-## A dónde lleva dar un paso hacia d desde p (null si el juego no deja): un paso normal o el salto de un bancal.
+## A dónde lleva dar un paso hacia d desde p (null si el juego no deja): un paso normal o el salto de un bancal o de un murito.
 func _destino(p: Vector2i, d: String) -> Variant:
-	var v: Vector2i = M.VEC[d]
-	if d == "abajo" and M.casilla(p.x, p.y + 1).get("bancal", false):
-		return Vector2i(p.x, p.y + 2) if M.transitable(p.x, p.y + 2) else null
-	var q := p + v
-	return q if M.transitable(q.x, q.y) else null
+	var q: Vector2i = M.destino_paso(p.x, p.y, d)  # lo mismo que decide mover(): bancales y muritos de lado incluidos
+	return q if q.x >= 0 else null
 
 ## Camino de pasos hasta (x,y) por donde el juego deja. No pisa salidas (salvo que sean el destino) ni las casillas de «evitar».
 func camino(x: int, y: int, evitar: Array = []) -> Variant:

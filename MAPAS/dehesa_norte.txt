@@ -20,8 +20,8 @@ MAPA
 04 EE.E....b,jjjjjjj..EE..jjj..EE
 05 E........,,,,,,,,,,,,..jjj...E
 06 E..Ef...bbbbbbbb...,...jjj.E.E
-07 EE......b.....Eb...,EE.......E
-08 EEE.jjjjb.jjj..b...,EE.EEEE..E
+07 EE......>.....Eb...,EE.......E
+08 EEE.jjjj>.jjj..b...,EE.EEEE..E
 09 E...jjjjb.jjj..b...,.......,,E
 10 E...jjjj..jjj......,,,,,,,,,.E
 11 EE..........~~~~.......E.....E

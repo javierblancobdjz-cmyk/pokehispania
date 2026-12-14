@@ -103,6 +103,8 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `I` | soportal: arco de la plaza, bajo un tejado | no se pisa |
 | `d` | tapia: muro bajo entre dos niveles de calle | no se pisa |
 | `k` | banco sobre calzada (el `n` va sobre hierba) | no se pisa |
+| `<` | murito de lado | solo se cruza saltando hacia la izquierda (ver «Mapas con barreras») |
+| `>` | murito de lado | solo se cruza saltando hacia la derecha |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 
@@ -184,10 +186,11 @@ Sirven para cualquier mapa (se estrenaron en la ruta de Alcántara: `dehesa_nort
 | combate sin `texto` | Un combate cuya misión es «de frente» (`MISIONES/LEEME.md`) no lleva `texto`, `texto_gana` ni `perras`: lo de antes y lo de después lo dice su misión, y la paga ella. |
 
 - **Bancal (`U`)**: un escalón. Desde arriba se baja de un salto (el jugador cae dos casillas más abajo); desde abajo es un muro. Debajo de cada `U` tiene que haber una casilla que se pise.
+- **Muritos de lado (`<` y `>`)**: como el bancal, pero de lado. El `>` se salta hacia la derecha (de la casilla de su izquierda a la de su derecha) y el `<` hacia la izquierda; desde el otro lado, desde arriba y desde abajo son un muro. Nunca hay salto hacia arriba. A cada lado tiene que haber una casilla que se pise. Su dibujo lleva hierba: van sobre hierba, no sobre calzada. El salto (también el del bancal) es un saltito en arco que no se puede cortar; lo que haya al caer (salida, entrenador que ve, alimaña) pasa ya en el suelo. Sirven de atajo de vuelta: en `dehesa_norte.txt` (del prado del oeste al cercado de setos, hacia el sur), en `sierra_san_pedro.txt` (del campo del sur al pie del pasillo de jara, y del corral de granito hacia el paso) y, con bancal, en `alcantara.txt` (del pueblo a la salida del sur). Las letras son signos porque ya no quedaban letras libres.
 - **Cueva**: `oscuro: si` e `interior: si` arriba del dibujo, paredes `q`, suelo `w`, pedregal `z` (con su línea `hierba z: zona`) y salidas `l`. Fuera, la boca es la letra `o` con su salida.
 - Lo recogido, las pruebas cumplidas y los que se han apartado se guardan en la partida (banderas `cogido_<mapa>_<x>_<y>`, `hecha_<id>`, `vencido_<id>` y la cuenta `cuenta_<clase>`).
 - Una persona puede estar escrita dos veces en la misma casilla, con el mismo `id`: una con `si_no_bandera` (antes: solo dice algo) y otra con `si_bandera` (después: la prueba). Así están Ramiro y Anselmo en la sierra.
-- `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás de Ramiro, el corchero), que nadie se queda encerrado al bajar un bancal o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
+- `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás de Ramiro, el corchero), que nadie se queda encerrado al bajar un bancal, al saltar un murito o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
 
 ## Que las salidas se vean
 

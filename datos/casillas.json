@@ -1,5 +1,5 @@
 {
-	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas; solo cosas planas que se pisan (matas, flores): nada que parezca un obstáculo (una piedra de verdad es la casilla Z). alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio. Y: alcornoque (árbol alto). Z: bolo de granito. U: bancal (bancal: solo se cruza bajando, de un salto a la casilla de debajo; desde abajo y de lado es un muro). o: boca de cueva (se pisa: lleva su salida). q: pared de cueva. w: suelo de cueva. z: pedregal de cueva (saltan alimañas). l: salida de la cueva, con luz. H: escalera de piedra (la de la muralla; se pisa). S: cuesta, calle en escalones (se pisa). V: puerta de muralla con reja cerrada. F: fuente de la plaza (encima de la calzada). I: soportal (arco de la plaza). d: tapia entre dos niveles de calle. k: banco sobre la calzada.",
+	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas; solo cosas planas que se pisan (matas, flores): nada que parezca un obstáculo (una piedra de verdad es la casilla Z). alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio. Y: alcornoque (árbol alto). Z: bolo de granito. U: bancal (bancal: solo se cruza bajando, de un salto a la casilla de debajo; desde abajo y de lado es un muro). o: boca de cueva (se pisa: lleva su salida). q: pared de cueva. w: suelo de cueva. z: pedregal de cueva (saltan alimañas). l: salida de la cueva, con luz. H: escalera de piedra (la de la muralla; se pisa). S: cuesta, calle en escalones (se pisa). V: puerta de muralla con reja cerrada. F: fuente de la plaza (encima de la calzada). I: soportal (arco de la plaza). d: tapia entre dos niveles de calle. k: banco sobre la calzada. < y >: muritos de lado (salto: el murito solo se cruza saltando hacia ese lado, de la casilla de un lado a la del otro; desde el otro lado, desde arriba y desde abajo es un muro; nunca hay salto hacia arriba).",
 	".": {
 		"sprite": "casillas/hierba",
 		"color": "74c365",
@@ -337,5 +337,19 @@
 		"color": "9a6a3c",
 		"solido": true,
 		"nombre": "banco (sobre calzada)"
+	},
+	"<": {
+		"sprite": "casillas/murito_izquierda",
+		"color": "d6dcde",
+		"solido": true,
+		"salto": "izquierda",
+		"nombre": "murito (se salta hacia la izquierda)"
+	},
+	">": {
+		"sprite": "casillas/murito_derecha",
+		"color": "d6dcde",
+		"solido": true,
+		"salto": "derecha",
+		"nombre": "murito (se salta hacia la derecha)"
 	}
 }

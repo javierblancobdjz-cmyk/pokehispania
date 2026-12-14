@@ -27,8 +27,8 @@ MAPA
 12 Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY
 13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
 14 YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y
-15 YZ.....Z.......jjjjjj,,,,,,,Z..Z...Y
-16 YZ.f...Z..YYY..jjjjjj.,YYY,.Z......Y
+15 YZ.....>.......jjjjjj,,,,,,,Z..Z...Y
+16 YZ.f...>..YYY..jjjjjj.,YYY,.Z......Y
 17 YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y
 18 YZZ...........ZZZZZZZZ,...,........Y
 19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY
@@ -37,8 +37,8 @@ MAPA
 22 YZjjjZ.............f........YY.....Y
 23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y
 24 YZjjjZYYYYYYYYY.............YY.jjj.Y
-25 YZjjjZ.........jjjjjjjjjjj..YY..o..Y
-26 YZjjjZ.YY......jjjjjjjjjjj..YYY...YY
+25 YZjjj<.........jjjjjjjjjjj..YY..o..Y
+26 YZjjj<.YY......jjjjjjjjjjj..YYY...YY
 27 YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY
 28 YZ...Z.YY..ZZ.....................YY
 29 YYY,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY

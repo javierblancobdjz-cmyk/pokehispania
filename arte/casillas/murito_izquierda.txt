@@ -1,0 +1,17 @@
+// Murito de piedra de lado: se salta hacia la izquierda (lo alto queda a la derecha); desde la izquierda es un muro
+hhHekASkAakSSkhh
+hhHekaSkaakaSkHh
+hHHekaSkkkkaSkhh
+hhHekkkkSSkkkkhh
+hhHekSSkaSkSSkhh
+hhHekaSkaSkSSkhh
+hhHekaSkASkaSkhh
+hhHekaSkaakaSkhh
+hhHekaSkkkkaSkHh
+hhHekkkkSSkkkkhh
+hhHekSSkaSkSSkhh
+hHHekaSkaSkSSkhh
+hhHekaSkaakaSkhh
+hhHekaSkkkkaSkhh
+hhHekkkkSSkkkkhh
+hhHekASkaSkSSkhh

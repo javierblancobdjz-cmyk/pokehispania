@@ -200,13 +200,24 @@ def clase_de(o):
     if o.get('si_bandera') or o.get('si_no_bandera'): return 'libre'
     return 'fija'
 
-def recorrido(mapas, cas, inicio):
+SALTOS = {'abajo': (0, 1), 'izquierda': (-1, 0), 'derecha': (1, 0)}   # hacia dónde se puede saltar: nunca hacia arriba
+
+def saltos(cas):
+    """Letras que se saltan y hacia dónde: el bancal (U) hacia abajo y los muritos de lado (< y >, «salto» en casillas.json).
+    Solo se cruzan en ese sentido, de la casilla de un lado a la del otro; desde los demás lados son un muro."""
+    r = {}
+    for k, v in cas.items():
+        if v.get('bancal'): r[k] = SALTOS['abajo']
+        elif v.get('salto') in SALTOS: r[k] = SALTOS[v['salto']]
+    return r
+
+def recorrido(mapas, cas, inicio, traza=None):
     """Juega el juego entero «en seco»: sale del principio y va cogiendo lo que se recoge, ganando a quien tapa el paso y
     cumpliendo las pruebas, hasta que no puede hacer nada más. Devuelve (casillas alcanzadas por mapa, errores).
     Errores: cosas a las que no se llega nunca, pruebas que no se pueden cumplir y sitios de los que no se puede volver
     (un bancal que deja encerrado)."""
     solido = {k for k, v in cas.items() if v.get('solido')}
-    bancal = {k for k, v in cas.items() if v.get('bancal')}
+    salta = saltos(cas)
     cosas, salidas, todas = {}, {}, []
     for idm, m in mapas.items():
         if m.get('_roto') or not m['filas']: continue
@@ -244,8 +255,8 @@ def recorrido(mapas, cas, inicio):
         r = []
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             t = (idm, x + dx, y + dy)
-            if dy == 1 and letra(*t) in bancal:
-                t = (idm, x, y + 2)          # bancal: se salta hacia abajo
+            if salta.get(letra(*t)) == (dx, dy):
+                t = (idm, x + 2 * dx, y + 2 * dy)   # bancal o murito: se salta en su sentido, a la casilla del otro lado
             if tapada(t, est): continue
             if t in salidas:
                 d = salidas[t]
@@ -305,6 +316,7 @@ def recorrido(mapas, cas, inicio):
     while True:
         R, arcos = alcance(est, inicio)
         total |= R
+        if traza is not None: traza.append(frozenset(R))   # lo que se alcanza en cada etapa (para comparar dos versiones de los mapas)
         # de dónde se puede volver al principio tal como están ahora las barreras
         atras, cola = {inicio}, [inicio]
         while cola:
@@ -407,6 +419,17 @@ def comprobar(carpeta):
             for x, c in enumerate(f):
                 if c not in cas:
                     errores.append('%s, línea %d: en la casilla %d,%d hay una «%s», que no es ninguna letra de la leyenda' % (F, m['_lineas_filas'][y], x, y, c))
+        # muritos de lado (< y >): a cada lado, en el sentido del salto, una casilla que se pise
+        for y, f in enumerate(filas):
+            for x, c in enumerate(f):
+                v = cas.get(c, {})
+                if v.get('salto') is None: continue
+                if v['salto'] not in SALTOS:
+                    errores.append('%s: la letra «%s» de datos/casillas.json tiene «salto: %s»; solo vale abajo, izquierda o derecha (nunca se salta hacia arriba)' % (F, c, v['salto']))
+                    continue
+                dx, dy = SALTOS[v['salto']]
+                if not pisable(m, x - dx, y - dy) or not pisable(m, x + dx, y + dy):
+                    errores.append('%s, línea %d: el murito «%s» de la casilla %d,%d se salta hacia la %s: necesita una casilla que se pise a cada lado (%d,%d y %d,%d)' % (F, m['_lineas_filas'][y], c, x, y, v['salto'], x - dx, y - dy, x + dx, y + dy))
         if m.get('region') and regiones and m['region'] not in regiones:
             errores.append('%s: la región «%s» no está en el mapa de la región (hay: %s)' % (F, m['region'], ', '.join(sorted(regiones))))
         # hierba y pesca
@@ -633,7 +656,7 @@ def leyenda():
     c = cargar_json('datos/casillas.json')
     for k, v in c.items():
         if k == '_leeme': continue
-        notas = [x for x, si in (('no se pisa', v.get('solido') and not v.get('bancal')), ('solo se cruza bajando', v.get('bancal')), ('hierba alta: saltan alimañas', v.get('encuentro')), ('agua: se pesca', v.get('agua'))) if si]
+        notas = [x for x, si in (('no se pisa', v.get('solido') and not v.get('bancal') and not v.get('salto')), ('solo se cruza bajando', v.get('bancal')), ('solo se cruza saltando hacia la %s' % v.get('salto'), v.get('salto')), ('hierba alta: saltan alimañas', v.get('encuentro')), ('agua: se pesca', v.get('agua'))) if si]
         print('  %s   %-28s %s' % (k, v.get('nombre', v.get('sprite', '').split('/')[-1]), ', '.join(notas)))
     return 0
 

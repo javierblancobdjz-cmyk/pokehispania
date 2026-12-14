@@ -133,3 +133,9 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Partidas guardadas:** siguen valiendo. Cada alimaña conserva sus ataques; al subir de nivel repasa los ataques nuevos de los niveles que ya había pasado (`sabe_hasta`), y crece si ya está en el nivel nuevo o por encima.
 - **Añadir alimañas o ataques** sigue siendo cosa de datos: fila en `datos/ataques.csv`, ficha de la alimaña y, si sale por el campo, `datos/encuentros.json`. El código no lleva nombres de especies ni de ataques.
 - Pruebas: `pruebas/progresion.gd` (parte de la partida que deja humo.gd). `pruebas/medir_jefes.gd` no es una prueba: mide cada jefe con 15 combates de verdad por inicial.
+
+## Cambios del 14-12: andar con pasos y muritos que se saltan
+
+- **Andar:** el jugador alterna dos pasos por dirección (pierna y pierna, con los pies juntos entre uno y otro y un punto de balanceo) y al parar vuelve el dibujo quieto. Andar seguido encadena las casillas en el mismo cuadro, sin parón entre una y otra. Las personas que se acercan o se apartan y las ovejas que siguen también andan con sus pasos (`arte/LEEME_ARTE.md`).
+- **Saltos:** el bancal (`U`) y los muritos de lado nuevos (`<` y `>`) se saltan con un saltito en arco, con sombra en el suelo y polvillo al caer; si existe el autoload `Sonido`, suena `efecto("salto")`. No se puede cortar a medias. Ver `MAPAS/LEEME.md`, «Mapas con barreras».
+- Prueba: `pruebas/andar.gd` (parte de la partida que deja humo.gd; con ventana y `--fotos=<carpeta>` saca tiras de fotogramas).

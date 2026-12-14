@@ -40,6 +40,17 @@ var _rastro_bolo := Vector2i(-1, -1)  ## casilla del último bolo de granito por
 var _estela: Array = []    ## últimas casillas pisadas: por ahí van las ovejas que siguen al jugador
 var _fundido := 0.0        ## fundido a negro (0 = nada, 1 = negro del todo)
 var _fundido_texto := ""
+# --- andar y saltar (pasos del jugador y de lo que camina; saltito de bancales y muritos)
+const SALTO_DUR := 0.36    ## segundos que dura el saltito de un bancal o de un murito
+const POLVO_DUR := 0.32    ## segundos que dura el polvillo al caer
+var _paso_n := 0           ## pasos dados: con cada casilla cambia la pierna (dibujos _paso1 y _paso2)
+var _saltando := false     ## en el aire, saltando un bancal o un murito: no se interrumpe (cuenta como «moviendo»)
+var _salto_t := 0.0        ## por dónde va el salto, de 0 a 1
+var _salto_desde := Vector2.ZERO
+var _polvo_t := -1.0       ## polvillo al caer: segundos desde que cayó (-1 = no hay)
+var _polvo_pos := Vector2.ZERO
+var _anda_f := 0.0         ## cosa que anda: por dónde va de su casilla, de 0 a 1
+var _anda_n := 0           ## cosa que anda: casillas que lleva (para alternar sus patas)
 
 func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	mapa_id = id
@@ -62,6 +73,8 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 		dir = d
 	pos_visual = Vector2(jx, jy) * T
 	moviendo = false
+	_saltando = false
+	_polvo_t = -1.0
 	rotulo_t = 2.5 if str(mapa.get("rotulo", "")) != "" else 0.0
 	_anotar()
 	queue_redraw()
@@ -122,36 +135,94 @@ func _process(delta: float) -> void:
 	if _aviso_t > 0.16:
 		_aviso_t = 0.0
 		queue_redraw()  # el vaivén del aviso de misión
+	if _polvo_t >= 0.0:
+		_polvo_t += delta
+		if _polvo_t > POLVO_DUR:
+			_polvo_t = -1.0
+		queue_redraw()
 	if moviendo:
-		var destino := Vector2(jx, jy) * T
-		pos_visual = pos_visual.move_toward(destino, VEL * Partida.factor_paso() * T * delta)
-		if pos_visual.distance_to(destino) < 0.01:
-			pos_visual = destino
-			moviendo = false
-			_al_llegar()
+		_avanzar(delta)
 		queue_redraw()
 	elif activo():
-		for d in ["arriba", "abajo", "izquierda", "derecha"]:
-			if Input.is_action_pressed(d):
-				mover(d)
-				break
+		_andar_si_aprieta()
 
-## Gira hacia d y, si se puede, empieza a andar una casilla. Devuelve si se ha movido.
+## Si se aprieta una flecha, empieza a andar hacia ella. Devuelve si se ha movido.
+func _andar_si_aprieta() -> bool:
+	for d in ["arriba", "abajo", "izquierda", "derecha"]:
+		if Input.is_action_pressed(d):
+			return mover(d)
+	return false
+
+## Un cuadro de camino hacia la casilla de destino (andando o en el aire). Al llegar, si se sigue apretando la flecha,
+## el paso siguiente empieza en ese mismo cuadro con lo que sobraba: andar seguido no da tirones entre casillas.
+func _avanzar(delta: float) -> void:
+	var destino := Vector2(jx, jy) * T
+	var sobra := 0.0
+	if _saltando:
+		_salto_t += delta / (SALTO_DUR / clampf(Partida.factor_paso(), 1.0, 1.6))
+		if _salto_t < 1.0:
+			pos_visual = _salto_desde.lerp(destino, _salto_t)
+			return
+		_saltando = false  # ha caído: polvillo en el suelo
+		_salto_t = 0.0
+		_polvo_t = 0.0
+		_polvo_pos = destino
+	else:
+		var tramo: float = VEL * Partida.factor_paso() * T * delta
+		var falta := pos_visual.distance_to(destino)
+		if falta - tramo > 0.01:
+			pos_visual = pos_visual.move_toward(destino, tramo)
+			return
+		sobra = tramo - falta
+	pos_visual = destino
+	moviendo = false
+	_al_llegar()
+	if activo() and _andar_si_aprieta() and not _saltando and sobra > 0.0:
+		pos_visual = pos_visual.move_toward(Vector2(jx, jy) * T, minf(sobra, T - 1.0))
+
+## Hacia dónde se salta la casilla (x,y): "abajo" el bancal (U), "izquierda" o "derecha" los muritos de lado (< y >);
+## "" si no es de saltar. Nunca hay salto hacia arriba.
+func salto_de(x: int, y: int) -> String:
+	var c := casilla(x, y)
+	if c.get("bancal", false):
+		return "abajo"
+	var s := str(c.get("salto", ""))
+	return s if s in ["abajo", "izquierda", "derecha"] else ""
+
+## A dónde lleva dar un paso hacia d desde (x,y): la casilla de al lado o, si al lado hay un bancal o un murito que se
+## salta hacia d, la del otro lado (dos más allá). Vector2i(-1, -1) si no se puede. Lo usan mover() y las pruebas.
+func destino_paso(x: int, y: int, d: String) -> Vector2i:
+	var v: Vector2i = VEC[d]
+	if salto_de(x + v.x, y + v.y) == d and transitable(x + v.x * 2, y + v.y * 2):
+		return Vector2i(x + v.x * 2, y + v.y * 2)  # desde el otro lado, desde arriba y desde abajo es un muro
+	if transitable(x + v.x, y + v.y):
+		return Vector2i(x + v.x, y + v.y)
+	return Vector2i(-1, -1)
+
+## Gira hacia d y, si se puede, empieza a andar una casilla (o a saltar un bancal o un murito). Devuelve si se ha movido.
 func mover(d: String) -> bool:
 	dir = d
 	var v: Vector2i = VEC[d]
 	queue_redraw()
-	var salto := 1
-	if d == "abajo" and casilla(jx, jy + 1).get("bancal", false) and transitable(jx, jy + 2):
-		salto = 2  # bancal: se baja de un salto a la casilla de debajo; desde abajo y de lado es un muro
-	elif not transitable(jx + v.x, jy + v.y):
+	var q := destino_paso(jx, jy, d)
+	if q.x < 0:
 		_tropezar(jx + v.x, jy + v.y)
 		return false
 	_estela.append(Vector2i(jx, jy))
 	if _estela.size() > 6:
 		_estela.pop_front()
-	jx += v.x * salto
-	jy += v.y * salto
+	if q != Vector2i(jx, jy) + v:
+		# Saltito en arco: no se puede cortar (mientras dura, «moviendo» sigue puesto y ni el menú ni nada entra);
+		# lo que haya al caer (salida, entrenador que ve, alimaña) pasa en _al_llegar(), ya en el suelo.
+		_saltando = true
+		_salto_t = 0.0
+		_salto_desde = Vector2(jx, jy) * T
+		pos_visual = _salto_desde
+		if has_node("/root/Sonido"):
+			get_node("/root/Sonido").call("efecto", "salto")
+	jx = q.x
+	jy = q.y
+	_paso_n += 1
 	_tropezado = null
 	moviendo = true
 	return true
@@ -162,6 +233,7 @@ func paso(d: String) -> bool:
 		return false
 	pos_visual = Vector2(jx, jy) * T
 	moviendo = false
+	_saltando = false
 	await _al_llegar()
 	return true
 
@@ -670,8 +742,10 @@ func _andar_cosa(o: Dictionary, c: Vector2i) -> void:
 		var desde := Vector2(int(o["x"]), int(o["y"])) * T
 		_mover_cosa(o, q)
 		_anda_cosa = o
+		_anda_n += 1  # con cada casilla cambia de pata
 		var t := 0.0
 		while t < dur:
+			_anda_f = t / dur
 			_anda_pos = desde.lerp(Vector2(q) * T, t / dur)
 			queue_redraw()
 			await get_tree().process_frame
@@ -998,14 +1072,115 @@ func _azar(x: int, y: int, sal: int = 0) -> int:
 func _es_agua(x: int, y: int) -> bool:
 	return casilla(x, y).get("agua", false)
 
+## Qué paso toca ahora al jugador: 0 = quieto (o con los pies juntos, entre un paso y otro); 1 y 2 = cada pierna.
+## Cada casilla es un paso: primero la pierna que toca y, al final de la casilla, los pies juntos.
+func fase_paso() -> int:
+	if not moviendo:
+		return 0
+	if _saltando:
+		return 1 + _paso_n % 2  # en el aire, con las piernas abiertas
+	return _fase(pos_visual.distance_to(Vector2(jx, jy) * T) / T, _paso_n)
+
+## falta: lo que queda de casilla, de 1 a 0. n: cuántas casillas lleva.
+func _fase(falta: float, n: int) -> int:
+	return (1 + n % 2) if falta > 0.42 else 0
+
+## El dibujo del jugador que toca ahora: el quieto de su dirección o uno de sus dos pasos (arte/personas/jugador_*_paso1 y 2).
+func dibujo_jugador() -> String:
+	var base := "personas/jugador_lado" if dir in ["izquierda", "derecha"] else "personas/jugador_" + dir
+	var n := fase_paso()
+	return base if n == 0 or Arte.textura("%s_paso%d" % [base, n]) == null else "%s_paso%d" % [base, n]
+
+## Cuánto está levantado del suelo en el salto (en unidades del mapa): un arco que sube media casilla y baja.
+func altura_salto() -> float:
+	return sin(PI * clampf(_salto_t, 0.0, 1.0)) * T * 0.5 if _saltando else 0.0
+
+## Sombra en el suelo (se queda abajo mientras el jugador o una oveja van por el aire): más pequeña cuanto más alto.
+func _pintar_sombra(p: Vector2, altura: float) -> void:
+	var px := T / 16.0
+	var k: float = roundf(altura / (T * 0.5) * 2.0)  # 0, 1 o 2 puntos menos por cada lado
+	var tinta := Color(0.05, 0.1, 0.08, 0.42)
+	draw_rect(Rect2(p + Vector2((3.0 + k) * px, 13.0 * px), Vector2((10.0 - 2.0 * k) * px, 2.0 * px)), tinta)
+	draw_rect(Rect2(p + Vector2((4.0 + k) * px, 12.0 * px), Vector2((8.0 - 2.0 * k) * px, px)), tinta)
+	draw_rect(Rect2(p + Vector2((4.0 + k) * px, 15.0 * px), Vector2((8.0 - 2.0 * k) * px, px)), tinta)
+
+## Polvillo al caer de un salto: dos nubecillas que se abren a los lados de los pies y se van.
+func _pintar_polvo(cam: Vector2) -> void:
+	if _polvo_t < 0.0:
+		return
+	var px := T / 16.0
+	var f := clampf(_polvo_t / POLVO_DUR, 0.0, 1.0)
+	var k: float = floorf(f * 4.0)  # cuatro momentos, a puntos enteros
+	var claro := Color(Color("f7efd9"), 1.0 - f * 0.7)
+	var ocre := Color(Color("d9bd85"), 1.0 - f * 0.7)
+	var base := _polvo_pos - cam + Vector2(0, 12.0 * px)
+	for lado in [-1.0, 1.0]:
+		var cx: float = (8.0 + lado * (5.0 + k)) * px
+		var arriba: float = -floorf(k / 2.0) * px
+		draw_rect(Rect2(base + Vector2(cx - 2.0 * px, arriba + px), Vector2(4.0 * px, 2.0 * px)), ocre)
+		draw_rect(Rect2(base + Vector2(cx - px, arriba), Vector2(2.0 * px, 2.0 * px)), claro)
+		draw_rect(Rect2(base + Vector2(cx + lado * 3.0 * px - 0.5 * px, arriba - k * px * 0.5), Vector2(px, px)), claro)
+
 func _pintar_jugador(pj: Vector2) -> void:
-	var nombre_sprite := "personas/jugador_lado" if dir in ["izquierda", "derecha"] else "personas/jugador_" + dir
-	var tj := Arte.textura(nombre_sprite)
+	var px := T / 16.0
+	if _saltando:
+		_pintar_sombra(pj, altura_salto())
+		pj.y -= roundf(altura_salto() / px) * px
+	elif moviendo and fase_paso() == 0:
+		pj.y -= px  # balanceo: con los pies juntos, entre paso y paso, el cuerpo sube un punto
+	var tj := Arte.textura(dibujo_jugador())
 	if tj != null:
 		UI.sprite(self, tj, pj, float(T) / tj.get_width(), dir == "derecha")
 	else:
 		draw_rect(Rect2(pj + Vector2(10, 4), Vector2(T - 20, T - 8)), Color("3f8fc0"))
 		draw_rect(Rect2(pj + Vector2(8, 0), Vector2(T - 16, 12)), Color("e0a030"))
+
+## Los que van detrás del jugador (las ovejas): cada uno, una casilla más atrás por donde él ha pasado, andando a la
+## vez que él y con sus patas alternando; si su tramo cruza un bancal o un murito, lo salta como él.
+## Dibujos: <sprite>_paso1 y _paso2 al andar (si no hay ficheros, Arte los saca del dibujo quieto) y <sprite>_pie parado.
+func _pintar_seguidores(cam: Vector2) -> void:
+	var detras := _seguidores()
+	if detras.is_empty():
+		return
+	var px := T / 16.0
+	var avance := 1.0
+	if moviendo:
+		avance = clampf(_salto_t, 0.0, 1.0) if _saltando else 1.0 - clampf(pos_visual.distance_to(Vector2(jx, jy) * T) / T, 0.0, 1.0)
+	for k in detras.size():
+		var i := _estela.size() - 1 - k
+		if i < 0:
+			break
+		var o: Dictionary = detras[k]
+		var hasta: Vector2i = _estela[i]
+		var desde: Vector2i = _estela[i - 1] if moviendo and i >= 1 else hasta
+		if hasta == Vector2i(jx, jy):
+			continue  # el jugador ha vuelto sobre sus pasos y está encima
+		var tramo: Vector2i = hasta - desde
+		if absi(tramo.x) + absi(tramo.y) > 2:
+			desde = hasta
+			tramo = Vector2i.ZERO
+		if tramo.x != 0:
+			o["_der"] = tramo.x > 0
+		var ruta := str(o.get("sprite", ""))
+		var p := Vector2(desde).lerp(Vector2(hasta), avance) * T - cam
+		var tex: Texture2D = null
+		if tramo == Vector2i.ZERO:
+			tex = Arte.textura(ruta + "_pie")
+		elif absi(tramo.x) + absi(tramo.y) == 2:
+			var h: float = sin(PI * avance) * T * 0.5
+			_pintar_sombra(p, h)
+			p.y -= roundf(h / px) * px
+			tex = Arte.paso(ruta, 1 + (_paso_n + k) % 2)
+		else:
+			var n := _fase(1.0 - avance, _paso_n + k)
+			tex = Arte.paso(ruta, n) if n > 0 else Arte.textura(ruta + "_pie")
+			if n == 0:
+				p.y -= px
+		if tex == null:
+			tex = Arte.textura(ruta)
+		if tex != null:
+			# Solo se vuelven los que tienen dibujo de lado propio (miran a la izquierda, como las alimañas).
+			UI.sprite(self, tex, p, float(T) / tex.get_width(), bool(o.get("_der", false)) and Arte.textura(ruta + "_paso1") != null)
 
 ## Adornos que no están en el mapa: matas, flores y piedras en la hierba; orilla de arena, juncos,
 ## nenúfares y rocas en el agua. Salen de la posición de la casilla, no hay que colocarlos a mano.
@@ -1260,6 +1435,13 @@ func _draw() -> void:
 			p = _anda_pos - cam  # va de una casilla a otra
 		var ruta := str(o.get("sprite", "casillas/cartel" if tipo == "cartel" else ("casillas/bolsa" if tipo == "objeto" else "")))
 		var tex := Arte.textura(ruta)
+		if is_same(o, _anda_cosa) and tex != null:
+			# Anda: sus dos pasos alternando (piernas o patas) y, entre uno y otro, un punto más arriba.
+			var n_paso := _fase(1.0 - _anda_f, _anda_n)
+			if n_paso > 0:
+				tex = Arte.paso(ruta, n_paso)
+			else:
+				p.y -= T / 16.0
 		if tex != null:
 			draw_texture_rect(tex, Rect2(p, Vector2(T, T)), false)
 		else:
@@ -1272,14 +1454,7 @@ func _draw() -> void:
 			draw_rect(Rect2(c + Vector2(-T * 0.04, -T * 0.13), Vector2(T * 0.08, T * 0.15)), UI.TINTA)
 			draw_rect(Rect2(c + Vector2(-T * 0.04, T * 0.06), Vector2(T * 0.08, T * 0.07)), UI.TINTA)
 	# Las ovejas recogidas van detrás del jugador, por donde ha pasado.
-	var detras := _seguidores()
-	for k in detras.size():
-		if k >= _estela.size():
-			break
-		var ce: Vector2i = _estela[_estela.size() - 1 - k]
-		var ts := Arte.textura(str(detras[k].get("sprite", "")))
-		if ts != null and ce != Vector2i(jx, jy):
-			draw_texture_rect(ts, Rect2(Vector2(ce) * T - cam, Vector2(T, T)), false)
+	_pintar_seguidores(cam)
 	# Árboles y jugador, de arriba abajo: lo de más abajo tapa a lo de más arriba.
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))
@@ -1304,6 +1479,7 @@ func _draw() -> void:
 			pintado = true
 	if not pintado:
 		_pintar_jugador(pj)
+	_pintar_polvo(cam)
 	# La hierba alta tapa los pies
 	if not moviendo and casilla(jx, jy).get("encuentro", false):
 		var th := Arte.textura(str(casilla(jx, jy).get("sprite", "")))
