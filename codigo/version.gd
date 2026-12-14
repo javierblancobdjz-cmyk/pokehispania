@@ -4,7 +4,8 @@ extends RefCounted
 ##    El número es el del próximo paso a todos: la beta enseña «v0.X beta» y, cuando Javier dice «pásalo a todos»,
 ##    ese mismo paquete pasa a ser la «v0.X» (herramientas/pasar_a_todos.sh sube luego el número del fuente).
 ##  - datos/novedades.json: número → de 3 a 6 líneas cortas en lenguaje de jugador. Se rellena en cada paso a todos.
-##  - La hoja sale sola al abrir el juego, una vez por versión y por aparato (user://novedades.json), y se puede
+##  - La hoja «En esta actualización» sale sola a todos al abrir el juego, una vez por versión y por aparato
+##    (user://novedades.json), y se puede
 ##    volver a ver en el Menú («Novedades · v0.X»).
 
 const RUTA := "res://datos/version.txt"
@@ -69,18 +70,21 @@ static func marcar_vista() -> void:
 static func toca() -> bool:
 	return ruta_vistas != "" and numero() != "" and not novedades().is_empty() and vista() != numero()
 
-## La hoja del tema común: título, una fila por novedad y el botón «¡A jugar!».
+## La hoja del tema común (formato de Javier, 14-12 19:06): «En esta actualización», debajo y pequeño
+## «PokeHispania v0.X», las novedades en lista numerada (1, 2, 3…) y el botón «¡A jugar!».
 static func hoja() -> Dictionary:
 	var filas: Array = []
+	var k := 0
 	for l in novedades():
+		k += 1
 		var s := str(l)
-		var k := s.find(": ")
-		# «Título corto: detalle»: el título en grande y el detalle debajo.
-		if k > 0 and k <= 30:
-			filas.append({"titulo": s.substr(0, k), "sub": s.substr(k + 2, 1).to_upper() + s.substr(k + 3), "icono": [Color("d9a63a"), "aviso"]})
+		var c := s.find(": ")
+		# «Título corto: detalle»: el título en grande, con su número, y el detalle debajo.
+		if c > 0 and c <= 30:
+			filas.append({"titulo": "%d. %s" % [k, s.substr(0, c)], "sub": s.substr(c + 2, 1).to_upper() + s.substr(c + 3)})
 		else:
-			filas.append({"titulo": s, "sub": "", "icono": [Color("d9a63a"), "aviso"]})
-	return {"titulo": "Novedades de la v" + numero(), "dato": NOMBRE, "filas": filas, "fila_de_pagina": [-1], "boton": "¡A jugar!"}
+			filas.append({"titulo": "%d. %s" % [k, s], "sub": ""})
+	return {"titulo": "En esta actualización", "dato": NOMBRE + " v" + numero(), "filas": filas, "fila_de_pagina": [-1], "boton": "¡A jugar!"}
 
 ## Enseña la hoja y espera a «¡A jugar!».
 static func ver(P) -> void:
@@ -89,12 +93,11 @@ static func ver(P) -> void:
 		return
 	await P.decir([" · ".join(PackedStringArray(novedades()))], {}, {"hoja": hoja()})
 
-## Al abrir el juego: la hoja, si toca. Quien empieza de cero en este aparato no la ve (no tiene «antes»).
+## Al abrir el juego, antes de entrar en la partida: la hoja, si toca. Sale a todos, una vez por versión y aparato.
 static func al_abrir(P) -> void:
 	if Partida.args.has("prueba") and ruta_vistas.begins_with("user://"):
 		return  # las pruebas no tocan lo apuntado en el aparato (la suya pone su propio fichero)
 	if not toca():
 		return
-	if Partida.hay_partida():
-		await ver(P)
+	await ver(P)
 	marcar_vista()

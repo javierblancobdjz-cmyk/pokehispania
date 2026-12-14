@@ -77,9 +77,15 @@ func _correr() -> void:
 	Version.al_abrir(P)
 	await cuadros(6)
 	var t = arriba()
-	ok(t is Dialogo and t.extra.has("hoja") and str(t.extra["hoja"]["titulo"]) == "Novedades de la v" + n, "al abrir el juego sale la hoja «Novedades de la v%s»" % n)
+	ok(t is Dialogo and t.extra.has("hoja") and str(t.extra["hoja"]["titulo"]) == "En esta actualización" and str(t.extra["hoja"]["dato"]) == "PokeHispania v" + n, "al abrir el juego sale la hoja «En esta actualización», con «PokeHispania v%s» en pequeño" % n)
 	if t is Dialogo and t.extra.has("hoja"):
-		ok(t.extra["hoja"]["filas"].size() == l.size() and str(t.extra["hoja"].get("boton", "")) == "¡A jugar!", "con sus %d líneas y el botón «¡A jugar!»" % l.size())
+		var filas: Array = t.extra["hoja"]["filas"]
+		var numeradas := filas.size() == l.size()
+		for i in filas.size():
+			if not str(filas[i]["titulo"]).begins_with("%d. " % (i + 1)):
+				numeradas = false
+		ok(numeradas and str(t.extra["hoja"].get("boton", "")) == "¡A jugar!", "en lista numerada del 1 al %d y con el botón «¡A jugar!»" % l.size())
+		ok(P.mundo.visible == false, "sale antes de entrar en la partida (sobre la pantalla de título)")
 	await foto("novedades_2_hoja")
 	P.pulsar("aceptar")
 	await cuadros(6)
@@ -94,7 +100,10 @@ func _correr() -> void:
 	Partida.ruta_guardado = "res://pruebas/_tmp/no_hay_partida.json"
 	Version.al_abrir(P)
 	await cuadros(4)
-	ok(not (arriba() is Dialogo and arriba().extra.has("hoja")) and Version.vista() == n, "quien empieza de cero no ve la hoja (no tiene «antes»)")
+	ok(arriba() is Dialogo and arriba().extra.has("hoja"), "sale a todos: también en un aparato sin partida guardada")
+	P.pulsar("aceptar")
+	await cuadros(6)
+	ok(Version.vista() == n, "y queda apuntada")
 	Partida.ruta_guardado = ruta
 	# 4. En el Menú.
 	P.pulsar("aceptar")  # Continuar
