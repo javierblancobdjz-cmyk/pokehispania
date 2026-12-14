@@ -102,7 +102,7 @@ func andar_seguido(d: String, n: int, tira: String = "") -> Dictionary:
 		if not M.moviendo:
 			if Vector2i(M.jx, M.jy) == fin:
 				break
-			if i > 0:
+			if i > 0 and total > 0:  # antes de arrancar no cuenta: parado y mirando a otro lado, primero gira (GIRO_MS)
 				parados += 1
 		else:
 			total += 1

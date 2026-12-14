@@ -227,7 +227,7 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Un sitio nuevo:** otra entrada en `datos/carteles.json` con sus `mapas` de fuera; mientras no tenga textos, solo sale la banda.
 - En las pruebas los carteles están apagados salvo con `--carteles=1`. Prueba: `pruebas/carteles.gd` (parte de la partida que deja humo.gd; con ventana y `--cap=<carpeta>` deja capturas).
 - `pruebas/tanda1.gd` falla en «la mata saca raras bastante más a menudo» desde antes de estos cambios (4 de 4 pasadas sobre la fuente 2a13647): pendiente de mirar.
-- **Zapatillas y modo lento (14-12, tarde):** con las zapatillas puestas se va al trote (×1,8, como antes) y con ellas quitadas, despacio (`paso_lento` en `datos/config.json`, ×0,55). Quien todavía no tiene zapatillas anda al paso de siempre (×1). El botón del panel dice «Al trote» o «Despacio» y al cambiar sale un aviso corto abajo del mapa.
+- **Zapatillas y modo lento (14-12, tarde):** con las zapatillas puestas se va al trote (×1,8, como antes) y con ellas quitadas, despacio (desde «andar más cómodo»: 7 y 4 casillas por segundo; `paso_lento` queda en 1). Quien todavía no tiene zapatillas anda al paso de siempre (×1). El botón del panel dice «Al trote» o «Despacio» y al cambiar sale un aviso corto abajo del mapa.
 - **Carteles de sitio, corregido el mismo 14-12 (Javier: «demasiada info»):** se quitó el cartel grande con «¿Sabías que…?» y «Aquí descubrirás…». Queda solo la banda con el nombre y el subtítulo (1,8 s, sin parar el juego), también la primera vez. Lo del párrafo anterior sobre el cartel entero ya no vale. Los textos largos siguen en Drive (`carteles_de_sitio_2026-12-14.md`).
 
 ## Tramo 5 «Tajo arriba»: mapas (14-12, solo beta)
@@ -235,3 +235,13 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - 16 mapas nuevos (Riberos del Tajo, Garrovillas, el monte de las jaras `jaraltajo_1…5` y `_centro`, Villarreal de San Carlos, Salto del Gitano y sus interiores) del parche de Drive `POKEHISPANIA/tajo_arriba_2026-12-14`. Se abre el norte de Alcántara. Textos PROVISIONALES: las misiones 30-38 van en otro encargo.
 - **Cambiado al meterlo:** la jefa es **Herminia la Buitrera** (antes Petra; ids `herminia_buitrera`, `ayudante_herminia`, `herminia_villarreal`) y la colmenera **la Maruja** (antes la Visi; id `maruja`); el castúo fuerte de los textos se suavizó según las fichas de personajes; las entradas al monte desde Garrovillas y Villarreal pasan a 3 casillas (norma de salidas anchas); Garrovillas va en la celda [12,7] y Monfragüe en la [15,7] del mapa de región (chocaba con la Sierra de San Pedro), con codos en sus rutas; la cría `perdigon` de dos zonas nuevas pasa a `patirroja` (salía pasada de su nivel de crecer); el pescador que tapa el puente baja de 13 a 12; el perfil de creador ya puede viajar a un sitio que no se llama como su mapa.
 - Medida de jefes (`pruebas/medir_jefes.gd`, casos nuevos al final de CASOS).
+
+## Andar más cómodo (14-12, tarde; solo beta)
+
+Todo en `codigo/mundo.gd` (la cruceta del panel no se ha tocado). Prueba: `pruebas/andar_comodo.gd`.
+
+1. **Girar sin dar paso:** parado y mirando a otro lado, un toque de menos de `GIRO_MS` (100 ms) solo gira; mantenido, anda. Si ya mira hacia ahí o viene andando, no hay espera.
+2. **Chocar se nota:** al empujar contra algo que no se pisa mueve las piernas en el sitio y suena «choque» (`codigo/sonido.gd`), como mucho cada `CHOQUE_CADA` (0,34 s).
+3. **Velocidades:** `VEL` = 4 casillas por segundo al paso; con zapatillas 7 (`velocidad` 1,75 en `datos/objetos.json`). Sustituye al «×0,55» del modo lento de las 17:18: sin zapatillas ahora es 4 (antes de hoy era 6). El perfil de creador sigue a 18.
+4. **Al cerrarse un texto, menú o combate** con la flecha apretada no se echa a andar hasta soltarla.
+5. **Varias flechas apretadas:** manda la última (`dir_apretada()`).

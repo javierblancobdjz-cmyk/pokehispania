@@ -82,7 +82,7 @@ func _correr() -> void:
 		ids.append(str(z.get("id", "")))
 	ok(ids.size() == 5 and ids.has("cruceta") and ids.has("hablar") and ids.has("herr1") and ids.has("herr2") and ids.has("menu"), "caminando: cruceta, Hablar · Ver, zapatillas, objeto a mano y Menú en el panel (%s)" % ", ".join(ids))
 	Partida.datos["corriendo"] = false
-	ok(Partida.factor_paso() < 0.8, "con las zapatillas quitadas se anda despacio (x%.2f)" % Partida.factor_paso())
+	ok(is_equal_approx(P.mundo.VEL * Partida.factor_paso(), 4.0), "con las zapatillas quitadas se anda al paso (%.0f casillas por segundo)" % (P.mundo.VEL * Partida.factor_paso()))
 	var antes := bool(Partida.datos["corriendo"])
 	P.panel.tocar(P.panel.zona_id("herr1"))  # Zapatillas
 	ok(P.mundo.aviso_corto == "Zapatillas puestas: al trote" and P.mundo.aviso_corto_t > 0.0, "al cambiar sale un aviso corto: «%s»" % P.mundo.aviso_corto)

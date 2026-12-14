@@ -3,7 +3,7 @@
 	"zapatillas": {
 		"nombre": "Zapatillas",
 		"clase": "calzado",
-		"velocidad": 1.8,
+		"velocidad": 1.75,
 		"descripcion": "Con ellas puestas se va al trote; quitadas, despacio.",
 		"icono": "iconos/zapatillas"
 	},

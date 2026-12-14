@@ -296,7 +296,7 @@ func especiales() -> Array:
 ## Cuánto multiplica el paso lo que se lleva puesto (zapatillas).
 func factor_paso() -> float:
 	if Nube.creador and bool(datos.get("rapido", true)):
-		return 3.0  # perfil de creador: andar rápido
+		return 4.5  # perfil de creador: andar rápido (18 casillas por segundo)
 	if not bool(datos.get("corriendo", false)):
 		# Con las zapatillas quitadas se anda despacio (modo lento). Quien aún no tiene zapatillas, al paso de siempre.
 		return clampf(float(Datos.cfg("paso_lento", 0.55)), 0.3, 1.0) if tiene_calzado() else 1.0

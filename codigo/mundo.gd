@@ -9,7 +9,9 @@ const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quié
 const CartelSitio = preload("res://codigo/cartel_sitio.gd")    ## cartel de presentación al entrar en cada sitio
 
 const T := 48
-const VEL := 6.0  # casillas por segundo
+const VEL := 4.0  # casillas por segundo, al paso (con zapatillas, ×1,75 = 7: datos/objetos.json)
+const GIRO_MS := 100       ## apretar menos que esto una dirección a la que no se mira solo gira, sin dar el paso
+const CHOQUE_CADA := 0.34  ## segundos entre golpecitos al empujar contra algo (menos de 3 por segundo)
 var pantalla := Vector2(960, 720)  ## trozo de mapa que se ve; en el móvil en vertical es más alto
 var tapa := 0.0  ## alto de pantalla (unidades del mapa) que tapa el panel táctil por abajo: la cámara centra sin él
 var sin_escena := false  ## true: los textos se leen sin que nadie entre en escena (el creador leyendo personajes)
@@ -54,6 +56,14 @@ var _vuelo := {}            ## animación de Volar en marcha (codigo/vuelo.gd); 
 # --- andar y saltar (pasos del jugador y de lo que camina; saltito de bancales y muritos)
 const SALTO_DUR := 0.36    ## segundos que dura el saltito de un bancal o de un murito
 const POLVO_DUR := 0.32    ## segundos que dura el polvillo al caer
+var _pila_dir: Array = []   ## flechas apretadas, por orden: manda la última
+var _giro_d := ""           ## dirección a la que se acaba de girar y aún no se ha echado a andar
+var _giro_t := 0.0
+var _esperar_soltar := false  ## al cerrarse un texto, menú o combate: no se anda hasta soltar la flecha
+var _habia_pantalla := false
+var _choque_t := 0.0        ## >0: está empujando contra algo (mueve las piernas en el sitio)
+var _choque_reloj := 0.0
+var _choque_son := 0.0
 var _paso_n := 0           ## pasos dados: con cada casilla cambia la pierna (dibujos _paso1 y _paso2)
 var _saltando := false     ## en el aire, saltando un bancal o un murito: no se interrumpe (cuenta como «moviendo»)
 var _salto_t := 0.0        ## por dónde va el salto, de 0 a 1
@@ -206,18 +216,56 @@ func _process(delta: float) -> void:
 		if _polvo_t > POLVO_DUR:
 			_polvo_t = -1.0
 		queue_redraw()
+	var apretada := dir_apretada()
+	var hay_pantalla: bool = principal != null and not principal.pila.is_empty()
+	if _habia_pantalla and not hay_pantalla and apretada != "":
+		_esperar_soltar = true  # se acaba de cerrar un texto con la flecha apretada: que no eche a andar solo
+	_habia_pantalla = hay_pantalla
+	if apretada == "":
+		_esperar_soltar = false
+		_giro_d = ""
+	_choque_son = maxf(0.0, _choque_son - delta)
+	if _choque_t > 0.0:
+		_choque_t -= delta
+		_choque_reloj += delta
+		queue_redraw()
 	if moviendo:
 		_avanzar(delta)
 		queue_redraw()
 	elif activo():
-		_andar_si_aprieta()
+		_andar_si_aprieta(delta)
 
-## Si se aprieta una flecha, empieza a andar hacia ella. Devuelve si se ha movido.
-func _andar_si_aprieta() -> bool:
+## La flecha que manda ahora: de las apretadas, la última que se pulsó ("" si ninguna).
+func dir_apretada() -> String:
 	for d in ["arriba", "abajo", "izquierda", "derecha"]:
 		if Input.is_action_pressed(d):
-			return mover(d)
-	return false
+			if not _pila_dir.has(d):
+				_pila_dir.append(d)
+		else:
+			_pila_dir.erase(d)
+	return "" if _pila_dir.is_empty() else str(_pila_dir.back())
+
+## Si se aprieta una flecha, empieza a andar hacia ella. Devuelve si se ha movido.
+## Parado y mirando a otro lado, primero gira: solo anda si la flecha sigue apretada GIRO_MS (un toque corto gira
+## sin dar el paso). «seguido»: viene andando (acaba de llegar a una casilla), así que no hay espera.
+func _andar_si_aprieta(delta := 0.0, seguido := false) -> bool:
+	var d := dir_apretada()
+	if d == "" or _esperar_soltar:
+		return false
+	if seguido or (d == dir and _giro_d != d):
+		_giro_d = ""
+		return mover(d)
+	if _giro_d != d:
+		dir = d
+		_giro_d = d
+		_giro_t = 0.0
+		queue_redraw()
+		return false
+	_giro_t += delta
+	if _giro_t * 1000.0 < GIRO_MS:
+		return false
+	_giro_d = ""
+	return mover(d)
 
 ## Un cuadro de camino hacia la casilla de destino (andando o en el aire). Al llegar, si se sigue apretando la flecha,
 ## el paso siguiente empieza en ese mismo cuadro con lo que sobraba: andar seguido no da tirones entre casillas.
@@ -243,7 +291,7 @@ func _avanzar(delta: float) -> void:
 	pos_visual = destino
 	moviendo = false
 	_al_llegar()
-	if activo() and _andar_si_aprieta() and not _saltando and sobra > 0.0:
+	if activo() and _andar_si_aprieta(0.0, true) and not _saltando and sobra > 0.0:
 		pos_visual = pos_visual.move_toward(Vector2(jx, jy) * T, minf(sobra, T - 1.0))
 
 ## Hacia dónde se salta la casilla (x,y): "abajo" el bancal (U), "izquierda" o "derecha" los muritos de lado (< y >);
@@ -272,6 +320,7 @@ func mover(d: String) -> bool:
 	queue_redraw()
 	var q := destino_paso(jx, jy, d)
 	if q.x < 0:
+		_chocar()
 		_tropezar(jx + v.x, jy + v.y)
 		return false
 	_estela.append(Vector2i(jx, jy))
@@ -292,6 +341,16 @@ func mover(d: String) -> bool:
 	_tropezado = null
 	moviendo = true
 	return true
+
+## Empujar contra algo que no se pisa: mueve las piernas en el sitio y suena un golpecito (sin repetirlo sin parar).
+func _chocar() -> void:
+	if _choque_t <= 0.0:
+		_choque_reloj = 0.0
+	_choque_t = 0.2
+	if _choque_son <= 0.0:
+		_choque_son = CHOQUE_CADA
+		if has_node("/root/Sonido"):
+			get_node("/root/Sonido").call("efecto", "choque")
 
 ## Para pruebas: da un paso entero de golpe, sin animación, y espera a lo que provoque.
 func paso(d: String) -> bool:
@@ -1229,7 +1288,7 @@ func _es_agua(x: int, y: int) -> bool:
 ## Cada casilla es un paso: primero la pierna que toca y, al final de la casilla, los pies juntos.
 func fase_paso() -> int:
 	if not moviendo:
-		return 0
+		return (1 + int(_choque_reloj / 0.17) % 2) if _choque_t > 0.0 else 0  # empujando contra algo: pasos en el sitio
 	if _saltando:
 		return 1 + _paso_n % 2  # en el aire, con las piernas abiertas
 	return _fase(pos_visual.distance_to(Vector2(jx, jy) * T) / T, _paso_n)
