@@ -16,7 +16,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'MAPAS')
 DESTINO = os.path.join(RAIZ, 'datos', 'mapas')
 DESTINO_JUEGO = DESTINO
-LISTAS = ['texto', 'texto_gana', 'texto_despues', 'texto_cumple', 'texto_abre']   # campos de varias pantallas, separadas con |
+LISTAS = ['texto', 'texto_gana', 'texto_despues', 'texto_cumple', 'texto_abre', 'texto_cierre', 'texto_pierde']   # campos de varias pantallas, separadas con |
 NUMEROS = ['nivel', 'perras', 'vista', 'cantidad']
 DIRS = ['arriba', 'abajo', 'izquierda', 'derecha']
 CABECERA = ['nombre', 'rotulo', 'interior', 'region', 'pesca', 'oscuro', 'al_perder']
@@ -500,6 +500,14 @@ def comprobar(carpeta):
                     errores.append('%s: «equipo» va como «especie:nivel:Mote | especie:nivel:Mote» (pone «%s»)' % (L, t))
             if o.get('captura') and o['captura'] not in ('si', 'no'):
                 errores.append('%s: «captura» tiene que ser si o no' % L)
+            if o.get('hora') and o['hora'] not in ('crepusculo', 'no_crepusculo'):
+                errores.append('%s: «hora» tiene que ser crepusculo o no_crepusculo (pone «%s»)' % (L, o['hora']))
+            if o.get('recuerdo'):
+                objs = json.load(open(os.path.join(RAIZ, 'datos', 'objetos.json'), encoding='utf-8'))
+                if o['recuerdo'] not in objs or o['recuerdo'].startswith('_'):
+                    errores.append('%s: el recuerdo «%s» no está en datos/objetos.json' % (L, o['recuerdo']))
+                elif o.get('guion') != 'combate':
+                    errores.append('%s: «recuerdo» solo vale en una cosa con «guion: combate»' % L)
             for at in [x.strip() for x in o.get('ataques', '').split('|') if x.strip()]:
                 if at not in ataques_validos:
                     errores.append('%s: el ataque «%s» no existe' % (L, at))

@@ -192,6 +192,20 @@ Sirven para cualquier mapa (se estrenaron en la ruta de Alcántara: `dehesa_nort
 - Una persona puede estar escrita dos veces en la misma casilla, con el mismo `id`: una con `si_no_bandera` (antes: solo dice algo) y otra con `si_bandera` (después: la prueba). Así están Ramiro y Anselmo en la sierra.
 - `mapas.py` comprueba todo esto jugando el mapa entero: que lo que pide cada prueba existe y se puede reunir ANTES de necesitarlo (una pana no puede estar detrás de Ramiro, el corchero), que nadie se queda encerrado al bajar un bancal, al saltar un murito o al salir de una cueva, y que quien se aparta no cae pegado a su puesto.
 
+## Un combate único a su hora: el Viejo del Risco (14-12)
+
+En `sierra_san_pedro.txt`, en lo alto del bolo de granito de 2,10 (junto al paso escondido de 3,12), está el lince legendario. Usa las líneas de siempre de un combate (`guion: combate`, `especie`, `nivel`, `mote`, `ataques`, `aviso_red`, `entrada: jefe`, `si_bandera`, `si_no_bandera: vencido_<id>` para que no vuelva al ganarle) y cinco nuevas, que valen para cualquier cosa del mapa:
+
+| Línea | Qué hace |
+|---|---|
+| `hora: crepusculo` | Solo está al amanecer o al atardecer (horas del aparato; los tramos, en `datos/config.json`, «crepusculo»: hoy de 6 a 9 y de 18 a 21). `hora: no_crepusculo` = solo a las demás horas (así está el bolo vacío, con huellas, a mediodía). |
+| `cuaderno: visto` | Al ganarle se dice que queda apuntado en el Cuaderno como visto (el combate ya lo apunta al empezar; no se captura). |
+| `recuerdo: pincel_lince` | Al ganarle se lleva ese objeto de `datos/objetos.json` (clase `recuerdo`: no se usa, no se reparte al empezar, sale en la Mochila). Una sola vez. |
+| `texto_cierre` | Lo que se dice después del recuerdo (la Dra. Blanco). |
+| `texto_pierde` | Lo que se dice si se pierde (después de despertar donde diga `al_perder`). |
+
+El nivel (22) salió de medirlo con `pruebas/medir_jefes.gd` (caso `viejo_risco`).
+
 ## Que las salidas se vean
 
 Cada salida lleva su camino (`,` o calzada `R`) hasta el borde y, al lado, un cartel con flecha: un `cartel` con `sprite: casillas/cartel_arriba` (o `cartel_abajo`, `cartel_izquierda`, `cartel_derecha`) y su `rotulo` con el sitio al que lleva. El cartel va a un lado del camino, nunca encima, y no en una casilla donde luego aparezca otra cosa por una bandera.

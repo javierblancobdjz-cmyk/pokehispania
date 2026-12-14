@@ -39,6 +39,13 @@ const EFECTOS := {
 		{"dur": 0.3, "f0": 1175, "f1": 1175, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.34, "cae": 0.9},
 	],
 	"salto": [{"dur": 0.13, "f0": 280, "f1": 760, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.3, "cae": 0.6}],
+	"aleteo": [  # Volar: tres golpes de ala, cada uno un soplo de aire que sube y se apaga
+		{"dur": 0.12, "f0": 900, "f1": 2600, "onda": "ruido", "vol": 0.3, "cae": 0.8},
+		{"dur": 0.08, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.12, "f0": 1000, "f1": 2800, "onda": "ruido", "vol": 0.3, "cae": 0.8},
+		{"dur": 0.08, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.16, "f0": 1100, "f1": 3200, "onda": "ruido", "vol": 0.26, "cae": 1.0},
+	],
 	"alerta": [
 		{"dur": 0.06, "f0": 988, "f1": 988, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.34, "cae": 0.2},
 		{"dur": 0.03, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},

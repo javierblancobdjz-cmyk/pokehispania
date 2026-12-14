@@ -70,6 +70,8 @@ func _correr() -> void:
 			Partida.datos["banderas"] = {}
 			if o.has("si_bandera"):
 				Partida.poner_bandera(str(o["si_bandera"]))
+			# Y la hora justa, si solo está a ciertas horas («hora: crepusculo», el Viejo del Risco).
+			Datos._hora_forzada = {"crepusculo": 7, "no_crepusculo": 12}.get(str(o.get("hora", "")), -1)
 			if not M.objeto_visible(o):
 				mal.append("%s %d,%d no se puede hacer aparecer" % [id, o["x"], o["y"]])
 				continue
@@ -77,6 +79,7 @@ func _correr() -> void:
 			if M.transitable(int(o["x"]), int(o["y"])):
 				mal.append("%s %d,%d (%s) se atraviesa" % [id, o["x"], o["y"], str(o.get("sprite", o.get("tipo", "")))])
 	Partida.datos["banderas"] = guardadas
+	Datos._hora_forzada = -1
 	ok(mal.is_empty() and cosas > 100, "las %d personas, carteles y cosas de los %d mapas tapan su casilla %s" % [cosas, mapas.size(), str(mal)])
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit()

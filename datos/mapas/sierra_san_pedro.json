@@ -435,6 +435,63 @@
 			]
 		},
 		{
+			"x": 2,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "alimanas/lincandela",
+			"id": "viejo_risco",
+			"nombre": "el Viejo del Risco",
+			"guion": "combate",
+			"entrada": "jefe",
+			"hora": "crepusculo",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"especie": "lincandela",
+			"nivel": 22,
+			"mote": "Viejo del Risco",
+			"ataques": "mirada_ambar | marca_territorio | pincel_fuego | salto_candela",
+			"aviso_red": "Al lince no se le captura: se le deja vivir.",
+			"cuaderno": "visto",
+			"recuerdo": "pincel_lince",
+			"texto": [
+				"En lo alto del risco, un lince viejo te mira sin moverse. Es el Viejo del Risco, el macho que manda en esta sierra.",
+				"Tiene canos los pinceles de las orejas y una cicatriz en el hocico. No huye: te está midiendo."
+			],
+			"texto_gana": [
+				"El Viejo del Risco se sienta en lo alto del bolo y te mira un largo rato con sus ojos ámbar.",
+				"Luego se da la vuelta, salta entre las jaras y se va al monte, sin prisa.",
+				"Donde estaba, enganchado en una jara, queda un mechón negro: el pincel de su oreja."
+			],
+			"texto_cierre": [
+				"Al rato sube la Dra. Blanco por el sendero, con los prismáticos al cuello: lo ha visto todo desde el arroyo.",
+				"Dra. Blanco: ¿Lo has visto irse? Así tiene que ser.",
+				"Dra. Blanco: Al lince no se le tiene: se le deja vivir. Que siga siendo el amo de su risco."
+			],
+			"texto_pierde": [
+				"Cuando vuelves a mirar hacia la sierra, el risco está vacío. El Viejo del Risco volverá otra tarde, cuando caiga el sol."
+			]
+		},
+		{
+			"x": 2,
+			"y": 10,
+			"tipo": "invisible",
+			"hora": "no_crepusculo",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"En lo alto del bolo de granito hay pelos pardos y unas huellas redondas, sin uñas. Alguien sube aquí a otear al amanecer y al atardecer."
+			]
+		},
+		{
+			"x": 2,
+			"y": 10,
+			"tipo": "invisible",
+			"si_bandera": "vencido_viejo_risco",
+			"texto": [
+				"El risco está vacío. El Viejo se fue al monte, y allí sigue."
+			]
+		},
+		{
 			"x": 32,
 			"y": 21,
 			"tipo": "cosa",

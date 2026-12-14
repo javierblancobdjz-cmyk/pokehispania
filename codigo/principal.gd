@@ -15,6 +15,7 @@ const Espera = preload("res://codigo/espera.gd")
 const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
 const NotaMal = preload("res://codigo/nota_mal.gd")  ## «Esto está mal» del creador (botón sobre el mapa y tecla F8)
+const Vuelo = preload("res://codigo/vuelo.gd")
 
 const TECLAS := {
 	"arriba": [KEY_UP, KEY_W],
@@ -375,7 +376,8 @@ func abrir_menu() -> void:
 			if await Creador.menu(self):
 				break
 		elif que == "Equipo":
-			await gestionar_equipo()
+			if await gestionar_equipo():
+				break  # ha volado: el menú se cierra
 		elif que == "Cuaderno de campo":
 			if Partida.tiene_cuaderno():
 				await ver_cuaderno()
@@ -470,25 +472,34 @@ func ver_equipo(modo: String = "ver", inicial: int = 0) -> int:
 	cerrar(p)
 	return r
 
-func gestionar_equipo() -> void:
+## Devuelve true si se ha volado a otro sitio (entonces el menú se cierra).
+func gestionar_equipo() -> bool:
 	var equipo: Array = Partida.datos["equipo"]
 	if equipo.is_empty():
 		await decir("Todavía no te acompaña ninguna alimaña.")
-		return
+		return false
 	var sel := 0
 	while true:
 		var i: int = await ver_equipo("ver", sel)
 		if i < 0:
-			return
+			return false
 		sel = i
 		var ind: Dictionary = equipo[i]
-		var op: int = await elegir(Alimana.nombre(ind), ["Poner la primera", "Darle ungüento (%d)" % Partida.cuantos("unguento"), "Atrás"], true)
+		var ops: Array = ["Poner la primera", "Darle ungüento (%d)" % Partida.cuantos("unguento"), "Atrás"]
+		if Vuelo.sabe_volar(ind):
+			ops.insert(2, "Volar")  # codigo/vuelo.gd: a un sitio ya visitado del mapa de la región
+		var op: int = await elegir(Alimana.nombre(ind), ops, true)
+		if op >= 0 and op < ops.size() and ops[op] == "Volar":
+			if await Vuelo.volar(self, ind):
+				return true
+			continue
 		if op == 0 and i != 0:
 			equipo[i] = equipo[0]
 			equipo[0] = ind
 			sel = 0
 		elif op == 1:
 			await usar_unguento(ind)
+	return false
 
 ## Devuelve true si se ha gastado un ungüento.
 func usar_unguento(ind: Dictionary) -> bool:

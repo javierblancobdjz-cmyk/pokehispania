@@ -150,3 +150,18 @@ func es_de_noche() -> bool:
 	return h >= int(cfg("hora_noche", 20)) or h < int(cfg("hora_dia", 7))
 
 var _noche_forzada := -1  # -1 reloj real; 0 día; 1 noche (para pruebas)
+
+## ¿Es ahora amanecer o atardecer? (config.json, «crepusculo»: [desde, hasta) en horas enteras del aparato)
+## Sin ese apartado en config.json, cuenta como crepúsculo a cualquier hora.
+func es_crepusculo() -> bool:
+	var h: int = Time.get_datetime_dict_from_system()["hour"] if _hora_forzada < 0 else _hora_forzada
+	var c = cfg("crepusculo", {})
+	if not (c is Dictionary) or (not c.has("amanecer") and not c.has("atardecer")):
+		return true
+	for tramo in ["amanecer", "atardecer"]:
+		var r = c.get(tramo, [])
+		if r is Array and r.size() == 2 and h >= int(r[0]) and h < int(r[1]):
+			return true
+	return false
+
+var _hora_forzada := -1  # -1 reloj real; 0..23 la hora que se quiera (para pruebas)

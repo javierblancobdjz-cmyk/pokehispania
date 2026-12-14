@@ -1,0 +1,37 @@
+# Rabolumbre · Zorro rojo (adulto)
+# Dibujo: dibujos/rabolumbre.png (se pinta en arte/alimanas/rabolumbre.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: rabolumbre
+nombre: Rabolumbre
+nombre_comun: Zorro rojo (adulto)
+nombre_latin: Vulpes vulpes
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 76
+ataque: 82
+defensa: 64
+velocidad: 96
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:4 | carrera:8 | zorreria:11 | mordisco:15 | salto_raton:18 | salto_candela:23 | hopo_lumbre:30
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Casi cualquier sitio: monte, dehesa, campos de cultivo, riberas y las afueras de los pueblos
+comportamiento: Caza ratones con un salto en arco, cayendo encima con las patas delanteras; come de todo: conejos, insectos, higos o uvas
+dato: Es el carnívoro salvaje más extendido del mundo
+fuente: Sin contrastar

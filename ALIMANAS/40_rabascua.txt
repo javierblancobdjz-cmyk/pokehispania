@@ -1,0 +1,37 @@
+# Rabascua · Zorro rojo (joven)
+# Dibujo: dibujos/rabascua.png (se pinta en arte/alimanas/rabascua.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: rabascua
+nombre: Rabascua
+nombre_comun: Zorro rojo (joven)
+nombre_latin: Vulpes vulpes
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: rabolumbre
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 28
+
+vida: 58
+ataque: 64
+defensa: 52
+velocidad: 74
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:4 | carrera:8 | zorreria:11 | mordisco:15 | salto_raton:18 | salto_candela:23 | hopo_lumbre:30
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Casi cualquier sitio: monte, dehesa, campos de cultivo, riberas y las afueras de los pueblos
+comportamiento: En otoño deja a su familia y recorre muchos kilómetros buscando un territorio propio
+dato: La punta blanca del rabo, que en castellano se llama hopo, se ve de lejos en el monte
+fuente: Sin contrastar

@@ -126,6 +126,17 @@ def comprobar(carpeta):
             e('alimana: «%s» no es ninguna alimaña (mira ALIMANAS/)' % f['alimana'])
         if tipo == 'vencer' and f.get('rival') and f['rival'] not in rivales:
             e('rival: «%s» no es ningún combate fijo de los mapas (hay: %s)' % (f['rival'], ', '.join(sorted(rivales)) or 'ninguno'))
+        # Pantallas solo para una inicial («{inicial=pincelin} …»): que exista esa alimaña, y que la del lince
+        # (las partidas de antes del 14-12) tenga al lado su versión para la del zorro, que la sustituye.
+        for c, v in f.items():
+            if not c.startswith('texto'):
+                continue
+            iniciales = re.findall(r'\{inicial=([^}]*)\}', v)
+            for ini in iniciales:
+                if ini.strip() not in alimanas:
+                    e('%s: «{inicial=%s}» no es ninguna alimaña' % (c, ini))
+            if 'pincelin' in [i.strip() for i in iniciales] and 'raposin' not in [i.strip() for i in iniciales]:
+                e('%s: hay una pantalla «{inicial=pincelin}» sin su versión «{inicial=raposin}» (el zorro es la inicial de fuego desde el 14-12)' % c)
         if tipo != 'recoger':
             for c in ('cosa', 'cuantas'):
                 if f.get(c):

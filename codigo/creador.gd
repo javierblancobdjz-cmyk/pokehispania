@@ -42,20 +42,62 @@ static func preparar() -> void:
 	for id in ["red", "red_fina", "unguento", "caldo"]:
 		d["objetos"][id] = 99
 	for id in Datos.objetos:
-		if not str(id).begins_with("_"):
+		if not str(id).begins_with("_") and str(Datos.objetos[id].get("clase", "")) != "recuerdo":
 			d["objetos"][str(id)] = max(1, int(d["objetos"].get(str(id), 0)))
 	d["objetos"]["perras"] = 9999
+	equipo_vuelo()
+	if bool(d["banderas"].get(BANDERA_VUELO, false)):
+		return  # equipo ya puesto (Lincandela + Zancanegra): la regla de las iniciales no vuelve a meter nada
 	var mejor := 0
 	for ind in d["equipo"]:
 		mejor = max(mejor, int(ind["nivel"]))
 	if mejor < 25:
-		for inicial in ["pincelin", "chapotin", "ocelin"]:
+		for inicial in ["raposin", "chapotin", "ocelin"]:
 			var id: String = inicial
 			while str(Datos.alimanas.get(id, {}).get("evoluciona_a", "")) != "":
 				id = str(Datos.alimanas[id]["evoluciona_a"])
 			if d["equipo"].size() < 6 and Datos.alimanas.has(id):
 				d["equipo"].append(Alimana.crear(id, 40))
 				d["cuaderno"][id] = "capturada"
+
+const BANDERA_VUELO := "equipo_vuelo_hecho"
+const EQUIPO_VUELO := ["lincandela", "zancanegra"]  ## D-POKEHISPANIA-EQUIPO-PRUEBA-VUELO: el equipo de la partida de creador
+const NIVEL_VUELO := 40
+
+## Una sola vez (bandera «equipo_vuelo_hecho»): el equipo queda en Lincandela + Zancanegra de nivel 40, con Vuelo.
+## Las demás pasan al arca (no se pierde ninguna). La Lincandela que ya tenía se queda tal cual (la de más nivel,
+## del equipo o del arca); si no tenía, se le pone una. La Zancanegra es nueva, sin mote, nivel 40 y con Vuelo.
+## Se guarda y se sube por la vía normal (Partida.guardar_solo / Nube): aquí no se toca el servidor.
+static func equipo_vuelo() -> void:
+	if not Nube.creador:
+		return
+	var d: Dictionary = Partida.datos
+	if bool(d["banderas"].get(BANDERA_VUELO, false)):
+		return
+	var todas: Array = d["equipo"] + d["caja"]
+	var nuevo: Array = []
+	for especie in EQUIPO_VUELO:
+		var elegida: Dictionary = {}
+		if especie == "lincandela":
+			for ind in todas:
+				if ind["especie"] == especie and (elegida.is_empty() or int(ind["nivel"]) > int(elegida["nivel"])):
+					elegida = ind
+		if elegida.is_empty():
+			elegida = Alimana.crear(especie, NIVEL_VUELO)
+		if especie == "zancanegra" and not elegida["ataques"].has("vuelo"):
+			if elegida["ataques"].size() >= Alimana.MAX_ATAQUES:
+				elegida["ataques"].pop_front()
+			elegida["ataques"].append("vuelo")
+		d["cuaderno"][especie] = "capturada"
+		nuevo.append(elegida)
+	var caja: Array = []
+	for ind in todas:
+		if not nuevo.any(func(n): return is_same(n, ind)):
+			caja.append(ind)
+	d["equipo"] = nuevo
+	d["caja"] = caja
+	d["banderas"][BANDERA_VUELO] = true
+	Partida.guardar_solo()  # guardado de siempre: en el aparato y, con cuenta, subida de fondo
 
 ## Todos los mapas del paquete con una casilla por donde entrar: [{id, nombre, x, y, dir}].
 static func mapas() -> Array:

@@ -190,7 +190,7 @@ func _correr() -> void:
 # ---------------------------------------------------------------- tablas
 
 func _datos() -> void:
-	ok(Datos.ataques.size() == 64, "hay 64 ataques (%d)" % Datos.ataques.size())
+	ok(Datos.ataques.size() == 68, "hay 68 ataques: los 64 del 14-12 más Zorrería, Salto del ratón, Hopo de lumbre y Vuelo (%d)" % Datos.ataques.size())
 	var viejos := ["zarpazo", "embestida", "mordisco", "cornada", "picotazo", "aleteo", "picado", "chispa", "mirada_ambar", "salto_candela", "chapuzon", "coletazo", "remolino", "hojarasca", "latigo_jara", "sol_dehesa", "hozada", "polvareda", "berrea", "acecho", "garra_sigilosa", "pedorreta", "cernido"]
 	var faltan: Array = []
 	for id in viejos:
@@ -209,7 +209,7 @@ func _datos() -> void:
 		if int(Datos.ataques[id]["potencia"]) == 0 and not Alimana.CAMBIOS.has(e):
 			raros.append(id)
 	ok(raros.is_empty() and por_efecto.size() == 8, "los ocho efectos están en uso y no hay ninguno desconocido: %s %s" % [str(por_efecto), str(raros)])
-	ok(Datos.orden_alimanas.size() == 38 and not Datos.alimanas.has("barbazon"), "hay 38 alimañas y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
+	ok(Datos.orden_alimanas.size() == 41 and not Datos.alimanas.has("barbazon"), "hay 41 alimañas (las 38 más las tres del zorro) y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
 	var sin_dibujo: Array = []
 	for id in ["navajero", "gabatin", "vareton", "crotorin", "perdigon", "rastrojin", "cuchareta", "ululin"]:
 		var txt := FileAccess.get_file_as_string("res://arte/alimanas/%s.txt" % id)

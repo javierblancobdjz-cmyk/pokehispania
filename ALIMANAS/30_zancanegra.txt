@@ -25,7 +25,7 @@ defensa: 50
 velocidad: 56
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | aleteo:5 | chapuzon:9 | arpon:16 | picado:20 | ventolera:28
+ataques: picotazo:1 | aleteo:5 | chapuzon:9 | arpon:16 | picado:20 | vuelo:24 | ventolera:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

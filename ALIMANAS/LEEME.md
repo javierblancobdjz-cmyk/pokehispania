@@ -77,6 +77,11 @@ Cada fichero `NN_nombre.txt` es una alimaña. Se abre con cualquier editor de te
 | `36_rastrojin.txt` | Rastrojín | Avutarda (pollo) | aire | cría | 54 | 44 | 44 | 36 | barbona (nivel 18) |
 | `37_cuchareta.txt` | Cuchareta | Rana común (renacuajo) | agua | cría | 32 | 30 | 32 | 46 | charquera (nivel 7) |
 | `38_ululin.txt` | Ululín | Búho real (pollo) | noche | cría | 46 | 46 | 42 | 40 | granduque (nivel 18) |
+| `39_raposin.txt` | Raposín | Zorro rojo (cachorro) | fuego | cría | 44 | 48 | 40 | 58 | rabascua (nivel 14) |
+| `40_rabascua.txt` | Rabascua | Zorro rojo (joven) | fuego | joven | 58 | 64 | 52 | 74 | rabolumbre (nivel 28) |
+| `41_rabolumbre.txt` | Rabolumbre | Zorro rojo (adulto) | fuego | adulto | 76 | 82 | 64 | 96 | — |
+
+Desde el 14-12 la inicial de fuego es el zorro (Raposín); el lince deja de ser inicial: Lincandela es `capturable: no` (legendario: el Viejo del Risco de la Sierra de San Pedro). Quien ya tenga Pincelín, Pardillama o Lincandela los conserva y siguen creciendo igual.
 
 Los dibujos están en `dibujos/` (uno por alimaña y `_todas.png`). Son copias para mirar: el dibujo de verdad es el texto de `arte/alimanas/<id>.txt`.
 
@@ -90,6 +95,7 @@ Los dibujos están en `dibujos/` (uno por alimaña y `_todas.png`). Son copias p
 | `mordisco` | Mordisco | neutro | 50 | 95 |  |
 | `bufido` | Bufido | neutro | 0 | 100 | `baja_ataque`: baja el ataque del rival |
 | `marca_territorio` | Marca de territorio | neutro | 0 | 100 | `baja_defensa`: baja la defensa del rival |
+| `zorreria` | Zorrería | neutro | 0 | 100 | `baja_precision`: el rival falla más |
 | `cornada` | Cornada | neutro | 62 | 90 |  |
 | `topetazo` | Topetazo | neutro | 70 | 90 |  |
 | `chispa` | Chispa | fuego | 40 | 100 |  |
@@ -97,6 +103,8 @@ Los dibujos están en `dibujos/` (uno por alimaña y `_todas.png`). Son copias p
 | `pincel_fuego` | Pinceles de fuego | fuego | 65 | 95 |  |
 | `salto_candela` | Salto candela | fuego | 80 | 85 |  |
 | `emboscada` | Emboscada candente | fuego | 90 | 90 | `aturde`: 3 de cada 10 veces el rival pierde el turno |
+| `salto_raton` | Salto del ratón | fuego | 65 | 95 |  |
+| `hopo_lumbre` | Hopo de lumbre | fuego | 90 | 90 | `baja_defensa`: baja la defensa del rival |
 | `chapuzon` | Chapuzón | agua | 40 | 100 |  |
 | `lenguetazo` | Lengüetazo | agua | 45 | 100 |  |
 | `croar` | Croar | agua | 0 | 100 | `baja_precision`: el rival falla más |
@@ -138,6 +146,7 @@ Los dibujos están en `dibujos/` (uno por alimaña y `_todas.png`). Son copias p
 | `picado` | Picado | aire | 72 | 90 |  |
 | `arranque` | Arranque | aire | 75 | 95 |  |
 | `ventolera` | Ventolera | aire | 85 | 85 |  |
+| `vuelo` | Vuelo | aire | 65 | 95 | fuera de combate, «Volar» (Menú > Equipo) lleva a un sitio ya visitado |
 | `acecho` | Acecho | noche | 50 | 100 |  |
 | `ululato` | Ululato | noche | 0 | 100 | `baja_ataque`: baja el ataque del rival |
 | `letrina` | Letrina | noche | 0 | 100 | `baja_precision`: el rival falla más |

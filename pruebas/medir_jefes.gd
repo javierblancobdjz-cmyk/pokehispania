@@ -27,6 +27,9 @@ const CASOS := [
 	["furtivo_charca", "sierra_san_pedro", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "furtivo charca 9-10"],
 	["cabecilla_furtivos", "sierra_san_pedro", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "cabecilla 10-10-10"],
 	["barquero_lucio", "alcantara", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "barquero 11-11-12"],
+	# El Viejo del Risco (14-12): tras el barquero, con un equipo de cuatro a nivel 14 (la inicial ya crecida a su segunda forma).
+	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["patirroja", 14], ["granduque", 14]], 3, 0, "Viejo del Risco (lince)"],
+	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["granduque", 14], ["berreon", 14]], 3, 0, "Viejo del Risco (equipo con un solo tierra)"],
 ]
 
 var P
@@ -182,11 +185,14 @@ func _correr() -> void:
 		if o.is_empty():
 			print("JEFE|%s|NO ESTÁ en %s" % [caso[0], caso[1]])
 			continue
+		if Partida.args.has("nivel_jefe"):
+			o = o.duplicate()
+			o["nivel"] = int(Partida.args["nivel_jefe"])  # para probar otros niveles sin tocar el mapa
 		var suyos: Array = []
 		for r in [M.rival_de(o)] + M._reserva_de(o):
 			suyos.append("%s nv %d %s (vida %d, atq %d, def %d, vel %d)" % [r["especie"], r["nivel"], str(r["ataques"]), Alimana.vida_max(r), Alimana.valor(r, "ataque"), Alimana.valor(r, "defensa"), Alimana.valor(r, "velocidad")])
 		print("RIVAL|%s|%s" % [caso[0], " + ".join(suyos)])
-		for ini in ["pincelin", "chapotin", "ocelin"]:
+		for ini in ["raposin", "pincelin", "chapotin", "ocelin"]:
 			var gana := 0
 			var gasto := 0
 			var caidas := 0
@@ -194,7 +200,10 @@ func _correr() -> void:
 			for s in n:
 				Partida.datos["equipo"].clear()
 				for e in caso[2]:
-					Partida.datos["equipo"].append(Alimana.crear(ini if e[0] == "INI" else e[0], e[1]))
+					var esp: String = ini if e[0] == "INI" else e[0]
+					while e[0] == "INI" and str(Datos.alimanas[esp].get("evoluciona_a", "")) != "" and int(e[1]) >= int(Datos.alimanas[esp]["nivel_evolucion"]):
+						esp = str(Datos.alimanas[esp]["evoluciona_a"])  # la inicial, ya crecida si su nivel lo pide
+					Partida.datos["equipo"].append(Alimana.crear(esp, e[1]))
 				if s == 0:
 					for ind in Partida.datos["equipo"]:
 						mias.append("%s nv %d %s" % [ind["especie"], ind["nivel"], str(ind["ataques"])])

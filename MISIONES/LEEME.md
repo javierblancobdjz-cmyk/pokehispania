@@ -63,7 +63,7 @@ python3 herramientas/misiones.py lista
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
 | `sola` | `si` = en `vencer` y `prueba`, se cumple sola al ganar o al cumplir la prueba, sin volver a quien la dio (la 27: la da la cámara y se cumple al ganar al cabecilla). |
 | `fundido` | Un letrero (por ejemplo `Al día siguiente`): al empezar la misión la pantalla se va a negro con ese letrero y vuelve, antes de `texto_inicio`. |
-| `{inicial=pincelin}` | Delante de una pantalla de un texto: esa pantalla solo sale a quien eligió esa inicial. |
+| `{inicial=pincelin}` | Delante de una pantalla de un texto: esa pantalla solo sale a quien eligió esa inicial. Desde el 14-12 la Profesora da Raposín (zorro) en vez de Pincelín (lince): cada pantalla `{inicial=pincelin}` (para las partidas de antes) va con su versión `{inicial=raposin}`; `misiones.py` lo comprueba. |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |
 
 Una misión `vencer` se cumple con la bandera `vencido_<id del combate>` y volviendo a quien la dio. Si el combate del mapa lleva `captura: si` (Barrigón), esa bandera solo se pone al CAPTURARLO con la red, no al debilitarlo. Quien da la misión no puede ser el propio combate: tienen que ser dos cosas del mapa con distinto `id`.

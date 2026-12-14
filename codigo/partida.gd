@@ -271,8 +271,8 @@ func primera_en_pie() -> int:
 func dar_especiales() -> Array:
 	var nuevos: Array = []
 	for id in Datos.objetos:
-		if str(id).begins_with("_") or cuantos(id) > 0:
-			continue
+		if str(id).begins_with("_") or cuantos(id) > 0 or str(Datos.objetos[id].get("clase", "")) == "recuerdo":
+			continue  # un recuerdo (el pincel del lince) no se reparte: se gana
 		datos["objetos"][id] = 1
 		nuevos.append(str(Datos.objetos[id].get("nombre", id)))
 	if str(datos.get("atajo", "")) == "" and not especiales().is_empty():

@@ -106,6 +106,11 @@ func objeto_visible(o: Dictionary) -> bool:
 		return false
 	if o.has("si_no_bandera") and Partida.bandera(o["si_no_bandera"]):
 		return false
+	match str(o.get("hora", "")):  # «hora: crepusculo» = solo al amanecer o al atardecer (el Viejo del Risco)
+		"crepusculo":
+			return Datos.es_crepusculo()
+		"no_crepusculo":
+			return not Datos.es_crepusculo()
 	return true
 
 func objeto_en(x: int, y: int) -> Variant:
@@ -426,7 +431,7 @@ func _guion_profesora() -> void:
 		await P.decir([
 			"Profesora Encina: ¡Por fin! Te estaba esperando.",
 			"Llevo media vida estudiando las alimañas de Extremadura y me hacen falta ojos en el campo.",
-			"En las cestas de la mesa hay tres crías que hemos sacado adelante aquí: un lince, una nutria y un lagarto ocelado.",
+			"En las cestas de la mesa hay tres crías que hemos sacado adelante aquí: un zorro, una nutria y un lagarto ocelado.",
 			"Elige una. Será tu compañera de viaje.",
 		])
 		return
@@ -634,6 +639,8 @@ func _guion_combate(o: Dictionary) -> void:
 		if str(o.get("marca", "")) != "":
 			Partida.poner_marca(str(o.get("especie", "")), str(o["marca"]))
 	elif res != "victoria":
+		if res == "derrota" and o.has("texto_pierde"):
+			await P.decir(o["texto_pierde"])  # el Viejo del Risco: «vuelve otra tarde»
 		return
 	Partida.poner_bandera(b)
 	print("COMBATE vencido ", o.get("id", ""))
@@ -642,6 +649,17 @@ func _guion_combate(o: Dictionary) -> void:
 	if premio > 0:
 		Partida.sumar("perras", premio)
 		texto.append("Recibes %d perras." % premio)
+	# «cuaderno: visto»: se dice que queda apuntada como vista (el combate ya la apuntó al empezar).
+	var esp := str(o.get("especie", ""))
+	if str(o.get("cuaderno", "")) == "visto" and Partida.tiene_cuaderno() and str(Partida.datos["cuaderno"].get(esp, "")) == "vista":
+		texto.append("%s queda apuntada en el Cuaderno de campo como vista." % str(Datos.alimanas[esp]["nombre"]))
+	# «recuerdo: id»: un objeto de datos/objetos.json (clase recuerdo) que se lleva quien gana, una sola vez.
+	var rec := str(o.get("recuerdo", ""))
+	if rec != "" and Datos.objetos.has(rec) and Partida.cuantos(rec) <= 0:
+		Partida.datos["objetos"][rec] = 1
+		texto.append("Te llevas un recuerdo: %s." % str(Datos.objetos[rec].get("nombre", rec)).to_lower())
+	if o.has("texto_cierre"):
+		texto.append_array(o["texto_cierre"])
 	if not texto.is_empty():
 		await P.decir(texto)
 	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)

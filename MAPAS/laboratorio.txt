@@ -39,7 +39,7 @@ COSA 3,3
 tipo: cosa
 sprite: casillas/cesta
 guion: inicial
-especie: pincelin
+especie: raposin
 
 COSA 4,3
 tipo: cosa

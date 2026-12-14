@@ -1,0 +1,37 @@
+# Raposín · Zorro rojo (cachorro)
+# Dibujo: dibujos/raposin.png (se pinta en arte/alimanas/raposin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: raposin
+nombre: Raposín
+nombre_comun: Zorro rojo (cachorro)
+nombre_latin: Vulpes vulpes
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: rabascua
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 14
+
+vida: 44
+ataque: 48
+defensa: 40
+velocidad: 58
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | chispa:4 | carrera:8 | zorreria:11 | mordisco:15 | salto_raton:18 | salto_candela:23 | hopo_lumbre:30
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Casi cualquier sitio: monte, dehesa, campos de cultivo, riberas y las afueras de los pueblos
+comportamiento: Nace a finales del invierno en la zorrera; sale a jugar a la boca de la madriguera y aprende a cazar con sus hermanos
+dato: Nace de color chocolate, casi negro, y con los ojos azules; a las pocas semanas se vuelve rojizo
+fuente: Sin contrastar

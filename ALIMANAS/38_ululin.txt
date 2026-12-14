@@ -25,7 +25,7 @@ defensa: 42
 velocidad: 40
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: zarpazo:1 | acecho:4 | ululato:8 | vuelo_silencioso:12 | garra_sigilosa:16 | presa_nocturna:24 | noche_cerrada:30
+ataques: zarpazo:1 | acecho:4 | ululato:8 | vuelo_silencioso:12 | garra_sigilosa:16 | vuelo:20 | presa_nocturna:24 | noche_cerrada:30
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
