@@ -4,6 +4,7 @@ extends Control
 signal cerrado(valor)
 
 const UI = preload("res://codigo/ui.gd")
+const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## chapa «Cambiar frase» del creador (codigo/cambiar_frase.gd)
 
 var paginas: Array = []
 var opciones: Array = []
@@ -15,10 +16,12 @@ var auto := false         ## true: texto que pasa solo (no espera a que se toque
 var evita := Rect2()      ## zona que la lista no debe tapar (la ficha en combate): si la taparía, la lista va dentro de la caja, en columnas
 const FILAS_REJILLA := 3
 var lista_fuera := false  ## true: las opciones las pinta el panel táctil, no la caja
+var origen := {}          ## de dónde sale el texto (opcional; lo usa la chapa «Cambiar frase», codigo/cambiar_frase.gd)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	CambiarFrase.enganchar(self)  # solo con la marca de creador; si no, no hace nada
 
 func _ultima() -> bool:
 	return i >= paginas.size() - 1

@@ -183,6 +183,7 @@ const TEMA := {
 	"chapa_por_mirar": Color("d9d9d2"), "chapa_vale": Color("8a9a45"), "chapa_a_corregir": Color("d98a62"),
 	"aviso": Color("b5603a"), "franja_nota": Color("f6e2d6"), "franja_corregido": Color("fbf3c9"),
 	"punteado": Color("d9d9d2"),
+	"franja_ahora": Color("e4e4dd"),                              # «Ahora: …» de «Cambiar frase» (codigo/cambiar_frase.gd)
 	# notas del creador: chapa por estado (y la tinta de su letra), botón «Esto está mal» y la marca en la foto
 	"chapa_enviada": Color("f2e08a"), "chapa_en_curso": Color("4a6f8c"), "chapa_en_beta": Color("8a9a45"), "chapa_descartada": Color("8b8b86"),
 	"tinta_enviada": Color("2a2a2a"), "tinta_en_curso": Color("ffffff"), "tinta_en_beta": Color("ffffff"), "tinta_descartada": Color("ffffff"),

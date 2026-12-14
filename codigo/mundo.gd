@@ -3,6 +3,7 @@ extends Node2D
 
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
+const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
 
 const T := 48
 const VEL := 6.0  # casillas por segundo
@@ -277,7 +278,7 @@ func _al_entrar() -> void:
 		return
 	Partida.poner_bandera(b)
 	bloqueado = true
-	await principal.decir(ae["texto"])
+	await principal.decir(ae["texto"], CambiarFrase.origen_al_entrar(mapa_id))
 	bloqueado = false
 
 ## Misiones que empiezan solas o que se cumplen al llegar a un sitio. Devuelve si ha pasado algo.
@@ -390,7 +391,9 @@ func interactuar() -> void:
 	if o == null:
 		return
 	bloqueado = true
+	var antes := CambiarFrase.hablar_con(self, o)
 	await _guion(o)
+	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()
 
@@ -833,7 +836,9 @@ func _vigilancia() -> bool:
 			dir = d
 	queue_redraw()
 	var aqui := mapa_id
+	var hablaba := CambiarFrase.hablar_con(self, o)
 	await _guion(o)  # como al hablarle: si el combate es de una misión, la misión dice lo suyo antes
+	CambiarFrase.callar(hablaba)
 	if o.has("se_aparta") and _apartado(o):
 		pass  # tapaba el paso y ha perdido: ya se ha ido a su casilla de «se_aparta»
 	else:
@@ -851,7 +856,9 @@ func _pisar_escondido() -> bool:
 		if o["x"] == jx and o["y"] == jy and str(o.get("tipo", "")) == "objeto" and objeto_visible(o):
 			var antes := bloqueado
 			bloqueado = true
+			var hablaba := CambiarFrase.hablar_con(self, o)
 			await _guion_de_ruta(o)
+			CambiarFrase.callar(hablaba)
 			bloqueado = antes
 			queue_redraw()
 			return true

@@ -16,6 +16,7 @@ const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
 const NotaMal = preload("res://codigo/nota_mal.gd")  ## «Esto está mal» del creador (botón sobre el mapa y tecla F8)
 const Vuelo = preload("res://codigo/vuelo.gd")
+const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## «Cambiar frase» del creador (chapa en los bocadillos y tecla F7)
 
 const TECLAS := {
 	"arriba": [KEY_UP, KEY_W],
@@ -90,6 +91,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_recolocar)
 	_recolocar()
 	NotaMal.instalar(self)  # solo se ve y responde con la marca de creador (ver codigo/nota_mal.gd)
+	CambiarFrase.instalar(self)  # la chapa de los bocadillos, también solo con la marca (ver codigo/cambiar_frase.gd)
 	abrir_titulo()
 	if Partida.args.has("prueba"):
 		var guion = load(Partida.args["prueba"])
@@ -250,9 +252,11 @@ func cerrar(n: Node) -> void:
 	n.queue_free()
 	mundo.queue_redraw()
 
-func decir(texto: Variant) -> void:
+## origen (opcional): de dónde sale el texto, para la chapa «Cambiar frase» (codigo/cambiar_frase.gd).
+func decir(texto: Variant, origen: Dictionary = {}) -> void:
 	var d := Dialogo.new()
 	d.paginas = texto if texto is Array else [texto]
+	d.origen = origen
 	abrir(d)
 	await d.cerrado
 	cerrar(d)
