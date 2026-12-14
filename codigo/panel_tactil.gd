@@ -113,7 +113,7 @@ func _calcular_huella() -> String:
 		return "mundo:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, Partida.datos.get("corriendo", false), Partida.datos.get("atajo", "")]
 	var h := str(t.get_instance_id())
 	if t is Dialogo:
-		h += ":%d:%d:%s" % [t.i, t.sel, t.en_escena]
+		h += ":%d:%d:%s:%s:%s" % [t.i, t.sel, t.en_escena, t.extra.get("_mochila", ""), t.extra.get("_ayuda", "")]
 	elif t is PantallaEquipo:
 		h += ":%d" % t.sel
 		for ind in Partida.datos["equipo"]:
@@ -244,6 +244,9 @@ func _notification(que: int) -> void:
 
 ## Zona bajo p: primero los botones y, si no, la zona sensible de la cruceta.
 func _zona_en(p: Vector2) -> int:
+	for k in zonas.size():  # lo que va encima de otro botón (el «?» de un ataque) gana
+		if zonas[k].get("encima", false) and p.distance_to(zonas[k]["c"]) <= float(zonas[k]["radio"]):
+			return k
 	for k in zonas.size():
 		var z: Dictionary = zonas[k]
 		if z.has("cruceta"):
@@ -403,8 +406,9 @@ func _draw() -> void:
 		_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)
 		_pinta_mundo()
 		return
-	if _combate():
-		draw_rect(Rect2(0, 0, w, h), UI.TINTA)  # en combate, como siempre (fuera del tema común)
+	if _combate() and t != null and (t is Dialogo or t.has_method("saltar_entrada")):
+		_pinta_combate(t)  # combate (maqueta v4): caja de texto y botones grandes en el panel
+		return
 	_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)  # fuera de combate, tras las esquinas se ve lo de arriba
 	# Los botones de menús y combate, en una franja de alto razonable centrada en el panel.
 	var alto_zona := minf(h - 60.0, ALTO_ZONA_MAX)
@@ -446,6 +450,225 @@ func _draw() -> void:
 		_boton_t(Rect2(zona.position + Vector2(0, alto + 12), Vector2(zona.size.x, alto)), HUESO, "", 44, func(): P.pulsar("abajo"), [], false, "abajo")
 		_volver_t(Rect2(zona.position + Vector2(0, 2 * alto + 24), Vector2(mitad, alto)), func(): P.pulsar("cancelar"))
 		_boton_t(Rect2(zona.position + Vector2(mitad + 12, 2 * alto + 24), Vector2(mitad, alto)), ACEITUNA, "Aceptar", 40, func(): P.pulsar("aceptar"))
+
+# ---------------------------------------------------------------- combate (maqueta v4)
+
+const OCRE_MOCHILA := Color("b98a35")
+
+## El combate que hay abierto (o null).
+func _nodo_combate():
+	for n in P.pila:
+		if n.has_method("saltar_entrada"):
+			return n
+	return null
+
+## Panel del combate: crema con borde de tinta arriba, desde el 55 % del alto. Arriba la caja de texto (la
+## pregunta y los mensajes del combate) y debajo los botones: 2 × 2 de acciones, los ataques en tarjetas del
+## color de su tipo con su «?», o «Seguir». Las zonas llevan id (luchar, mochila, alimanas, huir, red,
+## unguento, atq0…, ayuda0…, volver, seguir, saltar, op0…) para que las pruebas no dependan del orden.
+func _pinta_combate(t) -> void:
+	var u := UI.u()
+	var vy: float = get_viewport().get_visible_rect().size.y
+	var arriba := minf(0.0, vy * UI.COMBATE_ESCENA - position.y)
+	_alcance_arriba = arriba
+	draw_rect(Rect2(0, arriba, size.x, size.y - arriba + 4.0), FONDO)
+	draw_rect(Rect2(0, arriba, size.x, BORDE_PX * _u), TINTA)
+	var k := u * clampf((size.y - arriba) / (350.0 * u), 0.62, 1.0)   # en pantallas bajas todo encoge un poco
+	var m := 14.0 * k
+	var zona := Rect2(m, arriba + BORDE_PX * _u + 12.0 * k, size.x - 2.0 * m, size.y - arriba - BORDE_PX * _u - 12.0 * k - m)
+	if not (t is Dialogo):
+		if t.intro != "":  # la entrada del combate, que se puede saltar
+			_carta_c(Rect2(zona.position, Vector2(zona.size.x, 92.0 * k)), HUESO, "Saltar", "", func(): t.saltar_entrada(), "saltar", k, true)
+		return
+	if t.en_escena:
+		return
+	var con_ops: bool = not t.opciones.is_empty() and t._ultima()
+	var estilo := str(t.extra.get("estilo", ""))
+	var ids: Array = t.extra.get("ids", [])
+	var ayuda := int(t.extra.get("_ayuda", -1))
+	if con_ops and estilo == "ataques" and ayuda >= 0 and ayuda < ids.size():
+		_pinta_ayuda_ataque(t, str(ids[ayuda]), zona, k)
+		return
+	var texto := str(t.paginas[t.i]) if not t.paginas.is_empty() else ""
+	if con_ops and t.extra.get("_mochila", false):
+		texto = "¿Qué sacas de la mochila?"
+	var espera: bool = not con_ops and not t.auto
+	var y := zona.position.y
+	if texto != "":
+		y = _texto_c(texto, zona, k, espera) + 14.0 * k
+	var resto := Rect2(zona.position.x, y, zona.size.x, zona.end.y - y)
+	if espera:
+		# Un mensaje: «Seguir» debajo y, además, vale tocar en cualquier parte del panel.
+		_carta_c(Rect2(resto.position, Vector2(resto.size.x, minf(92.0 * k, resto.size.y))), HUESO, "Seguir", "", func(): P.pulsar("aceptar"), "seguir", k, true)
+		zonas.append({"r": Rect2(0, arriba, size.x, size.y - arriba), "f": func(): P.pulsar("aceptar"), "id": "seguir_todo"})
+		return
+	if not con_ops:
+		return
+	var cartas: Array = []   # [{t, sub, color, f, id, ayuda}]
+	var volver := Callable()
+	if estilo == "acciones" and t.opciones.size() == 5 and not t.extra.get("_mochila", false):
+		cartas = [
+			{"t": "Luchar", "sub": "Elegir ataque", "color": TEJA, "f": _elige.bind(t, 0), "id": "luchar"},
+			{"t": "Mochila", "sub": "Redes y ungüentos", "color": OCRE_MOCHILA, "f": _mochila.bind(t, true), "id": "mochila"},
+			{"t": "Alimañas", "sub": "Cambiar", "color": ACEITUNA, "f": _elige.bind(t, 3), "id": "alimanas"},
+			{"t": "Huir", "sub": "Salir", "color": PIZARRA, "f": _elige.bind(t, 4), "id": "huir"}]
+	elif estilo == "acciones" and t.opciones.size() == 5:
+		var redes := Partida.cuantos("red") + Partida.cuantos("red_fina")
+		cartas = [
+			{"t": "Lanzar red", "sub": "Te quedan %d" % redes, "color": OCRE_MOCHILA, "f": _elige.bind(t, 1), "id": "red"},
+			{"t": "Ungüento", "sub": "Te quedan %d" % Partida.cuantos("unguento"), "color": OCRE_MOCHILA, "f": _elige.bind(t, 2), "id": "unguento"}]
+		volver = _mochila.bind(t, false)
+	elif estilo == "ataques":
+		var c = _nodo_combate()
+		var tipo_rival := ""
+		if c != null and c.get("rival") is Dictionary and not c.rival.is_empty():
+			tipo_rival = str(Alimana.ficha(c.rival)["tipo"])
+		for j in ids.size():
+			var a: Dictionary = Datos.ataques[ids[j]]
+			var sub := Datos.nombre_tipo(a["tipo"])
+			if tipo_rival != "" and int(a["potencia"]) > 0:
+				var ef := Datos.eficacia(a["tipo"], tipo_rival)
+				if ef > 1.0:
+					sub += " · muy eficaz"
+				elif ef < 1.0:
+					sub += " · poco eficaz"
+			cartas.append({"t": str(a["nombre"]), "sub": sub, "color": UI.color_carta(Datos.color_tipo(a["tipo"])), "f": _elige.bind(t, j), "id": "atq%d" % j, "ayuda": j})
+		volver = func(): t.cerrado.emit(-1)
+	else:
+		var n: int = t.opciones.size()
+		if t.cancelable and n > 1 and str(t.opciones[n - 1]) in ["Cerrar", "Atrás", "Dejarlo así"]:
+			n -= 1
+		var colores := [TEJA, ACEITUNA, PIZARRA] if estilo == "acciones" else []
+		for j in n:
+			cartas.append({"t": str(t.opciones[j]), "sub": "", "color": colores[j] if j < colores.size() else (MIEL if j == t.sel else HUESO), "f": _elige.bind(t, j), "id": "op%d" % j})
+		if t.cancelable:
+			volver = func(): t.cerrado.emit(-1)
+	# Rejilla de dos en dos (una columna si son tres o menos y no son las acciones ni los ataques).
+	var cols := 2 if cartas.size() > 3 or estilo in ["acciones", "ataques"] else 1
+	if cartas.size() == 3 and estilo == "acciones":
+		cols = 1
+	var filas := int(ceil(float(cartas.size()) / cols))
+	if estilo == "ataques":
+		filas = maxi(filas, 2)  # «Volver» siempre en el mismo sitio, sepa dos ataques o cuatro
+	var hueco := 12.0 * k
+	var alto_volver := (44.0 * k + SOMBRA_PX * k + hueco) if volver.is_valid() else 0.0
+	var alto := minf(92.0 * k, (resto.size.y - alto_volver - SOMBRA_PX * k - hueco * (filas - 1)) / filas)
+	var ancho := (resto.size.x - hueco * (cols - 1)) / cols
+	for j in cartas.size():
+		var q: Dictionary = cartas[j]
+		var r := Rect2(resto.position.x + (j % cols) * (ancho + hueco), resto.position.y + (j / cols) * (alto + hueco), ancho, alto)
+		if cols == 2 and j == cartas.size() - 1 and cartas.size() % 2 == 1:
+			r.size.x = resto.size.x
+		_carta_c(r, q["color"], q["t"], q["sub"], q["f"], q["id"], k, cols == 1 and q["sub"] == "")
+		if q.has("ayuda"):
+			_interrogacion(r, t, int(q["ayuda"]), k)
+	if volver.is_valid():
+		var yv := resto.position.y + filas * (alto + hueco)
+		_carta_c(Rect2(resto.position.x, yv, resto.size.x, 44.0 * k), MIEL, "Volver", "", volver, "volver", k, true)
+
+func _mochila(t, abierta: bool) -> void:
+	t.extra["_mochila"] = abierta
+	queue_redraw()
+
+func _ayuda(t, cual: int) -> void:
+	t.extra["_ayuda"] = cual
+	queue_redraw()
+
+## Caja de texto del combate: una línea si cabe; si el mensaje es largo, las que hagan falta. Devuelve dónde acaba.
+func _texto_c(texto: String, zona: Rect2, k: float, espera: bool) -> float:
+	var tam := int(round(17.0 * k))
+	var ancho := zona.size.x - 28.0 * k - (20.0 * k if espera else 0.0)
+	var alto_t := UI.alto_parrafo_t(texto, ancho, tam, 800)
+	while tam > int(round(12.0 * k)) and alto_t > tam * 1.4 * 3.2:
+		tam -= 2
+		alto_t = UI.alto_parrafo_t(texto, ancho, tam, 800)
+	var r := Rect2(zona.position, Vector2(zona.size.x, maxf(tam * 1.36, alto_t) + 18.0 * k))
+	UI.caja(self, r, HUESO, 14.0 * k, SOMBRA_PX * k, BORDE_PX * k)
+	UI.parrafo_t(self, r.position + Vector2(14.0 * k, 7.0 * k), texto, ancho, tam, TINTA, 800)
+	if espera:
+		UI.seguir(self, Vector2(r.end.x - 16.0 * k, r.end.y - 10.0 * k), 10.0 * k)
+	return r.end.y + SOMBRA_PX * k
+
+## Botón del combate: tarjeta de color con borde de tinta y sombra plana; nombre grande y, debajo, una línea.
+## centrado: rótulo en el centro (Volver, Seguir); si no, a la izquierda como en la maqueta.
+func _carta_c(r: Rect2, color: Color, titulo: String, sub: String, f: Callable, id: String, k: float, centrado: bool = false) -> void:
+	var kz := zonas.size()
+	zonas.append({"r": Rect2(r.position, r.size + Vector2(0, SOMBRA_PX * k)), "f": f, "id": id})
+	var ap := _apretada(kz)
+	var cara := Rect2(r.position + Vector2(0, HUNDIDO_PX * k if ap else 0.0), r.size)
+	UI.caja(self, cara, color.darkened(OSCURO_PULSADO) if ap else color, minf(16.0 * k, cara.size.y * 0.32), (SOMBRA_PX - (HUNDIDO_PX if ap else 0.0)) * k, BORDE_PX * k)
+	var tinta := UI.BLANCO if color.get_luminance() < 0.62 else TINTA
+	var x := cara.position.x + 14.0 * k
+	var ancho := cara.size.x - 28.0 * k
+	if centrado:
+		var tc := UI.cabe_t(titulo, int(round((19.0 if cara.size.y > 60.0 * k else 16.0) * k)), ancho, int(round(11.0 * k)), 900)
+		UI.texto_t(self, Vector2(x, cara.get_center().y - tc * 0.7), titulo, tc, tinta, ancho, HORIZONTAL_ALIGNMENT_CENTER, 900)
+		if id == "seguir" or id == "saltar":
+			UI.seguir(self, Vector2(cara.get_center().x + UI.ancho_t(titulo, tc, 900) / 2.0 + tc * 0.8, cara.get_center().y + tc * 0.3), tc * 0.8)
+		return
+	var tam := UI.cabe_t(titulo, int(round(19.0 * k)), ancho, int(round(12.0 * k)), 900)
+	var tam_s := int(round(12.0 * k))
+	var bloque := tam * 1.25 + (tam_s * 1.3 if sub != "" else 0.0)
+	var y := cara.position.y + (cara.size.y - bloque) / 2.0
+	UI.texto_t(self, Vector2(x, y - tam * 0.08), titulo, tam, tinta, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	if sub != "":
+		var c2 := tinta
+		c2.a = 0.92
+		UI.texto_t(self, Vector2(x, y + tam * 1.25), UI.recorta_t(sub, tam_s, ancho, 800), tam_s, c2, -1, HORIZONTAL_ALIGNMENT_LEFT, 800)
+
+## El «?» de un ataque: redondo, abajo a la derecha de su tarjeta. Se toca más ancho de lo que se ve.
+func _interrogacion(r: Rect2, t, cual: int, k: float) -> void:
+	var c := Vector2(r.end.x - 20.0 * k, r.end.y - 20.0 * k)
+	var kz := zonas.size()
+	zonas.append({"c": c, "radio": 24.0 * k, "r": Rect2(c - Vector2(24, 24) * k, Vector2(48, 48) * k), "encima": true, "f": _ayuda.bind(t, cual), "id": "ayuda%d" % cual})
+	var ap := _apretada(kz)
+	draw_circle(c, 12.0 * k, TINTA, true, -1.0, true)
+	draw_circle(c, 12.0 * k - 2.0 * k, HUESO.darkened(OSCURO_PULSADO) if ap else HUESO, true, -1.0, true)
+	var tam := int(round(14.0 * k))
+	UI.texto_t(self, Vector2(c.x - 12.0 * k, c.y - tam * 0.7), "?", tam, TINTA, 24.0 * k, HORIZONTAL_ALIGNMENT_CENTER, 900)
+
+## Ficha corta de un ataque (el «?»): qué hace, fuerza, puntería y efecto. No gasta el turno ni elige el ataque.
+func _pinta_ayuda_ataque(t, id: String, zona: Rect2, k: float) -> void:
+	var a: Dictionary = Datos.ataques[id]
+	var color := UI.color_carta(Datos.color_tipo(a["tipo"]))
+	var alto_volver := 44.0 * k
+	var r := Rect2(zona.position, Vector2(zona.size.x, zona.size.y - alto_volver - SOMBRA_PX * k * 2.0 - 12.0 * k))
+	UI.caja(self, r, HUESO, 14.0 * k, SOMBRA_PX * k, BORDE_PX * k)
+	var cab := Rect2(r.position + Vector2(BORDE_PX * k, BORDE_PX * k), Vector2(r.size.x - 2.0 * BORDE_PX * k, 40.0 * k))
+	draw_style_box(UI._estilo(color, 11.0 * k, 0, color), cab)
+	draw_rect(Rect2(cab.position + Vector2(0, cab.size.y / 2.0), Vector2(cab.size.x, cab.size.y / 2.0)), color)
+	draw_rect(Rect2(cab.position.x, cab.end.y, cab.size.x, BORDE_PX * k), TINTA)
+	var x := r.position.x + 14.0 * k
+	var ancho := r.size.x - 28.0 * k
+	var tam := UI.cabe_t(str(a["nombre"]), int(round(19.0 * k)), ancho * 0.62, int(round(12.0 * k)), 900)
+	UI.texto_t(self, Vector2(x, cab.get_center().y - tam * 0.7), str(a["nombre"]), tam, UI.BLANCO, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.texto_t(self, Vector2(x, cab.get_center().y - 13.0 * k * 0.7), Datos.nombre_tipo(a["tipo"]).to_upper(), int(round(13.0 * k)), UI.BLANCO, ancho, HORIZONTAL_ALIGNMENT_RIGHT, 900)
+	var lineas: Array = []
+	var fuerza := "Fuerza %d" % int(a["potencia"]) if int(a["potencia"]) > 0 else "Sin daño"
+	lineas.append("%s  ·  Puntería %d de 100" % [fuerza, int(a["precision"])])
+	var ef := Alimana.texto_efecto(id)
+	if ef != "":
+		lineas.append("Además: %s." % ef)
+	var que := str(a.get("descripcion", ""))
+	var y := cab.end.y + 10.0 * k
+	var tam_l := int(round(14.0 * k))
+	var libre := r.end.y - y - 8.0 * k
+	var total := 0.0
+	for intento in 6:
+		total = 0.0
+		for l in lineas:
+			total += UI.alto_parrafo_t(l, ancho, tam_l, 800) + 4.0 * k
+		if que != "":
+			total += UI.alto_parrafo_t(que, ancho, tam_l, 700)
+		if total <= libre or tam_l <= int(round(10.0 * k)):
+			break
+		tam_l -= 2
+	for l in lineas:
+		UI.parrafo_t(self, Vector2(x, y), l, ancho, tam_l, TINTA, 800)
+		y += UI.alto_parrafo_t(l, ancho, tam_l, 800) + 4.0 * k
+	if que != "":
+		UI.parrafo_t(self, Vector2(x, y), que, ancho, tam_l, UI.LETRA_SUAVE, 700)
+	_carta_c(Rect2(zona.position.x, zona.end.y - alto_volver - SOMBRA_PX * k, zona.size.x, alto_volver), MIEL, "Volver", "", _ayuda.bind(t, -1), "volver", k, true)
 
 ## ¿Hay un combate abierto? (su aspecto no entra en el tema común)
 func _combate() -> bool:

@@ -172,6 +172,8 @@ func _en_rejilla() -> bool:
 	return evita.has_area() and not lista_fuera and opciones.size() <= FILAS_REJILLA * 2 and _rect_lista().intersects(evita)
 
 func _draw() -> void:
+	if _viejo() and UI.movil():
+		return  # combate en el móvil en vertical: el texto y las opciones los pinta el panel táctil (maqueta v4)
 	if _viejo() or _en_rejilla():
 		_draw_viejo()
 		return

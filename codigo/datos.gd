@@ -87,6 +87,11 @@ func cargar() -> void:
 		if a["efecto"] != "" and not (a["efecto"] in EFECTOS):
 			push_warning("Efecto desconocido «%s» en el ataque %s: no hará nada" % [a["efecto"], a["id"]])
 		ataques[a["id"]] = a
+	# Qué es cada ataque, en una frase (fichero aparte para no tocar la tabla): menú de ataques y «?» del combate.
+	if FileAccess.file_exists(ruta("ataques_descripciones.csv")):
+		for fila in leer_tabla("ataques_descripciones.csv"):
+			if ataques.has(fila["id"]):
+				ataques[fila["id"]]["descripcion"] = str(fila.get("descripcion", ""))
 	alimanas.clear()
 	orden_alimanas.clear()
 	for a in leer_tabla("alimanas.csv"):

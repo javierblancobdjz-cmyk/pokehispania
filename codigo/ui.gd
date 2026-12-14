@@ -98,6 +98,7 @@ const ASA := Color("c9c9c0")          ## asa gris de las hojas
 const VELO := Color(0.078, 0.098, 0.078, 0.45)   ## mapa oscurecido detrás de una hoja
 const BLANCO := Color("ffffff")
 
+const COMBATE_ESCENA := 0.555  ## combate en el móvil (maqueta v4): la escena llega hasta aquí del alto; debajo, el panel
 const BORDE := 3.0          ## borde de tinta
 const SOMBRA := 4.0         ## sombra plana debajo (tarjetas y botones)
 const RADIO := 16.0         ## esquinas
@@ -269,13 +270,18 @@ static func telefono(ci: CanvasItem, c: Vector2, q: float) -> void:
 	for dx in [-1.0, 0.0, 1.0]:
 		ci.draw_circle(c + Vector2(q * 0.42 * dx, q * 0.62), q * 0.13, BLANCO, true, -1.0, true)
 
+## Color de un tipo para una tarjeta o pastilla con letra blanca: los tipos claros (aire, neutro) se oscurecen.
+static func color_carta(c: Color) -> Color:
+	var l := c.get_luminance()
+	return c.darkened(clampf((l - 0.3) * 0.9, 0.0, 0.45)) if l > 0.3 else c
+
 ## Barra de vida redondeada del tema (la de combate, barra(), no cambia).
 static func barra_t(ci: CanvasItem, r: Rect2, frac: float) -> void:
 	frac = clampf(frac, 0.0, 1.0)
-	ci.draw_style_box(_estilo(Color("deded6"), r.size.y / 2.0, maxf(2.0, u() * 2.0), T_TINTA), r)
+	var g := minf(maxf(2.0, u() * 2.0), r.size.y * 0.3)
+	ci.draw_style_box(_estilo(Color("deded6"), r.size.y / 2.0, g, T_TINTA), r)
 	if frac > 0.0:
 		var color := OLIVA if frac >= 0.5 else (Color("d9a63a") if frac >= 0.2 else TEJA)
-		var g := maxf(2.0, u() * 2.0)
 		var dentro := r.grow(-g)
 		ci.draw_style_box(_estilo(color, dentro.size.y / 2.0, 0, color), Rect2(dentro.position, Vector2(maxf(dentro.size.y, dentro.size.x * frac), dentro.size.y)))
 

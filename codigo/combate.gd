@@ -161,7 +161,7 @@ func _bucle() -> void:
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	while true:
 		queue_redraw()
-		var op: int = await P.elegir("¿Qué hace %s?" % Alimana.nombre(mia()), [
+		var op: int = await P.elegir("¿Qué hará %s?" % Alimana.nombre(mia()), [
 			"Luchar",
 			"Lanzar red (%d)" % (Partida.cuantos("red") + Partida.cuantos("red_fina")),
 			"Ungüento (%d)" % Partida.cuantos("unguento"),
@@ -175,7 +175,7 @@ func _bucle() -> void:
 				var a: Dictionary = Datos.ataques[id]
 				nombres.append("%s  ·  %s" % [a["nombre"], Datos.nombre_tipo(a["tipo"])])
 			nombres.append("Atrás")
-			var e: int = await P.elegir("Elige ataque.", nombres, true, 0, {"estilo": "ataques", "ids": atqs})
+			var e: int = await P.elegir("¿Qué ataque?", nombres, true, 0, {"estilo": "ataques", "ids": atqs})
 			if e < 0 or e >= atqs.size():
 				continue
 			if await _ronda(atqs[e]):
@@ -458,6 +458,8 @@ func _intento_captura(factor: float = 1.0) -> bool:
 ## de arriba abajo, ficha del rival, rival, la mía, mi ficha y el cuadro de texto. Si no, el diseño apaisado de siempre.
 func plan() -> Dictionary:
 	var hueco: float = principal.hueco_combate() if principal != null else 0.0
+	if hueco >= 240.0:
+		return _plan_movil(hueco)
 	if hueco < 240.0:
 		return {"alto": false, "arriba": 0.0, "horizonte": 180.0, "zoom": 1.0,
 			"rival_pie": Vector2(700, 330), "rival_esc": 7.0, "mia_pie": Vector2(170, 530), "mia_esc": 8.0,
@@ -472,6 +474,114 @@ func plan() -> Dictionary:
 	return {"alto": true, "arriba": -hueco, "horizonte": sube.call(180.0), "zoom": zoom,
 		"rival_pie": Vector2(700, sube.call(330.0)), "rival_esc": 7.0, "mia_pie": Vector2(170, 530), "mia_esc": 8.0,
 		"ficha_rival": Rect2(36, sube.call(36.0), 420 * zoom, 100 * zoom), "ficha_mia": Rect2(336, b - 144.0 * zoom, 328 * zoom, 144 * zoom)}
+
+## Móvil en vertical (maqueta v4, D-POKEHISPANIA-COMBATE-MOVIL): la escena ocupa de arriba hasta el 55 % del alto
+## y el panel táctil (texto y botones) va debajo. Medidas en puntos de la maqueta (372 × 460 la escena); en
+## pantallas más bajas las piezas encogen. Las fichas van pegadas a su borde y los dibujos al contrario: al encoger,
+## el hueco entre ficha y dibujo solo crece, así que nunca se pisan.
+const MQ := 960.0 / 372.0
+func _plan_movil(hueco: float) -> Dictionary:
+	var vy: float = get_viewport().get_visible_rect().size.y
+	var arriba := -hueco
+	var abajo: float = minf(720.0, vy * UI.COMBATE_ESCENA - hueco)
+	var alto := abajo - arriba
+	var e := clampf(alto / (460.0 * MQ), 0.55, 1.0)
+	var u := MQ * e
+	var y := func(pt: float) -> float: return arriba + alto * pt / 460.0
+	var lado_r := 144.0 * u
+	var lado_m := 140.0 * u
+	var rival_pie := Vector2(960.0 - 96.0 * u, y.call(214.0))
+	var mia_pie := Vector2(92.0 * u, y.call(424.0))
+	var fr := Rect2(12.0 * MQ, maxf(y.call(22.0), arriba + 56.0), 186.0 * u, 86.0 * u)
+	var fm := Rect2(960.0 - 12.0 * MQ - 196.0 * u, y.call(330.0), 196.0 * u, 105.0 * u)
+	return {"alto": true, "movil": true, "arriba": arriba, "abajo": abajo, "horizonte": y.call(150.0), "zoom": 1.3, "u": u,
+		"rival_pie": rival_pie, "rival_esc": lado_r / 32.0, "mia_pie": mia_pie, "mia_esc": lado_m / 32.0,
+		"rival_dibujo": Rect2(rival_pie.x - lado_r / 2.0, rival_pie.y - lado_r, lado_r, lado_r),
+		"mia_dibujo": Rect2(mia_pie.x - lado_m / 2.0, mia_pie.y - lado_m, lado_m, lado_m),
+		"ficha_rival": fr, "ficha_mia": fm}
+
+## Ficha del tema (hueso, borde de tinta, sombra plana): nombre, pastilla negra «Nv N», pastilla del tipo en su
+## color y barra de vida con borde; la mía, además, «vida / máx».
+func _ficha_t(r: Rect2, ind: Dictionary, es_mia: bool, u: float) -> void:
+	UI.caja(self, r, UI.TARJETA, 14.0 * u, 4.0 * u, 3.0 * u)
+	var f := Alimana.ficha(ind)
+	var x := r.position.x + 12.0 * u
+	var w := r.size.x - 24.0 * u
+	var yy := r.position.y + 8.0 * u
+	var tam_nv := int(round(12.0 * u))
+	var nv := "Nv %d" % ind["nivel"]
+	var w_nv := UI.ancho_t(nv, tam_nv, 900) + 14.0 * u
+	var tam := UI.cabe_t(Alimana.nombre(ind), int(round(17.0 * u)), w - w_nv - 6.0 * u, int(round(10.0 * u)), 900)
+	UI.texto_t(self, Vector2(x, yy + (17.0 * u - tam) * 0.6), Alimana.nombre(ind), tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.pastilla(self, Rect2(x + w - w_nv, yy + 3.0 * u, w_nv, 17.0 * u), nv, tam_nv, true)
+	yy += 27.0 * u
+	var tam_t := int(round(10.0 * u))
+	var tipo := Datos.nombre_tipo(f["tipo"]).to_upper()
+	var ct := UI.color_carta(Datos.color_tipo(f["tipo"]))
+	UI.pastilla(self, Rect2(x, yy, UI.ancho_t(tipo, tam_t, 900) + 20.0 * u, 17.0 * u), tipo, tam_t, false, ct, UI.BLANCO)
+	yy += 23.0 * u
+	var v: float = float(vista["mia" if es_mia else "rival"])
+	if v < 0.0:
+		v = float(ind["vida"])
+	UI.barra_t(self, Rect2(x, yy, w, 13.0 * u), v / Alimana.vida_max(ind))
+	if es_mia:
+		var tam_n := int(round(11.0 * u))
+		UI.texto_t(self, Vector2(x, yy + 15.0 * u), "%d / %d" % [int(ceil(v)), Alimana.vida_max(ind)], tam_n, UI.T_TINTA, w, HORIZONTAL_ALIGNMENT_RIGHT, 900)
+
+## La escena del móvil: fondo plano estilo Game Boy (cielo claro, franjas de suelo, encinas pequeñas al fondo),
+## plataformas ovaladas con borde de tinta y los dibujos normales de 32 × 32, a píxel gordo.
+func _draw_movil(pl: Dictionary, mo: Dictionary) -> void:
+	var u: float = pl["u"]
+	var arriba: float = pl["arriba"]
+	var abajo: float = pl["abajo"]
+	var hz: float = pl["horizonte"]
+	var noche := Datos.es_de_noche()
+	draw_rect(Rect2(-40, arriba - 900, 1040, hz - arriba + 900), Color("3a4d6a") if noche else Color("dfe8cf"))
+	draw_rect(Rect2(-40, hz, 1040, 720 - hz + 400), Color("5c8a60") if noche else Color("c9dca0"))
+	var paso := (abajo - arriba) * 42.0 / 460.0
+	var k := 0
+	while hz + (20.0 / 460.0) * (abajo - arriba) + k * paso < 720.0 + 40.0:
+		draw_rect(Rect2(-40, hz + (20.0 / 460.0) * (abajo - arriba) + k * paso, 1040, 6.0 * u), Color("527d57") if noche else Color("b9d08c"))
+		k += 1
+	var enc := Arte.textura("casillas/encina")
+	if enc != null:
+		var lado := UI.lado_entero(float(enc.get_width()), 32.0 * u)
+		var tinte := Color(0.62, 0.7, 0.86) if noche else Color.WHITE
+		for q in [[20.0, 8.0], [60.0, 14.0], [300.0, 6.0], [340.0, 16.0], [250.0, 12.0]]:
+			var px: float = q[0] * MQ if q[0] < 186.0 else 960.0 - (372.0 - q[0]) * MQ
+			draw_texture_rect(enc, Rect2(((Vector2(px, hz + q[1] * u - lado)) * UI.factor).round() / UI.factor, Vector2(lado, lado)), false, tinte)
+	var plat := func(c: Vector2, rx: float) -> void:
+		_elipse(c + Vector2(0, 3.0 * u), Vector2(rx + 3.0 * u, 21.0 * u), UI.T_TINTA)
+		_elipse(c, Vector2(rx, 18.0 * u), Color("6f9a6c") if noche else Color("a7bf82"))
+		_elipse(c + Vector2(0, 3.0 * u), Vector2(rx - 14.0 * u, 13.0 * u), Color("5f8a5e") if noche else Color("93ae6c"))
+	var pr: Vector2 = pl["rival_pie"]
+	var er: float = pl["rival_esc"]
+	plat.call(pr - Vector2(0, 4.0 * u), 80.0 * u)
+	if not rival.is_empty():
+		var parpadea := golpe_a == "rival" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
+		if rival_en_red:
+			var kr := er / 7.0
+			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0 * kr, 0) if tiembla_t > 0.0 else Vector2.ZERO
+			draw_set_transform(_base + pr + meneo, 0.0, Vector2(kr, kr))
+			_elipse(Vector2(0, -40), Vector2(70, 56), Color("c9a26b"))
+			for j in 5:
+				draw_line(Vector2(-60 + j * 30, -90), Vector2(-60 + j * 30, 14), Color("5e3d20"), 4)
+				draw_line(Vector2(-68, -80 + j * 22), Vector2(68, -80 + j * 22), Color("5e3d20"), 4)
+			draw_set_transform(_base)
+		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea and mo["rival"]:
+			UI.alimana(self, Arte.alimana_txt(rival["especie"]), (pl["rival_dibujo"] as Rect2).position + _salto("rival", er * 0.5) + mo["dx"], er, false, mo["tinte"])
+			_pinta_brillo(pr - Vector2(0, 14) * er, 15.0 * er, mo["brillo"])
+		if mo["ficha"]:
+			_ficha_t(pl["ficha_rival"], rival, false, u)
+	var pm: Vector2 = pl["mia_pie"]
+	var em: float = pl["mia_esc"]
+	plat.call(pm - Vector2(0, 6.0 * u), 90.0 * u)
+	if not Partida.datos["equipo"].is_empty():
+		var m := mia()
+		var parp := golpe_a == "mia" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
+		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
+			UI.alimana(self, Arte.alimana_txt(m["especie"]), (pl["mia_dibujo"] as Rect2).position + _salto("mia", em * 0.5), em, true)
+		_ficha_t(pl["ficha_mia"], m, true, u)
 
 ## Desplazamiento de quien embiste: un salto corto hacia el contrario y vuelta.
 func _salto(lado: String, esc: float = 7.0) -> Vector2:
@@ -590,6 +700,10 @@ func _draw() -> void:
 	if not mo["fondo"]:
 		_pinta_maleza(mo["hojas"], arriba)  # la jara se cierra sobre el mapa; el combate aún no se ve
 		return
+	if pl.get("movil", false):
+		_draw_movil(pl, mo)
+		_pinta_entrada(pl, mo, arriba)
+		return
 	var noche := Datos.es_de_noche()
 	var cielo := ["2a3d5a", "34496a", "3f567a"] if noche else ["c0d8e0", "d3e6e2", "e6efdc"]
 	draw_rect(Rect2(-40, arriba - 900, 1040, hz - 180 - arriba + 900), Color(cielo[0]))  # el cielo llena lo que haya por arriba
@@ -635,7 +749,10 @@ func _draw() -> void:
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
 			UI.alimana(self, tm, pm - Vector2(16, 30) * em + _salto("mia", em), em, true)
 		_caja_info(pl["ficha_mia"], m, true, pl["zoom"])
-	# Entrada: cartel, cencerro y la jara que se abre
+	_pinta_entrada(pl, mo, arriba)
+
+## Entrada: cartel, cencerro y la jara que se abre.
+func _pinta_entrada(pl: Dictionary, mo: Dictionary, arriba: float) -> void:
 	if intro != "":
 		var fr_: Rect2 = pl["ficha_rival"]
 		if intro == "sala":

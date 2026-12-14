@@ -55,6 +55,11 @@ func alimana(id: String) -> Texture2D:
 		t = textura("alimanas/_generica")
 	return t
 
+## El dibujo normal de 32 × 32 (el de texto), aunque haya un PNG: es el que se ve en el combate del móvil.
+func alimana_txt(id: String) -> Texture2D:
+	var t := textura("alimanas/" + id)
+	return t if t != null else alimana(id)
+
 ## Dibujo de algo que anda, en su paso n (1 o 2). Si hay fichero propio (arte/<rel>_paso1.txt y _paso2.txt) es ese;
 ## si no, se saca del dibujo quieto: las tres filas de abajo son las piernas (o las patas) y en cada paso se recoge
 ## una mitad: el paso 1 levanta las de la derecha del dibujo y el paso 2 las de la izquierda. Así cualquier persona

@@ -38,6 +38,29 @@ func hasta_menu() -> void:
 			return
 		P.panel.tocar(0)
 
+func z(id: String) -> int:
+	return P.panel.zona_id(id)
+
+## ¿Se pisa alguna ficha con un dibujo, o algo de la escena con el panel? (plan del combate, en sus unidades)
+func _se_pisan() -> bool:
+	for n in P.pila:
+		if n.has_method("saltar_entrada"):
+			var pl: Dictionary = n.plan()
+			if not pl.get("movil", false):
+				return true
+			var fr: Rect2 = pl["ficha_rival"]
+			var fm: Rect2 = pl["ficha_mia"]
+			var dr: Rect2 = pl["rival_dibujo"]
+			var dm: Rect2 = pl["mia_dibujo"]
+			var escena := Rect2(0, pl["arriba"], 960, float(pl["abajo"]) - float(pl["arriba"]))
+			var mal := fr.intersects(dr) or fr.intersects(dm) or fm.intersects(dr) or fm.intersects(dm) or fr.intersects(fm)
+			for r in [fr, fm, dr, dm]:
+				mal = mal or not escena.encloses(r)
+			if mal:
+				print("       fichas %s %s dibujos %s %s escena %s" % [fr, fm, dr, dm, escena])
+			return mal
+	return true
+
 func hasta_mundo() -> void:
 	for i in 60:
 		await cuadros(2)
@@ -84,21 +107,38 @@ func _correr() -> void:
 	P.combatir(rival, true)
 	await hasta_menu()
 	var d = P.pila.back()
-	ok(d is Dialogo and d.extra.get("estilo") == "acciones" and P.panel.zonas.size() == 5, "el panel enseña las cinco acciones de combate")
+	ok(d is Dialogo and d.extra.get("estilo") == "acciones" and P.panel.zonas.size() == 4 and z("luchar") >= 0 and z("mochila") >= 0 and z("alimanas") >= 0 and z("huir") >= 0, "el panel enseña las cuatro acciones de combate (Luchar, Mochila, Alimañas, Huir)")
 	await foto("2_acciones")
-	P.panel.tocar(3)  # Cambiar
+	ok(not _se_pisan(), "ni las fichas ni la caja de texto pisan los dibujos, y nada se sale de la escena")
+	P.panel.tocar(z("mochila"))
+	await cuadros(4)
+	ok(P.pila.back() == d and z("red") >= 0 and z("unguento") >= 0 and z("volver") >= 0, "Mochila enseña la red y el ungüento, más Volver, sin gastar el turno")
+	await foto("2b_mochila")
+	P.panel.tocar(z("volver"))
+	await cuadros(4)
+	ok(z("luchar") >= 0, "Volver desde la mochila vuelve a las cuatro acciones")
+	P.panel.tocar(z("alimanas"))  # Cambiar
 	await cuadros(4)
 	ok(P.pila.back() is PantallaEquipo and P.panel.zonas.size() == Partida.datos["equipo"].size() + 1, "Cambiar enseña el equipo en fichas, más Volver")
 	await foto("3_equipo")
 	P.panel.tocar(P.panel.zonas.size() - 1)  # Volver
 	await hasta_menu()
-	P.panel.tocar(0)  # Luchar
+	P.panel.tocar(z("luchar"))
 	await cuadros(4)
 	d = P.pila.back()
-	ok(d is Dialogo and d.extra.get("estilo") == "ataques" and P.panel.zonas.size() == mia["ataques"].size() + 1, "Luchar enseña los ataques, más Volver")
+	ok(d is Dialogo and d.extra.get("estilo") == "ataques" and P.panel.zonas.size() == mia["ataques"].size() * 2 + 1 and z("atq0") >= 0 and z("ayuda0") >= 0, "Luchar enseña los ataques, cada uno con su «?», más Volver")
 	await foto("4_ataques")
 	var vida_antes: int = rival["vida"]
-	P.panel.tocar(0)  # primer ataque
+	var c0: Vector2 = P.panel.zonas[z("ayuda0")]["c"]
+	ok(P.panel._zona_en(c0) == z("ayuda0"), "tocar el «?» no toca el ataque de debajo")
+	P.panel.tocar(z("ayuda0"))
+	await cuadros(4)
+	ok(P.pila.back() == d and z("volver") >= 0 and z("atq0") < 0 and rival["vida"] == vida_antes, "el «?» abre la ficha del ataque sin gastar el turno")
+	await foto("4b_ayuda")
+	P.panel.tocar(z("volver"))
+	await cuadros(4)
+	ok(z("atq0") >= 0, "Volver desde la ficha vuelve a los ataques")
+	P.panel.tocar(z("atq0"))  # primer ataque
 	await cuadros(4)
 	await foto("5_texto")
 	await hasta_menu()
@@ -109,7 +149,7 @@ func _correr() -> void:
 			break
 		var t = P.pila.back()
 		if t is Dialogo and t.extra.get("estilo") == "acciones":
-			P.panel.tocar(4)  # Huir
+			P.panel.tocar(z("huir"))
 		await hasta_menu()
 	ok(P.pila.is_empty() and not P.mundo.bloqueado, "el combate termina y se vuelve al mundo")
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
