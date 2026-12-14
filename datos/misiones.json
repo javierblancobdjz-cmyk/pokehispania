@@ -1003,6 +1003,12 @@
 			"x": 8,
 			"y": 11
 		},
+		"funcionario_registro": {
+			"nombre": "el funcionario",
+			"mapa": "ayuntamiento",
+			"x": 5,
+			"y": 2
+		},
 		"vecino_rio": {
 			"nombre": "el vecino del río",
 			"mapa": "badajoz",

@@ -512,5 +512,6 @@
 		"mirar": [
 			"Un carrizal espeso. Algo se mueve dentro, pero desde aquí no se llega."
 		]
-	}
+	},
+	"=": {"sprite": "casillas/banco", "base": "s", "color": "9a6a3c", "solido": true, "nombre": "banco (interior)", "mirar": ["Un banco de madera, gastado de tanto esperar turno."]}
 }

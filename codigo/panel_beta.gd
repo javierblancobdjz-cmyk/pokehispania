@@ -56,6 +56,8 @@ const FUNCIONES := {
 	"nota_enviar": "pkh_nota_enviar",
 	"notas": "pkh_panel_notas",
 	"nota_foto": "pkh_panel_nota_foto",
+	"instancias": "pkh_panel_instancias",
+	"instancia_marcar": "pkh_panel_instancia_marcar",
 }
 
 ## Notas del creador: lo mismo que exige el servidor.
@@ -124,13 +126,29 @@ const TEXTOS := {
 	"nota_frase": "Frase",
 	"nota_mapa": "Mapa",
 	"nota_otra": "Nota",
+	"nota_instancia": "Instancia",
 	"nota_cambios": "%s, %d cambios",
 	"nota_casilla": "casilla %s,%s",
 	"nota_respuesta": "El Mac: ",
 	"nota_descartada": "El Mac la ha descartado sin decir por qué.",
 	"ver_foto": "Ver foto",
 	"ocultar_foto": "Ocultar foto",
+	# pestaña «Jugadores»: las instancias que los jugadores entregan en el Ayuntamiento
+	"pest_jugadores": "Jugadores",
+	"pest_nuevas": "%s · %d",
+	"cargando_jug": "Trayendo las instancias de los jugadores…",
+	"vacio_jug": "Todavía no ha entregado nadie una instancia en el Ayuntamiento de Badajoz.",
+	"jug_titulo": "%s · %s",
+	"jug_version": "versión %s",
+	"jug_leida": "leída",
+	"jug_al_mac": "mandada al Mac",
+	"leido": "Leído",
+	"al_mac": "Mandar al Mac",
 }
+
+## Chapa de cada asunto de una instancia.
+const CHAPAS_ASUNTO := {"me_gusta": "ME GUSTA", "algo_falla": "ALGO FALLA", "pido_algo": "PIDO ALGO"}
+const PESTANAS := ["cambios", "notas", "jugadores"]
 
 const CHAPAS := {"por_mirar": "POR MIRAR", "vale": "VALE", "a_corregir": "A CORREGIR"}
 ## Chapa de cada estado de una nota (lo pone el Mac).
@@ -160,6 +178,10 @@ const MENSAJES := {
 	"demasiadas": "Hoy ya se han mandado 200 notas: el servidor no admite más hasta mañana. No se ha mandado nada.",
 	"sin_foto": "Esa nota no tiene foto en el servidor.",
 	"foto_rota": "La foto ha llegado, pero no se puede leer como imagen.",
+	# instancias de los jugadores
+	"ya_mandada": "Esa instancia ya estaba mandada al Mac. La lista se ha puesto al día.",
+	"accion": "El servidor no ha entendido qué hacer con la instancia. No se ha apuntado nada.",
+	"inst_no_existe": "Esa instancia ya no está en el servidor. La lista se ha puesto al día.",
 }
 
 # -----------------------------------------------------------------------------------------------------
@@ -190,6 +212,8 @@ const TEMA := {
 	"chapa_enviada": Color("f2e08a"), "chapa_en_curso": Color("4a6f8c"), "chapa_en_beta": Color("8a9a45"), "chapa_descartada": Color("8b8b86"),
 	"tinta_enviada": Color("2a2a2a"), "tinta_en_curso": Color("ffffff"), "tinta_en_beta": Color("ffffff"), "tinta_descartada": Color("ffffff"),
 	"boton_mal": Color("d98a62"), "marca_foto": Color("c8321e"),
+	"chapa_me_gusta": Color("8a9a45"), "chapa_algo_falla": Color("d98a62"), "chapa_pido_algo": Color("4a6f8c"),   # asunto de una instancia
+	"tarjeta_apagada": Color("ecebe4"),                           # instancia ya leída
 	"icono_mal": Color("d98a62"), "icono_frase": Color("4a6f8c"), "icono_mapa": Color("8a9a45"),
 	"editor_nuevo": Color("d99a2b"), "editor_rejilla": Color(0.08, 0.1, 0.09, 0.22),   # editor de mapas: borde discontinuo de lo nuevo y rejilla
 	"halo": Color(0.784, 0.314, 0.157, 0.35),                      # alrededor de lo elegido
@@ -404,6 +428,45 @@ static func notas() -> Dictionary:
 		})
 	return res
 
+## Las instancias de los jugadores (las 60 últimas): {"estado", "nuevas": int, "instancias": [...]}.
+## Cada una sale limpia: {"id", "asunto", "texto", "firma", "mapa", "sello_version", "creada", "leida", "al_mac"}.
+static func instancias() -> Dictionary:
+	var r: Dictionary = await llamar("instancias")
+	var res := {"estado": str(r.get("estado", "sin_conexion")), "nuevas": 0, "instancias": []}
+	if res["estado"] != "ok":
+		return res
+	var lista_i = r.get("instancias", [])
+	if typeof(lista_i) != TYPE_ARRAY:
+		return res
+	for n in lista_i:
+		if typeof(n) != TYPE_DICTIONARY or not (typeof(n.get("id")) in [TYPE_INT, TYPE_FLOAT]):
+			continue
+		var asunto := str(n.get("asunto", ""))
+		var leida: bool = typeof(n.get("leida")) == TYPE_BOOL and n["leida"] == true
+		res["instancias"].append({
+			"id": int(n["id"]),
+			"asunto": asunto if CHAPAS_ASUNTO.has(asunto) else "pido_algo",
+			"texto": _linea(n.get("texto", "")).substr(0, NOTA_MAX),
+			"firma": _linea(n.get("firma", "")).substr(0, 24),
+			"mapa": _linea(n.get("mapa", "")).substr(0, 60),
+			"sello_version": _linea(n.get("sello_version", "")).substr(0, 40),
+			"creada": str(n.get("creada", "")) if n.get("creada") != null else "",
+			"leida": leida,
+			"al_mac": typeof(n.get("al_mac_nota")) in [TYPE_INT, TYPE_FLOAT],
+		})
+		if not leida:
+			res["nuevas"] += 1
+	if typeof(r.get("nuevas")) in [TYPE_INT, TYPE_FLOAT]:
+		res["nuevas"] = int(r["nuevas"])
+	return res
+
+## Marca una instancia: accion «leido» o «al_mac» (esta la convierte en una nota del creador para el Mac).
+static func instancia_marcar(id: int, accion: String) -> String:
+	if not (accion in ["leido", "al_mac"]):
+		return "accion"
+	var r: Dictionary = await llamar("instancia_marcar", {"p_id": id, "p_accion": accion})
+	return str(r.get("estado", "sin_conexion"))
+
 ## La foto de una nota: {"estado", "foto": base64}. Una nota sin foto contesta «sin_foto».
 static func nota_foto(id: int) -> Dictionary:
 	var r: Dictionary = await llamar("nota_foto", {"p_id": id})
@@ -492,7 +555,10 @@ var error_estado := ""
 var zona_forzada := Rect2()    ## para las pruebas: reparte como si la pantalla midiera esto
 var pie_fuera_forzado := false ## y, con ella, como si el botón grande fuera en la franja de debajo
 var texto_version := ""
-var pestana := "cambios"       ## cambios | notas
+var pestana := "cambios"       ## cambios | notas | jugadores
+var jug_lista: Array = []      ## «Jugadores», tal como las da instancias()
+var jug_estado := ""           ## "" sin pedir todavía | cargando | ok
+var jug_nuevas := -1           ## instancias sin leer; -1 = no se sabe
 var notas_lista: Array = []    ## «Tus notas», tal como las da notas()
 var notas_estado := ""         ## "" sin pedir todavía | cargando | ok
 var fotos := {}                ## id de nota -> ImageTexture de su foto (se pide al tocar «Ver foto», una a una)
@@ -578,8 +644,19 @@ func cargar() -> void:
 	else:
 		_poner_lista(r)
 		fase = "lista"
+		await _contar_jugadores()
 	_repintar()
 	asentado.emit()
+
+## Al abrir el panel se piden también las instancias, para que la pestaña diga cuántas hay nuevas. Si falla, calla.
+func _contar_jugadores() -> void:
+	ocupado = true
+	var r: Dictionary = await instancias()
+	ocupado = false
+	if str(r["estado"]) == "ok":
+		jug_lista = r["instancias"]
+		jug_nuevas = int(r["nuevas"])
+		jug_estado = "ok"
 
 func _poner_lista(r: Dictionary) -> void:
 	cambios = r["cambios"]
@@ -605,8 +682,8 @@ func _accion(id: String) -> void:
 	var i := int(p[1]) if p.size() > 1 else -1
 	match p[0]:
 		"volver":
-			if fase == "error" and pestana == "notas":
-				_poner_pestana("cambios")  # «Volver» de un error de «Tus notas»: a la pestaña de cambios, que sí se vio
+			if fase == "error" and pestana != "cambios":
+				_poner_pestana("cambios")  # «Volver» de un error de «Tus notas» o «Jugadores»: a la pestaña de cambios, que sí se vio
 				fase = "lista"
 			else:
 				cerrado.emit(0)
@@ -615,6 +692,12 @@ func _accion(id: String) -> void:
 				await _ir_a_pestana(p[1])
 		"foto":
 			await _ver_foto(i)
+		"leido":
+			sel_boton = 0
+			await _marcar_instancia(i, "leido")
+		"almac":
+			sel_boton = 1
+			await _marcar_instancia(i, "al_mac")
 		"vale":
 			sel = i
 			sel_boton = 0
@@ -638,6 +721,8 @@ func _accion(id: String) -> void:
 		"reintentar":
 			if pestana == "notas":
 				await cargar_notas()
+			elif pestana == "jugadores":
+				await cargar_jugadores()
 			else:
 				await cargar()
 	_repintar()
@@ -654,11 +739,64 @@ func _poner_pestana(cual: String) -> void:
 
 ## Pasa a esa pestaña; la primera vez que se abre «Tus notas», las pide al servidor.
 func _ir_a_pestana(cual: String) -> void:
-	if not (cual in ["cambios", "notas"]) or fase != "lista":
+	if not (cual in PESTANAS) or fase != "lista":
 		return
 	_poner_pestana(cual)
 	if cual == "notas" and notas_estado != "ok":
 		await cargar_notas()
+	if cual == "jugadores" and jug_estado != "ok":
+		await cargar_jugadores()
+
+## Pide las instancias de los jugadores y las enseña, o enseña por qué no se puede.
+func cargar_jugadores() -> void:
+	pestana = "jugadores"
+	jug_estado = "cargando"
+	fase = "lista"
+	ocupado = true
+	_repintar()
+	var r: Dictionary = await instancias()
+	ocupado = false
+	if str(r["estado"]) != "ok":
+		jug_estado = ""
+		fase = "error"
+		error_estado = str(r["estado"])
+		sel_modal = 0
+	else:
+		jug_lista = r["instancias"]
+		jug_nuevas = int(r["nuevas"])
+		jug_estado = "ok"
+		sel = clampi(sel, 0, maxi(0, jug_lista.size() - 1))
+		_acotar()
+	_repintar()
+	asentado.emit()
+
+## «Leído» o «Mandar al Mac» de la instancia i.
+func _marcar_instancia(i: int, accion: String) -> void:
+	if pestana != "jugadores" or i < 0 or i >= jug_lista.size():
+		return
+	sel = i
+	var n: Dictionary = jug_lista[i]
+	if bool(n["leida"]) or (accion == "al_mac" and bool(n["al_mac"])):
+		return
+	ocupado = true
+	_repintar()
+	var estado: String = await instancia_marcar(int(n["id"]), accion)
+	ocupado = false
+	if estado == "ok":
+		n["leida"] = true
+		if accion == "al_mac":
+			n["al_mac"] = true
+		jug_nuevas = maxi(0, jug_nuevas - 1)
+	else:
+		if estado in ["ya_mandada", "no_existe"]:
+			var r: Dictionary = await instancias()
+			if str(r["estado"]) == "ok":
+				jug_lista = r["instancias"]
+				jug_nuevas = int(r["nuevas"])
+		_avisar(TEXTOS["aviso_titulo"], mensaje("inst_no_existe" if estado == "no_existe" else estado))
+	_acotar()
+	_repintar()
+	asentado.emit()
 
 ## Pide «Tus notas» al servidor (sin fotos) y las enseña, o enseña por qué no se puede.
 func cargar_notas() -> void:
@@ -865,7 +1003,17 @@ func entrada(a: String) -> void:
 				"arriba": _mover(-1)
 				"abajo": _mover(1)
 				"aceptar": _accion("foto:%d" % sel)
-				"izquierda", "menu": _accion("pestana:cambios")
+				"izquierda": _accion("pestana:cambios")
+				"menu": _accion("pestana:jugadores")
+				"cancelar": _accion("volver")
+		"lista" when pestana == "jugadores":
+			match a:
+				"arriba": _mover(-1)
+				"abajo": _mover(1)
+				"izquierda": sel_boton = 0
+				"derecha": sel_boton = 1
+				"aceptar": _accion(("leido:%d" if sel_boton == 0 else "almac:%d") % sel)
+				"menu": _accion("pestana:cambios")
 				"cancelar": _accion("volver")
 		"lista":
 			match a:
@@ -990,11 +1138,12 @@ func zonas() -> Array:
 			res.append({"id": "volver", "r": pl["volver"]})
 			res.append({"id": "pestana:cambios", "r": pl["pest_cambios"]})
 			res.append({"id": "pestana:notas", "r": pl["pest_notas"]})
+			res.append({"id": "pestana:jugadores", "r": pl["pest_jugadores"]})
 			var vista: Rect2 = pl["vista"]
 			var tar: Array = pl["tarjetas"]
 			for i in tar.size():
 				var botones: Array = []
-				if pestana == "notas":
+				if pestana != "cambios":
 					for b in tar[i]["botones"]:
 						botones.append([str(b["id"]), b["r"]])
 				else:
@@ -1006,8 +1155,8 @@ func zonas() -> Array:
 					var visible_ := en_pantalla.intersection(vista)
 					if visible_.size.y >= r.size.y * 0.5:
 						res.append({"id": b[0], "r": visible_})
-			if pestana == "notas":
-				pass  # «Tus notas» no lleva botón grande
+			if pestana != "cambios":
+				pass  # «Tus notas» y «Jugadores» no llevan botón grande
 			elif _pie_fuera():
 				res.append({"id": "pasar", "r": Rect2(), "fuera": true})
 			else:
@@ -1078,9 +1227,10 @@ func plan() -> Dictionary:
 	p["titulo"] = titulo
 	p["volver"] = Rect2(titulo.end.x - 6 - roundf(10 * k) - w_volver, titulo.position.y + 6 + roundf(8 * k), w_volver, roundf(40 * k))
 	var x_pest := titulo.position.x + 6 + roundf(18 * k)
-	var w_pest := floorf((titulo.size.x - 2 * (6 + roundf(18 * k))) / 2.0)
+	var w_pest := floorf((titulo.size.x - 2 * (6 + roundf(18 * k))) / 3.0)
 	p["pest_cambios"] = Rect2(x_pest, titulo.position.y + y_pest, w_pest, alto_pest)
 	p["pest_notas"] = Rect2(x_pest + w_pest, titulo.position.y + y_pest, w_pest, alto_pest)
+	p["pest_jugadores"] = Rect2(x_pest + 2 * w_pest, titulo.position.y + y_pest, w_pest, alto_pest)
 	var fondo := z.end.y - mg
 	p["pie"] = Rect2()
 	if not _pie_fuera() and pestana == "cambios":
@@ -1094,9 +1244,10 @@ func plan() -> Dictionary:
 	p["vista"] = vista
 	var tar: Array = []
 	var y := roundf(10 * k)
-	if pestana == "notas":
-		for i in notas_lista.size():
-			var m := _medir_nota(notas_lista[i], i, vista.size.x, k)
+	if pestana != "cambios":
+		var filas: Array = notas_lista if pestana == "notas" else jug_lista
+		for i in filas.size():
+			var m := _medir_nota(filas[i], i, vista.size.x, k) if pestana == "notas" else _medir_jugador(filas[i], i, vista.size.x, k)
 			m["r"] = Rect2(0, y, vista.size.x, float(m["alto"]))
 			for b in m["botones"]:
 				b["r"] = Rect2((b["r"] as Rect2).position + Vector2(0, y), (b["r"] as Rect2).size)
@@ -1178,6 +1329,15 @@ static func nombre_mapa(id: String) -> String:
 	var m: Dictionary = Datos.mapa(id)
 	return str(m.get("nombre", id)) if not m.is_empty() else id
 
+## El sitio de la región al que pertenece ese mapa («Badajoz» para el Ayuntamiento); si no lo hay, el nombre del mapa.
+static func nombre_sitio(id: String) -> String:
+	var sitios = Datos.region.get("sitios", {})
+	if typeof(sitios) == TYPE_DICTIONARY:
+		for s in sitios.values():
+			if typeof(s) == TYPE_DICTIONARY and (s.get("mapas", []) as Array).has(id):
+				return str(s.get("nombre", id))
+	return nombre_mapa(id)
+
 ## La primera línea de la tarjeta de una nota: «Esto está mal · Badajoz», «Frase · Señora de la plaza», «Mapa · Badajoz, 4 cambios».
 static func titulo_nota(n: Dictionary) -> String:
 	var sitio := nombre_mapa(str(n.get("mapa", "")))
@@ -1190,6 +1350,8 @@ static func titulo_nota(n: Dictionary) -> String:
 			return TEXTOS["nota_frase"] + (" · " + (quien if quien != "" else sitio) if quien != "" or sitio != "" else "")
 		"mapa":
 			return TEXTOS["nota_mapa"] + " · " + TEXTOS["nota_cambios"] % [sitio if sitio != "" else "?", int(n.get("n_cambios", 0))]
+		"instancia":  # una instancia de un jugador que el creador ha mandado al Mac desde «Jugadores»
+			return TEXTOS["nota_instancia"] + (" · " + str(ctx["firma"]) if str(ctx.get("firma", "")) != "" else "")
 	return TEXTOS["nota_otra"] + (" · " + sitio if sitio != "" else "")
 
 ## Una tarjeta de «Tus notas»: piezas, botones ([{"id", "r", "rotulo"}]) y alto. i: su sitio en la lista.
@@ -1263,6 +1425,57 @@ func _medir_nota(n: Dictionary, i: int, ancho: float, k: float) -> Dictionary:
 		y += h_r
 	return {"piezas": piezas, "botones": botones, "alto": y + roundf(12 * k) + b}
 
+## Una tarjeta de «Jugadores»: firma y sitio, chapa del asunto, hora y versión, el texto y los dos botones.
+func _medir_jugador(n: Dictionary, i: int, ancho: float, k: float) -> Dictionary:
+	var b := _m("borde", k)
+	var px := roundf(12 * k)
+	var x := b + px
+	var w := ancho - 2 * x
+	var piezas: Array = []
+	var y := b + roundf(10 * k)
+	var apagada: bool = n["leida"]
+	var gris: Color = TEMA["gris"]
+	var asunto := str(n["asunto"])
+	var t_chapa := _l("menudo", k)
+	var chapa_w := UI.ancho_texto(str(CHAPAS_ASUNTO[asunto]), t_chapa) + 2 * roundf(12 * k)
+	var chapa_h := roundf(t_chapa * 1.3 + 6 * k)
+	var t_nom := _l("nombre", k)
+	var sitio := nombre_sitio(str(n["mapa"]))
+	var titulo: String = TEXTOS["jug_titulo"] % [n["firma"], sitio] if sitio != "" else str(n["firma"])
+	var w_nom := w - chapa_w - roundf(8 * k)
+	var alto_nom := maxf(_alto(titulo, w_nom, t_nom), chapa_h)
+	piezas.append({"que": "nombre", "r": Rect2(x, y, w_nom, alto_nom), "texto": titulo, "tam": t_nom, "color": gris if apagada else TEMA["tinta"]})
+	piezas.append({"que": "chapa", "r": Rect2(x + w - chapa_w, y + roundf(2 * k), chapa_w, chapa_h), "texto": str(CHAPAS_ASUNTO[asunto]), "tam": t_chapa,
+		"color": (TEMA["chapa_" + asunto] as Color).lerp(TEMA["tarjeta_apagada"], 0.45) if apagada else TEMA["chapa_" + asunto], "tinta": TEMA["texto_boton"]})
+	y += alto_nom + roundf(2 * k)
+	var t_m := _l("menudo", k)
+	var trozos: Array = []
+	if fecha(str(n["creada"])) != "":
+		trozos.append(fecha(str(n["creada"])))
+	if str(n["sello_version"]) != "":
+		trozos.append(TEXTOS["jug_version"] % n["sello_version"])
+	if bool(n["al_mac"]):
+		trozos.append(TEXTOS["jug_al_mac"])
+	elif apagada:
+		trozos.append(TEXTOS["jug_leida"])
+	if not trozos.is_empty():
+		piezas.append({"que": "texto", "r": Rect2(x, y, w, t_m * 1.3), "texto": " · ".join(trozos), "tam": t_m, "color": gris})
+		y += roundf(t_m * 1.3 + 4 * k)
+	var t_t := _l("texto", k)
+	var h := _alto(str(n["texto"]), w, t_t)
+	piezas.append({"que": "texto", "r": Rect2(x, y, w, h), "texto": str(n["texto"]), "tam": t_t, "color": gris if apagada else TEMA["tinta"]})
+	y += h
+	var botones: Array = []
+	if not apagada:
+		y += roundf(10 * k)
+		var alto_b := roundf(46 * k)
+		var hueco := roundf(10 * k)
+		var w_b := (w - hueco) / 2.0
+		botones.append({"id": "leido:%d" % i, "r": Rect2(x, y, w_b, alto_b), "rotulo": TEXTOS["leido"], "fondo": TEMA["boton_neutro"], "visto": true})
+		botones.append({"id": "almac:%d" % i, "r": Rect2(x + w_b + hueco, y, w_b, alto_b), "rotulo": TEXTOS["al_mac"], "fondo": TEMA["boton_principal"], "visto": false})
+		y += alto_b
+	return {"piezas": piezas, "botones": botones, "alto": y + roundf(12 * k) + b, "apagada": apagada}
+
 ## Icono pintado a mano de cada tipo de nota (la letra del navegador no trae ⚑ ni ✎): banderita, bocadillo o cuadrícula.
 static func _icono_nota(ci: CanvasItem, r: Rect2, tipo: String, k: float) -> void:
 	var t: Color = TEMA["tinta"]
@@ -1284,31 +1497,45 @@ static func _icono_nota(ci: CanvasItem, r: Rect2, tipo: String, k: float) -> voi
 				for cy in 2:
 					_redonda(ci, Rect2(r.position + Vector2(cx * (l + g), cy * (l + g)), Vector2(l, l)), TEMA["icono_mapa"] if (cx + cy) % 2 == 0 else TEMA["carta"], 2.0, maxf(1.0, g * 0.75), t)
 
-## Las dos pestañas en pastilla; la que está puesta, en tinta con la letra clara.
+## Las tres pestañas en pastilla; la que está puesta, en tinta con la letra clara.
 func _pintar_pestanas(pl: Dictionary, k: float) -> void:
 	var rc: Rect2 = pl["pest_cambios"]
-	var rn: Rect2 = pl["pest_notas"]
-	var todo := Rect2(rc.position, Vector2(rn.end.x - rc.position.x, rc.size.y))
+	var rj: Rect2 = pl["pest_jugadores"]
+	var todo := Rect2(rc.position, Vector2(rj.end.x - rc.position.x, rc.size.y))
 	var radio := todo.size.y / 2.0
 	_caja(self, todo, TEMA["carta"], PILDORA, k)
-	var puesta: Rect2 = rc if pestana == "cambios" else rn
+	var puesta: Rect2 = pl["pest_" + pestana]
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = TEMA["tinta"]
 	sb.anti_aliasing = true
 	if pestana == "cambios":
 		sb.corner_radius_top_left = int(radio)
 		sb.corner_radius_bottom_left = int(radio)
-	else:
+	elif pestana == "jugadores":
 		sb.corner_radius_top_right = int(radio)
 		sb.corner_radius_bottom_right = int(radio)
 	draw_style_box(sb, puesta)
-	var tam := _l("boton", k)
-	var rot_c: String = TEXTOS["pest_cuenta"] % [TEXTOS["pest_cambios"], cambios.size()] if fase != "cargando" or not cambios.is_empty() else TEXTOS["pest_cambios"]
-	var rot_n: String = TEXTOS["pest_cuenta"] % [TEXTOS["pest_notas"], notas_lista.size()] if notas_estado == "ok" else TEXTOS["pest_notas"]
-	for par in [[rc, rot_c, pestana == "cambios"], [rn, rot_n, pestana == "notas"]]:
-		var r: Rect2 = par[0]
+	var g := _m("borde", k)
+	for r in [pl["pest_notas"] as Rect2, rj]:
+		draw_rect(Rect2(r.position.x - g / 2.0, r.position.y, g, r.size.y), TEMA["tinta"])
+	for cual in PESTANAS:
+		var r: Rect2 = pl["pest_" + cual]
+		var tam := _l("boton", k)
+		var rot := rotulo_pestana(cual)
+		while tam > 11 and UI.ancho_texto(rot, tam) > r.size.x - roundf(10 * k):
+			tam -= 1
 		var y := r.position.y + (r.size.y - UI.fuente().get_height(tam)) / 2.0
-		_parrafo(self, Vector2(r.position.x, y), str(par[1]), r.size.x, tam, TEMA["blanco"] if par[2] else TEMA["tinta"], true, HORIZONTAL_ALIGNMENT_CENTER)
+		_parrafo(self, Vector2(r.position.x, y), rot, r.size.x, tam, TEMA["blanco"] if cual == pestana else TEMA["tinta"], true, HORIZONTAL_ALIGNMENT_CENTER)
+
+## Lo que dice cada pestaña: «Cambios (7)», «Tus notas (3)», «Jugadores · 2» (las nuevas, si hay alguna).
+func rotulo_pestana(cual: String) -> String:
+	match cual:
+		"cambios":
+			return TEXTOS["pest_cuenta"] % [TEXTOS["pest_cambios"], cambios.size()] if fase != "cargando" or not cambios.is_empty() else TEXTOS["pest_cambios"]
+		"notas":
+			return TEXTOS["pest_cuenta"] % [TEXTOS["pest_notas"], notas_lista.size()] if notas_estado == "ok" else TEXTOS["pest_notas"]
+	return TEXTOS["pest_nuevas"] % [TEXTOS["pest_jugadores"], jug_nuevas] if jug_nuevas > 0 else TEXTOS["pest_jugadores"]
+
 
 ## Cuadro de la nota: {"caja", "titulo", "campo", "mandar", "cancelar", ...}.
 func _cuadro_nota(pl: Dictionary) -> Dictionary:
@@ -1588,6 +1815,13 @@ func _draw() -> void:
 		elif notas_estado == "ok" and notas_lista.is_empty():
 			aviso_n = TEXTOS["vacio_notas"]
 		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), aviso_n, vista.size.x, _l("cuerpo", k), TEMA["gris"])
+	elif pestana == "jugadores":
+		var aviso_j := ""
+		if jug_estado == "cargando":
+			aviso_j = TEXTOS["cargando_jug"]
+		elif jug_estado == "ok" and jug_lista.is_empty():
+			aviso_j = TEXTOS["vacio_jug"]
+		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), aviso_j, vista.size.x, _l("cuerpo", k), TEMA["gris"])
 	elif fase == "cargando":
 		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), TEXTOS["cargando"], vista.size.x, _l("cuerpo", k), TEMA["gris"])
 	elif fase != "error" and cambios.is_empty():
@@ -1605,7 +1839,7 @@ func _draw() -> void:
 	_colocar_editor()
 
 func _pintar_tarjetas() -> void:
-	if fase == "cargando" or (fase == "error" and pestana == "cambios") or (pestana == "notas" and notas_estado != "ok"):
+	if fase == "cargando" or (fase == "error" and pestana == "cambios") or (pestana == "notas" and notas_estado != "ok") or (pestana == "jugadores" and jug_estado != "ok"):
 		return
 	var pl := plan()
 	var k: float = pl["k"]
@@ -1617,14 +1851,14 @@ func _pintar_tarjetas() -> void:
 		var o := Vector2(0, -desplazo)
 		if r.end.y + o.y < -12.0 or r.position.y + o.y > vista.size.y + 12.0:
 			continue  # fuera de la vista
-		_caja(_lienzo, Rect2(r.position + o, r.size), TEMA["carta"], _m("radio_tarjeta", k), k, _m("sombra_tarjeta", k))
+		_caja(_lienzo, Rect2(r.position + o, r.size), TEMA["tarjeta_apagada"] if m.get("apagada", false) else TEMA["carta"], _m("radio_tarjeta", k), k, _m("sombra_tarjeta", k))
 		var esquina := r.position + o
 		for pz in m["piezas"]:
 			var pr: Rect2 = pz["r"]
 			var pos: Vector2 = esquina + pr.position
 			match str(pz["que"]):
 				"nombre":
-					_parrafo(_lienzo, pos, str(pz["texto"]), pr.size.x, int(pz["tam"]), TEMA["tinta"], true)
+					_parrafo(_lienzo, pos, str(pz["texto"]), pr.size.x, int(pz["tam"]), pz.get("color", TEMA["tinta"]), true)
 				"chapa":
 					_caja(_lienzo, Rect2(pos, pr.size), pz["color"], PILDORA, k, 0.0, false)
 					_parrafo(_lienzo, Vector2(pos.x, pos.y + (pr.size.y - UI.fuente().get_height(int(pz["tam"]))) / 2.0), str(pz["texto"]), pr.size.x, int(pz["tam"]), pz["tinta"], true, HORIZONTAL_ALIGNMENT_CENTER)
@@ -1638,9 +1872,11 @@ func _pintar_tarjetas() -> void:
 				"imagen":
 					_pintar_foto(_lienzo, Rect2(pos, pr.size), pz["id"], k)
 		var foco := fase == "lista" and sel == i
-		if pestana == "notas":
+		if pestana != "cambios":
+			var nb := 0
 			for b in m["botones"]:
-				_boton(_lienzo, Rect2((b["r"] as Rect2).position + o, (b["r"] as Rect2).size), TEMA["boton_neutro"], str(b["rotulo"]), k, foco, false, TEMA["tinta"])
+				_boton(_lienzo, Rect2((b["r"] as Rect2).position + o, (b["r"] as Rect2).size), b.get("fondo", TEMA["boton_neutro"]), str(b["rotulo"]), k, foco and (pestana == "notas" or sel_boton == nb), b.get("visto", false), TEMA["tinta"])
+				nb += 1
 			continue
 		_boton(_lienzo, Rect2((m["vale"] as Rect2).position + o, (m["vale"] as Rect2).size), TEMA["boton_vale"], TEXTOS["vale"], k, foco and sel_boton == 0, true)
 		_boton(_lienzo, Rect2((m["corregir"] as Rect2).position + o, (m["corregir"] as Rect2).size), TEMA["boton_corregir"], TEXTOS["corregir"], k, foco and sel_boton == 1)

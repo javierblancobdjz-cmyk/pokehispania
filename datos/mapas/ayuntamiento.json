@@ -1,0 +1,78 @@
+{
+	"nombre": "Ayuntamiento de Badajoz",
+	"rotulo": "AYUNTAMIENTO · REGISTRO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLLLLLLx",
+		"xMMMMsMMMMMx",
+		"xssssssssssx",
+		"x=ssssssss=x",
+		"xssssssssssx",
+		"x=ssssssss=x",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 20,
+			"ay": 19,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 20,
+			"ay": 19,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/agente",
+			"id": "funcionario_registro",
+			"nombre": "el funcionario",
+			"guion": "instancia"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"La ventanilla. Un tampón, un sello de caucho y una pila de instancias en blanco."
+			]
+		},
+		{
+			"x": 7,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Un cartelito en el mostrador: «Vuelva usted mañana». Alguien ha tachado «mañana» y ha escrito «cuando quiera»."
+			]
+		},
+		{
+			"x": 1,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Legajos atados con cinta roja. El más gordo dice «Asuntos de alimañas»."
+			]
+		},
+		{
+			"x": 10,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Archivadores hasta el techo. Cuentan que aquí no se ha perdido un papel desde que se inventó el papel."
+			]
+		}
+	]
+}

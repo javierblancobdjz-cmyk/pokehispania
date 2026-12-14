@@ -33,9 +33,9 @@ MAPA
 13 ETTTTT....,,...TTTTTT....A...,,,,,,..fAE
 14 ETTTTT.....,,..TTTTTT.E..A.b.,...,..b.AE
 15 EbWPWb......,..bWPWWb....A...,..,,,...AE
-16 E..,...,,,,,,,,,,,.......QAAAAA,AAAAAAKE
+16 E..,...,,,,,,,,,,,.TTTT..QAAAAA,AAAAAAKE
 17 E..,,,,,.........,,TTTTRRRRRRRRRRTTTT..E
-18 E........NTTTTTT..,IIIIRRRRRRRRRRIIII..E
+18 E........NTTTTTT..,#PW#RRRRRRRRRRIIII..E
 19 E.jj.....TTTTTTT..,RRRRRRRFRRRRRR..E...E
 20 E..b.E...TTTTTTT..,RRRRRRRRRRRRRR.b..E.E
 21 Ejj......TTTTTTT.,,RRRRRRRRRRRRRR...j..E
@@ -56,6 +56,7 @@ SALIDAS
 17,15 -> tienda 4,6 arriba
 31,12 -> museo 4,6 arriba
 12,22 -> catedral 4,7 arriba
+20,18 -> ayuntamiento 5,7 arriba
 39,23 -> vegas 1,7 derecha
 39,24 -> vegas 1,8 derecha
 39,25 -> vegas 1,9 derecha

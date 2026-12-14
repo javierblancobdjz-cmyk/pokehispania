@@ -257,3 +257,12 @@ Todo en `codigo/mundo.gd` (la cruceta del panel no se ha tocado). Prueba: `prueb
 - Norma: `fichas_personajes_2026-12-14 (1).md` en Drive `POKEHISPANIA/`. Leerla antes de escribir o cambiar textos de personajes.
 - Las 11 casas de Mérida, la dehesa, Alburquerque y Alcántara (y la cortijera de la dehesa) hablan en castúo ligero: fuera «er», «pa», «mu», «jacen», «dicin», «ehto»…; queda como mucho un giro por pantalla. `pruebas/casas_extremeno.gd` ahora comprueba que NO salgan las formas fuertes (lista `PROHIBIDAS`).
 - Nombres: «la tía Visita» (cortijo), «Eusebio, el cazador» (jaral de la Siberia y misión 4), «el tío Anselmo» en la sierra y la misión 28 («Las ovejas del tío Anselmo»), y el tío Fabián dice que su hijo Ramiro descorcha ahora en la sierra.
+
+## La instancia del Ayuntamiento y la pestaña «Jugadores» (14-12, solo beta)
+
+- **Para qué:** que cualquier jugador pueda decir qué le gusta, qué falla o qué pide, sin botón: yendo al Ayuntamiento de Badajoz (puerta en la plaza, al lado de la Catedral; mapa `ayuntamiento`) y rellenando una instancia en la ventanilla.
+- **Dónde está:** `codigo/instancia.gd` (el papel), guion `instancia` en `codigo/mundo.gd` (el funcionario), `MAPAS/ayuntamiento.txt`. Las frases del funcionario están en `Instancia.FRASES`, en castúo ligero (el encargo las traía en castúo fuerte; mandan las fichas).
+- **Qué viaja:** asunto, texto (3 a 500 letras), mapa y sello de la versión; el nombre y el PIN solo si la partida está guardada en internet y no se marca «Anónimo». Ningún dato personal ni clave nueva. Los topes (5 al día por partida, 100 anónimas, 300 en total) los pone el servidor.
+- **Servidor:** `supabase/20261214155020_pkh_instancias_ayuntamiento.sql` (copia idéntica de la migración que aplicó el coordinador; md5 comprobado).
+- **Panel de la beta:** tercera pestaña «Jugadores · N» (N = sin leer; se pide al abrir el panel). Tarjetas con firma, sitio, hora, versión y chapa de asunto; «Leído» y «Mandar al Mac» (crea una nota de tipo `instancia`, que sale en «Tus notas»). Las leídas, apagadas y sin botones.
+- **Prueba:** `pruebas/instancia.gd` (52 comprobaciones con el servidor simulado de `pruebas/panel_beta.gd`).

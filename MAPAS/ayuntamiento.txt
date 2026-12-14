@@ -1,0 +1,53 @@
+// Mapa «ayuntamiento». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La ventanilla del registro: el funcionario (guion «instancia») recoge los comentarios de los jugadores sobre el juego.
+
+nombre: Ayuntamiento de Badajoz
+rotulo: AYUNTAMIENTO · REGISTRO
+interior: si
+region: badajoz
+
+MAPA
+   0         1
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLLLLLLLLx
+02 xMMMMsMMMMMx
+03 xssssssssssx
+04 x=ssssssss=x
+05 xssssssssssx
+06 x=ssssssss=x
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz 20,19 abajo
+6,8 -> badajoz 20,19 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/agente
+id: funcionario_registro
+nombre: el funcionario
+guion: instancia
+
+COSA 3,2
+tipo: invisible
+texto: La ventanilla. Un tampón, un sello de caucho y una pila de instancias en blanco.
+
+COSA 7,2
+tipo: invisible
+texto: Un cartelito en el mostrador: «Vuelva usted mañana». Alguien ha tachado «mañana» y ha escrito «cuando quiera».
+
+COSA 1,2
+tipo: invisible
+texto: Legajos atados con cinta roja. El más gordo dice «Asuntos de alimañas».
+
+COSA 10,2
+tipo: invisible
+texto: Archivadores hasta el techo. Cuentan que aquí no se ha perdido un papel desde que se inventó el papel.

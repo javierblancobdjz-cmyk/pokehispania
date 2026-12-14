@@ -25,9 +25,9 @@
 		"ETTTTT....,,...TTTTTT....A...,,,,,,..fAE",
 		"ETTTTT.....,,..TTTTTT.E..A.b.,...,..b.AE",
 		"EbWPWb......,..bWPWWb....A...,..,,,...AE",
-		"E..,...,,,,,,,,,,,.......QAAAAA,AAAAAAKE",
+		"E..,...,,,,,,,,,,,.TTTT..QAAAAA,AAAAAAKE",
 		"E..,,,,,.........,,TTTTRRRRRRRRRRTTTT..E",
-		"E........NTTTTTT..,IIIIRRRRRRRRRRIIII..E",
+		"E........NTTTTTT..,#PW#RRRRRRRRRRIIII..E",
 		"E.jj.....TTTTTTT..,RRRRRRRFRRRRRR..E...E",
 		"E..b.E...TTTTTTT..,RRRRRRRRRRRRRR.b..E.E",
 		"Ejj......TTTTTTT.,,RRRRRRRRRRRRRR...j..E",
@@ -78,6 +78,14 @@
 			"y": 22,
 			"a": "catedral",
 			"ax": 4,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 20,
+			"y": 18,
+			"a": "ayuntamiento",
+			"ax": 5,
 			"ay": 7,
 			"dir": "arriba"
 		},

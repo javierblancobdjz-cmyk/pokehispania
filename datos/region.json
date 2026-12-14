@@ -212,7 +212,8 @@
 				"laboratorio",
 				"tienda",
 				"museo",
-				"catedral"
+				"catedral",
+				"ayuntamiento"
 			],
 			"entrada": {
 				"x": 10,

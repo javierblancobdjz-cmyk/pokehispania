@@ -363,7 +363,7 @@ func _correr() -> void:
 	for p in puertas:
 		if M._en_salida.has(p):
 			con_salida += 1
-	ok(puertas.size() == 5 and con_salida == 5, "las cinco puertas que se ven (tu casa, la espartería, el laboratorio, la Catedral y el museo) se abren (%d de %d)" % [con_salida, puertas.size()])
+	ok(puertas.size() == 6 and con_salida == 6, "las seis puertas que se ven (tu casa, la espartería, el laboratorio, la Catedral, el museo y el Ayuntamiento) se abren (%d de %d)" % [con_salida, puertas.size()])
 	var etiquetas := 0
 	for o in mb["objetos"]:
 		if str(o.get("tipo", "")) == "npc" and str(o.get("rotulo", "")) != "":

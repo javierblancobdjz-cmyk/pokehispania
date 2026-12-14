@@ -7,6 +7,7 @@ const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y sal
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
 const CartelSitio = preload("res://codigo/cartel_sitio.gd")    ## cartel de presentación al entrar en cada sitio
+const Instancia = preload("res://codigo/instancia.gd")       ## la instancia de la ventanilla del Ayuntamiento
 
 const T := 48
 const VEL := 4.0  # casillas por segundo, al paso (con zapatillas, ×1,75 = 7: datos/objetos.json)
@@ -593,6 +594,8 @@ func _guion(o: Dictionary) -> void:
 			await _guion_ayudante()
 		"tienda":
 			await _guion_tienda(str(o.get("puesto", "")))
+		"instancia":
+			await _guion_instancia()
 		"arca":
 			await P.decir(o.get("texto", ["..."]))
 			await _arca()
@@ -707,6 +710,17 @@ func _arca() -> void:
 			await P.decir("%s se queda en el arca y %s vuelve contigo." % [Alimana.nombre(caja[k]), Alimana.nombre(elegida)])
 
 ## Tienda: artículos, precios y lo que dice quien vende están en datos/tienda.json.
+## La ventanilla del Ayuntamiento: el funcionario ofrece rellenar una instancia (codigo/instancia.gd).
+func _guion_instancia() -> void:
+	var P = principal
+	await P.decir(Instancia.FRASES["saludo"])
+	var k: int = await P.elegir("", ["Rellenar instancia", "Otro día"], true)
+	if k != 0:
+		await P.decir(Instancia.FRASES["otro_dia"])
+		return
+	var r: String = await Instancia.abrir(P, mapa_id)
+	await P.decir(Instancia.FRASES["ok" if r == "ok" else "otro_dia"])
+
 func _guion_tienda(puesto: String = "") -> void:
 	var P = principal
 	var t: Dictionary = Datos.tienda

@@ -23,6 +23,9 @@ class Servidor:
 	var notas: Array = []    ## filas de pkh_notas
 	var notas_viejas := 0    ## de esas, cuántas son de hace más de un día (no cuentan para el tope de 200)
 	var _id_nota := 0
+	var instancias: Array = []  ## filas de pkh_instancias (supabase/20261214155020_pkh_instancias_ayuntamiento.sql)
+	var inst_viejas := 0     ## de esas, cuántas son de hace más de un día (no cuentan para los topes)
+	var _id_inst := 0
 	var llamadas: Array = [] ## nombre de cada función llamada, en orden
 	var cortado := false     ## sin conexión: no contesta
 	var reloj := 0
@@ -44,6 +47,9 @@ class Servidor:
 			"pkh_nota_enviar": r = nota_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_tipo"), cuerpo.get("p_datos"))
 			"pkh_panel_notas": r = panel_notas(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_nota_foto": r = panel_nota_foto(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"))
+			"pkh_instancia_entregar": r = instancia_entregar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_asunto"), cuerpo.get("p_texto"), cuerpo.get("p_mapa"), cuerpo.get("p_sello"))
+			"pkh_panel_instancias": r = panel_instancias(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
+			"pkh_panel_instancia_marcar": r = panel_instancia_marcar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
 			_: return null  # función que no existe: el servidor de verdad daría un error, y el juego lo toma como sin conexión
 		return JSON.parse_string(JSON.stringify(r))  # como llega de verdad: pasado por JSON
 
@@ -168,6 +174,69 @@ class Servidor:
 			"sello_beta": str(d.get("sello_beta", "") if d.get("sello_beta") != null else "").substr(0, 40),
 			"decidido_por": quien, "decidido_en": ahora(), "estado": "enviada", "respuesta": "", "atendida_en": null, "atendida_por": null})
 		return {"estado": "ok", "id": _id_nota}
+
+	## pkh_instancia_entregar: cualquiera, con o sin partida. Topes al día: 5 por partida, 100 anónimas, 300 en total.
+	func instancia_entregar(nombre, pin, asunto, texto, mapa, sello) -> Dictionary:
+		var v_texto := str(texto if texto != null else "").strip_edges()
+		if not (asunto in ["me_gusta", "algo_falla", "pido_algo"]):
+			return {"estado": "asunto"}
+		if v_texto.length() < 3:
+			return {"estado": "corto"}
+		if v_texto.length() > 500:
+			return {"estado": "largo"}
+		var firma = null
+		var recientes: Array = instancias.slice(inst_viejas)
+		if str(nombre if nombre != null else "").strip_edges() != "":
+			var e := comprobar(nombre, pin)
+			if e != "ok":
+				return {"estado": e}
+			firma = _clave(nombre)
+			if recientes.filter(func(i): return i["firma"] == firma).size() >= 5:
+				return {"estado": "cupo"}
+		elif recientes.filter(func(i): return i["firma"] == null).size() >= 100:
+			return {"estado": "cupo"}
+		if recientes.size() >= 300:
+			return {"estado": "cupo"}
+		_id_inst += 1
+		instancias.append({"id": _id_inst, "asunto": asunto, "texto": v_texto, "firma": firma, "firma_visible": firma,
+			"mapa": str(mapa if mapa != null else "").substr(0, 60), "sello_version": str(sello if sello != null else "").substr(0, 40),
+			"creada": ahora(), "leida": false, "al_mac_nota": null})
+		return {"estado": "ok"}
+
+	func panel_instancias(nombre, pin) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		var r := instancias.duplicate()
+		r.sort_custom(func(a, b): return str(a["creada"]) > str(b["creada"]))
+		var filas: Array = []
+		for i in r.slice(0, 60):
+			filas.append({"id": i["id"], "asunto": i["asunto"], "texto": i["texto"], "firma": i["firma_visible"] if i["firma_visible"] != null else "Anónimo",
+				"mapa": i["mapa"], "sello_version": i["sello_version"], "creada": i["creada"], "leida": i["leida"], "al_mac_nota": i["al_mac_nota"]})
+		return {"estado": "ok", "nuevas": instancias.filter(func(i): return not i["leida"]).size(), "instancias": filas}
+
+	func panel_instancia_marcar(nombre, pin, id, accion) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		for i in instancias:
+			if typeof(id) in [TYPE_INT, TYPE_FLOAT] and int(i["id"]) == int(id):
+				if accion == "leido":
+					i["leida"] = true
+				elif accion == "al_mac":
+					if i["al_mac_nota"] != null:
+						return {"estado": "ya_mandada"}
+					_id_nota += 1
+					notas.append({"id": _id_nota, "tipo": "instancia", "mapa": i["mapa"], "x": null, "y": null,
+						"contexto": {"instancia_id": i["id"], "asunto": i["asunto"], "firma": i["firma_visible"] if i["firma_visible"] != null else "Anónimo", "sello_version": i["sello_version"]},
+						"texto": ("Instancia de un jugador (%s): %s" % [i["asunto"], i["texto"]]).substr(0, 1000), "cambios": [], "foto": null, "sello_beta": "",
+						"decidido_por": _clave(nombre), "decidido_en": ahora(), "estado": "enviada", "respuesta": "", "atendida_en": null, "atendida_por": null})
+					i["leida"] = true
+					i["al_mac_nota"] = _id_nota
+				else:
+					return {"estado": "accion"}
+				return {"estado": "ok"}
+		return {"estado": "no_existe"}
 
 	func panel_notas(nombre, pin) -> Dictionary:
 		var e := panel_acceso(nombre, pin)
@@ -414,7 +483,7 @@ func _con_marca() -> void:
 	comprobar(p != null and p.fase == "lista", "se abre el panel y enseña la lista")
 	if p == null:
 		return
-	comprobar(S.llamadas == ["pkh_panel_lista"], "abrirlo hace una sola llamada: %s" % str(S.llamadas))
+	comprobar(S.llamadas == ["pkh_panel_lista", "pkh_panel_instancias"], "abrirlo pide la lista y las instancias nuevas, nada más: %s" % str(S.llamadas))
 	comprobar(p.cambios.size() == 7 and p.plan()["tarjetas"].size() == 7, "la lista trae los 7 cambios, una tarjeta por cambio")
 	comprobar(str(p.cambios[0]["id"]) == "laboratorio-combates" and str(p.cambios[6]["id"]) == "sin-resumen", "en el orden en que entraron en la beta")
 	var sello := PanelBeta.sello_propio()
