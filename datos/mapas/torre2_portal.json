@@ -18,17 +18,17 @@
 		{
 			"x": 5,
 			"y": 8,
-			"a": "santa_marina",
-			"ax": 18,
-			"ay": 22,
+			"a": "badajoz",
+			"ax": 50,
+			"ay": 77,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
-			"a": "santa_marina",
-			"ax": 18,
-			"ay": 22,
+			"a": "badajoz",
+			"ax": 50,
+			"ay": 77,
 			"dir": "abajo"
 		},
 		{

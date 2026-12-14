@@ -147,9 +147,9 @@ func _correr() -> void:
 	ok(Misiones.disponible(s7) and not Misiones.en_espera(s7), "partida de antes (S6 cumplida sin apuntar cuándo): S7 se ofrece ya")
 	# Ahora cumpliéndola de verdad.
 	Partida.datos["misiones"].erase("crece_el_guadiana")
-	M.cargar_mapa("badajoz", 9, 11, "arriba")
+	M.cargar_mapa("badajoz", 30, 30, "arriba")
 	await cuadros(4)
-	var remigio = M.objeto_en(9, 10)
+	var remigio = M.objeto_en(30, 29)
 	ok(remigio != null and str(remigio.get("id", "")) == "remigio", "Remigio está junto a la Puerta de Palmas")
 	Misiones._poner("crece_el_guadiana", "activa")
 	var perras0 := int(Partida.datos["objetos"].get("perras", 0))
@@ -157,7 +157,7 @@ func _correr() -> void:
 	await pasar_textos()
 	ok(Misiones.estado("crece_el_guadiana") == "hecha" and Tiempo.apuntada("mis_crece_el_guadiana") and Tiempo.pasados("mis_crece_el_guadiana") == 0, "al cumplir S6 se apunta el paso en que se cumplió")
 	ok(not Misiones.disponible(s7) and Misiones.en_espera(s7), "S7 no se ofrece todavía: está esperando")
-	remigio = M.objeto_en(9, 10) if M.objeto_en(9, 10) != null else M.objeto_en(17, 8)
+	remigio = M.objeto_en(30, 29) if M.objeto_en(30, 29) != null else M.objeto_en(20, 33)
 	ok(remigio != null and Misiones.marca(remigio) == "", "Remigio no lleva el aviso amarillo mientras tanto")
 	var hay_s7 := false
 	for pag in Misiones.diario():
@@ -255,7 +255,7 @@ func _correr() -> void:
 	M.cargar_mapa("vegas", 19, 6, "abajo")
 	dicho.clear()
 	M.bloqueado = true
-	Tiempo.desmayo(P, "badajoz 10,12 arriba")
+	Tiempo.desmayo(P, "badajoz 32,30 arriba")
 	for i in 400:
 		await cuadros(2)
 		if arriba() is Dialogo:

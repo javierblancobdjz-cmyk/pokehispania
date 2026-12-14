@@ -18,17 +18,17 @@
 		{
 			"x": 5,
 			"y": 8,
-			"a": "valdepasillas",
-			"ax": 7,
-			"ay": 24,
+			"a": "badajoz",
+			"ax": 39,
+			"ay": 120,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
-			"a": "valdepasillas",
-			"ax": 7,
-			"ay": 24,
+			"a": "badajoz",
+			"ax": 39,
+			"ay": 120,
 			"dir": "abajo"
 		}
 	],

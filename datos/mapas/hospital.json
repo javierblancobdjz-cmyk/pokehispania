@@ -18,17 +18,17 @@
 		{
 			"x": 5,
 			"y": 8,
-			"a": "vivero",
-			"ax": 12,
-			"ay": 9,
+			"a": "badajoz",
+			"ax": 4,
+			"ay": 52,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
-			"a": "vivero",
-			"ax": 12,
-			"ay": 9,
+			"a": "badajoz",
+			"ax": 4,
+			"ay": 52,
 			"dir": "abajo"
 		}
 	],

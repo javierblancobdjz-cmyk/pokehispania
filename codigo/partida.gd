@@ -43,7 +43,7 @@ func nueva() -> void:
 		"equipo": [],
 		"caja": [],
 		"cuaderno": {},
-		"banderas": {},
+		"banderas": {"badajoz_mudado": true},  # partida nueva: ya nace en el Badajoz de ahora
 		"misiones": {},
 		"visitados": {},
 		"objetos": {"red": 0, "unguento": 0},
@@ -109,6 +109,31 @@ func de_codigo(texto: String) -> bool:
 	return aplicar(d)
 
 ## Pone en marcha una partida leída de fichero o de código, saneando lo que traiga.
+## La mudanza de Badajoz (14-12, D-POKEHISPANIA-BADAJOZ-CIUDAD-V6): la ciudad de la maqueta pasó a ser el mapa «badajoz» y
+## se fueron el Badajoz viejo, sus cuatro barrios del plano anterior y algunas casas de relleno. Una partida guardada
+## antes en uno de esos mapas amanece delante de su casa; la que estaba en el mapa nuevo (entonces «badajoz_v6»), donde
+## estaba. Se hace una sola vez por partida (marca «badajoz_mudado»).
+const MAPAS_IDOS := ["badajoz", "vivero", "paseo_oeste", "santa_marina", "valdepasillas", "v6_alcazaba_museo", "v6_c16", "v6_c21",
+	"v6_c28", "v6_c29", "v6_c39", "v6_c41", "v6_c43", "v6_c60", "v6_c65", "v6_c68", "v6_c73"]
+const DELANTE_DE_CASA := [34, 34]
+
+func _mudar_badajoz() -> void:
+	if bandera("badajoz_mudado"):
+		return
+	datos["banderas"]["badajoz_mudado"] = true
+	var m := str(datos["mapa"])
+	if m == "badajoz_v6":
+		datos["mapa"] = "badajoz"
+	elif m in MAPAS_IDOS:
+		datos["mapa"] = "badajoz"
+		datos["x"] = DELANTE_DE_CASA[0]
+		datos["y"] = DELANTE_DE_CASA[1]
+		datos["dir"] = "abajo"
+	if datos["visitados"].has("badajoz_v6"):
+		datos["visitados"]["badajoz"] = true
+	for k in MAPAS_IDOS.slice(1) + ["badajoz_v6"]:
+		datos["visitados"].erase(k)
+
 func aplicar(d: Variant) -> bool:
 	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("equipo")) != TYPE_ARRAY:
 		return false
@@ -148,6 +173,7 @@ func aplicar(d: Variant) -> bool:
 		for k in d["carteles"]:
 			datos["carteles"][str(k)] = true
 	datos["sitio"] = str(d.get("sitio", "")) if typeof(d.get("sitio")) == TYPE_STRING else ""
+	_mudar_badajoz()
 	if typeof(d.get("objetos")) == TYPE_DICTIONARY:
 		for k in d["objetos"]:
 			if typeof(d["objetos"][k]) in [TYPE_FLOAT, TYPE_INT]:

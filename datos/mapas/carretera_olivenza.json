@@ -51,25 +51,25 @@
 		{
 			"x": 22,
 			"y": 0,
-			"a": "valdepasillas",
-			"ax": 26,
-			"ay": 28,
+			"a": "badajoz",
+			"ax": 60,
+			"ay": 128,
 			"dir": "arriba"
 		},
 		{
 			"x": 23,
 			"y": 0,
-			"a": "valdepasillas",
-			"ax": 27,
-			"ay": 28,
+			"a": "badajoz",
+			"ax": 61,
+			"ay": 128,
 			"dir": "arriba"
 		},
 		{
 			"x": 24,
 			"y": 0,
-			"a": "valdepasillas",
-			"ax": 28,
-			"ay": 28,
+			"a": "badajoz",
+			"ax": 62,
+			"ay": 128,
 			"dir": "arriba"
 		},
 		{

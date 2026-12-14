@@ -129,34 +129,6 @@
 			"nombre": "GARGANTA DE LOS INFIERNOS",
 			"subtitulo": "Pozas y saltos de agua"
 		},
-		"vivero": {
-			"mapas": [
-				"vivero"
-			],
-			"nombre": "EL VIVERO",
-			"subtitulo": "La otra orilla"
-		},
-		"paseo_fluvial": {
-			"mapas": [
-				"paseo_oeste"
-			],
-			"nombre": "PASEO FLUVIAL",
-			"subtitulo": "Dos estaciones: el horno y la nevera"
-		},
-		"santa_marina": {
-			"mapas": [
-				"santa_marina"
-			],
-			"nombre": "SANTA MARINA",
-			"subtitulo": "Quien sube en ascensor, baja con bolsas"
-		},
-		"valdepasillas": {
-			"mapas": [
-				"valdepasillas"
-			],
-			"nombre": "VALDEPASILLAS",
-			"subtitulo": "En diagonal se llega antes"
-		},
 		"carretera_olivenza": {
 			"mapas": [
 				"carretera_olivenza"
@@ -170,6 +142,25 @@
 			],
 			"nombre": "OLIVENZA",
 			"subtitulo": "Hijas de España y nietas de Portugal"
+		}
+	},
+	"_barrios_de_badajoz_pendientes": {
+		"_leeme": "Carteles de los barrios del plano anterior. Desde la mudanza del 14-12 Badajoz es un solo mapa: estos nombres y refranes esperan a los carteles de barrio por zonas (D-POKEHISPANIA-BADAJOZ-CIUDAD-V6).",
+		"vivero": {
+			"nombre": "EL VIVERO",
+			"subtitulo": "La otra orilla"
+		},
+		"paseo_fluvial": {
+			"nombre": "PASEO FLUVIAL",
+			"subtitulo": "Dos estaciones: el horno y la nevera"
+		},
+		"santa_marina": {
+			"nombre": "SANTA MARINA",
+			"subtitulo": "Quien sube en ascensor, baja con bolsas"
+		},
+		"valdepasillas": {
+			"nombre": "VALDEPASILLAS",
+			"subtitulo": "En diagonal se llega antes"
 		}
 	}
 }

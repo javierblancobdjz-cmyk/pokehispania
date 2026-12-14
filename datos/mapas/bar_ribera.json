@@ -18,17 +18,17 @@
 		{
 			"x": 5,
 			"y": 8,
-			"a": "paseo_oeste",
-			"ax": 23,
-			"ay": 16,
+			"a": "badajoz",
+			"ax": 5,
+			"ay": 45,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
-			"a": "paseo_oeste",
-			"ax": 23,
-			"ay": 16,
+			"a": "badajoz",
+			"ax": 5,
+			"ay": 45,
 			"dir": "abajo"
 		}
 	],

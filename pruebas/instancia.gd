@@ -153,7 +153,7 @@ func _edificio() -> void:
 		if str(s.get("mapa", s.get("a", ""))) == "ayuntamiento":
 			hay = true
 	ok(hay, "en Badajoz hay una puerta que lleva al Ayuntamiento")
-	M.cargar_mapa("badajoz", 20, 19, "arriba")
+	M.cargar_mapa("badajoz", 43, 46, "arriba")
 	await cuadros(4)
 	await pasar_textos()
 	M.sin_encuentros = 9

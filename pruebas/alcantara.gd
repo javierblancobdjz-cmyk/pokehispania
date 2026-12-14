@@ -404,23 +404,22 @@ func _correr() -> void:
 	Partida.poner_bandera("muralla_ganada")
 
 	# ---- Badajoz: la salida del norte y su cancela
-	M.cargar_mapa("badajoz", 4, 26, "arriba")
+	# Desde la mudanza (14-12) Badajoz es el mapa de la maqueta: por el norte se sale por el Puente de la Autonomía
+	# (columnas 84 a 86), y la cancela está en el propio puente. El laboratorio tiene la puerta en 41,37.
+	M.cargar_mapa("badajoz", 41, 38, "arriba")
 	await cuadros(2)
-	ok(M.letra(10, 0) == "," and M.letra(10, 5) == "!" and M.letra(10, 11) == "," and str(M.objeto_en(6, 2).get("rotulo", "")) == "Avenida de Elvas", "Badajoz: la salida del norte, pasado el Puente de Palmas, tiene su camino y su cartel con flecha")
-	# Badajoz grande (14-12): por el norte se sale a El Vivero; la cancela está al final de la calle Luis Chamizo.
-	var rviv: String = await ir_a(10, 0)
-	ok(rviv == "mapa" and aqui("vivero", 50, 16), "cruzando el Puente de Palmas se llega a El Vivero, en la avenida de Elvas (%s, %s)" % [rviv, donde()])
-	ok(camino(45, 0) == null and M.objeto_en(45, 1) != null and str(M.objeto_en(45, 1).get("sprite", "")) == "casillas/cancela", "aun con «muralla_ganada», sin la misión 20 la cancela cierra el camino del norte")
+	ok(M.transitable(85, 2) and M.objeto_en(85, 1) != null and str(M.objeto_en(85, 1).get("sprite", "")) == "casillas/cancela", "Badajoz: la salida del norte es el Puente de la Autonomía, con su cancela")
+	ok(camino(85, 0) == null and camino(84, 0) == null and camino(86, 0) == null, "aun con «muralla_ganada», sin la misión 20 la cancela cierra el camino del norte")
 	var marca := vistos.size()
-	await ir_y_tocar(45, 2, "arriba")
+	await ir_y_tocar(85, 2, "arriba")
 	P.pulsar("aceptar")   # la cancela es una cosa corriente: se mira pulsando
 	await pasar_textos()
-	ok(aqui("vivero", 45, 2) and dicho("Una cancela con candado.", marca), "se sube andando la calle Luis Chamizo hasta la cancela y no se pasa (%s)" % donde())
-	M.cargar_mapa("badajoz", 4, 26, "arriba")
+	ok(aqui("badajoz", 85, 2) and dicho("Una cancela con candado.", marca), "se llega andando desde el laboratorio hasta la cancela y no se pasa (%s)" % donde())
+	M.cargar_mapa("badajoz", 41, 38, "arriba")
 	await cuadros(2)
 
 	# ---- misión 20: la cancela del norte (la Profesora Encina, en el laboratorio)
-	var r: String = await ir_a(4, 25)
+	var r: String = await ir_a(41, 37)
 	ok(r == "mapa" and aqui("laboratorio", 5, 7), "se entra andando en el laboratorio (%s, %s)" % [r, donde()])
 	await ir_y_hablar(5, 2, "izquierda")
 	if con_opciones():
@@ -441,15 +440,11 @@ func _correr() -> void:
 			dra_parque = o
 	ok(not dra_parque.is_empty() and not M.objeto_visible(dra_parque), "con la cancela abierta, la Dra. Blanco ya no está en el parque de Cáceres (se ha ido a Alburquerque)")
 	r = await ir_a(5, 8)
-	ok(r == "mapa" and aqui("badajoz", 4, 26), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
-	var g1: Dictionary = Misiones.guia("badajoz", 4, 26)
+	ok(r == "mapa" and aqui("badajoz", 41, 38), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
+	var g1: Dictionary = Misiones.guia("badajoz", 41, 38)
 	ok(str(g1.get("clase", "")) == "salida" and int(g1.get("y", -1)) == 0, "la flecha de la misión señala ahora la salida del norte de Badajoz (%s)" % str(g1))
-	r = await ir_a(9, 0)
-	ok(r == "mapa" and aqui("vivero", 49, 16), "por el norte de Badajoz se sale a El Vivero (%s, %s)" % [r, donde()])
-	var g1b: Dictionary = Misiones.guia("vivero", 49, 16)
-	ok(str(g1b.get("clase", "")) == "salida" and int(g1b.get("y", -1)) == 0, "y allí la flecha de la misión señala la salida de Alburquerque (%s)" % str(g1b))
-	r = await ir_a(44, 0)
-	ok(r == "mapa" and aqui("dehesa_norte", 21, 30), "con «cancela_norte» la cancela se abre y por la calle Luis Chamizo se sale andando a la dehesa (%s, %s)" % [r, donde()])
+	r = await ir_a(85, 0)
+	ok(r == "mapa" and aqui("dehesa_norte", 22, 30), "con «cancela_norte» la cancela se abre y por el Puente de la Autonomía se sale andando a la dehesa (%s, %s)" % [r, donde()])
 	ok(M.al_perder_del_mapa() == "", "antes de conocer Alburquerque, perder en la dehesa manda a casa (no vale para saltarse a Cipriano)")
 
 	# ---- dehesa: carteles, hierba, bancal y Cipriano, que tapa el paso canadiense (misión 21)

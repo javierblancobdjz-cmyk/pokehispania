@@ -1,11 +1,12 @@
 extends Node
 ## Prueba del Badajoz de la maqueta v6 (D-POKEHISPANIA-BADAJOZ-CIUDAD-V6, 14-12):
-##  1. se entra desde el Badajoz de ahora por el paso provisional y se llega al Puente de la Autonomía; se puede volver;
+##  1. Badajoz es ya este mapa (la mudanza): de tu casa se sale a él y los mapas viejos no están;
 ##  2. el mapa mide 100 x 130 y tiene sus cosas; los edificios grandes se pintan a su tamaño y no se atraviesan;
 ##  3. andando se llega a todos los barrios (casco, Alcazaba por la Puerta del Capitel, Santa Marina, La Alimaña Inglesa,
 ##     Valdepasillas, la otra orilla por los puentes, San Roque y las huertas);
-##  4. la gente habla y nadie reta ni pelea; las puertas están cerradas y lo dicen; los toros no se tocan.
-## Uso: godot --headless --path . -- --prueba=res://pruebas/badajoz_v6.gd --guardado=<copia de la partida de humo>
+##  4. la gente habla y nadie reta ni pelea; todas las casas se entran; los toros no se tocan;
+##  4 bis. la historia vive aquí: las 17 puertas con historia, Remigio, la Fermina, el balón, las salidas y la cancela.
+## Uso: godot --headless --path . -- --prueba=res://pruebas/badajoz_ciudad.gd --guardado=<copia de la partida de humo>
 
 const Dialogo = preload("res://codigo/dialogo.gd")
 
@@ -154,18 +155,16 @@ func _correr() -> void:
 	M.sin_encuentros = 99999
 	ok(P.pila.is_empty() and M.visible, "partida cargada, en el mundo")
 
-	# 1. Del Badajoz de ahora al nuevo, y vuelta.
-	M.cargar_mapa("badajoz", 10, 27, "abajo")
+	# 1. Badajoz ya es este mapa (la mudanza del 14-12): de tu casa se sale a la calle y el Badajoz viejo no existe.
+	M.cargar_mapa("casa", 4, 6, "abajo")
 	await cuadros(3)
-	var r := await ir_a(10, 29)
+	var r := await ir_a(4, 7)
 	await cuadros(6)
-	ok(aqui("badajoz_v6", 85, 1), "por el sur del Badajoz de ahora se llega al Puente de la Autonomía del nuevo (%s, %s)" % [r, donde()])
-	r = await ir_a(85, 0)
-	await cuadros(6)
-	ok(aqui("badajoz", 10, 28), "y desde el puente se vuelve (%s)" % donde())
+	ok(aqui("badajoz", 34, 34), "de tu casa se sale al Badajoz nuevo, junto a la Puerta de Palmas (%s, %s)" % [r, donde()])
+	ok(not FileAccess.file_exists("res://datos/mapas/badajoz_" + "v6.json") and not FileAccess.file_exists("res://datos/mapas/vivero.json") and not FileAccess.file_exists("res://datos/mapas/santa_marina.json"), "ya no existen el mapa provisional ni los barrios del plano anterior")
 
 	# 2. El mapa.
-	M.cargar_mapa("badajoz_v6", 85, 3, "abajo")
+	M.cargar_mapa("badajoz", 85, 3, "abajo")
 	await cuadros(3)
 	ok(M.ancho == 100 and M.alto == 130, "el mapa mide 100 x 130 (%d x %d)" % [M.ancho, M.alto])
 	var cosas: Array = M.mapa.get("objetos", [])
@@ -189,9 +188,9 @@ func _correr() -> void:
 		var hueco := true
 		for dx in 7:
 			for dy in 3:
-				if M.transitable(cx + dx, cy - dy):
+				if M.transitable(cx + dx, cy - dy) and not (dx == 2 and dy == 0):  # menos su puerta
 					hueco = false
-		ok(hueco, "no se puede pisar donde está la Catedral")
+		ok(hueco, "no se puede pisar donde está la Catedral, salvo su puerta")
 	var farola: Texture2D = Arte.textura("casillas/farola")
 	ok(farola != null and farola.get_height() == 32, "la farola es un dibujo alto (16 x 32)")
 
@@ -202,24 +201,21 @@ func _correr() -> void:
 		["Ronda del Pilar", 58, 58], ["torres de Santa Marina", 60, 66], ["avenida de Santa Marina", 37, 80], ["patio de La Alimaña Inglesa", 51, 90],
 		["puerta de La Alimaña Inglesa", 51, 101], ["parque de la Legión", 73, 96], ["bulevar", 60, 104], ["Valdepasillas", 55, 115], ["San Roque", 94, 14],
 		["San Roque, calle de abajo", 94, 47], ["huertas de arriba", 93, 67], ["huertas de abajo", 93, 116]]
-	M.cargar_mapa("badajoz_v6", 85, 3, "abajo")
+	M.cargar_mapa("badajoz", 85, 3, "abajo")
 	await cuadros(2)
 	for s in sitios:
 		var q := libre(int(s[1]), int(s[2]))
 		ok(q.x >= 0 and camino(q.x, q.y) != null, "se llega andando a: %s" % str(s[0]))
 	ok(M.letra(51, 22) == "H" and M.transitable(51, 22), "la Puerta del Capitel es una escalera que se pisa")
 	var qa := libre(45, 15)
-	M.cargar_mapa("badajoz_v6", qa.x, qa.y, "arriba")
+	M.cargar_mapa("badajoz", qa.x, qa.y, "arriba")
 	await cuadros(2)
 	var rm := await ir_a(45, 13)
 	await cuadros(6)
-	ok(aqui("v6_alcazaba_museo"), "el palacio de la Alcazaba se entra: es el museo (%s, %s)" % [rm, donde()])
-	var a0 := vistos.size()
-	await hablar_con(6, 2)
-	ok(dicho("Ibn Marwán", a0), "la arqueóloga cuenta lo de Ibn Marwán como «cuentan que»")
-	rm = await ir_a(5, 8)
+	ok(aqui("museo", 4, 6), "el palacio de la Alcazaba se entra: es el museo (%s, %s)" % [rm, donde()])
+	rm = await ir_a(4, 7)
 	await cuadros(6)
-	ok(aqui("badajoz_v6", 45, 14), "y se sale a la Alcazaba (%s)" % donde())
+	ok(aqui("badajoz", 45, 14), "y se sale a la Alcazaba (%s)" % donde())
 
 	# 4. La gente, las puertas y los toros.
 	var retan := 0
@@ -227,7 +223,7 @@ func _correr() -> void:
 	var mudos := 0
 	var lejos_gente := 0
 	for o in cosas:
-		if str(o.get("guion", "")) == "combate" or o.has("vista") or o.has("equipo"):
+		if (str(o.get("guion", "")) == "combate" or o.has("vista") or o.has("equipo")) and str(o.get("guion", "")) != "regalo" and str(o.get("id", "")) != "vicente_tortugas":
 			retan += 1
 		if str(o.get("tipo", "")) == "npc":
 			gente += 1
@@ -242,7 +238,7 @@ func _correr() -> void:
 				lejos_gente += 1
 		if str(o.get("texto", "")) == "" and (o.get("texto", []) as Variant) is String:
 			mudos += 1
-	ok(retan == 0, "nadie reta ni pelea en la ciudad (%d)" % retan)
+	ok(retan == 0, "nadie reta ni pelea en la ciudad, fuera de Vicente en su misión de la riada y de la Fermina, que llama para regalar (%d)" % retan)
 	ok(gente >= 120, "hay gente por la calle: %d personas" % gente)
 	ok(lejos_gente == 0, "a todas las personas se puede llegar para hablarles (%d sin llegar)" % lejos_gente)
 	ok(mudos == 0, "todas las cosas dicen algo (%d mudas)" % mudos)
@@ -260,13 +256,13 @@ func _correr() -> void:
 	var regalos := 0
 	for s in M.mapa.get("salidas", []):
 		var a := str(s["a"])
-		if not a.begins_with("v6_"):
+		var mi: Dictionary = Datos.mapa(a)
+		if not bool(mi.get("interior", false)):
 			continue
 		casas += 1
-		var mi: Dictionary = Datos.mapa(a)
 		var vuelve := false
 		for s2 in mi.get("salidas", []):
-			if str(s2["a"]) == "badajoz_v6" and int(s2["ax"]) == int(s["x"]) and int(s2["ay"]) == int(s["y"]) + 1:
+			if str(s2["a"]) == "badajoz" and int(s2["ax"]) == int(s["x"]) and int(s2["ay"]) == int(s["y"]) + 1:
 				vuelve = true
 		var vecino := false
 		for o in mi.get("objetos", []):
@@ -281,7 +277,7 @@ func _correr() -> void:
 		if not vuelve or not vecino or not bool(mi.get("interior", false)) or not M.transitable(int(s["x"]), int(s["y"]) + 1) or M.objeto_en(int(s["x"]), int(s["y"]) + 1) != null:
 			casas_mal.append(a)
 	ok(casas >= 79 and casas_mal.is_empty(), "las %d casas se entran, tienen a alguien dentro y se sale delante de su puerta (mal: %s)" % [casas, str(casas_mal)])
-	ok(curan >= 8 and tiendas == 2 and regalos >= 8, "en las casas hay quien cura (%d), dos tiendas (%d) y cosas que te dan (%d)" % [curan, tiendas, regalos])
+	ok(curan >= 8 and tiendas >= 2 and regalos >= 8, "en las casas hay quien cura (%d), tiendas (%d) y cosas que te dan (%d)" % [curan, tiendas, regalos])
 	var toros := 0
 	var toros_tocan := 0
 	for o in cosas:
@@ -297,7 +293,7 @@ func _correr() -> void:
 
 	# Hablar con alguien de la Plaza Alta.
 	var q := libre(42, 28)
-	M.cargar_mapa("badajoz_v6", q.x, q.y, "abajo")
+	M.cargar_mapa("badajoz", q.x, q.y, "abajo")
 	await cuadros(3)
 	var cerca := {}
 	var mejor := 9999
@@ -310,18 +306,49 @@ func _correr() -> void:
 	var antes := vistos.size()
 	var hablo := await hablar_con(int(cerca["x"]), int(cerca["y"]))
 	ok(hablo and vistos.size() > antes, "se habla con la gente de la Plaza Alta («%s»)" % (str(vistos.back()).left(60) if vistos.size() > antes else "nada"))
-	ok(P.pila.is_empty() and aqui("badajoz_v6"), "y se sigue en la calle, sin combate")
-	await foto("badajoz_v6_plaza_alta")
-	for f in [["catedral", 50, 40], ["santa_marina", 60, 66], ["alimana_inglesa", 51, 101], ["puente_real", 24, 104], ["huertas", 93, 67], ["castelar", 77, 38], ["alcazaba", 45, 16]]:
+	ok(P.pila.is_empty() and aqui("badajoz"), "y se sigue en la calle, sin combate")
+	await foto("badajoz_plaza_alta")
+	for f in [["catedral", 50, 39], ["santa_marina", 60, 66], ["alimana_inglesa", 46, 101], ["hospital", 4, 53], ["torres_portal", 47, 78], ["puente_palmas", 27, 30], ["tu_casa", 34, 35], ["salida_vegas", 96, 12], ["puente_real", 24, 104], ["huertas", 93, 67], ["castelar", 77, 38], ["alcazaba", 45, 16]]:
 		var c := libre(int(f[1]), int(f[2]))
-		M.cargar_mapa("badajoz_v6", c.x, c.y, "abajo")
-		await foto("badajoz_v6_" + str(f[0]))
+		M.cargar_mapa("badajoz", c.x, c.y, "abajo")
+		await foto("badajoz_" + str(f[0]))
 
 	# Entrar de verdad en tres casas: una en la que curan, una con algo que llevarse y una tienda.
+	# 4 bis. La historia vive aquí: sus puertas, su gente y sus salidas.
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
+	await cuadros(3)
+	var historia := {"casa": false, "laboratorio": false, "tienda": false, "ayuntamiento": false, "catedral": false, "museo": false, "hospital": false, "alimana_inglesa": false, "torre1_portal": false, "torre2_portal": false, "bar_ribera": false, "discoteca": false, "churreria": false, "vivero_casa": false, "valdepasillas_bloque": false, "pena_blanquinegra": false, "cerro_casa": false}
+	var lejos: Array = []
+	for s in M.mapa.get("salidas", []):
+		var a2 := str(s["a"])
+		if historia.has(a2):
+			historia[a2] = true
+		if bool(Datos.mapa(a2).get("interior", false)) and camino(int(s["x"]), int(s["y"]) + 1) == null and not (M.jx == int(s["x"]) and M.jy == int(s["y"]) + 1):
+			lejos.append(a2)
+	ok(not historia.values().has(false), "tienen su puerta los 17 interiores con historia (%s)" % str(historia.keys().filter(func(k): return not historia[k])))
+	ok(lejos.is_empty(), "a todas las puertas se llega andando desde tu casa (sin camino: %s)" % str(lejos))
+	var con_papel := {"remigio": false, "vecina_zapatillas": false, "juani_san_juan": false, "vecino_este": false, "obrero_puente": false, "vecino_rio": false, "vecina_lince": false}
+	for o in M.mapa.get("objetos", []):
+		if con_papel.has(str(o.get("id", ""))):
+			con_papel[str(o.get("id", ""))] = true
+	ok(not con_papel.values().has(false), "siguen Remigio, la Fermina, la frutera y los vecinos de siempre (%s)" % str(con_papel.keys().filter(func(k): return not con_papel[k])))
+	ok(camino(99, 13) != null and camino(61, 129) != null, "se llega andando a la salida de las Vegas y a la de la carretera de Olivenza")
+	ok(camino(85, 0) == null or Partida.bandera("cancela_norte"), "la del norte sigue con su cancela hasta la misión 20")
+	var balon = M.objeto_en(52, 126)
+	ok(balon != null and str(balon.get("objeto_mision", "")) == "balon_vivero" and (camino(52, 125) != null or camino(52, 127) != null or camino(51, 126) != null or camino(53, 126) != null), "el balón del recado está en la hierba alta de Valdepasillas y se llega a él")
+	# Sin alimaña todavía, el vecino y las vallas no dejan salir a las Vegas.
+	Partida.datos["banderas"].erase("inicial_elegido")
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
+	await cuadros(3)
+	ok(camino(99, 12) == null and camino(99, 13) == null and camino(99, 14) == null, "sin alimaña no se sale a las Vegas: el vecino y las vallas cierran el paso")
+	Partida.datos["banderas"]["inicial_elegido"] = true
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
+	await cuadros(3)
+
 	var visto_curar := false
 	var visto_objeto := false
 	var visto_tienda := false
-	for s in Datos.mapa("badajoz_v6").get("salidas", []):
+	for s in Datos.mapa("badajoz").get("salidas", []):
 		var a := str(s["a"])
 		if not a.begins_with("v6_c"):
 			continue
@@ -336,7 +363,7 @@ func _correr() -> void:
 				que = "tienda"
 		if que == "":
 			continue
-		M.cargar_mapa("badajoz_v6", int(s["x"]), int(s["y"]) + 1, "arriba")
+		M.cargar_mapa("badajoz", int(s["x"]), int(s["y"]) + 1, "arriba")
 		await cuadros(3)
 		M.paso("arriba")
 		for i in 40:
@@ -348,7 +375,7 @@ func _correr() -> void:
 		var dentro := aqui(a)
 		var bien := dentro
 		if dentro:
-			await foto("badajoz_v6_casa_" + que)
+			await foto("badajoz_casa_" + que)
 			for o in M.mapa.get("objetos", []):
 				if que == "curar" and str(o.get("guion", "")) == "curar":
 					var v0 := vistos.size()
@@ -376,7 +403,7 @@ func _correr() -> void:
 			ok(bien, "%s (%s): %s" % [str(mi.get("nombre", a)), a, {"curar": "curan a las alimañas", "objeto": "te dan algo y llega a la mochila", "tienda": "se abre la tienda"}[que]])
 			var rs := await ir_a(5, 8)
 			await cuadros(6)
-			ok(aqui("badajoz_v6", int(s["x"]), int(s["y"]) + 1), "y se sale delante de su puerta (%s, %s)" % [rs, donde()])
+			ok(aqui("badajoz", int(s["x"]), int(s["y"]) + 1), "y se sale delante de su puerta (%s, %s)" % [rs, donde()])
 		else:
 			ok(false, "no se entra en %s (%s)" % [a, donde()])
 	ok(visto_curar and visto_objeto and visto_tienda, "probadas una casa de cada clase")

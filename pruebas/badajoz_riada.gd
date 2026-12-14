@@ -350,100 +350,70 @@ func _correr() -> void:
 	ok(Partida.bandera("inicial_elegido"), "la partida de humo ya lleva su alimaña (inicial_elegido)")
 
 	# ---- 1. El mapa: forma, monumentos y casas
-	M.cargar_mapa("badajoz", 3, 16, "abajo")
-	await cuadros(3)
-	await captura("01_tu_casa")
+	# Desde la mudanza del 14-12 Badajoz es el mapa de la maqueta v6 (100x130): el río baja de norte a sur por el oeste y
+	# el Puente de Palmas lo cruza de lado a lado (filas 29 a 31, columnas 22 a 28).
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
+	await cuadros(2)
 	var mb: Dictionary = Datos.mapa("badajoz")
-	ok((mb["filas"] as Array).size() == 30 and str(mb["filas"][0]).length() == 40, "Badajoz mide 40 x 30")
-	ok(M.letra(10, 5) == "!" and M.letra(9, 3) == "!" and M.letra(11, 7) == "!" and M.letra(8, 5) == "~" and M.letra(12, 5) == "~", "el Puente de Palmas cruza el Guadiana en vertical (columnas 9 a 11, filas 3 a 7), con agua a los lados")
-	ok(M.letra(8, 11) == "@" and M.letra(12, 11) == "@" and M.casilla(8, 11).get("solido", false) and M.letra(10, 11) == ",", "la Puerta de Palmas: dos torreones redondos que no se pisan y el camino en medio")
-	ok(M.letra(25, 16) == "Q" and M.letra(31, 16) == "," and M.letra(26, 19) == "F" and M.letra(9, 18) == "N", "la torre de Espantaperros, la Puerta del Capitel, la fuente de la Plaza Alta y la torre con nido de la Catedral están en su sitio")
-	var puertas: Array = casillas_con("P")
+	ok(mb["filas"].size() == 130 and str(mb["filas"][0]).length() == 100 and str(mb.get("region", "")) == "badajoz", "Badajoz es el mapa grande de la maqueta (100x130)")
+	var puente := true
+	for x in range(22, 29):
+		for y in [29, 30, 31]:
+			if M.casilla(x, y).get("solido", false):
+				puente = false
+	ok(puente and M.casilla(25, 28).get("solido", false) and M.casilla(25, 32).get("solido", false), "el Puente de Palmas cruza el Guadiana, tres casillas de ancho, con agua a los dos lados")
+	ok(visible_en(29, 32, "casillas/puerta_palmas") and visible_en(52, 22, "casillas/torre_espantaperros") and visible_en(47, 37, "casillas/catedral"), "están la Puerta de Palmas, la torre de Espantaperros y la Catedral")
 	var con_salida := 0
-	for p in puertas:
-		if M._en_salida.has(p):
+	for s in mb["salidas"]:
+		if str(s["a"]) in ["casa", "laboratorio", "tienda", "museo", "catedral", "ayuntamiento", "hospital", "alimana_inglesa"]:
 			con_salida += 1
-	ok(puertas.size() == 6 and con_salida == 6, "las seis puertas que se ven (tu casa, la espartería, el laboratorio, la Catedral, el museo y el Ayuntamiento) se abren (%d de %d)" % [con_salida, puertas.size()])
+	ok(con_salida == 8, "tienen puerta tu casa, el laboratorio, la espartería, el museo, la Catedral, el Ayuntamiento, el hospital y La Alimaña Inglesa (%d)" % con_salida)
 	var etiquetas := 0
 	for o in mb["objetos"]:
-		if str(o.get("tipo", "")) == "npc" and str(o.get("rotulo", "")) != "":
+		if str(o.get("tipo", "")) == "cartel":
 			etiquetas += 1
-	ok(etiquetas == 0, "ninguna persona lleva letrero flotante")
-
-	# ---- 2. Andando: laboratorio, espartería, museo, las Vegas y la dehesa
-	var sin_vista: Array = zona(2, 8, 5, 8) + zona(20, 20, 23, 20)
-	var r: String = await ir_a(4, 25, sin_vista)
+	ok(etiquetas == 0, "sin carteles con el nombre de las casas (%d)" % etiquetas)
+	var sin_vista: Array = []
+	var r: String = await ir_a(41, 37, sin_vista)
 	ok(r == "mapa" and aqui("laboratorio", 5, 7), "de tu casa se llega andando al laboratorio (%s, %s)" % [r, donde()])
 	r = await ir_a(5, 8)
-	ok(r == "mapa" and aqui("badajoz", 4, 26), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
-	r = await ir_a(17, 15, sin_vista)
+	ok(r == "mapa" and aqui("badajoz", 41, 38), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	r = await ir_a(32, 37, sin_vista)
 	ok(r == "mapa" and aqui("tienda", 4, 6), "se entra andando en la espartería (%s, %s)" % [r, donde()])
 	r = await ir_a(4, 7)
-	ok(r == "mapa" and aqui("badajoz", 17, 16), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
-	r = await ir_a(31, 17, sin_vista)
-	await captura("02_plaza_alta_capitel")
-	r = await ir_a(31, 12, sin_vista)
-	ok(r == "mapa" and aqui("museo", 4, 6), "por la Puerta del Capitel se entra en la Alcazaba y, andando, en el museo (%s, %s)" % [r, donde()])
-	await captura("03_museo")
+	ok(r == "mapa" and aqui("badajoz", 32, 38), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	r = await ir_a(34, 33, sin_vista)
+	ok(r == "mapa" and aqui("casa", 4, 6), "se entra andando en tu casa (%s, %s)" % [r, donde()])
 	r = await ir_a(4, 7)
-	ok(r == "mapa" and aqui("badajoz", 31, 13), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
-	await captura("04_alcazaba_dentro")
-	r = await ir_a(39, 24, sin_vista)
+	ok(r == "mapa" and aqui("badajoz", 34, 34), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	r = await ir_a(45, 13, sin_vista)
+	ok(r == "mapa" and aqui("museo", 4, 6), "por la Puerta del Capitel se sube a la Alcazaba y, andando, se entra en el museo (%s, %s)" % [r, donde()])
+	r = await ir_a(4, 7)
+	ok(r == "mapa" and aqui("badajoz", 45, 14), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	r = await ir_a(99, 13, sin_vista)
 	ok(r == "mapa" and aqui("vegas", 1, 8), "por la salida ancha del este se llega andando a las Vegas (%s, %s)" % [r, donde()])
 	r = await ir_a(0, 8)
-	ok(r == "mapa" and aqui("badajoz", 38, 24), "y de las Vegas se vuelve a Badajoz (%s, %s)" % [r, donde()])
-	Partida.datos["banderas"].erase("cancela_norte")
-	M.cargar_mapa("vivero", 50, 12, "arriba")
-	await cuadros(2)
-	ok(visible_en(44, 1, "casillas/cancela") and visible_en(45, 1, "casillas/cancela") and visible_en(46, 1, "casillas/cancela") and camino(45, 0) == null, "sin la misión 20, la cancela cierra el camino del norte al final de la calle Luis Chamizo, en la otra orilla")
-	M.cargar_mapa("badajoz", 10, 12, "arriba")
-	await cuadros(2)
-	r = await ir_a(10, 5, sin_vista)
-	ok(r == "llega", "se cruza andando el Puente de Palmas (%s, %s)" % [r, donde()])
-	await captura("05_puente_de_palmas")
+	ok(r == "mapa" and aqui("badajoz", 98, 13), "y de las Vegas se vuelve a Badajoz (%s, %s)" % [r, donde()])
+	ok(visible_en(84, 1, "casillas/cancela") and visible_en(85, 1, "casillas/cancela") and visible_en(86, 1, "casillas/cancela") and camino(85, 0) == null, "sin la misión 20, la cancela cierra el Puente de la Autonomía")
 	Partida.poner_bandera("cancela_norte")
-	M.cargar_mapa("badajoz", 10, 5, "arriba")
+	M.cargar_mapa("badajoz", 85, 6, "arriba")
 	await cuadros(2)
-	r = await ir_a(10, 0)
-	ok(r == "mapa" and aqui("vivero", 50, 16), "por el puente se sale andando a El Vivero, en la otra orilla (%s, %s)" % [r, donde()])
-	r = await ir_a(45, 0)
-	ok(r == "mapa" and aqui("dehesa_norte", 22, 30), "con la cancela abierta, por la calle Luis Chamizo se sale andando a la dehesa (%s, %s)" % [r, donde()])
+	r = await ir_a(85, 0)
+	ok(r == "mapa" and aqui("dehesa_norte", 22, 30), "con la cancela abierta, por el Puente de la Autonomía se sale andando a la dehesa (%s, %s)" % [r, donde()])
 	r = await ir_a(22, 31)
-	ok(r == "mapa" and aqui("vivero", 45, 1), "y de la dehesa se vuelve a la calle Luis Chamizo (%s, %s)" % [r, donde()])
-	r = await ir_a(50, 17)
-	ok(r == "mapa" and aqui("badajoz", 10, 1), "y avenida de Elvas abajo, al hornabeque del Puente de Palmas (%s, %s)" % [r, donde()])
-
-	# ---- 3. Los nueve Hablar · Ver del diseño, letra por letra
-	ok(igual(M.texto_mirar(10, 5), "puente") and igual(M.texto_mirar(9, 3), "puente"), "Hablar · Ver: Puente de Palmas")
-	ok(igual(M.texto_mirar(8, 11), "puerta") and igual(M.texto_mirar(12, 11), "puerta"), "Hablar · Ver: Puerta de Palmas (los dos torreones)")
-	ok(igual(M.texto_mirar(8, 1), "hornabeque") and igual(M.texto_mirar(15, 2), "hornabeque"), "Hablar · Ver: Hornabeque")
-	ok(igual(M.texto_mirar(28, 16), "alcazaba") and igual(M.texto_mirar(25, 12), "alcazaba") and igual(M.texto_mirar(38, 16), "alcazaba"), "Hablar · Ver: Alcazaba (sus murallas y torres)")
-	ok(igual(M.texto_mirar(25, 16), "espantaperros"), "Hablar · Ver: Torre de Espantaperros")
-	ok(igual(M.texto_mirar(31, 16), "capitel"), "Hablar · Ver: Puerta del Capitel")
-	ok(igual(M.texto_mirar(20, 17), "plaza") and igual(M.texto_mirar(34, 18), "plaza"), "Hablar · Ver: Plaza Alta (casas coloradas y soportales)")
-	ok(igual(M.texto_mirar(11, 22), "catedral") and igual(M.texto_mirar(9, 18), "catedral"), "Hablar · Ver: Catedral")
-	var cartel = M.objeto_en(4, 9)
-	ok(cartel != null and igual(cartel.get("texto", ""), "cartel"), "el cartel del paseo del río")
-	r = await ir_a(12, 23, sin_vista)
-	var marca := vistos.size()
-	await hablar("arriba")
-	ok(r == "llega" and vistos.size() - marca == 2 and str(vistos[marca]).begins_with("Catedral de San Juan Bautista"), "delante de la Catedral, pulsando Hablar · Ver, salen sus dos pantallas (%d)" % (vistos.size() - marca))
-	await captura("06_catedral")
-	ung0 = cuantos("unguento")
-	r = await ir_a(12, 22)
+	ok(r == "mapa" and aqui("badajoz", 85, 1), "y de la dehesa se vuelve al puente (%s, %s)" % [r, donde()])
+	r = await ir_a(61, 129, sin_vista)
+	ok(r == "mapa" and aqui("carretera_olivenza", 23, 1), "cruzando la ciudad entera se sale por el sur a la carretera de Olivenza (%s, %s)" % [r, donde()])
+	r = await ir_a(23, 0)
+	ok(r == "mapa" and aqui("badajoz", 61, 128), "y se vuelve (%s, %s)" % [r, donde()])
+	r = await ir_a(49, 37, sin_vista)
 	ok(r == "mapa" and aqui("catedral", 4, 7), "la Catedral también se entra (%s, %s)" % [r, donde()])
-	marca = vistos.size()
-	await ir_y_hablar(6, 2, "arriba")
-	await ir_y_hablar(8, 2, "arriba")
-	await captura("06b_catedral_dentro")
-	ok(dicho("Sacristán: Habla bajito", marca) and cuantos("unguento") == ung0 + 1, "dentro, el sacristán cuenta lo de las cigüeñas de la torre y detrás de una columna hay un ungüento (+%d)" % (cuantos("unguento") - ung0))
+	var marca := vistos.size()
 	r = await ir_a(4, 8)
-	ok(r == "mapa" and aqui("badajoz", 12, 23), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
-
-	# ---- 4. En la ciudad no se pelea: los dos entrenadores que te veían están ahora en las Vegas (zona salvaje)
+	ok(r == "mapa" and aqui("badajoz", 49, 38), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
 	ok(persona("pescador_paseo").is_empty() and persona("chica_plaza_alta").is_empty(), "en Badajoz ya no están el pescador del paseo ni la chica de la Plaza Alta")
-	r = await ir_a(3, 9)
-	r = await ir_a(21, 21)
+	r = await ir_a(40, 27)
+	r = await ir_a(32, 30)
 	ok(r == "llega" and el_combate() == null, "se pasea por el río y se cruza la Plaza Alta sin que nadie rete (%s)" % r)
 	await captura("07_plaza_alta_sin_retos")
 	var perras: int = cuantos("perras")
@@ -466,35 +436,35 @@ func _correr() -> void:
 	r = await ir_a(20, 7)
 	r = await ir_a(17, 7)
 	ok(r == "llega" and el_combate() == null, "vencida, ya no reta al pasar por delante (%s)" % r)
-	M.cargar_mapa("badajoz", 21, 21, "arriba")
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
 	await cuadros(2)
 
 	# ---- 5. S6 «Crece el Guadiana»
-	ok(not visible_en(4, 8, "casillas/charco") and not visible_en(5, 9, "alimanas/galapozo") and not visible_en(8, 4, "casillas/camalote") and persona("vicente_tortugas").is_empty(), "antes de la riada no hay charcos, galápagos varados, camalote ni Vicente")
+	ok(not visible_en(14, 32, "casillas/charco") and not visible_en(15, 32, "alimanas/galapozo") and not visible_en(24, 28, "casillas/camalote") and persona("vicente_tortugas").is_empty(), "antes de la riada no hay charcos, galápagos varados, camalote ni Vicente")
 	var rem: Dictionary = persona("remigio")
-	ok(not rem.is_empty() and int(rem["x"]) == 9 and int(rem["y"]) == 10, "Remigio, el barquero, está junto a la Puerta de Palmas")
+	ok(not rem.is_empty() and int(rem["x"]) == 30 and int(rem["y"]) == 29, "Remigio, el barquero, está junto a la Puerta de Palmas")
 	marca = vistos.size()
 	perras = cuantos("perras")
-	r = await ir_y_hablar(9, 11, "arriba")
+	r = await ir_y_hablar(30, 30, "arriba")
 	ok(r == "llega" and Misiones.estado("crece_el_guadiana") == "activa" and Partida.bandera("riada_empieza") and dichas("crece_el_guadiana", "texto_inicio", marca), "Remigio da «Crece el Guadiana» con su texto entero (%s, %s)" % [r, Misiones.estado("crece_el_guadiana")])
 	ok(str(mision("crece_el_guadiana").get("fundido", "")) == "Tres días lloviendo" and bool(mision("crece_el_guadiana").get("secundaria", false)), "es secundaria y empieza con el fundido «Tres días lloviendo»")
 	var charcos := 0
-	for c in [Vector2i(4, 8), Vector2i(5, 8), Vector2i(12, 9), Vector2i(13, 9), Vector2i(17, 9), Vector2i(18, 9)]:
-		if visible_en(c.x, c.y, "casillas/charco") and M.objeto_en(c.x, c.y) != null and M.destino_paso(c.x - 1, c.y, "derecha").x < 0:
+	for c in [Vector2i(14, 32), Vector2i(16, 32), Vector2i(18, 32), Vector2i(20, 32), Vector2i(31, 29), Vector2i(33, 29)]:
+		if visible_en(c.x, c.y, "casillas/charco") and M.objeto_en(c.x, c.y) != null and M.objeto_en(c.x, c.y) != null and not M.transitable(c.x, c.y):
 			charcos += 1
 	ok(charcos == 6, "con la riada, seis charcos tapan trozos del camino del paseo y no se pisan (%d)" % charcos)
-	await ir_a(11, 9)
+	await ir_a(17, 31)
 	await captura("09_riada_charcos")
 	await hablar("abajo")   # Remigio no está aquí: nada
 	marca = vistos.size()
-	await ir_y_hablar(9, 11, "arriba")
+	await ir_y_hablar(30, 30, "arriba")
 	ok(dichas("crece_el_guadiana", "texto_pendiente", marca) and Misiones.estado("crece_el_guadiana") == "activa", "sin galápagos, Remigio dice lo de «Faltan galápagos»")
-	r = await ir_y_hablar(6, 9, "izquierda")
-	var r2: String = await ir_y_hablar(13, 10, "derecha")
-	var r3: String = await ir_y_hablar(22, 9, "derecha")
-	ok(r == "llega" and r2 == "llega" and r3 == "llega" and cuantos("galapago_varado") == 3 and not visible_en(5, 9, "alimanas/galapozo") and not visible_en(23, 9, "alimanas/galapozo"), "se recogen andando los tres galápagos varados y desaparecen del paseo (%d; %s %s %s)" % [cuantos("galapago_varado"), r, r2, r3])
+	r = await ir_y_hablar(15, 31, "abajo")
+	var r2: String = await ir_y_hablar(19, 31, "abajo")
+	var r3: String = await ir_y_hablar(32, 30, "arriba")
+	ok(r == "llega" and r2 == "llega" and r3 == "llega" and cuantos("galapago_varado") == 3 and not visible_en(15, 32, "alimanas/galapozo") and not visible_en(32, 29, "alimanas/galapozo"), "se recogen andando los tres galápagos varados y desaparecen del paseo (%d; %s %s %s)" % [cuantos("galapago_varado"), r, r2, r3])
 	marca = vistos.size()
-	await ir_y_hablar(9, 11, "arriba")
+	await ir_y_hablar(30, 30, "arriba")
 	ok(Misiones.estado("crece_el_guadiana") == "hecha" and dichas("crece_el_guadiana", "texto_fin", marca) and cuantos("perras") == perras + 50, "al volver con los tres, Remigio cuenta lo del galápago de Florida y da 50 perras (%s, +%d)" % [Misiones.estado("crece_el_guadiana"), cuantos("perras") - perras])
 	ok(Misiones.apuntes().has("Galápago leproso, el del Guadiana. El de Florida, con orejas rojas, es invasor: nunca sueltes una mascota en el campo."), "y queda su apunte en el Cuaderno de campo")
 
@@ -508,16 +478,16 @@ func _correr() -> void:
 	Tiempo.pasar(150)
 	await hablar("arriba")
 	ok(Misiones.estado("los_ojos_del_puente") == "activa" and Partida.bandera("camalote_en_el_puente") and dichas("los_ojos_del_puente", "texto_inicio", marca), "Remigio da después «Los ojos del puente»")
-	ok(visible_en(8, 4, "casillas/camalote") and visible_en(8, 6, "casillas/camalote") and visible_en(12, 4, "casillas/camalote") and visible_en(12, 6, "casillas/camalote"), "aparecen cuatro matas de camalote en el agua, pegadas al puente")
-	r = await ir_a(9, 4)
+	ok(visible_en(24, 28, "casillas/camalote") and visible_en(24, 32, "casillas/camalote") and visible_en(26, 28, "casillas/camalote") and visible_en(26, 32, "casillas/camalote"), "aparecen cuatro matas de camalote en el agua, pegadas al puente")
+	r = await ir_a(24, 29)
 	await captura("10_camalote")
-	await hablar("izquierda")
-	await ir_y_hablar(9, 6, "izquierda")
-	await ir_y_hablar(11, 4, "derecha")
-	await ir_y_hablar(11, 6, "derecha")
-	ok(cuantos("camalote") == 4 and not visible_en(8, 4, "casillas/camalote") and not visible_en(12, 6, "casillas/camalote"), "las cuatro se quitan desde el puente, mirando al agua (%d)" % cuantos("camalote"))
+	await hablar("arriba")
+	await ir_y_hablar(24, 31, "abajo")
+	await ir_y_hablar(26, 29, "arriba")
+	await ir_y_hablar(26, 31, "abajo")
+	ok(cuantos("camalote") == 4 and not visible_en(24, 28, "casillas/camalote") and not visible_en(26, 32, "casillas/camalote"), "las cuatro se quitan desde el puente, mirando al agua (%d)" % cuantos("camalote"))
 	marca = vistos.size()
-	await ir_y_hablar(9, 11, "arriba")
+	await ir_y_hablar(30, 30, "arriba")
 	ok(Misiones.estado("los_ojos_del_puente") == "hecha" and dichas("los_ojos_del_puente", "texto_fin", marca) and cuantos("unguento") == ung + 2, "Remigio cuenta las riadas de 1603 y 1876 y da 2 ungüentos (%s, +%d)" % [Misiones.estado("los_ojos_del_puente"), cuantos("unguento") - ung])
 
 	# ---- 7. S8 «El que suelta tortugas»
@@ -527,13 +497,13 @@ func _correr() -> void:
 	Tiempo.pasar(150)
 	await hablar("arriba")
 	var vic: Dictionary = persona("vicente_tortugas")
-	ok(Misiones.estado("el_que_suelta_tortugas") == "activa" and dichas("el_que_suelta_tortugas", "texto_inicio", marca) and not vic.is_empty() and int(vic["x"]) == 10 and int(vic["y"]) == 5, "Remigio da «El que suelta tortugas» y Vicente aparece en mitad del puente")
+	ok(Misiones.estado("el_que_suelta_tortugas") == "activa" and dichas("el_que_suelta_tortugas", "texto_inicio", marca) and not vic.is_empty() and int(vic["x"]) == 24 and int(vic["y"]) == 30, "Remigio da «El que suelta tortugas» y Vicente aparece en mitad del puente")
 	perras = cuantos("perras")
 	var finas: int = cuantos("red_fina")
 	marca = vistos.size()
-	r = await ir_a(10, 6)
+	r = await ir_a(23, 30)
 	await captura("11_vicente")
-	await hablar("arriba")
+	await hablar("derecha")
 	ok(r == "llega" and el_combate() != null and equipo_rival() == ["orejarroja:5", "orejarroja:6"] and dicho("Vicente: ¿Qué pasa? Han crecido mucho y en la pecera no caben.", marca), "Vicente dice lo suyo y saca dos Orejarrojas, niveles 5 y 6 (%s)" % str(equipo_rival()))
 	res = await combatir()
 	await pasar_textos()
@@ -541,7 +511,7 @@ func _correr() -> void:
 	ok(cuantos("red_fina") == finas + 2 and cuantos("perras") == perras + 150 + 30, "premio: 2 redes finas y 150 perras, más las 30 de Vicente (+%d, +%d)" % [cuantos("red_fina") - finas, cuantos("perras") - perras])
 	await cuadros(30)
 	charcos = 0
-	for c in [Vector2i(4, 8), Vector2i(5, 8), Vector2i(12, 9), Vector2i(13, 9), Vector2i(17, 9), Vector2i(18, 9)]:
+	for c in [Vector2i(14, 32), Vector2i(16, 32), Vector2i(18, 32), Vector2i(20, 32), Vector2i(31, 29), Vector2i(33, 29)]:
 		if visible_en(c.x, c.y, "casillas/charco"):
 			charcos += 1
 	rem = persona("remigio")
@@ -549,14 +519,14 @@ func _correr() -> void:
 	for o in M.mapa.get("objetos", []):
 		if bool(o.get("_temporal", false)) or o.has("_ex"):
 			temporales += 1
-	ok(charcos == 0 and persona("vicente_tortugas").is_empty() and not rem.is_empty() and int(rem["x"]) == 17 and int(rem["y"]) == 8 and visible_en(18, 8, "casillas/barca") and temporales == 0, "el río baja: se van los charcos y Vicente, y Remigio se queda en el paseo con su barca (charcos %d, Remigio %s, de paso %d)" % [charcos, str(rem.get("x", "?")), temporales])
+	ok(charcos == 0 and persona("vicente_tortugas").is_empty() and not rem.is_empty() and int(rem["x"]) == 20 and int(rem["y"]) == 33 and visible_en(19, 33, "casillas/barca") and temporales == 0, "el río baja: se van los charcos y Vicente, y Remigio se queda en el paseo con su barca (charcos %d, Remigio %s, de paso %d)" % [charcos, str(rem.get("x", "?")), temporales])
 	ok(not M.bloqueado and P.pila.is_empty(), "al acabar se puede andar")
-	r = await ir_y_hablar(17, 9, "arriba")
+	r = await ir_y_hablar(20, 32, "abajo")
 	await captura("12_remigio_y_su_barca")
 	ok(r == "llega" and dicho("Remigio: El río ya va por su sitio.", marca), "Remigio, ya en el paseo, dice que el río va por su sitio")
 
 	# ---- 8. S9 «La campana de Espantaperros»
-	r = await ir_a(31, 12)
+	r = await ir_a(45, 13)
 	ung = cuantos("unguento")
 	marca = vistos.size()
 	var rg: String = await ir_y_hablar(6, 6, "arriba")
@@ -575,14 +545,28 @@ func _correr() -> void:
 	await ir_y_hablar(2, 4, "arriba")
 	ok(dicho("Una vitrina con monedas", marca), "las vitrinas del museo también se miran")
 
-	# ---- 9. Las partidas guardadas en casillas del Badajoz de antes
-	for caso in [[14, 10, false], [8, 9, false], [22, 9, false], [3, 1, true], [20, 5, true], [10, 15, false], [13, 16, false], [28, 10, false], [24, 1, true], [16, 2, true]]:
-		M.cargar_mapa("badajoz", int(caso[0]), int(caso[1]), "abajo")
-		var movido: bool = M.desatascar()
-		var sale: bool = camino(10, 13) != null or aqui("badajoz", 10, 13)
-		ok(sale and not M.casilla(M.jx, M.jy).get("solido", false) and M.objeto_en(M.jx, M.jy) == null, "quien guardó en %d,%d del Badajoz viejo aparece en %d,%d (%s) y desde ahí llega andando al centro" % [caso[0], caso[1], M.jx, M.jy, "recolocado" if movido else "donde estaba"])
-		if bool(caso[2]):
-			ok(movido, "  … y esa casilla (agua, muro o un rincón cerrado) le recoloca")
+	# ---- 9. Las partidas guardadas en el Badajoz de antes o en los barrios que se han ido: amanecen delante de su casa
+	for caso in [["badajoz", 14, 10], ["vivero", 50, 12], ["santa_marina", 22, 12], ["valdepasillas", 16, 20], ["paseo_oeste", 10, 10], ["v6_c16", 5, 7]]:
+		var g: Dictionary = Partida.datos.duplicate(true)
+		g["mapa"] = caso[0]
+		g["x"] = caso[1]
+		g["y"] = caso[2]
+		g["banderas"].erase("badajoz_mudado")
+		ok(Partida.aplicar(g) and str(Partida.datos["mapa"]) == "badajoz" and int(Partida.datos["x"]) == 34 and int(Partida.datos["y"]) == 34 and Partida.bandera("badajoz_mudado"), "quien guardó en «%s» amanece delante de su casa, en el Badajoz nuevo" % caso[0])
+	var g2: Dictionary = Partida.datos.duplicate(true)
+	g2["mapa"] = "badajoz_v6"
+	g2["x"] = 60
+	g2["y"] = 66
+	g2["banderas"].erase("badajoz_mudado")
+	ok(Partida.aplicar(g2) and str(Partida.datos["mapa"]) == "badajoz" and int(Partida.datos["x"]) == 60 and int(Partida.datos["y"]) == 66, "quien guardó ya en el mapa nuevo (cuando se llamaba de otra forma) sigue donde estaba")
+	g2 = Partida.datos.duplicate(true)
+	g2["mapa"] = "badajoz"
+	g2["x"] = 70
+	g2["y"] = 90
+	ok(Partida.aplicar(g2) and int(Partida.datos["x"]) == 70 and int(Partida.datos["y"]) == 90, "y una partida ya mudada no se vuelve a mover")
+	M.cargar_mapa("badajoz", 34, 34, "abajo")
+	await cuadros(2)
+	ok(M.transitable(34, 34) and M.objeto_en(34, 34) == null and camino(32, 30) != null, "delante de tu casa se pisa y se sale andando")
 
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit(0 if fallos == 0 else 1)

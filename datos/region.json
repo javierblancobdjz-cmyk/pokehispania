@@ -214,13 +214,10 @@
 				"museo",
 				"catedral",
 				"ayuntamiento",
-				"vivero",
-				"paseo_oeste",
 				"hospital",
 				"vivero_casa",
 				"bar_ribera",
 				"discoteca",
-				"santa_marina",
 				"alimana_inglesa",
 				"alimana_inglesa_1",
 				"alimana_inglesa_2",
@@ -232,7 +229,6 @@
 				"torre2_portal",
 				"torre2_piso1",
 				"torre2_piso2",
-				"valdepasillas",
 				"valdepasillas_bloque",
 				"pena_blanquinegra",
 				"cerro_casa",
@@ -243,11 +239,11 @@
 				"olivenza",
 				"olivenza_iglesia",
 				"olivenza_dulces",
-				"olivenza_casa", "badajoz_v6", "v6_alcazaba_museo", "v6_c01", "v6_c02", "v6_c03", "v6_c04", "v6_c05", "v6_c06", "v6_c07", "v6_c08", "v6_c09", "v6_c10", "v6_c11", "v6_c12", "v6_c13", "v6_c14", "v6_c15", "v6_c16", "v6_c17", "v6_c18", "v6_c19", "v6_c20", "v6_c21", "v6_c22", "v6_c23", "v6_c24", "v6_c25", "v6_c26", "v6_c27", "v6_c28", "v6_c29", "v6_c30", "v6_c31", "v6_c32", "v6_c33", "v6_c34", "v6_c35", "v6_c36", "v6_c37", "v6_c38", "v6_c39", "v6_c40", "v6_c41", "v6_c42", "v6_c43", "v6_c44", "v6_c45", "v6_c46", "v6_c47", "v6_c48", "v6_c49", "v6_c50", "v6_c51", "v6_c52", "v6_c53", "v6_c54", "v6_c55", "v6_c56", "v6_c57", "v6_c58", "v6_c59", "v6_c60", "v6_c61", "v6_c62", "v6_c63", "v6_c64", "v6_c65", "v6_c66", "v6_c67", "v6_c68", "v6_c69", "v6_c70", "v6_c71", "v6_c72", "v6_c73", "v6_c74", "v6_c75", "v6_c76", "v6_c77", "v6_c78"
+				"olivenza_casa", "v6_c01", "v6_c02", "v6_c03", "v6_c04", "v6_c05", "v6_c06", "v6_c07", "v6_c08", "v6_c09", "v6_c10", "v6_c11", "v6_c12", "v6_c13", "v6_c14", "v6_c15", "v6_c17", "v6_c18", "v6_c19", "v6_c20", "v6_c22", "v6_c23", "v6_c24", "v6_c25", "v6_c26", "v6_c27", "v6_c30", "v6_c31", "v6_c32", "v6_c33", "v6_c34", "v6_c35", "v6_c36", "v6_c37", "v6_c38", "v6_c40", "v6_c42", "v6_c44", "v6_c45", "v6_c46", "v6_c47", "v6_c48", "v6_c49", "v6_c50", "v6_c51", "v6_c52", "v6_c53", "v6_c54", "v6_c55", "v6_c56", "v6_c57", "v6_c58", "v6_c59", "v6_c61", "v6_c62", "v6_c63", "v6_c64", "v6_c66", "v6_c67", "v6_c69", "v6_c70", "v6_c71", "v6_c72", "v6_c74", "v6_c75", "v6_c76", "v6_c77", "v6_c78"
 			],
 			"entrada": {
-				"x": 10,
-				"y": 13,
+				"x": 32,
+				"y": 30,
 				"dir": "abajo"
 			},
 			"nota": "Tu casa, el laboratorio, la espartería, la Catedral y el museo de la Alcazaba.",

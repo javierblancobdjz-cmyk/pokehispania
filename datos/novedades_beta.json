@@ -1,17 +1,24 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.3": [
+		{"que": "La historia ya vive en el nuevo", "donde": "Sal de tu casa: das a la Puerta de Palmas. El Badajoz viejo y sus barrios ya no existen.", "mirar": "Que tu partida amanezca en buen sitio y que encuentres laboratorio, espartería y Ayuntamiento.", "mapa": "badajoz 34,34"},
+		{"que": "Remigio y la riada, en el puente", "donde": "Puente de Palmas, al lado de tu casa. Remigio está junto a la Puerta de Palmas.", "mirar": "Que los galápagos, el camalote y Vicente se encuentren bien en el puente nuevo.", "mapa": "badajoz 31,30"},
+		{"que": "Catedral, hospital y Alimaña", "donde": "Los edificios grandes ya se entran. Te llevo delante de La Alimaña Inglesa, con la Fermina.", "mirar": "Que la puerta esté donde la pintaste. En la Catedral y el hospital la he puesto a ojo.", "mapa": "badajoz 45,101"},
+		{"que": "Salidas de la ciudad", "donde": "Al este las Vegas (por San Roque), al norte la dehesa y al sur la carretera de Olivenza.", "mirar": "Que la salida a las Vegas, arriba a la derecha, te parezca bien ahí. Se puede mover.", "mapa": "badajoz 96,12"},
+		{"que": "Faltan carteles de barrio", "donde": "Al entrar en Santa Marina o Valdepasillas ya no sale su cartel con refrán.", "mirar": "Es lo siguiente que hago, con el plano de la ciudad. No hace falta que lo apuntes."}
+	],
 	"0.6.2": [
 		{"que": "Las misiones tardan en volver", "donde": "Remigio, junto a la Puerta de Palmas del Badajoz de siempre: cumple una de la riada y háblale.", "mirar": "Que 150 pasos no se hagan largos. Con Creador > Probar > «Pasar el tiempo» no hace falta andar.", "mapa": "badajoz 9,11"},
 		{"que": "Despertar suave al perder", "donde": "Pierde un combate donde sea; por ejemplo, en la hierba de las Vegas.", "mirar": "Que el fundido no se haga pesado y que despiertes en un sitio lógico. No pierdes perras.", "mapa": "vegas 19,6"},
 		{"que": "Botón «Pasar el tiempo»", "donde": "Menú > Creador > Probar > Pasar el tiempo (+100 pasos).", "mirar": "Que el menú del creador siga cabiendo entero en tu móvil: ahora tiene doce opciones."}
 	],
 	"0.6.1": [
-		{"que": "Badajoz nuevo, el de tu maqueta", "donde": "Baja por el sur del Badajoz de siempre (cartel de OBRAS) o toca «Llévame allí».", "mirar": "Que vaya fluido en el móvil de verdad y que se parezca a tu maqueta.", "mapa": "badajoz_v6 85,3"},
-		{"que": "Las 78 casas se entran", "donde": "Cualquier puerta del Badajoz nuevo. Te llevo a la Plaza Alta.", "mirar": "Las frases de los vecinos. En 9 casas curan, en 9 te dan algo y hay 2 tiendas.", "mapa": "badajoz_v6 42,28"},
-		{"que": "Torres, Catedral y estadio grandes", "donde": "Santa Marina, en el Badajoz nuevo: anda entre las torres y por detrás de ellas.", "mirar": "Que no atravieses ningún edificio y que por detrás de las torres no te pierdas.", "mapa": "badajoz_v6 60,66"},
-		{"que": "Museo de la Alcazaba", "donde": "Desde la Plaza Alta, sube la escalera junto a Espantaperros y entra al palacio.", "mirar": "Que la subida se encuentre bien. Dentro de la Alcazaba aún hay poco que hacer.", "mapa": "badajoz_v6 51,24"},
+		{"que": "Badajoz nuevo, el de tu maqueta", "donde": "Baja por el sur del Badajoz de siempre (cartel de OBRAS) o toca «Llévame allí».", "mirar": "Que vaya fluido en el móvil de verdad y que se parezca a tu maqueta.", "mapa": "badajoz 85,3"},
+		{"que": "Las 78 casas se entran", "donde": "Cualquier puerta del Badajoz nuevo. Te llevo a la Plaza Alta.", "mirar": "Las frases de los vecinos. En 9 casas curan, en 9 te dan algo y hay 2 tiendas.", "mapa": "badajoz 42,28"},
+		{"que": "Torres, Catedral y estadio grandes", "donde": "Santa Marina, en el Badajoz nuevo: anda entre las torres y por detrás de ellas.", "mirar": "Que no atravieses ningún edificio y que por detrás de las torres no te pierdas.", "mapa": "badajoz 60,66"},
+		{"que": "Museo de la Alcazaba", "donde": "Desde la Plaza Alta, sube la escalera junto a Espantaperros y entra al palacio.", "mirar": "Que la subida se encuentre bien. Dentro de la Alcazaba aún hay poco que hacer.", "mapa": "badajoz 51,24"},
 		{"que": "Nadie pelea dentro de Badajoz", "donde": "El pescador y la chica que retaban están ahora en las Vegas, al este.", "mirar": "Que en las Vegas te reten al verte y que en la ciudad no te pare nadie.", "mapa": "vegas 19,6"},
-		{"que": "Barrios del plano anterior", "donde": "El Vivero, Paseo Fluvial, Santa Marina, Valdepasillas y Olivenza, desde el Badajoz viejo.", "mirar": "Se van a rehacer con la maqueta nueva: no hace falta repasarlos a fondo.", "mapa": "vivero 50,14"},
+		{"que": "Barrios del plano anterior", "donde": "El Vivero, Paseo Fluvial, Santa Marina, Valdepasillas y Olivenza, desde el Badajoz viejo.", "mirar": "Se van a rehacer con la maqueta nueva: no hace falta repasarlos a fondo."},
 		{"que": "Esta hoja de novedades", "donde": "Menú > Creador > Decidir y corregir > Novedades de la beta.", "mirar": "Que salga una sola vez por subida y que «Llévame allí» te deje en el sitio."}
 	]
 }
