@@ -90,25 +90,6 @@ texto: Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol. 
 id: vecino_rio
 nombre: el vecino del río
 
-// El pescador del paseo: te ve venir por el camino de la orilla (fila 8) y te reta. Solo cuando ya llevas una alimaña.
-COSA 1,8
-tipo: npc
-sprite: personas/pescador
-id: pescador_paseo
-nombre: el pescador del paseo
-si_bandera: inicial_elegido
-guion: combate
-vista: 4
-mira: derecha
-especie: barbillo
-nivel: 3
-equipo: galapozo:4
-perras: 20
-texto: Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas.
-texto_entre: Pescador: Me queda el Galapozo, que muerde.
-texto_gana: Pescador: Pues nada. Hoy no pico ni yo.
-texto_despues: Pescador: Con el río así de revuelto no hay quien pesque. Ni quien gane.
-
 // Remigio, el barquero del Guadiana: da las secundarias S6, S7 y S8 (la riada). Hasta que el río baja está junto a la
 // Puerta de Palmas; después (riada_palmas) se queda en el paseo con su barca.
 COSA 9,10
@@ -285,25 +266,6 @@ sprite: personas/madre
 texto: Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva.
 id: vecina_lince
 nombre: la vecina de la plaza
-
-// La chica de la Plaza Alta: te ve cruzar la plaza por la fila 20 y te reta. Solo cuando ya llevas una alimaña.
-COSA 19,20
-tipo: npc
-sprite: personas/botanica
-id: chica_plaza_alta
-nombre: la chica de la Plaza Alta
-si_bandera: inicial_elegido
-guion: combate
-vista: 4
-mira: derecha
-especie: crotora
-nivel: 4
-equipo: charquera:5
-perras: 20
-texto: Chica: ¡Tú! En la Plaza Alta, el que cruza, combate. Es tradición desde esta mañana.
-texto_entre: Chica: ¡Charquera, te toca!
-texto_gana: Chica: Vale. La tradición se acaba hoy.
-texto_despues: Chica: Fíjate en las fachadas: coloradas y blancas, como un tablero.
 
 // ---- salida del este, a las Vegas: cerrada hasta tener la inicial
 COSA 38,23

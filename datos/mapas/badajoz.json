@@ -195,32 +195,6 @@
 			"nombre": "el vecino del río"
 		},
 		{
-			"x": 1,
-			"y": 8,
-			"tipo": "npc",
-			"sprite": "personas/pescador",
-			"id": "pescador_paseo",
-			"nombre": "el pescador del paseo",
-			"si_bandera": "inicial_elegido",
-			"guion": "combate",
-			"vista": 4,
-			"mira": "derecha",
-			"especie": "barbillo",
-			"nivel": 3,
-			"equipo": "galapozo:4",
-			"perras": 20,
-			"texto": [
-				"Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas."
-			],
-			"texto_entre": "Pescador: Me queda el Galapozo, que muerde.",
-			"texto_gana": [
-				"Pescador: Pues nada. Hoy no pico ni yo."
-			],
-			"texto_despues": [
-				"Pescador: Con el río así de revuelto no hay quien pesque. Ni quien gane."
-			]
-		},
-		{
 			"x": 9,
 			"y": 10,
 			"tipo": "npc",
@@ -497,32 +471,6 @@
 			],
 			"id": "vecina_lince",
 			"nombre": "la vecina de la plaza"
-		},
-		{
-			"x": 19,
-			"y": 20,
-			"tipo": "npc",
-			"sprite": "personas/botanica",
-			"id": "chica_plaza_alta",
-			"nombre": "la chica de la Plaza Alta",
-			"si_bandera": "inicial_elegido",
-			"guion": "combate",
-			"vista": 4,
-			"mira": "derecha",
-			"especie": "crotora",
-			"nivel": 4,
-			"equipo": "charquera:5",
-			"perras": 20,
-			"texto": [
-				"Chica: ¡Tú! En la Plaza Alta, el que cruza, combate. Es tradición desde esta mañana."
-			],
-			"texto_entre": "Chica: ¡Charquera, te toca!",
-			"texto_gana": [
-				"Chica: Vale. La tradición se acaba hoy."
-			],
-			"texto_despues": [
-				"Chica: Fíjate en las fachadas: coloradas y blancas, como un tablero."
-			]
 		},
 		{
 			"x": 38,

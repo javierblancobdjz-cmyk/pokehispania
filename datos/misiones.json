@@ -1015,12 +1015,6 @@
 			"x": 14,
 			"y": 9
 		},
-		"pescador_paseo": {
-			"nombre": "el pescador del paseo",
-			"mapa": "badajoz",
-			"x": 1,
-			"y": 8
-		},
 		"remigio": {
 			"nombre": "Remigio, el barquero",
 			"mapa": "badajoz",
@@ -1043,12 +1037,6 @@
 			"nombre": "la vecina de la plaza",
 			"mapa": "badajoz",
 			"x": 29,
-			"y": 20
-		},
-		"chica_plaza_alta": {
-			"nombre": "la chica de la Plaza Alta",
-			"mapa": "badajoz",
-			"x": 19,
 			"y": 20
 		},
 		"vecino_salida": {
@@ -1968,6 +1956,18 @@
 			"mapa": "vegas",
 			"x": 7,
 			"y": 10
+		},
+		"pescador_paseo": {
+			"nombre": "el pescador de la orilla",
+			"mapa": "vegas",
+			"x": 20,
+			"y": 3
+		},
+		"chica_plaza_alta": {
+			"nombre": "la chica de la Plaza Alta",
+			"mapa": "vegas",
+			"x": 18,
+			"y": 6
 		},
 		"ventero": {
 			"nombre": "el ventero",

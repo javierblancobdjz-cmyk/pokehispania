@@ -79,6 +79,46 @@ nombre: el hortelano
 si_bandera: parque_limpio
 texto: Este año los tomates han salido como puños. | Como puños pequeños, pero puños.
 
+// En los pueblos no se pelea (decisión de Javier, 14-12): los dos entrenadores que te veían dentro de Badajoz están ahora
+// aquí, en zona salvaje. Conservan su id, así que quien ya les ganó no vuelve a pelear.
+// El pescador, en la orilla: te ve si te acercas al río por su lado.
+COSA 20,3
+tipo: npc
+sprite: personas/pescador
+id: pescador_paseo
+nombre: el pescador de la orilla
+si_bandera: inicial_elegido
+guion: combate
+vista: 2
+mira: abajo
+especie: barbillo
+nivel: 3
+equipo: galapozo:4
+perras: 20
+texto: Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas.
+texto_entre: Pescador: Me queda el Galapozo, que muerde.
+texto_gana: Pescador: Pues nada. Hoy no pico ni yo.
+texto_despues: Pescador: En el paseo de Badajoz hay mucha gente y poco barbo. Aquí, al revés.
+
+// La chica de la Plaza Alta, en el camino de Mérida: te ve pasar por delante.
+COSA 18,6
+tipo: npc
+sprite: personas/botanica
+id: chica_plaza_alta
+nombre: la chica de la Plaza Alta
+si_bandera: inicial_elegido
+guion: combate
+vista: 1
+mira: abajo
+especie: crotora
+nivel: 4
+equipo: charquera:5
+perras: 20
+texto: Chica: ¡Tú! En la Plaza Alta no me dejan retar a nadie, que dicen que en la ciudad no se pelea. | Pues aquí sí: el que pasa por este camino, combate. Es tradición desde esta mañana.
+texto_entre: Chica: ¡Charquera, te toca!
+texto_gana: Chica: Vale. La tradición se acaba hoy.
+texto_despues: Chica: Cuando vuelvas a Badajoz, fíjate en las fachadas de la Plaza Alta: coloradas y blancas, como un tablero.
+
 COSA 3,6
 tipo: cartel
 texto: Vegas del Guadiana. Huertas a un lado, río al otro. Entre los carrizos hay de todo.
