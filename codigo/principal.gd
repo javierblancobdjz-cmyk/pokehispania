@@ -35,7 +35,7 @@ var marco: Control       ## recorta el juego a 960x720 y lo centra en la ventana
 var capa_ui: Control
 var tactil: CanvasLayer  ## botones en pantalla (móvil); null en ordenador
 var telon: ColorRect     ## fondo liso tras las pantallas completas cuando el juego es más alto que ellas
-var boton_menu: Button   ## «Menú» sobre el mapa, arriba a la derecha (móvil en vertical)
+var solape := 0.0        ## alto del mapa que queda bajo las esquinas redondeadas del panel táctil
 var zoom_pedido := 0.0   ## acercamiento pedido para probar: --zoom=1.5, o ?zoom=1.5 en la dirección de la web
 var boton_completa: Button  ## «pantalla completa», solo en la versión de navegador
 var panel: Control       ## panel táctil de debajo del juego (móvil en vertical); null en ordenador
@@ -73,27 +73,9 @@ func _ready() -> void:
 		panel.P = self
 		panel.visible = false
 		tactil.add_child(panel)
-		boton_menu = Button.new()
-		boton_menu.text = " Menú"
-		var rayas := Image.create(30, 26, false, Image.FORMAT_RGBA8)
-		rayas.fill(Color(0, 0, 0, 0))
-		for fila in [2, 11, 20]:
-			rayas.fill_rect(Rect2i(0, fila, 30, 5), Color("14201b"))
-		boton_menu.icon = ImageTexture.create_from_image(rayas)
-		boton_menu.focus_mode = Control.FOCUS_NONE
-		boton_menu.add_theme_font_size_override("font_size", 30)
-		for estado in ["normal", "hover", "pressed"]:
-			var caja := StyleBoxFlat.new()
-			caja.bg_color = Color("f2e3a0") if estado != "pressed" else Color("e0a030")
-			caja.border_color = Color("14201b")
-			caja.set_border_width_all(5)
-			caja.set_corner_radius_all(16)
-			boton_menu.add_theme_stylebox_override(estado, caja)
-		for c in ["font_color", "font_hover_color", "font_pressed_color"]:
-			boton_menu.add_theme_color_override(c, Color("14201b"))
-		boton_menu.visible = false
-		boton_menu.pressed.connect(func(): pulsar("menu"))
-		tactil.add_child(boton_menu)
+		# Botones redondos A/B/cruceta (móvil en horizontal): vibran y hacen clic al apretarlos.
+		for b in tactil.botones.values():
+			b.pressed.connect(panel.pulsacion)
 	zoom_pedido = float(Partida.args.get("zoom", 0.0))
 	if OS.has_feature("web"):
 		var zq = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('zoom') || ''", true)
@@ -167,12 +149,16 @@ func _recolocar() -> void:
 	var vertical: bool = sobra.y >= 320
 	var con_panel: bool = tactil != null and vertical
 	Partida.manejo = "panel" if con_panel else ("botones" if tactil != null else "teclado")
-	# En el móvil en vertical el mapa se ve más alto y el panel táctil va debajo, compacto.
+	# En el móvil en vertical el mapa se ve más alto y el panel táctil va debajo.
 	var alto_juego: float = JUEGO.y
 	if con_panel:
-		# El mapa se lleva casi toda la pantalla y los botones, una franja compacta abajo.
-		alto_juego = maxf(JUEGO.y, floorf(v.y - clampf(v.y * 0.22, 420.0, 600.0)))
-	marco.size = Vector2(JUEGO.x, alto_juego)
+		# Mapa arriba hasta el 58 % del alto; debajo, el panel (maqueta v3). El mapa sigue un poco por
+		# debajo, para que se vea tras las esquinas redondeadas del panel; la cámara no cuenta ese trozo.
+		alto_juego = maxf(JUEGO.y, floorf(v.y * PanelTactil.ALTO_MAPA))
+		solape = ceilf(PanelTactil.RADIO_PANEL_PX * JUEGO.x / PanelTactil.MAQUETA_ANCHO)
+	else:
+		solape = 0.0
+	marco.size = Vector2(JUEGO.x, alto_juego + solape)
 	marco.position = Vector2(max(0.0, sobra.x / 2.0), 0.0 if vertical else max(0.0, sobra.y / 2.0)).round()
 	telon.size = marco.size
 	# Acercamiento del mapa en el móvil en vertical: 1 = 20 casillas de ancho; 2 = 10.
@@ -184,20 +170,19 @@ func _recolocar() -> void:
 		z = maxf(1.0, roundf(3.0 * z * UI.factor)) / (3.0 * UI.factor)
 	mundo.scale = Vector2(z, z)
 	mundo.pantalla = marco.size / z
+	mundo.tapa = solape / z
 	mundo.queue_redraw()
 	for n in pila:
 		n.queue_redraw()
 	if boton_completa != null:
-		# Arriba a la derecha del juego; si está el botón de menú, a su izquierda.
-		boton_completa.position = marco.position + Vector2(JUEGO.x - (246 + 92 if con_panel else 92), 16)
+		# Arriba a la derecha del juego (el Menú va en el panel táctil).
+		boton_completa.position = marco.position + Vector2(JUEGO.x - 92, 16)
 	if tactil != null:
 		panel.visible = con_panel
 		if con_panel:
 			panel.position = Vector2(marco.position.x, alto_juego)
-			panel.size = Vector2(JUEGO.x, minf(v.y - alto_juego, 700.0))
+			panel.size = Vector2(JUEGO.x, v.y - alto_juego)
 			panel.queue_redraw()
-			boton_menu.size = Vector2(230, 76)
-			boton_menu.position = marco.position + Vector2(JUEGO.x - 246, 16)
 		# Los botones redondos solo salen cuando no hay sitio para el panel (móvil en horizontal).
 		tactil.mostrar_botones(not con_panel)
 		tactil.colocar(Rect2(marco.position, JUEGO), v)
@@ -211,7 +196,7 @@ func _process(_d: float) -> void:
 		if not (n is Dialogo or n is EntradaTexto or n is Espera):
 			completa = true
 			ultima = n
-	var hueco: float = marco.size.y - JUEGO.y
+	var hueco: float = marco.size.y - solape - JUEGO.y
 	# El combate en el móvil en vertical ocupa todo el alto: no va centrado ni lleva telón.
 	var combate_alto: bool = ultima is Combate and hueco_combate() >= 240.0
 	for n in pila:
@@ -222,12 +207,10 @@ func _process(_d: float) -> void:
 	if boton_completa != null:
 		var en_titulo: bool = pila.size() == 1 and pila[0] is Titulo
 		boton_completa.visible = en_titulo or (pila.is_empty() and mundo.visible and not mundo.bloqueado)
-	if boton_menu != null:
-		boton_menu.visible = panel.visible and pila.is_empty() and mundo.visible and not mundo.bloqueado
 
 ## Alto de más que tiene el combate en el móvil en vertical (0 si se juega apaisado o con teclado).
 func hueco_combate() -> float:
-	return marco.size.y - JUEGO.y if panel != null and panel.visible else 0.0
+	return marco.size.y - solape - JUEGO.y if panel != null and panel.visible else 0.0
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey or ev is InputEventAction) or not ev.is_pressed():
@@ -367,12 +350,16 @@ func abrir_menu() -> void:
 		return
 	mundo.bloqueado = true
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
+	if tactil != null:
+		opciones.insert(9, "Vibración")  # solo con botones en pantalla
 	if Nube.creador:
 		Creador.preparar()
-		opciones.insert(9, "Creador")
+		opciones.insert(opciones.find("Salir al título"), "Creador")
 	var sel := 0
 	while true:
 		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
+		if tactil != null:
+			opciones[9] = "Vibración: sí" if panel.vibracion_activa() else "Vibración: no"
 		var op: int = await elegir("", opciones, true, sel)
 		if op >= 0:
 			sel = op
@@ -411,6 +398,11 @@ func abrir_menu() -> void:
 			Partida.datos["guia"] = not Partida.guia_activa()
 			Partida.guardar_solo()
 			mundo.queue_redraw()
+		elif que.begins_with("Vibración"):
+			# Interruptor de la vibración de los botones; queda guardado con la partida.
+			Partida.datos["vibracion"] = not panel.vibracion_activa()
+			Partida.guardar_solo()
+			panel.vibrar()  # al encenderla, se nota en el momento
 		elif que == "Salir al título":
 			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)
 			if seguro == 1:

@@ -55,13 +55,15 @@ Fuera de casa: la versión de navegador está en GitHub Pages, en un repositorio
 ### Panel táctil (móvil en vertical)
 
 Debajo del juego sale un panel con botones grandes (`codigo/panel_tactil.gd`):
-- **Caminando:** flechas grandes (se anda mientras se aprietan), «Menú ▾» desplegable, zapatillas (puestas = al trote), el objeto que se lleva a mano (caña o prismáticos; la flechita lo cambia) y «Hablar · Ver».
+- **Caminando (maqueta v3, 14-12):** el panel empieza al 58 % del alto, con las esquinas de arriba redondeadas; la cámara centra al jugador en el mapa que queda encima. Cruceta a la izquierda, «Hablar · Ver» redondo a la derecha y, abajo, herramienta 1 (zapatillas; puestas = al trote), «Menú» y herramienta 2 (caña o prismáticos). Tocar una herramienta la usa; mantenerla pulsada abre el selector para cambiarla. Ya no hay botón Menú sobre el mapa. Medidas y colores, en el bloque de constantes del principio de `panel_tactil.gd`; en pantallas más bajas los botones encogen un poco con las mismas proporciones.
+- **Cruceta sensible:** decide por el ángulo desde su centro; vale todo su dibujo y un margen alrededor, con una zona muerta mínima en el centro y la diagonal resuelta hacia el eje que domina (con histéresis). Responde al apoyar el dedo, cambia de dirección deslizando sin levantarlo (aunque el dedo se salga) y sigue andando mientras se mantiene. Multitoque: tocar Hablar con otro dedo no corta la dirección.
+- **Al apretar cualquier botón:** se hunde y oscurece, vibra un momento (web: `navigator.vibrate`; el iPhone no vibra y no pasa nada) y suena el «clic» del autoload `Sonido` si está. Vibración más larga con un golpe muy eficaz y al capturar. Menú → «Vibración: sí/no» (solo con botones en pantalla; se guarda en la partida).
 - **Combate:** «Luchar» grande y debajo red, ungüento, cambiar y huir; los ataques en tarjetas con el color de su tipo; el equipo en fichas con su vida.
 - **Cualquier menú:** sus opciones como botones, y «Volver».
 
 En ordenador: C pone o quita las zapatillas y V usa el objeto a mano. Los objetos especiales están en `datos/objetos.json`; dónde se pesca, en cada mapa (`"pesca"`) y en `encuentros.json`.
 
-`pruebas/panel.gd` juega con el panel (lanzar con `--resolution 540x1170 --tactil=1`).
+`pruebas/panel.gd` juega con el panel y `pruebas/cruceta.gd` prueba la cruceta, los dos dedos, el hundido, la vibración y las posiciones (las dos con ventana: `--resolution 540x1170 --tactil=1`, o `540x960` para un móvil más bajo; `--cap=<carpeta>` guarda capturas).
 
 ## Probar
 

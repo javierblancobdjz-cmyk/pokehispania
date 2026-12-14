@@ -7,6 +7,7 @@ const Alimana = preload("res://codigo/alimana.gd")
 const T := 48
 const VEL := 6.0  # casillas por segundo
 var pantalla := Vector2(960, 720)  ## trozo de mapa que se ve; en el móvil en vertical es más alto
+var tapa := 0.0  ## alto de pantalla (unidades del mapa) que tapa el panel táctil por abajo: la cámara centra sin él
 const VEC := {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}
 
 var principal
@@ -968,12 +969,13 @@ func _pintar_oscuridad(pj: Vector2) -> void:
 
 func camara() -> Vector2:
 	var tam := Vector2(ancho, alto) * T
-	var c := pos_visual + Vector2(T, T) / 2.0 - pantalla / 2.0
+	var vista := pantalla - Vector2(0, tapa)  # lo que queda a la vista encima del panel táctil
+	var c := pos_visual + Vector2(T, T) / 2.0 - vista / 2.0
 	for eje in 2:
-		if tam[eje] <= pantalla[eje]:
-			c[eje] = (tam[eje] - pantalla[eje]) / 2.0
+		if tam[eje] <= vista[eje]:
+			c[eje] = (tam[eje] - vista[eje]) / 2.0
 		else:
-			c[eje] = clampf(c[eje], 0.0, tam[eje] - pantalla[eje])
+			c[eje] = clampf(c[eje], 0.0, tam[eje] - vista[eje])
 	return c.round()
 
 func _pintar_casilla(l: String, p: Vector2) -> void:
@@ -1324,7 +1326,7 @@ func _draw() -> void:
 		var letrero := "Modo creador" if Nube.creador else ""
 		if _beta != "-":
 			letrero += ("  ·  " if letrero != "" else "") + _beta
-		UI.texto(self, Vector2(10, pantalla.y * scale.y - 30), letrero, 20, UI.PAPEL)
+		UI.texto(self, Vector2(10, (pantalla.y - tapa) * scale.y - 30), letrero, 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34

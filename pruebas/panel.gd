@@ -54,23 +54,26 @@ func _correr() -> void:
 	await cuadros(6)
 	ok(P.pila.is_empty() and P.mundo.visible, "partida cargada, en el mundo")
 	await foto("0_mundo")
-	ok(P.panel.zonas.size() == 9 and P.boton_menu.visible, "caminando: cuatro flechas, zapatillas, objeto a mano con su cambio y hablar; Menú sobre el mapa (%d zonas)" % P.panel.zonas.size())
+	var ids := []
+	for z in P.panel.zonas:
+		ids.append(str(z.get("id", "")))
+	ok(ids.size() == 5 and ids.has("cruceta") and ids.has("hablar") and ids.has("herr1") and ids.has("herr2") and ids.has("menu"), "caminando: cruceta, Hablar · Ver, zapatillas, objeto a mano y Menú en el panel (%s)" % ", ".join(ids))
 	var antes := bool(Partida.datos["corriendo"])
-	P.panel.tocar(4)  # Zapatillas
+	P.panel.tocar(P.panel.zona_id("herr1"))  # Zapatillas
 	ok(bool(Partida.datos["corriendo"]) != antes and Partida.factor_paso() > 1.0, "las zapatillas se ponen y se anda más deprisa (x%.1f)" % Partida.factor_paso())
 	await foto("0b_trote")
-	P.panel.tocar(7)  # cambiar objeto a mano
+	P.panel.zonas[P.panel.zona_id("herr2")]["largo"].call()  # mantener pulsado el objeto a mano: cambiarlo
 	await cuadros(4)
 	ok(P.pila.back() is Dialogo and P.pila.back().opciones.size() == 2, "el desplegable del atajo ofrece caña y prismáticos")
 	await foto("0c_atajo")
 	P.panel.tocar(1)  # Prismáticos
 	await cuadros(4)
 	ok(Partida.datos["atajo"] == "prismaticos", "el atajo cambia a prismáticos")
-	P.panel.tocar(6)  # usar
+	P.panel.tocar(P.panel.zona_id("herr2"))  # usar
 	await cuadros(4)
 	ok(not P.pila.is_empty() and "viven" in str(P.pila.back().paginas[0]), "los prismáticos dicen qué vive en la zona: %s" % (str(P.pila.back().paginas[0]) if not P.pila.is_empty() else ""))
 	await hasta_mundo()
-	P.boton_menu.pressed.emit()  # Menú
+	P.panel.tocar(P.panel.zona_id("menu"))  # Menú
 	await cuadros(4)
 	ok(not P.pila.is_empty() and P.pila.back() is Dialogo, "el botón Menú del panel abre el menú")
 	await foto("1_menu")

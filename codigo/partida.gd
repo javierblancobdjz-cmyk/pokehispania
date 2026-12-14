@@ -159,6 +159,8 @@ func aplicar(d: Variant) -> bool:
 		datos["atajo"] = d["atajo"]
 	datos["corriendo"] = bool(d.get("corriendo", false)) if typeof(d.get("corriendo")) == TYPE_BOOL else false
 	datos["guia"] = bool(d["guia"]) if typeof(d.get("guia")) == TYPE_BOOL else true  # flecha de la misión: encendida si no se dice otra cosa
+	if typeof(d.get("vibracion")) == TYPE_BOOL:
+		datos["vibracion"] = d["vibracion"]  # botones del móvil: vibran si no se dice otra cosa
 	if bandera("inicial_elegido"):
 		dar_especiales()  # partidas guardadas antes de que existieran
 	if _antigua and not datos["objetos"].has("perras"):

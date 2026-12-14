@@ -262,6 +262,7 @@ func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: boo
 	defensor["vida"] = max(0, defensor["vida"] - g["danio"])
 	golpe_a = "rival" if soy_yo else "mia"
 	golpe_t = 0.45
+	if g["eficacia"] > 1.0 and P.panel != null: P.panel.vibrar(P.panel.VIBRA_GOLPE)  # golpe fuerte: vibración más larga
 	queue_redraw()
 	await _esperar_barras()
 	await P.pausa(0.45)
@@ -351,6 +352,7 @@ func _intento_captura(factor: float = 1.0) -> bool:
 		tiembla_t = 0.4
 		await P.pausa(0.85)
 	P.cerrar(aviso)
+	if dentro and P.panel != null: P.panel.vibrar(P.panel.VIBRA_CAPTURA)  # captura: vibración más larga
 	if dentro:
 		var nombre := Alimana.nombre(rival)
 		if captura_fija:
