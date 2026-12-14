@@ -1,0 +1,208 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Plasencia
+rotulo: PLASENCIA
+interior: no
+region: plasencia
+pesca: jerte_pesca
+al_perder: plasencia 18,13 abajo
+hierba j: plasencia_isla
+hierba y: plasencia_isla
+al_entrar: Plasencia, «para que plazca a Dios y a los hombres». Murallas, dos catedrales y un muñeco que da las horas.
+al_entrar_bandera: visto_plasencia
+
+MAPA
+   0         1         2         3         
+   0123456789012345678901234567890123456789
+00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+01 E......................................E
+02 E......................................E
+03 E....KmmmmmKmmmmmKmmmmmKmmmmmKmmmmmK...E
+04 E.E..mhhhhhhhhhhhhhKhhhhhTTTTTTTTKhm.E.E
+05 E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E
+06 E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E
+07 E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E
+08 EE...Khh,,,,,,hWWWWWWWWWhWWWWPWWWWhK...E
+09 E....mhh,,,,,,hWWWWPWWWWh,,,,,,,,,,,,,,,
+10 E....mhh,,,,,,RRRRRRRRRRR,,,,,,,,,,,,,,,
+11 E....mhh,,,,,,RRRRRRRRRRR,,,,,,,,,,,,,,,
+12 E..E.mhh,,,,,,RRMMRRRMMRRhhh,,,h,,,m...E
+13 E....mhh,,,,,,RRRRRFRRRRRhhh,,,h,,,mjjjE
+14 Ejjj.mhhSSShhhRRRRRRRRRRRhTTTTTT,,,mjjjE
+15 Ejjj.KhhSSShhhRRRRRRRRRRRhTTTTTT,,,KjjjE
+16 Ejjj.mhhSSShhhhhhhhUUhhhhhWWPWWW,,,m.E.E
+17 Ejjj.mhh,,,hhhhhhhh,,hhhhhh,,,,h,,,m...E
+18 E....mhh,,,,,,,,,,,,,hhhhhh,,,,h,,,m...E
+19 E.E..mhh,,,,,,,,,,,,,hhhhhh,,,,,,,,m...E
+20 E....mhh,,,,,,,,,,,,,hhhhhhhhhhhhhhm.E.E
+21 E....mhhhhhhhhhhhh,,,hhhhhhhhhhhhhhm...E
+22 E....KmmmmmKmmmmmK,,,mmKmmmmmKmmmmmK...E
+23 E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+24 E,b,,,,,,,,,,,b,,,,,,,,,,b,,,,,,,,,,b,,E
+25 E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+26 E~~~~~~p~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~E
+27 E~~E.....yyy.~~~~~BBB~~~~~~~~~~~~~~~~~~E
+28 E~~.yyy..yyy.~~~~~BBB~~~~~~~~~~~~~~~~~~E
+29 E~~.....E...E~~~~~BBB~~~~~~~~~~~~~~~~~~E
+30 E~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~E
+31 EEEEEEEEEEEEEEEEEEBBBEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+18,31 -> via_plata 18,1 abajo
+19,31 -> via_plata 19,1 abajo
+20,31 -> via_plata 20,1 abajo
+39,9 -> valle_jerte 1,21 derecha
+39,10 -> valle_jerte 1,22 derecha
+39,11 -> valle_jerte 1,23 derecha
+19,9 -> torre_reloj 4,6 arriba
+29,8 -> catedral_plasencia 4,6 arriba
+28,16 -> casa_estudiante 4,6 arriba
+
+COSAS
+COSA 21,24
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Plasencia
+texto: Plasencia. Al sur, la Vía de la Plata. Al este, por la Puerta del Sol, el Valle del Jerte.
+
+COSA 37,8
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: Valle del Jerte
+texto: Al este, el Valle del Jerte: cerezos y gargantas.
+
+// curar y reaparecer: la posadera de la plaza
+COSA 15,14
+tipo: npc
+sprite: personas/posadera
+id: posadera_plasencia
+nombre: la posadera de la plaza
+guion: curar
+texto: Posadera: Siéntate un rato, que las cuestas de Plasencia cansan a cualquiera.
+
+// el mercado de los martes: tienda (vende el pimentón de la Vera cuando exista) y la quincallera de la urraca (misión 41)
+COSA 17,11
+tipo: npc
+sprite: personas/frutera
+id: tendera_plasencia
+nombre: la tendera del mercado
+guion: tienda
+texto: Tendera: Martes, mercado. Así desde hace ochocientos años.
+
+COSA 22,11
+tipo: prueba
+sprite: personas/senora_migas
+id: quincallera
+nombre: la quincallera
+pide: brillo x3
+premio: red_fina:1
+texto: Quincallera: ¡Una urraca me ha robado un dedal, una llave y una chapa! Se ha ido por los tejados.
+texto_cumple: Quincallera: ¡Mis cosas! Dicen que las urracas roban lo que brilla. Los que las estudian dicen que no tanto: esta, por lo visto, sí.
+
+COSA 9,9
+tipo: recoger
+sprite: casillas/bolsa
+objeto_mision: brillo
+texto: Algo brilla: es un dedal de la quincallera. Lo que se llevó la urraca.
+
+COSA 33,18
+tipo: recoger
+sprite: casillas/bolsa
+objeto_mision: brillo
+texto: Algo brilla: es una llave de la quincallera. Lo que se llevó la urraca.
+
+COSA 4,24
+tipo: recoger
+sprite: casillas/bolsa
+objeto_mision: brillo
+texto: Algo brilla: es una chapa de la quincallera. Lo que se llevó la urraca.
+
+// el chaval de la urraca te ve en la plaza
+COSA 23,14
+tipo: npc
+sprite: personas/nino_tirachinas
+id: chaval_urraca
+nombre: el chaval de la urraca
+guion: combate
+vista: 4
+mira: izquierda
+especie: crotora
+nivel: 17
+mote: Ladrona
+equipo: patirroja:16:Pinta | crotora:17:Brillos
+perras: 140
+texto: Chaval: ¡Mi urraca no ha robado nada! Bueno, casi nada.
+texto_gana: Chaval: Vale, vale. Lo que tenga la urraca, para la quincallera.
+texto_despues: Chaval: Se llama Chatarra. Le gustan las cosas que hacen ruido.
+
+// la estudiante te ve junto a la Puerta del Sol (en su casa te cambia una alimaña)
+COSA 32,10
+tipo: npc
+sprite: personas/profesora
+id: estudiante
+nombre: la estudiante
+guion: combate
+vista: 4
+mira: izquierda
+especie: anillona
+nivel: 17
+mote: Apuntes
+equipo: zancanegra:17:Tesis
+perras: 140
+texto: Estudiante: Estudio bichos. Bueno, estudio para estudiar bichos.
+texto_gana: Estudiante: Esto me lo apunto. Pásate por mi casa, que tengo un encargo.
+texto_despues: Estudiante: La Puerta del Sol mira al este: por aquí entra la luz de la mañana.
+
+// el barquillero de La Isla te ve junto al río; premio: un barquillo que cura
+COSA 12,27
+tipo: npc
+sprite: personas/vecino
+id: barquillero
+nombre: el barquillero de La Isla
+guion: combate
+vista: 3
+mira: izquierda
+especie: barbillo
+nivel: 17
+mote: Canela
+equipo: galapozo:16:Ruleta | barbillo:17:Barquillo
+perras: 140
+texto: Barquillero: ¡Barquillos, barquillos! Si me ganas, te doy uno.
+texto_gana: Barquillero: Toma, que cura más que un caldo.
+texto_despues: Barquillero: La Isla es el parque del río. En verano, aquí se está mejor que en ningún sitio.
+
+// la Dra. Blanco, de paso (recado «Agua de cuatro ríos», gancho del microscopio de Granadilla)
+COSA 14,19
+tipo: npc
+sprite: personas/dra
+id: dra_plasencia
+nombre: la Dra. Blanco
+texto: Dra. Blanco: ¡Qué casualidad! Estoy de paso, buscando rastros de jabalí en el río. | Dra. Blanco: ¿Me traes un frasquito de agua de cuatro ríos? Del Guadiana, del Tajo, del Tiétar y del Jerte. Ya los miraremos cuando tengamos con qué.
+
+// revancha de Herminia (después de vencer a Eladio)
+COSA 24,13
+tipo: npc
+sprite: personas/guia
+id: herminia_revancha
+nombre: Herminia
+guion: combate
+si_bandera: vencido_eladio
+especie: granduque
+nivel: 19
+mote: Calvorote
+equipo: zancanegra:19:Abantillo | uniblanca:19:Capuchón | zancanegra:19:La Negra
+perras: 300
+texto: Herminia: He bajado al mercado a por pimentón. ¿Y a mi hermano no le llevas picotas?
+texto_gana: Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio.
+
+COSA 2,22
+tipo: objeto
+objeto: caldo
+oculto: si
+
+MIRAR
+15,5-23,9 TW: El Ayuntamiento. Arriba, en el reloj, el Abuelo Mayorga da las horas con su mazo.
+25,4-33,8 TW: Las dos catedrales de Plasencia, la vieja y la nueva, pegadas una a la otra.
+5,3-35,22 mK: La muralla de Plasencia, con sus torres.
+1,26-38,30 ~: El río Jerte, que baja del valle de los cerezos.

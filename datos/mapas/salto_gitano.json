@@ -78,6 +78,30 @@
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 4,
+			"a": "via_plata",
+			"ax": 14,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "via_plata",
+			"ax": 15,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 6,
+			"a": "via_plata",
+			"ax": 16,
+			"ay": 28,
+			"dir": "arriba"
 		}
 	],
 	"objetos": [
@@ -96,8 +120,9 @@
 			"y": 4,
 			"tipo": "cosa",
 			"sprite": "casillas/valla",
+			"si_no_bandera": "hecha_correo_herminia",
 			"texto": [
-				"Camino de Plasencia y el Jerte (próximamente)."
+				"Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas."
 			]
 		},
 		{
@@ -105,8 +130,9 @@
 			"y": 5,
 			"tipo": "cosa",
 			"sprite": "casillas/valla",
+			"si_no_bandera": "hecha_correo_herminia",
 			"texto": [
-				"Camino de Plasencia y el Jerte (próximamente)."
+				"Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas."
 			]
 		},
 		{
@@ -114,8 +140,9 @@
 			"y": 6,
 			"tipo": "cosa",
 			"sprite": "casillas/valla",
+			"si_no_bandera": "hecha_correo_herminia",
 			"texto": [
-				"Camino de Plasencia y el Jerte (próximamente)."
+				"Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas."
 			]
 		},
 		{
@@ -125,7 +152,7 @@
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Plasencia",
 			"texto": [
-				"Al oeste, Plasencia y el Jerte (próximamente)."
+				"Al oeste, la Vía de la Plata: Plasencia y el Jerte."
 			]
 		},
 		{

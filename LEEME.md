@@ -245,3 +245,9 @@ Todo en `codigo/mundo.gd` (la cruceta del panel no se ha tocado). Prueba: `prueb
 3. **Velocidades:** `VEL` = 4 casillas por segundo al paso; con zapatillas 7 (`velocidad` 1,75 en `datos/objetos.json`). Sustituye al «×0,55» del modo lento de las 17:18: sin zapatillas ahora es 4 (antes de hoy era 6). El perfil de creador sigue a 18.
 4. **Al cerrarse un texto, menú o combate** con la flecha apretada no se echa a andar hasta soltarla.
 5. **Varias flechas apretadas:** manda la última (`dir_apretada()`).
+
+## Tramo 6 «Cerezos y gargantas»: mapas (14-12, solo beta)
+
+- 11 mapas nuevos (Vía de la Plata, Plasencia, Valle del Jerte, Cabezuela, Garganta de los Infiernos y seis interiores) del parche de Drive `POKEHISPANIA/plasencia_jerte_2026-12-14`. Textos PROVISIONALES (misiones 39-46 en otro encargo). El oeste del Salto del Gitano sigue con vallas hasta la bandera `hecha_correo_herminia`, que **todavía no la pone nadie** (la pondrá la misión del correo, encargo de textos de Tajo arriba): hoy solo se entra con el perfil de creador.
+- **Cambiado al meterlo:** Cabezuela dejaba en la garganta en 4-6,28 (ya pasado el puzle de los saltos); ahora en 26-28,28, enfrente de su salida. La cría `perdigon` de dos zonas pasa a la forma crecida o a otra común. «El zagal del tío Anselmo». Bandas de sitio nuevas en `datos/carteles.json` (Riberos, Garrovillas, Monfragüe, Vía de la Plata, Plasencia, Valle del Jerte y Garganta), con subtítulos puestos por la máquina.
+- Sin hacer: la casilla «piedra en el agua» (las piedras son `H` y los saltos se ven como muritos); medir a los jefes del tramo.

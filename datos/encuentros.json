@@ -588,5 +588,170 @@
 			"nivel_min": 13,
 			"nivel_max": 14
 		}
+	],
+	"via_plata": [
+		{
+			"id": "crotora",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "patirroja",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "rabonegro",
+			"peso": 14,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "berreon",
+			"peso": 12,
+			"nivel_min": 15,
+			"nivel_max": 17
+		},
+		{
+			"id": "granduque",
+			"peso": 10,
+			"nivel_min": 15,
+			"nivel_max": 17,
+			"solo_noche": true
+		}
+	],
+	"plasencia_isla": [
+		{
+			"id": "crotora",
+			"peso": 25,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "patirroja",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "uniblanca",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 17
+		},
+		{
+			"id": "galapozo",
+			"peso": 15,
+			"nivel_min": 15,
+			"nivel_max": 16
+		},
+		{
+			"id": "ululin",
+			"peso": 10,
+			"nivel_min": 15,
+			"nivel_max": 16,
+			"solo_noche": true
+		}
+	],
+	"jerte_cerezos": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 16,
+			"nivel_max": 17
+		},
+		{
+			"id": "patirroja",
+			"peso": 18,
+			"nivel_min": 16,
+			"nivel_max": 17
+		},
+		{
+			"id": "crotora",
+			"peso": 18,
+			"nivel_min": 16,
+			"nivel_max": 17
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 16,
+			"nivel_max": 18
+		},
+		{
+			"id": "hozon",
+			"peso": 14,
+			"nivel_min": 16,
+			"nivel_max": 18
+		},
+		{
+			"id": "granduque",
+			"peso": 10,
+			"nivel_min": 16,
+			"nivel_max": 18,
+			"solo_noche": true
+		}
+	],
+	"garganta": [
+		{
+			"id": "berreon",
+			"peso": 18,
+			"nivel_min": 17,
+			"nivel_max": 18
+		},
+		{
+			"id": "galapozo",
+			"peso": 18,
+			"nivel_min": 17,
+			"nivel_max": 18
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 12,
+			"nivel_min": 17,
+			"nivel_max": 18
+		},
+		{
+			"id": "anillona",
+			"peso": 12,
+			"nivel_min": 17,
+			"nivel_max": 18,
+			"solo_noche": true
+		},
+		{
+			"id": "granduque",
+			"peso": 10,
+			"nivel_min": 17,
+			"nivel_max": 19,
+			"solo_noche": true
+		}
+	],
+	"jerte_pesca": [
+		{
+			"id": "barbillo",
+			"peso": 60,
+			"nivel_min": 16,
+			"nivel_max": 18
+		},
+		{
+			"id": "pescadin",
+			"peso": 25,
+			"nivel_min": 16,
+			"nivel_max": 18
+		},
+		{
+			"id": "galapozo",
+			"peso": 15,
+			"nivel_min": 16,
+			"nivel_max": 18
+		}
 	]
 }

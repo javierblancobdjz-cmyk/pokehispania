@@ -1,0 +1,73 @@
+{
+	"nombre": "La cooperativa de la cereza",
+	"rotulo": "COOPERATIVA",
+	"interior": true,
+	"region": "jerte",
+	"filas": [
+		"xxxxWxxxxx",
+		"xhhhsshhhx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsMssssssx",
+		"xsMssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "cabezuela",
+			"ax": 5,
+			"ay": 21,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "cabezuela",
+			"ax": 5,
+			"ay": 21,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "prueba",
+			"sprite": "personas/hortelano",
+			"id": "cooperativa",
+			"nombre": "el de la cooperativa",
+			"pide": "cesta x3",
+			"premio": "caldo:3",
+			"texto": [
+				"Cooperativa: ¿Traes cestas? Aquí se pesa todo, que la cereza se paga al kilo."
+			],
+			"texto_cumple": [
+				"Cooperativa: ¡Buen peso! Toma tu propia cesta de picotas. Por el camino te las pedirán, ya verás."
+			],
+			"bandera": "hecha_cooperativa"
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"id": "bascula",
+			"nombre": "el de la báscula",
+			"guion": "combate",
+			"especie": "berreon",
+			"nivel": 17,
+			"mote": "Kilo",
+			"equipo": "crotora:17:Grajina",
+			"perras": 130,
+			"texto": [
+				"Báscula: ¿Pesas lo mismo que ganas? A ver."
+			],
+			"texto_gana": [
+				"Báscula: En primavera el valle entero se pone blanco: es la flor del cerezo. Vuelve a verlo."
+			]
+		}
+	]
+}

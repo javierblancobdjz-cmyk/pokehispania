@@ -1,0 +1,48 @@
+{
+	"nombre": "Las catedrales",
+	"rotulo": "CATEDRALES",
+	"interior": true,
+	"region": "plasencia",
+	"filas": [
+		"xxxxWxxxxx",
+		"xssMMMMssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsnnssnnsx",
+		"xsnnssnnsx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 29,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 29,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "sacristan_plasencia",
+			"nombre": "el sacristán",
+			"texto": [
+				"Sacristán: Aquí hay dos catedrales pegadas: la vieja y la nueva. La nueva se quedó sin terminar.",
+				"Sacristán: Fíjate en el tejado: anidan cigüeñas, cernícalos y grajillas. Un zoo con campanas."
+			]
+		}
+	]
+}

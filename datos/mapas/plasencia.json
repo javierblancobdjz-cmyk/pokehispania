@@ -1,0 +1,380 @@
+{
+	"nombre": "Plasencia",
+	"rotulo": "PLASENCIA",
+	"interior": false,
+	"region": "plasencia",
+	"pesca": "jerte_pesca",
+	"al_perder": "plasencia 18,13 abajo",
+	"encuentros": {
+		"j": "plasencia_isla",
+		"y": "plasencia_isla"
+	},
+	"al_entrar": {
+		"texto": [
+			"Plasencia, «para que plazca a Dios y a los hombres». Murallas, dos catedrales y un muñeco que da las horas."
+		],
+		"bandera": "visto_plasencia"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"E......................................E",
+		"E......................................E",
+		"E....KmmmmmKmmmmmKmmmmmKmmmmmKmmmmmK...E",
+		"E.E..mhhhhhhhhhhhhhKhhhhhTTTTTTTTKhm.E.E",
+		"E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E",
+		"E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E",
+		"E....mhhhhhhhhhTTTTTTTTThTTTTTTTTThm...E",
+		"EE...Khh,,,,,,hWWWWWWWWWhWWWWPWWWWhK...E",
+		"E....mhh,,,,,,hWWWWPWWWWh,,,,,,,,,,,,,,,",
+		"E....mhh,,,,,,RRRRRRRRRRR,,,,,,,,,,,,,,,",
+		"E....mhh,,,,,,RRRRRRRRRRR,,,,,,,,,,,,,,,",
+		"E..E.mhh,,,,,,RRMMRRRMMRRhhh,,,h,,,m...E",
+		"E....mhh,,,,,,RRRRRFRRRRRhhh,,,h,,,mjjjE",
+		"Ejjj.mhhSSShhhRRRRRRRRRRRhTTTTTT,,,mjjjE",
+		"Ejjj.KhhSSShhhRRRRRRRRRRRhTTTTTT,,,KjjjE",
+		"Ejjj.mhhSSShhhhhhhhUUhhhhhWWPWWW,,,m.E.E",
+		"Ejjj.mhh,,,hhhhhhhh,,hhhhhh,,,,h,,,m...E",
+		"E....mhh,,,,,,,,,,,,,hhhhhh,,,,h,,,m...E",
+		"E.E..mhh,,,,,,,,,,,,,hhhhhh,,,,,,,,m...E",
+		"E....mhh,,,,,,,,,,,,,hhhhhhhhhhhhhhm.E.E",
+		"E....mhhhhhhhhhhhh,,,hhhhhhhhhhhhhhm...E",
+		"E....KmmmmmKmmmmmK,,,mmKmmmmmKmmmmmK...E",
+		"E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		"E,b,,,,,,,,,,,b,,,,,,,,,,b,,,,,,,,,,b,,E",
+		"E,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		"E~~~~~~p~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~E",
+		"E~~E.....yyy.~~~~~BBB~~~~~~~~~~~~~~~~~~E",
+		"E~~.yyy..yyy.~~~~~BBB~~~~~~~~~~~~~~~~~~E",
+		"E~~.....E...E~~~~~BBB~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~E",
+		"EEEEEEEEEEEEEEEEEEBBBEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 18,
+			"y": 31,
+			"a": "via_plata",
+			"ax": 18,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 19,
+			"y": 31,
+			"a": "via_plata",
+			"ax": 19,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 20,
+			"y": 31,
+			"a": "via_plata",
+			"ax": 20,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 39,
+			"y": 9,
+			"a": "valle_jerte",
+			"ax": 1,
+			"ay": 21,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 10,
+			"a": "valle_jerte",
+			"ax": 1,
+			"ay": 22,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 11,
+			"a": "valle_jerte",
+			"ax": 1,
+			"ay": 23,
+			"dir": "derecha"
+		},
+		{
+			"x": 19,
+			"y": 9,
+			"a": "torre_reloj",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 29,
+			"y": 8,
+			"a": "catedral_plasencia",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 28,
+			"y": 16,
+			"a": "casa_estudiante",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 21,
+			"y": 24,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Plasencia",
+			"texto": [
+				"Plasencia. Al sur, la Vía de la Plata. Al este, por la Puerta del Sol, el Valle del Jerte."
+			]
+		},
+		{
+			"x": 37,
+			"y": 8,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Valle del Jerte",
+			"texto": [
+				"Al este, el Valle del Jerte: cerezos y gargantas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "posadera_plasencia",
+			"nombre": "la posadera de la plaza",
+			"guion": "curar",
+			"texto": [
+				"Posadera: Siéntate un rato, que las cuestas de Plasencia cansan a cualquiera."
+			]
+		},
+		{
+			"x": 17,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "tendera_plasencia",
+			"nombre": "la tendera del mercado",
+			"guion": "tienda",
+			"texto": [
+				"Tendera: Martes, mercado. Así desde hace ochocientos años."
+			]
+		},
+		{
+			"x": 22,
+			"y": 11,
+			"tipo": "prueba",
+			"sprite": "personas/senora_migas",
+			"id": "quincallera",
+			"nombre": "la quincallera",
+			"pide": "brillo x3",
+			"premio": "red_fina:1",
+			"texto": [
+				"Quincallera: ¡Una urraca me ha robado un dedal, una llave y una chapa! Se ha ido por los tejados."
+			],
+			"texto_cumple": [
+				"Quincallera: ¡Mis cosas! Dicen que las urracas roban lo que brilla. Los que las estudian dicen que no tanto: esta, por lo visto, sí."
+			],
+			"bandera": "hecha_quincallera"
+		},
+		{
+			"x": 9,
+			"y": 9,
+			"tipo": "recoger",
+			"sprite": "casillas/bolsa",
+			"objeto_mision": "brillo",
+			"texto": [
+				"Algo brilla: es un dedal de la quincallera. Lo que se llevó la urraca."
+			],
+			"bandera": "cogido_plasencia_9_9"
+		},
+		{
+			"x": 33,
+			"y": 18,
+			"tipo": "recoger",
+			"sprite": "casillas/bolsa",
+			"objeto_mision": "brillo",
+			"texto": [
+				"Algo brilla: es una llave de la quincallera. Lo que se llevó la urraca."
+			],
+			"bandera": "cogido_plasencia_33_18"
+		},
+		{
+			"x": 4,
+			"y": 24,
+			"tipo": "recoger",
+			"sprite": "casillas/bolsa",
+			"objeto_mision": "brillo",
+			"texto": [
+				"Algo brilla: es una chapa de la quincallera. Lo que se llevó la urraca."
+			],
+			"bandera": "cogido_plasencia_4_24"
+		},
+		{
+			"x": 23,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "chaval_urraca",
+			"nombre": "el chaval de la urraca",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "izquierda",
+			"especie": "crotora",
+			"nivel": 17,
+			"mote": "Ladrona",
+			"equipo": "patirroja:16:Pinta | crotora:17:Brillos",
+			"perras": 140,
+			"texto": [
+				"Chaval: ¡Mi urraca no ha robado nada! Bueno, casi nada."
+			],
+			"texto_gana": [
+				"Chaval: Vale, vale. Lo que tenga la urraca, para la quincallera."
+			],
+			"texto_despues": [
+				"Chaval: Se llama Chatarra. Le gustan las cosas que hacen ruido."
+			]
+		},
+		{
+			"x": 32,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "estudiante",
+			"nombre": "la estudiante",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "izquierda",
+			"especie": "anillona",
+			"nivel": 17,
+			"mote": "Apuntes",
+			"equipo": "zancanegra:17:Tesis",
+			"perras": 140,
+			"texto": [
+				"Estudiante: Estudio bichos. Bueno, estudio para estudiar bichos."
+			],
+			"texto_gana": [
+				"Estudiante: Esto me lo apunto. Pásate por mi casa, que tengo un encargo."
+			],
+			"texto_despues": [
+				"Estudiante: La Puerta del Sol mira al este: por aquí entra la luz de la mañana."
+			]
+		},
+		{
+			"x": 12,
+			"y": 27,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "barquillero",
+			"nombre": "el barquillero de La Isla",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "izquierda",
+			"especie": "barbillo",
+			"nivel": 17,
+			"mote": "Canela",
+			"equipo": "galapozo:16:Ruleta | barbillo:17:Barquillo",
+			"perras": 140,
+			"texto": [
+				"Barquillero: ¡Barquillos, barquillos! Si me ganas, te doy uno."
+			],
+			"texto_gana": [
+				"Barquillero: Toma, que cura más que un caldo."
+			],
+			"texto_despues": [
+				"Barquillero: La Isla es el parque del río. En verano, aquí se está mejor que en ningún sitio."
+			]
+		},
+		{
+			"x": 14,
+			"y": 19,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_plasencia",
+			"nombre": "la Dra. Blanco",
+			"texto": [
+				"Dra. Blanco: ¡Qué casualidad! Estoy de paso, buscando rastros de jabalí en el río.",
+				"Dra. Blanco: ¿Me traes un frasquito de agua de cuatro ríos? Del Guadiana, del Tajo, del Tiétar y del Jerte. Ya los miraremos cuando tengamos con qué."
+			]
+		},
+		{
+			"x": 24,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "herminia_revancha",
+			"nombre": "Herminia",
+			"guion": "combate",
+			"si_bandera": "vencido_eladio",
+			"especie": "granduque",
+			"nivel": 19,
+			"mote": "Calvorote",
+			"equipo": "zancanegra:19:Abantillo | uniblanca:19:Capuchón | zancanegra:19:La Negra",
+			"perras": 300,
+			"texto": [
+				"Herminia: He bajado al mercado a por pimentón. ¿Y a mi hermano no le llevas picotas?"
+			],
+			"texto_gana": [
+				"Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio."
+			]
+		},
+		{
+			"x": 2,
+			"y": 22,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"oculto": "si",
+			"bandera": "cogido_plasencia_2_22"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 15,
+			"y1": 5,
+			"x2": 23,
+			"y2": 9,
+			"solo": "TW",
+			"texto": [
+				"El Ayuntamiento. Arriba, en el reloj, el Abuelo Mayorga da las horas con su mazo."
+			]
+		},
+		{
+			"x1": 25,
+			"y1": 4,
+			"x2": 33,
+			"y2": 8,
+			"solo": "TW",
+			"texto": [
+				"Las dos catedrales de Plasencia, la vieja y la nueva, pegadas una a la otra."
+			]
+		},
+		{
+			"x1": 5,
+			"y1": 3,
+			"x2": 35,
+			"y2": 22,
+			"solo": "mK",
+			"texto": [
+				"La muralla de Plasencia, con sus torres."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 26,
+			"x2": 38,
+			"y2": 30,
+			"solo": "~",
+			"texto": [
+				"El río Jerte, que baja del valle de los cerezos."
+			]
+		}
+	]
+}

@@ -1,0 +1,222 @@
+{
+	"nombre": "Cabezuela del Valle",
+	"rotulo": "CABEZUELA DEL VALLE",
+	"interior": false,
+	"region": "jerte",
+	"pesca": "jerte_pesca",
+	"al_perder": "cabezuela 14,15 abajo",
+	"encuentros": {
+		"j": "jerte_cerezos"
+	},
+	"al_entrar": {
+		"texto": [
+			"Cabezuela del Valle. Casas con balcones de madera y olor a cereza."
+		],
+		"bandera": "visto_cabezuela"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEE,,,EEE",
+		"Ejjjjhhhhhhhhhhhhhhhhhhhhh,,,jjE",
+		"Ejjjjhhhhhhhhhhhhhhhhhhhhh,,,jjE",
+		",,,,,,,,,hhhbhhhhhhhhhhhhh,,,jjE",
+		",,,,,,,,,hhhhhhhhhhhhhhbhh,,,jjE",
+		",,,,,,,,,hhhhhhhhhhhhhhhhh,,,jjE",
+		"Ehhhhh,,,hhhhhhhbhhhhhhhhh,,,jjE",
+		"Ehhhhh,,,hhhhhhhhhhhhhhhhh,,,jjE",
+		"EhbhhhSSShhhhhhhhhhhhhhhhh,,,jjE",
+		"EhhhhhSSShhhhhbhhhhhTTTTTT,,,jjE",
+		"EhhhhhSSShhhhhhhhhhhTTTTTT,,,jjE",
+		"Ehhhbh,,,hhhhhhhhhhhWWPWWW,,,jjE",
+		"Ehhhhh,,,hhhhhhhhhh,,,,,,,,,,jjE",
+		"Ehhhhh,,,,,,RkRRRRk,,,,,,,,,,jjE",
+		"Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,hhE",
+		"Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,..E",
+		"Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,..E",
+		"Ehhhhhhhhh,,RRRRRRRRhhjjjjjjjjjE",
+		"EhTTTTTTTh,,RRRRRRRRhhjjjjjjjjjE",
+		"EhTTTTTTTh,,hhhhhhhhhhjjjjjjjjjE",
+		"EhWWWPWWWh,,hhhhhhhhhhhhhhhhbhhE",
+		"Eh,,,,,,,,,,,hhhhhhhhhhhhhhhhhhE",
+		"Eh,,,,,,,,,,,hhhhhbhhhhhbhhhhhhE",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 3,
+			"a": "valle_jerte",
+			"ax": 38,
+			"ay": 1,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 4,
+			"a": "valle_jerte",
+			"ax": 38,
+			"ay": 2,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "valle_jerte",
+			"ax": 38,
+			"ay": 3,
+			"dir": "izquierda"
+		},
+		{
+			"x": 26,
+			"y": 0,
+			"a": "garganta_infiernos",
+			"ax": 26,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 27,
+			"y": 0,
+			"a": "garganta_infiernos",
+			"ax": 27,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 28,
+			"y": 0,
+			"a": "garganta_infiernos",
+			"ax": 28,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 5,
+			"y": 20,
+			"a": "cooperativa",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 22,
+			"y": 11,
+			"a": "casa_balcon",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 29,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Garganta de los Infiernos",
+			"texto": [
+				"Al norte, la Garganta de los Infiernos y Los Pilones."
+			]
+		},
+		{
+			"x": 14,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "posadera_cabezuela",
+			"nombre": "la posadera de Cabezuela",
+			"guion": "curar",
+			"texto": [
+				"Posadera: Una cereza y un ratito a la sombra, y como nuevo."
+			]
+		},
+		{
+			"x": 24,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_balcon",
+			"nombre": "el abuelo del balcón",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "abajo",
+			"especie": "granduque",
+			"nivel": 18,
+			"mote": "Balcón",
+			"equipo": "barbona:18:Barbas",
+			"perras": 150,
+			"texto": [
+				"Abuelo: Desde aquí veo todo el valle. Y a ti, que no te escondes nada."
+			],
+			"texto_gana": [
+				"Abuelo: De chico saltábamos por encima de las salamandras en la garganta. Tráeme una de noche, que quiero verla otra vez."
+			]
+		},
+		{
+			"x": 27,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "ciclista",
+			"nombre": "la ciclista",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "abajo",
+			"especie": "patirroja",
+			"nivel": 18,
+			"mote": "Pedales",
+			"equipo": "crotora:18:Puerto | barbillo:18:Bajada",
+			"perras": 150,
+			"texto": [
+				"Ciclista: ¡Llevo tres puertos de montaña y aún me quedan ganas!"
+			],
+			"texto_gana": [
+				"Ciclista: Si quieres, te llevo las cestas a la cooperativa. Yo bajo volando."
+			]
+		},
+		{
+			"x": 18,
+			"y": 17,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "familia_pantano",
+			"nombre": "la madre del pantano",
+			"si_bandera": "vencido_eladio",
+			"texto": [
+				"Madre: Venimos de un pueblo del pantano. El niño se puso malito de la tripa, como tantos allí.",
+				"Madre: Nos dio esta carta la relojera: «Aquí algo pone malo a todo el que entra, y no se ve». ¿Nos ayudarás?"
+			]
+		},
+		{
+			"x": 3,
+			"y": 22,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"oculto": "si",
+			"bandera": "cogido_cabezuela_3_22"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 20,
+			"y1": 9,
+			"x2": 25,
+			"y2": 11,
+			"solo": "TW",
+			"texto": [
+				"Una casa con balcón de madera. De los balcones cuelgan pimientos y ristras de ajos."
+			]
+		},
+		{
+			"x1": 2,
+			"y1": 18,
+			"x2": 8,
+			"y2": 20,
+			"solo": "TW",
+			"texto": [
+				"La cooperativa de la cereza. En temporada, aquí se pesan toneladas al día."
+			]
+		}
+	]
+}

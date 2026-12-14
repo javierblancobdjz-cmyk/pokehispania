@@ -1,0 +1,192 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: La Vía de la Plata
+rotulo: VÍA DE LA PLATA
+interior: no
+region: plasencia
+pesca: jerte_pesca
+al_perder: venta_plata 4,5 arriba
+hierba j: via_plata
+al_entrar: La Vía de la Plata. Por esta calzada iban los romanos de Mérida a Astorga, y luego las ovejas.
+al_entrar_bandera: visto_via_plata
+
+MAPA
+   0         1         2         
+   012345678901234567890123456789
+00 EEEEEEEEEEEEEEEEEERRREEEEEEEEE
+01 E................dRRRd.......E
+02 E...........bbbb.djjjd.......E
+03 E......E....bbbb.djjjd.......E
+04 E................djjjd..E....E
+05 E...........E....dRRRd.jjjjj.E
+06 E..E.............dRRRd.jjjjj.E
+07 E.jjjjj.......E..ddRdd.jjjjj.E
+08 E.jjjjj..........dRRRd.......E
+09 E.jjjjj...........RRR.....E..E
+10 E....E..RRRRRRRRRRRRR........E
+11 E.......RRRRRRRRRRRRR....jjj.E
+12 E.......RRRRRRRRRRRRR....jjj.E
+13 E...E...RRR............E.....E
+14 E.......RRR..................E
+15 E~~~~~~~ppp~~~~~~~~~~~~~~~~~~E
+16 E~~~~~~~ppp~~~~~~~~~~~~~~~~~~E
+17 E.......RRR..........TTTTTT..E
+18 E.......RRR..E.....E.TTTTTTF.E
+19 E.E.....RRR..........WWPWWWE.E
+20 E.jjjjj.RRRRRRRRR............E
+21 E.jjjjj.RRRRRRRRR............E
+22 E.jjjjj.RRRRRRRRR............E
+23 E.....E......dRRRd.......E...E
+24 E............djjjd...........E
+25 E............djjjd..E........E
+26 E..........E.djjjd.jjjjjj....E
+27 E............djjjd.jjjjjj....E
+28 E............dRRRd...........E
+29 EEEEEEEEEEEEEERRREEEEEEEEEEEEE
+FIN
+
+SALIDAS
+14,29 -> salto_gitano 1,4 derecha
+15,29 -> salto_gitano 1,5 derecha
+16,29 -> salto_gitano 1,6 derecha
+18,0 -> plasencia 18,30 arriba
+19,0 -> plasencia 19,30 arriba
+20,0 -> plasencia 20,30 arriba
+23,19 -> venta_plata 4,6 arriba
+
+COSAS
+COSA 12,22
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Plasencia
+texto: Al norte, Plasencia. Al sur, Monfragüe.
+
+// ---- misión 39: el rebaño en la calzada. Anselmo tapa el paso del norte hasta que le juntas tres ovejas. PROVISIONAL
+COSA 19,7
+tipo: prueba
+sprite: personas/pastor
+id: anselmo_via
+nombre: el tío Anselmo
+pide: oveja x3
+bloquea: si
+se_aparta: 18,9
+premio: caldo:2
+texto: Tío Anselmo: ¡Anda, si eres tú! El del cencerro. | Tío Anselmo: Se me han desperdigado tres ovejas entre los miliarios. Hasta que no estén las tres, de aquí no pasa nadie.
+texto_cumple: Tío Anselmo: Las piedras las pusieron los romanos, pero el camino lo hicieron las ovejas. Subimos a los pastos de la sierra, como cada verano.
+texto_despues: Tío Anselmo: ¿Vas a Plasencia? Si ves una torta del Casar, acuérdate de este pobre pastor.
+
+COSA 3,25
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+sigue: si
+texto: Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue.
+
+COSA 26,26
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+sigue: si
+texto: Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue.
+
+COSA 3,3
+tipo: recoger
+sprite: personas/oveja
+objeto_mision: oveja
+sigue: si
+texto: Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue.
+
+// el zagal de Anselmo te ve en la calzada
+COSA 14,9
+tipo: npc
+sprite: personas/mozo
+id: zagal_anselmo
+nombre: el zagal del tío Anselmo
+guion: combate
+vista: 3
+mira: abajo
+especie: berreon
+nivel: 17
+mote: Cuernos
+equipo: gazapin:16:Orejas | rabonegro:17:Rabito
+perras: 140
+texto: Zagal: El tío dice que no pasa nadie hasta que estén todas. Y yo digo que tampoco sin ganarme.
+texto_gana: Zagal: Bueno, vale. Pero las ovejas las juntas tú.
+texto_despues: Zagal: Las cañadas son los caminos de las ovejas. Algunas son más viejas que los pueblos.
+
+// el peregrino te ve en la calzada (luego, en la venta, te cambia una alimaña)
+COSA 9,19
+tipo: npc
+sprite: personas/turista
+id: peregrino
+nombre: el peregrino
+guion: combate
+vista: 2
+mira: abajo
+especie: crotora
+nivel: 16
+mote: Concha
+equipo: perdigon:16:Bordón
+perras: 120
+texto: Peregrino: Voy a Santiago. Bueno, voy a la venta, y luego ya veremos.
+texto_gana: Peregrino: Me sentaré un rato en la venta a pensarlo.
+texto_despues: Peregrino: Mil kilómetros de calzada, y yo con estas botas.
+
+// la ventera, en la puerta: te ve
+COSA 25,21
+tipo: npc
+sprite: personas/posadera
+id: ventera
+nombre: la ventera
+guion: combate
+vista: 3
+mira: izquierda
+especie: gazapin
+nivel: 16
+mote: Rabito
+equipo: hozon:16:Morcilla | granduque:16:Sereno
+perras: 130
+texto: Ventera: Antes de entrar, a ver si traes hambre de ganar.
+texto_gana: Ventera: Pasa, pasa, que dentro se cura todo.
+texto_despues: Ventera: Por esta venta han pasado arrieros, pastores y peregrinos. Y ahora tú.
+
+// ---- los cinco miliarios (misión para recorrer el mapa): el Mac los hará contar en el cuaderno; título «Caminante de la Vía»
+COSA 2,2
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (1 de 5).
+
+COSA 27,2
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (2 de 5).
+
+COSA 2,27
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (3 de 5).
+
+COSA 27,27
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (4 de 5).
+
+COSA 12,13
+tipo: cosa
+sprite: personas/miliario
+texto: Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (5 de 5).
+
+// plantas escondidas (hoy caldo/ungüento; serán TOMILLO y POLEO)
+COSA 27,10
+tipo: objeto
+objeto: caldo
+oculto: si
+
+COSA 2,12
+tipo: objeto
+objeto: unguento
+oculto: si
+
+MIRAR
+8,10-20,22 R: Losas de la calzada romana, gastadas por dos mil años de pasos.
+1,15-28,16 ~: Un arroyo que baja hacia el Tajo. En verano casi se seca.

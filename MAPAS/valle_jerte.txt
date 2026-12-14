@@ -1,0 +1,148 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Valle del Jerte
+rotulo: VALLE DEL JERTE
+interior: no
+region: jerte
+pesca: jerte_pesca
+al_perder: plasencia 18,13 abajo
+hierba j: jerte_cerezos
+al_entrar: El Valle del Jerte. Bancales de cerezos hasta donde alcanza la vista, y el río abajo.
+al_entrar_bandera: visto_jerte
+
+MAPA
+   0         1         2         3         
+   0123456789012345678901234567890123456789
+00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+01 EjjEjjjjjjjEjjjjjjjEjjjjjjjEjjj,,,,,,,,,
+02 EjjjjjjEjjjjjEjjjjjjjjjEjjjjjjj,,,,,,,,,
+03 EjjjjEjjjjjjjjjEjjjjjEjjjjjjjjj,,,,,,,,,
+04 EUUUUUUUUUUUUUUUUUUUUUUUUUUUUUHUUUUUUUUE
+05 Ejjjjjjjjjjjjjjjjjjjjjjjjj,,,,,,,,,jjjjE
+06 EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE
+07 EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE
+08 EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE
+09 Ejjjjjjjjjjjjjjjjjjjjjjjjjjjjj,jjjjjjjjE
+10 EUUHUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUE
+11 E,,,,,,,,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE
+12 EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE
+13 EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE
+14 EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE
+15 Ejj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE
+16 EUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUHUUE
+17 Ejjjjjjjjjjjjjjjjjjjjjjjjjjjjj,,,,,,,,,E
+18 Ebjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbj,bjE
+19 EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE
+20 EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE
+21 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+22 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+23 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
+24 E.....b........b...........b.......b...E
+25 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+26 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+27 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+28 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+29 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+0,21 -> plasencia 38,9 izquierda
+0,22 -> plasencia 38,10 izquierda
+0,23 -> plasencia 38,11 izquierda
+39,1 -> cabezuela 1,3 derecha
+39,2 -> cabezuela 1,4 derecha
+39,3 -> cabezuela 1,5 derecha
+
+COSAS
+COSA 2,20
+tipo: cartel
+sprite: casillas/cartel_derecha
+rotulo: Cabezuela
+texto: Valle arriba, por los bancales, Cabezuela del Valle.
+
+// ---- misión 42: las cuadrillas de la cereza. Tres cestas, una por bancal; las cuadrillas tapan las escaleras. PROVISIONAL
+COSA 36,17
+tipo: npc
+sprite: personas/hortelano
+id: cuadrilla_abajo
+nombre: la cuadrilla del bancal de abajo
+guion: combate
+bloquea: si
+se_aparta: 33,19
+especie: gazapin
+nivel: 17
+mote: Picota
+equipo: jaralagarto:17:Verdín
+perras: 140
+texto: Cuadrilla: Por esta escalera sube la cuadrilla, y la cuadrilla somos nosotros.
+texto_gana: Cuadrilla: Sube, sube. Y llévate una cesta, que nos sobran manos pero no cestas.
+
+COSA 20,13
+tipo: npc
+sprite: personas/pastora
+id: cuadrilla_medio
+nombre: la cuadrilla del bancal del medio
+guion: combate
+vista: 3
+mira: derecha
+especie: perdigon
+nivel: 17
+mote: Rabona
+equipo: crotora:17:Grajilla | patirroja:17:Cereza
+perras: 140
+texto: Cuadrilla: ¡Sin rabo, ¿eh?! Que es picota.
+texto_gana: Cuadrilla: La picota se coge sin rabito. Por eso se llama así.
+
+COSA 30,5
+tipo: npc
+sprite: personas/madre
+id: capataza
+nombre: la capataza
+guion: combate
+bloquea: si
+se_aparta: 32,6
+especie: jaralagarto
+nivel: 18
+mote: Verdinegro
+equipo: hozon:18:Hozador | crotora:18:Urraca
+perras: 160
+texto: Capataza: Arriba solo sube quien sabe trabajar. A ver.
+texto_gana: Capataza: Toma la última cesta. Y si me traes un lagarto verdinegro, lo soltamos en el bancal: se comen los bichos de los cerezos.
+
+COSA 8,19
+tipo: recoger
+sprite: casillas/cesta
+objeto_mision: cesta
+texto: La primera cesta, llena de picotas. Sin rabo, como debe ser.
+
+COSA 35,13
+tipo: recoger
+sprite: casillas/cesta
+objeto_mision: cesta
+texto: La segunda cesta, llena de picotas. Sin rabo, como debe ser.
+
+COSA 11,7
+tipo: recoger
+sprite: casillas/cesta
+objeto_mision: cesta
+texto: La tercera cesta, llena de picotas. Sin rabo, como debe ser.
+
+// plantas: picotas a la vista y castañas escondidas en el castañar (hoy caldo/ungüento)
+COSA 14,18
+tipo: objeto
+objeto: caldo
+
+COSA 5,2
+tipo: objeto
+objeto: unguento
+oculto: si
+
+COSA 25,3
+tipo: objeto
+objeto: caldo
+oculto: si
+
+MIRAR
+1,16-38,16 U: Un bancal de piedra seca. Sujeta la tierra para que la lluvia no se la lleve ladera abajo.
+1,25-38,28 ~: El río Jerte. Más abajo pasa por Plasencia.
+1,1-38,3 Ej: El castañar de lo alto del valle.

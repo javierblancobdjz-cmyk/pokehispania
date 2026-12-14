@@ -1,0 +1,48 @@
+{
+	"nombre": "Casa del balcón",
+	"rotulo": "CASA DEL BALCÓN",
+	"interior": true,
+	"region": "jerte",
+	"filas": [
+		"xxxxWxxxxx",
+		"xLLsssssCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "cabezuela",
+			"ax": 22,
+			"ay": 12,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "cabezuela",
+			"ax": 22,
+			"ay": 12,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nieta_balcon",
+			"nombre": "la nieta del abuelo",
+			"texto": [
+				"Nieta: Tengo una trucha que se llama Pecas, por las motas rojas.",
+				"Nieta: Si me traes una cigüeña negra, te la cambio. Mi abuelo dice que antes se veían en la garganta."
+			]
+		}
+	]
+}

@@ -1,0 +1,31 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Las catedrales
+rotulo: CATEDRALES
+interior: si
+region: plasencia
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xssMMMMssx
+02 xssssssssx
+03 xssssssssx
+04 xsnnssnnsx
+05 xsnnssnnsx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> plasencia 29,9 abajo
+5,7 -> plasencia 29,9 abajo
+
+COSAS
+COSA 5,2
+tipo: npc
+sprite: personas/campanero
+id: sacristan_plasencia
+nombre: el sacristán
+texto: Sacristán: Aquí hay dos catedrales pegadas: la vieja y la nueva. La nueva se quedó sin terminar. | Sacristán: Fíjate en el tejado: anidan cigüeñas, cernícalos y grajillas. Un zoo con campanas.

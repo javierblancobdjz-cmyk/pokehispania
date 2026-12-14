@@ -1,0 +1,49 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: La cooperativa de la cereza
+rotulo: COOPERATIVA
+interior: si
+region: jerte
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xhhhsshhhx
+02 xssssssssx
+03 xssssssssx
+04 xsMssssssx
+05 xsMssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> cabezuela 5,21 abajo
+5,7 -> cabezuela 5,21 abajo
+
+COSAS
+// misión 43: llevar las tres cestas a la báscula; te dan tu cesta de picotas (recado por toda la región). PROVISIONAL
+COSA 4,2
+tipo: prueba
+sprite: personas/hortelano
+id: cooperativa
+nombre: el de la cooperativa
+pide: cesta x3
+premio: caldo:3
+texto: Cooperativa: ¿Traes cestas? Aquí se pesa todo, que la cereza se paga al kilo.
+texto_cumple: Cooperativa: ¡Buen peso! Toma tu propia cesta de picotas. Por el camino te las pedirán, ya verás.
+
+COSA 7,4
+tipo: npc
+sprite: personas/obrero
+id: bascula
+nombre: el de la báscula
+guion: combate
+especie: berreon
+nivel: 17
+mote: Kilo
+equipo: crotora:17:Grajina
+perras: 130
+texto: Báscula: ¿Pesas lo mismo que ganas? A ver.
+texto_gana: Báscula: En primavera el valle entero se pone blanco: es la flor del cerezo. Vuelve a verlo.

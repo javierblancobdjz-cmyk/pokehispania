@@ -1,0 +1,32 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Casa del balcón
+rotulo: CASA DEL BALCÓN
+interior: si
+region: jerte
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xLLsssssCx
+02 xssssssssx
+03 xssssssssx
+04 xsssMMsssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> cabezuela 22,12 abajo
+5,7 -> cabezuela 22,12 abajo
+
+COSAS
+// CAMBIO: la nieta da pintona «Pecas» por una zancanegra. PROVISIONAL (hoy, sustituta: barbillo)
+COSA 6,3
+tipo: npc
+sprite: personas/nino
+id: nieta_balcon
+nombre: la nieta del abuelo
+texto: Nieta: Tengo una trucha que se llama Pecas, por las motas rojas. | Nieta: Si me traes una cigüeña negra, te la cambio. Mi abuelo dice que antes se veían en la garganta.

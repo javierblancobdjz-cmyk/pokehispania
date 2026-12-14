@@ -1,0 +1,70 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Torre del reloj
+rotulo: TORRE DEL RELOJ
+interior: si
+region: plasencia
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xsLLssLLsx
+02 xssssssssx
+03 xssssssssx
+04 xssssssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> plasencia 19,10 abajo
+5,7 -> plasencia 19,10 abajo
+
+COSAS
+// misión 40: el Abuelo Mayorga se ha callado. Tres ramitas del nido de grajillas en la maquinaria; luego el relojero te reta. PROVISIONAL
+COSA 4,2
+tipo: prueba
+sprite: personas/vecino
+id: relojero
+si_no_bandera: hecha_relojero
+nombre: el relojero
+pide: ramita x3
+premio: caldo:1
+texto: Relojero: ¡El Abuelo Mayorga no da las horas! Algo atasca la maquinaria.
+texto_cumple: Relojero: ¡Un nido de grajillas! Anidan en huecos de torres y muros, y se llevan cualquier ramita a casa. Suéltalas en la muralla, que allí no molestan.
+
+COSA 4,2
+tipo: npc
+sprite: personas/vecino
+id: relojero_reto
+nombre: el relojero
+guion: combate
+si_bandera: hecha_relojero
+especie: crotora
+nivel: 16
+mote: Grajina
+equipo: uniblanca:16:Cuco
+perras: 140
+texto: Relojero: Antes de bajar, a ver si tienes pulso.
+texto_gana: Relojero: Toma este reloj de bolsillo: te dirá la hora, para saber cuándo sale cada bicho.
+texto_despues: Relojero: Cuentan que el nuestro da las horas y el de Badajoz ni se mueve. Díselo al tío Ceferino, a ver qué contesta.
+
+COSA 1,3
+tipo: recoger
+sprite: casillas/mata
+objeto_mision: ramita
+texto: Una ramita del nido de grajillas, metida entre dos ruedas dentadas.
+
+COSA 8,3
+tipo: recoger
+sprite: casillas/mata
+objeto_mision: ramita
+texto: Otra ramita, enganchada en el péndulo.
+
+COSA 7,5
+tipo: recoger
+sprite: casillas/mata
+objeto_mision: ramita
+texto: La última ramita. Ya se oye otra vez el tic-tac.

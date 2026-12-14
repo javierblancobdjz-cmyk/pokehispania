@@ -1,0 +1,265 @@
+{
+	"nombre": "Valle del Jerte",
+	"rotulo": "VALLE DEL JERTE",
+	"interior": false,
+	"region": "jerte",
+	"pesca": "jerte_pesca",
+	"al_perder": "plasencia 18,13 abajo",
+	"encuentros": {
+		"j": "jerte_cerezos"
+	},
+	"al_entrar": {
+		"texto": [
+			"El Valle del Jerte. Bancales de cerezos hasta donde alcanza la vista, y el río abajo."
+		],
+		"bandera": "visto_jerte"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EjjEjjjjjjjEjjjjjjjEjjjjjjjEjjj,,,,,,,,,",
+		"EjjjjjjEjjjjjEjjjjjjjjjEjjjjjjj,,,,,,,,,",
+		"EjjjjEjjjjjjjjjEjjjjjEjjjjjjjjj,,,,,,,,,",
+		"EUUUUUUUUUUUUUUUUUUUUUUUUUUUUUHUUUUUUUUE",
+		"Ejjjjjjjjjjjjjjjjjjjjjjjjj,,,,,,,,,jjjjE",
+		"EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE",
+		"EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE",
+		"EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE",
+		"Ejjjjjjjjjjjjjjjjjjjjjjjjjjjjj,jjjjjjjjE",
+		"EUUHUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUE",
+		"E,,,,,,,,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE",
+		"EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE",
+		"EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE",
+		"EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE",
+		"Ejj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE",
+		"EUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUHUUE",
+		"Ejjjjjjjjjjjjjjjjjjjjjjjjjjjjj,,,,,,,,,E",
+		"Ebjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbj,bjE",
+		"EjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjE",
+		"EbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjjbjE",
+		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
+		"E.....b........b...........b.......b...E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 21,
+			"a": "plasencia",
+			"ax": 38,
+			"ay": 9,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 22,
+			"a": "plasencia",
+			"ax": 38,
+			"ay": 10,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 23,
+			"a": "plasencia",
+			"ax": 38,
+			"ay": 11,
+			"dir": "izquierda"
+		},
+		{
+			"x": 39,
+			"y": 1,
+			"a": "cabezuela",
+			"ax": 1,
+			"ay": 3,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 2,
+			"a": "cabezuela",
+			"ax": 1,
+			"ay": 4,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 3,
+			"a": "cabezuela",
+			"ax": 1,
+			"ay": 5,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 20,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Cabezuela",
+			"texto": [
+				"Valle arriba, por los bancales, Cabezuela del Valle."
+			]
+		},
+		{
+			"x": 36,
+			"y": 17,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "cuadrilla_abajo",
+			"nombre": "la cuadrilla del bancal de abajo",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "33,19",
+			"especie": "gazapin",
+			"nivel": 17,
+			"mote": "Picota",
+			"equipo": "jaralagarto:17:Verdín",
+			"perras": 140,
+			"texto": [
+				"Cuadrilla: Por esta escalera sube la cuadrilla, y la cuadrilla somos nosotros."
+			],
+			"texto_gana": [
+				"Cuadrilla: Sube, sube. Y llévate una cesta, que nos sobran manos pero no cestas."
+			]
+		},
+		{
+			"x": 20,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "cuadrilla_medio",
+			"nombre": "la cuadrilla del bancal del medio",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "derecha",
+			"especie": "perdigon",
+			"nivel": 17,
+			"mote": "Rabona",
+			"equipo": "crotora:17:Grajilla | patirroja:17:Cereza",
+			"perras": 140,
+			"texto": [
+				"Cuadrilla: ¡Sin rabo, ¿eh?! Que es picota."
+			],
+			"texto_gana": [
+				"Cuadrilla: La picota se coge sin rabito. Por eso se llama así."
+			]
+		},
+		{
+			"x": 30,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "capataza",
+			"nombre": "la capataza",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "32,6",
+			"especie": "jaralagarto",
+			"nivel": 18,
+			"mote": "Verdinegro",
+			"equipo": "hozon:18:Hozador | crotora:18:Urraca",
+			"perras": 160,
+			"texto": [
+				"Capataza: Arriba solo sube quien sabe trabajar. A ver."
+			],
+			"texto_gana": [
+				"Capataza: Toma la última cesta. Y si me traes un lagarto verdinegro, lo soltamos en el bancal: se comen los bichos de los cerezos."
+			]
+		},
+		{
+			"x": 8,
+			"y": 19,
+			"tipo": "recoger",
+			"sprite": "casillas/cesta",
+			"objeto_mision": "cesta",
+			"texto": [
+				"La primera cesta, llena de picotas. Sin rabo, como debe ser."
+			],
+			"bandera": "cogido_valle_jerte_8_19"
+		},
+		{
+			"x": 35,
+			"y": 13,
+			"tipo": "recoger",
+			"sprite": "casillas/cesta",
+			"objeto_mision": "cesta",
+			"texto": [
+				"La segunda cesta, llena de picotas. Sin rabo, como debe ser."
+			],
+			"bandera": "cogido_valle_jerte_35_13"
+		},
+		{
+			"x": 11,
+			"y": 7,
+			"tipo": "recoger",
+			"sprite": "casillas/cesta",
+			"objeto_mision": "cesta",
+			"texto": [
+				"La tercera cesta, llena de picotas. Sin rabo, como debe ser."
+			],
+			"bandera": "cogido_valle_jerte_11_7"
+		},
+		{
+			"x": 14,
+			"y": 18,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"bandera": "cogido_valle_jerte_14_18"
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_valle_jerte_5_2"
+		},
+		{
+			"x": 25,
+			"y": 3,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"oculto": "si",
+			"bandera": "cogido_valle_jerte_25_3"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 1,
+			"y1": 16,
+			"x2": 38,
+			"y2": 16,
+			"solo": "U",
+			"texto": [
+				"Un bancal de piedra seca. Sujeta la tierra para que la lluvia no se la lleve ladera abajo."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 25,
+			"x2": 38,
+			"y2": 28,
+			"solo": "~",
+			"texto": [
+				"El río Jerte. Más abajo pasa por Plasencia."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 38,
+			"y2": 3,
+			"solo": "Ej",
+			"texto": [
+				"El castañar de lo alto del valle."
+			]
+		}
+	]
+}

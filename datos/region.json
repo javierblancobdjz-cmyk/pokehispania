@@ -352,13 +352,27 @@
 			"nombre": "Plasencia",
 			"x": 0.47,
 			"y": 0.16,
-			"nota": "Puerta del Jerte. Todavía sin dibujar.",
+			"nota": "La Vía de la Plata, la muralla, las dos catedrales y el Abuelo Mayorga en el reloj.",
 			"tipo": "ciudad",
 			"rotulo": "arriba",
 			"celda": [
 				14,
 				2
-			]
+			],
+			"mapa": "plasencia",
+			"mapas": [
+				"via_plata",
+				"venta_plata",
+				"plasencia",
+				"torre_reloj",
+				"catedral_plasencia",
+				"casa_estudiante"
+			],
+			"entrada": {
+				"x": 18,
+				"y": 13,
+				"dir": "abajo"
+			}
 		},
 		"zafra": {
 			"nombre": "Zafra",
@@ -508,9 +522,22 @@
 				18,
 				2
 			],
-			"nota": "Cerezos y gargantas. Todavía sin dibujar.",
+			"nota": "Bancales de cerezos, Cabezuela del Valle y la Garganta de los Infiernos.",
 			"corto": "El Jerte",
-			"tipo": "campo"
+			"tipo": "campo",
+			"mapa": "cabezuela",
+			"mapas": [
+				"valle_jerte",
+				"cabezuela",
+				"cooperativa",
+				"casa_balcon",
+				"garganta_infiernos"
+			],
+			"entrada": {
+				"x": 14,
+				"y": 15,
+				"dir": "abajo"
+			}
 		},
 		"garrovillas": {
 			"nombre": "Garrovillas de Alconétar",

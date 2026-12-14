@@ -1057,6 +1057,30 @@
 			"x": 37,
 			"y": 22
 		},
+		"posadera_cabezuela": {
+			"nombre": "la posadera de Cabezuela",
+			"mapa": "cabezuela",
+			"x": 14,
+			"y": 15
+		},
+		"abuelo_balcon": {
+			"nombre": "el abuelo del balcón",
+			"mapa": "cabezuela",
+			"x": 24,
+			"y": 12
+		},
+		"ciclista": {
+			"nombre": "la ciclista",
+			"mapa": "cabezuela",
+			"x": 27,
+			"y": 9
+		},
+		"familia_pantano": {
+			"nombre": "la madre del pantano",
+			"mapa": "cabezuela",
+			"x": 18,
+			"y": 17
+		},
 		"vecina_caceres": {
 			"nombre": "la vecina de la plaza de Cáceres",
 			"mapa": "caceres",
@@ -1117,6 +1141,12 @@
 			"x": 6,
 			"y": 4
 		},
+		"nieta_balcon": {
+			"nombre": "la nieta del abuelo",
+			"mapa": "casa_balcon",
+			"x": 6,
+			"y": 3
+		},
 		"tia_benita": {
 			"nombre": "la tía Benita",
 			"mapa": "casa_benita",
@@ -1164,6 +1194,12 @@
 			"mapa": "casa_cuesta",
 			"x": 6,
 			"y": 5
+		},
+		"estudiante_cambio": {
+			"nombre": "la estudiante",
+			"mapa": "casa_estudiante",
+			"x": 6,
+			"y": 3
 		},
 		"tia_felisa": {
 			"nombre": "la tía Felisa",
@@ -1255,11 +1291,29 @@
 			"x": 2,
 			"y": 5
 		},
+		"sacristan_plasencia": {
+			"nombre": "el sacristán",
+			"mapa": "catedral_plasencia",
+			"x": 5,
+			"y": 2
+		},
 		"venado_viejo": {
 			"nombre": "el venado viejo",
 			"mapa": "claro",
 			"x": 7,
 			"y": 3
+		},
+		"cooperativa": {
+			"nombre": "el de la cooperativa",
+			"mapa": "cooperativa",
+			"x": 4,
+			"y": 2
+		},
+		"bascula": {
+			"nombre": "el de la báscula",
+			"mapa": "cooperativa",
+			"x": 7,
+			"y": 4
 		},
 		"tio_ventura": {
 			"nombre": "el tío Ventura",
@@ -1314,6 +1368,36 @@
 			"mapa": "fruteria",
 			"x": 5,
 			"y": 3
+		},
+		"guarda_garganta_aviso": {
+			"nombre": "la guarda del espacio natural",
+			"mapa": "garganta_infiernos",
+			"x": 9,
+			"y": 13
+		},
+		"escalador": {
+			"nombre": "el escalador",
+			"mapa": "garganta_infiernos",
+			"x": 6,
+			"y": 12
+		},
+		"banista": {
+			"nombre": "el bañista del flotador",
+			"mapa": "garganta_infiernos",
+			"x": 21,
+			"y": 26
+		},
+		"guarda_garganta": {
+			"nombre": "la guarda del espacio natural",
+			"mapa": "garganta_infiernos",
+			"x": 2,
+			"y": 15
+		},
+		"eladio": {
+			"nombre": "Eladio, el de la Garganta",
+			"mapa": "garganta_infiernos",
+			"x": 12,
+			"y": 4
 		},
 		"fulgencio": {
 			"nombre": "Fulgencio, el porquero",
@@ -1506,6 +1590,54 @@
 			"mapa": "parque",
 			"x": 12,
 			"y": 12
+		},
+		"posadera_plasencia": {
+			"nombre": "la posadera de la plaza",
+			"mapa": "plasencia",
+			"x": 15,
+			"y": 14
+		},
+		"tendera_plasencia": {
+			"nombre": "la tendera del mercado",
+			"mapa": "plasencia",
+			"x": 17,
+			"y": 11
+		},
+		"quincallera": {
+			"nombre": "la quincallera",
+			"mapa": "plasencia",
+			"x": 22,
+			"y": 11
+		},
+		"chaval_urraca": {
+			"nombre": "el chaval de la urraca",
+			"mapa": "plasencia",
+			"x": 23,
+			"y": 14
+		},
+		"estudiante": {
+			"nombre": "la estudiante",
+			"mapa": "plasencia",
+			"x": 32,
+			"y": 10
+		},
+		"barquillero": {
+			"nombre": "el barquillero de La Isla",
+			"mapa": "plasencia",
+			"x": 12,
+			"y": 27
+		},
+		"dra_plasencia": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "plasencia",
+			"x": 14,
+			"y": 19
+		},
+		"herminia_revancha": {
+			"nombre": "Herminia",
+			"mapa": "plasencia",
+			"x": 24,
+			"y": 13
 		},
 		"posadera": {
 			"nombre": "la posadera",
@@ -1705,6 +1837,36 @@
 			"x": 4,
 			"y": 3
 		},
+		"relojero": {
+			"nombre": "el relojero",
+			"mapa": "torre_reloj",
+			"x": 4,
+			"y": 2
+		},
+		"relojero_reto": {
+			"nombre": "el relojero",
+			"mapa": "torre_reloj",
+			"x": 4,
+			"y": 2
+		},
+		"cuadrilla_abajo": {
+			"nombre": "la cuadrilla del bancal de abajo",
+			"mapa": "valle_jerte",
+			"x": 36,
+			"y": 17
+		},
+		"cuadrilla_medio": {
+			"nombre": "la cuadrilla del bancal del medio",
+			"mapa": "valle_jerte",
+			"x": 20,
+			"y": 13
+		},
+		"capataza": {
+			"nombre": "la capataza",
+			"mapa": "valle_jerte",
+			"x": 30,
+			"y": 5
+		},
 		"dra_blanco": {
 			"nombre": "la Dra. Blanco",
 			"mapa": "vegas",
@@ -1716,6 +1878,42 @@
 			"mapa": "vegas",
 			"x": 7,
 			"y": 10
+		},
+		"ventero": {
+			"nombre": "el ventero",
+			"mapa": "venta_plata",
+			"x": 4,
+			"y": 2
+		},
+		"peregrino_cambio": {
+			"nombre": "el peregrino",
+			"mapa": "venta_plata",
+			"x": 7,
+			"y": 4
+		},
+		"anselmo_via": {
+			"nombre": "el tío Anselmo",
+			"mapa": "via_plata",
+			"x": 19,
+			"y": 7
+		},
+		"zagal_anselmo": {
+			"nombre": "el zagal del tío Anselmo",
+			"mapa": "via_plata",
+			"x": 14,
+			"y": 9
+		},
+		"peregrino": {
+			"nombre": "el peregrino",
+			"mapa": "via_plata",
+			"x": 9,
+			"y": 19
+		},
+		"ventera": {
+			"nombre": "la ventera",
+			"mapa": "via_plata",
+			"x": 25,
+			"y": 21
 		},
 		"eusebio": {
 			"nombre": "Eusebio, el cazador",

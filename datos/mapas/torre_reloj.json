@@ -1,0 +1,111 @@
+{
+	"nombre": "Torre del reloj",
+	"rotulo": "TORRE DEL RELOJ",
+	"interior": true,
+	"region": "plasencia",
+	"filas": [
+		"xxxxWxxxxx",
+		"xsLLssLLsx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 19,
+			"ay": 10,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 19,
+			"ay": 10,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "prueba",
+			"sprite": "personas/vecino",
+			"id": "relojero",
+			"si_no_bandera": "hecha_relojero",
+			"nombre": "el relojero",
+			"pide": "ramita x3",
+			"premio": "caldo:1",
+			"texto": [
+				"Relojero: ¡El Abuelo Mayorga no da las horas! Algo atasca la maquinaria."
+			],
+			"texto_cumple": [
+				"Relojero: ¡Un nido de grajillas! Anidan en huecos de torres y muros, y se llevan cualquier ramita a casa. Suéltalas en la muralla, que allí no molestan."
+			],
+			"bandera": "hecha_relojero"
+		},
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "relojero_reto",
+			"nombre": "el relojero",
+			"guion": "combate",
+			"si_bandera": "hecha_relojero",
+			"especie": "crotora",
+			"nivel": 16,
+			"mote": "Grajina",
+			"equipo": "uniblanca:16:Cuco",
+			"perras": 140,
+			"texto": [
+				"Relojero: Antes de bajar, a ver si tienes pulso."
+			],
+			"texto_gana": [
+				"Relojero: Toma este reloj de bolsillo: te dirá la hora, para saber cuándo sale cada bicho."
+			],
+			"texto_despues": [
+				"Relojero: Cuentan que el nuestro da las horas y el de Badajoz ni se mueve. Díselo al tío Ceferino, a ver qué contesta."
+			]
+		},
+		{
+			"x": 1,
+			"y": 3,
+			"tipo": "recoger",
+			"sprite": "casillas/mata",
+			"objeto_mision": "ramita",
+			"texto": [
+				"Una ramita del nido de grajillas, metida entre dos ruedas dentadas."
+			],
+			"bandera": "cogido_torre_reloj_1_3"
+		},
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "recoger",
+			"sprite": "casillas/mata",
+			"objeto_mision": "ramita",
+			"texto": [
+				"Otra ramita, enganchada en el péndulo."
+			],
+			"bandera": "cogido_torre_reloj_8_3"
+		},
+		{
+			"x": 7,
+			"y": 5,
+			"tipo": "recoger",
+			"sprite": "casillas/mata",
+			"objeto_mision": "ramita",
+			"texto": [
+				"La última ramita. Ya se oye otra vez el tic-tac."
+			],
+			"bandera": "cogido_torre_reloj_7_5"
+		}
+	]
+}

@@ -1,0 +1,119 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Cabezuela del Valle
+rotulo: CABEZUELA DEL VALLE
+interior: no
+region: jerte
+pesca: jerte_pesca
+al_perder: cabezuela 14,15 abajo
+hierba j: jerte_cerezos
+al_entrar: Cabezuela del Valle. Casas con balcones de madera y olor a cereza.
+al_entrar_bandera: visto_cabezuela
+
+MAPA
+   0         1         2         3 
+   01234567890123456789012345678901
+00 EEEEEEEEEEEEEEEEEEEEEEEEEE,,,EEE
+01 Ejjjjhhhhhhhhhhhhhhhhhhhhh,,,jjE
+02 Ejjjjhhhhhhhhhhhhhhhhhhhhh,,,jjE
+03 ,,,,,,,,,hhhbhhhhhhhhhhhhh,,,jjE
+04 ,,,,,,,,,hhhhhhhhhhhhhhbhh,,,jjE
+05 ,,,,,,,,,hhhhhhhhhhhhhhhhh,,,jjE
+06 Ehhhhh,,,hhhhhhhbhhhhhhhhh,,,jjE
+07 Ehhhhh,,,hhhhhhhhhhhhhhhhh,,,jjE
+08 EhbhhhSSShhhhhhhhhhhhhhhhh,,,jjE
+09 EhhhhhSSShhhhhbhhhhhTTTTTT,,,jjE
+10 EhhhhhSSShhhhhhhhhhhTTTTTT,,,jjE
+11 Ehhhbh,,,hhhhhhhhhhhWWPWWW,,,jjE
+12 Ehhhhh,,,hhhhhhhhhh,,,,,,,,,,jjE
+13 Ehhhhh,,,,,,RkRRRRk,,,,,,,,,,jjE
+14 Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,hhE
+15 Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,..E
+16 Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,..E
+17 Ehhhhhhhhh,,RRRRRRRRhhjjjjjjjjjE
+18 EhTTTTTTTh,,RRRRRRRRhhjjjjjjjjjE
+19 EhTTTTTTTh,,hhhhhhhhhhjjjjjjjjjE
+20 EhWWWPWWWh,,hhhhhhhhhhhhhhhhbhhE
+21 Eh,,,,,,,,,,,hhhhhhhhhhhhhhhhhhE
+22 Eh,,,,,,,,,,,hhhhhbhhhhhbhhhhhhE
+23 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+24 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+25 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+0,3 -> valle_jerte 38,1 izquierda
+0,4 -> valle_jerte 38,2 izquierda
+0,5 -> valle_jerte 38,3 izquierda
+26,0 -> garganta_infiernos 26,28 arriba
+27,0 -> garganta_infiernos 27,28 arriba
+28,0 -> garganta_infiernos 28,28 arriba
+5,20 -> cooperativa 4,6 arriba
+22,11 -> casa_balcon 4,6 arriba
+
+COSAS
+COSA 29,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Garganta de los Infiernos
+texto: Al norte, la Garganta de los Infiernos y Los Pilones.
+
+COSA 14,15
+tipo: npc
+sprite: personas/posadera
+id: posadera_cabezuela
+nombre: la posadera de Cabezuela
+guion: curar
+texto: Posadera: Una cereza y un ratito a la sombra, y como nuevo.
+
+// el abuelo del balcón te ve desde arriba (en casa, su nieta te cambia una alimaña; encargo: ver una salamandra de noche)
+COSA 24,12
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_balcon
+nombre: el abuelo del balcón
+guion: combate
+vista: 4
+mira: abajo
+especie: granduque
+nivel: 18
+mote: Balcón
+equipo: barbona:18:Barbas
+perras: 150
+texto: Abuelo: Desde aquí veo todo el valle. Y a ti, que no te escondes nada.
+texto_gana: Abuelo: De chico saltábamos por encima de las salamandras en la garganta. Tráeme una de noche, que quiero verla otra vez.
+
+// la ciclista te ve en la carretera
+COSA 27,9
+tipo: npc
+sprite: personas/turista
+id: ciclista
+nombre: la ciclista
+guion: combate
+vista: 3
+mira: abajo
+especie: patirroja
+nivel: 18
+mote: Pedales
+equipo: crotora:18:Puerto | barbillo:18:Bajada
+perras: 150
+texto: Ciclista: ¡Llevo tres puertos de montaña y aún me quedan ganas!
+texto_gana: Ciclista: Si quieres, te llevo las cestas a la cooperativa. Yo bajo volando.
+
+// ---- misión 46: la carta del pantano (después de vencer a Eladio). Gancho de Granadilla. PROVISIONAL
+COSA 18,17
+tipo: npc
+sprite: personas/madre
+id: familia_pantano
+nombre: la madre del pantano
+si_bandera: vencido_eladio
+texto: Madre: Venimos de un pueblo del pantano. El niño se puso malito de la tripa, como tantos allí. | Madre: Nos dio esta carta la relojera: «Aquí algo pone malo a todo el que entra, y no se ve». ¿Nos ayudarás?
+
+COSA 3,22
+tipo: objeto
+objeto: caldo
+oculto: si
+
+MIRAR
+20,9-25,11 TW: Una casa con balcón de madera. De los balcones cuelgan pimientos y ristras de ajos.
+2,18-8,20 TW: La cooperativa de la cereza. En temporada, aquí se pesan toneladas al día.

@@ -49,6 +49,9 @@ SALIDAS
 17,0 -> villarreal 13,1 abajo
 18,0 -> villarreal 14,1 abajo
 6,21 -> ermita_castillo 4,6 arriba
+0,4 -> via_plata 14,28 arriba
+0,5 -> via_plata 15,28 arriba
+0,6 -> via_plata 16,28 arriba
 
 COSAS
 COSA 15,1
@@ -57,27 +60,30 @@ sprite: casillas/cartel_arriba
 rotulo: Villarreal
 texto: Al norte, Villarreal de San Carlos.
 
-// Plasencia (tramo 6): cerrado hasta el correo de Herminia. Sin salida todavía: «próximamente».
+// Plasencia (tramo 6): la Vía de la Plata, cerrada hasta el correo de Herminia (bandera hecha_correo_herminia: la pondrá la misión del correo, encargo TAJO-ARRIBA-TEXTOS)
 COSA 1,4
 tipo: cosa
 sprite: casillas/valla
-texto: Camino de Plasencia y el Jerte (próximamente).
+si_no_bandera: hecha_correo_herminia
+texto: Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas.
 
 COSA 1,5
 tipo: cosa
 sprite: casillas/valla
-texto: Camino de Plasencia y el Jerte (próximamente).
+si_no_bandera: hecha_correo_herminia
+texto: Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas.
 
 COSA 1,6
 tipo: cosa
 sprite: casillas/valla
-texto: Camino de Plasencia y el Jerte (próximamente).
+si_no_bandera: hecha_correo_herminia
+texto: Camino de Plasencia. Herminia dice que hasta que no lleves su carta a Lucio, por aquí no pasas.
 
 COSA 2,3
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Plasencia
-texto: Al oeste, Plasencia y el Jerte (próximamente).
+texto: Al oeste, la Vía de la Plata: Plasencia y el Jerte.
 
 // el guarda del parque: te ve en el camino del mirador
 COSA 20,16

@@ -1,0 +1,192 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: Garganta de los Infiernos
+rotulo: GARGANTA DE LOS INFIERNOS
+interior: no
+region: jerte
+pesca: jerte_pesca
+al_perder: cabezuela 14,15 abajo
+hierba j: garganta
+al_entrar: La Garganta de los Infiernos. Agua fría, granito y el ruido de las cascadas.
+al_entrar_bandera: visto_garganta
+
+MAPA
+   0         1         2         3     
+   012345678901234567890123456789012345
+00 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+01 Z...........jjj..........ZZZZZZZZZZZ
+02 Z.......Z...jjj......jjj.ZZZZZZZZZZZ
+03 Z..Z.................jjj.ZZZZZZZZZZZ
+04 Z..............~~....jjj.ZZZZZZZZZZZ
+05 Z....~~........~~........ZZZZZZZZZZZ
+06 Z....~~...~~.............ZZZZZZZZZZZ
+07 Z.jjj.....~~.......~~..Z.ZZZZZZZZZZZ
+08 Z.jjj............Z.~~....ZZZZZZZZZZZ
+09 Z........................ZZZZZZZZZZZ
+10 Z..ZZZZZZZZZZZZZZZZZZZUUUZZZZZZZZZZZ
+11 Z..Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ
+12 Z..Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ
+13 Z..Z.......~~~~~~~~~~~~~~~~~~Z,,,,ZZ
+14 Z..Z.jjj...~~~~~~~~~~~~~~~~~~Z,,,,ZZ
+15 ZZ.Z.jjj...>H>H>H>H>H>H>H>H~~Z,,,,ZZ
+16 Z..Z.jjj...~~~~~U~~~~~~~~~U~~Z,,,,ZZ
+17 Z..ZZZZZZZZ~H~H<H<H<H<H<H<H~~Z,,,,ZZ
+18 Z..ZZZZZZZZ~~~U~~~~~U~~~U~~~~Z,,,,ZZ
+19 Z..ZZZZZZZZ~H<H<H~H>H>H>H>H~~Z,,,,ZZ
+20 Z..ZZZZZZZZ~U~~~U~U~U~U~U~U~~Z,,,,ZZ
+21 Z..ZZZZZZZZ~H~H~H~H~H~H~H~H~~Z,,,,ZZ
+22 Z..ZZZZZZZZ~U~U~U~U~U~U~U~U~~Z,,,,ZZ
+23 Z..ZZZZZ.....Z....................ZZ
+24 Z..ZZZZZ.....Z....................ZZ
+25 Z............Z..~~~~~.....,,,.....ZZ
+26 Z............Z..~~~~~.jjjj,,,.....ZZ
+27 Z............Z..~~~~~.jjjj,,,.....ZZ
+28 Z............Z........jjjj,,,.....ZZ
+29 ZZZZZZZZZZZZZZZZZZZZZZZZZZ,,,ZZZZZZZ
+FIN
+
+SALIDAS
+26,29 -> cabezuela 26,1 abajo
+27,29 -> cabezuela 27,1 abajo
+28,29 -> cabezuela 28,1 abajo
+
+COSAS
+// ---- PUZLE DE LOS SALTOS (misión 44). Piedras (H) en el agua; los saltos (> < U) solo van en un sentido.
+// Camino bueno: dos saltos a la derecha y abajo (piedra 16,17); luego izquierda, abajo, izquierda, abajo y abajo: se cae al bolsillo bueno (12,23), que sube a Los Pilones.
+// Quien vaya hasta el final (26,15) baja y tiene que volver todo a la izquierda sin bajar antes; si baja en 20 o 24, cae a la orilla de abajo y vuelve a empezar. Casilla nueva propuesta: «piedra en el agua» en vez de H.
+COSA 9,13
+tipo: npc
+sprite: personas/guarda_campo
+id: guarda_garganta_aviso
+nombre: la guarda del espacio natural
+texto: Guarda: Las piedras solo dejan saltar hacia un lado. Míralas bien antes de lanzarte. | Guarda: Si caes, el agua te devuelve abajo. Fría, eso sí.
+
+// el escalador te ve en la orilla de salida; si le ganas, te dice el orden de dos saltos
+COSA 6,12
+tipo: npc
+sprite: personas/mozo
+id: escalador
+nombre: el escalador
+guion: combate
+vista: 3
+mira: abajo
+especie: berreon
+nivel: 18
+mote: Cornipiedra
+equipo: granduque:18:Mosquetón
+perras: 150
+texto: Escalador: Yo subo por la pared. Tú, por las piedras. A ver quién llega antes.
+texto_gana: Escalador: Te digo un truco: no siempre conviene ir hacia arriba del río. A veces hay que dar un paso atrás.
+
+// el bañista, en la primera poza
+COSA 21,26
+tipo: npc
+sprite: personas/vecino
+id: banista
+nombre: el bañista del flotador
+guion: combate
+vista: 3
+mira: derecha
+especie: galapozo
+nivel: 18
+mote: Flotador
+equipo: barbillo:18:Pintona
+perras: 150
+texto: Bañista: ¡El agua está buenísima! Ven, ven.
+texto_gana: Bañista: El agua está a cinco grados. Me lo he pensado mejor.
+
+// la guarda de verdad, en la subida a Los Pilones: te reta al acabar los saltos
+COSA 2,15
+tipo: npc
+sprite: personas/guarda_campo
+id: guarda_garganta
+nombre: la guarda del espacio natural
+guion: combate
+bloquea: si
+se_aparta: 1,17
+especie: barbillo
+nivel: 18
+mote: Buceíto
+equipo: anillona:18:Rayas | galapozo:18:Pintona
+perras: 160
+texto: Guarda: ¡Lo has cruzado! Pues ahora, a ver si cruzas también esto.
+texto_gana: Guarda: Sube a Los Pilones. Eladio te espera arriba, y no espera a cualquiera.
+
+// ---- JEFE DEL TRAMO (misión 45): Eladio, el de la Garganta. Equipo previsto: cornipiedra, buceito, pintona, verdinegro (18-19); hoy, sustitutas.
+COSA 12,4
+tipo: npc
+sprite: personas/guarda
+id: eladio
+nombre: Eladio, el de la Garganta
+guion: combate
+entrada: jefe
+especie: berreon
+nivel: 18
+mote: Cornipiedra
+equipo: barbillo:18:Buceíto | galapozo:19:Pintona | jaralagarto:19:Verdinegro
+perras: 300
+texto: Eladio: Cuarenta años guardando esta garganta. Y tú la cruzas en una mañana. | Eladio: Vamos a ver si sabes algo más que saltar.
+texto_entre: Eladio: Los Pilones los ha excavado el agua, girando con piedras, durante miles de años. | Eladio: Aquí vive el desmán, un bicho con trompa que casi nadie ha visto.
+texto_gana: Eladio: La garganta no se conquista, se cruza. Y tú la has cruzado. | Eladio: Toma la Insignia del Jerte.
+texto_despues: Eladio: Dicen que en la torre de Granadilla vive un viejo que habla con bichos que no se ven. Yo no me lo creo. Pero tampoco iría.
+
+// las cinco pozas (misión para recorrer el mapa; cada baño pone a la alimaña «arrecía»)
+COSA 16,24
+tipo: cosa
+sprite: casillas/cartel
+texto: Poza 1 de 5: la del bañista.
+
+COSA 4,5
+tipo: cosa
+sprite: casillas/cartel
+texto: Poza 2 de 5: un pilón redondo, perfecto.
+
+COSA 9,6
+tipo: cosa
+sprite: casillas/cartel
+texto: Poza 3 de 5: aquí el agua gira y gira.
+
+COSA 14,4
+tipo: cosa
+sprite: casillas/cartel
+texto: Poza 4 de 5: tan limpia que se ve el fondo.
+
+COSA 18,7
+tipo: cosa
+sprite: casillas/cartel
+texto: Poza 5 de 5: la más honda. Al amanecer, a veces se ve un bicho con trompa: el desmán.
+
+// la senda de Granadilla (tramo siguiente): cerrada
+COSA 2,2
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Granadilla
+texto: Al oeste, Granadilla (próximamente).
+
+COSA 1,4
+tipo: cosa
+sprite: casillas/valla
+texto: Senda de Granadilla (próximamente).
+
+COSA 1,5
+tipo: cosa
+sprite: casillas/valla
+texto: Senda de Granadilla (próximamente).
+
+COSA 1,6
+tipo: cosa
+sprite: casillas/valla
+texto: Senda de Granadilla (próximamente).
+
+COSA 9,27
+tipo: objeto
+objeto: caldo
+oculto: si
+
+COSA 23,1
+tipo: objeto
+objeto: unguento
+
+MIRAR
+11,13-28,22 ~: El agua de la garganta, transparente y helada, salta entre piedras de granito.
+5,5-20,8 ~: Los Pilones: pozas redondas que el agua ha excavado en el granito.

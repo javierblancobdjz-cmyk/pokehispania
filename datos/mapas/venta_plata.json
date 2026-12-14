@@ -1,0 +1,61 @@
+{
+	"nombre": "La venta",
+	"rotulo": "LA VENTA",
+	"interior": true,
+	"region": "plasencia",
+	"filas": [
+		"xxxxWxxxxx",
+		"xLLLssMMMx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssMMssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "via_plata",
+			"ax": 23,
+			"ay": 20,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "via_plata",
+			"ax": 23,
+			"ay": 20,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "ventero",
+			"nombre": "el ventero",
+			"guion": "curar",
+			"texto": [
+				"Ventero: Pan, queso y un rato a la sombra. Aquí se cura todo."
+			]
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "peregrino_cambio",
+			"nombre": "el peregrino",
+			"si_bandera": "vencido_peregrino",
+			"texto": [
+				"Peregrino: Esta perdiz me sigue desde Mérida. Se llama Compostela.",
+				"Peregrino: Si me traes un meloncillo, te la cambio. Dicen que dan suerte en el camino."
+			]
+		}
+	]
+}

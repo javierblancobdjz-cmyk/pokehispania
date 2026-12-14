@@ -77,6 +77,57 @@
 			],
 			"nombre": "ALCÁNTARA",
 			"subtitulo": "El puente"
+		},
+		"riberos_tajo": {
+			"mapas": [
+				"riberos_tajo"
+			],
+			"nombre": "RIBEROS DEL TAJO",
+			"subtitulo": "Río arriba desde Alcántara"
+		},
+		"garrovillas": {
+			"mapas": [
+				"garrovillas"
+			],
+			"nombre": "GARROVILLAS DE ALCONÉTAR",
+			"subtitulo": "La plaza de los soportales"
+		},
+		"monfrague": {
+			"mapas": [
+				"villarreal",
+				"salto_gitano"
+			],
+			"nombre": "MONFRAGÜE",
+			"subtitulo": "Tierra de buitres"
+		},
+		"via_plata": {
+			"mapas": [
+				"via_plata"
+			],
+			"nombre": "VÍA DE LA PLATA",
+			"subtitulo": "La calzada romana"
+		},
+		"plasencia": {
+			"mapas": [
+				"plasencia"
+			],
+			"nombre": "PLASENCIA",
+			"subtitulo": "La perla del Valle"
+		},
+		"jerte": {
+			"mapas": [
+				"valle_jerte",
+				"cabezuela"
+			],
+			"nombre": "VALLE DEL JERTE",
+			"subtitulo": "Cerezos en bancales"
+		},
+		"garganta_infiernos": {
+			"mapas": [
+				"garganta_infiernos"
+			],
+			"nombre": "GARGANTA DE LOS INFIERNOS",
+			"subtitulo": "Pozas y saltos de agua"
 		}
 	}
 }

@@ -1,0 +1,336 @@
+{
+	"nombre": "La Vía de la Plata",
+	"rotulo": "VÍA DE LA PLATA",
+	"interior": false,
+	"region": "plasencia",
+	"pesca": "jerte_pesca",
+	"al_perder": "venta_plata 4,5 arriba",
+	"encuentros": {
+		"j": "via_plata"
+	},
+	"al_entrar": {
+		"texto": [
+			"La Vía de la Plata. Por esta calzada iban los romanos de Mérida a Astorga, y luego las ovejas."
+		],
+		"bandera": "visto_via_plata"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEEEERRREEEEEEEEE",
+		"E................dRRRd.......E",
+		"E...........bbbb.djjjd.......E",
+		"E......E....bbbb.djjjd.......E",
+		"E................djjjd..E....E",
+		"E...........E....dRRRd.jjjjj.E",
+		"E..E.............dRRRd.jjjjj.E",
+		"E.jjjjj.......E..ddRdd.jjjjj.E",
+		"E.jjjjj..........dRRRd.......E",
+		"E.jjjjj...........RRR.....E..E",
+		"E....E..RRRRRRRRRRRRR........E",
+		"E.......RRRRRRRRRRRRR....jjj.E",
+		"E.......RRRRRRRRRRRRR....jjj.E",
+		"E...E...RRR............E.....E",
+		"E.......RRR..................E",
+		"E~~~~~~~ppp~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~ppp~~~~~~~~~~~~~~~~~~E",
+		"E.......RRR..........TTTTTT..E",
+		"E.......RRR..E.....E.TTTTTTF.E",
+		"E.E.....RRR..........WWPWWWE.E",
+		"E.jjjjj.RRRRRRRRR............E",
+		"E.jjjjj.RRRRRRRRR............E",
+		"E.jjjjj.RRRRRRRRR............E",
+		"E.....E......dRRRd.......E...E",
+		"E............djjjd...........E",
+		"E............djjjd..E........E",
+		"E..........E.djjjd.jjjjjj....E",
+		"E............djjjd.jjjjjj....E",
+		"E............dRRRd...........E",
+		"EEEEEEEEEEEEEERRREEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 14,
+			"y": 29,
+			"a": "salto_gitano",
+			"ax": 1,
+			"ay": 4,
+			"dir": "derecha"
+		},
+		{
+			"x": 15,
+			"y": 29,
+			"a": "salto_gitano",
+			"ax": 1,
+			"ay": 5,
+			"dir": "derecha"
+		},
+		{
+			"x": 16,
+			"y": 29,
+			"a": "salto_gitano",
+			"ax": 1,
+			"ay": 6,
+			"dir": "derecha"
+		},
+		{
+			"x": 18,
+			"y": 0,
+			"a": "plasencia",
+			"ax": 18,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 19,
+			"y": 0,
+			"a": "plasencia",
+			"ax": 19,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 20,
+			"y": 0,
+			"a": "plasencia",
+			"ax": 20,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 23,
+			"y": 19,
+			"a": "venta_plata",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 12,
+			"y": 22,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Plasencia",
+			"texto": [
+				"Al norte, Plasencia. Al sur, Monfragüe."
+			]
+		},
+		{
+			"x": 19,
+			"y": 7,
+			"tipo": "prueba",
+			"sprite": "personas/pastor",
+			"id": "anselmo_via",
+			"nombre": "el tío Anselmo",
+			"pide": "oveja x3",
+			"bloquea": "si",
+			"se_aparta": "18,9",
+			"premio": "caldo:2",
+			"texto": [
+				"Tío Anselmo: ¡Anda, si eres tú! El del cencerro.",
+				"Tío Anselmo: Se me han desperdigado tres ovejas entre los miliarios. Hasta que no estén las tres, de aquí no pasa nadie."
+			],
+			"texto_cumple": [
+				"Tío Anselmo: Las piedras las pusieron los romanos, pero el camino lo hicieron las ovejas. Subimos a los pastos de la sierra, como cada verano."
+			],
+			"texto_despues": [
+				"Tío Anselmo: ¿Vas a Plasencia? Si ves una torta del Casar, acuérdate de este pobre pastor."
+			],
+			"bandera": "hecha_anselmo_via"
+		},
+		{
+			"x": 3,
+			"y": 25,
+			"tipo": "recoger",
+			"sprite": "personas/oveja",
+			"objeto_mision": "oveja",
+			"sigue": "si",
+			"texto": [
+				"Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue."
+			],
+			"bandera": "cogido_via_plata_3_25"
+		},
+		{
+			"x": 26,
+			"y": 26,
+			"tipo": "recoger",
+			"sprite": "personas/oveja",
+			"objeto_mision": "oveja",
+			"sigue": "si",
+			"texto": [
+				"Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue."
+			],
+			"bandera": "cogido_via_plata_26_26"
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"tipo": "recoger",
+			"sprite": "personas/oveja",
+			"objeto_mision": "oveja",
+			"sigue": "si",
+			"texto": [
+				"Una oveja del tío Anselmo, con su marca de pintura azul. Te sigue."
+			],
+			"bandera": "cogido_via_plata_3_3"
+		},
+		{
+			"x": 14,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "zagal_anselmo",
+			"nombre": "el zagal del tío Anselmo",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "abajo",
+			"especie": "berreon",
+			"nivel": 17,
+			"mote": "Cuernos",
+			"equipo": "gazapin:16:Orejas | rabonegro:17:Rabito",
+			"perras": 140,
+			"texto": [
+				"Zagal: El tío dice que no pasa nadie hasta que estén todas. Y yo digo que tampoco sin ganarme."
+			],
+			"texto_gana": [
+				"Zagal: Bueno, vale. Pero las ovejas las juntas tú."
+			],
+			"texto_despues": [
+				"Zagal: Las cañadas son los caminos de las ovejas. Algunas son más viejas que los pueblos."
+			]
+		},
+		{
+			"x": 9,
+			"y": 19,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "peregrino",
+			"nombre": "el peregrino",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "abajo",
+			"especie": "crotora",
+			"nivel": 16,
+			"mote": "Concha",
+			"equipo": "perdigon:16:Bordón",
+			"perras": 120,
+			"texto": [
+				"Peregrino: Voy a Santiago. Bueno, voy a la venta, y luego ya veremos."
+			],
+			"texto_gana": [
+				"Peregrino: Me sentaré un rato en la venta a pensarlo."
+			],
+			"texto_despues": [
+				"Peregrino: Mil kilómetros de calzada, y yo con estas botas."
+			]
+		},
+		{
+			"x": 25,
+			"y": 21,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "ventera",
+			"nombre": "la ventera",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "izquierda",
+			"especie": "gazapin",
+			"nivel": 16,
+			"mote": "Rabito",
+			"equipo": "hozon:16:Morcilla | granduque:16:Sereno",
+			"perras": 130,
+			"texto": [
+				"Ventera: Antes de entrar, a ver si traes hambre de ganar."
+			],
+			"texto_gana": [
+				"Ventera: Pasa, pasa, que dentro se cura todo."
+			],
+			"texto_despues": [
+				"Ventera: Por esta venta han pasado arrieros, pastores y peregrinos. Y ahora tú."
+			]
+		},
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (1 de 5)."
+			]
+		},
+		{
+			"x": 27,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (2 de 5)."
+			]
+		},
+		{
+			"x": 2,
+			"y": 27,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (3 de 5)."
+			]
+		},
+		{
+			"x": 27,
+			"y": 27,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (4 de 5)."
+			]
+		},
+		{
+			"x": 12,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "personas/miliario",
+			"texto": [
+				"Un miliario romano. Marca las millas de la calzada. Lo apuntas en el cuaderno (5 de 5)."
+			]
+		},
+		{
+			"x": 27,
+			"y": 10,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"oculto": "si",
+			"bandera": "cogido_via_plata_27_10"
+		},
+		{
+			"x": 2,
+			"y": 12,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_via_plata_2_12"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 8,
+			"y1": 10,
+			"x2": 20,
+			"y2": 22,
+			"solo": "R",
+			"texto": [
+				"Losas de la calzada romana, gastadas por dos mil años de pasos."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 15,
+			"x2": 28,
+			"y2": 16,
+			"solo": "~",
+			"texto": [
+				"Un arroyo que baja hacia el Tajo. En verano casi se seca."
+			]
+		}
+	]
+}

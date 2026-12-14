@@ -1,0 +1,41 @@
+// Mapa nuevo del tramo 6 «Cerezos y gargantas» (Plasencia y el Jerte; propuesta de Claude, 14-12-2026, aprobada por Javier: «Sí, pero primero los mapas»).
+// Textos PROVISIONALES: el guion va aparte, pendiente de Javier. Alimañas nuevas (grajina, urraquilla, verdinegro, buceito, pintona, cornipiedra, manchafuego, trompetin): hoy, sustitutas que ya existen (ver el encargo).
+nombre: La venta
+rotulo: LA VENTA
+interior: si
+region: plasencia
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xLLLssMMMx
+02 xssssssssx
+03 xssssssssx
+04 xssMMssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> via_plata 23,20 abajo
+5,7 -> via_plata 23,20 abajo
+
+COSAS
+COSA 4,2
+tipo: npc
+sprite: personas/posadera
+id: ventero
+nombre: el ventero
+guion: curar
+texto: Ventero: Pan, queso y un rato a la sombra. Aquí se cura todo.
+
+// CAMBIO (después de vencerle en la calzada): da perdigon «Compostela» por un rabonegro. PROVISIONAL
+COSA 7,4
+tipo: npc
+sprite: personas/turista
+id: peregrino_cambio
+nombre: el peregrino
+si_bandera: vencido_peregrino
+texto: Peregrino: Esta perdiz me sigue desde Mérida. Se llama Compostela. | Peregrino: Si me traes un meloncillo, te la cambio. Dicen que dan suerte en el camino.

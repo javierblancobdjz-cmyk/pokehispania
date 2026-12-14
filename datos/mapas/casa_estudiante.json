@@ -1,0 +1,49 @@
+{
+	"nombre": "Casa de la estudiante",
+	"rotulo": "CASA DE LA ESTUDIANTE",
+	"interior": true,
+	"region": "plasencia",
+	"filas": [
+		"xxxxWxxxxx",
+		"xLLLssssCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 28,
+			"ay": 17,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "plasencia",
+			"ax": 28,
+			"ay": 17,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "estudiante_cambio",
+			"nombre": "la estudiante",
+			"si_bandera": "vencido_estudiante",
+			"texto": [
+				"Estudiante: La grajilla y la urraca son primas, ¿sabes? Y no se hablan. Enséñame una de cada y te doy dos redes.",
+				"Estudiante: Tengo una urraca que se llama Chatarra. Si me traes un cernícalo primilla, te la cambio."
+			]
+		}
+	]
+}
