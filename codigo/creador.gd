@@ -271,6 +271,7 @@ static func filas_menu(P) -> Array:
 		{"id": "laboratorio", "bloque": "Probar", "titulo": "Laboratorio de combates", "ayuda": "Peleas de prueba con el equipo y nivel que quieras. Tu partida no cambia.", "icono": [UI.TEJA_SUAVE, "espadas"], "tipo": "abre"},
 		{"id": "personajes", "bloque": "Probar", "titulo": "Personajes de este mapa", "ayuda": "Lee lo que dice cada uno y ve a su lado.", "icono": [UI.PIZARRA, "cara"], "tipo": "abre"},
 		{"id": "panel", "bloque": "Decidir y corregir", "titulo": "Panel de la beta", "ayuda": "Lo nuevo: dale «Vale» o «A corregir», y pásalo a todos.", "icono": [UI.MIEL, "visto"], "tipo": "abre"},
+		{"id": "novedades_beta", "bloque": "Decidir y corregir", "titulo": "Novedades de la beta", "ayuda": "Lo último que ha subido el Mac: qué probar y dónde.", "icono": [UI.PIZARRA, "visto"], "tipo": "abre"},
 		{"id": "obras", "bloque": "Decidir y corregir", "titulo": "Qué hay y qué falta", "ayuda": "Todo lo que has pedido y en qué punto está.", "icono": [UI.OLIVA, "visto"], "tipo": "abre"},
 		{"id": "editor", "bloque": "Decidir y corregir", "titulo": "Editor de mapas", "ayuda": "Pon o quita arbustos, piedras o personas aquí y mándalo al Mac." if editor else "Ábrelo andando por un mapa", "icono": [UI.MIEL, "rejilla"], "tipo": "abre", "gris": not editor},
 	]
@@ -298,6 +299,9 @@ static func menu(P) -> bool:
 				return true
 			"laboratorio":
 				await Laboratorio.menu(P)
+			"novedades_beta":
+				if await load("res://codigo/novedades_beta.gd").ver(P, load("res://codigo/novedades_beta.gd").subidas(false)):
+					return true
 			"obras":
 				await Obras.abrir(P)  # como el panel: sin la marca del servidor no hace nada
 			"panel":

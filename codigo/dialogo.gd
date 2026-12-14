@@ -248,7 +248,7 @@ func _pinta_creador() -> void:
 	var rc := Rect2(dentro.position.x, 720.0 - 12.0 - alto_cerrar - UI.SOMBRA * k, dentro.size.x, alto_cerrar)
 	var en_cerrar := sel == opciones.size() - 1
 	UI.caja(self, rc, UI.MIEL if en_cerrar else UI.TARJETA, -1.0, UI.SOMBRA * k, UI.BORDE * k)
-	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - 22 * 0.68), "Cerrar", 22, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
+	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - 22 * 0.68), str(opciones.back()) if not opciones.is_empty() else "Cerrar", 22, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
 
 ## Hoja de filas en el ordenador (en el móvil la pinta el panel táctil): sube desde abajo, centrada.
 func _pinta_hoja() -> void:

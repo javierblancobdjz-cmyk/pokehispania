@@ -1,0 +1,12 @@
+{
+	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.1": [
+		{"que": "Badajoz nuevo, el de tu maqueta", "donde": "Baja por el sur del Badajoz de siempre (cartel de OBRAS) o toca «Llévame allí».", "mirar": "Que vaya fluido en el móvil de verdad y que se parezca a tu maqueta.", "mapa": "badajoz_v6 85,3"},
+		{"que": "Las 78 casas se entran", "donde": "Cualquier puerta del Badajoz nuevo. Te llevo a la Plaza Alta.", "mirar": "Las frases de los vecinos. En 9 casas curan, en 9 te dan algo y hay 2 tiendas.", "mapa": "badajoz_v6 42,28"},
+		{"que": "Torres, Catedral y estadio grandes", "donde": "Santa Marina, en el Badajoz nuevo: anda entre las torres y por detrás de ellas.", "mirar": "Que no atravieses ningún edificio y que por detrás de las torres no te pierdas.", "mapa": "badajoz_v6 60,66"},
+		{"que": "Museo de la Alcazaba", "donde": "Desde la Plaza Alta, sube la escalera junto a Espantaperros y entra al palacio.", "mirar": "Que la subida se encuentre bien. Dentro de la Alcazaba aún hay poco que hacer.", "mapa": "badajoz_v6 51,24"},
+		{"que": "Nadie pelea dentro de Badajoz", "donde": "El pescador y la chica que retaban están ahora en las Vegas, al este.", "mirar": "Que en las Vegas te reten al verte y que en la ciudad no te pare nadie.", "mapa": "vegas 19,6"},
+		{"que": "Barrios del plano anterior", "donde": "El Vivero, Paseo Fluvial, Santa Marina, Valdepasillas y Olivenza, desde el Badajoz viejo.", "mirar": "Se van a rehacer con la maqueta nueva: no hace falta repasarlos a fondo.", "mapa": "vivero 50,14"},
+		{"que": "Esta hoja de novedades", "donde": "Menú > Creador > Decidir y corregir > Novedades de la beta.", "mirar": "Que salga una sola vez por subida y que «Llévame allí» te deje en el sitio."}
+	]
+}

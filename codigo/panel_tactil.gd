@@ -891,7 +891,7 @@ func _pinta_creador_t(d) -> void:
 	var ap := _apretada(kz + filas_vistas)
 	UI.caja(self, Rect2(rc.position + Vector2(0, UI.SOMBRA * k * 0.75 if ap else 0.0), rc.size), UI.TARJETA.darkened(0.08) if ap else UI.TARJETA, -1.0, UI.SOMBRA * k * (0.25 if ap else 1.0), UI.BORDE * k)
 	var tam := int(round(16 * k))
-	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - tam * 0.68 + (UI.SOMBRA * k * 0.75 if ap else 0.0)), "Cerrar", tam, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
+	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - tam * 0.68 + (UI.SOMBRA * k * 0.75 if ap else 0.0)), str(d.opciones[n - 1]) if n > 0 else "Cerrar", tam, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
 
 ## Una sola letra para todos los botones de una lista: la mayor con la que cabe cada rótulo en una línea o,
 ## si tiene espacios, partido en dos (ver _boton_t, que lo parte si el botón es bastante alto). Nunca menos de 24.

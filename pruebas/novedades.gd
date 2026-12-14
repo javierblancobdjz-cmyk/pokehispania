@@ -48,7 +48,13 @@ func _correr() -> void:
 	Nube._beta = 0
 	ok(Version.corta() == "v" + n and Version.rotulo() == "PokeHispania v" + n, "para todos se llama «%s»" % Version.rotulo())
 	Nube._beta = 1
+	Version.beta_de_prueba = 0
 	ok(Version.corta() == "v" + n + " beta", "en la versión beta, «%s»" % Version.corta())
+	Version.beta_de_prueba = 3
+	ok(Version.corta() == "v" + n + ".3 beta" and Version.numero_beta() == n + ".3", "y con su número de subida: «%s»" % Version.corta())
+	Nube._beta = 0
+	ok(Version.corta() == "v" + n, "que los jugadores no ven: para todos sigue siendo «%s»" % Version.corta())
+	Version.beta_de_prueba = -1
 	Nube._beta = 0
 	await foto("novedades_1_titulo")
 	# 2. Novedades. El fuente lleva el número de la versión siguiente, que no tiene novedades hasta que se va a pasar:

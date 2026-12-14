@@ -1,6 +1,7 @@
 extends RefCounted
 ## Versión numerada para los jugadores (v0.5, v0.6…) y hoja de «Novedades».
 ##  - datos/version.txt: primera línea, el sello de la publicación («14-12 19:04»); segunda, el número («v0.5»).
+##    Tercera, cuántas subidas a la beta lleva ese número (la beta enseña «v0.6.3 beta»; ver codigo/novedades_beta.gd).
 ##    El número es el del próximo paso a todos: la beta enseña «v0.X beta» y, cuando Javier dice «pásalo a todos»,
 ##    ese mismo paquete pasa a ser la «v0.X» (herramientas/pasar_a_todos.sh sube luego el número del fuente).
 ##  - datos/novedades.json: número → de 3 a 6 líneas cortas en lenguaje de jugador. Se rellena en cada paso a todos.
@@ -14,6 +15,7 @@ const NOMBRE := "PokeHispania"
 
 static var ruta_vistas := "user://novedades.json"  ## "" = ni se lee ni se guarda (las pruebas)
 static var numero_de_prueba := ""                  ## solo para las pruebas: hace de número de este paquete
+static var beta_de_prueba := -1                    ## solo para las pruebas: hace de número de subida a la beta
 static var _nov = null
 
 static func _lineas() -> PackedStringArray:
@@ -33,12 +35,24 @@ static func numero() -> String:
 	var l := _lineas()
 	return l[1].strip_edges().trim_prefix("v") if l.size() > 1 else ""
 
-## «v0.5» para todos y «v0.5 beta» en la versión beta. "" sin número.
+## Cuántas subidas a la beta lleva esta versión (línea 3 de datos/version.txt): la beta se llama «v0.6.3 beta».
+## Lo sube herramientas/publicar_web.sh en cada publicación y vuelve a empezar con cada versión para todos.
+static func beta_n() -> int:
+	if beta_de_prueba >= 0:
+		return beta_de_prueba
+	var l := _lineas()
+	return int(l[2].strip_edges()) if l.size() > 2 and l[2].strip_edges().is_valid_int() else 0
+
+## «0.6.3»: el número con la subida a la beta ("0.6" si aún no hay ninguna).
+static func numero_beta() -> String:
+	return numero() + ("." + str(beta_n()) if beta_n() > 0 else "")
+
+## «v0.5» para todos y «v0.5.3 beta» en la versión beta. "" sin número.
 static func corta() -> String:
 	var n := numero()
 	if n == "":
 		return ""
-	return "v" + n + (" beta" if Nube.en_beta() else "")
+	return "v" + (numero_beta() + " beta" if Nube.en_beta() else n)
 
 ## «PokeHispania v0.5» (lo que se enseña en el título).
 static func rotulo() -> String:

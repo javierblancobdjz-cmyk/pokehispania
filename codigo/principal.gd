@@ -348,6 +348,7 @@ func abrir_titulo() -> void:
 	if mundo.casilla(mundo.jx, mundo.jy).get("solido", false) or mundo.objeto_en(mundo.jx, mundo.jy) != null:
 		# El guardado apunta a una casilla que ya no se puede pisar (mapa cambiado): a casa.
 		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
+	load("res://codigo/novedades_beta.gd").al_entrar(self)  # sin esperar: «Nuevo en tu beta», solo al creador y una vez por subida
 	if es_nueva:
 		mundo.bloqueado = true
 		if not await crear_cuenta():
