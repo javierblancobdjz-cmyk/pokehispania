@@ -1,0 +1,99 @@
+{
+	"nombre": "La Alimaña Inglesa · tercera planta",
+	"rotulo": "TERCERA PLANTA · ROPA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xHLLLLLLLLHx",
+		"xssssssssssx",
+		"xsssMMMMsssx",
+		"xssssssssssx",
+		"xsLssssssLsx",
+		"xsLssssssLsx",
+		"xssssssssssx",
+		"xxxxxxxxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 10,
+			"y": 1,
+			"a": "alimana_inglesa_azotea",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"a": "alimana_inglesa_2",
+			"ax": 10,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "dependienta_ropa",
+			"nombre": "la dependienta de la ropa",
+			"texto": [
+				"Dependienta: ¿Zapatillas? Se llevó el último par una señora, la Fermina. Le dije que eran un número menos y me dijo que ya cederían.",
+				"Búscala en la plaza, que no han cedido."
+			]
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "probador_ropa",
+			"nombre": "el Josemi",
+			"texto": [
+				"El Josemi: Llevo una hora con este sombrero. No sé si me hace cara de pastor o de turista.",
+				"…De turista, ¿verdad? Me lo temía."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Sombreros de paja de todos los tamaños. El tuyo sigue siendo el mejor."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un espejo. Te miras: sombrero de paja, camisa azul y cara de ir a alguna parte."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que sube a la planta de arriba."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 1,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que baja."
+			]
+		}
+	]
+}

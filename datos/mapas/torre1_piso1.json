@@ -1,0 +1,88 @@
+{
+	"nombre": "Torre 1 · primer piso",
+	"rotulo": "TORRE 1 · PRIMERO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xHssLLsssCHx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xLssssssaaax",
+		"xxxxxxxxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 10,
+			"y": 1,
+			"a": "torre1_piso2",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"a": "torre1_portal",
+			"ax": 10,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "lolo_peces",
+			"nombre": "el Nando",
+			"texto": [
+				"El Nando: Tengo un barbo en la bañera. Se llama Paco. Mi madre dice que o Paco o ella.",
+				"De momento gana Paco, que no protesta.",
+				"No, en serio: el domingo lo devuelvo al Guadiana, que es donde tiene que estar."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Libros de peces de río: barbos, bogas, pardillas y jarabugos. El del jarabugo está muy sobado."
+			]
+		},
+		{
+			"x": 9,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una cama sin hacer. Debajo asoma un cubo."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"El ascensor, para subir al segundo."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 1,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"El ascensor, para bajar al portal."
+			]
+		}
+	]
+}

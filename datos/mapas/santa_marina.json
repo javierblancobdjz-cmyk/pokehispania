@@ -1,0 +1,318 @@
+{
+	"nombre": "Santa Marina",
+	"rotulo": "SANTA MARINA",
+	"interior": false,
+	"region": "badajoz",
+	"filas": [
+		"EEEEEEEE,,,EEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEE",
+		"EE......,,,...................,,,.........EE",
+		"E..i....,,,...TTTTTTTTTTTT....,,,,..i......E",
+		"E.f..E.,,,,.f.TTTTTTTTTTTT.f...,,,.........E",
+		"E......,,,....TTTTTTTTTTTT.....,,,..f......E",
+		"E......,,,..i.TTTTTTTTTTTT.i...,,,......i..E",
+		"E...f..,,,....TTTTTTTTTTTT....,,,,.........E",
+		"E......,,,,...WW#WW#P#WW#W....,,,..i.......E",
+		"E....i..,,,.RRkRRRRRRRRRRkRR..,,,......f...E",
+		"E.i.....,,,RRRRRFRRRRRRRRRRRRR,,,....i.....E",
+		"E.......,,,RRRRRRRRRRRRRRRkRRR,,,........E.E",
+		"E.......,,,.RRRRRRRRRRRRRRRR..,,,..........E",
+		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE",
+		"E...b.....b.,,.b.....b..,,..............,..E",
+		"E....TTTTT..,,..TTTTT...,,..i.n..i...n..,,.E",
+		"E.f..TTTTT..,,..TTTTT.i.,,...f......f.i..,.E",
+		"E....TTTTT.f,,..TTTTT.f.,,.f...uu..t....,,.E",
+		"E.i..TTTTT..,,.iTTTTT...,,.......f....f.,..E",
+		"E....TTTTT..,,..TTTTT...,,...i....n.i...,,.E",
+		"E..b.W#P#W.b,,b.W#P#W.b.,,.b...........b,,.E",
+		"E..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E",
+		"E..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E",
+		"EE....E.....E.........E.......E.....E.....EE",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 8,
+			"y": 0,
+			"a": "paseo_oeste",
+			"ax": 27,
+			"ay": 20,
+			"dir": "arriba"
+		},
+		{
+			"x": 9,
+			"y": 0,
+			"a": "paseo_oeste",
+			"ax": 28,
+			"ay": 20,
+			"dir": "arriba"
+		},
+		{
+			"x": 10,
+			"y": 0,
+			"a": "paseo_oeste",
+			"ax": 29,
+			"ay": 20,
+			"dir": "arriba"
+		},
+		{
+			"x": 30,
+			"y": 0,
+			"a": "badajoz",
+			"ax": 18,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 31,
+			"y": 0,
+			"a": "badajoz",
+			"ax": 19,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 32,
+			"y": 0,
+			"a": "badajoz",
+			"ax": 20,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 20,
+			"y": 7,
+			"a": "alimana_inglesa",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 7,
+			"y": 21,
+			"a": "torre1_portal",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 18,
+			"y": 21,
+			"a": "torre2_portal",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 22,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "vecina_zapatillas",
+			"nombre": "la Fermina",
+			"guion": "regalo",
+			"objeto": "zapatillas",
+			"bandera": "zapatillas_regaladas",
+			"vista": 3,
+			"mira": "abajo",
+			"texto": [
+				"La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas.",
+				"Para ti, chacho, que tienes pinta de andar mucho."
+			],
+			"texto_como": [
+				"Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio."
+			],
+			"texto_despues": [
+				"La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante."
+			]
+		},
+		{
+			"x": 18,
+			"y": 8,
+			"tipo": "cartel",
+			"rotulo": "La Alimaña Inglesa",
+			"texto": [
+				"LA ALIMAÑA INGLESA. Todo para el campo, en cinco plantas.",
+				"Baja: redes. Primera: botica. Segunda: plantas y semillas. Tercera: ropa. Azotea: vistas."
+			]
+		},
+		{
+			"x": 24,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "senora_bolsas",
+			"nombre": "la Paqui",
+			"texto": [
+				"La Paqui: A La Alimaña Inglesa entras a por una red y sales con tres bolsas y sin perras.",
+				"Cuentan que uno subió a la azotea en rebajas y todavía no ha bajado."
+			]
+		},
+		{
+			"x": 15,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_plaza_marina",
+			"nombre": "el tío Gervasio",
+			"texto": [
+				"Tío Gervasio: Antes aquí había huertas. Ahora hay torres.",
+				"Los tomates eran más bajos, pero daban menos sombra."
+			]
+		},
+		{
+			"x": 33,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_torres",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: ¡Mi torre es la más alta! Tiene dos pisos y un ascensor que hace «clonc»."
+			]
+		},
+		{
+			"x": 31,
+			"y": 16,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "abuela_jardin_marina",
+			"nombre": "la tía Manuela",
+			"texto": [
+				"Tía Manuela: Yo bajo al banco a las cinco y subo a las ocho.",
+				"Lo que pasa en el barrio entre medias, pregúntamelo a mí."
+			]
+		},
+		{
+			"x": 15,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "mozo_portales",
+			"nombre": "el Goyo",
+			"texto": [
+				"El Goyo: Santa Marina: torres, ascensores y la tienda más grande de Extremadura.",
+				"De campo, lo que se dice campo, las macetas."
+			]
+		},
+		{
+			"x": 11,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Paseo Fluvial",
+			"texto": [
+				"Avenida de Santa Marina. Arriba, el Paseo Fluvial y el Puente de la Universidad."
+			]
+		},
+		{
+			"x": 29,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Plaza de España",
+			"texto": [
+				"Calle San Juan. Arriba, la Plaza de España, la Catedral y el Ayuntamiento."
+			]
+		},
+		{
+			"x": 4,
+			"y": 22,
+			"tipo": "cartel",
+			"texto": [
+				"Torre 1 de Santa Marina. «Se ruega no dejar la puerta del ascensor abierta. La comunidad»."
+			]
+		},
+		{
+			"x": 21,
+			"y": 22,
+			"tipo": "cartel",
+			"texto": [
+				"Torre 2 de Santa Marina. «Prohibido jugar a la pelota en el portal. Y a la murga, a partir de las diez»."
+			]
+		},
+		{
+			"x": 3,
+			"y": 11,
+			"tipo": "cartel",
+			"texto": [
+				"Al Cerro de Reyes y Valdepasillas. Acera levantada: de momento no se pasa."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 14,
+			"y1": 2,
+			"x2": 25,
+			"y2": 7,
+			"solo": "TW#",
+			"texto": [
+				"La Alimaña Inglesa, la tienda grande de Badajoz. Cinco plantas y una azotea. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 5,
+			"y1": 16,
+			"x2": 9,
+			"y2": 21,
+			"solo": "TW#",
+			"texto": [
+				"Una torre de pisos de Santa Marina. Desde abajo hay que echar la cabeza atrás para verle el final. El portal está abierto."
+			]
+		},
+		{
+			"x1": 16,
+			"y1": 16,
+			"x2": 20,
+			"y2": 21,
+			"solo": "TW#",
+			"texto": [
+				"Otra torre de pisos. De alguna ventana sale un redoble de caja. El portal está abierto."
+			]
+		},
+		{
+			"x1": 16,
+			"y1": 9,
+			"x2": 16,
+			"y2": 9,
+			"solo": "F",
+			"texto": [
+				"La fuente de la plaza. Los gorriones la usan de piscina municipal."
+			]
+		},
+		{
+			"x1": 31,
+			"y1": 18,
+			"x2": 32,
+			"y2": 18,
+			"solo": "u",
+			"texto": [
+				"Columpios del barrio."
+			]
+		},
+		{
+			"x1": 35,
+			"y1": 18,
+			"x2": 35,
+			"y2": 18,
+			"solo": "t",
+			"texto": [
+				"Un tobogán. Tiene cola."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 12,
+			"x2": 2,
+			"y2": 14,
+			"solo": "b",
+			"texto": [
+				"Setos y una acera levantada. Por aquí seguirá la avenida hacia el Cerro de Reyes."
+			]
+		}
+	]
+}

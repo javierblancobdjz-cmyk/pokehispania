@@ -23,10 +23,10 @@
 		"~~&.......t....i...,,W#P#WW,,,WW#P#WW,,E",
 		"~~&..i..........f..,,,,,,,,,,,,,,,,,,,,E",
 		"~~&....n.f.i..n....,,,,,,,,,,,,,,,,,,,,E",
-		"~~&..............i.......b........b....E",
-		"~~&.i...i....i....f..b........b......b.E",
-		"~~&E......E.......E...E.....E....E....EE",
-		"~~&EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"~~&..............i.......b.,,,....b....E",
+		"~~&.i...i....i....f..b.....,,,b......b.E",
+		"~~&E......E.......E...E....,,,...E....EE",
+		"~~&EEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -76,6 +76,30 @@
 			"ax": 28,
 			"ay": 16,
 			"dir": "arriba"
+		},
+		{
+			"x": 27,
+			"y": 21,
+			"a": "santa_marina",
+			"ax": 8,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 28,
+			"y": 21,
+			"a": "santa_marina",
+			"ax": 9,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 29,
+			"y": 21,
+			"a": "santa_marina",
+			"ax": 10,
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 39,
@@ -203,6 +227,16 @@
 			"tipo": "invisible",
 			"texto": [
 				"Puente de la Universidad, de arcos de hormigón, de 1960."
+			]
+		},
+		{
+			"x": 26,
+			"y": 19,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Santa Marina",
+			"texto": [
+				"Avenida de Santa Marina. Abajo, el barrio de Santa Marina y La Alimaña Inglesa."
 			]
 		},
 		{

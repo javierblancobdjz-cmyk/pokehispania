@@ -1,0 +1,97 @@
+{
+	"nombre": "La Alimaña Inglesa · primera planta",
+	"rotulo": "PRIMERA PLANTA · BOTICA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xHLLLLLLLLHx",
+		"xssssssssssx",
+		"xsssMMMMsssx",
+		"xssssssssssx",
+		"xsLssssssLsx",
+		"xsLssssssLsx",
+		"xssssssssssx",
+		"xxxxxxxxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 10,
+			"y": 1,
+			"a": "alimana_inglesa_2",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"a": "alimana_inglesa",
+			"ax": 10,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "boticaria_inglesa",
+			"nombre": "la boticaria",
+			"guion": "tienda",
+			"puesto": "alimana_botica"
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "clienta_botica",
+			"nombre": "la tía Sagrario",
+			"texto": [
+				"Tía Sagrario: El caldo de bote levanta a una alimaña, no te digo que no.",
+				"Pero el mío levanta a un muerto. Y no lleva conservantes: lleva gallina."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Tarros de ungüento en fila. Todos huelen a romero y a algo que es mejor no preguntar."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una balanza de las de antes. Marca dos kilos sin nada encima. Es optimista."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que sube a la planta de arriba."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 1,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que baja."
+			]
+		}
+	]
+}

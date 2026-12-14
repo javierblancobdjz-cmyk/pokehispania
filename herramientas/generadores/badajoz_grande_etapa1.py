@@ -146,8 +146,8 @@ COSA 47,8
 tipo: npc
 sprite: personas/mozo
 id: mozo_chamizo
-nombre: el Chiqui
-texto: El Chiqui: Por la calle Luis Chamizo arriba se sale al campo. | Cuentan que la cancela la cerraron un día por las vacas y ya nadie se acordó de abrirla.
+nombre: el Moi
+texto: El Moi: Por la calle Luis Chamizo arriba se sale al campo. | Cuentan que la cancela la cerraron un día por las vacas y ya nadie se acordó de abrirla.
 ''', '''
 0,10-2,12 R: La autovía sigue hacia Portugal. De momento, solo la siguen las máquinas.
 3,9-3,13 v: Vallas de obra. «Disculpen las molestias. Estamos trabajando para usted.»

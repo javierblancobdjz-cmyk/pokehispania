@@ -142,6 +142,13 @@
 			],
 			"nombre": "PASEO FLUVIAL",
 			"subtitulo": "Dos estaciones: el horno y la nevera"
+		},
+		"santa_marina": {
+			"mapas": [
+				"santa_marina"
+			],
+			"nombre": "SANTA MARINA",
+			"subtitulo": "Quien sube en ascensor, baja con bolsas"
 		}
 	}
 }

@@ -2,7 +2,7 @@ extends Node
 ## Prueba de las tres velocidades y del regalo de las zapatillas (decisión de Javier, 14-12 18:16).
 ##  1. una partida nueva empieza SIN zapatillas, y al recibir la inicial tampoco se las dan;
 ##  2. quien ya las tenía las conserva;
-##  3. en Badajoz, la Fermina llama al pasar, las regala UNA vez y se las deja puestas;
+##  3. en Santa Marina (Badajoz), en la plaza de La Alimaña Inglesa, la Fermina llama al pasar, las regala UNA vez y se las deja puestas;
 ##  4. orden de velocidades: a pie (4) < con zapatillas (7) < en bici (9).
 ## Parte de una partida con equipo (la que deja humo.gd).
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/velocidades.gd --guardado=<copia de la partida de humo>
@@ -113,31 +113,31 @@ func _correr() -> void:
 	Partida.datos["rapido"] = false
 	ok(is_equal_approx(vel(), 7.0), "el creador con «Andar rápido» quitado y zapatillas puestas: %.0f, la que probó Javier" % vel())
 	Nube.creador = false
-	# 3. La Fermina, en Badajoz. Primero, a quien ya tiene zapatillas no le llama.
-	M.cargar_mapa("badajoz", 15, 23, "derecha")
+	# 3. La Fermina, en la plaza de La Alimaña Inglesa (Santa Marina, Badajoz). Primero, a quien ya tiene zapatillas no le llama.
+	M.cargar_mapa("santa_marina", 17, 13, "derecha")
 	await cuadros(4)
 	await pasar_textos()
 	var fermina: Dictionary = {}
 	for o in M.mapa.get("objetos", []):
 		if str(o.get("id", "")) == "vecina_zapatillas":
 			fermina = o
-	ok(not fermina.is_empty() and int(fermina["x"]) == 19 and int(fermina["y"]) == 22, "la Fermina está junto al cruce de Badajoz")
+	ok(not fermina.is_empty() and int(fermina["x"]) == 22 and int(fermina["y"]) == 11 and M.letra(20, 7) == "P", "la Fermina está en la plaza de la puerta de La Alimaña Inglesa, mirando a la avenida")
 	var marca := dichos.size()
 	M.sin_encuentros = 9
 	for i in 5:
 		M.paso("derecha")
 		await cuadros(12)
 	await pasar_textos()
-	ok(M.jx == 20 and not dicho("zapatillas", marca), "a quien ya las tiene no le para (%d,%d)" % [M.jx, M.jy])
+	ok(M.jx == 22 and not dicho("zapatillas", marca), "a quien ya las tiene no le para (%d,%d)" % [M.jx, M.jy])
 	# Ahora, una partida sin zapatillas: le llama al pasar.
 	Partida.datos["objetos"].erase("zapatillas")
 	Partida.datos["corriendo"] = false
 	Partida.datos["banderas"].erase("zapatillas_regaladas")
-	M.cargar_mapa("badajoz", 15, 23, "derecha")
+	M.cargar_mapa("santa_marina", 17, 13, "derecha")
 	await cuadros(4)
 	await pasar_textos()
 	marca = dichos.size()
-	for i in 4:
+	for i in 6:
 		M.paso("derecha")
 		await cuadros(12)
 		if arriba() is Dialogo or M.bloqueado:
@@ -156,7 +156,7 @@ func _correr() -> void:
 	ok(dicho("Recibes: Zapatillas.", marca) and dicho("toca el botón de las Zapatillas", marca), "se reciben las zapatillas y se explica en una línea cómo ponérselas")
 	ok(Partida.cuantos("zapatillas") == 1 and Partida.bandera("zapatillas_regaladas"), "quedan en la mochila y con la marca para que no se repita")
 	ok(bool(Partida.datos.get("corriendo", false)) and is_equal_approx(vel(), 7.0), "se las deja puestas: %.0f casillas por segundo" % vel())
-	ok(int(fermina["x"]) == 19 and int(fermina["y"]) == 22, "y la Fermina vuelve a su sitio (%d,%d)" % [int(fermina["x"]), int(fermina["y"])])
+	ok(int(fermina["x"]) == 22 and int(fermina["y"]) == 11, "y la Fermina vuelve a su sitio (%d,%d)" % [int(fermina["x"]), int(fermina["y"])])
 	var formas := false
 	for campo in ["texto", "texto_como", "texto_despues"]:
 		for linea in fermina.get(campo, []):
@@ -165,15 +165,15 @@ func _correr() -> void:
 					formas = true
 	ok(not formas, "habla en castúo ligero («Para ti, chacho»), sin las formas fuertes")
 	# Otra vez por delante: ya no llama; y hablándole, dice otra cosa y no da más.
-	M.cargar_mapa("badajoz", 15, 23, "derecha")
+	M.cargar_mapa("santa_marina", 17, 13, "derecha")
 	await cuadros(4)
 	marca = dichos.size()
 	for i in 5:
 		M.paso("derecha")
 		await cuadros(12)
 	await pasar_textos()
-	ok(M.jx == 20 and not dicho("me quedan chicas", marca), "al volver a pasar ya no llama")
-	M.cargar_mapa("badajoz", 19, 23, "arriba")
+	ok(M.jx == 22 and not dicho("me quedan chicas", marca), "al volver a pasar ya no llama")
+	M.cargar_mapa("santa_marina", 22, 12, "arriba")
 	await cuadros(4)
 	P.pulsar("aceptar")
 	await cuadros(3)

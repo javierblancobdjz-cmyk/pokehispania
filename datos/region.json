@@ -219,7 +219,19 @@
 				"hospital",
 				"vivero_casa",
 				"bar_ribera",
-				"discoteca"
+				"discoteca",
+				"santa_marina",
+				"alimana_inglesa",
+				"alimana_inglesa_1",
+				"alimana_inglesa_2",
+				"alimana_inglesa_3",
+				"alimana_inglesa_azotea",
+				"torre1_portal",
+				"torre1_piso1",
+				"torre1_piso2",
+				"torre2_portal",
+				"torre2_piso1",
+				"torre2_piso2"
 			],
 			"entrada": {
 				"x": 10,

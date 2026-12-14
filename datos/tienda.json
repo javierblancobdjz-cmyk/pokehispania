@@ -1,5 +1,5 @@
 {
-	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier. textos_<puesto>: lo que dice quien vende en otro puesto (una cosa del mapa con «guion: tienda» y «puesto: <puesto>»).",
+	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier. textos_<puesto>: lo que dice quien vende en otro puesto (una cosa del mapa con «guion: tienda» y «puesto: <puesto>»). surtido_<puesto>: si existe, ese puesto solo vende esos artículos (las plantas de La Alimaña Inglesa).",
 	"moneda": "perras",
 	"articulos": [
 		{
@@ -48,5 +48,28 @@
 		"otra": "Tendera: Otra.",
 		"sin_dinero": "Tendera: No te llega. Vuelve con más perras.",
 		"salir": "Tendera: Ojo en la sierra."
+	},
+	"surtido_alimana_redes": [
+		"red",
+		"red_fina"
+	],
+	"surtido_alimana_botica": [
+		"unguento",
+		"caldo"
+	],
+	"textos_alimana_redes": {
+		"entrar": "Dependiente: Planta baja, redes. Las tenemos de esparto y finas. Las de colores son de adorno.",
+		"sin_bandera": "Dependiente: Sin el Cuaderno de la doctora no puedo venderle redes. Normas de la casa. Y de la doctora.",
+		"compra": "Dependiente: Buena elección. ¿Se la envuelvo? Es broma, no tenemos papel.",
+		"otra": "Dependiente: Otra más.",
+		"sin_dinero": "Dependiente: Con eso no le llega. Arriba, en la azotea, mirar es gratis.",
+		"salir": "Dependiente: Gracias por su visita. Las escaleras, al fondo a la derecha."
+	},
+	"textos_alimana_botica": {
+		"entrar": "Boticaria: Botica de La Alimaña Inglesa. Ungüentos para lo que duele y caldos para lo que se cae.",
+		"compra": "Boticaria: Aquí tiene. Se da desde la Mochila, no hace falta receta.",
+		"otra": "Boticaria: Otro.",
+		"sin_dinero": "Boticaria: No le llega. Y fiar, aquí, no se fía.",
+		"salir": "Boticaria: Que no le haga falta."
 	}
 }

@@ -261,9 +261,9 @@
 			"tipo": "npc",
 			"sprite": "personas/mozo",
 			"id": "mozo_chamizo",
-			"nombre": "el Chiqui",
+			"nombre": "el Moi",
 			"texto": [
-				"El Chiqui: Por la calle Luis Chamizo arriba se sale al campo.",
+				"El Moi: Por la calle Luis Chamizo arriba se sale al campo.",
 				"Cuentan que la cancela la cerraron un día por las vacas y ya nadie se acordó de abrirla."
 			]
 		}

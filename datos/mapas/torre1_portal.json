@@ -1,0 +1,85 @@
+{
+	"nombre": "Torre 1 · portal",
+	"rotulo": "TORRE 1 · PORTAL",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLsssssssHx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssMsssssssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "santa_marina",
+			"ax": 7,
+			"ay": 22,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "santa_marina",
+			"ax": 7,
+			"ay": 22,
+			"dir": "abajo"
+		},
+		{
+			"x": 10,
+			"y": 1,
+			"a": "torre1_piso1",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/tomasa",
+			"id": "portera_torre1",
+			"nombre": "la Reme, la portera",
+			"texto": [
+				"La Reme: En esta torre no se mueve una mosca sin que yo me entere.",
+				"En el primero vive el Nando, el de los peces. En el segundo, la tía Angelita, que lo ve todo desde el balcón. Como yo, pero con mejores vistas."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Los buzones. En uno pone «Publicidad NO». Es el que más publicidad tiene."
+			]
+		},
+		{
+			"x": 3,
+			"y": 4,
+			"tipo": "invisible",
+			"texto": [
+				"La mesa de la portera: un transistor, un bolígrafo atado con cuerda y una libreta que dice «INCIDENCIAS»."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"El ascensor. Sube al primero."
+			]
+		}
+	]
+}

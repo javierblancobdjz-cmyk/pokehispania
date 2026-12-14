@@ -42,11 +42,11 @@ MAPA
 22 E........WW#P#WW.,...,,,,,,,,..,...jj..E
 23 ETTTTTT.,,,,,,,,,,..,,......,,,,,,,,,,,,
 24 ETTTTTT.,........,,,,.............,,,,,,
-25 EbWWP#b.,..b....jj.......jjj..b..E....,,
-26 E..,,,,,,.......E.........jjj....EE....E
-27 E..f...jj..b...EE..f.......b...jj......E
-28 E.......................EE....jjj......E
-29 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+25 EbWWP#b.,..b....jj,,,....jjj..b..E....,,
+26 E..,,,,,,.......E.,,,.....jjj....EE....E
+27 E..f...jj..b...EE.,,,......b...jj......E
+28 E.................,,,...EE....jjj......E
+29 EEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
@@ -63,6 +63,9 @@ SALIDAS
 9,0 -> vivero 49,16 arriba
 10,0 -> vivero 50,16 arriba
 11,0 -> vivero 51,16 arriba
+18,29 -> santa_marina 30,1 abajo
+19,29 -> santa_marina 31,1 abajo
+20,29 -> santa_marina 32,1 abajo
 0,8 -> paseo_oeste 38,8 izquierda
 0,9 -> paseo_oeste 38,9 izquierda
 0,10 -> paseo_oeste 38,10 izquierda
@@ -306,21 +309,29 @@ sprite: casillas/cartel_derecha
 rotulo: Las Vegas
 texto: Al este, las Vegas del Guadiana.
 
-// La que regala las zapatillas (decisión de Javier, 14-12 18:16). Está en el cruce por el que se pasa al salir hacia
-// las Vegas o hacia el puente. Cuando exista la plaza de «La Alimaña Inglesa» (Santa Marina), se muda allí.
+// La Fermina, la de las zapatillas, se mudó el 14-12 a la plaza de «La Alimaña Inglesa» (MAPAS/santa_marina.txt), como
+// pidió Javier. En su sitio, la Juani manda allí a quien todavía no las tiene.
 COSA 19,22
 tipo: npc
-sprite: personas/vecino
-id: vecina_zapatillas
-nombre: la Fermina
-guion: regalo
-objeto: zapatillas
-bandera: zapatillas_regaladas
-vista: 2
-mira: abajo
-texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
-texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
-texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
+sprite: personas/frutera
+id: juani_san_juan
+nombre: la Juani
+si_no_bandera: zapatillas_regaladas
+texto: La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura? | Baja por la calle San Juan, ahí mismo, hasta Santa Marina. En la plaza de La Alimaña Inglesa anda la Fermina con unas zapatillas que le quedan chicas.
+
+COSA 19,22
+tipo: npc
+sprite: personas/frutera
+id: juani_san_juan
+nombre: la Juani
+si_bandera: zapatillas_regaladas
+texto: La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas.
+
+COSA 21,26
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Santa Marina
+texto: Calle San Juan. Abajo, Santa Marina y La Alimaña Inglesa.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

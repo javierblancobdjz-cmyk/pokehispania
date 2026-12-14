@@ -1,0 +1,95 @@
+{
+	"nombre": "La Alimaña Inglesa · planta baja",
+	"rotulo": "LA ALIMAÑA INGLESA · REDES",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLLLLLHx",
+		"xssssssssssx",
+		"xsssMMMMsssx",
+		"xssssssssssx",
+		"xsLssssssLsx",
+		"xsLssssssLsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "santa_marina",
+			"ax": 20,
+			"ay": 8,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "santa_marina",
+			"ax": 20,
+			"ay": 8,
+			"dir": "abajo"
+		},
+		{
+			"x": 10,
+			"y": 1,
+			"a": "alimana_inglesa_1",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/ayudante",
+			"id": "dependiente_redes",
+			"nombre": "el dependiente de las redes",
+			"guion": "tienda",
+			"puesto": "alimana_redes"
+		},
+		{
+			"x": 8,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "senorita_informacion",
+			"nombre": "la de información",
+			"texto": [
+				"Información: Bienvenido a La Alimaña Inglesa. Planta baja, redes. Primera, botica: ungüentos y caldos.",
+				"Segunda, plantas y semillas. Tercera, ropa. Y arriba del todo, la azotea, que es gratis y es lo mejor."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Redes de esparto, redes finas, redes de colores. Una lleva un cartel: «La que usan en la tele» (no dice en qué tele)."
+			]
+		},
+		{
+			"x": 2,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un expositor de anzuelos. «No tocar. Va en serio»."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que sube a la planta de arriba."
+			]
+		}
+	]
+}

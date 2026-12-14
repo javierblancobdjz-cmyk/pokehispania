@@ -1,0 +1,148 @@
+// Mapa «santa_marina». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz grande, etapa 2 (plano v8 de Javier, 14-12): Santa Marina, al sur del casco. Por arriba entran la avenida de Santa
+// Marina (8-10, viene del Puente de la Universidad por el Paseo Fluvial) y la calle San Juan (30-32, baja de la Plaza de
+// España). «La Alimaña Inglesa» es la tienda grande del juego (parodia inventada, sin logo): cinco plantas. Dos torres de
+// pisos, con portal, ascensor y un vecino en cada piso. En la plaza, la Fermina regala las zapatillas a quien pasa.
+// La avenida de abajo seguirá al oeste hacia el Cerro de Reyes y Valdepasillas (etapa siguiente): hoy la cierran setos.
+
+nombre: Santa Marina
+rotulo: SANTA MARINA
+interior: no
+region: badajoz
+
+MAPA
+   0         1         2         3         4 
+   01234567890123456789012345678901234567890123
+00 EEEEEEEE,,,EEEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEE
+01 EE......,,,...................,,,.........EE
+02 E..i....,,,...TTTTTTTTTTTT....,,,,..i......E
+03 E.f..E.,,,,.f.TTTTTTTTTTTT.f...,,,.........E
+04 E......,,,....TTTTTTTTTTTT.....,,,..f......E
+05 E......,,,..i.TTTTTTTTTTTT.i...,,,......i..E
+06 E...f..,,,....TTTTTTTTTTTT....,,,,.........E
+07 E......,,,,...WW#WW#P#WW#W....,,,..i.......E
+08 E....i..,,,.RRkRRRRRRRRRRkRR..,,,......f...E
+09 E.i.....,,,RRRRRFRRRRRRRRRRRRR,,,....i.....E
+10 E.......,,,RRRRRRRRRRRRRRRkRRR,,,........E.E
+11 E.......,,,.RRRRRRRRRRRRRRRR..,,,..........E
+12 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+13 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+14 EbbRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRbE
+15 E...b.....b.,,.b.....b..,,..............,..E
+16 E....TTTTT..,,..TTTTT...,,..i.n..i...n..,,.E
+17 E.f..TTTTT..,,..TTTTT.i.,,...f......f.i..,.E
+18 E....TTTTT.f,,..TTTTT.f.,,.f...uu..t....,,.E
+19 E.i..TTTTT..,,.iTTTTT...,,.......f....f.,..E
+20 E....TTTTT..,,..TTTTT...,,...i....n.i...,,.E
+21 E..b.W#P#W.b,,b.W#P#W.b.,,.b...........b,,.E
+22 E..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E
+23 E..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E
+24 EE....E.....E.........E.......E.....E.....EE
+25 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+8,0 -> paseo_oeste 27,20 arriba
+9,0 -> paseo_oeste 28,20 arriba
+10,0 -> paseo_oeste 29,20 arriba
+30,0 -> badajoz 18,28 arriba
+31,0 -> badajoz 19,28 arriba
+32,0 -> badajoz 20,28 arriba
+20,7 -> alimana_inglesa 5,7 arriba
+7,21 -> torre1_portal 5,7 arriba
+18,21 -> torre2_portal 5,7 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// La que regala las zapatillas (decisión de Javier, 14-12 18:16): en la plaza de la puerta de La Alimaña Inglesa. Mira a la
+// avenida: a quien pasa por delante sin zapatillas le llama. Conserva su id y su bandera.
+COSA 22,11
+tipo: npc
+sprite: personas/vecino
+id: vecina_zapatillas
+nombre: la Fermina
+guion: regalo
+objeto: zapatillas
+bandera: zapatillas_regaladas
+vista: 3
+mira: abajo
+texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
+texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
+texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
+
+COSA 18,8
+tipo: cartel
+rotulo: La Alimaña Inglesa
+texto: LA ALIMAÑA INGLESA. Todo para el campo, en cinco plantas. | Baja: redes. Primera: botica. Segunda: plantas y semillas. Tercera: ropa. Azotea: vistas.
+
+COSA 24,9
+tipo: npc
+sprite: personas/madre
+id: senora_bolsas
+nombre: la Paqui
+texto: La Paqui: A La Alimaña Inglesa entras a por una red y sales con tres bolsas y sin perras. | Cuentan que uno subió a la azotea en rebajas y todavía no ha bajado.
+
+COSA 15,9
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_plaza_marina
+nombre: el tío Gervasio
+texto: Tío Gervasio: Antes aquí había huertas. Ahora hay torres. | Los tomates eran más bajos, pero daban menos sombra.
+
+COSA 33,18
+tipo: npc
+sprite: personas/nino
+id: nino_torres
+nombre: un niño
+texto: Niño: ¡Mi torre es la más alta! Tiene dos pisos y un ascensor que hace «clonc».
+
+COSA 31,16
+tipo: npc
+sprite: personas/abuela_petra
+id: abuela_jardin_marina
+nombre: la tía Manuela
+texto: Tía Manuela: Yo bajo al banco a las cinco y subo a las ocho. | Lo que pasa en el barrio entre medias, pregúntamelo a mí.
+
+COSA 15,22
+tipo: npc
+sprite: personas/mozo
+id: mozo_portales
+nombre: el Goyo
+texto: El Goyo: Santa Marina: torres, ascensores y la tienda más grande de Extremadura. | De campo, lo que se dice campo, las macetas.
+
+COSA 11,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Paseo Fluvial
+texto: Avenida de Santa Marina. Arriba, el Paseo Fluvial y el Puente de la Universidad.
+
+COSA 29,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Plaza de España
+texto: Calle San Juan. Arriba, la Plaza de España, la Catedral y el Ayuntamiento.
+
+COSA 4,22
+tipo: cartel
+texto: Torre 1 de Santa Marina. «Se ruega no dejar la puerta del ascensor abierta. La comunidad».
+
+COSA 21,22
+tipo: cartel
+texto: Torre 2 de Santa Marina. «Prohibido jugar a la pelota en el portal. Y a la murga, a partir de las diez».
+
+COSA 3,11
+tipo: cartel
+texto: Al Cerro de Reyes y Valdepasillas. Acera levantada: de momento no se pasa.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+14,2-25,7 TW#: La Alimaña Inglesa, la tienda grande de Badajoz. Cinco plantas y una azotea. La puerta está abierta.
+5,16-9,21 TW#: Una torre de pisos de Santa Marina. Desde abajo hay que echar la cabeza atrás para verle el final. El portal está abierto.
+16,16-20,21 TW#: Otra torre de pisos. De alguna ventana sale un redoble de caja. El portal está abierto.
+16,9 F: La fuente de la plaza. Los gorriones la usan de piscina municipal.
+31,18-32,18 u: Columpios del barrio.
+35,18 t: Un tobogán. Tiene cola.
+1,12-2,14 b: Setos y una acera levantada. Por aquí seguirá la avenida hacia el Cerro de Reyes.

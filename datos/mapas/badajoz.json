@@ -34,11 +34,11 @@
 		"E........WW#P#WW.,...,,,,,,,,..,...jj..E",
 		"ETTTTTT.,,,,,,,,,,..,,......,,,,,,,,,,,,",
 		"ETTTTTT.,........,,,,.............,,,,,,",
-		"EbWWP#b.,..b....jj.......jjj..b..E....,,",
-		"E..,,,,,,.......E.........jjj....EE....E",
-		"E..f...jj..b...EE..f.......b...jj......E",
-		"E.......................EE....jjj......E",
-		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"EbWWP#b.,..b....jj,,,....jjj..b..E....,,",
+		"E..,,,,,,.......E.,,,.....jjj....EE....E",
+		"E..f...jj..b...EE.,,,......b...jj......E",
+		"E.................,,,...EE....jjj......E",
+		"EEEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -136,6 +136,30 @@
 			"ax": 51,
 			"ay": 16,
 			"dir": "arriba"
+		},
+		{
+			"x": 18,
+			"y": 29,
+			"a": "santa_marina",
+			"ax": 30,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 19,
+			"y": 29,
+			"a": "santa_marina",
+			"ax": 31,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 20,
+			"y": 29,
+			"a": "santa_marina",
+			"ax": 32,
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 0,
@@ -541,23 +565,35 @@
 			"x": 19,
 			"y": 22,
 			"tipo": "npc",
-			"sprite": "personas/vecino",
-			"id": "vecina_zapatillas",
-			"nombre": "la Fermina",
-			"guion": "regalo",
-			"objeto": "zapatillas",
-			"bandera": "zapatillas_regaladas",
-			"vista": 2,
-			"mira": "abajo",
+			"sprite": "personas/frutera",
+			"id": "juani_san_juan",
+			"nombre": "la Juani",
+			"si_no_bandera": "zapatillas_regaladas",
 			"texto": [
-				"La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas.",
-				"Para ti, chacho, que tienes pinta de andar mucho."
-			],
-			"texto_como": [
-				"Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio."
-			],
-			"texto_despues": [
-				"La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante."
+				"La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura?",
+				"Baja por la calle San Juan, ahí mismo, hasta Santa Marina. En la plaza de La Alimaña Inglesa anda la Fermina con unas zapatillas que le quedan chicas."
+			]
+		},
+		{
+			"x": 19,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "juani_san_juan",
+			"nombre": "la Juani",
+			"si_bandera": "zapatillas_regaladas",
+			"texto": [
+				"La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas."
+			]
+		},
+		{
+			"x": 21,
+			"y": 26,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Santa Marina",
+			"texto": [
+				"Calle San Juan. Abajo, Santa Marina y La Alimaña Inglesa."
 			]
 		}
 	],

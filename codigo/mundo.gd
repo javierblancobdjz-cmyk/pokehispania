@@ -769,6 +769,13 @@ func _guion_tienda(puesto: String = "") -> void:
 		txt = t["textos_" + puesto]  # otro puesto, otra tendera (Alburquerque)
 	var moneda := str(t.get("moneda", "perras"))
 	var arts: Array = t.get("articulos", [])
+	if puesto != "" and t.has("surtido_" + puesto):
+		# Un puesto con surtido propio vende solo eso (cada planta de La Alimaña Inglesa, lo suyo).
+		var suyos: Array = []
+		for a in arts:
+			if (t["surtido_" + puesto] as Array).has(a["id"]):
+				suyos.append(a)
+		arts = suyos
 	await P.decir(str(txt.get("entrar", "¿Qué va a ser?")))
 	var sel := 0
 	var comprados := {}

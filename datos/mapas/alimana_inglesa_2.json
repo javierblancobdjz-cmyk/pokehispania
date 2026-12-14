@@ -1,0 +1,99 @@
+{
+	"nombre": "La Alimaña Inglesa · segunda planta",
+	"rotulo": "SEGUNDA PLANTA · PLANTAS Y SEMILLAS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xHLLLLLLLLHx",
+		"xssssssssssx",
+		"xsssMMMMsssx",
+		"xssssssssssx",
+		"xsLssssssLsx",
+		"xsLssssssLsx",
+		"xssssssssssx",
+		"xxxxxxxxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 10,
+			"y": 1,
+			"a": "alimana_inglesa_3",
+			"ax": 1,
+			"ay": 2,
+			"dir": "abajo"
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"a": "alimana_inglesa_1",
+			"ax": 10,
+			"ay": 2,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/botanica",
+			"id": "jardinera_inglesa",
+			"nombre": "la jardinera",
+			"texto": [
+				"Jardinera: Las semillas llegan con la primavera, y este año la primavera viene con retraso.",
+				"Mientras, apúntate esto: la encina da bellotas; el alcornoque, bellotas y corcho. Si le ves la corteza gorda, es alcornoque."
+			]
+		},
+		{
+			"x": 2,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "cliente_semillas",
+			"nombre": "el Benito",
+			"texto": [
+				"El Benito: Vengo por pimiento para pimentón. Me han dicho que eso es de La Vera y que aquí me conforme con tomate.",
+				"Pues tomate."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Macetas de jara, romero y cantueso. En la etiqueta: «Riéguese poco. En serio, poco»."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un saco de bellotas. Alguien ha escrito encima: «No son muestras»."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 10,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que sube a la planta de arriba."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 1,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera que baja."
+			]
+		}
+	]
+}

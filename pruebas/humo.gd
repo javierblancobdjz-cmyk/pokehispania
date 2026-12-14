@@ -123,13 +123,10 @@ func _fase1() -> void:
 	await andar("abajo", 6)
 	# Sin alimaña no se puede salir por el este
 	await andar("derecha", 12)
-	# La Fermina (19,22) llama al pasar y regala las zapatillas (14-12): se le atiende y se sigue.
-	for i in 200:
-		await cuadros(2)
-		await pasar_textos()
-		if arriba_pila() == null and not M.bloqueado:
-			break
-	comprobar(Partida.cuantos("zapatillas") == 1 and Partida.bandera("zapatillas_regaladas"), "al pasar por el cruce, la Fermina regala las zapatillas")
+	# La Fermina ya no está en este cruce: regala las zapatillas en la plaza de La Alimaña Inglesa, en Santa Marina
+	# (lo prueba velocidades.gd). Aquí nadie para al jugador.
+	await pasar_textos()
+	comprobar(arriba_pila() == null and not M.bloqueado and Partida.cuantos("zapatillas") == 0, "en el cruce de Badajoz nadie para al jugador (las zapatillas se regalan en Santa Marina)")
 	await andar("derecha", 35)
 	comprobar(M.jx == 37 and M.jy == 23 and M.mapa_id == "badajoz", "sin alimaña, un vecino corta el paso al este (%d,%d)" % [M.jx, M.jy])
 	await andar("izquierda", 29)

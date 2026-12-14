@@ -1,0 +1,57 @@
+// Mapa «alimana_inglesa_3». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Tercera planta: ropa. Aquí compró la Fermina las zapatillas que le quedan chicas.
+
+nombre: La Alimaña Inglesa · tercera planta
+rotulo: TERCERA PLANTA · ROPA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xHLLLLLLLLHx
+02 xssssssssssx
+03 xsssMMMMsssx
+04 xssssssssssx
+05 xsLssssssLsx
+06 xsLssssssLsx
+07 xssssssssssx
+08 xxxxxxxxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+10,1 -> alimana_inglesa_azotea 1,2 abajo
+1,1 -> alimana_inglesa_2 10,2 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,4
+tipo: npc
+sprite: personas/turista
+id: dependienta_ropa
+nombre: la dependienta de la ropa
+texto: Dependienta: ¿Zapatillas? Se llevó el último par una señora, la Fermina. Le dije que eran un número menos y me dijo que ya cederían. | Búscala en la plaza, que no han cedido.
+
+COSA 8,6
+tipo: npc
+sprite: personas/mozo
+id: probador_ropa
+nombre: el Josemi
+texto: El Josemi: Llevo una hora con este sombrero. No sé si me hace cara de pastor o de turista. | …De turista, ¿verdad? Me lo temía.
+
+COSA 3,1
+tipo: invisible
+texto: Sombreros de paja de todos los tamaños. El tuyo sigue siendo el mejor.
+
+COSA 9,6
+tipo: invisible
+texto: Un espejo. Te miras: sombrero de paja, camisa azul y cara de ir a alguna parte.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+10,1 H: La escalera que sube a la planta de arriba.
+1,1 H: La escalera que baja.

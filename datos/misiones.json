@@ -1003,6 +1003,66 @@
 			"x": 8,
 			"y": 11
 		},
+		"dependiente_redes": {
+			"nombre": "el dependiente de las redes",
+			"mapa": "alimana_inglesa",
+			"x": 5,
+			"y": 4
+		},
+		"senorita_informacion": {
+			"nombre": "la de información",
+			"mapa": "alimana_inglesa",
+			"x": 8,
+			"y": 7
+		},
+		"boticaria_inglesa": {
+			"nombre": "la boticaria",
+			"mapa": "alimana_inglesa_1",
+			"x": 5,
+			"y": 4
+		},
+		"clienta_botica": {
+			"nombre": "la tía Sagrario",
+			"mapa": "alimana_inglesa_1",
+			"x": 9,
+			"y": 7
+		},
+		"jardinera_inglesa": {
+			"nombre": "la jardinera",
+			"mapa": "alimana_inglesa_2",
+			"x": 5,
+			"y": 4
+		},
+		"cliente_semillas": {
+			"nombre": "el Benito",
+			"mapa": "alimana_inglesa_2",
+			"x": 2,
+			"y": 7
+		},
+		"dependienta_ropa": {
+			"nombre": "la dependienta de la ropa",
+			"mapa": "alimana_inglesa_3",
+			"x": 5,
+			"y": 4
+		},
+		"probador_ropa": {
+			"nombre": "el Josemi",
+			"mapa": "alimana_inglesa_3",
+			"x": 8,
+			"y": 6
+		},
+		"turista_azotea": {
+			"nombre": "una turista",
+			"mapa": "alimana_inglesa_azotea",
+			"x": 8,
+			"y": 5
+		},
+		"pajarero_azotea": {
+			"nombre": "el Nacho",
+			"mapa": "alimana_inglesa_azotea",
+			"x": 3,
+			"y": 6
+		},
 		"funcionario_registro": {
 			"nombre": "el funcionario",
 			"mapa": "ayuntamiento",
@@ -1051,8 +1111,8 @@
 			"x": 37,
 			"y": 22
 		},
-		"vecina_zapatillas": {
-			"nombre": "la Fermina",
+		"juani_san_juan": {
+			"nombre": "la Juani",
 			"mapa": "badajoz",
 			"x": 19,
 			"y": 22
@@ -1819,6 +1879,42 @@
 			"x": 13,
 			"y": 20
 		},
+		"vecina_zapatillas": {
+			"nombre": "la Fermina",
+			"mapa": "santa_marina",
+			"x": 22,
+			"y": 11
+		},
+		"senora_bolsas": {
+			"nombre": "la Paqui",
+			"mapa": "santa_marina",
+			"x": 24,
+			"y": 9
+		},
+		"abuelo_plaza_marina": {
+			"nombre": "el tío Gervasio",
+			"mapa": "santa_marina",
+			"x": 15,
+			"y": 9
+		},
+		"nino_torres": {
+			"nombre": "un niño",
+			"mapa": "santa_marina",
+			"x": 33,
+			"y": 18
+		},
+		"abuela_jardin_marina": {
+			"nombre": "la tía Manuela",
+			"mapa": "santa_marina",
+			"x": 31,
+			"y": 16
+		},
+		"mozo_portales": {
+			"nombre": "el Goyo",
+			"mapa": "santa_marina",
+			"x": 15,
+			"y": 22
+		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",
 			"mapa": "siberia",
@@ -1913,6 +2009,42 @@
 			"nombre": "la tía Paca",
 			"mapa": "tienda",
 			"x": 4,
+			"y": 3
+		},
+		"lolo_peces": {
+			"nombre": "el Nando",
+			"mapa": "torre1_piso1",
+			"x": 6,
+			"y": 3
+		},
+		"tia_angelita": {
+			"nombre": "la tía Angelita",
+			"mapa": "torre1_piso2",
+			"x": 5,
+			"y": 3
+		},
+		"portera_torre1": {
+			"nombre": "la Reme, la portera",
+			"mapa": "torre1_portal",
+			"x": 4,
+			"y": 5
+		},
+		"murguista_torre2": {
+			"nombre": "el Quini",
+			"mapa": "torre2_piso1",
+			"x": 6,
+			"y": 3
+		},
+		"senora_macetas": {
+			"nombre": "la Lourdes",
+			"mapa": "torre2_piso2",
+			"x": 5,
+			"y": 3
+		},
+		"nino_ascensor": {
+			"nombre": "un niño",
+			"mapa": "torre2_portal",
+			"x": 8,
 			"y": 3
 		},
 		"relojero": {
@@ -2060,7 +2192,7 @@
 			"y": 13
 		},
 		"mozo_chamizo": {
-			"nombre": "el Chiqui",
+			"nombre": "el Moi",
 			"mapa": "vivero",
 			"x": 47,
 			"y": 8
