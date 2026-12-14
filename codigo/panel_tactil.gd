@@ -405,8 +405,8 @@ func _draw() -> void:
 	# Los botones de menús y combate, en una franja de alto razonable centrada en el panel.
 	var alto_zona := minf(h - 60.0, ALTO_ZONA_MAX)
 	var zona := Rect2(44, 30 + (h - 60.0 - alto_zona) / 2.0, w - 88, alto_zona)
-	if t == null:
-		return
+	if t == null or t.get("panel_quieto") == true:
+		return  # nada abierto, o una pantalla que para el juego y no quiere botones aquí («Esto está mal»)
 	if t is Dialogo:
 		if t.auto:
 			return  # texto que pasa solo: no hay nada que tocar

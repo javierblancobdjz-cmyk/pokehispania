@@ -30,6 +30,14 @@ extends Control
 ##   pkh_panel_pasar_a_todos(p_nombre, p_pin)    -> ok + cambios[]
 ## Estados: ok, pin, bloqueada, nuevo, datos, no_creador, veredicto, falta_nota, no_existe, ya_pedido,
 ## faltan_vales, nada. El cliente añade tres suyos: sin_conexion, sin_cuenta y apagado (sin permiso).
+##
+## NOTAS DEL CREADOR (supabase/20261213231933_pkh_notas_creador.sql), pestaña «Tus notas» y herramientas de la beta:
+##   pkh_nota_enviar(p_nombre, p_pin, p_tipo, p_datos)  tipo: mal | frase | mapa      -> ok + id
+##       p_datos: {texto, mapa, x, y, sello_beta, foto (JPEG en base64, 400.000 letras como mucho), contexto{}, cambios[]}
+##   pkh_panel_notas(p_nombre, p_pin)                  -> ok + notas[] (las 40 últimas, sin foto)
+##   pkh_panel_nota_foto(p_nombre, p_pin, p_id)        -> ok + foto (o null)
+## Estados nuevos: tipo, falta_texto, cambios, foto_grande, demasiadas. El cliente añade sin_foto y foto_rota.
+## Quien manda notas: codigo/nota_mal.gd («Esto está mal»); «Cambiar frase» y el editor de mapas usarán enviar_nota().
 
 signal cerrado(valor)   ## la pantalla pide cerrarse (lo emite «Volver»)
 signal asentado         ## ha terminado lo que estaba haciendo (para las pruebas)
@@ -45,7 +53,18 @@ const FUNCIONES := {
 	"lista": "pkh_panel_lista",
 	"decidir": "pkh_panel_decidir",
 	"pasar": "pkh_panel_pasar_a_todos",
+	"nota_enviar": "pkh_nota_enviar",
+	"notas": "pkh_panel_notas",
+	"nota_foto": "pkh_panel_nota_foto",
 }
+
+## Notas del creador: lo mismo que exige el servidor.
+const TIPOS_NOTA := ["mal", "frase", "mapa"]
+const TEXTO_NOTA_MIN := 3       ## letras como poco en «mal» y «frase»
+const TEXTO_NOTA_MAX := 1000
+const FOTO_MAX := 400000        ## letras de la foto en base64
+const CAMBIOS_MAX := 400        ## casillas de un cambio de mapa
+const NOTA_LISTA_MAX := 300     ## letras del texto de una nota que se enseñan en su tarjeta
 
 const NOTA_MIN := 3     ## letras que tiene que tener la nota como poco (lo mismo que exige el servidor)
 const NOTA_MAX := 500   ## y como mucho
@@ -94,9 +113,28 @@ const TEXTOS := {
 	"aviso_ok": "Vale",
 	"error_titulo": "El panel no se ha podido abrir",
 	"reintentar": "Reintentar",
+	# pestañas y «Tus notas»
+	"pest_cambios": "Cambios",
+	"pest_notas": "Tus notas",
+	"pest_cuenta": "%s (%d)",
+	"cargando_notas": "Trayendo tus notas…",
+	"vacio_notas": "Todavía no has mandado ninguna nota. «Esto está mal» sale arriba a la derecha del mapa.",
+	"error_notas": "No se han podido traer tus notas",
+	"nota_mal": "Esto está mal",
+	"nota_frase": "Frase",
+	"nota_mapa": "Mapa",
+	"nota_otra": "Nota",
+	"nota_cambios": "%s, %d cambios",
+	"nota_casilla": "casilla %s,%s",
+	"nota_respuesta": "El Mac: ",
+	"nota_descartada": "El Mac la ha descartado sin decir por qué.",
+	"ver_foto": "Ver foto",
+	"ocultar_foto": "Ocultar foto",
 }
 
 const CHAPAS := {"por_mirar": "POR MIRAR", "vale": "VALE", "a_corregir": "A CORREGIR"}
+## Chapa de cada estado de una nota (lo pone el Mac).
+const CHAPAS_NOTA := {"enviada": "ENVIADA", "en_curso": "EL MAC ESTÁ EN ELLO", "en_beta": "EN TU BETA: MÍRALO", "descartada": "DESCARTADA"}
 
 ## Qué se le dice a la persona con cada estado que no es «ok».
 const MENSAJES := {
@@ -114,6 +152,14 @@ const MENSAJES := {
 	"ya_pedido": "Ya estaba pedido: el Mac lo pasa en su próxima vuelta. No hace falta pedirlo otra vez.",
 	"faltan_vales": "Todavía queda algún cambio por mirar o a corregir. La lista se ha puesto al día.",
 	"nada": "No hay ningún cambio con «Vale» que pasar a todos.",
+	# notas del creador
+	"tipo": "El servidor no conoce ese tipo de nota. No se ha mandado nada.",
+	"falta_texto": "Escribe qué pasa (al menos 3 letras). Sin texto no se manda.",
+	"cambios": "El cambio de mapa no trae casillas, o trae más de 400. No se ha mandado nada.",
+	"foto_grande": "La foto pesa demasiado para el servidor (más de 400.000 letras). No se ha mandado nada.",
+	"demasiadas": "Hoy ya se han mandado 200 notas: el servidor no admite más hasta mañana. No se ha mandado nada.",
+	"sin_foto": "Esa nota no tiene foto en el servidor.",
+	"foto_rota": "La foto ha llegado, pero no se puede leer como imagen.",
 }
 
 # -----------------------------------------------------------------------------------------------------
@@ -137,6 +183,11 @@ const TEMA := {
 	"chapa_por_mirar": Color("d9d9d2"), "chapa_vale": Color("8a9a45"), "chapa_a_corregir": Color("d98a62"),
 	"aviso": Color("b5603a"), "franja_nota": Color("f6e2d6"), "franja_corregido": Color("fbf3c9"),
 	"punteado": Color("d9d9d2"),
+	# notas del creador: chapa por estado (y la tinta de su letra), botón «Esto está mal» y la marca en la foto
+	"chapa_enviada": Color("f2e08a"), "chapa_en_curso": Color("4a6f8c"), "chapa_en_beta": Color("8a9a45"), "chapa_descartada": Color("8b8b86"),
+	"tinta_enviada": Color("2a2a2a"), "tinta_en_curso": Color("ffffff"), "tinta_en_beta": Color("ffffff"), "tinta_descartada": Color("ffffff"),
+	"boton_mal": Color("d98a62"), "marca_foto": Color("c8321e"),
+	"icono_mal": Color("d98a62"), "icono_frase": Color("4a6f8c"), "icono_mapa": Color("8a9a45"),
 	"halo": Color(0.784, 0.314, 0.157, 0.35),                      # alrededor de lo elegido
 	"velo": Color(0.082, 0.098, 0.090, 0.45),                      # sobre la pantalla, bajo un cuadro
 	# medidas
@@ -286,6 +337,92 @@ static func pasar_a_todos() -> String:
 	var r: Dictionary = await llamar("pasar")
 	return str(r.get("estado", "sin_conexion"))
 
+## ---- Notas del creador («Esto está mal», y luego «Cambiar frase» y el editor de mapas) ----------------
+
+## Manda una nota al Mac. tipo: «mal», «frase» o «mapa». datos: {texto, mapa, x, y, sello_beta, foto, contexto, cambios}
+## (foto: JPEG en base64 o nada; contexto: un diccionario con lo que ayude a encontrar el fallo).
+## Devuelve {"estado", "id"}. Lo que el servidor rechazaría seguro no se manda: contesta el mismo estado sin llamar.
+static func enviar_nota(tipo: String, datos: Dictionary) -> Dictionary:
+	if not permiso():
+		return {"estado": "apagado"}
+	if not (tipo in TIPOS_NOTA):
+		return {"estado": "tipo"}
+	var d := datos.duplicate(true)
+	d["texto"] = limpiar_texto_nota(str(d.get("texto", "")))
+	if tipo in ["mal", "frase"] and str(d["texto"]).length() < TEXTO_NOTA_MIN:
+		return {"estado": "falta_texto"}
+	if tipo == "mapa":
+		var cs = d.get("cambios")
+		if typeof(cs) != TYPE_ARRAY or (cs as Array).is_empty() or (cs as Array).size() > CAMBIOS_MAX:
+			return {"estado": "cambios"}
+	else:
+		d.erase("cambios")
+	if d.get("foto") == null or str(d.get("foto")) == "":
+		d.erase("foto")
+	elif str(d["foto"]).length() > FOTO_MAX:
+		return {"estado": "foto_grande"}
+	if typeof(d.get("contexto")) != TYPE_DICTIONARY:
+		d["contexto"] = {}
+	var r: Dictionary = await llamar("nota_enviar", {"p_tipo": tipo, "p_datos": d})
+	var res := {"estado": str(r.get("estado", "sin_conexion"))}
+	if res["estado"] == "ok" and typeof(r.get("id")) in [TYPE_INT, TYPE_FLOAT]:
+		res["id"] = int(r["id"])
+	return res
+
+## Tus notas: {"estado", "notas": [...]} (las 40 últimas, la más nueva primero, sin foto). Cada nota sale limpia:
+## {"id", "tipo", "mapa", "x", "y", "contexto", "texto", "n_cambios", "tiene_foto", "decidido_en", "estado", "respuesta", "atendida_en"}.
+static func notas() -> Dictionary:
+	var r: Dictionary = await llamar("notas")
+	var res := {"estado": str(r.get("estado", "sin_conexion")), "notas": []}
+	if res["estado"] != "ok":
+		return res
+	var ns = r.get("notas", [])
+	if typeof(ns) != TYPE_ARRAY:
+		return res
+	for n in ns:
+		if typeof(n) != TYPE_DICTIONARY or not (typeof(n.get("id")) in [TYPE_INT, TYPE_FLOAT]):
+			continue
+		var estado := str(n.get("estado", "enviada"))
+		res["notas"].append({
+			"id": int(n["id"]),
+			"tipo": str(n.get("tipo", "")),
+			"mapa": str(n.get("mapa", "")) if n.get("mapa") != null else "",
+			"x": int(n["x"]) if typeof(n.get("x")) in [TYPE_INT, TYPE_FLOAT] else null,
+			"y": int(n["y"]) if typeof(n.get("y")) in [TYPE_INT, TYPE_FLOAT] else null,
+			"contexto": n["contexto"] if typeof(n.get("contexto")) == TYPE_DICTIONARY else {},
+			"texto": _linea(n.get("texto", "")).substr(0, TEXTO_NOTA_MAX),
+			"n_cambios": int(n["n_cambios"]) if typeof(n.get("n_cambios")) in [TYPE_INT, TYPE_FLOAT] else 0,
+			"tiene_foto": typeof(n.get("tiene_foto")) == TYPE_BOOL and n["tiene_foto"] == true,
+			"decidido_en": str(n.get("decidido_en", "")) if n.get("decidido_en") != null else "",
+			"estado": estado if CHAPAS_NOTA.has(estado) else "enviada",
+			"respuesta": _linea(n.get("respuesta", "")).substr(0, TEXTO_NOTA_MAX),
+			"atendida_en": str(n.get("atendida_en", "")) if n.get("atendida_en") != null else "",
+		})
+	return res
+
+## La foto de una nota: {"estado", "foto": base64}. Una nota sin foto contesta «sin_foto».
+static func nota_foto(id: int) -> Dictionary:
+	var r: Dictionary = await llamar("nota_foto", {"p_id": id})
+	var estado := str(r.get("estado", "sin_conexion"))
+	if estado != "ok":
+		return {"estado": estado}
+	if typeof(r.get("foto")) != TYPE_STRING or str(r["foto"]) == "":
+		return {"estado": "sin_foto"}
+	return {"estado": "ok", "foto": str(r["foto"])}
+
+## La foto en base64 (JPEG o PNG) como imagen, o null si no se puede leer.
+static func imagen_de_foto(b64: String) -> Image:
+	var bytes := Marshalls.base64_to_raw(b64)
+	if bytes.size() < 4:
+		return null
+	var img := Image.new()
+	var err := img.load_jpg_from_buffer(bytes) if bytes[0] == 0xFF and bytes[1] == 0xD8 else img.load_png_from_buffer(bytes)
+	return img if err == OK and not img.is_empty() else null
+
+## El texto de una nota tal como se manda: en una línea, sin espacios en las puntas, 1000 letras como mucho.
+static func limpiar_texto_nota(s: String) -> String:
+	return _linea(s).substr(0, TEXTO_NOTA_MAX).strip_edges()
+
 ## La nota tal como se manda: en una línea, sin espacios en las puntas y con 500 letras como mucho.
 static func limpiar_nota(s: String) -> String:
 	return _linea(s).substr(0, NOTA_MAX).strip_edges()
@@ -351,8 +488,13 @@ var error_estado := ""
 var zona_forzada := Rect2()    ## para las pruebas: reparte como si la pantalla midiera esto
 var pie_fuera_forzado := false ## y, con ella, como si el botón grande fuera en la franja de debajo
 var texto_version := ""
+var pestana := "cambios"       ## cambios | notas
+var notas_lista: Array = []    ## «Tus notas», tal como las da notas()
+var notas_estado := ""         ## "" sin pedir todavía | cargando | ok
+var fotos := {}                ## id de nota -> ImageTexture de su foto (se pide al tocar «Ver foto», una a una)
+var fotos_abiertas := {}       ## id de nota -> true si su foto se está enseñando
 
-var _lienzo: Control           ## donde se pintan las tarjetas (recorta lo que se sale de la lista)
+var _lienzo: Control          ## donde se pintan las tarjetas (recorta lo que se sale de la lista)
 var _velo: Control             ## cuadros que van por encima de todo
 var _pie: Control              ## el botón grande cuando va en la franja de debajo del juego (móvil en vertical)
 var _editor: TextEdit          ## campo de la nota (ordenador)
@@ -393,7 +535,7 @@ func _exit_tree() -> void:
 func _process(_d: float) -> void:
 	if _pie != null and is_instance_valid(_pie):
 		var fuera := _pie_fuera()
-		_pie.visible = fuera and _soy_la_de_arriba()
+		_pie.visible = fuera and _soy_la_de_arriba() and pestana == "cambios"
 		if fuera and (_pie.position != P.panel.position or _pie.size != P.panel.size):
 			_pie.position = P.panel.position
 			_pie.size = P.panel.size
@@ -459,7 +601,16 @@ func _accion(id: String) -> void:
 	var i := int(p[1]) if p.size() > 1 else -1
 	match p[0]:
 		"volver":
-			cerrado.emit(0)
+			if fase == "error" and pestana == "notas":
+				_poner_pestana("cambios")  # «Volver» de un error de «Tus notas»: a la pestaña de cambios, que sí se vio
+				fase = "lista"
+			else:
+				cerrado.emit(0)
+		"pestana":
+			if p.size() > 1:
+				await _ir_a_pestana(p[1])
+		"foto":
+			await _ver_foto(i)
 		"vale":
 			sel = i
 			sel_boton = 0
@@ -481,8 +632,78 @@ func _accion(id: String) -> void:
 		"si":
 			await _pasar()
 		"reintentar":
-			await cargar()
+			if pestana == "notas":
+				await cargar_notas()
+			else:
+				await cargar()
 	_repintar()
+
+# ---------------------------------------------------------------- «Tus notas»
+
+func _poner_pestana(cual: String) -> void:
+	if cual == pestana:
+		return
+	pestana = cual
+	sel = 0
+	sel_boton = 0
+	desplazo = 0.0
+
+## Pasa a esa pestaña; la primera vez que se abre «Tus notas», las pide al servidor.
+func _ir_a_pestana(cual: String) -> void:
+	if not (cual in ["cambios", "notas"]) or fase != "lista":
+		return
+	_poner_pestana(cual)
+	if cual == "notas" and notas_estado != "ok":
+		await cargar_notas()
+
+## Pide «Tus notas» al servidor (sin fotos) y las enseña, o enseña por qué no se puede.
+func cargar_notas() -> void:
+	pestana = "notas"
+	notas_estado = "cargando"
+	fase = "lista"
+	ocupado = true
+	_repintar()
+	var r: Dictionary = await notas()
+	ocupado = false
+	if str(r["estado"]) != "ok":
+		notas_estado = ""
+		fase = "error"
+		error_estado = str(r["estado"])
+		sel_modal = 0
+	else:
+		notas_lista = r["notas"]
+		notas_estado = "ok"
+		sel = clampi(sel, 0, maxi(0, notas_lista.size() - 1))
+		_acotar()
+	_repintar()
+	asentado.emit()
+
+## «Ver foto» de la nota i: la pide al servidor la primera vez (solo esa) y la enseña en su tarjeta; otra vez, la oculta.
+func _ver_foto(i: int) -> void:
+	if pestana != "notas" or i < 0 or i >= notas_lista.size() or not bool(notas_lista[i]["tiene_foto"]):
+		return
+	sel = i
+	var id: int = notas_lista[i]["id"]
+	if fotos_abiertas.has(id):
+		fotos_abiertas.erase(id)
+	elif fotos.has(id):
+		fotos_abiertas[id] = true
+	else:
+		ocupado = true
+		_repintar()
+		var r: Dictionary = await nota_foto(id)
+		ocupado = false
+		var img: Image = imagen_de_foto(str(r["foto"])) if str(r["estado"]) == "ok" else null
+		if str(r["estado"]) != "ok":
+			_avisar(TEXTOS["aviso_titulo"], mensaje(str(r["estado"])))
+		elif img == null:
+			_avisar(TEXTOS["aviso_titulo"], mensaje("foto_rota"))
+		else:
+			fotos[id] = ImageTexture.create_from_image(img)
+			fotos_abiertas[id] = true
+	_acotar()
+	_repintar()
+	asentado.emit()
 
 func _decidir(i: int, veredicto: String, texto: String) -> void:
 	if i < 0 or i >= cambios.size():
@@ -635,8 +856,16 @@ func entrada(a: String) -> void:
 	if ocupado:
 		return
 	match fase:
+		"lista" when pestana == "notas":
+			match a:
+				"arriba": _mover(-1)
+				"abajo": _mover(1)
+				"aceptar": _accion("foto:%d" % sel)
+				"izquierda", "menu": _accion("pestana:cambios")
+				"cancelar": _accion("volver")
 		"lista":
 			match a:
+				"menu": _accion("pestana:notas")
 				"arriba": _mover(-1)
 				"abajo": _mover(1)
 				"izquierda": sel_boton = 0
@@ -646,7 +875,7 @@ func entrada(a: String) -> void:
 						_accion(("vale:%d" if sel_boton == 0 else "corregir:%d") % sel)
 					else:
 						_accion("pasar")
-				"cancelar", "menu": _accion("volver")
+				"cancelar": _accion("volver")
 		"nota":
 			match a:
 				"izquierda": sel_modal = 0
@@ -684,7 +913,7 @@ func _mover(d: int) -> void:
 		if d < 0 and r.position.y - desplazo < -1.0:
 			desplazo -= minf(alto * 0.5, desplazo - r.position.y)
 			return
-	var nuevo := clampi(sel + d, 0, n)
+	var nuevo := clampi(sel + d, 0, n if pestana == "cambios" else maxi(0, n - 1))  # en «Tus notas» no hay botón grande
 	if nuevo == sel:
 		return
 	sel = nuevo
@@ -755,16 +984,27 @@ func zonas() -> Array:
 	match fase:
 		"lista":
 			res.append({"id": "volver", "r": pl["volver"]})
+			res.append({"id": "pestana:cambios", "r": pl["pest_cambios"]})
+			res.append({"id": "pestana:notas", "r": pl["pest_notas"]})
 			var vista: Rect2 = pl["vista"]
 			var tar: Array = pl["tarjetas"]
 			for i in tar.size():
-				for b in ["vale", "corregir"]:
-					var r: Rect2 = tar[i][b]
+				var botones: Array = []
+				if pestana == "notas":
+					for b in tar[i]["botones"]:
+						botones.append([str(b["id"]), b["r"]])
+				else:
+					for b in ["vale", "corregir"]:
+						botones.append(["%s:%d" % [b, i], tar[i][b]])
+				for b in botones:
+					var r: Rect2 = b[1]
 					var en_pantalla := Rect2(vista.position + r.position - Vector2(0, desplazo), r.size)
 					var visible_ := en_pantalla.intersection(vista)
 					if visible_.size.y >= r.size.y * 0.5:
-						res.append({"id": "%s:%d" % [b, i], "r": visible_})
-			if _pie_fuera():
+						res.append({"id": b[0], "r": visible_})
+			if pestana == "notas":
+				pass  # «Tus notas» no lleva botón grande
+			elif _pie_fuera():
 				res.append({"id": "pasar", "r": Rect2(), "fuera": true})
 			else:
 				res.append({"id": "pasar", "r": pl["pie"]})
@@ -827,12 +1067,19 @@ func plan() -> Dictionary:
 	var tam_v := _l("boton", k)
 	var w_volver := UI.ancho_texto(TEXTOS["volver"], _l("texto", k)) + 28 * k
 	var alto_v := _alto(texto_version, ancho - 12 - 36 * k, tam_v)
-	var titulo := Rect2(mg, z.position.y + mg, ancho, 12 + roundf(22 * k) + tam_t * 1.3 + alto_v)
+	# Debajo del título y los sellos, las dos pestañas en pastilla: «Cambios» y «Tus notas».
+	var y_pest := 6 + roundf(8 * k) + tam_t * 1.3 + alto_v + roundf(8 * k)
+	var alto_pest := roundf(40 * k)
+	var titulo := Rect2(mg, z.position.y + mg, ancho, y_pest + alto_pest + 6 + roundf(14 * k))
 	p["titulo"] = titulo
 	p["volver"] = Rect2(titulo.end.x - 6 - roundf(10 * k) - w_volver, titulo.position.y + 6 + roundf(8 * k), w_volver, roundf(40 * k))
+	var x_pest := titulo.position.x + 6 + roundf(18 * k)
+	var w_pest := floorf((titulo.size.x - 2 * (6 + roundf(18 * k))) / 2.0)
+	p["pest_cambios"] = Rect2(x_pest, titulo.position.y + y_pest, w_pest, alto_pest)
+	p["pest_notas"] = Rect2(x_pest + w_pest, titulo.position.y + y_pest, w_pest, alto_pest)
 	var fondo := z.end.y - mg
 	p["pie"] = Rect2()
-	if not _pie_fuera():
+	if not _pie_fuera() and pestana == "cambios":
 		var alto_pie := roundf((200 if alta else 108) * k)
 		p["pie"] = Rect2(0, z.end.y - alto_pie, 960, alto_pie)
 		fondo = z.end.y - alto_pie - roundf(8 * k)
@@ -843,7 +1090,15 @@ func plan() -> Dictionary:
 	p["vista"] = vista
 	var tar: Array = []
 	var y := roundf(10 * k)
-	for c in cambios:
+	if pestana == "notas":
+		for i in notas_lista.size():
+			var m := _medir_nota(notas_lista[i], i, vista.size.x, k)
+			m["r"] = Rect2(0, y, vista.size.x, float(m["alto"]))
+			for b in m["botones"]:
+				b["r"] = Rect2((b["r"] as Rect2).position + Vector2(0, y), (b["r"] as Rect2).size)
+			tar.append(m)
+			y += float(m["alto"]) + roundf(12 * k)
+	for c in (cambios if pestana == "cambios" else []):
 		var m := _medir(c, vista.size.x, k)
 		m["r"] = Rect2(0, y, vista.size.x, float(m["alto"]))
 		for b in ["vale", "corregir"]:
@@ -911,6 +1166,145 @@ func _medir(c: Dictionary, ancho: float, k: float) -> Dictionary:
 	var m := {"piezas": piezas, "vale": Rect2(x, y, ancho_b, alto_b), "corregir": Rect2(x + ancho_b + hueco, y, ancho_b, alto_b)}
 	m["alto"] = y + alto_b + roundf(12 * k) + b
 	return m
+
+## Nombre de un mapa para la persona («badajoz» -> «Badajoz»).
+static func nombre_mapa(id: String) -> String:
+	if id == "":
+		return ""
+	var m: Dictionary = Datos.mapa(id)
+	return str(m.get("nombre", id)) if not m.is_empty() else id
+
+## La primera línea de la tarjeta de una nota: «Esto está mal · Badajoz», «Frase · Señora de la plaza», «Mapa · Badajoz, 4 cambios».
+static func titulo_nota(n: Dictionary) -> String:
+	var sitio := nombre_mapa(str(n.get("mapa", "")))
+	var ctx: Dictionary = n.get("contexto", {}) if typeof(n.get("contexto")) == TYPE_DICTIONARY else {}
+	match str(n.get("tipo", "")):
+		"mal":
+			return TEXTOS["nota_mal"] + (" · " + sitio if sitio != "" else "")
+		"frase":
+			var quien := str(ctx.get("quien", ctx.get("persona", "")))
+			return TEXTOS["nota_frase"] + (" · " + (quien if quien != "" else sitio) if quien != "" or sitio != "" else "")
+		"mapa":
+			return TEXTOS["nota_mapa"] + " · " + TEXTOS["nota_cambios"] % [sitio if sitio != "" else "?", int(n.get("n_cambios", 0))]
+	return TEXTOS["nota_otra"] + (" · " + sitio if sitio != "" else "")
+
+## Una tarjeta de «Tus notas»: piezas, botones ([{"id", "r", "rotulo"}]) y alto. i: su sitio en la lista.
+func _medir_nota(n: Dictionary, i: int, ancho: float, k: float) -> Dictionary:
+	var b := _m("borde", k)
+	var px := roundf(12 * k)
+	var x := b + px
+	var w := ancho - 2 * x
+	var piezas: Array = []
+	var y := b + roundf(10 * k)
+	var t_nom := _l("nombre", k)
+	var lado_icono := roundf(t_nom * 1.1)
+	var titulo := titulo_nota(n)
+	var alto_nom := maxf(_alto(titulo, w - lado_icono - roundf(8 * k), t_nom), lado_icono)
+	piezas.append({"que": "icono", "r": Rect2(x, y + roundf(2 * k), lado_icono, lado_icono), "texto": "", "tipo": str(n["tipo"])})
+	piezas.append({"que": "nombre", "r": Rect2(x + lado_icono + roundf(8 * k), y, w - lado_icono - roundf(8 * k), alto_nom), "texto": titulo, "tam": t_nom})
+	y += alto_nom + roundf(2 * k)
+	var t_m := _l("menudo", k)
+	var linea := fecha(str(n["decidido_en"]))
+	if n["x"] != null and n["y"] != null:
+		linea += (" · " if linea != "" else "") + TEXTOS["nota_casilla"] % [n["x"], n["y"]]
+	if linea != "":
+		piezas.append({"que": "texto", "r": Rect2(x, y, w, t_m * 1.3), "texto": linea, "tam": t_m, "color": TEMA["gris"]})
+		y += roundf(t_m * 1.3 + 4 * k)
+	var texto := str(n["texto"])
+	if texto.length() > NOTA_LISTA_MAX:
+		texto = texto.substr(0, NOTA_LISTA_MAX).strip_edges() + "…"
+	if texto != "":
+		var t_t := _l("texto", k)
+		var h := _alto(texto, w, t_t)
+		piezas.append({"que": "texto", "r": Rect2(x, y, w, h), "texto": texto, "tam": t_t, "color": TEMA["tinta"]})
+		y += h
+	# La foto, si se ha pedido: entera, como mucho de 320 de alto (en puntos de la maqueta), con el punto marcado.
+	var id: int = n["id"]
+	if fotos_abiertas.has(id) and fotos.has(id):
+		var tex: Texture2D = fotos[id]
+		var tam: Vector2 = tex.get_size()
+		var alto_f := minf(roundf(320 * k), w * tam.y / tam.x)
+		var ancho_f := alto_f * tam.x / tam.y
+		y += roundf(8 * k)
+		piezas.append({"que": "imagen", "r": Rect2(x + (w - ancho_f) / 2.0, y, ancho_f, alto_f), "texto": "", "id": id})
+		y += alto_f
+	# Chapa del estado y, a la derecha, «Ver foto».
+	y += roundf(10 * k)
+	var estado := str(n["estado"])
+	var t_chapa := _l("menudo", k)
+	var chapa_w := UI.ancho_texto(str(CHAPAS_NOTA[estado]), t_chapa) + 2 * roundf(12 * k)
+	var chapa_h := roundf(t_chapa * 1.3 + 6 * k)
+	var alto_b := roundf(46 * k)
+	var botones: Array = []
+	var alto_fila := chapa_h
+	if bool(n["tiene_foto"]):
+		var rot: String = TEXTOS["ocultar_foto"] if fotos_abiertas.has(id) else TEXTOS["ver_foto"]
+		var w_b := minf(w * 0.45, UI.ancho_texto(rot, _l("boton", k)) + roundf(48 * k))
+		botones.append({"id": "foto:%d" % i, "r": Rect2(x + w - w_b, y, w_b, alto_b), "rotulo": rot})
+		alto_fila = alto_b
+	piezas.append({"que": "chapa", "r": Rect2(x, y + (alto_fila - chapa_h) / 2.0 - (roundf(2 * k) if not botones.is_empty() else 0.0), chapa_w, chapa_h), "texto": str(CHAPAS_NOTA[estado]), "tam": t_chapa,
+		"color": TEMA["chapa_" + estado], "tinta": TEMA["tinta_" + estado]})
+	y += alto_fila
+	# Lo que contesta el Mac.
+	var resp := str(n["respuesta"])
+	if resp == "" and estado == "descartada":
+		resp = TEXTOS["nota_descartada"]
+	elif resp != "":
+		resp = TEXTOS["nota_respuesta"] + resp
+	if resp != "":
+		var t_r := _l("nota", k)
+		var h_r := _alto(resp, w - 16 * k, t_r) + roundf(10 * k)
+		y += roundf(10 * k)
+		piezas.append({"que": "franja", "r": Rect2(x, y, w, h_r), "texto": resp, "tam": t_r, "fondo": TEMA["franja_nota"] if estado == "descartada" else TEMA["franja_corregido"]})
+		y += h_r
+	return {"piezas": piezas, "botones": botones, "alto": y + roundf(12 * k) + b}
+
+## Icono pintado a mano de cada tipo de nota (la letra del navegador no trae ⚑ ni ✎): banderita, bocadillo o cuadrícula.
+static func _icono_nota(ci: CanvasItem, r: Rect2, tipo: String, k: float) -> void:
+	var t: Color = TEMA["tinta"]
+	var g := maxf(2.0, roundf(2 * k))
+	match tipo:
+		"mal":
+			ci.draw_rect(Rect2(r.position.x + r.size.x * 0.18, r.position.y + r.size.y * 0.08, g, r.size.y * 0.86), t)
+			var a := r.position + Vector2(r.size.x * 0.18 + g, r.size.y * 0.1)
+			var tri := PackedVector2Array([a, a + Vector2(r.size.x * 0.68, r.size.y * 0.2), a + Vector2(0, r.size.y * 0.42)])
+			ci.draw_colored_polygon(tri, TEMA["icono_mal"])
+			ci.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), t, g * 0.75, true)
+		"frase":
+			var caja := Rect2(r.position + Vector2(0, r.size.y * 0.1), Vector2(r.size.x, r.size.y * 0.62))
+			ci.draw_colored_polygon(PackedVector2Array([caja.position + Vector2(r.size.x * 0.2, caja.size.y - 1), caja.position + Vector2(r.size.x * 0.45, caja.size.y - 1), caja.position + Vector2(r.size.x * 0.18, caja.size.y + r.size.y * 0.25)]), t)
+			_redonda(ci, caja, TEMA["icono_frase"], r.size.x * 0.2, g, t)
+		_:
+			var l := (r.size.x - g) / 2.0
+			for cx in 2:
+				for cy in 2:
+					_redonda(ci, Rect2(r.position + Vector2(cx * (l + g), cy * (l + g)), Vector2(l, l)), TEMA["icono_mapa"] if (cx + cy) % 2 == 0 else TEMA["carta"], 2.0, maxf(1.0, g * 0.75), t)
+
+## Las dos pestañas en pastilla; la que está puesta, en tinta con la letra clara.
+func _pintar_pestanas(pl: Dictionary, k: float) -> void:
+	var rc: Rect2 = pl["pest_cambios"]
+	var rn: Rect2 = pl["pest_notas"]
+	var todo := Rect2(rc.position, Vector2(rn.end.x - rc.position.x, rc.size.y))
+	var radio := todo.size.y / 2.0
+	_caja(self, todo, TEMA["carta"], PILDORA, k)
+	var puesta: Rect2 = rc if pestana == "cambios" else rn
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = TEMA["tinta"]
+	sb.anti_aliasing = true
+	if pestana == "cambios":
+		sb.corner_radius_top_left = int(radio)
+		sb.corner_radius_bottom_left = int(radio)
+	else:
+		sb.corner_radius_top_right = int(radio)
+		sb.corner_radius_bottom_right = int(radio)
+	draw_style_box(sb, puesta)
+	var tam := _l("boton", k)
+	var rot_c: String = TEXTOS["pest_cuenta"] % [TEXTOS["pest_cambios"], cambios.size()] if fase != "cargando" or not cambios.is_empty() else TEXTOS["pest_cambios"]
+	var rot_n: String = TEXTOS["pest_cuenta"] % [TEXTOS["pest_notas"], notas_lista.size()] if notas_estado == "ok" else TEXTOS["pest_notas"]
+	for par in [[rc, rot_c, pestana == "cambios"], [rn, rot_n, pestana == "notas"]]:
+		var r: Rect2 = par[0]
+		var y := r.position.y + (r.size.y - UI.fuente().get_height(tam)) / 2.0
+		_parrafo(self, Vector2(r.position.x, y), str(par[1]), r.size.x, tam, TEMA["blanco"] if par[2] else TEMA["tinta"], true, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## Cuadro de la nota: {"caja", "titulo", "campo", "mandar", "cancelar", ...}.
 func _cuadro_nota(pl: Dictionary) -> Dictionary:
@@ -1023,8 +1417,11 @@ func _cuadro_aviso(pl: Dictionary) -> Dictionary:
 	c["boton"] = Rect2(float(c["xi"]) + (float(c["wi"]) - ancho_b) / 2.0, float(c["y_botones"]), ancho_b, float(c["alto_b"]))
 	return c
 
+func _titulo_error() -> String:
+	return TEXTOS["error_notas"] if pestana == "notas" else TEXTOS["error_titulo"]
+
 func _cuadro_error(pl: Dictionary) -> Dictionary:
-	var c := _cuadro_simple(pl, TEXTOS["error_titulo"], mensaje(error_estado))
+	var c := _cuadro_simple(pl, _titulo_error(), mensaje(error_estado))
 	var hueco := roundf(10 * float(pl["k"]))
 	var ancho_b := (float(c["wi"]) - hueco) / 2.0
 	c["reintentar"] = Rect2(float(c["xi"]), float(c["y_botones"]), ancho_b, float(c["alto_b"]))
@@ -1171,6 +1568,7 @@ func _draw() -> void:
 	_parrafo(self, Vector2(xi, t.position.y + 6 + roundf(8 * k)), TEXTOS["titulo"], -1, _l("titulo", k), TEMA["tinta"], true)
 	_parrafo(self, Vector2(xi, t.position.y + 6 + roundf(8 * k) + _l("titulo", k) * 1.3), TEXTOS["enviando"] if ocupado and fase != "cargando" else texto_version, t.size.x - 12 - 36 * k, _l("boton", k), TEMA["gris"])
 	_boton(self, pl["volver"], TEMA["boton_neutro"], TEXTOS["volver"], k, false, false, TEMA["tinta"])
+	_pintar_pestanas(pl, k)
 	# Caja de la lista (las tarjetas las pinta _lienzo, que recorta).
 	var l: Rect2 = pl["lista"]
 	_caja(self, l, TEMA["papel"], _m("radio_caja", k), k, _m("sombra_caja", k))
@@ -1179,7 +1577,14 @@ func _draw() -> void:
 	_lienzo.size = vista.size
 	_velo.position = Vector2.ZERO
 	_velo.size = size
-	if fase == "cargando":
+	if pestana == "notas":
+		var aviso_n := ""
+		if notas_estado == "cargando":
+			aviso_n = TEXTOS["cargando_notas"]
+		elif notas_estado == "ok" and notas_lista.is_empty():
+			aviso_n = TEXTOS["vacio_notas"]
+		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), aviso_n, vista.size.x, _l("cuerpo", k), TEMA["gris"])
+	elif fase == "cargando":
 		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), TEXTOS["cargando"], vista.size.x, _l("cuerpo", k), TEMA["gris"])
 	elif fase != "error" and cambios.is_empty():
 		_parrafo(self, Vector2(vista.position.x, vista.position.y + roundf(16 * k)), TEXTOS["vacio"], vista.size.x, _l("cuerpo", k), TEMA["gris"])
@@ -1196,7 +1601,7 @@ func _draw() -> void:
 	_colocar_editor()
 
 func _pintar_tarjetas() -> void:
-	if fase == "cargando" or fase == "error":
+	if fase == "cargando" or (fase == "error" and pestana == "cambios") or (pestana == "notas" and notas_estado != "ok"):
 		return
 	var pl := plan()
 	var k: float = pl["k"]
@@ -1224,9 +1629,31 @@ func _pintar_tarjetas() -> void:
 				"franja":
 					_caja(_lienzo, Rect2(pos, pr.size), pz["fondo"], _m("radio_franja", k), k, 0.0, false)
 					_parrafo(_lienzo, pos + Vector2(roundf(8 * k), roundf(5 * k)), str(pz["texto"]), pr.size.x - 16 * k, int(pz["tam"]), TEMA["tinta"])
+				"icono":
+					_icono_nota(_lienzo, Rect2(pos, pr.size), str(pz["tipo"]), k)
+				"imagen":
+					_pintar_foto(_lienzo, Rect2(pos, pr.size), pz["id"], k)
 		var foco := fase == "lista" and sel == i
+		if pestana == "notas":
+			for b in m["botones"]:
+				_boton(_lienzo, Rect2((b["r"] as Rect2).position + o, (b["r"] as Rect2).size), TEMA["boton_neutro"], str(b["rotulo"]), k, foco, false, TEMA["tinta"])
+			continue
 		_boton(_lienzo, Rect2((m["vale"] as Rect2).position + o, (m["vale"] as Rect2).size), TEMA["boton_vale"], TEXTOS["vale"], k, foco and sel_boton == 0, true)
 		_boton(_lienzo, Rect2((m["corregir"] as Rect2).position + o, (m["corregir"] as Rect2).size), TEMA["boton_corregir"], TEXTOS["corregir"], k, foco and sel_boton == 1)
+
+## La foto de una nota, con su borde y, si se marcó un punto al mandarla, un círculo ahí.
+func _pintar_foto(ci: CanvasItem, r: Rect2, id: int, k: float) -> void:
+	var tex: Texture2D = fotos.get(id)
+	if tex == null:
+		return
+	ci.draw_texture_rect(tex, r, false)
+	_redonda(ci, r.grow(_m("borde", k) / 2.0), Color(0, 0, 0, 0), roundf(6 * k), _m("borde", k), TEMA["tinta"])
+	for n in notas_lista:
+		if int(n["id"]) == id:
+			var pt = (n["contexto"] as Dictionary).get("punto")
+			if typeof(pt) == TYPE_DICTIONARY and typeof(pt.get("x")) in [TYPE_INT, TYPE_FLOAT] and typeof(pt.get("y")) in [TYPE_INT, TYPE_FLOAT]:
+				var c := r.position + Vector2(float(pt["x"]) / tex.get_width(), float(pt["y"]) / tex.get_height()) * r.size
+				ci.draw_arc(c, roundf(14 * k), 0, TAU, 40, TEMA["marca_foto"], maxf(2.0, roundf(3 * k)), true)
 
 func _pintar_cuadros() -> void:
 	if not (fase in ["nota", "confirmar", "aviso", "error"]):
@@ -1292,7 +1719,7 @@ func _pintar_cuadros() -> void:
 		"error":
 			var c4 := _cuadro_error(pl)
 			_caja(_velo, c4["caja"], TEMA["papel"], radio, k, sombra)
-			_parrafo(_velo, Vector2(c4["xi"], c4["y_titulo"]), TEXTOS["error_titulo"], c4["wi"], _l("cuadro", k), TEMA["tinta"], true)
+			_parrafo(_velo, Vector2(c4["xi"], c4["y_titulo"]), _titulo_error(), c4["wi"], _l("cuadro", k), TEMA["tinta"], true)
 			_parrafo(_velo, Vector2(c4["xi"], c4["y_texto"]), mensaje(error_estado), c4["wi"], _l("cuerpo", k), TEMA["tinta"])
 			_boton(_velo, c4["reintentar"], TEMA["boton_vale"], TEXTOS["reintentar"], k, sel_modal == 0)
 			_boton(_velo, c4["volver"], TEMA["boton_neutro"], TEXTOS["volver"], k, sel_modal == 1, false, TEMA["gris"])

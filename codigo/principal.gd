@@ -14,6 +14,7 @@ const EntradaTexto = preload("res://codigo/entrada_texto.gd")
 const Espera = preload("res://codigo/espera.gd")
 const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
+const NotaMal = preload("res://codigo/nota_mal.gd")  ## «Esto está mal» del creador (botón sobre el mapa y tecla F8)
 
 const TECLAS := {
 	"arriba": [KEY_UP, KEY_W],
@@ -87,6 +88,7 @@ func _ready() -> void:
 		_crear_boton_completa()
 	get_viewport().size_changed.connect(_recolocar)
 	_recolocar()
+	NotaMal.instalar(self)  # solo se ve y responde con la marca de creador (ver codigo/nota_mal.gd)
 	abrir_titulo()
 	if Partida.args.has("prueba"):
 		var guion = load(Partida.args["prueba"])
@@ -193,7 +195,7 @@ func _process(_d: float) -> void:
 	var completa := false
 	var ultima = null
 	for n in pila:
-		if not (n is Dialogo or n is EntradaTexto or n is Espera):
+		if not (n is Dialogo or n is EntradaTexto or n is Espera or n.get("sobre_el_mapa") == true):
 			completa = true
 			ultima = n
 	var hueco: float = marco.size.y - solape - JUEGO.y

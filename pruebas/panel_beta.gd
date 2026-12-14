@@ -2,7 +2,9 @@ extends Node
 ## Prueba del panel de la beta (Menú > Creador > «Panel de la beta», codigo/panel_beta.gd).
 ## NO toca la red ni el servidor de verdad: las llamadas del panel pasan por PanelBeta.servidor, y aquí se pone
 ## un servidor simulado en memoria (clase Servidor) con la MISMA lógica y las mismas respuestas que
-## supabase/20261213231628_pkh_panel_beta.sql (y pkh_comprobar de 20261213140559). La cuenta «de creador» de la
+## supabase/20261213231628_pkh_panel_beta.sql (y pkh_comprobar de 20261213140559), y también las notas del creador de
+## 20261213231933_pkh_notas_creador.sql (pkh_nota_enviar, pkh_panel_notas, pkh_panel_nota_foto; las usa pruebas/nota_mal.gd,
+## que coge esta misma clase). La cuenta «de creador» de la
 ## prueba solo existe en ese servidor de mentira y en la memoria de la partida de prueba.
 ## Parte de una partida con equipo (la que deja humo.gd).
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/panel_beta.gd --guardado=<copia de la partida de humo> --semilla=7
@@ -18,6 +20,9 @@ class Servidor:
 	var cuentas := {}        ## nombre -> {"pin", "creador", "fallos", "bloqueada"}   (tabla partidas, lo que hace falta)
 	var cambios: Array = []  ## filas de pkh_cambios
 	var decisiones: Array = []  ## filas de pkh_decisiones
+	var notas: Array = []    ## filas de pkh_notas
+	var notas_viejas := 0    ## de esas, cuántas son de hace más de un día (no cuentan para el tope de 200)
+	var _id_nota := 0
 	var llamadas: Array = [] ## nombre de cada función llamada, en orden
 	var cortado := false     ## sin conexión: no contesta
 	var reloj := 0
@@ -36,6 +41,9 @@ class Servidor:
 			"pkh_panel_lista": r = panel_lista(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_decidir": r = panel_decidir(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_cambio"), cuerpo.get("p_veredicto"), cuerpo.get("p_nota"))
 			"pkh_panel_pasar_a_todos": r = panel_pasar_a_todos(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
+			"pkh_nota_enviar": r = nota_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_tipo"), cuerpo.get("p_datos"))
+			"pkh_panel_notas": r = panel_notas(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
+			"pkh_panel_nota_foto": r = panel_nota_foto(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"))
 			_: return null  # función que no existe: el servidor de verdad daría un error, y el juego lo toma como sin conexión
 		return JSON.parse_string(JSON.stringify(r))  # como llega de verdad: pasado por JSON
 
@@ -129,6 +137,74 @@ class Servidor:
 			return {"estado": "nada"}
 		decisiones.append({"tipo": "pasar_a_todos", "cambio_id": null, "cambios": ids, "nota": "", "decidido_por": quien, "decidido_en": ahora(), "atendida_en": null, "resultado": null})
 		return {"estado": "ok", "cambios": ids}
+
+	# ---- notas del creador (como 20261213231933_pkh_notas_creador.sql)
+
+	func nota_enviar(nombre, pin, tipo, datos) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		var quien := _clave(nombre)
+		var d: Dictionary = datos if typeof(datos) == TYPE_DICTIONARY else {}
+		var texto := str(d.get("texto", "") if d.get("texto") != null else "").strip_edges().substr(0, 1000)
+		var cambios_n = d.get("cambios", [])
+		if e != "ok":
+			return {"estado": e}
+		if not (tipo in ["mal", "frase", "mapa"]):
+			return {"estado": "tipo"}
+		if tipo in ["mal", "frase"] and texto.length() < 3:
+			return {"estado": "falta_texto"}
+		if tipo == "mapa" and (typeof(cambios_n) != TYPE_ARRAY or cambios_n.is_empty() or cambios_n.size() > 400):
+			return {"estado": "cambios"}
+		var f = d.get("foto")
+		if f != null and str(f).length() > 400000:
+			return {"estado": "foto_grande"}
+		if notas.size() - notas_viejas >= 200:
+			return {"estado": "demasiadas"}
+		_id_nota += 1
+		notas.append({"id": _id_nota, "tipo": tipo, "mapa": str(d.get("mapa", "") if d.get("mapa") != null else "").substr(0, 60),
+			"x": int(d["x"]) if typeof(d.get("x")) in [TYPE_INT, TYPE_FLOAT] else null,
+			"y": int(d["y"]) if typeof(d.get("y")) in [TYPE_INT, TYPE_FLOAT] else null,
+			"contexto": d["contexto"] if typeof(d.get("contexto")) == TYPE_DICTIONARY else {},
+			"texto": texto, "cambios": cambios_n if tipo == "mapa" else [], "foto": f,
+			"sello_beta": str(d.get("sello_beta", "") if d.get("sello_beta") != null else "").substr(0, 40),
+			"decidido_por": quien, "decidido_en": ahora(), "estado": "enviada", "respuesta": "", "atendida_en": null, "atendida_por": null})
+		return {"estado": "ok", "id": _id_nota}
+
+	func panel_notas(nombre, pin) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		var r := notas.duplicate()
+		r.sort_custom(func(a, b): return str(a["decidido_en"]) > str(b["decidido_en"]))
+		var filas: Array = []
+		for n in r.slice(0, 40):
+			filas.append({"id": n["id"], "tipo": n["tipo"], "mapa": n["mapa"], "x": n["x"], "y": n["y"], "contexto": n["contexto"], "texto": n["texto"],
+				"n_cambios": n["cambios"].size(), "tiene_foto": n["foto"] != null, "decidido_en": n["decidido_en"], "estado": n["estado"],
+				"respuesta": n["respuesta"], "atendida_en": n["atendida_en"]})
+		return {"estado": "ok", "notas": filas}
+
+	func panel_nota_foto(nombre, pin, id) -> Dictionary:
+		var e := panel_acceso(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		for n in notas:
+			if typeof(id) in [TYPE_INT, TYPE_FLOAT] and int(n["id"]) == int(id):
+				return {"estado": "ok", "foto": n["foto"]}
+		return {"estado": "ok", "foto": null}
+
+	## Lo que hace el Mac al atender una nota (para montar la prueba).
+	func atender(id: int, estado: String, respuesta: String) -> void:
+		for n in notas:
+			if int(n["id"]) == id:
+				n["estado"] = estado
+				n["respuesta"] = respuesta
+				n["atendida_en"] = ahora()
+				n["atendida_por"] = "mac"
+
+	func nota(id: int) -> Dictionary:
+		for n in notas:
+			if int(n["id"]) == id:
+				return n
+		return {}
 
 	func _por_fecha() -> Array:
 		var r := cambios.duplicate()
