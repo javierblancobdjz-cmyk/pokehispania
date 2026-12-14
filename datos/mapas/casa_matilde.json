@@ -1,0 +1,66 @@
+{
+	"nombre": "Casa de doña Matilde",
+	"rotulo": "CASA DE DOÑA MATILDE, COSTURERA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 36,
+			"ay": 81,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 36,
+			"ay": 81,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "matilde_costurera",
+			"nombre": "doña Matilde",
+			"texto": [
+				"Doña Matilde: Trae acá esa manga, criatura, que vienes del campo hecho un cristo.",
+				"Puntada corta y nudo doble. Lo que yo coso no lo descose ni un jabalí.",
+				"Ya está. Y la próxima vez, por la vereda, no por las zarzas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una máquina de coser de pedal, negra, con letras doradas ya borradas."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Carretes de hilo ordenados por colores. Falta el verde: se gasta el primero."
+			]
+		}
+	]
+}

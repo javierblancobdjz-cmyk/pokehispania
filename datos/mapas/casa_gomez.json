@@ -1,0 +1,66 @@
+{
+	"nombre": "Casa de la familia Gómez",
+	"rotulo": "CASA DE LOS GÓMEZ",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 52,
+			"ay": 81,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 52,
+			"ay": 81,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "senora_gomez",
+			"nombre": "la señora Gómez",
+			"texto": [
+				"Señora Gómez: ¡Ay! ¿No habrás visto un gato pardo con una oreja mellada? Se llama Garbanzo.",
+				"Lleva dos días sin venir. Le tira el carrizal del río y las tapias de las huertas.",
+				"Un gato asustado no se persigue: te sientas, esperas y viene él. Eso lo sabe cualquiera que haya tenido uno."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un platito de leche en el suelo, sin tocar."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un cojín lleno de pelos pardos. Nadie se ha atrevido a sacudirlo."
+			]
+		}
+	]
+}

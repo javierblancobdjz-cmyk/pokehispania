@@ -1,0 +1,17 @@
+// Planta en maceta
+......uuuu......
+....HHHHHHHH....
+....HHHHHHHH....
+......uuuu......
+..kkkkuuuukkkk..
+..kwwwwwwwwwwk..
+..kwwwwwwwwwwk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kCCCCCCCCCCk..
+..kkkkkkkkkkkk..

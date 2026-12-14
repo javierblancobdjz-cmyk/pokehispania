@@ -1,98 +1,151 @@
 {
-	"nombre": "La Alimaña Inglesa · tercera planta",
-	"rotulo": "TERCERA PLANTA · ROPA",
+	"nombre": "La Alimaña Inglesa · 3.ª planta",
+	"rotulo": "LA ALIMAÑA INGLESA · COSAS DE EXTREMADURA",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
-		"xxxxxxxxxxxx",
-		"xHLLLLLLLLHx",
-		"xssssssssssx",
-		"xsssMMMMsssx",
-		"xssssssssssx",
-		"xsLssssssLsx",
-		"xsLssssssLsx",
-		"xssssssssssx",
-		"xxxxxxxxxxxx"
+		"ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+		"ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+		"ǡǰǰǰǰǩǩǩǩǩǩǩǩǩǩǡǡǡǡǮ",
+		"ǡǰǰǭǭǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǭǭǡǡǩǩǩǩǡǡǩǩǩǩǡǡǨǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǨǨǡǡǡǡǡǡǡǡǡ",
+		"ǡǡǡǡǡǩǩǩǩǡǡǩǩǩǩǡǡǡǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+		"ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
 	],
 	"salidas": [
 		{
-			"x": 10,
-			"y": 1,
-			"a": "alimana_inglesa_azotea",
+			"x": 1,
+			"y": 5,
+			"a": "alimana_inglesa_4",
 			"ax": 1,
-			"ay": 2,
+			"ay": 6,
 			"dir": "abajo"
 		},
 		{
-			"x": 1,
-			"y": 1,
+			"x": 2,
+			"y": 5,
 			"a": "alimana_inglesa_2",
-			"ax": 10,
-			"ay": 2,
+			"ax": 2,
+			"ay": 6,
+			"dir": "abajo"
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"a": "alimana_inglesa",
+			"ax": 3,
+			"ay": 4,
+			"dir": "abajo"
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"a": "alimana_inglesa",
+			"ax": 3,
+			"ay": 4,
 			"dir": "abajo"
 		}
 	],
 	"objetos": [
 		{
-			"x": 5,
+			"x": 1,
 			"y": 4,
-			"tipo": "npc",
-			"sprite": "personas/turista",
-			"id": "dependienta_ropa",
-			"nombre": "la dependienta de la ropa",
+			"tipo": "cosa",
+			"sprite": "casillas/escalera_mecanica",
 			"texto": [
-				"Dependienta: ¿Zapatillas? Se llevó el último par una señora, la Fermina. Le dije que eran un número menos y me dijo que ya cederían.",
-				"Búscala en la plaza, que no han cedido."
-			]
-		},
-		{
-			"x": 8,
-			"y": 6,
-			"tipo": "npc",
-			"sprite": "personas/mozo",
-			"id": "probador_ropa",
-			"nombre": "el Josemi",
-			"texto": [
-				"El Josemi: Llevo una hora con este sombrero. No sé si me hace cara de pastor o de turista.",
-				"…De turista, ¿verdad? Me lo temía."
-			]
+				"La escalera mecánica. Por la izquierda se sube; por la derecha se baja."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
 		},
 		{
 			"x": 3,
-			"y": 1,
-			"tipo": "invisible",
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/ascensor",
 			"texto": [
-				"Sombreros de paja de todos los tamaños. El tuyo sigue siendo el mejor."
+				"El ascensor."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
+		},
+		{
+			"x": 16,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "dependienta_extremadura",
+			"nombre": "la dependienta",
+			"texto": [
+				"Dependienta: Tercera planta, cosas de Extremadura: jamón de bellota, torta del Casar, pimentón de la Vera, perrunillas…",
+				"Son para regalar. Hay recados que se arreglan mejor con una torta que con una red.",
+				"Todavía no despachamos: estamos colocando el género."
 			]
 		},
 		{
 			"x": 9,
 			"y": 6,
-			"tipo": "invisible",
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "a11_turista_3",
+			"nombre": "un turista",
 			"texto": [
-				"Un espejo. Te miras: sombrero de paja, camisa azul y cara de ir a alguna parte."
+				"Turista: Me llevo pimentón de la Vera para toda la familia. En el avión voy a oler a chorizo y me da igual."
+			]
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "a11_abuelo_3",
+			"nombre": "un abuelo",
+			"texto": [
+				"Abuelo: La torta del Casar se abre por arriba, como una lata, y se moja pan. El que la corta en cuñas no es de aquí."
 			]
 		}
 	],
 	"mirar": [
 		{
-			"x1": 10,
-			"y1": 1,
-			"x2": 10,
-			"y2": 1,
-			"solo": "H",
+			"x1": 1,
+			"y1": 5,
+			"x2": 1,
+			"y2": 5,
 			"texto": [
-				"La escalera que sube a la planta de arriba."
+				"Por aquí se sube en la escalera mecánica."
 			]
 		},
 		{
-			"x1": 1,
-			"y1": 1,
-			"x2": 1,
-			"y2": 1,
-			"solo": "H",
+			"x1": 2,
+			"y1": 5,
+			"x2": 2,
+			"y2": 5,
 			"texto": [
-				"La escalera que baja."
+				"Por aquí se baja en la escalera mecánica."
+			]
+		},
+		{
+			"x1": 3,
+			"y1": 3,
+			"x2": 4,
+			"y2": 3,
+			"texto": [
+				"El ascensor. Baja directo a la planta de la calle."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 19,
+			"y2": 11,
+			"solo": "ǩ",
+			"texto": [
+				"Estantes de cosas de Extremadura: cerámica, pimentón en lata y dulces de convento."
 			]
 		}
 	]

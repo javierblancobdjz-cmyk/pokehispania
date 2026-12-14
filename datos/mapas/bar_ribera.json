@@ -1,6 +1,6 @@
 {
-	"nombre": "Bar La Ribera",
-	"rotulo": "LA RIBERA",
+	"nombre": "Bar La Plaza",
+	"rotulo": "BAR LA PLAZA",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 5,
-			"ay": 45,
+			"ax": 41,
+			"ay": 81,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 5,
-			"ay": 45,
+			"ax": 41,
+			"ay": 81,
 			"dir": "abajo"
 		}
 	],
@@ -50,7 +50,7 @@
 			"nombre": "la Mari Carmen",
 			"texto": [
 				"Mari Carmen: ¿Qué va a ser? …Ah, que vienes con alimañas. Pues agua para todos y aquí no ha pasado nada.",
-				"Si quieres curarlas de verdad, al hospital, cruzando el Puente Real."
+				"Si quieres curarlas de verdad, a la casa del jardín, aquí mismo en la plaza."
 			]
 		},
 		{

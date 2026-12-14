@@ -2,8 +2,8 @@
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
 // Bar del Paseo Fluvial. Nombre inventado para el juego.
 
-nombre: Bar La Ribera
-rotulo: LA RIBERA
+nombre: Bar La Plaza
+rotulo: BAR LA PLAZA
 interior: si
 region: badajoz
 
@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 5,45 abajo
-6,8 -> badajoz 5,45 abajo
+5,8 -> badajoz 41,81 abajo
+6,8 -> badajoz 41,81 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -38,7 +38,7 @@ tipo: npc
 sprite: personas/posadera
 id: camarera_ribera
 nombre: la Mari Carmen
-texto: Mari Carmen: ¿Qué va a ser? …Ah, que vienes con alimañas. Pues agua para todos y aquí no ha pasado nada. | Si quieres curarlas de verdad, al hospital, cruzando el Puente Real.
+texto: Mari Carmen: ¿Qué va a ser? …Ah, que vienes con alimañas. Pues agua para todos y aquí no ha pasado nada. | Si quieres curarlas de verdad, a la casa del jardín, aquí mismo en la plaza.
 
 COSA 8,5
 tipo: npc

@@ -1,58 +1,78 @@
 // Mapa «alimana_inglesa_1». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Primera planta: ungüentos y caldos.
+// La Alimaña Inglesa (parodia inventada, sin logo), plano A11 del 14-12: 1.ª planta, bayas y plantas. Escalera mecánica: el felpudo de 1,5 sube y el de 2,5 baja. Ascensor: felpudos de 3-4,3.
 
-nombre: La Alimaña Inglesa · primera planta
-rotulo: PRIMERA PLANTA · BOTICA
+nombre: La Alimaña Inglesa · 1.ª planta
+rotulo: LA ALIMAÑA INGLESA · BAYAS Y PLANTAS
 interior: si
 region: badajoz
 
 MAPA
-   0         1 
-   012345678901
-00 xxxxxxxxxxxx
-01 xHLLLLLLLLHx
-02 xssssssssssx
-03 xsssMMMMsssx
-04 xssssssssssx
-05 xsLssssssLsx
-06 xsLssssssLsx
-07 xssssssssssx
-08 xxxxxxxxxxxx
+   0         1         
+   01234567890123456789
+00 ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ
+01 ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ
+02 ǡǰǰǰǰǣǣǣǣǣǣǣǣǣǣǡǡǡǡǮ
+03 ǡǰǰǭǭǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ
+04 ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ
+05 ǡǭǭǡǡǣǣǣǣǡǡǣǣǣǣǡǡǨǡǡ
+06 ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ
+07 ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ
+08 ǡǡǡǡǡǣǣǣǣǡǡǣǣǣǣǡǡǡǡǡ
+09 ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ
+10 ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ
+11 ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-10,1 -> alimana_inglesa_2 1,2 abajo
-1,1 -> alimana_inglesa 10,2 abajo
+1,5 -> alimana_inglesa_2 1,6 abajo
+2,5 -> alimana_inglesa 2,6 abajo
+3,3 -> alimana_inglesa 3,4 abajo
+4,3 -> alimana_inglesa 3,4 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-COSA 5,4
+COSA 1,4
+tipo: cosa
+sprite: casillas/escalera_mecanica
+texto: La escalera mecánica. Por la izquierda se sube; por la derecha se baja.
+ancla: esquina
+adorno: si
+
+COSA 3,2
+tipo: cosa
+sprite: casillas/ascensor
+texto: El ascensor.
+ancla: esquina
+adorno: si
+
+COSA 16,5
 tipo: npc
-sprite: personas/dra
-id: boticaria_inglesa
-nombre: la boticaria
+sprite: personas/frutera
+id: jardinera_inglesa
+nombre: la señá Juana
 guion: tienda
-puesto: alimana_botica
+puesto: alimana_plantas
 
-COSA 9,7
+COSA 9,6
 tipo: npc
-sprite: personas/abuela_petra
-id: clienta_botica
-nombre: la tía Sagrario
-texto: Tía Sagrario: El caldo de bote levanta a una alimaña, no te digo que no. | Pero el mío levanta a un muerto. Y no lleva conservantes: lleva gallina.
+sprite: personas/senora_migas
+id: a11_clienta_1
+nombre: una señora
+texto: Señora: Poleo para la barriga y tomillo para el catarro. Mi abuela no tuvo otra botica y llegó a los noventa.
 
-COSA 5,1
-tipo: invisible
-texto: Tarros de ungüento en fila. Todos huelen a romero y a algo que es mejor no preguntar.
-
-COSA 9,5
-tipo: invisible
-texto: Una balanza de las de antes. Marca dos kilos sin nada encima. Es optimista.
+COSA 15,9
+tipo: npc
+sprite: personas/mozo
+id: cliente_semillas
+nombre: el Benito
+texto: El Benito: Vengo por pimiento para pimentón. Me han dicho que eso es de La Vera y que aquí me conforme con tomate. | Pues tomate.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-10,1 H: La escalera que sube a la planta de arriba.
-1,1 H: La escalera que baja.
+1,5: Por aquí se sube en la escalera mecánica.
+2,5: Por aquí se baja en la escalera mecánica.
+3,3-4,3: El ascensor. Baja directo a la planta de la calle.
+0,0-19,11 ǣ: Estantes de bayas y plantas: madroños, moras, higos, manojos de poleo y de tomillo.

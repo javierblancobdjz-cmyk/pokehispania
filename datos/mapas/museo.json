@@ -18,16 +18,16 @@
 			"x": 4,
 			"y": 7,
 			"a": "badajoz",
-			"ax": 45,
-			"ay": 14,
+			"ax": 32,
+			"ay": 22,
 			"dir": "abajo"
 		},
 		{
 			"x": 5,
 			"y": 7,
 			"a": "badajoz",
-			"ax": 45,
-			"ay": 14,
+			"ax": 32,
+			"ay": 22,
 			"dir": "abajo"
 		}
 	],

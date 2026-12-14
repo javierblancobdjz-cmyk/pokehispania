@@ -43,7 +43,7 @@ func nueva() -> void:
 		"equipo": [],
 		"caja": [],
 		"cuaderno": {},
-		"banderas": {"badajoz_mudado": true},  # partida nueva: ya nace en el Badajoz de ahora
+		"banderas": {"badajoz_mudado": true, "badajoz_a11": true},  # partida nueva: ya nace en el Badajoz de ahora
 		"misiones": {},
 		"visitados": {},
 		"objetos": {"red": 0, "unguento": 0},
@@ -109,30 +109,35 @@ func de_codigo(texto: String) -> bool:
 	return aplicar(d)
 
 ## Pone en marcha una partida leída de fichero o de código, saneando lo que traiga.
-## La mudanza de Badajoz (14-12, D-POKEHISPANIA-BADAJOZ-CIUDAD-V6): la ciudad de la maqueta pasó a ser el mapa «badajoz» y
-## se fueron el Badajoz viejo, sus cuatro barrios del plano anterior y algunas casas de relleno. Una partida guardada
-## antes en uno de esos mapas amanece delante de su casa; la que estaba en el mapa nuevo (entonces «badajoz_v6»), donde
-## estaba. Se hace una sola vez por partida (marca «badajoz_mudado»).
-const MAPAS_IDOS := ["badajoz", "vivero", "paseo_oeste", "santa_marina", "valdepasillas", "v6_alcazaba_museo", "v6_c16", "v6_c21",
-	"v6_c28", "v6_c29", "v6_c39", "v6_c41", "v6_c43", "v6_c60", "v6_c65", "v6_c68", "v6_c73"]
-const DELANTE_DE_CASA := [34, 34]
+## Las mudanzas de Badajoz (14-12). Primero la ciudad de la maqueta v6 pasó a ser el mapa «badajoz» y se fueron el
+## Badajoz viejo y sus barrios (D-POKEHISPANIA-BADAJOZ-CIUDAD-V6); después el plano A11 sustituyó a ese mapa entero, con
+## otras medidas (D-POKEHISPANIA-BADAJOZ-A11-SANTA-MARINA-ALIMANA). Una partida guardada en la calle de Badajoz o en un
+## mapa que ya no existe amanece delante de su casa; la que estaba dentro de una casa que sigue, sigue allí (su puerta ya
+## da al sitio nuevo). Se hace una sola vez por partida (marca «badajoz_a11»; «badajoz_mudado» es la de la primera mudanza
+## y se deja puesta).
+const MAPAS_IDOS := ["badajoz_v6", "vivero", "paseo_oeste", "santa_marina", "valdepasillas", "v6_alcazaba_museo", "v6_c16", "v6_c21",
+	"v6_c28", "v6_c29", "v6_c39", "v6_c41", "v6_c43", "v6_c60", "v6_c65", "v6_c68", "v6_c73",
+	"v6_c02", "v6_c22", "v6_c23", "v6_c24", "v6_c38", "v6_c40", "v6_c74", "v6_c75", "v6_c76", "v6_c77", "v6_c78", "alimana_inglesa_azotea"]
+## Interiores que siguen pero han cambiado de forma: quien estuviera dentro también amanece delante de su casa.
+const MAPAS_REHECHOS := ["alimana_inglesa", "alimana_inglesa_1", "alimana_inglesa_2", "alimana_inglesa_3"]
+const DELANTE_DE_CASA := [21, 42]
 
 func _mudar_badajoz() -> void:
-	if bandera("badajoz_mudado"):
+	if bandera("badajoz_a11"):
 		return
+	datos["banderas"]["badajoz_a11"] = true
 	datos["banderas"]["badajoz_mudado"] = true
 	var m := str(datos["mapa"])
-	if m == "badajoz_v6":
-		datos["mapa"] = "badajoz"
-	elif m in MAPAS_IDOS:
+	if m == "badajoz" or m in MAPAS_IDOS or m in MAPAS_REHECHOS:
 		datos["mapa"] = "badajoz"
 		datos["x"] = DELANTE_DE_CASA[0]
 		datos["y"] = DELANTE_DE_CASA[1]
 		datos["dir"] = "abajo"
-	if datos["visitados"].has("badajoz_v6"):
-		datos["visitados"]["badajoz"] = true
-	for k in MAPAS_IDOS.slice(1) + ["badajoz_v6"]:
-		datos["visitados"].erase(k)
+	for k in MAPAS_IDOS:
+		if datos["visitados"].has(k):
+			if k == "badajoz_v6":
+				datos["visitados"]["badajoz"] = true
+			datos["visitados"].erase(k)
 
 func aplicar(d: Variant) -> bool:
 	if typeof(d) != TYPE_DICTIONARY or typeof(d.get("equipo")) != TYPE_ARRAY:

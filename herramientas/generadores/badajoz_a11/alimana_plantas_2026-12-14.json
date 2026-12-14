@@ -1,0 +1,293 @@
+[
+ {
+  "planta": 0,
+  "titulo": "Planta baja · Objetos",
+  "mapa": [
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǡǰǰǰǰǢǢǢǢǢǢǢǢǢǢǡǡǡǡǮ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǢǢǢǢǡǡǢǢǢǢǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǢǢǢǢǡǡǢǢǢǢǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǮǡǡǡǡǡǡǡǭǭǭǭǡǡǡǡǡǡǡǮ"
+  ],
+  "cosas": [
+   [
+    18,
+    5,
+    "personas/posadera"
+   ],
+   [
+    1,
+    4,
+    "casillas/escalera_mecanica",
+    1
+   ],
+   [
+    3,
+    2,
+    "casillas/ascensor",
+    1
+   ],
+   [
+    9,
+    7,
+    "personas/nino"
+   ],
+   [
+    13,
+    10,
+    "personas/madre"
+   ],
+   [
+    6,
+    10,
+    "personas/abuelo"
+   ]
+  ],
+  "se_vende": [
+   "Pócima (cura 20)  ·  Pócima grande",
+   "Capturadero  ·  Capturadero de corcho",
+   "Cebo de bellota (atrae alimañas)",
+   "Cuerda (sales de la cueva)  ·  Silbato",
+   "Dependienta: Mari Carmen, «¿qué le pongo?»"
+  ]
+ },
+ {
+  "planta": 1,
+  "titulo": "1.ª planta · Bayas y plantas",
+  "mapa": [
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǡǰǰǰǰǣǣǣǣǣǣǣǣǣǣǡǡǡǡǮ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǣǣǣǣǡǡǣǣǣǣǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǣǣǣǣǡǡǣǣǣǣǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
+  ],
+  "cosas": [
+   [
+    18,
+    5,
+    "personas/frutera"
+   ],
+   [
+    1,
+    4,
+    "casillas/escalera_mecanica",
+    1
+   ],
+   [
+    3,
+    2,
+    "casillas/ascensor",
+    1
+   ],
+   [
+    9,
+    6,
+    "personas/senora_migas"
+   ],
+   [
+    15,
+    9,
+    "personas/mozo"
+   ]
+  ],
+  "se_vende": [
+   "Bellota · Madroño · Mora · Higo",
+   "Cereza del Jerte · Granada · Acerola",
+   "Poleo y tomillo (quitan el mareo)",
+   "Cada baya cura o sube algo en combate",
+   "Frutera: la señá Juana"
+  ]
+ },
+ {
+  "planta": 2,
+  "titulo": "2.ª planta · Ataques",
+  "mapa": [
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǡǰǰǰǰǤǤǤǤǤǤǤǤǤǤǡǡǡǡǮ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǤǤǤǤǡǡǤǤǤǤǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǤǤǤǤǡǡǤǤǤǤǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
+  ],
+  "cosas": [
+   [
+    18,
+    5,
+    "personas/profesora"
+   ],
+   [
+    1,
+    4,
+    "casillas/escalera_mecanica",
+    1
+   ],
+   [
+    3,
+    2,
+    "casillas/ascensor",
+    1
+   ],
+   [
+    9,
+    9,
+    "personas/mozo"
+   ],
+   [
+    15,
+    7,
+    "personas/turista"
+   ]
+  ],
+  "se_vende": [
+   "Cuadernillos de ataque: se aprende uno",
+   "Por tipo: planta, agua, fuego, roca…",
+   "Los raros, solo tras ganar una medalla",
+   "Rincón para probarlos contra un muñeco",
+   "Profe: don Eusebio, «esto se estudia»"
+  ]
+ },
+ {
+  "planta": 3,
+  "titulo": "3.ª planta · Cosas de Extremadura",
+  "mapa": [
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǡǰǰǰǰǥǥǥǥǥǥǥǥǥǥǡǡǡǡǮ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǥǥǥǥǡǡǥǥǥǥǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǨǨǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǥǥǥǥǡǡǥǥǥǥǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
+  ],
+  "cosas": [
+   [
+    18,
+    5,
+    "personas/tia_paca"
+   ],
+   [
+    1,
+    4,
+    "casillas/escalera_mecanica",
+    1
+   ],
+   [
+    3,
+    2,
+    "casillas/ascensor",
+    1
+   ],
+   [
+    9,
+    6,
+    "personas/tia_paca"
+   ],
+   [
+    6,
+    10,
+    "personas/turista"
+   ],
+   [
+    14,
+    10,
+    "personas/abuelo"
+   ]
+  ],
+  "se_vende": [
+   "Jamón de bellota · Torta del Casar",
+   "Pimentón de la Vera · Técula mécula",
+   "Perrunillas · Cerámica de Salvatierra",
+   "Sirven de regalo en recados y misiones",
+   "Mostrador de degustación con la tía Paca"
+  ]
+ },
+ {
+  "planta": 4,
+  "titulo": "4.ª planta · Caldos y cafetería",
+  "mapa": [
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+   "ǡǰǰǰǰǦǦǦǦǦǦǦǡǡǡǡǡǡǡǮ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǦǦǦǦǡǡǯǡǡǯǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǦǦǦǦǡǡǯǡǡǯǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+   "ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
+  ],
+  "cosas": [
+   [
+    18,
+    5,
+    "personas/posadera"
+   ],
+   [
+    1,
+    4,
+    "casillas/escalera_mecanica",
+    1
+   ],
+   [
+    3,
+    2,
+    "casillas/ascensor",
+    1
+   ],
+   [
+    12,
+    1,
+    "casillas/ventanal_alcazaba",
+    1
+   ],
+   [
+    12,
+    5,
+    "personas/abuelo"
+   ],
+   [
+    15,
+    8,
+    "personas/madre"
+   ],
+   [
+    10,
+    9,
+    "personas/mozo"
+   ]
+  ],
+  "se_vende": [
+   "Aceite de oliva · Miel de las Villuercas",
+   "Vino de la Ribera del Guadiana · Pitarra",
+   "Mosto y zumos (para los chicos)",
+   "Cafetería con vistas a la Alcazaba",
+   "Aquí se oyen rumores de misiones"
+  ]
+ }
+]

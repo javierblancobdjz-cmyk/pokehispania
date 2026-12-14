@@ -994,5 +994,221 @@
 		"base": "ǧ",
 		"color": "f1e5c9",
 		"nombre": "hueco de un edificio grande (sobre losa)"
+	},
+	"%": {
+		"sprite": "casillas/cortado",
+		"solido": true,
+		"color": "657c6f",
+		"nombre": "cortado"
+	},
+	"+": {
+		"sprite": "casillas/lenya",
+		"base": ".",
+		"solido": true,
+		"color": "3a3525",
+		"nombre": "lenya (sobre hierba)"
+	},
+	"_": {
+		"sprite": "casillas/suelo_madera",
+		"color": "885d34",
+		"nombre": "suelo madera"
+	},
+	"[": {
+		"sprite": "casillas/baldosa",
+		"color": "c8d2c8",
+		"nombre": "baldosa"
+	},
+	"]": {
+		"sprite": "casillas/pared_azulejo",
+		"solido": true,
+		"color": "b5b7a7",
+		"nombre": "pared azulejo"
+	},
+	"(": {
+		"sprite": "casillas/mesa_camilla",
+		"base": "_",
+		"solido": true,
+		"color": "7b513f",
+		"nombre": "mesa camilla (sobre suelo_madera)"
+	},
+	")": {
+		"sprite": "casillas/silla",
+		"base": "_",
+		"solido": true,
+		"color": "3a3522",
+		"nombre": "silla (sobre suelo_madera)"
+	},
+	":": {
+		"sprite": "casillas/alfombra_trapo",
+		"base": "_",
+		"color": "a5896e",
+		"nombre": "alfombra trapo (sobre suelo_madera)"
+	},
+	";": {
+		"sprite": "casillas/arcon",
+		"base": "_",
+		"solido": true,
+		"color": "614928",
+		"nombre": "arcon (sobre suelo_madera)"
+	},
+	"?": {
+		"sprite": "casillas/tinaja",
+		"base": "[",
+		"solido": true,
+		"color": "8e5927",
+		"nombre": "tinaja (sobre baldosa)"
+	},
+	"'": {
+		"sprite": "casillas/silla",
+		"base": "[",
+		"solido": true,
+		"color": "3a3522",
+		"nombre": "silla (sobre baldosa)"
+	},
+	"-": {
+		"sprite": "casillas/chimenea",
+		"solido": true,
+		"color": "625c4a",
+		"nombre": "chimenea"
+	},
+	"¿": {
+		"sprite": "casillas/rollo",
+		"base": "R",
+		"solido": true,
+		"alto": true,
+		"color": "525e5a",
+		"nombre": "rollo (sobre calzada)"
+	},
+	"»": {
+		"sprite": "casillas/reloj",
+		"solido": true,
+		"color": "bfb79c",
+		"nombre": "reloj"
+	},
+	"ŕ": {
+		"sprite": "casillas/calzada",
+		"color": "b6bfc0",
+		"nombre": "calzada"
+	},
+	"ð": {
+		"sprite": "casillas/fachada_bar",
+		"solido": true,
+		"color": "5f4e65",
+		"nombre": "fachada bar"
+	},
+	"ŷ": {
+		"sprite": "casillas/pared_ocre",
+		"solido": true,
+		"color": "c3bb8b",
+		"nombre": "pared ocre"
+	},
+	"Ŷ": {
+		"sprite": "casillas/balcon_ocre",
+		"solido": true,
+		"color": "9e9c7b",
+		"nombre": "balcon ocre"
+	},
+	"ǟ": {
+		"sprite": "casillas/pared_tienda",
+		"solido": true,
+		"color": "a9c0a9",
+		"nombre": "pared tienda"
+	},
+	"ǡ": {
+		"sprite": "casillas/suelo_tienda",
+		"color": "d3d9d9",
+		"nombre": "suelo tienda"
+	},
+	"ǭ": {
+		"sprite": "casillas/felpudo",
+		"color": "2f753b",
+		"nombre": "felpudo"
+	},
+	"Ǣ": {
+		"sprite": "casillas/estante_objetos",
+		"solido": true,
+		"base": "ǡ",
+		"color": "5f4833",
+		"nombre": "estante objetos (sobre suelo_tienda)"
+	},
+	"ǣ": {
+		"sprite": "casillas/estante_bayas",
+		"solido": true,
+		"base": "ǡ",
+		"color": "744e31",
+		"nombre": "estante bayas (sobre suelo_tienda)"
+	},
+	"Ǥ": {
+		"sprite": "casillas/estante_ataques",
+		"solido": true,
+		"base": "ǡ",
+		"color": "554029",
+		"nombre": "estante ataques (sobre suelo_tienda)"
+	},
+	"Ǧ": {
+		"sprite": "casillas/estante_caldos",
+		"solido": true,
+		"base": "ǡ",
+		"color": "70502c",
+		"nombre": "estante caldos (sobre suelo_tienda)"
+	},
+	"Ǩ": {
+		"sprite": "casillas/mostrador",
+		"solido": true,
+		"base": "ǡ",
+		"color": "786041",
+		"nombre": "mostrador (sobre suelo_tienda)"
+	},
+	"Ǯ": {
+		"sprite": "casillas/planta_maceta",
+		"solido": true,
+		"base": "ǡ",
+		"color": "4b8289",
+		"nombre": "planta maceta (sobre suelo_tienda)"
+	},
+	"ǯ": {
+		"sprite": "casillas/mesa_cafe",
+		"solido": true,
+		"base": "ǡ",
+		"color": "807674",
+		"nombre": "mesa cafe (sobre suelo_tienda)"
+	},
+	"ǰ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "ǡ",
+		"color": "d3d9d9",
+		"nombre": "hueco de un edificio grande (no se pisa) (sobre suelo_tienda)"
+	},
+	"Ƭ": {
+		"sprite": "casillas/talud_s",
+		"solido": true,
+		"color": "6d6b44",
+		"nombre": "talud s"
+	},
+	"ư": {
+		"sprite": "casillas/talud_n",
+		"solido": true,
+		"color": "7a6f44",
+		"nombre": "talud n"
+	},
+	"Ʈ": {
+		"sprite": "casillas/talud_o",
+		"solido": true,
+		"color": "7a6e42",
+		"nombre": "talud o"
+	},
+	"Ư": {
+		"sprite": "casillas/talud_e",
+		"solido": true,
+		"color": "7a6f44",
+		"nombre": "talud e"
+	},
+	"ǩ": {
+		"sprite": "casillas/estante_extremadura",
+		"solido": true,
+		"base": "ǡ",
+		"color": "5f4833",
+		"nombre": "estante extremadura (sobre suelo tienda)"
 	}
 }

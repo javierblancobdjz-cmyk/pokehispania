@@ -1,0 +1,154 @@
+{
+	"nombre": "La Alimaña Inglesa · 4.ª planta",
+	"rotulo": "LA ALIMAÑA INGLESA · CALDOS Y CAFETERÍA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+		"ǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟǟ",
+		"ǡǰǰǰǰǦǦǦǦǦǦǦǡǡǡǡǡǡǡǮ",
+		"ǡǰǰǭǭǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǰǰǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǡǭǡǡǦǦǦǦǡǡǯǡǡǯǡǡǨǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǨǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+		"ǡǡǡǡǡǦǦǦǦǡǡǯǡǡǯǡǡǡǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+		"ǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡ",
+		"ǮǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǡǮ"
+	],
+	"salidas": [
+		{
+			"x": 2,
+			"y": 5,
+			"a": "alimana_inglesa_3",
+			"ax": 2,
+			"ay": 6,
+			"dir": "abajo"
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"a": "alimana_inglesa",
+			"ax": 3,
+			"ay": 4,
+			"dir": "abajo"
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"a": "alimana_inglesa",
+			"ax": 3,
+			"ay": 4,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 1,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/escalera_mecanica",
+			"texto": [
+				"La escalera mecánica. Por la izquierda se sube; por la derecha se baja."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/ascensor",
+			"texto": [
+				"El ascensor."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
+		},
+		{
+			"x": 12,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/ventanal_alcazaba",
+			"texto": [
+				"Por el ventanal se ve la Alcazaba, con la torre de Espantaperros asomando por encima de la muralla."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
+		},
+		{
+			"x": 16,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "camarera_cafeteria",
+			"nombre": "la camarera",
+			"guion": "tienda",
+			"puesto": "alimana_caldos"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "a11_abuelo_4",
+			"nombre": "un abuelo",
+			"texto": [
+				"Abuelo: En esta mesa se entera uno de todo. Dicen que en el carrizal del río se ha visto algo grande. Dicen."
+			]
+		},
+		{
+			"x": 15,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "a11_madre_4",
+			"nombre": "una señora",
+			"texto": [
+				"Señora: Desde aquí se ve la Alcazaba entera. De cerca impone; de lejos, con un café delante, acompaña."
+			]
+		},
+		{
+			"x": 10,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "a11_mozo_4",
+			"nombre": "un mozo",
+			"texto": [
+				"Mozo: Aceite, miel de las Villuercas y vino de pitarra. Mi padre dice que con eso y pan ya está hecha la compra."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 2,
+			"y1": 5,
+			"x2": 2,
+			"y2": 5,
+			"texto": [
+				"Por aquí se baja en la escalera mecánica."
+			]
+		},
+		{
+			"x1": 3,
+			"y1": 3,
+			"x2": 4,
+			"y2": 3,
+			"texto": [
+				"El ascensor. Baja directo a la planta de la calle."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 19,
+			"y2": 11,
+			"solo": "Ǧ",
+			"texto": [
+				"Estantes de botellas: aceite, miel y vino de la Ribera del Guadiana."
+			]
+		}
+	]
+}

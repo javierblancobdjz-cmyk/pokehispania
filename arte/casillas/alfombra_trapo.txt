@@ -1,0 +1,17 @@
+// Alfombra de trapo de colores (se pisa)
+................
+................
+................
+wrrrrrrrrrrrrrrw
+wrrrrrrrrrrrrrrw
+wYYYYYYYYYYYYYYw
+wYYYYYYYYYYYYYYw
+wnnnnnnnnnnnnnnw
+wnnnnnnnnnnnnnnw
+wGGGGGGGGGGGGGGw
+wGGGGGGGGGGGGGGw
+wppppppppppppppw
+wppppppppppppppw
+woooooooooooooow
+................
+................

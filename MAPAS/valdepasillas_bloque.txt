@@ -2,8 +2,8 @@
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
 // Un piso de Valdepasillas: la tía Remedios y sus canarios.
 
-nombre: Piso de Valdepasillas
-rotulo: PISO DE LA TÍA REMEDIOS
+nombre: Casa de la tía Remedios
+rotulo: CASA DE LA TÍA REMEDIOS
 interior: si
 region: badajoz
 
@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 31,113 abajo
-6,8 -> badajoz 31,113 abajo
+5,8 -> badajoz 33,72 abajo
+6,8 -> badajoz 33,72 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/senora_migas
 id: tia_remedios
 nombre: la tía Remedios
-texto: Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas. | El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come.
+texto: Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas. | El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come. | Y si te da el catarro en el campo: tomillo y poleo en infusión, bien caliente. Remedios de la tía Remedios.
 
 COSA 1,1
 tipo: invisible

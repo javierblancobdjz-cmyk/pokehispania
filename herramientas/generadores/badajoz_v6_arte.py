@@ -1,5 +1,5 @@
 # Maqueta v6 de Badajoz (D-POKEHISPANIA-BADAJOZ-CIUDAD-V6, 14-12): mete en el juego los dibujos y las letras nuevas.
-# Uso: python3 herramientas/generadores/badajoz_v6_arte.py <dibujos_badajoz_v6.txt>
+# Uso: python3 herramientas/generadores/badajoz_v6_arte.py <dibujos.txt> [<letras.json>]  (el A11 del 14-12 se metió con sus dos ficheros de badajoz_a11/)
 # Los dibujos van a arte/ (uno por bloque «=== arte/... ===»); las letras, a datos/casillas.json (las que no existan).
 import json, os, re, sys
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -40,7 +40,7 @@ def color_de(sprite):
     return '%02x%02x%02x' % (r // n, g // n, b // n) if n else None
 
 casillas = json.load(open(ruta('datos', 'casillas.json'), encoding='utf-8'))
-letras = json.load(open(ruta('herramientas', 'generadores', 'badajoz_v6', 'badajoz_v6_letras.json'), encoding='utf-8'))
+letras = json.load(open(sys.argv[2], encoding='utf-8')) if len(sys.argv) > 2 else json.load(open(ruta('herramientas', 'generadores', 'badajoz_v6', 'badajoz_v6_letras.json'), encoding='utf-8'))
 NOMBRES = {'nada': 'hueco de un edificio grande (no se pisa)', 'hierba': 'hierba que no se pisa (debajo de algo)'}
 puestas, saltadas = [], []
 for letra, d in letras.items():

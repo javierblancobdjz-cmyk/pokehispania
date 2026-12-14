@@ -1,0 +1,69 @@
+{
+	"nombre": "Casa del campeón",
+	"rotulo": "CASA DEL CAMPEÓN",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 43,
+			"ay": 72,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 43,
+			"ay": 72,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "casera_campeon",
+			"nombre": "la Engracia",
+			"guion": "curar",
+			"texto_despues": [
+				"La Engracia: Como nuevas. Y tú, come algo antes de salir, que estás en los huesos."
+			],
+			"texto": [
+				"La Engracia: Esta es la casa del campeón. O sea, la tuya, cada vez que vuelvas del campo.",
+				"Siéntate, que yo me ocupo de las alimañas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una cama hecha con la colcha de ganchillo. Da gusto verla."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una estantería con copas. Están todas por ganar: tienen el hueco del nombre en blanco."
+			]
+		}
+	]
+}

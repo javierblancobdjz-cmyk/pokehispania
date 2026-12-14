@@ -120,7 +120,7 @@ func _correr() -> void:
 	r2.sel = r2.orden.find("badajoz")
 	r2.entrada("aceptar")
 	await cuadros(4)
-	ok(M.mapa_id == "badajoz" and M.jx == 32 and M.jy == 30, "región: viajar a Badajoz deja al jugador en su entrada (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "badajoz" and M.jx == 19 and M.jy == 42, "región: viajar a Badajoz deja al jugador en su entrada (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 
 	# ---- tienda
 	var sal_directa := false
@@ -128,7 +128,7 @@ func _correr() -> void:
 		if s["a"] == "siberia":
 			sal_directa = true
 	ok(not sal_directa, "ya no hay paso directo de Badajoz a la Siberia")
-	await paso_desde("badajoz", 32, 38, "arriba")
+	await paso_desde("badajoz", 19, 46, "arriba")
 	ok(M.mapa_id == "tienda", "la casa del centro de Badajoz tiene puerta y es la tienda (mapa: %s)" % M.mapa_id)
 	Partida.datos["banderas"].erase("cuaderno")
 	Partida.datos["objetos"]["perras"] = 30
@@ -153,7 +153,7 @@ func _correr() -> void:
 	await pasar_textos()
 
 	# ---- andando: Badajoz → Vegas → Mérida → Siberia
-	await paso_desde("badajoz", 98, 13, "derecha")
+	await paso_desde("badajoz", 85, 66, "derecha")
 	ok(M.mapa_id == "vegas", "de Badajoz, por el este, se llega andando a las Vegas (%s)" % M.mapa_id)
 	ok(Datos.personas["dra_blanco"]["mapa"] == "vegas", "la Dra. Blanco está en las Vegas")
 	ok(Misiones.estado("ovejas_en_la_calzada") == "", "la misión de las ovejas no ha empezado antes de llegar a Mérida")

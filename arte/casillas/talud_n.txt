@@ -1,0 +1,17 @@
+// Talud del cerro de la Alcazaba (n)
+BBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBB
+BBBBBaBBBBBBBBBB
+BBBaBBBBBBBBBBaB
+BaBSaBBBBBBBaBBB
+BBBBBBBBBBGBBBBB
+bbbGbbbbabbbbbbb
+bbbbbbabbGbbbbbb
+bbGbabbbbbbSabbG
+bbabbbbbGbbbbabb
+aGbbbbbbbbbabbGb
+gggggggggggggggg
+gggggggggggggggg
+gggggggggggggggg
+gggggggggggggggg

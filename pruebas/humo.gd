@@ -117,20 +117,20 @@ func _fase1() -> void:
 	await andar("abajo", 3)
 	comprobar(M.mapa_id == "badajoz", "al salir de casa se llega a Badajoz (mapa: %s)" % M.mapa_id)
 	await foto("03_badajoz")
-	# Badajoz de la maqueta (mudanza del 14-12): la ciudad es grande, así que los trechos largos se saltan colocando al
-	# jugador; lo que se comprueba se anda. Tu casa da a la calle de la Puerta de Palmas (34,34).
-	comprobar(M.jx == 34 and M.jy == 34, "y se sale delante de tu puerta, junto a la Puerta de Palmas (%d,%d)" % [M.jx, M.jy])
+	# Badajoz del plano A11 (14-12): la ciudad es grande, así que los trechos largos se saltan colocando al
+	# jugador; lo que se comprueba se anda. Tu casa da a la calle de la Puerta de Palmas (21,42).
+	comprobar(M.jx == 21 and M.jy == 42, "y se sale delante de tu puerta, junto a la Puerta de Palmas (%d,%d)" % [M.jx, M.jy])
 	await andar("abajo", 1)
 	await andar("derecha", 3)
 	# La Fermina regala las zapatillas en la plaza de La Alimaña Inglesa (lo prueba velocidades.gd). Aquí nadie para al jugador.
 	await pasar_textos()
 	comprobar(arriba_pila() == null and not M.bloqueado and Partida.cuantos("zapatillas") == 0, "por las calles del casco nadie para al jugador (las zapatillas se regalan en la plaza de La Alimaña Inglesa)")
 	# Sin alimaña no se puede salir por el este: el vecino y las vallas cierran la plazuela de la salida a las Vegas
-	M.cargar_mapa("badajoz", 94, 12, "derecha")
+	M.cargar_mapa("badajoz", 81, 66, "derecha")
 	await cuadros(4)
 	await andar("derecha", 8)
-	comprobar(M.jx == 97 and M.jy == 12 and M.mapa_id == "badajoz" and M.objeto_en(98, 13) != null, "sin alimaña, un vecino corta el paso al este (%d,%d)" % [M.jx, M.jy])
-	M.cargar_mapa("badajoz", 41, 38, "arriba")
+	comprobar(M.jx == 84 and M.jy == 66 and M.mapa_id == "badajoz" and M.objeto_en(85, 66) != null, "sin alimaña, un vecino corta el paso al este (%d,%d)" % [M.jx, M.jy])
+	M.cargar_mapa("badajoz", 30, 54, "arriba")
 	await cuadros(4)
 	await andar("arriba", 1)
 	comprobar(M.mapa_id == "laboratorio", "se entra al laboratorio (mapa: %s)" % M.mapa_id)
@@ -145,8 +145,8 @@ func _fase1() -> void:
 	comprobar(Partida.cuantos("red") == 0 and Partida.cuantos("perras") == 30 and not Partida.tiene_cuaderno(), "la profesora ya no da redes: da ungüentos y 30 perras, y todavía no hay Cuaderno")
 	comprobar(Misiones.estado("cuaderno_dra_blanco") == "activa", "la profesora da la misión del cuaderno al entregar la inicial")
 	await andar("abajo", 4)
-	comprobar(M.mapa_id == "badajoz" and M.jx == 41 and M.jy == 38, "se sale del laboratorio")
-	M.cargar_mapa("badajoz", 94, 12, "derecha")
+	comprobar(M.mapa_id == "badajoz" and M.jx == 30 and M.jy == 54, "se sale del laboratorio")
+	M.cargar_mapa("badajoz", 81, 65, "derecha")  # por el carril de arriba se llega a la fila de la Dra. Blanco
 	await cuadros(4)
 	await andar("derecha", 5)
 	comprobar(M.mapa_id == "vegas", "por el este se llega a las Vegas del Guadiana, ya no a la Siberia (mapa: %s)" % M.mapa_id)

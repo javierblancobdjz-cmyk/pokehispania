@@ -1,0 +1,17 @@
+// Suelo de tablas de madera (interior)
+BbbbbbbbbbbbbBbb
+BbtbbbbbbbbbbBbb
+BbbbtbbbbbbbbBbb
+BBBBBBBBBBBBBBBB
+bbbbbbbBtbbbbbbb
+bbbbbbbBbbtbbbbb
+bbbbbbbBbbbbtbbb
+BBBBBBBBBBBBBBBB
+bBbbbbbbbbbbbbBb
+bBbbbbbbbbbbbbBb
+bBbtbbbbbbbbbbBb
+BBBBBBBBBBBBBBBB
+bbbbbbbtBbbbbbbb
+bbbbbbbbBtbbbbbb
+bbbbbbbbBbbtbbbb
+BBBBBBBBBBBBBBBB

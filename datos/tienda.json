@@ -1,5 +1,5 @@
 {
-	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. Precios y efectos: propuesta de la máquina, sin confirmar por Javier. textos_<puesto>: lo que dice quien vende en otro puesto (una cosa del mapa con «guion: tienda» y «puesto: <puesto>»). surtido_<puesto>: si existe, ese puesto solo vende esos artículos (las plantas de La Alimaña Inglesa).",
+	"_leeme": "La tienda de la tía Paca. precio en perras. necesita_bandera: no se vende hasta tener esa bandera (cuaderno = el Cuaderno de la Dra. Blanco). captura: cuánto multiplica la probabilidad de captura (la red de esparto es 1). revive: parte de la vida con la que se levanta una alimaña caída. solo_surtido: ese artículo solo se vende en los puestos que lo llevan en su surtido (la cuerda de huida, solo en la planta baja de La Alimaña Inglesa); la cuerda se usa desde la Mochila en cuevas y zonas salvajes (Principal.usar_cuerda). Precios y efectos: propuesta de la máquina, sin confirmar por Javier. textos_<puesto>: lo que dice quien vende en otro puesto (una cosa del mapa con «guion: tienda» y «puesto: <puesto>»). surtido_<puesto>: si existe, ese puesto solo vende esos artículos (las plantas de La Alimaña Inglesa).",
 	"moneda": "perras",
 	"articulos": [
 		{
@@ -30,6 +30,13 @@
 			"precio": 20,
 			"revive": 0.5,
 			"descripcion": "Levanta a una alimaña caída. Se da desde la Mochila."
+		},
+		{
+			"id": "cuerda_huida",
+			"nombre": "Cuerda de huida",
+			"precio": 15,
+			"solo_surtido": true,
+			"descripcion": "Tiras de ella y vuelves a la entrada. Para cuevas y zonas salvajes."
 		}
 	],
 	"textos": {
@@ -51,18 +58,20 @@
 	},
 	"surtido_alimana_redes": [
 		"red",
-		"red_fina"
+		"red_fina",
+		"cuerda_huida"
 	],
 	"surtido_alimana_botica": [
 		"unguento",
 		"caldo"
 	],
 	"textos_alimana_redes": {
-		"entrar": "Dependiente: Planta baja, redes. Las tenemos de esparto y finas. Las de colores son de adorno.",
+		"entrar": "Dependiente: Planta baja, objetos. Redes de esparto, redes finas y cuerda de huida. Lo demás del escaparate está por llegar.",
+		"compra_cuerda_huida": "Dependiente: Cuerda de huida. Para cuando la cueva se pone seria.",
 		"sin_bandera": "Dependiente: Sin el Cuaderno de la doctora no puedo venderle redes. Normas de la casa. Y de la doctora.",
 		"compra": "Dependiente: Buena elección. ¿Se la envuelvo? Es broma, no tenemos papel.",
 		"otra": "Dependiente: Otra más.",
-		"sin_dinero": "Dependiente: Con eso no le llega. Arriba, en la azotea, mirar es gratis.",
+		"sin_dinero": "Dependiente: Con eso no le llega. Arriba, en la cafetería, las vistas son gratis.",
 		"salir": "Dependiente: Gracias por su visita. Las escaleras, al fondo a la derecha."
 	},
 	"textos_alimana_botica": {
@@ -93,5 +102,25 @@
 		"otra": "Braulio: ¿Otra?",
 		"sin_dinero": "Braulio: Con eso no te llega ni para la soga.",
 		"salir": "Braulio: Que se te dé bien. Y no las tires al río."
+	},
+	"surtido_alimana_plantas": [
+		"unguento"
+	],
+	"textos_alimana_plantas": {
+		"entrar": "La señá Juana: Primera planta, bayas y plantas. De lo que da el campo, el ungüento: romero, árnica y mucha paciencia.",
+		"compra": "La señá Juana: Ahí lo llevas. Se da desde la Mochila.",
+		"otra": "La señá Juana: Otro.",
+		"sin_dinero": "La señá Juana: No te llega, hijo. Las bayas del campo son gratis: aquí no.",
+		"salir": "La señá Juana: Con Dios. Y no pises el tomillo."
+	},
+	"surtido_alimana_caldos": [
+		"caldo"
+	],
+	"textos_alimana_caldos": {
+		"entrar": "Camarera: Cuarta planta, caldos y cafetería. El caldo de la abuela levanta a una alimaña caída. El café, a ti.",
+		"compra": "Camarera: Marchando. Se da desde la Mochila.",
+		"otra": "Camarera: Otro caldo.",
+		"sin_dinero": "Camarera: Con eso no te llega. Las vistas sí son gratis.",
+		"salir": "Camarera: Hasta otra. Mira la Alcazaba antes de irte."
 	}
 }

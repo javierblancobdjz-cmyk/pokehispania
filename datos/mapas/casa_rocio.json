@@ -1,0 +1,66 @@
+{
+	"nombre": "Casa de Rocío",
+	"rotulo": "CASA DE ROCÍO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 62,
+			"ay": 81,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 62,
+			"ay": 81,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "rocio_amiga",
+			"nombre": "Rocío",
+			"texto": [
+				"Rocío: Chist, despacito, que tengo un vencejo en la caja.",
+				"Un vencejo caído no sabe levantar el vuelo desde el suelo: hay que subirlo en la mano bien alto y dejar que se eche él.",
+				"Y ni pan ni leche, que les sienta fatal. Si encuentras un pájaro herido: caja con agujeros, oscuro, tranquilo, y a avisar a quien sabe."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una caja de zapatos con agujeros. Dentro, algo pequeño respira deprisa."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una lista en la pared: «Vencejo: suelto el martes. Gorrión: suelto el jueves. Cigüeño: ese no cabe»."
+			]
+		}
+	]
+}

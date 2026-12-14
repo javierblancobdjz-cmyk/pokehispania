@@ -1,0 +1,25 @@
+// Estante de caldos: aceite, mosto, vinos de la tierra
+kkkkkkkkkkkkkkkk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbbkbbbkbbbkbbbk
+kbbRbbbgbbbYbbbk
+kbRRbbggbbYYbbbk
+kbRRbbggbbYYbbbk
+kbRRbbggbbYYbbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbbkbbbkbbbkbbbk
+kbbRbbbgbbbRbbbk
+kbRRbbggbbRRbbbk
+kbRRbbggbbRRbbbk
+kbRRbbggbbRRbbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbbkbbbkbbbkbbbk
+kbbYbbbYbbbRbbbk
+kbYYbbYYbbRRbbbk
+kbYYbbYYbbRRbbbk
+kbYYbbYYbbRRbbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk

@@ -114,26 +114,26 @@ func _correr() -> void:
 	ok(is_equal_approx(vel(), 7.0), "el creador con «Andar rápido» quitado y zapatillas puestas: %.0f, la que probó Javier" % vel())
 	Nube.creador = false
 	# 3. La Fermina, en la plaza de La Alimaña Inglesa (Badajoz). Primero, a quien ya tiene zapatillas no le llama.
-	M.cargar_mapa("badajoz", 45, 103, "arriba")
+	M.cargar_mapa("badajoz", 58, 97, "arriba")
 	await cuadros(4)
 	await pasar_textos()
 	var fermina: Dictionary = {}
 	for o in M.mapa.get("objetos", []):
 		if str(o.get("id", "")) == "vecina_zapatillas":
 			fermina = o
-	ok(not fermina.is_empty() and int(fermina["x"]) == 48 and int(fermina["y"]) == 100 and str(fermina.get("mira", "")) == "izquierda", "la Fermina está en la plaza de la puerta de La Alimaña Inglesa, mirando a quien entra y sale")
+	ok(not fermina.is_empty() and int(fermina["x"]) == 60 and int(fermina["y"]) == 94 and str(fermina.get("mira", "")) == "izquierda", "la Fermina está en la plaza de la puerta de La Alimaña Inglesa, mirando a quien entra y sale")
 	var marca := dichos.size()
 	M.sin_encuentros = 9
 	for i in 3:
 		M.paso("arriba")
 		await cuadros(12)
 	await pasar_textos()
-	ok(M.jy == 100 and not dicho("zapatillas", marca), "a quien ya las tiene no le para (%d,%d)" % [M.jx, M.jy])
+	ok(M.jy == 94 and not dicho("zapatillas", marca), "a quien ya las tiene no le para (%d,%d)" % [M.jx, M.jy])
 	# Ahora, una partida sin zapatillas: le llama al pasar.
 	Partida.datos["objetos"].erase("zapatillas")
 	Partida.datos["corriendo"] = false
 	Partida.datos["banderas"].erase("zapatillas_regaladas")
-	M.cargar_mapa("badajoz", 45, 103, "arriba")
+	M.cargar_mapa("badajoz", 58, 97, "arriba")
 	await cuadros(4)
 	await pasar_textos()
 	marca = dichos.size()
@@ -156,7 +156,7 @@ func _correr() -> void:
 	ok(dicho("Recibes: Zapatillas.", marca) and dicho("toca el botón de las Zapatillas", marca), "se reciben las zapatillas y se explica en una línea cómo ponérselas")
 	ok(Partida.cuantos("zapatillas") == 1 and Partida.bandera("zapatillas_regaladas"), "quedan en la mochila y con la marca para que no se repita")
 	ok(bool(Partida.datos.get("corriendo", false)) and is_equal_approx(vel(), 7.0), "se las deja puestas: %.0f casillas por segundo" % vel())
-	ok(int(fermina["x"]) == 48 and int(fermina["y"]) == 100, "y la Fermina vuelve a su sitio (%d,%d)" % [int(fermina["x"]), int(fermina["y"])])
+	ok(int(fermina["x"]) == 60 and int(fermina["y"]) == 94, "y la Fermina vuelve a su sitio (%d,%d)" % [int(fermina["x"]), int(fermina["y"])])
 	var formas := false
 	for campo in ["texto", "texto_como", "texto_despues"]:
 		for linea in fermina.get(campo, []):
@@ -165,15 +165,15 @@ func _correr() -> void:
 					formas = true
 	ok(not formas, "habla en castúo ligero («Para ti, chacho»), sin las formas fuertes")
 	# Otra vez por delante: ya no llama; y hablándole, dice otra cosa y no da más.
-	M.cargar_mapa("badajoz", 45, 103, "arriba")
+	M.cargar_mapa("badajoz", 58, 97, "arriba")
 	await cuadros(4)
 	marca = dichos.size()
 	for i in 3:
 		M.paso("arriba")
 		await cuadros(12)
 	await pasar_textos()
-	ok(M.jy == 100 and not dicho("me quedan chicas", marca), "al volver a pasar ya no llama")
-	M.cargar_mapa("badajoz", 47, 100, "derecha")
+	ok(M.jy == 94 and not dicho("me quedan chicas", marca), "al volver a pasar ya no llama")
+	M.cargar_mapa("badajoz", 59, 94, "derecha")
 	await cuadros(4)
 	P.pulsar("aceptar")
 	await cuadros(3)

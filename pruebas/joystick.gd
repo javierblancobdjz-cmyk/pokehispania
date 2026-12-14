@@ -117,7 +117,7 @@ func _correr() -> void:
 	ok(Input.is_action_pressed("derecha") == false and pan.direccion() == "", "al soltar no queda nada apretado")
 
 	# 3. Empuje corto: gira sin dar paso.
-	M.cargar_mapa("badajoz", 50, 58, "abajo")  # la ronda, ancha y despejada
+	M.cargar_mapa("badajoz", 71, 101, "abajo")  # la explanada del sureste, ancha y despejada
 	await cuadros(6)
 	var libre := ""
 	for d in ["derecha", "izquierda", "arriba"]:

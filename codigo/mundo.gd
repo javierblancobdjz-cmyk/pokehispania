@@ -76,7 +76,22 @@ var _polvo_pos := Vector2.ZERO
 var _anda_f := 0.0         ## cosa que anda: por dónde va de su casilla, de 0 a 1
 var _anda_n := 0           ## cosa que anda: casillas que lleva (para alternar sus patas)
 
+## ¿Zona salvaje, para la cuerda de huida? Los mapas con alimañas sueltas y las cuevas, menos las ciudades (Badajoz
+## tiene césped alto en sus parques y sigue siendo ciudad).
+func es_salvaje(id: String) -> bool:
+	var m: Dictionary = Datos.mapa(id)
+	if not m.has("encuentros") and not bool(m.get("oscuro", false)):
+		return false
+	var sitios = Datos.region.get("sitios", {})
+	for s in sitios:
+		if typeof(sitios[s]) == TYPE_DICTIONARY and str(sitios[s].get("mapa", s)) == id and str(sitios[s].get("tipo", "")) == "ciudad":
+			return false
+	return true
+
 func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
+	# La cuerda de huida vuelve a la entrada de la zona: se apunta al pasar de sitio seguro a zona salvaje.
+	if mapa_id != "" and mapa_id != id and es_salvaje(id) and not es_salvaje(mapa_id):
+		Partida.datos["entrada_salvaje"] = "%s %d,%d %s" % [id, x, y, d if d != "" else "abajo"]
 	mapa_id = id
 	mapa = Datos.mapa(id)
 	filas = mapa.get("filas", [])
@@ -776,6 +791,9 @@ func _guion_tienda(puesto: String = "") -> void:
 			if (t["surtido_" + puesto] as Array).has(a["id"]):
 				suyos.append(a)
 		arts = suyos
+	else:
+		# Lo que es «solo_surtido» (la cuerda de huida) no se vende en las tiendas de siempre.
+		arts = arts.filter(func(a): return not bool(a.get("solo_surtido", false)))
 	await P.decir(str(txt.get("entrar", "¿Qué va a ser?")))
 	var sel := 0
 	var comprados := {}

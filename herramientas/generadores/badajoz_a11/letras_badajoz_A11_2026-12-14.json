@@ -1,0 +1,451 @@
+{
+ "1": {
+  "sprite": "casillas/pared_cal",
+  "solido": true
+ },
+ "2": {
+  "sprite": "casillas/ventana_reja",
+  "solido": true
+ },
+ "3": {
+  "sprite": "casillas/puerta_verde"
+ },
+ "4": {
+  "sprite": "casillas/puerta_cortina"
+ },
+ "5": {
+  "sprite": "casillas/balcon",
+  "solido": true
+ },
+ "6": {
+  "sprite": "casillas/esquina_granito",
+  "solido": true
+ },
+ "7": {
+  "sprite": "casillas/tejado_chimenea",
+  "solido": true
+ },
+ "8": {
+  "sprite": "casillas/tejado_viejo",
+  "solido": true
+ },
+ "9": {
+  "sprite": "casillas/cerca_piedra",
+  "base": ".",
+  "solido": true
+ },
+ "0": {
+  "sprite": "casillas/berrocal",
+  "base": ".",
+  "solido": true
+ },
+ "%": {
+  "sprite": "casillas/cortado",
+  "solido": true
+ },
+ "^": {
+  "sprite": "casillas/olivo",
+  "base": ".",
+  "solido": true,
+  "alto": true
+ },
+ "*": {
+  "sprite": "casillas/maceta",
+  "base": ",",
+  "solido": true
+ },
+ "+": {
+  "sprite": "casillas/lenya",
+  "base": ".",
+  "solido": true
+ },
+ "=": {
+  "sprite": "casillas/parra",
+  "base": ","
+ },
+ "_": {
+  "sprite": "casillas/suelo_madera"
+ },
+ "[": {
+  "sprite": "casillas/baldosa"
+ },
+ "]": {
+  "sprite": "casillas/pared_azulejo",
+  "solido": true
+ },
+ "(": {
+  "sprite": "casillas/mesa_camilla",
+  "base": "_",
+  "solido": true
+ },
+ ")": {
+  "sprite": "casillas/silla",
+  "base": "_",
+  "solido": true
+ },
+ ":": {
+  "sprite": "casillas/alfombra_trapo",
+  "base": "_"
+ },
+ ";": {
+  "sprite": "casillas/arcon",
+  "base": "_",
+  "solido": true
+ },
+ "?": {
+  "sprite": "casillas/tinaja",
+  "base": "[",
+  "solido": true
+ },
+ "'": {
+  "sprite": "casillas/silla",
+  "base": "[",
+  "solido": true
+ },
+ "-": {
+  "sprite": "casillas/chimenea",
+  "solido": true
+ },
+ "¡": {
+  "sprite": "casillas/farola",
+  "base": "R",
+  "solido": true,
+  "alto": true
+ },
+ "¿": {
+  "sprite": "casillas/rollo",
+  "base": "R",
+  "solido": true,
+  "alto": true
+ },
+ "µ": {
+  "sprite": "casillas/mesa_terraza",
+  "solido": true,
+  "base": "R"
+ },
+ "ç": {
+  "sprite": "casillas/empedrado"
+ },
+ "ñ": {
+  "sprite": "casillas/naranjo",
+  "base": "R",
+  "solido": true,
+  "alto": true
+ },
+ "§": {
+  "sprite": "casillas/hierba",
+  "solido": true
+ },
+ "ø": {
+  "sprite": "casillas/hierba",
+  "solido": true
+ },
+ "v": {
+  "sprite": "casillas/hierba",
+  "base": ".",
+  "solido": true
+ },
+ "ª": {
+  "sprite": "casillas/pared_colorada",
+  "solido": true
+ },
+ "º": {
+  "sprite": "casillas/balcon_colorado",
+  "solido": true
+ },
+ "«": {
+  "sprite": "casillas/puerta_colorada"
+ },
+ "»": {
+  "sprite": "casillas/reloj",
+  "solido": true
+ },
+ "ŧ": {
+  "sprite": "casillas/estatua",
+  "base": "R",
+  "solido": true,
+  "alto": true
+ },
+ "þ": {
+  "sprite": "casillas/palmera",
+  "base": ".",
+  "solido": true,
+  "alto": true
+ },
+ "Þ": {
+  "sprite": "casillas/palmera",
+  "base": "R",
+  "solido": true,
+  "alto": true
+ },
+ "ŕ": {
+  "sprite": "casillas/calzada"
+ },
+ "á": {
+  "sprite": "casillas/calzada"
+ },
+ "ð": {
+  "sprite": "casillas/fachada_bar",
+  "solido": true
+ },
+ "ŋ": {
+  "sprite": "casillas/valla_obras",
+  "base": "R",
+  "solido": true
+ },
+ "ā": {
+  "sprite": "casillas/asfalto"
+ },
+ "ē": {
+  "sprite": "casillas/asfalto_raya_h"
+ },
+ "ī": {
+  "sprite": "casillas/asfalto_raya_v"
+ },
+ "ō": {
+  "sprite": "casillas/cebra_h"
+ },
+ "ū": {
+  "sprite": "casillas/cebra_v"
+ },
+ "ǎ": {
+  "sprite": "casillas/acera"
+ },
+ "ǒ": {
+  "sprite": "casillas/cesped",
+  "adornos": [
+   {
+    "sprite": "casillas/mata",
+    "de_cada_100": 7
+   },
+   {
+    "sprite": "casillas/flor_blanca",
+    "de_cada_100": 3
+   },
+   {
+    "sprite": "casillas/flor_rosa",
+    "de_cada_100": 3
+   },
+   {
+    "sprite": "casillas/flor_amarilla",
+    "de_cada_100": 2
+   }
+  ]
+ },
+ "ǐ": {
+  "sprite": "casillas/seto",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ǔ": {
+  "sprite": "casillas/parterre",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ṫ": {
+  "sprite": "casillas/tomatera",
+  "solido": true
+ },
+ "ḷ": {
+  "sprite": "casillas/lechuga",
+  "solido": true
+ },
+ "ẽ": {
+  "sprite": "casillas/contenedor",
+  "solido": true,
+  "base": "ǎ"
+ },
+ "ỹ": {
+  "sprite": "casillas/pozo",
+  "solido": true,
+  "base": "."
+ },
+ "ǹ": {
+  "sprite": "casillas/naranjo",
+  "base": "ǎ",
+  "solido": true,
+  "alto": true
+ },
+ "ű": {
+  "sprite": "casillas/naranjo",
+  "base": "ǒ",
+  "solido": true,
+  "alto": true
+ },
+ "ő": {
+  "sprite": "casillas/pino",
+  "solido": true,
+  "base": "ǒ",
+  "alto": true
+ },
+ "ǘ": {
+  "sprite": "casillas/banco",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ǚ": {
+  "sprite": "casillas/columpio",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ǜ": {
+  "sprite": "casillas/tobogan",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ȁ": {
+  "sprite": "casillas/nada",
+  "solido": true,
+  "base": "ǎ"
+ },
+ "ȅ": {
+  "sprite": "casillas/nada",
+  "solido": true,
+  "base": "ǒ"
+ },
+ "ǅ": {
+  "sprite": "casillas/nada",
+  "solido": true,
+  "base": "ā"
+ },
+ "ṙ": {
+  "sprite": "casillas/calzada"
+ },
+ "ụ": {
+  "sprite": "casillas/calzada"
+ },
+ "ŷ": {
+  "sprite": "casillas/pared_ocre",
+  "solido": true
+ },
+ "Ŷ": {
+  "sprite": "casillas/balcon_ocre",
+  "solido": true
+ },
+ "ŵ": {
+  "sprite": "casillas/pared_azul",
+  "solido": true
+ },
+ "Ŵ": {
+  "sprite": "casillas/balcon_azul",
+  "solido": true
+ },
+ "ŝ": {
+  "sprite": "casillas/pared_rosa",
+  "solido": true
+ },
+ "Ŝ": {
+  "sprite": "casillas/balcon_rosa",
+  "solido": true
+ },
+ "ǧ": {
+  "sprite": "casillas/losa"
+ },
+ "ĥ": {
+  "sprite": "casillas/parra",
+  "base": "R"
+ },
+ "ň": {
+  "sprite": "casillas/nenufar",
+  "base": "~",
+  "solido": true
+ },
+ "ķ": {
+  "sprite": "casillas/banco",
+  "base": "ǧ",
+  "solido": true
+ },
+ "ļ": {
+  "sprite": "casillas/naranjo",
+  "base": "ǧ",
+  "solido": true,
+  "alto": true
+ },
+ "ƒ": {
+  "sprite": "casillas/fuente",
+  "base": "ǧ",
+  "solido": true
+ },
+ "ŀ": {
+  "sprite": "casillas/mesa_terraza",
+  "base": "ǧ",
+  "solido": true
+ },
+ "ĺ": {
+  "sprite": "casillas/farola",
+  "base": "ǧ",
+  "solido": true,
+  "alto": true
+ },
+ "ǟ": {
+  "sprite": "casillas/pared_tienda",
+  "solido": true
+ },
+ "ǡ": {
+  "sprite": "casillas/suelo_tienda"
+ },
+ "ǭ": {
+  "sprite": "casillas/felpudo"
+ },
+ "Ǣ": {
+  "sprite": "casillas/estante_objetos",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "ǣ": {
+  "sprite": "casillas/estante_bayas",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "Ǥ": {
+  "sprite": "casillas/estante_ataques",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "ǥ": {
+  "sprite": "casillas/estante_extremadura",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "Ǧ": {
+  "sprite": "casillas/estante_caldos",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "Ǩ": {
+  "sprite": "casillas/mostrador",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "Ǯ": {
+  "sprite": "casillas/planta_maceta",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "ǯ": {
+  "sprite": "casillas/mesa_cafe",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "ǰ": {
+  "sprite": "casillas/nada",
+  "solido": true,
+  "base": "ǡ"
+ },
+ "Ƭ": {
+  "sprite": "casillas/talud_s",
+  "solido": true
+ },
+ "ư": {
+  "sprite": "casillas/talud_n",
+  "solido": true
+ },
+ "Ʈ": {
+  "sprite": "casillas/talud_o",
+  "solido": true
+ },
+ "Ư": {
+  "sprite": "casillas/talud_e",
+  "solido": true
+ }
+}

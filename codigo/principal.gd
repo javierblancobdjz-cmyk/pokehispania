@@ -463,6 +463,8 @@ func cabecera_menu() -> Dictionary:
 func hoja_mochila(paginas: int) -> Dictionary:
 	var filas: Array = []
 	var basicos := [["red", "Redes de esparto", ["4a6f8c", "enlace"]], ["red_fina", "Redes finas", ["3f5f8f", "enlace"]], ["unguento", "Ungüentos", ["b4583a", "cruz"]], ["caldo", "Caldos de la abuela", ["b98a35", "cuenco"]]]
+	if Partida.cuantos("cuerda_huida") > 0:
+		basicos.append(["cuerda_huida", "Cuerdas de huida", ["7a5a3a", "enlace"]])
 	for b in basicos:
 		filas.append({"titulo": b[1], "sub": str(Datos.articulo(b[0]).get("descripcion", "")), "cnt": str(Partida.cuantos(b[0])), "icono": [Color(b[2][0]), b[2][1]]})
 	var de_pagina: Array = [-1]
@@ -507,6 +509,8 @@ func hoja_misiones(paginas: Array) -> Dictionary:
 
 func ver_mochila() -> void:
 	var lineas: Array = ["Mochila: %d perras. %d redes de esparto, %d redes finas, %d ungüentos y %d caldos de la abuela." % [Partida.cuantos("perras"), Partida.cuantos("red"), Partida.cuantos("red_fina"), Partida.cuantos("unguento"), Partida.cuantos("caldo")]]
+	if Partida.cuantos("cuerda_huida") > 0:
+		lineas[0] = str(lineas[0]) + " Y %d de cuerda de huida." % Partida.cuantos("cuerda_huida")
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
 			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], Datos.objetos[id].get("descripcion", "")])
@@ -530,6 +534,39 @@ func ver_mochila() -> void:
 		Partida.sumar("caldo", -1)
 		caidas[k]["vida"] = max(1, int(Alimana.vida_max(caidas[k]) * float(Datos.articulo("caldo").get("revive", 0.5))))
 		await decir("%s se toma el caldo y se pone en pie." % Alimana.nombre(caidas[k]))
+	await usar_cuerda()
+
+## Cuerda de huida (se vende en La Alimaña Inglesa): desde la Mochila, en una cueva o en zona salvaje, saca a la
+## entrada de la zona (por donde se pasó de sitio seguro a campo) o, si no se sabe, al sitio de descanso visitado más
+## cercano. Se gasta. En ciudades y casas no pregunta nada. Devuelve true si se ha usado.
+func usar_cuerda() -> bool:
+	var M = mundo
+	if Partida.cuantos("cuerda_huida") <= 0 or not M.visible or not M.es_salvaje(str(M.mapa_id)):
+		return false
+	var k: int = await elegir("Tienes %d de cuerda de huida. ¿Tiras de ella y sales de aquí?" % Partida.cuantos("cuerda_huida"), ["Tirar de la cuerda", "Ahora no"], true, 1)
+	if k != 0:
+		return false
+	var sitio := str(Partida.datos.get("entrada_salvaje", "")).split(" ", false)
+	var xy := (sitio[1] if sitio.size() > 1 else "").split(",")
+	var destino: Array = []
+	if sitio.size() >= 2 and xy.size() == 2 and Datos.mapa(sitio[0]).has("filas") and M.es_salvaje(sitio[0]):
+		destino = [sitio[0], int(xy[0]), int(xy[1]), sitio[2] if sitio.size() > 2 else "abajo"]
+	else:
+		var s: Dictionary = Tiempo.descanso_cercano(str(M.mapa_id))
+		if not s.is_empty():
+			destino = [str(s["mapa"]), int(s["x"]), int(s["y"]) + 1, "arriba"]
+	if destino.is_empty() or (destino[0] == str(M.mapa_id) and destino[1] == M.jx and destino[2] == M.jy):
+		await decir("Tiras de la cuerda, pero ya estás en la entrada. La guardas otra vez.")
+		return false
+	Partida.sumar("cuerda_huida", -1)
+	print("CUERDA de ", M.mapa_id, " a ", destino[0], " ", destino[1], ",", destino[2])
+	await decir("Tiras de la cuerda de huida y desandas el camino.")
+	await M.funde(1.0, 0.5)
+	M.cargar_mapa(destino[0], destino[1], destino[2], destino[3])
+	M.desatascar()
+	await M.funde(0.0, 0.5)
+	await decir("Estás otra vez en la entrada. La cuerda se ha quedado por el camino.")
+	return true
 
 ## Mapa de la región. Devuelve true si el jugador ha viajado a otro sitio.
 func ver_region() -> bool:

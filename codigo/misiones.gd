@@ -10,7 +10,7 @@ extends Node
 ## empieza al topárselo y se cumple sola al ganarle o al cumplir la prueba. Con «sola: si» también se cumple sola.
 ## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
 
-const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "perras": ["perra", "perras"]}
+const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "cuerda_huida": ["cuerda de huida", "cuerdas de huida"], "perras": ["perra", "perras"]}
 
 var _historia: Array = []
 var _historia_de: Array = []

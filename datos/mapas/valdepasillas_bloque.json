@@ -1,6 +1,6 @@
 {
-	"nombre": "Piso de Valdepasillas",
-	"rotulo": "PISO DE LA TÍA REMEDIOS",
+	"nombre": "Casa de la tía Remedios",
+	"rotulo": "CASA DE LA TÍA REMEDIOS",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 31,
-			"ay": 113,
+			"ax": 33,
+			"ay": 72,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 31,
-			"ay": 113,
+			"ax": 33,
+			"ay": 72,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "la tía Remedios",
 			"texto": [
 				"Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas.",
-				"El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come."
+				"El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come.",
+				"Y si te da el catarro en el campo: tomillo y poleo en infusión, bien caliente. Remedios de la tía Remedios."
 			]
 		},
 		{

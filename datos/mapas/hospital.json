@@ -1,6 +1,6 @@
 {
-	"nombre": "Hospital de Badajoz",
-	"rotulo": "HOSPITAL",
+	"nombre": "Ambulatorio de San Roque",
+	"rotulo": "AMBULATORIO",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 4,
-			"ay": 52,
+			"ax": 77,
+			"ay": 19,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 4,
-			"ay": 52,
+			"ax": 77,
+			"ay": 19,
 			"dir": "abajo"
 		}
 	],

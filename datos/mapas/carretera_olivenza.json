@@ -52,24 +52,24 @@
 			"x": 22,
 			"y": 0,
 			"a": "badajoz",
-			"ax": 60,
-			"ay": 128,
+			"ax": 23,
+			"ay": 124,
 			"dir": "arriba"
 		},
 		{
 			"x": 23,
 			"y": 0,
 			"a": "badajoz",
-			"ax": 61,
-			"ay": 128,
+			"ax": 24,
+			"ay": 124,
 			"dir": "arriba"
 		},
 		{
 			"x": 24,
 			"y": 0,
 			"a": "badajoz",
-			"ax": 62,
-			"ay": 128,
+			"ax": 25,
+			"ay": 124,
 			"dir": "arriba"
 		},
 		{

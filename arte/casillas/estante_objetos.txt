@@ -1,0 +1,25 @@
+// Estante de objetos: pociones, cebos y capturaderos
+kkkkkkkkkkkkkkkk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbkkbbbkbbkkbbbk
+kbCkbbkjkbCkbbbk
+kbCCbbjjjbCCbbbk
+kbCCbbjjjbCCbbbk
+kbkkbbkkkbkkbbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbkkkbbkbbbkbbbk
+kbkykbkjkbkjkbbk
+kbkykbjjjbjjjbbk
+kbkkkbjjjbjjjbbk
+kbbbbbkkkbkkkbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+kbkkbbkkbbkkbbbk
+kbCkbbCkbbCkbbbk
+kbCCbbCCbbCCbbbk
+kbCCbbCCbbCCbbbk
+kbkkbbkkbbkkbbbk
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
