@@ -1,0 +1,35 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Casa del abuelo Cesáreo
+rotulo: CASA DEL ABUELO CESÁREO
+interior: si
+region: monfrague
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xLLsssssCx
+02 xssssssssx
+03 xssssssssx
+04 xsssMMsssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> villarreal 6,7 abajo
+5,7 -> villarreal 6,7 abajo
+
+COSAS
+// CAMBIO: da perdigon «Calcetín» por un rabonegro. PROVISIONAL
+COSA 6,3
+tipo: npc
+sprite: personas/abuelo
+id: cesareo_cambio
+nombre: el abuelo Cesáreo
+texto: Abuelo Cesáreo: Fui guía del parque cuarenta años. Ahora solo guío a la perdiz, que se llama Calcetín. | Abuelo Cesáreo: Tráeme un meloncillo, que nunca he tenido uno, y te la cambio.
+
+COSA 1,5
+tipo: objeto
+objeto: caldo

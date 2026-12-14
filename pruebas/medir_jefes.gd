@@ -30,6 +30,11 @@ const CASOS := [
 	# El Viejo del Risco (14-12): tras el barquero, con un equipo de cuatro a nivel 14 (la inicial ya crecida a su segunda forma).
 	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["patirroja", 14], ["granduque", 14]], 3, 0, "Viejo del Risco (lince)"],
 	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["granduque", 14], ["berreon", 14]], 3, 0, "Viejo del Risco (equipo con un solo tierra)"],
+	# Tramo 5 «Tajo arriba» (14-12): quien llega del barquero, con lo ganado por el camino.
+	["pescador_alconetar", "garrovillas", [["INI", 14], ["hozon", 11], ["patirroja", 10], ["rayon", 13]], 3, 0, "pescador del puente 13-13"],
+	["ayudante_herminia", "salto_gitano", [["INI", 15], ["hozon", 12], ["patirroja", 11], ["rayon", 14]], 3, 0, "ayudante de Herminia 15"],
+	["herminia_buitrera", "salto_gitano", [["INI", 15], ["hozon", 12], ["patirroja", 11], ["rayon", 14]], 3, 0, "Herminia 15-16-16"],
+	["herminia_buitrera", "salto_gitano", [["INI", 16], ["hozon", 14], ["patirroja", 13], ["rayon", 15]], 5, 0, "Herminia 15-16-16 (equipo mejor)"],
 ]
 
 var P

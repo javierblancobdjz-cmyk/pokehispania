@@ -1,0 +1,93 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL MONTE DE LAS JARAS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ.,.JJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,.j.JJJ",
+		"JJ....,....JJ",
+		",,,,,,,,,,,,,",
+		"JJ..j.,....JJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaraltajo_centro",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"texto": [
+				"Huellas de perro, frescas. Y de lejos, un ladrido: ¡guau!"
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/furtivo",
+			"id": "furtivo_rezagado",
+			"nombre": "el furtivo rezagado",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "5,2",
+			"especie": "rabonegro",
+			"nivel": 14,
+			"mote": "Alambre",
+			"equipo": "anillona:14:Cepo | hozon:14:Morro",
+			"perras": 150,
+			"texto": [
+				"Furtivo: ¿Tú otra vez? Aquí no pasa nadie."
+			],
+			"texto_gana": [
+				"Furtivo: ¡Me las piro!"
+			],
+			"texto_despues": [
+				"Por aquí no queda nadie. Solo jaras y un ladrido."
+			]
+		}
+	]
+}

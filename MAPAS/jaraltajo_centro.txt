@@ -1,0 +1,54 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: El monte de las jaras
+rotulo: EL CLARO DEL MONTE
+interior: no
+region: monfrague
+al_perder: garrovillas 26,15 arriba
+hierba j: jaral_tajo
+
+MAPA
+   0         1  
+   0123456789012
+00 JJJJJJ,JJJJJJ
+01 JJJJJ...JJJJJ
+02 JJJ...,...JJJ
+03 JJ.jj.,....JJ
+04 JJ.jj.,....JJ
+05 ,,....,....,,
+06 JJ....,.jj.JJ
+07 JJ....,.jj.JJ
+08 JJJ...,...JJJ
+09 JJJJJJ,JJJJJJ
+10 JJJJJJ,JJJJJJ
+FIN
+
+SALIDAS
+6,0 -> villarreal 13,18 arriba
+6,10 -> jaraltajo_1 6,9 arriba
+
+COSAS
+// Canelo (misión 34): se recoge y te sigue hasta Villarreal
+COSA 8,3
+tipo: recoger
+sprite: personas/perro
+objeto_mision: canelo
+sigue: si
+texto: ¡Canelo! Tiene el collar enganchado en un lazo, pero está bien. Lo sueltas y te lame la mano.
+
+COSA 3,6
+tipo: recoger
+sprite: casillas/lazo
+objeto_mision: lazo_tajo
+texto: El escondite del furtivo: un montón de lazos de alambre. Te los llevas para los agentes.
+
+COSA 4,6
+tipo: recoger
+sprite: casillas/lazo
+objeto_mision: lazo_tajo
+texto: Más lazos. Ninguno volverá a coger a nadie.
+
+COSA 7,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Villarreal
+texto: Al norte, Villarreal de San Carlos.

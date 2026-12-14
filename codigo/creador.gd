@@ -41,6 +41,7 @@ static func preparar() -> void:
 	for s in Datos.region.get("sitios", {}):
 		if str(Datos.region["sitios"][s].get("mapa", "")) != "":
 			d["visitados"][str(s)] = true
+			d["visitados"][str(Datos.region["sitios"][s]["mapa"])] = true  # el sitio puede no llamarse como su mapa (Monfragüe = villarreal)
 	for id in ["red", "red_fina", "unguento", "caldo"]:
 		d["objetos"][id] = 99
 	for id in Datos.objetos:

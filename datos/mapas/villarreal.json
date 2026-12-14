@@ -1,0 +1,274 @@
+{
+	"nombre": "Villarreal de San Carlos",
+	"rotulo": "VILLARREAL DE SAN CARLOS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "villarreal 15,15 arriba",
+	"al_entrar": {
+		"texto": [
+			"Villarreal de San Carlos. Una aldea de casas blancas en el corazón de Monfragüe."
+		],
+		"bandera": "visto_villarreal"
+	},
+	"filas": [
+		"EEEEEEEEEEEE,,,EEEEEEEEEEEEE",
+		"E...........,,,............E",
+		"E.E.......E.,,,..........E.E",
+		"E...........,,,..TTTTTTT...E",
+		"E...TTTTT...,,,..TTTTTTT...E",
+		"E...TTTTT...,,,..WWWPWWW...E",
+		"E...WWPWW..f,,,............E",
+		"E...........,,,............E",
+		",,,,,,,,,,,,,,,............E",
+		",,,,,,,,,,,,,,,.f........E.E",
+		",,,,,,,,,,,,,,,............E",
+		"E...........,,,.........f..E",
+		"E...........,,,..TTTTTT....E",
+		"E..vvvvvv...,,,..TTTTTT....E",
+		"E..vhhhhv...,,,..WWPWWW....E",
+		"E..vhhhhv...,,,............E",
+		"E..vvvvvv.E.,,,.........E..E",
+		"E...........,,,.E..........E",
+		"E.E.........,,,............E",
+		"EEEEEEEEEEEE,,,EEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 12,
+			"y": 19,
+			"a": "jaraltajo_centro",
+			"ax": 6,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 19,
+			"a": "jaraltajo_centro",
+			"ax": 6,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 14,
+			"y": 19,
+			"a": "jaraltajo_centro",
+			"ax": 6,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 12,
+			"y": 0,
+			"a": "salto_gitano",
+			"ax": 16,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 0,
+			"a": "salto_gitano",
+			"ax": 17,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 14,
+			"y": 0,
+			"a": "salto_gitano",
+			"ax": 18,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 0,
+			"y": 8,
+			"a": "garrovillas",
+			"ax": 32,
+			"ay": 6,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 9,
+			"a": "garrovillas",
+			"ax": 32,
+			"ay": 7,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 10,
+			"a": "garrovillas",
+			"ax": 32,
+			"ay": 8,
+			"dir": "izquierda"
+		},
+		{
+			"x": 6,
+			"y": 6,
+			"a": "casa_cesareo",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 20,
+			"y": 5,
+			"a": "puesto_guias",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 19,
+			"y": 14,
+			"a": "casa_hospedera",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 11,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Salto del Gitano",
+			"texto": [
+				"Al norte, el Tajo, el Salto del Gitano y el castillo."
+			]
+		},
+		{
+			"x": 1,
+			"y": 7,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Garrovillas",
+			"texto": [
+				"Carretera de Garrovillas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 18,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Al monte",
+			"texto": [
+				"Al sur, el monte de las jaras."
+			]
+		},
+		{
+			"x": 16,
+			"y": 15,
+			"tipo": "prueba",
+			"sprite": "personas/cazador",
+			"id": "eusebio",
+			"nombre": "Eusebio, el cazador",
+			"si_no_bandera": "hecha_eusebio",
+			"pide": "canelo x1",
+			"premio": "red_fina:1",
+			"texto": [
+				"Eusebio: ¿Has visto a mi perro? Rubio, con más prisa que un cartero. Otra vez se me ha escapado."
+			],
+			"texto_cumple": [
+				"Eusebio: ¡Canelo! ¿Y dices que estaba en un lazo? Menos mal que llegaste tú."
+			],
+			"bandera": "hecha_eusebio"
+		},
+		{
+			"x": 16,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/cazador",
+			"id": "eusebio_reto",
+			"nombre": "Eusebio, el cazador",
+			"guion": "combate",
+			"si_bandera": "hecha_eusebio",
+			"especie": "berreon",
+			"nivel": 13,
+			"mote": "Cuernos",
+			"equipo": "perdigon:13:Pinta | gazapin:13:Rabito",
+			"perras": 100,
+			"texto": [
+				"Eusebio: Por lo de Canelo te debo una. ¿Una pelea amistosa?"
+			],
+			"texto_gana": [
+				"Eusebio: Ya decía yo que tenías buena mano con los bichos."
+			],
+			"texto_despues": [
+				"Eusebio: Canelo te ha cogido cariño. Mírale el rabo."
+			]
+		},
+		{
+			"x": 21,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "herminia_villarreal",
+			"nombre": "Herminia, la guía",
+			"texto": [
+				"Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver...",
+				"Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros.",
+				"Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos."
+			]
+		},
+		{
+			"x": 23,
+			"y": 7,
+			"tipo": "prueba",
+			"sprite": "personas/agente",
+			"id": "agentes_lazos",
+			"nombre": "el agente del parque",
+			"pide": "lazo_tajo x2",
+			"premio": "red_fina:2",
+			"texto": [
+				"Agente: Si ves lazos por el monte, tráenoslos. Matan sin mirar a quién."
+			],
+			"texto_cumple": [
+				"Agente: ¡Todo el escondite! Con esto ya no se escapan ni con abogado."
+			],
+			"texto_despues": [
+				"Agente: Los lazos y los cepos mataron muchos linces. Gracias a ti, aquí no queda ninguno."
+			],
+			"bandera": "hecha_agentes_lazos"
+		},
+		{
+			"x": 15,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "hospedera_villarreal",
+			"nombre": "la hospedera",
+			"guion": "curar",
+			"texto": [
+				"Hospedera: Descansa, que en Monfragüe se anda mucho y se duerme poco."
+			]
+		},
+		{
+			"x": 10,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "vecino_villarreal",
+			"nombre": "el vecino",
+			"texto": [
+				"Vecino: Aquí hay más buitres que vecinos. Y los buitres no protestan."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 4,
+			"y1": 4,
+			"x2": 8,
+			"y2": 6,
+			"texto": [
+				"Casas blancas de una planta, encaladas cada primavera."
+			]
+		}
+	]
+}

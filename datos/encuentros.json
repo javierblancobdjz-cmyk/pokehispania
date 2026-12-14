@@ -439,5 +439,154 @@
 			"nivel_min": 9,
 			"nivel_max": 11
 		}
+	],
+	"riberos_tajo": [
+		{
+			"id": "crotora",
+			"peso": 20,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "patirroja",
+			"peso": 20,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 11,
+			"nivel_max": 12
+		},
+		{
+			"id": "zancanegra",
+			"peso": 8,
+			"nivel_min": 12,
+			"nivel_max": 13
+		},
+		{
+			"id": "uniblanca",
+			"peso": 12,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "ocelin",
+			"peso": 10,
+			"nivel_min": 11,
+			"nivel_max": 12
+		}
+	],
+	"garrovillas_dehesa": [
+		{
+			"id": "hozon",
+			"peso": 22,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "rayon",
+			"peso": 18,
+			"nivel_min": 11,
+			"nivel_max": 12
+		},
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 11,
+			"nivel_max": 12
+		},
+		{
+			"id": "patirroja",
+			"peso": 18,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "crotora",
+			"peso": 12,
+			"nivel_min": 11,
+			"nivel_max": 12
+		},
+		{
+			"id": "granduque",
+			"peso": 10,
+			"nivel_min": 12,
+			"nivel_max": 13,
+			"solo_noche": true
+		}
+	],
+	"jaral_tajo": [
+		{
+			"id": "ocelin",
+			"peso": 20,
+			"nivel_min": 12,
+			"nivel_max": 13
+		},
+		{
+			"id": "gazapin",
+			"peso": 22,
+			"nivel_min": 12,
+			"nivel_max": 13
+		},
+		{
+			"id": "rabonegro",
+			"peso": 18,
+			"nivel_min": 12,
+			"nivel_max": 14
+		},
+		{
+			"id": "patirroja",
+			"peso": 18,
+			"nivel_min": 12,
+			"nivel_max": 13
+		},
+		{
+			"id": "anillona",
+			"peso": 14,
+			"nivel_min": 13,
+			"nivel_max": 14,
+			"solo_noche": true
+		}
+	],
+	"salto_gitano": [
+		{
+			"id": "berreon",
+			"peso": 16,
+			"nivel_min": 13,
+			"nivel_max": 14
+		},
+		{
+			"id": "hozon",
+			"peso": 16,
+			"nivel_min": 13,
+			"nivel_max": 14
+		},
+		{
+			"id": "granduque",
+			"peso": 12,
+			"nivel_min": 13,
+			"nivel_max": 15,
+			"solo_noche": true
+		},
+		{
+			"id": "zancanegra",
+			"peso": 12,
+			"nivel_min": 13,
+			"nivel_max": 14
+		},
+		{
+			"id": "rabonegro",
+			"peso": 16,
+			"nivel_min": 13,
+			"nivel_max": 14
+		},
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 13,
+			"nivel_max": 14
+		}
 	]
 }

@@ -1,0 +1,48 @@
+{
+	"nombre": "Iglesia de Garrovillas",
+	"rotulo": "IGLESIA",
+	"interior": true,
+	"region": "garrovillas",
+	"filas": [
+		"xxxxWxxxxx",
+		"xssMMMMssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsnnssnnsx",
+		"xsnnssnnsx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "garrovillas",
+			"ax": 30,
+			"ay": 24,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "garrovillas",
+			"ax": 30,
+			"ay": 24,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "sacristan_garrovillas",
+			"nombre": "el sacristán",
+			"texto": [
+				"Sacristán: Las cigüeñas de la torre vuelven cada año al mismo nido, y cada año lo hacen más grande.",
+				"Sacristán: Este ya pesa más que yo. El que cuenta nidos, que lo apunte."
+			]
+		}
+	]
+}

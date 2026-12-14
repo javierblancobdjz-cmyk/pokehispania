@@ -1,0 +1,36 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Casa de Lucía
+rotulo: CASA DE LUCÍA
+interior: si
+region: garrovillas
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xLLLssssCx
+02 xssssssssx
+03 xssssssssx
+04 xsssMMsssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> garrovillas 25,19 abajo
+5,7 -> garrovillas 25,19 abajo
+
+COSAS
+// CAMBIO de alimañas (mecánica nueva, la hará el Mac): da galapozo «Don Pacho» por un gazapin. PROVISIONAL
+COSA 6,3
+tipo: npc
+sprite: personas/nino
+id: lucia_cambio
+nombre: Lucía
+texto: Lucía: Este galápago se llama Don Pacho y es muy tranquilo. | Lucía: Yo lo que quiero es un conejino. Si me traes un Gazapín, te lo cambio.
+
+COSA 2,2
+tipo: cosa
+sprite: casillas/cesta
+texto: Una cesta con lechugas para Don Pacho.

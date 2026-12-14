@@ -1,0 +1,204 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Garrovillas de Alconétar
+rotulo: GARROVILLAS
+interior: no
+region: garrovillas
+pesca: tajo_pesca
+al_perder: garrovillas 26,15 arriba
+hierba j: garrovillas_dehesa
+
+MAPA
+   0         1         2         3   
+   0123456789012345678901234567890123
+00 EEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEE
+01 EEEEEEEEEEEEEEE.........,,,......E
+02 EEEEEEEEEEEEEEE~~~~~~~~~~!~~~~~~~E
+03 EEEEEEEEEEEEEEE~~~~~~~~~~!~~~~~~~E
+04 EEEEEEEEEEEEEEE~~~~~~~~~~!~~~~~~~E
+05 EEEEEEEEEEEEEEE~~~~~~~~~~!~~~~~~~E
+06 E..............v........b,b,,,,,,,
+07 E......E.......v.f......,,,,,,,,,,
+08 E..E...........v...b....,,,,,,,,,,
+09 E.jjjjj....E...v.....TTTTTTTTTTT.E
+10 E.jjjjj.E......v.....IIIIIIIIIII.E
+11 E.jjjjj........v.....RRRRRRRRRRR.E
+12 E...E..........v....,RRRRRRRRRRR.E
+13 E........E.....v....RRRRRRFRRRRRRE
+14 E..............v....RRRRRRRRRRRRRE
+15 E.......jjjjjE.v....,RRRRRRRRRRR.E
+16 E.E.....jjjjj..v....,RRRRRRRRRRR.E
+17 E.....E.jjjjj..v....,TTTTTTTTTTT.E
+18 ,,,,,...jjjjj..v....,WWWWPWWWWWW.E
+19 ,,,,,,,,,,,,,,,,,,,,,...........NE
+20 ,,,,,jjjj......v............TTTTTE
+21 E...jjjjj.E....v............TTTTTE
+22 E..Ejjjjj......v..f.........TTTTTE
+23 E...jjjjj...E..v......b.....WWPWWE
+24 E..............v.................E
+25 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+0,18 -> riberos_tajo 34,4 izquierda
+0,19 -> riberos_tajo 34,5 izquierda
+0,20 -> riberos_tajo 34,6 izquierda
+33,6 -> villarreal 1,8 derecha
+33,7 -> villarreal 1,9 derecha
+33,8 -> villarreal 1,10 derecha
+24,0 -> jaraltajo_1 6,9 arriba
+25,0 -> jaraltajo_1 6,9 arriba
+26,0 -> jaraltajo_1 6,9 arriba
+25,18 -> casa_lucia 4,6 arriba
+30,23 -> iglesia_garrovillas 4,6 arriba
+
+COSAS
+COSA 1,17
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Riberos del Tajo
+texto: Al oeste, los riberos y Alcántara.
+
+COSA 27,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Al monte
+texto: Puente de Alconétar. Al otro lado, el monte de las jaras y, más allá, Monfragüe.
+
+// ---- la montanera (misión 32): tres cochinos escapados por la dehesa; Fulgencio tapa la cancela hasta que se los devuelves. PROVISIONAL
+COSA 15,19
+tipo: prueba
+sprite: personas/pastor
+id: fulgencio
+nombre: Fulgencio, el porquero
+pide: cochino x3
+bloquea: si
+se_aparta: 16,21
+premio: unguento:2
+texto: Fulgencio: ¡Mis cochinos! Se me han escapao por la dehesa. Hasta que no estén los tres, no abro la cancela.
+texto_cumple: Fulgencio: ¡Ahí están! De otoño a invierno se ponen hasta arriba de bellota: a eso le decimos la montanera.
+texto_despues: Fulgencio: Ha pasao un perro rubio corriendo para el puente. Con más prisa que un cartero.
+
+COSA 3,7
+tipo: recoger
+sprite: alimanas/hozon
+objeto_mision: cochino
+sigue: si
+texto: Un cochino ibérico, negro y con la panza llena de bellota. Te sigue.
+
+COSA 12,12
+tipo: recoger
+sprite: alimanas/hozon
+objeto_mision: cochino
+sigue: si
+texto: Un cochino ibérico, negro y con la panza llena de bellota. Te sigue.
+
+COSA 2,23
+tipo: recoger
+sprite: alimanas/hozon
+objeto_mision: cochino
+sigue: si
+texto: Un cochino ibérico, negro y con la panza llena de bellota. Te sigue.
+
+// el hijo del porquero te reta al verte en el camino del pueblo
+COSA 17,15
+tipo: npc
+sprite: personas/mozo
+id: porquerillo
+nombre: el porquerillo
+guion: combate
+vista: 4
+mira: abajo
+especie: hozon
+nivel: 13
+mote: Morcón
+equipo: rayon:13:Torrezno | gazapin:12:Saltón
+perras: 100
+texto: Porquerillo: ¡A ver si sabes de bichos, forastero!
+texto_gana: Porquerillo: ¡Jopo! Mi padre no se lo va a creer.
+texto_despues: Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo.
+
+// ---- el pescador que tapa el puente de Alconétar (misión 33). PROVISIONAL
+COSA 25,6
+tipo: npc
+sprite: personas/pescador
+id: pescador_alconetar
+nombre: el pescador del puente
+guion: combate
+bloquea: si
+se_aparta: 24,7
+especie: barbillo
+nivel: 12
+mote: Bocón
+equipo: galapozo:12:Lenta | barbillo:12:Plata
+perras: 110
+texto: Pescador: Este puente es mío hasta que se ponga el sol. Si quieres pasar, gáname.
+texto_gana: Pescador: Bueno, pasa. Este puente lo hicieron los romanos en otro sitio, y cuando hicieron el pantano lo desmontaron piedra a piedra y lo montaron aquí.
+texto_despues: Pescador: Al otro lao está el monte de las jaras. El que entra sin saber, sale con barba.
+
+// vecina bajo los soportales: te ve
+COSA 22,12
+tipo: npc
+sprite: personas/senora_migas
+id: vecina_soportales
+nombre: la vecina de los soportales
+guion: combate
+vista: 4
+mira: derecha
+especie: crotora
+nivel: 13
+mote: Picuda
+equipo: uniblanca:12:Chica
+perras: 80
+texto: Vecina: ¡Cucha, un forastero! A ver qué traes.
+texto_gana: Vecina: Pues sí que traes. ¿No te sobrará una perrunilla?
+texto_despues: Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día.
+
+COSA 32,6
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: visto_villarreal
+texto: Carretera cortada por obras. A Villarreal, por el monte: cruzando el puente.
+
+COSA 32,7
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: visto_villarreal
+texto: Carretera cortada por obras. A Villarreal, por el monte: cruzando el puente.
+
+COSA 32,8
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: visto_villarreal
+texto: Carretera cortada por obras. A Villarreal, por el monte: cruzando el puente.
+
+COSA 28,11
+tipo: npc
+sprite: personas/posadera
+id: posadera_garrovillas
+nombre: la posadera
+guion: curar
+texto: Posadera: Siéntate en el poyete, que vienes arrecío.
+
+COSA 30,12
+tipo: npc
+sprite: personas/nino
+id: nino_lagarto
+nombre: el niño de la plaza
+texto: Niño: Mi abuelo dice que los lagartos ocelados son como cocodrilos chiquininos. ¿Me enseñas uno?
+
+// plantas escondidas (hoy ungüento/caldo; serán ROMERO y BELLOTA)
+COSA 13,24
+tipo: objeto
+objeto: caldo
+oculto: si
+
+COSA 31,7
+tipo: objeto
+objeto: unguento
+oculto: si
+
+MIRAR
+21,10-31,10 I: Los soportales de la plaza de Garrovillas. Con lluvia o con sol, aquí se está bien.
+25,1-25,5 !: El puente de Alconétar, romano, del camino que iba de Mérida a Astorga. | Cuando se hizo el embalse lo desmontaron y lo volvieron a montar aquí, piedra a piedra.
+15,1-33,5 ~: El embalse de Alcántara. El Tajo, aquí, parece un lago.
+32,19: La torre de la iglesia, con su nido de cigüeña blanca encima.

@@ -1,0 +1,42 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: El monte de las jaras
+rotulo: EL MONTE DE LAS JARAS
+interior: no
+region: monfrague
+al_perder: garrovillas 26,15 arriba
+hierba j: jaral_tajo
+
+MAPA
+   0         1  
+   0123456789012
+00 JJJJJJ,JJJJJJ
+01 JJJJJ.,.JJJJJ
+02 JJJJ..,..JJJJ
+03 JJJ.j.,.j.JJJ
+04 JJ....,....JJ
+05 ,,,,,,,,,,,,,
+06 J...j.,....JJ
+07 JJJ...,.j.JJJ
+08 JJJJ..,..JJJJ
+09 JJJJJJ,JJJJJJ
+10 JJJJJJ,JJJJJJ
+FIN
+
+SALIDAS
+6,0 -> jaraltajo_1 6,9 arriba
+0,5 -> jaraltajo_5 6,9 arriba
+12,5 -> jaraltajo_1 6,9 arriba
+6,10 -> jaraltajo_1 6,9 arriba
+
+COSAS
+// PISTA de la segunda mitad: huellas de perro y ladridos (dibujo nuevo «huella de perro»; hoy la huella)
+COSA 1,4
+tipo: cosa
+sprite: casillas/huella
+texto: Huellas de perro, frescas. Y de lejos, un ladrido: ¡guau!
+
+// guiño a la Siberia: la flor de cinco manchas también marca la buena
+COSA 1,6
+tipo: cosa
+sprite: casillas/flor_manchada
+texto: Una jara con cinco manchas granates. Como las de la Siberia.

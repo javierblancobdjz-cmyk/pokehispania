@@ -1,0 +1,56 @@
+{
+	"nombre": "Puesto de los guías",
+	"rotulo": "PUESTO DE LOS GUÍAS",
+	"interior": true,
+	"region": "monfrague",
+	"filas": [
+		"xxxxWxxxxx",
+		"xsssssLLLx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssMMMMssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "villarreal",
+			"ax": 20,
+			"ay": 6,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "villarreal",
+			"ax": 20,
+			"ay": 6,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "guia_puesto",
+			"nombre": "el guía de guardia",
+			"texto": [
+				"Guía: El buitre negro hace el nido en lo alto de los árboles, y el leonado en los riscos. Así no se pelean por la casa.",
+				"Guía: Si vas al Salto del Gitano, mira la Peña Falcón con los prismáticos. Está llenita."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "cartel",
+			"texto": [
+				"Tablón: «Se buscan voluntarios para contar nidos. Preguntar por Ulpiano.»"
+			]
+		}
+	]
+}

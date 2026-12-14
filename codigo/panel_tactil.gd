@@ -438,10 +438,6 @@ func _draw() -> void:
 			_boton_t(zona, HUESO, "Seguir", 44, func(): P.pulsar("aceptar"), [], false, "seguir")
 	elif t is PantallaEquipo:
 		_pinta_equipo(t, zona)
-	elif t.get("panel_seguir") == true:
-		# Una pantalla que solo se lee (el cartel de un sitio): «Seguir», y vale tocar en cualquier parte del panel.
-		_boton_t(Rect2(zona.position.x, zona.position.y, zona.size.x, minf(zona.size.y, 220.0)), HUESO, "Seguir", 44, func(): P.pulsar("aceptar"), [], false, "seguir")
-		zonas.append({"r": Rect2(0, 0, w, h), "f": func(): P.pulsar("aceptar")})
 	elif t.has_method("saltar_entrada"):
 		# Combate sin texto abierto: es la entrada, que se puede saltar.
 		if t.intro != "":

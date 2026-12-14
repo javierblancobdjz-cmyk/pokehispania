@@ -12,7 +12,7 @@ al_perder: alcantara 16,13 arriba
 MAPA
    0         1         2         
    012345678901234567890123456789
-00 EEEEEEEEEEEEvvvvvvEEEEEEEEEEEE
+00 EEEEEEEEEEEEv,,,vvEEEEEEEEEEEE
 01 EEEEEEEEEEEE......EEEEEEEEEEEE
 02 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
 03 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
@@ -36,6 +36,10 @@ SALIDAS
 12,17 -> sierra_san_pedro 32,1 abajo
 13,17 -> sierra_san_pedro 33,1 abajo
 14,17 -> sierra_san_pedro 34,1 abajo
+// Tramo 5 (Tajo arriba): al norte del puente, los Riberos del Tajo
+13,0 -> riberos_tajo 3,22 arriba
+14,0 -> riberos_tajo 4,22 arriba
+15,0 -> riberos_tajo 5,22 arriba
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
 7,8 -> casa_cantero 4,6 arriba
@@ -59,8 +63,8 @@ texto: Puente de Alcántara, año 104, en tiempos del emperador Trajano. | Casi 
 COSA 17,1
 tipo: cartel
 sprite: casillas/cartel_arriba
-rotulo: Monfragüe
-texto: Monfragüe, río arriba (próximamente).
+rotulo: Riberos del Tajo
+texto: Al norte, los Riberos del Tajo. Río arriba, Monfragüe.
 
 // ---- el jefe del tramo (misión 29): el tío Lucio, el barquero, en la cabecera del puente. Su barca tapa la otra mitad hasta que pierde.
 // Lo que dice antes y al perder está en su misión (MISIONES/29_el_barquero_del_tajo.txt); paga la misión. «El Abuelo» es un Barbillo.

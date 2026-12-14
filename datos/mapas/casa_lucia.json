@@ -1,0 +1,57 @@
+{
+	"nombre": "Casa de Lucía",
+	"rotulo": "CASA DE LUCÍA",
+	"interior": true,
+	"region": "garrovillas",
+	"filas": [
+		"xxxxWxxxxx",
+		"xLLLssssCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "garrovillas",
+			"ax": 25,
+			"ay": 19,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "garrovillas",
+			"ax": 25,
+			"ay": 19,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "lucia_cambio",
+			"nombre": "Lucía",
+			"texto": [
+				"Lucía: Este galápago se llama Don Pacho y es muy tranquilo.",
+				"Lucía: Yo lo que quiero es un conejino. Si me traes un Gazapín, te lo cambio."
+			]
+		},
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"texto": [
+				"Una cesta con lechugas para Don Pacho."
+			]
+		}
+	]
+}

@@ -1,0 +1,55 @@
+{
+	"nombre": "Casa del abuelo Cesáreo",
+	"rotulo": "CASA DEL ABUELO CESÁREO",
+	"interior": true,
+	"region": "monfrague",
+	"filas": [
+		"xxxxWxxxxx",
+		"xLLsssssCx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsssMMsssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "villarreal",
+			"ax": 6,
+			"ay": 7,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "villarreal",
+			"ax": 6,
+			"ay": 7,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "cesareo_cambio",
+			"nombre": "el abuelo Cesáreo",
+			"texto": [
+				"Abuelo Cesáreo: Fui guía del parque cuarenta años. Ahora solo guío a la perdiz, que se llama Calcetín.",
+				"Abuelo Cesáreo: Tráeme un meloncillo, que nunca he tenido uno, y te la cambio."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"bandera": "cogido_casa_cesareo_1_5"
+		}
+	]
+}

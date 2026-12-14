@@ -1,0 +1,77 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL MONTE DE LAS JARAS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ.,.JJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,.j.JJJ",
+		"JJ....,....JJ",
+		",,,,,,,,,,,,,",
+		"J...j.,....JJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaraltajo_5",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 1,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"texto": [
+				"Huellas de perro, frescas. Y de lejos, un ladrido: ¡guau!"
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/flor_manchada",
+			"texto": [
+				"Una jara con cinco manchas granates. Como las de la Siberia."
+			]
+		}
+	]
+}

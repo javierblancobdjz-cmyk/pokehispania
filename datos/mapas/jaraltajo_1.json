@@ -1,0 +1,99 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL MONTE DE LAS JARAS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ.,.JJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,.j.JJJ",
+		"JJ....,....JJ",
+		",,,,,,,,,,,,,",
+		"JJ..j.,....JJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaraltajo_2",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "garrovillas",
+			"ax": 25,
+			"ay": 1,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/flor_blanca",
+			"texto": [
+				"Un zumbido. Las abejas de la Maruja van y vienen por este lado."
+			]
+		},
+		{
+			"x": 4,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "maruja",
+			"nombre": "la Maruja, colmenera",
+			"texto": [
+				"La Maruja: Se me ha ido un enjambre al monte. Las abejas saben el camino: ve donde zumben.",
+				"La Maruja: La jara pega más que un chicle en la suela. Eso es el ládano, su resina."
+			]
+		},
+		{
+			"x": 8,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/barril",
+			"texto": [
+				"Colmenas de corcho, como las de antes. Dentro, zumbido."
+			]
+		},
+		{
+			"x": 5,
+			"y": 9,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Garrovillas",
+			"texto": [
+				"Al sur, el puente y Garrovillas."
+			]
+		}
+	]
+}

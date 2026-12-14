@@ -189,7 +189,7 @@ func _correr() -> void:
 			if veces[0] > 0:
 				admiten.append(id + " (tocando)")
 	ok(not sin_mapa.is_empty() and admiten.is_empty(), "los sitios sin mapa no admiten viaje y lo dicen (%s): «%s»" % [", ".join(sin_mapa), reg.aviso])
-	ok(sin_mapa.has("zafra") and sin_mapa.has("plasencia") and sin_mapa.has("jerte") and sin_mapa.has("monfrague"), "Zafra, Plasencia, el Jerte y Monfragüe están como próximamente")
+	ok(sin_mapa.has("zafra") and sin_mapa.has("plasencia") and sin_mapa.has("jerte") and not sin_mapa.has("monfrague"), "Zafra, Plasencia y el Jerte están como próximamente; Monfragüe ya tiene mapa (Tajo arriba)")
 	reg.sel = reg.orden.find("merida")
 	reg.aviso = ""
 	reg.entrada("aceptar")

@@ -196,6 +196,7 @@
 		"alcantara",
 		"plasencia",
 		"zafra",
+		"garrovillas",
 		"monfrague",
 		"jerte"
 	],
@@ -473,11 +474,31 @@
 			"x": 0.66,
 			"y": 0.3,
 			"celda": [
-				14,
+				15,
 				7
 			],
-			"nota": "Río arriba por el Tajo, tierra de buitres. Todavía sin dibujar.",
-			"tipo": "sierra"
+			"nota": "Villarreal de San Carlos, el Salto del Gitano y el castillo. Tierra de buitres.",
+			"tipo": "sierra",
+			"mapa": "villarreal",
+			"mapas": [
+				"villarreal",
+				"casa_cesareo",
+				"puesto_guias",
+				"casa_hospedera",
+				"salto_gitano",
+				"ermita_castillo",
+				"jaraltajo_1",
+				"jaraltajo_2",
+				"jaraltajo_3",
+				"jaraltajo_4",
+				"jaraltajo_5",
+				"jaraltajo_centro"
+			],
+			"entrada": {
+				"x": 15,
+				"y": 15,
+				"dir": "arriba"
+			}
 		},
 		"jerte": {
 			"nombre": "Valle del Jerte",
@@ -490,6 +511,31 @@
 			"nota": "Cerezos y gargantas. Todavía sin dibujar.",
 			"corto": "El Jerte",
 			"tipo": "campo"
+		},
+		"garrovillas": {
+			"nombre": "Garrovillas de Alconétar",
+			"x": 0.4,
+			"y": 0.3,
+			"mapa": "garrovillas",
+			"mapas": [
+				"riberos_tajo",
+				"garrovillas",
+				"casa_lucia",
+				"iglesia_garrovillas"
+			],
+			"entrada": {
+				"x": 26,
+				"y": 15,
+				"dir": "arriba"
+			},
+			"nota": "Los riberos del Tajo, la plaza de soportales y el puente romano que se mudó.",
+			"corto": "Garrovillas",
+			"tipo": "ciudad",
+			"rotulo": "arriba",
+			"celda": [
+				12,
+				7
+			]
 		}
 	},
 	"caminos": [
@@ -515,11 +561,27 @@
 		],
 		[
 			"caceres",
-			"monfrague"
+			"monfrague",
+			[
+				[
+					15,
+					11
+				]
+			]
 		],
 		[
 			"monfrague",
-			"plasencia"
+			"plasencia",
+			[
+				[
+					15,
+					4
+				],
+				[
+					14,
+					4
+				]
+			]
 		],
 		[
 			"merida",
@@ -542,12 +604,16 @@
 			"alcantara"
 		],
 		[
-			"alcantara",
-			"monfrague"
-		],
-		[
 			"plasencia",
 			"jerte"
+		],
+		[
+			"alcantara",
+			"garrovillas"
+		],
+		[
+			"garrovillas",
+			"monfrague"
 		]
 	],
 	"salidas": [
@@ -596,6 +662,18 @@
 			],
 			"fondo": [
 				"claro"
+			]
+		},
+		{
+			"salas": [
+				"jaraltajo_1",
+				"jaraltajo_2",
+				"jaraltajo_3",
+				"jaraltajo_4",
+				"jaraltajo_5"
+			],
+			"fondo": [
+				"jaraltajo_centro"
 			]
 		}
 	],

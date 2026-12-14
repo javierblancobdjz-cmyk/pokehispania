@@ -1,0 +1,87 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL CLARO DEL MONTE",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ...JJJJJ",
+		"JJJ...,...JJJ",
+		"JJ.jj.,....JJ",
+		"JJ.jj.,....JJ",
+		",,....,....,,",
+		"JJ....,.jj.JJ",
+		"JJ....,.jj.JJ",
+		"JJJ...,...JJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "villarreal",
+			"ax": 13,
+			"ay": 18,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "recoger",
+			"sprite": "personas/perro",
+			"objeto_mision": "canelo",
+			"sigue": "si",
+			"texto": [
+				"¡Canelo! Tiene el collar enganchado en un lazo, pero está bien. Lo sueltas y te lame la mano."
+			],
+			"bandera": "cogido_jaraltajo_centro_8_3"
+		},
+		{
+			"x": 3,
+			"y": 6,
+			"tipo": "recoger",
+			"sprite": "casillas/lazo",
+			"objeto_mision": "lazo_tajo",
+			"texto": [
+				"El escondite del furtivo: un montón de lazos de alambre. Te los llevas para los agentes."
+			],
+			"bandera": "cogido_jaraltajo_centro_3_6"
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"tipo": "recoger",
+			"sprite": "casillas/lazo",
+			"objeto_mision": "lazo_tajo",
+			"texto": [
+				"Más lazos. Ninguno volverá a coger a nadie."
+			],
+			"bandera": "cogido_jaraltajo_centro_4_6"
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Villarreal",
+			"texto": [
+				"Al norte, Villarreal de San Carlos."
+			]
+		}
+	]
+}

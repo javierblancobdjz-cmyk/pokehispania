@@ -10,7 +10,8 @@ extends Node
 ## y las flores de cada una son la pista. Las que entran en él o salen del claro son de un solo sentido: se mira solo el ancho y la llegada.
 
 const Dialogo = preload("res://codigo/dialogo.gd")
-const LABERINTO := ["jaral_1", "jaral_2", "jaral_3", "jaral_4", "jaral_perro"]
+const LABERINTO := ["jaral_1", "jaral_2", "jaral_3", "jaral_4", "jaral_perro",
+	"jaraltajo_1", "jaraltajo_2", "jaraltajo_3", "jaraltajo_4", "jaraltajo_5", "jaraltajo_centro"]  # el monte de las jaras (Tajo arriba) funciona igual
 const DENTRO := {"arriba": Vector2i(0, 1), "abajo": Vector2i(0, -1), "izquierda": Vector2i(1, 0), "derecha": Vector2i(-1, 0)}
 const FUERA := {"arriba": "arriba", "abajo": "abajo", "izquierda": "izquierda", "derecha": "derecha"}
 const VEC := {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}

@@ -1,0 +1,94 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL MONTE DE LAS JARAS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ.,.JJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,.j.JJJ",
+		"JJ....,....JJ",
+		",,,,,,,,,,,,,",
+		"JJ..j.,....JJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaraltajo_3",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 11,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/flor_blanca",
+			"texto": [
+				"Un zumbido. Las abejas de la Maruja van y vienen por este lado."
+			]
+		},
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "iker_revancha",
+			"nombre": "Iker, perdido",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "abajo",
+			"si_bandera": "vencido_selfi_iker",
+			"especie": "uniblanca",
+			"nivel": 14,
+			"mote": "Zoom",
+			"equipo": "patirroja:13:Retoque | gazapin:14:Viral",
+			"perras": 120,
+			"texto": [
+				"Iker: ¡No tengo ni una raya! Si te gano me sacas de aquí."
+			],
+			"texto_gana": [
+				"Iker: Vale... ¿me dejas ir detrás de ti?"
+			],
+			"texto_despues": [
+				"Iker: Me he comprado unos prismáticos por internet. Bueno, cuando tenga cobertura."
+			]
+		}
+	]
+}

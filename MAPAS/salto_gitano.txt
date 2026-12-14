@@ -1,0 +1,239 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Salto del Gitano
+rotulo: SALTO DEL GITANO
+interior: no
+region: monfrague
+pesca: tajo_pesca
+al_perder: villarreal 15,15 arriba
+hierba j: salto_gitano
+al_entrar: El Tajo se encajona entre la Peña Falcón y el mirador. Arriba, cientos de buitres.
+al_entrar_bandera: visto_salto
+
+MAPA
+   0         1         2         3     
+   012345678901234567890123456789012345
+00 EEEEEEEEEEEEEEEE,,,EEEEZZZZZZZZZZZZZ
+01 E...........E...,,,...ZZZZZZZZZZZZZZ
+02 E..E..........E.,,,.E.ZZZZZZZZZZZZZZ
+03 E.......E.......,,,...ZZZZZZZZZZZZZZ
+04 ,,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ
+05 ,,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ
+06 ,,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ
+07 E..jjjjjjj......,,,..E.ZZZZZZZZZZZZZ
+08 E..jjjjjjj.E....,,,....ZZZZZZZZZZZZZ
+09 E..jjjjjjj......,,,....ZZZZZZZZZZZZZ
+10 ~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~
+11 ~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~
+12 ~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~
+13 EEEEEEEEEEEEE...,,,........Z,,,,,,ZE
+14 EEEEEEEEEEEEE...,,,,,,,,,,,.,,,,,,,E
+15 EEEEEEEEEEEEE...,,,........Z,,,,,,,E
+16 EEEEEEEEEE................EEZZZZZZZE
+17 EEEEEEEEEE,,,,,,..........EEEEEEEEEE
+18 EKAAAAAAAKSSS......UUUUUUUEEEEEEEEEE
+19 EA.TTTTTTASSS..............EEEEEEEEE
+20 EA.TTTTTTASSS...jjjjjjjjjE.EEEEEEEEE
+21 EA.WWWPWW.SSS...jjjjjjjjj..EEEEEEEEE
+22 EA........SSS...jjjjjjjjj..EEEEEEEEE
+23 EA.......A....E............EEEEEEEEE
+24 EA.......A.....jjjjjjjj...EEEEEEEEEE
+25 EAfff....AEEEE.jjjjjjjj....EEEEEEEEE
+26 EAfff....AEEEE.jjjjjjjj....EEEEEEEEE
+27 EAfff....AEEEE.........E...EEEEEEEEE
+28 EKAAAAAAAKEEEEEEEEEEEEEEEEEEEEEEEEEE
+29 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+16,0 -> villarreal 12,1 abajo
+17,0 -> villarreal 13,1 abajo
+18,0 -> villarreal 14,1 abajo
+6,21 -> ermita_castillo 4,6 arriba
+
+COSAS
+COSA 15,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Villarreal
+texto: Al norte, Villarreal de San Carlos.
+
+// Plasencia (tramo 6): cerrado hasta el correo de Herminia. Sin salida todavía: «próximamente».
+COSA 1,4
+tipo: cosa
+sprite: casillas/valla
+texto: Camino de Plasencia y el Jerte (próximamente).
+
+COSA 1,5
+tipo: cosa
+sprite: casillas/valla
+texto: Camino de Plasencia y el Jerte (próximamente).
+
+COSA 1,6
+tipo: cosa
+sprite: casillas/valla
+texto: Camino de Plasencia y el Jerte (próximamente).
+
+COSA 2,3
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Plasencia
+texto: Al oeste, Plasencia y el Jerte (próximamente).
+
+// el guarda del parque: te ve en el camino del mirador
+COSA 20,16
+tipo: npc
+sprite: personas/guarda
+id: guarda_salto
+nombre: el guarda del parque
+guion: combate
+vista: 3
+mira: arriba
+especie: anillona
+nivel: 14
+mote: Rayas
+equipo: zancanegra:14:Tímida | rabonegro:14:Punta
+perras: 120
+texto: Guarda: Alto. Antes de asomarte, demuéstrame que sabes mirar sin molestar.
+texto_gana: Guarda: Bien. Desde el mirador se ve todo y no se molesta a nadie.
+texto_despues: Guarda: Uniforme verde y placa, ¿ves? Así somos los de verdad.
+
+// Ulpiano (misión 37): primero la prueba de la anilla; después te reta
+COSA 23,16
+tipo: prueba
+sprite: personas/anillador
+id: ulpiano
+nombre: Ulpiano, el anillador
+si_no_bandera: hecha_ulpiano
+pide: anilla x1
+premio: red_fina:1
+texto: Ulpiano: ¡Hombre! Mira aquel buitre negro de la peña. Lleva anilla: léemela con los prismáticos desde la orilla.
+texto_cumple: Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas.
+
+COSA 23,16
+tipo: npc
+sprite: personas/anillador
+id: ulpiano_reto
+nombre: Ulpiano, el anillador
+guion: combate
+si_bandera: hecha_ulpiano
+especie: patirroja
+nivel: 14
+mote: Anillada
+equipo: crotora:14:Remera | uniblanca:14:Cernícala
+perras: 120
+texto: Ulpiano: ¿Tienes buen ojo? A ver si también tienes buena mano.
+texto_gana: Ulpiano: Toma, que estos prismáticos ven más lejos que los tuyos.
+texto_despues: Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda.
+
+COSA 22,13
+tipo: recoger
+sprite: casillas/buitre
+objeto_mision: anilla
+si_bandera: visto_salto
+texto: Con los prismáticos, en la Peña Falcón: un buitre negro con una anilla en la pata. Lees el código y lo apuntas.
+
+// el ayudante de Herminia tapa el paso al mirador
+COSA 27,14
+tipo: npc
+sprite: personas/ayudante
+id: ayudante_herminia
+nombre: el ayudante de Herminia
+guion: combate
+bloquea: si
+se_aparta: 26,13
+especie: granduque
+nivel: 15
+mote: Ojazos
+equipo: zancanegra:15:Zancas
+perras: 150
+texto: Ayudante: Para ver a Herminia hay que ganarme a mí. Es la norma del mirador.
+texto_gana: Ayudante: Pasa. Y no le digas que me has ganado tan rápido.
+
+// ---- JEFA DEL TRAMO (misión 38): Herminia la Buitrera. Equipo con las alimañas NUEVAS (calvorote, abantillo, capuchon) en cuanto existan; hoy, sustitutas. Niveles a medir.
+COSA 33,14
+tipo: npc
+sprite: personas/guia
+id: herminia_buitrera
+nombre: Herminia la Buitrera
+guion: combate
+entrada: jefe
+especie: granduque
+nivel: 15
+mote: Calvorote
+equipo: zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra
+texto: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
+texto_entre: Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.
+texto_gana: Herminia: Ganas como mi hermano rema: sin parar. | Herminia: Toma la Insignia del Tajo. Y llévale a Lucio mi respuesta, que yo no me fío del correo.
+perras: 300
+texto_despues: Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas.
+
+// ---- el castillo: Aldonza busca su búho (secundaria), revancha después, y el fotógrafo te ve en la cuesta
+COSA 4,24
+tipo: prueba
+sprite: personas/cetrera
+id: aldonza_buho
+nombre: Aldonza, la cetrera
+si_no_bandera: hecha_aldonza_buho
+pide: buho x1
+premio: caldo:2
+texto: Aldonza: ¡Mi Granduque se ha escapado por las almenas! De noche se le ve mejor: busca dos ojos naranjas.
+texto_cumple: Aldonza: ¡Aquí estás, granuja! El búho real caza de noche y su ulular se oye desde muy lejos.
+
+COSA 4,24
+tipo: npc
+sprite: personas/cetrera
+id: aldonza_revancha
+nombre: Aldonza, la cetrera
+guion: combate
+si_bandera: hecha_aldonza_buho
+especie: uniblanca
+nivel: 15
+mote: Primilla
+equipo: granduque:15:Granduque | barbona:16:Barbona
+perras: 200
+texto: Aldonza: En Cáceres me ganaste. Aquí arriba no me pillas igual.
+texto_gana: Aldonza: Tienes mano. Vuelve a Cáceres cuando quieras, que la torre es tuya.
+
+COSA 8,26
+tipo: recoger
+sprite: alimanas/granduque
+objeto_mision: buho
+texto: Dos ojos naranjas entre las almenas. El Granduque de Aldonza se deja coger.
+
+COSA 13,20
+tipo: npc
+sprite: personas/turista
+id: fotografo_castillo
+nombre: el fotógrafo de rapaces
+guion: combate
+vista: 3
+mira: abajo
+especie: crotora
+nivel: 14
+mote: Teleobjetivo
+equipo: zancanegra:14:Encuadre | granduque:14:Nocturno
+perras: 120
+texto: Fotógrafo: ¡Quieto, que se me va la luz!
+texto_gana: Fotógrafo: Yo sí hago las fotos de lejos, ¿eh? Con este objetivo se le ven las pestañas al buitre.
+texto_despues: Fotógrafo: Al amanecer, arriba del castillo, a veces se posa una imperial.
+
+// plantas escondidas (hoy ungüento/caldo; serán MADROÑO y CANTUESO)
+COSA 7,23
+tipo: objeto
+objeto: caldo
+oculto: si
+
+COSA 24,26
+tipo: objeto
+objeto: unguento
+oculto: si
+
+COSA 30,15
+tipo: cartel
+rotulo: Mirador
+texto: Mirador del Salto del Gitano. Enfrente, la Peña Falcón.
+
+MIRAR
+23,0-35,9 Z: La Peña Falcón. En sus repisas crían buitres leonados, alimoches y cigüeñas negras.
+0,10-35,12 ~: El Tajo, encajonado. Cuentan que un gitano saltó de lado a lado huyendo de los guardias.
+1,18-9,28 AK: El castillo de Monfragüe, en lo alto de la sierra. Desde la torre se ve todo el parque.

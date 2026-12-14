@@ -1135,6 +1135,12 @@
 			"x": 4,
 			"y": 3
 		},
+		"cesareo_cambio": {
+			"nombre": "el abuelo Cesáreo",
+			"mapa": "casa_cesareo",
+			"x": 6,
+			"y": 3
+		},
 		"tio_fabian": {
 			"nombre": "el tío Fabián, el corchero",
 			"mapa": "casa_corchero",
@@ -1158,6 +1164,18 @@
 			"mapa": "casa_cuesta",
 			"x": 6,
 			"y": 5
+		},
+		"tia_felisa": {
+			"nombre": "la tía Felisa",
+			"mapa": "casa_hospedera",
+			"x": 6,
+			"y": 3
+		},
+		"lucia_cambio": {
+			"nombre": "Lucía",
+			"mapa": "casa_lucia",
+			"x": 6,
+			"y": 3
 		},
 		"tia_lucrecia": {
 			"nombre": "la tía Lucrecia",
@@ -1285,11 +1303,53 @@
 			"x": 6,
 			"y": 15
 		},
+		"ermitano_cambio": {
+			"nombre": "el ermitaño",
+			"mapa": "ermita_castillo",
+			"x": 5,
+			"y": 2
+		},
 		"frutera": {
 			"nombre": "la frutera",
 			"mapa": "fruteria",
 			"x": 5,
 			"y": 3
+		},
+		"fulgencio": {
+			"nombre": "Fulgencio, el porquero",
+			"mapa": "garrovillas",
+			"x": 15,
+			"y": 19
+		},
+		"porquerillo": {
+			"nombre": "el porquerillo",
+			"mapa": "garrovillas",
+			"x": 17,
+			"y": 15
+		},
+		"pescador_alconetar": {
+			"nombre": "el pescador del puente",
+			"mapa": "garrovillas",
+			"x": 25,
+			"y": 6
+		},
+		"vecina_soportales": {
+			"nombre": "la vecina de los soportales",
+			"mapa": "garrovillas",
+			"x": 22,
+			"y": 12
+		},
+		"posadera_garrovillas": {
+			"nombre": "la posadera",
+			"mapa": "garrovillas",
+			"x": 28,
+			"y": 11
+		},
+		"nino_lagarto": {
+			"nombre": "el niño de la plaza",
+			"mapa": "garrovillas",
+			"x": 30,
+			"y": 12
 		},
 		"mozo_halconera": {
 			"nombre": "el mozo de la halconera",
@@ -1309,6 +1369,12 @@
 			"x": 7,
 			"y": 3
 		},
+		"sacristan_garrovillas": {
+			"nombre": "el sacristán",
+			"mapa": "iglesia_garrovillas",
+			"x": 5,
+			"y": 2
+		},
 		"botanica": {
 			"nombre": "la botánica",
 			"mapa": "jaral_1",
@@ -1326,6 +1392,30 @@
 			"mapa": "jaral_perro",
 			"x": 8,
 			"y": 3
+		},
+		"maruja": {
+			"nombre": "la Maruja, colmenera",
+			"mapa": "jaraltajo_1",
+			"x": 4,
+			"y": 7
+		},
+		"iker_revancha": {
+			"nombre": "Iker, perdido",
+			"mapa": "jaraltajo_2",
+			"x": 8,
+			"y": 3
+		},
+		"carbonero": {
+			"nombre": "el carbonero",
+			"mapa": "jaraltajo_3",
+			"x": 3,
+			"y": 4
+		},
+		"furtivo_rezagado": {
+			"nombre": "el furtivo rezagado",
+			"mapa": "jaraltajo_5",
+			"x": 6,
+			"y": 1
 		},
 		"profesora": {
 			"nombre": "la Profesora Encina",
@@ -1347,9 +1437,9 @@
 		},
 		"ulpiano": {
 			"nombre": "Ulpiano, el anillador",
-			"mapa": "llanos",
-			"x": 13,
-			"y": 3
+			"mapa": "salto_gitano",
+			"x": 23,
+			"y": 16
 		},
 		"barrigon": {
 			"nombre": "Barrigón",
@@ -1434,6 +1524,90 @@
 			"mapa": "posada",
 			"x": 3,
 			"y": 5
+		},
+		"guia_puesto": {
+			"nombre": "el guía de guardia",
+			"mapa": "puesto_guias",
+			"x": 5,
+			"y": 2
+		},
+		"selfi_jonatan": {
+			"nombre": "Jonatán, el del selfi",
+			"mapa": "riberos_tajo",
+			"x": 32,
+			"y": 14
+		},
+		"selfi_vanesa": {
+			"nombre": "Vanesa, la del selfi",
+			"mapa": "riberos_tajo",
+			"x": 8,
+			"y": 8
+		},
+		"selfi_iker": {
+			"nombre": "Iker, el del selfi",
+			"mapa": "riberos_tajo",
+			"x": 4,
+			"y": 5
+		},
+		"ornitologa_riberos": {
+			"nombre": "la ornitóloga",
+			"mapa": "riberos_tajo",
+			"x": 1,
+			"y": 7
+		},
+		"pescador_riberos": {
+			"nombre": "el pescador de barbos",
+			"mapa": "riberos_tajo",
+			"x": 28,
+			"y": 4
+		},
+		"olivarero_riberos": {
+			"nombre": "el olivarero",
+			"mapa": "riberos_tajo",
+			"x": 10,
+			"y": 20
+		},
+		"guarda_salto": {
+			"nombre": "el guarda del parque",
+			"mapa": "salto_gitano",
+			"x": 20,
+			"y": 16
+		},
+		"ulpiano_reto": {
+			"nombre": "Ulpiano, el anillador",
+			"mapa": "salto_gitano",
+			"x": 23,
+			"y": 16
+		},
+		"ayudante_herminia": {
+			"nombre": "el ayudante de Herminia",
+			"mapa": "salto_gitano",
+			"x": 27,
+			"y": 14
+		},
+		"herminia_buitrera": {
+			"nombre": "Herminia la Buitrera",
+			"mapa": "salto_gitano",
+			"x": 33,
+			"y": 14
+		},
+		"aldonza_buho": {
+			"nombre": "Aldonza, la cetrera",
+			"mapa": "salto_gitano",
+			"x": 4,
+			"y": 24
+		},
+		"aldonza_revancha": {
+			"nombre": "Aldonza, la cetrera",
+			"mapa": "salto_gitano",
+			"x": 4,
+			"y": 24
+		},
+		"fotografo_castillo": {
+			"nombre": "el fotógrafo de rapaces",
+			"mapa": "salto_gitano",
+			"x": 13,
+			"y": 20
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",
@@ -1542,6 +1716,42 @@
 			"mapa": "vegas",
 			"x": 7,
 			"y": 10
+		},
+		"eusebio": {
+			"nombre": "Eusebio, el cazador",
+			"mapa": "villarreal",
+			"x": 16,
+			"y": 15
+		},
+		"eusebio_reto": {
+			"nombre": "Eusebio, el cazador",
+			"mapa": "villarreal",
+			"x": 16,
+			"y": 15
+		},
+		"herminia_villarreal": {
+			"nombre": "Herminia, la guía",
+			"mapa": "villarreal",
+			"x": 21,
+			"y": 7
+		},
+		"agentes_lazos": {
+			"nombre": "el agente del parque",
+			"mapa": "villarreal",
+			"x": 23,
+			"y": 7
+		},
+		"hospedera_villarreal": {
+			"nombre": "la hospedera",
+			"mapa": "villarreal",
+			"x": 15,
+			"y": 11
+		},
+		"vecino_villarreal": {
+			"nombre": "el vecino",
+			"mapa": "villarreal",
+			"x": 10,
+			"y": 12
 		}
 	}
 }

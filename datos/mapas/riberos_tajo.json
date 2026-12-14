@@ -1,0 +1,294 @@
+{
+	"nombre": "Riberos del Tajo",
+	"rotulo": "RIBEROS DEL TAJO",
+	"interior": false,
+	"region": "garrovillas",
+	"pesca": "tajo_pesca",
+	"al_perder": "alcantara 16,13 arriba",
+	"encuentros": {
+		"j": "riberos_tajo"
+	},
+	"al_entrar": {
+		"texto": [
+			"Riberos del Tajo. El río va encajado entre cortados de pizarra.",
+			"Aquí arriba anidan aves que no soportan que las molesten."
+		],
+		"bandera": "visto_riberos"
+	},
+	"filas": [
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"Z~~~ZZZZZZZZ~~~~~~ZZZZZZZ~~~~~~ZZZ.Z",
+		"E...E.....bb......jjjjj.........,,,,",
+		"E....,,,,,,,,,,,,,jjjjj,,,,,,,,,,,,,",
+		"E...E..........b..jjjjj...b.....,,,,",
+		"E...E.,.EEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEEEE.,..EEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEEEE.......bb..................EEEE",
+		"EEEEE.,,,,,,,,,,,,,,,,,,,,,,,,,.EEEE",
+		"EEEEE.................bb......,.EEEE",
+		"EEEEEEEEEUUUUUUUUUUUUEEEEEEEE.,.EEEE",
+		"EEEEEE..E.....E......E...E.EE.,.EEEE",
+		"EEEEEE......E.....jjjjjjj..EE.,..EEE",
+		"EEEEEE............jjjjjjj..EE.,.EEEE",
+		"EEEEEE....E....E...........EE.,.EEEE",
+		"EEEEEEUUUUUEEEEEEEEEEEEEEEEEE.,.EEEE",
+		"EE..........jjjjj...b...........EEEE",
+		"EE.,,,,,,,,,jjjjj,,,,,,,,,,,,,,.EEEE",
+		"EE.,,,..f...jjjjj........b.f....EEEE",
+		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 3,
+			"y": 23,
+			"a": "alcantara",
+			"ax": 13,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 4,
+			"y": 23,
+			"a": "alcantara",
+			"ax": 14,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 23,
+			"a": "alcantara",
+			"ax": 15,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 35,
+			"y": 4,
+			"a": "garrovillas",
+			"ax": 1,
+			"ay": 18,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 5,
+			"a": "garrovillas",
+			"ax": 1,
+			"ay": 19,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 6,
+			"a": "garrovillas",
+			"ax": 1,
+			"ay": 20,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 22,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_abajo",
+			"rotulo": "Alcántara",
+			"texto": [
+				"Al sur, Alcántara y su puente."
+			]
+		},
+		{
+			"x": 34,
+			"y": 3,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"rotulo": "Garrovillas",
+			"texto": [
+				"Al este, Garrovillas de Alconétar."
+			]
+		},
+		{
+			"x": 32,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "selfi_jonatan",
+			"nombre": "Jonatán, el del selfi",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "izquierda",
+			"especie": "crotora",
+			"nivel": 12,
+			"mote": "Likes",
+			"equipo": "patirroja:12:Filtro",
+			"perras": 90,
+			"texto": [
+				"Jonatán: ¡Eh, sal de mi foto!"
+			],
+			"texto_gana": [
+				"Jonatán: Vale, vale. Ya borro la foto."
+			],
+			"texto_despues": [
+				"Jonatán: Dicen que hay un nido de cigüeña negra por aquí. Mi primo dice que eso da muchos me gusta."
+			]
+		},
+		{
+			"x": 8,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "selfi_vanesa",
+			"nombre": "Vanesa, la del selfi",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "izquierda",
+			"especie": "bueyerita",
+			"nivel": 12,
+			"mote": "Story",
+			"equipo": "crotora:12:Directo | galapozo:12:Hashtag",
+			"perras": 90,
+			"texto": [
+				"Vanesa: Tengo trescientos seguidores. ¿Tú cuántos tienes?"
+			],
+			"texto_gana": [
+				"Vanesa: Doscientos noventa y ocho desde que te vi."
+			],
+			"texto_despues": [
+				"Vanesa: Iker se ha ido a por la foto del nido. Yo de ti no le dejaba."
+			]
+		},
+		{
+			"x": 4,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "selfi_iker",
+			"nombre": "Iker, el del selfi",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "3,4",
+			"especie": "uniblanca",
+			"nivel": 13,
+			"mote": "Zoom",
+			"equipo": "patirroja:12:Retoque | gazapin:13:Viral",
+			"perras": 110,
+			"texto": [
+				"Iker: Quita, que voy a por la foto del nido. Desde cerquita sale mejor."
+			],
+			"texto_gana": [
+				"Iker: ¡Pues me voy al monte, y allí no me encuentra nadie!"
+			],
+			"texto_despues": [
+				"Iker se ha ido corriendo hacia el monte."
+			]
+		},
+		{
+			"x": 1,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "ornitologa_riberos",
+			"nombre": "la ornitóloga",
+			"texto": [
+				"Ornitóloga: Chis, que está empollando.",
+				"La cigüeña negra es tímida: si la molestas, puede dejar el nido. Se mira de lejos y con prismáticos."
+			]
+		},
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "alimanas/zancanegra",
+			"texto": [
+				"Al otro lado del agua, en una repisa del cortado, una cigüeña negra en su nido. Ni se mueve."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"bandera": "cogido_riberos_tajo_1_5"
+		},
+		{
+			"x": 28,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "pescador_riberos",
+			"nombre": "el pescador de barbos",
+			"guion": "combate",
+			"vista": 1,
+			"mira": "abajo",
+			"especie": "barbillo",
+			"nivel": 12,
+			"mote": "Bigotes",
+			"equipo": "galapozo:12:Concha",
+			"perras": 80,
+			"texto": [
+				"Pescador: ¡Chacho, que me espantas los barbos!"
+			],
+			"texto_gana": [
+				"Pescador: Pues nada, hoy cenamos tortilla."
+			],
+			"texto_despues": [
+				"Pescador: Los barbos suben el río a frezar. Los pantanos les cortan el camino."
+			]
+		},
+		{
+			"x": 7,
+			"y": 15,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_riberos_tajo_7_15"
+		},
+		{
+			"x": 31,
+			"y": 4,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_riberos_tajo_31_4"
+		},
+		{
+			"x": 10,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "olivarero_riberos",
+			"nombre": "el olivarero",
+			"texto": [
+				"Olivarero: Estos olivos son de mi abuelo.",
+				"Mira tú: por la orilla de arriba se va a Garrovillas, pero el camino da más vueltas que una peonza."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 35,
+			"y2": 3,
+			"solo": "~",
+			"texto": [
+				"El Tajo, embalsado. Bajo el agua quedaron caminos y huertas."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 3,
+			"x2": 35,
+			"y2": 3,
+			"solo": "Z",
+			"texto": [
+				"Un cortado de pizarra. En sus repisas crían las aves más tímidas del río."
+			]
+		}
+	]
+}

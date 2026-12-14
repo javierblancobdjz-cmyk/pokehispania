@@ -1,0 +1,58 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: El monte de las jaras
+rotulo: EL MONTE DE LAS JARAS
+interior: no
+region: monfrague
+al_perder: garrovillas 26,15 arriba
+hierba j: jaral_tajo
+
+MAPA
+   0         1  
+   0123456789012
+00 JJJJJJ,JJJJJJ
+01 JJJJJ.,.JJJJJ
+02 JJJJ..,..JJJJ
+03 JJJ.j.,.j.JJJ
+04 JJ....,....JJ
+05 ,,,,,,,,,,,,,
+06 JJ..j.,....JJ
+07 JJJ...,.j.JJJ
+08 JJJJ..,..JJJJ
+09 JJJJJJ,JJJJJJ
+10 JJJJJJ,JJJJJJ
+FIN
+
+SALIDAS
+6,0 -> jaraltajo_4 6,9 arriba
+0,5 -> jaraltajo_1 6,9 arriba
+12,5 -> jaraltajo_1 6,9 arriba
+6,10 -> jaraltajo_1 6,9 arriba
+
+COSAS
+// PISTA: abejas zumbando junto a la salida buena (dibujo nuevo «abejas», animado; hoy flor blanca)
+COSA 7,1
+tipo: cosa
+sprite: casillas/flor_blanca
+texto: Un zumbido. Las abejas de la Maruja van y vienen por este lado.
+
+COSA 3,4
+tipo: npc
+sprite: personas/vecino
+id: carbonero
+nombre: el carbonero
+guion: combate
+vista: 3
+mira: derecha
+especie: rabonegro
+nivel: 13
+mote: Tizón
+equipo: gazapin:13:Ceniza
+perras: 100
+texto: Carbonero: ¡Quieto, que me pisas la leña!
+texto_gana: Carbonero: Con jara se calentaban los hornos del pan, que arde vivo. | Carbonero: Y cuando hay un fuego, la jara es la primera en volver: sus semillas esperan el calor.
+texto_despues: Carbonero: Desde aquí ya no hay abejas. Escucha: ¿no oyes un perro?
+
+COSA 9,7
+tipo: objeto
+objeto: unguento
+oculto: si

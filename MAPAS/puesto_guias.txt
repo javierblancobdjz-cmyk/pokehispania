@@ -1,0 +1,35 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Puesto de los guías
+rotulo: PUESTO DE LOS GUÍAS
+interior: si
+region: monfrague
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xsssssLLLx
+02 xssssssssx
+03 xssssssssx
+04 xssMMMMssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> villarreal 20,6 abajo
+5,7 -> villarreal 20,6 abajo
+
+COSAS
+// encargos de captura y el censo de nidos: el tablón de los guías. PROVISIONAL
+COSA 5,2
+tipo: npc
+sprite: personas/guia
+id: guia_puesto
+nombre: el guía de guardia
+texto: Guía: El buitre negro hace el nido en lo alto de los árboles, y el leonado en los riscos. Así no se pelean por la casa. | Guía: Si vas al Salto del Gitano, mira la Peña Falcón con los prismáticos. Está llenita.
+
+COSA 2,1
+tipo: cartel
+texto: Tablón: «Se buscan voluntarios para contar nidos. Preguntar por Ulpiano.»

@@ -1,0 +1,55 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: El monte de las jaras
+rotulo: EL MONTE DE LAS JARAS
+interior: no
+region: monfrague
+al_perder: garrovillas 26,15 arriba
+hierba j: jaral_tajo
+
+MAPA
+   0         1  
+   0123456789012
+00 JJJJJJ,JJJJJJ
+01 JJJJJ.,.JJJJJ
+02 JJJJ..,..JJJJ
+03 JJJ.j.,.j.JJJ
+04 JJ....,....JJ
+05 ,,,,,,,,,,,,,
+06 JJ..j.,....JJ
+07 JJJ...,.j.JJJ
+08 JJJJ..,..JJJJ
+09 JJJJJJ,JJJJJJ
+10 JJJJJJ,JJJJJJ
+FIN
+
+SALIDAS
+6,0 -> jaraltajo_1 6,9 arriba
+0,5 -> jaraltajo_1 6,9 arriba
+12,5 -> jaraltajo_3 6,9 arriba
+6,10 -> jaraltajo_1 6,9 arriba
+
+COSAS
+// PISTA: abejas zumbando junto a la salida buena (dibujo nuevo «abejas», animado; hoy flor blanca)
+COSA 11,4
+tipo: cosa
+sprite: casillas/flor_blanca
+texto: Un zumbido. Las abejas de la Maruja van y vienen por este lado.
+
+// revancha de Iker: perdido, te ve (vista 3 hacia abajo)
+COSA 8,3
+tipo: npc
+sprite: personas/mozo
+id: iker_revancha
+nombre: Iker, perdido
+guion: combate
+vista: 3
+mira: abajo
+si_bandera: vencido_selfi_iker
+especie: uniblanca
+nivel: 14
+mote: Zoom
+equipo: patirroja:13:Retoque | gazapin:14:Viral
+perras: 120
+texto: Iker: ¡No tengo ni una raya! Si te gano me sacas de aquí.
+texto_gana: Iker: Vale... ¿me dejas ir detrás de ti?
+texto_despues: Iker: Me he comprado unos prismáticos por internet. Bueno, cuando tenga cobertura.

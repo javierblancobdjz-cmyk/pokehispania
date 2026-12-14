@@ -6,7 +6,7 @@
 	"pesca": "tajo_pesca",
 	"al_perder": "alcantara 16,13 arriba",
 	"filas": [
-		"EEEEEEEEEEEEvvvvvvEEEEEEEEEEEE",
+		"EEEEEEEEEEEEv,,,vvEEEEEEEEEEEE",
 		"EEEEEEEEEEEE......EEEEEEEEEEEE",
 		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
 		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
@@ -49,6 +49,30 @@
 			"ax": 34,
 			"ay": 1,
 			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 0,
+			"a": "riberos_tajo",
+			"ax": 3,
+			"ay": 22,
+			"dir": "arriba"
+		},
+		{
+			"x": 14,
+			"y": 0,
+			"a": "riberos_tajo",
+			"ax": 4,
+			"ay": 22,
+			"dir": "arriba"
+		},
+		{
+			"x": 15,
+			"y": 0,
+			"a": "riberos_tajo",
+			"ax": 5,
+			"ay": 22,
+			"dir": "arriba"
 		},
 		{
 			"x": 7,
@@ -109,9 +133,9 @@
 			"y": 1,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_arriba",
-			"rotulo": "Monfragüe",
+			"rotulo": "Riberos del Tajo",
 			"texto": [
-				"Monfragüe, río arriba (próximamente)."
+				"Al norte, los Riberos del Tajo. Río arriba, Monfragüe."
 			]
 		},
 		{

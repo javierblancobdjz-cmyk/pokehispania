@@ -1,0 +1,31 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Iglesia de Garrovillas
+rotulo: IGLESIA
+interior: si
+region: garrovillas
+
+MAPA
+   0         
+   0123456789
+00 xxxxWxxxxx
+01 xssMMMMssx
+02 xssssssssx
+03 xssssssssx
+04 xsnnssnnsx
+05 xsnnssnnsx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+4,7 -> garrovillas 30,24 abajo
+5,7 -> garrovillas 30,24 abajo
+
+COSAS
+// censo de nidos: el sacristán (cigüeña blanca de la torre). PROVISIONAL
+COSA 5,2
+tipo: npc
+sprite: personas/campanero
+id: sacristan_garrovillas
+nombre: el sacristán
+texto: Sacristán: Las cigüeñas de la torre vuelven cada año al mismo nido, y cada año lo hacen más grande. | Sacristán: Este ya pesa más que yo. El que cuenta nidos, que lo apunte.

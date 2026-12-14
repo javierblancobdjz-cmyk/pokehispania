@@ -1,0 +1,102 @@
+{
+	"nombre": "El monte de las jaras",
+	"rotulo": "EL MONTE DE LAS JARAS",
+	"interior": false,
+	"region": "monfrague",
+	"al_perder": "garrovillas 26,15 arriba",
+	"encuentros": {
+		"j": "jaral_tajo"
+	},
+	"filas": [
+		"JJJJJJ,JJJJJJ",
+		"JJJJJ.,.JJJJJ",
+		"JJJJ..,..JJJJ",
+		"JJJ.j.,.j.JJJ",
+		"JJ....,....JJ",
+		",,,,,,,,,,,,,",
+		"JJ..j.,....JJ",
+		"JJJ...,.j.JJJ",
+		"JJJJ..,..JJJJ",
+		"JJJJJJ,JJJJJJ",
+		"JJJJJJ,JJJJJJ"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "jaraltajo_4",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 5,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 6,
+			"y": 10,
+			"a": "jaraltajo_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/flor_blanca",
+			"texto": [
+				"Un zumbido. Las abejas de la Maruja van y vienen por este lado."
+			]
+		},
+		{
+			"x": 3,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "carbonero",
+			"nombre": "el carbonero",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "derecha",
+			"especie": "rabonegro",
+			"nivel": 13,
+			"mote": "Tizón",
+			"equipo": "gazapin:13:Ceniza",
+			"perras": 100,
+			"texto": [
+				"Carbonero: ¡Quieto, que me pisas la leña!"
+			],
+			"texto_gana": [
+				"Carbonero: Con jara se calentaban los hornos del pan, que arde vivo.",
+				"Carbonero: Y cuando hay un fuego, la jara es la primera en volver: sus semillas esperan el calor."
+			],
+			"texto_despues": [
+				"Carbonero: Desde aquí ya no hay abejas. Escucha: ¿no oyes un perro?"
+			]
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_jaraltajo_3_9_7"
+		}
+	]
+}

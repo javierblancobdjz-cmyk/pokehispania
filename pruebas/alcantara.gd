@@ -924,7 +924,7 @@ func _correr() -> void:
 	await ir_y_hablar(15, 6, "derecha")
 	ok(dicho("Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.", marca), "apartado, repite lo de Monfragüe")
 	r = await ir_a(14, 1)
-	ok(r == "llega" and str(M.objeto_en(17, 1).get("texto", [""])[0]) == "Monfragüe, río arriba (próximamente)." and not M.transitable(14, 0), "se cruza el puente andando hasta la valla y el cartel de Monfragüe (%s)" % r)
+	ok(r == "llega" and str(M.objeto_en(17, 1).get("texto", [""])[0]) == "Al norte, los Riberos del Tajo. Río arriba, Monfragüe." and M.transitable(14, 0) and Datos.mapa("alcantara")["salidas"].any(func(s): return int(s["x"]) == 14 and int(s["y"]) == 0 and str(s["a"]) == "riberos_tajo"), "se cruza el puente andando hasta el cartel y el camino, ya abierto, a los Riberos del Tajo (%s)" % r)
 	var todas := true
 	for m in Misiones.lista():
 		if Misiones.estado(m["id"]) != "hecha":

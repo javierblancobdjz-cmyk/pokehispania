@@ -1,0 +1,135 @@
+// Mapa nuevo del tramo 5 «Tajo arriba» (propuesta de Claude, 14-12-2026). Textos PROVISIONALES: el guion va aparte, pendiente de Javier.
+nombre: Villarreal de San Carlos
+rotulo: VILLARREAL DE SAN CARLOS
+interior: no
+region: monfrague
+al_perder: villarreal 15,15 arriba
+al_entrar: Villarreal de San Carlos. Una aldea de casas blancas en el corazón de Monfragüe.
+al_entrar_bandera: visto_villarreal
+
+MAPA
+   0         1         2       
+   0123456789012345678901234567
+00 EEEEEEEEEEEE,,,EEEEEEEEEEEEE
+01 E...........,,,............E
+02 E.E.......E.,,,..........E.E
+03 E...........,,,..TTTTTTT...E
+04 E...TTTTT...,,,..TTTTTTT...E
+05 E...TTTTT...,,,..WWWPWWW...E
+06 E...WWPWW..f,,,............E
+07 E...........,,,............E
+08 ,,,,,,,,,,,,,,,............E
+09 ,,,,,,,,,,,,,,,.f........E.E
+10 ,,,,,,,,,,,,,,,............E
+11 E...........,,,.........f..E
+12 E...........,,,..TTTTTT....E
+13 E..vvvvvv...,,,..TTTTTT....E
+14 E..vhhhhv...,,,..WWPWWW....E
+15 E..vhhhhv...,,,............E
+16 E..vvvvvv.E.,,,.........E..E
+17 E...........,,,.E..........E
+18 E.E.........,,,............E
+19 EEEEEEEEEEEE,,,EEEEEEEEEEEEE
+FIN
+
+SALIDAS
+12,19 -> jaraltajo_centro 6,1 abajo
+13,19 -> jaraltajo_centro 6,1 abajo
+14,19 -> jaraltajo_centro 6,1 abajo
+12,0 -> salto_gitano 16,1 abajo
+13,0 -> salto_gitano 17,1 abajo
+14,0 -> salto_gitano 18,1 abajo
+0,8 -> garrovillas 32,6 izquierda
+0,9 -> garrovillas 32,7 izquierda
+0,10 -> garrovillas 32,8 izquierda
+6,6 -> casa_cesareo 4,6 arriba
+20,5 -> puesto_guias 4,6 arriba
+19,14 -> casa_hospedera 4,6 arriba
+
+COSAS
+COSA 11,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Salto del Gitano
+texto: Al norte, el Tajo, el Salto del Gitano y el castillo.
+
+COSA 1,7
+tipo: cartel
+sprite: casillas/cartel_izquierda
+rotulo: Garrovillas
+texto: Carretera de Garrovillas.
+
+COSA 15,18
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Al monte
+texto: Al sur, el monte de las jaras.
+
+// Eusebio (misión 35): antes, la prueba (pide a Canelo); después, te reta por agradecimiento (opcional)
+COSA 16,15
+tipo: prueba
+sprite: personas/cazador
+id: eusebio
+nombre: Eusebio, el cazador
+si_no_bandera: hecha_eusebio
+pide: canelo x1
+premio: red_fina:1
+texto: Eusebio: ¿Has visto a mi perro? Rubio, con más prisa que un cartero. Otra vez se me ha escapado.
+texto_cumple: Eusebio: ¡Canelo! ¿Y dices que estaba en un lazo? Menos mal que llegaste tú.
+
+COSA 16,15
+tipo: npc
+sprite: personas/cazador
+id: eusebio_reto
+nombre: Eusebio, el cazador
+guion: combate
+si_bandera: hecha_eusebio
+especie: berreon
+nivel: 13
+mote: Cuernos
+equipo: perdigon:13:Pinta | gazapin:13:Rabito
+perras: 100
+texto: Eusebio: Por lo de Canelo te debo una. ¿Una pelea amistosa?
+texto_gana: Eusebio: Ya decía yo que tenías buena mano con los bichos.
+texto_despues: Eusebio: Canelo te ha cogido cariño. Mírale el rabo.
+
+// Herminia, la guía, recibe la lata de perrunillas (misión 35; la lata es mecánica nueva). PROVISIONAL
+COSA 21,7
+tipo: npc
+sprite: personas/guia
+id: herminia_villarreal
+nombre: Herminia, la guía
+texto: Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver... | Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.
+
+// los agentes del parque: entregarles los lazos (premio extra)
+COSA 23,7
+tipo: prueba
+sprite: personas/agente
+id: agentes_lazos
+nombre: el agente del parque
+pide: lazo_tajo x2
+premio: red_fina:2
+texto: Agente: Si ves lazos por el monte, tráenoslos. Matan sin mirar a quién.
+texto_cumple: Agente: ¡Todo el escondite! Con esto ya no se escapan ni con abogado.
+texto_despues: Agente: Los lazos y los cepos mataron muchos linces. Gracias a ti, aquí no queda ninguno.
+
+COSA 15,11
+tipo: npc
+sprite: personas/posadera
+id: hospedera_villarreal
+nombre: la hospedera
+guion: curar
+texto: Hospedera: Descansa, que en Monfragüe se anda mucho y se duerme poco.
+
+// el bar de la plaza: un vecino que habla de buitres (frase)
+COSA 10,12
+tipo: npc
+sprite: personas/vecino
+id: vecino_villarreal
+nombre: el vecino
+texto: Vecino: Aquí hay más buitres que vecinos. Y los buitres no protestan.
+
+// cerrado de obras hasta que se recoge a Canelo: así el monte de las jaras es obligatorio a la ida
+
+MIRAR
+4,4-8,6: Casas blancas de una planta, encaladas cada primavera.

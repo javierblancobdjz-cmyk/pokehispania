@@ -1,0 +1,392 @@
+{
+	"nombre": "Salto del Gitano",
+	"rotulo": "SALTO DEL GITANO",
+	"interior": false,
+	"region": "monfrague",
+	"pesca": "tajo_pesca",
+	"al_perder": "villarreal 15,15 arriba",
+	"encuentros": {
+		"j": "salto_gitano"
+	},
+	"al_entrar": {
+		"texto": [
+			"El Tajo se encajona entre la Peña Falcón y el mirador. Arriba, cientos de buitres."
+		],
+		"bandera": "visto_salto"
+	},
+	"filas": [
+		"EEEEEEEEEEEEEEEE,,,EEEEZZZZZZZZZZZZZ",
+		"E...........E...,,,...ZZZZZZZZZZZZZZ",
+		"E..E..........E.,,,.E.ZZZZZZZZZZZZZZ",
+		"E.......E.......,,,...ZZZZZZZZZZZZZZ",
+		",,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ",
+		",,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ",
+		",,,,,,,,,,,,,,,,,,,....ZZZZZZZZZZZZZ",
+		"E..jjjjjjj......,,,..E.ZZZZZZZZZZZZZ",
+		"E..jjjjjjj.E....,,,....ZZZZZZZZZZZZZ",
+		"E..jjjjjjj......,,,....ZZZZZZZZZZZZZ",
+		"~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~",
+		"EEEEEEEEEEEEE...,,,........Z,,,,,,ZE",
+		"EEEEEEEEEEEEE...,,,,,,,,,,,.,,,,,,,E",
+		"EEEEEEEEEEEEE...,,,........Z,,,,,,,E",
+		"EEEEEEEEEE................EEZZZZZZZE",
+		"EEEEEEEEEE,,,,,,..........EEEEEEEEEE",
+		"EKAAAAAAAKSSS......UUUUUUUEEEEEEEEEE",
+		"EA.TTTTTTASSS..............EEEEEEEEE",
+		"EA.TTTTTTASSS...jjjjjjjjjE.EEEEEEEEE",
+		"EA.WWWPWW.SSS...jjjjjjjjj..EEEEEEEEE",
+		"EA........SSS...jjjjjjjjj..EEEEEEEEE",
+		"EA.......A....E............EEEEEEEEE",
+		"EA.......A.....jjjjjjjj...EEEEEEEEEE",
+		"EAfff....AEEEE.jjjjjjjj....EEEEEEEEE",
+		"EAfff....AEEEE.jjjjjjjj....EEEEEEEEE",
+		"EAfff....AEEEE.........E...EEEEEEEEE",
+		"EKAAAAAAAKEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 16,
+			"y": 0,
+			"a": "villarreal",
+			"ax": 12,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 17,
+			"y": 0,
+			"a": "villarreal",
+			"ax": 13,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 18,
+			"y": 0,
+			"a": "villarreal",
+			"ax": 14,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 21,
+			"a": "ermita_castillo",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 15,
+			"y": 1,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Villarreal",
+			"texto": [
+				"Al norte, Villarreal de San Carlos."
+			]
+		},
+		{
+			"x": 1,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"texto": [
+				"Camino de Plasencia y el Jerte (próximamente)."
+			]
+		},
+		{
+			"x": 1,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"texto": [
+				"Camino de Plasencia y el Jerte (próximamente)."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"texto": [
+				"Camino de Plasencia y el Jerte (próximamente)."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_izquierda",
+			"rotulo": "Plasencia",
+			"texto": [
+				"Al oeste, Plasencia y el Jerte (próximamente)."
+			]
+		},
+		{
+			"x": 20,
+			"y": 16,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_salto",
+			"nombre": "el guarda del parque",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "arriba",
+			"especie": "anillona",
+			"nivel": 14,
+			"mote": "Rayas",
+			"equipo": "zancanegra:14:Tímida | rabonegro:14:Punta",
+			"perras": 120,
+			"texto": [
+				"Guarda: Alto. Antes de asomarte, demuéstrame que sabes mirar sin molestar."
+			],
+			"texto_gana": [
+				"Guarda: Bien. Desde el mirador se ve todo y no se molesta a nadie."
+			],
+			"texto_despues": [
+				"Guarda: Uniforme verde y placa, ¿ves? Así somos los de verdad."
+			]
+		},
+		{
+			"x": 23,
+			"y": 16,
+			"tipo": "prueba",
+			"sprite": "personas/anillador",
+			"id": "ulpiano",
+			"nombre": "Ulpiano, el anillador",
+			"si_no_bandera": "hecha_ulpiano",
+			"pide": "anilla x1",
+			"premio": "red_fina:1",
+			"texto": [
+				"Ulpiano: ¡Hombre! Mira aquel buitre negro de la peña. Lleva anilla: léemela con los prismáticos desde la orilla."
+			],
+			"texto_cumple": [
+				"Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas."
+			],
+			"bandera": "hecha_ulpiano"
+		},
+		{
+			"x": 23,
+			"y": 16,
+			"tipo": "npc",
+			"sprite": "personas/anillador",
+			"id": "ulpiano_reto",
+			"nombre": "Ulpiano, el anillador",
+			"guion": "combate",
+			"si_bandera": "hecha_ulpiano",
+			"especie": "patirroja",
+			"nivel": 14,
+			"mote": "Anillada",
+			"equipo": "crotora:14:Remera | uniblanca:14:Cernícala",
+			"perras": 120,
+			"texto": [
+				"Ulpiano: ¿Tienes buen ojo? A ver si también tienes buena mano."
+			],
+			"texto_gana": [
+				"Ulpiano: Toma, que estos prismáticos ven más lejos que los tuyos."
+			],
+			"texto_despues": [
+				"Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda."
+			]
+		},
+		{
+			"x": 22,
+			"y": 13,
+			"tipo": "recoger",
+			"sprite": "casillas/buitre",
+			"objeto_mision": "anilla",
+			"si_bandera": "visto_salto",
+			"texto": [
+				"Con los prismáticos, en la Peña Falcón: un buitre negro con una anilla en la pata. Lees el código y lo apuntas."
+			],
+			"bandera": "cogido_salto_gitano_22_13"
+		},
+		{
+			"x": 27,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/ayudante",
+			"id": "ayudante_herminia",
+			"nombre": "el ayudante de Herminia",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "26,13",
+			"especie": "granduque",
+			"nivel": 15,
+			"mote": "Ojazos",
+			"equipo": "zancanegra:15:Zancas",
+			"perras": 150,
+			"texto": [
+				"Ayudante: Para ver a Herminia hay que ganarme a mí. Es la norma del mirador."
+			],
+			"texto_gana": [
+				"Ayudante: Pasa. Y no le digas que me has ganado tan rápido."
+			]
+		},
+		{
+			"x": 33,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "herminia_buitrera",
+			"nombre": "Herminia la Buitrera",
+			"guion": "combate",
+			"entrada": "jefe",
+			"especie": "granduque",
+			"nivel": 15,
+			"mote": "Calvorote",
+			"equipo": "zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra",
+			"texto": [
+				"Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda.",
+				"Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!"
+			],
+			"texto_entre": "Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.",
+			"texto_gana": [
+				"Herminia: Ganas como mi hermano rema: sin parar.",
+				"Herminia: Toma la Insignia del Tajo. Y llévale a Lucio mi respuesta, que yo no me fío del correo."
+			],
+			"perras": 300,
+			"texto_despues": [
+				"Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas."
+			]
+		},
+		{
+			"x": 4,
+			"y": 24,
+			"tipo": "prueba",
+			"sprite": "personas/cetrera",
+			"id": "aldonza_buho",
+			"nombre": "Aldonza, la cetrera",
+			"si_no_bandera": "hecha_aldonza_buho",
+			"pide": "buho x1",
+			"premio": "caldo:2",
+			"texto": [
+				"Aldonza: ¡Mi Granduque se ha escapado por las almenas! De noche se le ve mejor: busca dos ojos naranjas."
+			],
+			"texto_cumple": [
+				"Aldonza: ¡Aquí estás, granuja! El búho real caza de noche y su ulular se oye desde muy lejos."
+			],
+			"bandera": "hecha_aldonza_buho"
+		},
+		{
+			"x": 4,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/cetrera",
+			"id": "aldonza_revancha",
+			"nombre": "Aldonza, la cetrera",
+			"guion": "combate",
+			"si_bandera": "hecha_aldonza_buho",
+			"especie": "uniblanca",
+			"nivel": 15,
+			"mote": "Primilla",
+			"equipo": "granduque:15:Granduque | barbona:16:Barbona",
+			"perras": 200,
+			"texto": [
+				"Aldonza: En Cáceres me ganaste. Aquí arriba no me pillas igual."
+			],
+			"texto_gana": [
+				"Aldonza: Tienes mano. Vuelve a Cáceres cuando quieras, que la torre es tuya."
+			]
+		},
+		{
+			"x": 8,
+			"y": 26,
+			"tipo": "recoger",
+			"sprite": "alimanas/granduque",
+			"objeto_mision": "buho",
+			"texto": [
+				"Dos ojos naranjas entre las almenas. El Granduque de Aldonza se deja coger."
+			],
+			"bandera": "cogido_salto_gitano_8_26"
+		},
+		{
+			"x": 13,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "fotografo_castillo",
+			"nombre": "el fotógrafo de rapaces",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "abajo",
+			"especie": "crotora",
+			"nivel": 14,
+			"mote": "Teleobjetivo",
+			"equipo": "zancanegra:14:Encuadre | granduque:14:Nocturno",
+			"perras": 120,
+			"texto": [
+				"Fotógrafo: ¡Quieto, que se me va la luz!"
+			],
+			"texto_gana": [
+				"Fotógrafo: Yo sí hago las fotos de lejos, ¿eh? Con este objetivo se le ven las pestañas al buitre."
+			],
+			"texto_despues": [
+				"Fotógrafo: Al amanecer, arriba del castillo, a veces se posa una imperial."
+			]
+		},
+		{
+			"x": 7,
+			"y": 23,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"oculto": "si",
+			"bandera": "cogido_salto_gitano_7_23"
+		},
+		{
+			"x": 24,
+			"y": 26,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"oculto": "si",
+			"bandera": "cogido_salto_gitano_24_26"
+		},
+		{
+			"x": 30,
+			"y": 15,
+			"tipo": "cartel",
+			"rotulo": "Mirador",
+			"texto": [
+				"Mirador del Salto del Gitano. Enfrente, la Peña Falcón."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 23,
+			"y1": 0,
+			"x2": 35,
+			"y2": 9,
+			"solo": "Z",
+			"texto": [
+				"La Peña Falcón. En sus repisas crían buitres leonados, alimoches y cigüeñas negras."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 10,
+			"x2": 35,
+			"y2": 12,
+			"solo": "~",
+			"texto": [
+				"El Tajo, encajonado. Cuentan que un gitano saltó de lado a lado huyendo de los guardias."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 18,
+			"x2": 9,
+			"y2": 28,
+			"solo": "AK",
+			"texto": [
+				"El castillo de Monfragüe, en lo alto de la sierra. Desde la torre se ve todo el parque."
+			]
+		}
+	]
+}
