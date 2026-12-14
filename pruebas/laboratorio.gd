@@ -414,7 +414,7 @@ func _con_marca() -> void:
 	comprobar("%s %d,%d" % [M.mapa_id, M.jx, M.jy] == sitio, "y se sigue en el mismo sitio (%s)" % sitio)
 	await elige("Atrás")
 	comprobar(not Lab.de_verdad, "al salir del laboratorio, «De verdad» se apaga solo")
-	comprobar(pregunta().begins_with("Modo creador"), "«Atrás» vuelve al menú del creador")
+	comprobar(arriba() is Dialogo and arriba().extra.has("creador") and opciones().has("Laboratorio de combates"), "«Atrás» vuelve al menú del creador")
 	await pulsar("cancelar")
 	await pulsar("cancelar")
 	await cuadros(4)

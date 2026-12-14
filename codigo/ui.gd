@@ -292,8 +292,40 @@ static func icono(ci: CanvasItem, c: Vector2, radio: float, color: Color, cual: 
 	ci.draw_circle(c, radio, T_TINTA, true, -1.0, true)
 	ci.draw_circle(c, radio - maxf(2.0, radio * 0.14), color, true, -1.0, true)
 	var q := radio * 0.5
-	var b := BLANCO
+	var b := BLANCO if color.get_luminance() < 0.75 else T_TINTA  # sobre un color claro (miel), el dibujo va en tinta
 	match cual:
+		"flecha":
+			ci.draw_line(c + Vector2(-q * 0.8, 0), c + Vector2(q * 0.5, 0), b, q * 0.3, true)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(q * 0.9, 0), c + Vector2(q * 0.15, -q * 0.62), c + Vector2(q * 0.15, q * 0.62)]), b)
+		"doble":
+			for dx in [-0.45, 0.25]:
+				ci.draw_polyline(PackedVector2Array([c + Vector2(q * (dx - 0.2), -q * 0.55), c + Vector2(q * (dx + 0.35), 0), c + Vector2(q * (dx - 0.2), q * 0.55)]), b, q * 0.26, true)
+		"aro":
+			for i in 8:
+				var a0 := TAU * i / 8.0
+				ci.draw_arc(c, q * 0.7, a0, a0 + TAU / 16.0, 4, b, q * 0.22, true)
+		"flor":
+			for i in 5:
+				var a1 := -PI / 2.0 + TAU * i / 5.0
+				ci.draw_circle(c + Vector2(cos(a1), sin(a1)) * q * 0.52, q * 0.36, b, true, -1.0, true)
+			ci.draw_circle(c, q * 0.22, color, true, -1.0, true)
+		"espadas":
+			ci.draw_line(c + Vector2(-q * 0.7, -q * 0.7), c + Vector2(q * 0.7, q * 0.7), b, q * 0.24, true)
+			ci.draw_line(c + Vector2(q * 0.7, -q * 0.7), c + Vector2(-q * 0.7, q * 0.7), b, q * 0.24, true)
+			ci.draw_line(c + Vector2(-q * 0.75, q * 0.25), c + Vector2(-q * 0.25, q * 0.75), b, q * 0.2, true)
+			ci.draw_line(c + Vector2(q * 0.75, q * 0.25), c + Vector2(q * 0.25, q * 0.75), b, q * 0.2, true)
+		"cara":
+			ci.draw_arc(c, q * 0.85, 0, TAU, 20, b, q * 0.2, true)
+			ci.draw_circle(c + Vector2(-q * 0.3, -q * 0.2), q * 0.13, b, true, -1.0, true)
+			ci.draw_circle(c + Vector2(q * 0.3, -q * 0.2), q * 0.13, b, true, -1.0, true)
+			ci.draw_arc(c + Vector2(0, q * 0.05), q * 0.42, PI * 0.15, PI * 0.85, 8, b, q * 0.16, true)
+		"visto":
+			ci.draw_polyline(PackedVector2Array([c + Vector2(-q * 0.7, 0), c + Vector2(-q * 0.2, q * 0.5), c + Vector2(q * 0.75, -q * 0.5)]), b, q * 0.3, true)
+		"rejilla":
+			ci.draw_rect(Rect2(c - Vector2(q * 0.75, q * 0.75), Vector2(q * 1.5, q * 1.5)), b)
+			for g in [-0.25, 0.25]:
+				ci.draw_line(c + Vector2(q * g, -q * 0.75), c + Vector2(q * g, q * 0.75), color, q * 0.12)
+				ci.draw_line(c + Vector2(-q * 0.75, q * g), c + Vector2(q * 0.75, q * g), color, q * 0.12)
 		"huella":
 			ci.draw_circle(c + Vector2(-q * 0.6, -q * 0.35), q * 0.3, b, true, -1.0, true)
 			ci.draw_circle(c + Vector2(q * 0.6, -q * 0.35), q * 0.3, b, true, -1.0, true)
@@ -441,3 +473,102 @@ static func pinta_hoja(ci: CanvasItem, r: Rect2, h: Dictionary, pagina: int, pie
 	var marcada: int = de_f[pagina] if pagina < de_f.size() else -1
 	var vista := Rect2(dentro.position.x, y, dentro.size.x, minf(dentro.end.y, r.end.y) - y - pie)
 	filas(ci, vista, h.get("filas", []), marcada)
+
+# ---------------------------------------------------------------- hoja del modo creador (bloques, ayuda, interruptores)
+## h = {titulo, sub, filas: [{bloque, titulo, ayuda, icono: [color, dibujo], tipo: "abre" | "interruptor", on, gris}]}
+## (la arma Creador.menu). Cada fila es una opción de la lista, en el mismo orden; la última opción («Cerrar») es
+## el botón de abajo. La pintan Dialogo (ordenador) y el panel táctil (móvil) con estas dos funciones.
+
+## Reparte la hoja en un ancho: devuelve {piezas: [{que: "titulo"|"sub"|"rotulo"|"fila", r, i, texto}], alto}.
+## k: unidades por punto de maqueta (u() encogido si la pantalla es baja). Las y empiezan en 0.
+static func creador_plan(h: Dictionary, ancho: float, k: float) -> Dictionary:
+	var piezas: Array = []
+	var y := 0.0
+	var t_tit := int(round(22 * k))
+	piezas.append({"que": "titulo", "r": Rect2(0, y, ancho, t_tit * 1.3), "texto": str(h.get("titulo", ""))})
+	y += t_tit * 1.3 + 2 * k
+	if str(h.get("sub", "")) != "":
+		var t_sub := int(round(12.5 * k))
+		var a_sub := alto_parrafo_t(str(h["sub"]), ancho, t_sub, 700)
+		piezas.append({"que": "sub", "r": Rect2(0, y, ancho, a_sub), "texto": str(h["sub"])})
+		y += a_sub + 4 * k
+	var bloque := ""
+	var filas: Array = h.get("filas", [])
+	for i in filas.size():
+		var f: Dictionary = filas[i]
+		if str(f.get("bloque", "")) != bloque:
+			bloque = str(f.get("bloque", ""))
+			y += 5 * k
+			piezas.append({"que": "rotulo", "r": Rect2(2 * k, y, ancho, 11 * k * 1.4), "texto": bloque})
+			y += 11 * k * 1.4 + 5 * k
+		var t_ay := int(round(12 * k))
+		var a_ay := alto_parrafo_t(str(f.get("ayuda", "")), ancho - (12 + 30 + 10 + 12 + 46) * k, t_ay, 700)
+		var alto := 8 * k + int(round(15.5 * k)) * 1.3 + minf(a_ay, t_ay * 1.45 * 2.0) + 8 * k
+		piezas.append({"que": "fila", "r": Rect2(0, y, ancho, alto), "i": i})
+		y += alto + SOMBRA * k + 6 * k
+	return {"piezas": piezas, "alto": y}
+
+## Pinta las piezas del plan con su origen en «origen»; solo las que caben enteras entre y_min e y_max.
+## sel: fila elegida (-1 ninguna). apretadas: filas con un dedo encima (se hunden).
+static func creador_pinta(ci: CanvasItem, plan: Dictionary, h: Dictionary, origen: Vector2, k: float, sel: int, apretadas: Array = [], y_min: float = -1e9, y_max: float = 1e9) -> void:
+	var filas: Array = h.get("filas", [])
+	for p in plan["piezas"]:
+		var r: Rect2 = p["r"]
+		r.position += origen
+		if r.position.y < y_min - 0.5 or r.end.y > y_max + 0.5:
+			continue
+		match str(p["que"]):
+			"titulo":
+				texto_t(ci, r.position, str(p["texto"]), int(round(22 * k)), T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			"sub":
+				parrafo_t(ci, r.position, str(p["texto"]), r.size.x, int(round(12.5 * k)), T_GRIS, 700)
+			"rotulo":
+				# rótulo pequeño de bloque, en mayúsculas y con las letras separadas
+				var x := r.position.x
+				var tam := int(round(11 * k))
+				for c in str(p["texto"]).to_upper():
+					texto_t(ci, Vector2(x, r.position.y), c, tam, T_GRIS, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+					x += ancho_t(c, tam, 900) + 1.6 * k
+			"fila":
+				var i: int = p["i"]
+				creador_fila(ci, r, filas[i], k, i == sel, apretadas.has(i))
+
+## Una fila: tarjeta con icono redondo, título, línea de ayuda y, a la derecha, «›» o el interruptor.
+static func creador_fila(ci: CanvasItem, r: Rect2, f: Dictionary, k: float, elegida: bool, apretada: bool) -> void:
+	var gris: bool = f.get("gris", false)
+	var s := SOMBRA * k
+	var hund := s * 0.75 if apretada else 0.0
+	var cara := Rect2(r.position + Vector2(0, hund), r.size)
+	var fondo := ELEGIDA if elegida else TARJETA
+	if gris:
+		fondo = Color("e6e6e0")
+	if apretada:
+		fondo = fondo.darkened(0.08)
+	if elegida:
+		ci.draw_style_box(_estilo(TEJA_SUAVE.lerp(FONDO, 0.35), RADIO * k + 3 * k, 0, TEJA_SUAVE), cara.grow(3 * k))  # halo de la fila elegida
+	var tinta := T_GRIS if gris else T_TINTA
+	caja(ci, cara, fondo, RADIO * k * 0.8, s - hund, BORDE * k, tinta)
+	var cy := cara.get_center().y
+	var ic: Array = f.get("icono", [])
+	if ic.size() == 2:
+		icono(ci, Vector2(cara.position.x + 12 * k + 15 * k, cy), 15 * k, Color("b5b5ae") if gris else ic[0], ic[1])
+	var x := cara.position.x + (12 + 30 + 10) * k
+	var x_der := cara.end.x - 12 * k
+	if str(f.get("tipo", "abre")) == "interruptor":
+		interruptor(ci, Rect2(x_der - 42 * k, cy - 11.5 * k, 42 * k, 23 * k), bool(f.get("on", false)), k)
+	else:
+		# «›»
+		var c := Vector2(x_der - 10 * k, cy)
+		ci.draw_polyline(PackedVector2Array([c + Vector2(-3 * k, -5 * k), c + Vector2(2 * k, 0), c + Vector2(-3 * k, 5 * k)]), tinta if gris else LETRA_SUAVE, 2.4 * k, true)
+	var ancho := x_der - 46 * k - x
+	var t_tit := cabe_t(str(f.get("titulo", "")), int(round(15.5 * k)), ancho, 12, 900)
+	texto_t(ci, Vector2(x, cara.position.y + 7 * k), str(f.get("titulo", "")), t_tit, tinta, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	parrafo_t(ci, Vector2(x, cara.position.y + 7 * k + int(round(15.5 * k)) * 1.3), str(f.get("ayuda", "")), ancho, int(round(12 * k)), T_GRIS if gris else LETRA_SUAVE, 700, 2)
+
+## Interruptor: pastilla con borde de tinta; encendido, oliva con el botón a la derecha; apagado, gris con el botón a la izquierda.
+static func interruptor(ci: CanvasItem, r: Rect2, encendido: bool, k: float) -> void:
+	ci.draw_style_box(_estilo(OLIVA if encendido else Color("d9d9d2"), r.size.y / 2.0, BORDE * k * 0.9, T_TINTA), r)
+	var rad := r.size.y / 2.0 - 2.5 * k
+	var c := Vector2((r.end.x - r.size.y / 2.0) if encendido else (r.position.x + r.size.y / 2.0), r.get_center().y)
+	ci.draw_circle(c, rad, T_TINTA, true, -1.0, true)
+	ci.draw_circle(c, rad - 2.2 * k, BLANCO, true, -1.0, true)

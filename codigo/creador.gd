@@ -6,6 +6,7 @@ extends RefCounted
 const Alimana = preload("res://codigo/alimana.gd")
 const Laboratorio = preload("res://codigo/laboratorio.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")  ## pantalla aparte: decidir qué pasa a todos y qué se corrige
+const UI = preload("res://codigo/ui.gd")
 const EditorMapas = preload("res://codigo/editor_mapas.gd")  ## editor de mapas de la beta: solo manda una nota al Mac
 const PERSONAJE := "Anton van Leeuwenhoek"
 
@@ -249,56 +250,73 @@ static func personajes(P) -> void:
 				return
 			await P.decir(textos[t])
 
-## Menú del creador. Devuelve true si ha saltado a otro mapa (y entonces el menú general se cierra).
+## Menú del creador (D-POKEHISPANIA-MODO-CREADOR-CLARO): hoja «Modo creador» con tres bloques, una línea de ayuda
+## bajo cada opción e interruptores. Solo cambia el aspecto y los rótulos: lo que hace cada opción y lo que se
+## guarda (rapido, fantasma, amuleto, sin_retos) es lo de siempre. Devuelve true si ha saltado a otro mapa o
+## ha abierto algo que cierra el menú general.
+const SUBTITULO := "Solo lo ves tú. No cambia el juego de nadie más."
+
+## Las filas de la hoja, en el orden de la lista: {id, bloque, titulo, ayuda, icono, tipo, on, gris}.
+static func filas_menu(P) -> Array:
+	var editor := EditorMapas.se_puede_abrir(P)
+	return [
+		{"id": "mapa", "bloque": "Moverte", "titulo": "Ir a un mapa", "ayuda": "Salta a cualquier sitio del juego.", "icono": [UI.PIZARRA, "flecha"], "tipo": "abre"},
+		{"id": "rapido", "bloque": "Moverte", "titulo": "Andar rápido", "ayuda": "Corres más para probar sin esperar.", "icono": [UI.OLIVA, "doble"], "tipo": "interruptor", "on": rapido()},
+		{"id": "fantasma", "bloque": "Moverte", "titulo": "Atravesar paredes", "ayuda": "Pasas por árboles, agua y muros.", "icono": [Color("9aa3a0"), "aro"], "tipo": "interruptor", "on": fantasma()},
+		# «Alimañas salvajes» es el amuleto al revés: encendido = salen (amuleto quitado).
+		{"id": "salvajes", "bloque": "Probar", "titulo": "Alimañas salvajes", "ayuda": "Encendido: te salen en la hierba, como a todos." if not amuleto() else "Apagado: no te sale ninguna en la hierba.", "icono": [UI.OLIVA, "flor"], "tipo": "interruptor", "on": not amuleto()},
+		{"id": "retos", "bloque": "Probar", "titulo": "Entrenadores te retan", "ayuda": "Encendido: te retan al verte, como a todos." if not sin_retos() else "Apagado: pasas a su lado sin pelear.", "icono": [UI.TEJA_SUAVE, "aviso"], "tipo": "interruptor", "on": not sin_retos()},
+		{"id": "laboratorio", "bloque": "Probar", "titulo": "Laboratorio de combates", "ayuda": "Peleas de prueba con el equipo y nivel que quieras. Tu partida no cambia.", "icono": [UI.TEJA_SUAVE, "espadas"], "tipo": "abre"},
+		{"id": "personajes", "bloque": "Probar", "titulo": "Personajes de este mapa", "ayuda": "Lee lo que dice cada uno y ve a su lado.", "icono": [UI.PIZARRA, "cara"], "tipo": "abre"},
+		{"id": "panel", "bloque": "Decidir y corregir", "titulo": "Panel de la beta", "ayuda": "Lo nuevo: dale «Vale» o «A corregir», y pásalo a todos.", "icono": [UI.MIEL, "visto"], "tipo": "abre"},
+		{"id": "editor", "bloque": "Decidir y corregir", "titulo": "Editor de mapas", "ayuda": "Pon o quita arbustos, piedras o personas aquí y mándalo al Mac." if editor else "Ábrelo andando por un mapa", "icono": [UI.MIEL, "rejilla"], "tipo": "abre", "gris": not editor},
+	]
+
 static func menu(P) -> bool:
 	if not Nube.creador:
 		return false
 	var sel := 0
 	while true:
-		var ops: Array = [
-			"Ir a un mapa",
-			"Personajes de este mapa",
-			"Andar rápido: %s" % ("sí" if rapido() else "no"),
-			"Fantasma (atravesar todo): %s" % ("sí" if fantasma() else "no"),
-			"Amuleto contra salvajes: %s" % ("sí" if amuleto() else "no"),
-			"Los entrenadores me llaman: %s" % ("no" if sin_retos() else "sí"),
-			"Laboratorio de combates",
-			"Panel de la beta",
-		]
-		if EditorMapas.se_puede_abrir(P):
-			ops.append("Editor de mapas")  # solo con la marca, fuera de salas y andando por un mapa (codigo/editor_mapas.gd)
-		ops.append("Atrás")
-		var op: int = await P.elegir("Modo creador · %s" % PERSONAJE, ops, true, sel)
-		if op < 0 or op >= ops.size() or ops[op] == "Atrás":
+		var filas: Array = filas_menu(P)
+		var ops: Array = []
+		for f in filas:
+			ops.append(str(f["titulo"]))
+		ops.append("Cerrar")
+		var op: int = await P.elegir("", ops, true, sel, {"creador": {"titulo": "Modo creador", "sub": SUBTITULO, "filas": filas}})
+		if op < 0 or op >= filas.size():
 			return false
 		sel = op
-		if ops[op] == "Editor de mapas":
-			EditorMapas.empezar_luego(P)  # se abre en cuanto se cierre el menú
-			return true
-		elif op == 6:
-			await Laboratorio.menu(P)
-		elif op == 7:
-			await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada
-		elif op == 1:
-			await personajes(P)
-			return true
-		elif op == 2:
-			Partida.datos["rapido"] = not rapido()
-		elif op == 3:
-			Partida.datos["fantasma"] = not fantasma()
-		elif op == 4:
-			Partida.datos["amuleto"] = not amuleto()
-		elif op == 5:
-			Partida.datos["sin_retos"] = not sin_retos()
-		elif op == 0:
-			var lista: Array = mapas()
-			var nombres: Array = []
-			for m in lista:
-				nombres.append("%s (%s)" % [m["nombre"], m["id"]])
-			var k: int = await elegir_largo(P, "¿A qué mapa?", nombres)
-			if k >= 0 and k < lista.size():
-				var m: Dictionary = lista[k]
-				P.mundo.cargar_mapa(m["id"], m["x"], m["y"], m["dir"])
-				Partida.guardar_solo()
+		var f: Dictionary = filas[op]
+		match str(f["id"]):
+			"editor":
+				if bool(f.get("gris", false)):
+					continue  # en gris: no se puede abrir ahora (lo dice su línea de ayuda)
+				EditorMapas.empezar_luego(P)  # se abre en cuanto se cierre el menú
 				return true
+			"laboratorio":
+				await Laboratorio.menu(P)
+			"panel":
+				await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada
+			"personajes":
+				await personajes(P)
+				return true
+			"rapido":
+				Partida.datos["rapido"] = not rapido()
+			"fantasma":
+				Partida.datos["fantasma"] = not fantasma()
+			"salvajes":
+				Partida.datos["amuleto"] = not amuleto()
+			"retos":
+				Partida.datos["sin_retos"] = not sin_retos()
+			"mapa":
+				var lista: Array = mapas()
+				var nombres: Array = []
+				for m in lista:
+					nombres.append("%s (%s)" % [m["nombre"], m["id"]])
+				var k: int = await elegir_largo(P, "¿A qué mapa?", nombres)
+				if k >= 0 and k < lista.size():
+					var m: Dictionary = lista[k]
+					P.mundo.cargar_mapa(m["id"], m["x"], m["y"], m["dir"])
+					Partida.guardar_solo()
+					return true
 	return false

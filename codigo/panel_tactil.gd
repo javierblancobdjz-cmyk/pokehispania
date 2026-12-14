@@ -422,6 +422,8 @@ func _draw() -> void:
 				_:
 					if combate:
 						_pinta_opciones(t, zona)
+					elif t.extra.has("creador"):
+						_pinta_creador_t(t)
 					else:
 						_pinta_lista_t(t, zona)
 		elif combate:
@@ -580,6 +582,50 @@ func _pinta_lista_t(d, zona: Rect2) -> void:
 		_boton_t(r, MIEL if k == d.sel else HUESO, str(d.opciones[k]), tam2, _elige.bind(d, k), [], k == d.sel)
 	if d.cancelable:
 		_volver_t(Rect2(zona.position.x, zona.end.y - alto_volver, zona.size.x, alto_volver), func(): d.cerrado.emit(-1))
+
+## Hoja del modo creador (maqueta «Modo creador, más claro»): sube casi hasta arriba, con sus tres bloques,
+## una fila por opción (se toca y hace lo suyo al momento) y «Cerrar» abajo. En pantallas bajas encoge.
+## Las zonas van en el orden de las opciones y «Cerrar» la última (las pruebas tocan por posición).
+func _pinta_creador_t(d) -> void:
+	var h: Dictionary = d.extra["creador"]
+	var u := UI.u()
+	var m := 18.0 * u
+	var arriba_max := -position.y + 60.0
+	var libre := size.y - arriba_max - 27.0 * u - m     # alto útil de la hoja más alta posible
+	var k := u
+	var plan := {}
+	var alto_cerrar := 0.0
+	for intento in 8:
+		plan = UI.creador_plan(h, size.x - 2.0 * m, k)
+		alto_cerrar = 42.0 * k + UI.SOMBRA * k
+		if float(plan["alto"]) + 6.0 * k + alto_cerrar <= libre or k <= u * 0.62:
+			break
+		k *= 0.94
+	var necesita: float = 27.0 * u + float(plan["alto"]) + 6.0 * k + alto_cerrar + m
+	var dentro := _hoja_desde(minf(0.0, size.y - necesita))
+	var n: int = d.opciones.size()
+	var kz := zonas.size()
+	var apretadas: Array = []
+	var filas_vistas := 0
+	var y_max := size.y - m - alto_cerrar - 6.0 * k
+	for p in plan["piezas"]:
+		if str(p["que"]) != "fila":
+			continue
+		var r: Rect2 = p["r"]
+		r.position += dentro.position
+		if r.end.y > y_max + 0.5:
+			r = Rect2(0, -99999, 0, 0)  # no cabe (pantalla muy baja): sin zona que tocar
+		zonas.append({"r": r, "f": _elige.bind(d, int(p["i"]))})
+		if _apretada(zonas.size() - 1):
+			apretadas.append(int(p["i"]))
+		filas_vistas += 1
+	UI.creador_pinta(self, plan, h, dentro.position, k, d.sel if d.sel < n - 1 else -1, apretadas, dentro.position.y, y_max)
+	var rc := Rect2(m, size.y - m - alto_cerrar, size.x - 2.0 * m, alto_cerrar - UI.SOMBRA * k)
+	zonas.append({"r": rc, "f": func(): d.cerrado.emit(-1)})
+	var ap := _apretada(kz + filas_vistas)
+	UI.caja(self, Rect2(rc.position + Vector2(0, UI.SOMBRA * k * 0.75 if ap else 0.0), rc.size), UI.TARJETA.darkened(0.08) if ap else UI.TARJETA, -1.0, UI.SOMBRA * k * (0.25 if ap else 1.0), UI.BORDE * k)
+	var tam := int(round(16 * k))
+	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - tam * 0.68 + (UI.SOMBRA * k * 0.75 if ap else 0.0)), "Cerrar", tam, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
 
 ## Una sola letra para todos los botones de una lista: la mayor con la que cabe cada rótulo en una línea o,
 ## si tiene espacios, partido en dos (ver _boton_t, que lo parte si el botón es bastante alto). Nunca menos de 24.

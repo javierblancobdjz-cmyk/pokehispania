@@ -155,6 +155,10 @@ func _draw() -> void:
 		if not _hoja_en_panel():
 			_pinta_hoja()
 		return
+	if extra.has("creador") and not opciones.is_empty() and _ultima():
+		if not lista_fuera:
+			_pinta_creador()
+		return
 	if con_lista and not hay_texto:
 		UI.velo(self, Rect2(0, -900, 960, 2520))  # un menú sin pregunta: el mapa se oscurece detrás
 	if hay_texto:
@@ -193,6 +197,27 @@ func _pinta_lista() -> void:
 				UI.icono(self, Vector2(x + 15, fr.get_center().y), 15, ic[0], ic[1])
 			x += 44
 		UI.texto_t(self, Vector2(x, fr.get_center().y - 28 * 0.68), str(opciones[o]), 28)
+
+## Hoja del modo creador en el ordenador (en el móvil la pinta el panel táctil): centrada; si no caben todas
+## las filas, se corre lo justo para que se vea la elegida. «Cerrar» (la última opción), fijo abajo.
+func _pinta_creador() -> void:
+	UI.velo(self, Rect2(0, -900, 960, 2520))
+	var h: Dictionary = extra["creador"]
+	var k := 1.3
+	var r := Rect2(190, 14, 580, 720 - 14)
+	var dentro := UI.hoja(self, r)
+	var plan := UI.creador_plan(h, dentro.size.x, k)
+	var alto_cerrar := 34.0 * k
+	var y_max := 720.0 - 12.0 - alto_cerrar - UI.SOMBRA * k - 8.0 * k
+	var corre := 0.0
+	for p in plan["piezas"]:
+		if str(p["que"]) == "fila" and int(p["i"]) == sel:
+			corre = clampf((p["r"] as Rect2).end.y + UI.SOMBRA * k + dentro.position.y - y_max, 0.0, maxf(0.0, float(plan["alto"]) + dentro.position.y - y_max))
+	UI.creador_pinta(self, plan, h, dentro.position - Vector2(0, corre), k, sel, [], dentro.position.y, y_max)
+	var rc := Rect2(dentro.position.x, 720.0 - 12.0 - alto_cerrar - UI.SOMBRA * k, dentro.size.x, alto_cerrar)
+	var en_cerrar := sel == opciones.size() - 1
+	UI.caja(self, rc, UI.MIEL if en_cerrar else UI.TARJETA, -1.0, UI.SOMBRA * k, UI.BORDE * k)
+	UI.texto_t(self, Vector2(rc.position.x, rc.get_center().y - 22 * 0.68), "Cerrar", 22, UI.T_TINTA, rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, 900)
 
 ## Hoja de filas en el ordenador (en el móvil la pinta el panel táctil): sube desde abajo, centrada.
 func _pinta_hoja() -> void:

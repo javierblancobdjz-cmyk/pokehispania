@@ -281,7 +281,14 @@ func _sin_marca() -> void:
 	await cuadros(4)
 	await elige("Creador")
 	var ops2: Array = opciones()
-	comprobar(not ops2.is_empty() and not ops2.has("Editor de mapas"), "con una sala abierta, el menú del creador no lleva «Editor de mapas»")
+	var gris := false
+	for f in arriba().extra.get("creador", {}).get("filas", []):
+		if str(f["id"]) == "editor":
+			gris = bool(f.get("gris", false)) and str(f["ayuda"]) == "Ábrelo andando por un mapa"
+	comprobar(not ops2.is_empty() and gris, "con una sala abierta, «Editor de mapas» sale en gris con «Ábrelo andando por un mapa»")
+	await elige("Editor de mapas")
+	await cuadros(6)
+	comprobar(editor() == null and arriba() is Dialogo and arriba().extra.has("creador"), "y tocarlo en gris no abre nada: se sigue en el menú del creador")
 	for i in 6:
 		if P.pila.is_empty():
 			break
