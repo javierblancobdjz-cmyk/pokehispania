@@ -312,7 +312,7 @@ func _correr() -> void:
 	print("       (la prueba sube el equipo a nivel 30, anda con los encuentros de la hierba apagados y da por hechas las misiones 1 a 19)")
 
 	# ---- la flecha de la misión desde los cinco mapas de la ruta, con la partida tal como la deja humo (misión en marcha lejos)
-	var g0: Dictionary = Misiones.guia("badajoz", 24, 2)
+	var g0: Dictionary = Misiones.guia("badajoz", 10, 2)
 	var bien_guia := true
 	var destinos := {}
 	for mp in ["dehesa_norte", "alburquerque", "sierra_san_pedro", "cueva_san_pedro", "alcantara"]:
@@ -404,18 +404,18 @@ func _correr() -> void:
 	Partida.poner_bandera("muralla_ganada")
 
 	# ---- Badajoz: la salida del norte y su cancela
-	M.cargar_mapa("badajoz", 22, 9, "arriba")
+	M.cargar_mapa("badajoz", 4, 26, "arriba")
 	await cuadros(2)
-	ok(M.letra(24, 0) == "," and M.letra(24, 4) == "," and M.letra(20, 5) == "," and str(M.objeto_en(23, 1).get("rotulo", "")) == "Alburquerque", "Badajoz: la salida del norte tiene su camino y su cartel con flecha")
-	ok(camino(24, 0) == null and M.objeto_en(24, 1) != null and str(M.objeto_en(24, 1).get("sprite", "")) == "casillas/cancela", "aun con «muralla_ganada», sin la misión 20 la cancela cierra el camino del norte")
+	ok(M.letra(10, 0) == "," and M.letra(10, 5) == "!" and M.letra(10, 11) == "," and str(M.objeto_en(6, 2).get("rotulo", "")) == "Alburquerque", "Badajoz: la salida del norte, pasado el Puente de Palmas, tiene su camino y su cartel con flecha")
+	ok(camino(10, 0) == null and M.objeto_en(10, 1) != null and str(M.objeto_en(10, 1).get("sprite", "")) == "casillas/cancela", "aun con «muralla_ganada», sin la misión 20 la cancela cierra el camino del norte")
 	var marca := vistos.size()
-	await ir_y_tocar(24, 2, "arriba")
+	await ir_y_tocar(10, 2, "arriba")
 	P.pulsar("aceptar")   # la cancela es una cosa corriente: se mira pulsando
 	await pasar_textos()
-	ok(aqui("badajoz", 24, 2) and dicho("Una cancela con candado.", marca), "se llega andando hasta la cancela y no se pasa (%s)" % donde())
+	ok(aqui("badajoz", 10, 2) and dicho("Una cancela con candado.", marca), "se cruza andando el Puente de Palmas hasta la cancela del hornabeque y no se pasa (%s)" % donde())
 
 	# ---- misión 20: la cancela del norte (la Profesora Encina, en el laboratorio)
-	var r: String = await ir_a(22, 8)
+	var r: String = await ir_a(4, 25)
 	ok(r == "mapa" and aqui("laboratorio", 5, 7), "se entra andando en el laboratorio (%s, %s)" % [r, donde()])
 	await ir_y_hablar(5, 2, "izquierda")
 	if con_opciones():
@@ -436,10 +436,10 @@ func _correr() -> void:
 			dra_parque = o
 	ok(not dra_parque.is_empty() and not M.objeto_visible(dra_parque), "con la cancela abierta, la Dra. Blanco ya no está en el parque de Cáceres (se ha ido a Alburquerque)")
 	r = await ir_a(5, 8)
-	ok(r == "mapa" and aqui("badajoz", 22, 9), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
-	var g1: Dictionary = Misiones.guia("badajoz", 22, 9)
+	ok(r == "mapa" and aqui("badajoz", 4, 26), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
+	var g1: Dictionary = Misiones.guia("badajoz", 4, 26)
 	ok(str(g1.get("clase", "")) == "salida" and int(g1.get("y", -1)) == 0, "la flecha de la misión señala ahora la salida del norte de Badajoz (%s)" % str(g1))
-	r = await ir_a(24, 0)
+	r = await ir_a(9, 0)
 	ok(r == "mapa" and aqui("dehesa_norte", 21, 30), "con «cancela_norte» la cancela se abre y por el norte se sale andando a la dehesa (%s, %s)" % [r, donde()])
 	ok(M.al_perder_del_mapa() == "", "antes de conocer Alburquerque, perder en la dehesa manda a casa (no vale para saltarse a Cipriano)")
 

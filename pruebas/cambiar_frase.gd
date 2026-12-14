@@ -175,7 +175,7 @@ func _correr() -> void:
 func _sin_marca() -> void:
 	Nube.creador = false
 	var d = await hablar("badajoz", func(q): return str(q.get("id", "")) == "obrero_puente")
-	comprobar(d != null and str(d.paginas[0]).begins_with("El puente hacia Elvas"), "sin la marca: se habla con el obrero del puente de Badajoz")
+	comprobar(d != null and str(d.paginas[0]).begins_with("Estamos repasando la Puerta"), "sin la marca: se habla con el obrero del puente de Badajoz")
 	comprobar(chapa(d) == null, "sin la marca, el bocadillo no lleva chapa (ni escondida)")
 	await foto("0_sin_marca")
 	await tecla(CambiarFrase.TECLA)
@@ -239,9 +239,9 @@ func _con_marca() -> void:
 	comprobar(not c.visible, "con el cuadro abierto, la chapa no se ve")
 	var o: Dictionary = q.origen
 	comprobar(q.linea == "El obrero del puente · Badajoz · sin misión · frase 1 de 2", "quién, mapa, misión y «frase n de m»: «%s»" % q.linea)
-	comprobar(q._texto_ahora() == "Ahora: «El puente hacia Elvas está cortado por obras.»", "«Ahora:» con la frase actual: %s" % q._texto_ahora())
-	comprobar(q._texto_escrito() == "El puente hacia Elvas está cortado por obras.", "«Mejor así:» empieza con la frase actual")
-	comprobar(o["fichero"] == "MAPAS/badajoz.txt" and o["clave"] == "texto" and int(o["pagina"]) == 1 and int(o["paginas"]) == 2 and o["cosa"] == "COSA 2,10" and o["origen"] == "completo",
+	comprobar(q._texto_ahora() == "Ahora: «Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.»", "«Ahora:» con la frase actual: %s" % q._texto_ahora())
+	comprobar(q._texto_escrito() == "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.", "«Mejor así:» empieza con la frase actual")
+	comprobar(o["fichero"] == "MAPAS/badajoz.txt" and o["clave"] == "texto" and int(o["pagina"]) == 1 and int(o["paginas"]) == 2 and o["cosa"] == "COSA 8,12" and o["origen"] == "completo",
 		"origen completo: %s, línea %d, clave «%s», página %d de %d, %s" % [o["fichero"], o["linea"], o["clave"], o["pagina"], o["paginas"], o["cosa"]])
 	var l := linea_de_fichero(str(o["fichero"]), int(o["linea"]))
 	comprobar(l.begins_with("texto:") and l.contains(str(o["frase_fichero"])), "en esa línea del fichero está la frase: «%s»" % l)
@@ -251,7 +251,7 @@ func _con_marca() -> void:
 	q.pulsar_zona("mandar")
 	await esperar_libre(q)
 	comprobar(S.llamadas.size() == antes and q.fase == "frase" and q.nota_error == CambiarFrase.TEXTOS["sin_cambios"], "sin cambios: no se manda y el cuadro lo dice")
-	q.poner_texto("  El puente hacia Elvas está cortado por obras.   ")
+	q.poner_texto("  Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.   ")
 	q.pulsar_zona("mandar")
 	await esperar_libre(q)
 	comprobar(S.llamadas.size() == antes, "con solo espacios de más, tampoco")
@@ -267,11 +267,11 @@ func _con_marca() -> void:
 	await cuadros(2)
 	comprobar(S.llamadas.size() == antes + 1 and S.llamadas[-1] == "pkh_nota_enviar", "«Mandar al Mac» hace una llamada a pkh_nota_enviar")
 	var n: Dictionary = S.notas[-1] if not S.notas.is_empty() else {}
-	comprobar(n.get("tipo") == "frase" and n.get("texto") == nueva and n.get("decidido_por") == NOMBRE and n.get("mapa") == "badajoz" and n.get("x") == 2 and n.get("y") == 10 and n.get("sello_beta") == PanelBeta.sello_propio(),
-		"el servidor la tiene: tipo «frase», la frase nueva, badajoz, casilla 2,10 (la del obrero) y el sello")
+	comprobar(n.get("tipo") == "frase" and n.get("texto") == nueva and n.get("decidido_por") == NOMBRE and n.get("mapa") == "badajoz" and n.get("x") == 8 and n.get("y") == 12 and n.get("sello_beta") == PanelBeta.sello_propio(),
+		"el servidor la tiene: tipo «frase», la frase nueva, badajoz, casilla 8,12 (la del obrero) y el sello")
 	var ctx: Dictionary = n.get("contexto", {})
-	comprobar(ctx.get("fichero") == "MAPAS/badajoz.txt" and ctx.get("clave") == "texto" and int(ctx.get("pagina", 0)) == 1 and int(ctx.get("linea", 0)) == int(o["linea"]) and ctx.get("frase_actual") == "El puente hacia Elvas está cortado por obras."
-		and ctx.get("frase_fichero") == "El puente hacia Elvas está cortado por obras." and ctx.get("personaje") == "El obrero del puente" and ctx.get("id_personaje") == "obrero_puente" and ctx.has("mision"),
+	comprobar(ctx.get("fichero") == "MAPAS/badajoz.txt" and ctx.get("clave") == "texto" and int(ctx.get("pagina", 0)) == 1 and int(ctx.get("linea", 0)) == int(o["linea"]) and ctx.get("frase_actual") == "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros."
+		and ctx.get("frase_fichero") == "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros." and ctx.get("personaje") == "El obrero del puente" and ctx.get("id_personaje") == "obrero_puente" and ctx.has("mision"),
 		"el contexto lleva fichero, clave, página, línea, frase actual y del fichero, personaje e id")
 	print("NOTA   contexto mandado: %s" % JSON.stringify(ctx))
 	comprobar(q.fase == "enviada" and q.id_enviada == int(n.get("id", -2)), "el cuadro dice «Enviada al Mac» con su número (%d)" % q.id_enviada)
@@ -279,7 +279,7 @@ func _con_marca() -> void:
 	await foto("4_enviada")
 	q.pulsar_zona("vale")
 	await cuadros(4)
-	comprobar(arriba() == d and d.i == 0 and str(d.paginas[0]) == "El puente hacia Elvas está cortado por obras.", "«Vale» vuelve al diálogo donde estaba, con la frase de siempre (no se cambia en local)")
+	comprobar(arriba() == d and d.i == 0 and str(d.paginas[0]) == "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.", "«Vale» vuelve al diálogo donde estaba, con la frase de siempre (no se cambia en local)")
 	await pulsar("aceptar")
 	comprobar(arriba() == d and d.i == 1, "y se sigue: «aceptar» pasa a la frase 2")
 	await pasar_textos()
@@ -467,14 +467,14 @@ func _pestana() -> void:
 func _herramienta() -> void:
 	var raiz := ProjectSettings.globalize_path("res://")
 	var salida: Array = []
-	var cod := OS.execute("python3", [raiz.path_join("herramientas/frases.py"), "buscar", "El puente hacia Elvas está cortado por obras."], salida, true)
+	var cod := OS.execute("python3", [raiz.path_join("herramientas/frases.py"), "buscar", "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros."], salida, true)
 	var s := "".join(salida)
 	var n: Dictionary = {}
 	for x in S.notas:
 		if x["tipo"] == "frase" and str(x["contexto"].get("id_personaje", "")) == "obrero_puente":
 			n = x
 	var esperado := "%s:%d" % [n["contexto"]["fichero"], int(n["contexto"]["linea"])] if not n.is_empty() else "?"
-	comprobar(cod == 0 and s.contains(esperado + "  texto  página 1 de 2  COSA 2,10 (id: obrero_puente)"), "frases.py buscar da el mismo fichero y línea que la nota (%s): %s" % [esperado, s.strip_edges().split("\n")[0]])
+	comprobar(cod == 0 and s.contains(esperado + "  texto  página 1 de 2  COSA 8,12 (id: obrero_puente)"), "frases.py buscar da el mismo fichero y línea que la nota (%s): %s" % [esperado, s.strip_edges().split("\n")[0]])
 	# aplicar, sobre una copia del juego en pruebas/_tmp/
 	var copia := raiz.path_join("pruebas/_tmp/copia_frases")
 	DirAccess.make_dir_recursive_absolute(copia.path_join("MAPAS"))
@@ -483,19 +483,19 @@ func _herramienta() -> void:
 	var lin := int(n["contexto"]["linea"]) if not n.is_empty() else 0
 	var py := raiz.path_join("herramientas/frases.py")
 	var r1: Array = []
-	var c1 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin), "El puente hacia Elvas está cortado por obras.", str(n["texto"]) if not n.is_empty() else "x"], r1, true)
+	var c1 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin), "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.", str(n["texto"]) if not n.is_empty() else "x"], r1, true)
 	var tras := FileAccess.get_file_as_string(copia.path_join("MAPAS/badajoz.txt")).split("\n")
 	var orig := FileAccess.get_file_as_string("res://MAPAS/badajoz.txt").split("\n")
 	var solo_esa := tras.size() == orig.size()
 	for i in orig.size():
 		if i != lin - 1 and tras[i] != orig[i]:
 			solo_esa = false
-	comprobar(c1 == 0 and tras[lin - 1] == "texto: El puente hacia Elvas sigue en obras: dicen que lo abren en primavera. | Portugal tendrá que esperar." and solo_esa,
+	comprobar(c1 == 0 and tras[lin - 1] == "texto: El puente hacia Elvas sigue en obras: dicen que lo abren en primavera. | El puente de enfrente es de la misma época. Crúzalo andando, que no se queja." and solo_esa,
 		"frases.py aplicar cambia solo esa frase en esa línea de la copia: «%s»" % tras[lin - 1])
 	var r2: Array = []
-	var c2 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin), "El puente hacia Elvas está cortado por obras.", "Otra."], r2, true)
+	var c2 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin), "Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.", "Otra."], r2, true)
 	var r3: Array = []
-	var c3 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin + 1), "Portugal tendrá que esperar.", "Otra."], r3, true)
+	var c3 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "MAPAS/badajoz.txt", str(lin + 1), "El puente de enfrente es de la misma época. Crúzalo andando, que no se queja.", "Otra."], r3, true)
 	var r4: Array = []
 	var c4 := OS.execute("python3", [py, "--carpeta", copia, "aplicar", "datos/mapas/badajoz.json", "3", "a", "b"], r4, true)
 	var sin_tocar := FileAccess.get_file_as_string(copia.path_join("MAPAS/badajoz.txt")).split("\n") == tras

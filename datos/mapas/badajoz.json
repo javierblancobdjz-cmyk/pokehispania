@@ -5,51 +5,60 @@
 	"region": "badajoz",
 	"pesca": "badajoz_pesca",
 	"encuentros": {
-		"r": "badajoz_rio"
+		"r": "badajoz_rio",
+		"j": "badajoz_rio"
 	},
 	"filas": [
-		"EEEEEEEEEEEEEEEEEEEEEEEE,,,EEE",
-		"~~~rr.....KAAAAAAAAQ....,,,..E",
-		"~~~rr.....m,,,,,,,,m...f,,,..E",
-		"~~~r.....bKAAK,,KAAKb...,....E",
-		"~~~rr.........,,........,f...E",
-		"~~~rr..f......,,,,,,,,,,,....E",
-		"~~~r...TTTT...,,....TTTTTT...E",
-		"~~~rr..TTTT...,,....TTTTTT...E",
-		"~~~rr.bWP#Wb..,,...bW#P#WWb..E",
-		"~~~r....,.....,,......,......E",
-		"BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-		"~~~r..........,,..,......,,,,,",
-		"~~~rr.....f...,,..,..f...,,,,,",
-		"~~~rr.......TTTT..,..EE......E",
-		"~~~r........TTTT..,..EE...f..E",
-		"~~~rr......bWP#Wb.,..........E",
-		"~~~rr....f...,,,,,,..vvvvvv..E",
-		"~~~r.................v.ff.v..E",
-		"~~~rr................vvvvvv..E",
-		"~~~rr........f...............E",
-		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
-		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"EEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EJJJ.mmmm,,,mmmm.JJ..EEE..JJJ..EE..JJ.EE",
+		"E&&..m...,,,...m&..&&&...&&..&&&...&&&.E",
+		"E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~!!!~~~~~~&&&&~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~!!!~~~~~&&&&&~~~~~~~~~~~~~~~~~E",
+		"E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
+		"Errrrr~~r!!!rrr~~rrrrrr~~~~~~~~~~~~~~~~E",
+		"E..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE",
+		"E.b,..,,,,.,,,.,,,,,,,,..A.ff.........AE",
+		"E..f..b...,,,..b...f..,,.A...TTTTTT...AE",
+		"EAAAAAAA@,,,@AAAAAAAAAAAAA...TTTTTT...AE",
+		"E........,,,.........b.f.A...WWPWWW...AE",
+		"ETTTTT....,,...TTTTTT....A...,,,,,,..fAE",
+		"ETTTTT.....,,..TTTTTT.E..A.b.,...,..b.AE",
+		"EbWPWb......,..bWPWWb....A...,..,,,...AE",
+		"E..,...,,,,,,,,,,,.......QAAAAA,AAAAAAKE",
+		"E..,,,,,.........,,TTTTRRRRRRRRRRTTTT..E",
+		"E........NTTTTTT..,IIIIRRRRRRRRRRIIII..E",
+		"E.jj.....TTTTTTT..,RRRRRRRFRRRRRR..E...E",
+		"E..b.E...TTTTTTT..,RRRRRRRRRRRRRR.b..E.E",
+		"Ejj......TTTTTTT.,,RRRRRRRRRRRRRR...j..E",
+		"E........WW#P#WW.,...,,,,,,,,..,...jj..E",
+		"ETTTTTT.,,,,,,,,,,..,,......,,,,,,,,,,,,",
+		"ETTTTTT.,........,,,,.............,,,,,,",
+		"EbWWP#b.,..b....jj.......jjj..b..E....,,",
+		"E..,,,,,,.......E.........jjj....EE....E",
+		"E..f...jj..b...EE..f.......b...jj......E",
+		"E.......................EE....jjj......E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
-			"x": 8,
-			"y": 8,
+			"x": 3,
+			"y": 15,
 			"a": "casa",
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
 		},
 		{
-			"x": 22,
-			"y": 8,
+			"x": 4,
+			"y": 25,
 			"a": "laboratorio",
 			"ax": 5,
 			"ay": 7,
 			"dir": "arriba"
 		},
 		{
-			"x": 13,
+			"x": 17,
 			"y": 15,
 			"a": "tienda",
 			"ax": 4,
@@ -57,31 +66,47 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 29,
-			"y": 10,
+			"x": 31,
+			"y": 12,
+			"a": "museo",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 12,
+			"y": 22,
+			"a": "catedral",
+			"ax": 4,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 39,
+			"y": 23,
 			"a": "vegas",
 			"ax": 1,
 			"ay": 7,
 			"dir": "derecha"
 		},
 		{
-			"x": 29,
-			"y": 11,
+			"x": 39,
+			"y": 24,
 			"a": "vegas",
 			"ax": 1,
 			"ay": 8,
 			"dir": "derecha"
 		},
 		{
-			"x": 29,
-			"y": 12,
+			"x": 39,
+			"y": 25,
 			"a": "vegas",
 			"ax": 1,
 			"ay": 9,
 			"dir": "derecha"
 		},
 		{
-			"x": 24,
+			"x": 9,
 			"y": 0,
 			"a": "dehesa_norte",
 			"ax": 21,
@@ -89,7 +114,7 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 25,
+			"x": 10,
 			"y": 0,
 			"a": "dehesa_norte",
 			"ax": 22,
@@ -97,7 +122,7 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 26,
+			"x": 11,
 			"y": 0,
 			"a": "dehesa_norte",
 			"ax": 23,
@@ -108,7 +133,324 @@
 	"objetos": [
 		{
 			"x": 9,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 10,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 11,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Alburquerque",
+			"texto": [
+				"Al norte, la dehesa y Alburquerque."
+			]
+		},
+		{
+			"x": 4,
 			"y": 9,
+			"tipo": "cartel",
+			"texto": [
+				"El Guadiana. Entre los carrizos viven galápagos, ranas y garzas.",
+				"Ojo con el camalote: una planta de América que llegó al río hacia 2004, tapa el agua y se amontona contra los puentes."
+			]
+		},
+		{
+			"x": 14,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"texto": [
+				"Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol.",
+				"Y cigüeñas, claro. Aquí las hay hasta en la catedral."
+			],
+			"id": "vecino_rio",
+			"nombre": "el vecino del río"
+		},
+		{
+			"x": 1,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "pescador_paseo",
+			"nombre": "el pescador del paseo",
+			"si_bandera": "inicial_elegido",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "derecha",
+			"especie": "barbillo",
+			"nivel": 3,
+			"equipo": "galapozo:4",
+			"perras": 20,
+			"texto": [
+				"Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas."
+			],
+			"texto_entre": "Pescador: Me queda el Galapozo, que muerde.",
+			"texto_gana": [
+				"Pescador: Pues nada. Hoy no pico ni yo."
+			],
+			"texto_despues": [
+				"Pescador: Con el río así de revuelto no hay quien pesque. Ni quien gane."
+			]
+		},
+		{
+			"x": 9,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/barquero",
+			"id": "remigio",
+			"nombre": "Remigio, el barquero",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme."
+			]
+		},
+		{
+			"x": 17,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/barquero",
+			"id": "remigio",
+			"nombre": "Remigio, el barquero",
+			"si_bandera": "riada_palmas",
+			"texto": [
+				"Remigio: El río ya va por su sitio. Cuando quieras pescar, ya sabes dónde está la barca."
+			]
+		},
+		{
+			"x": 18,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_bandera": "riada_palmas",
+			"texto": [
+				"La barca de Remigio, varada en la orilla. Huele a brea y a río."
+			]
+		},
+		{
+			"x": 5,
+			"y": 9,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Un galápago varado, lejos del agua. Lo coges con cuidado: esconde la cabeza y bufa."
+			],
+			"bandera": "cogido_badajoz_5_9"
+		},
+		{
+			"x": 14,
+			"y": 10,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Otro galápago, panza arriba en un charco. Lo coges. Pesa más de lo que parece."
+			],
+			"bandera": "cogido_badajoz_14_10"
+		},
+		{
+			"x": 23,
+			"y": 9,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Un galápago con manchas rojas a los lados de la cabeza. Lo coges. Este intenta morderte."
+			],
+			"bandera": "cogido_badajoz_23_9"
+		},
+		{
+			"x": 4,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 5,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 12,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 13,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 17,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 18,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 8,
+			"y": 4,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Una mata de camalote atascada contra el arco. Tiras de ella desde el pretil y sale chorreando."
+			],
+			"bandera": "cogido_badajoz_8_4"
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Más camalote. Tiene las hojas gordas, como esponjas, y una flor lila muy bonita. No te fíes."
+			],
+			"bandera": "cogido_badajoz_8_6"
+		},
+		{
+			"x": 12,
+			"y": 4,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Otra mata de camalote contra el ojo del puente. La sacas a pulso."
+			],
+			"bandera": "cogido_badajoz_12_4"
+		},
+		{
+			"x": 12,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"La última mata. Debajo, el agua vuelve a pasar por el arco con ruido de alivio."
+			],
+			"bandera": "cogido_badajoz_12_6"
+		},
+		{
+			"x": 10,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "vicente_tortugas",
+			"nombre": "Vicente, el del cubo",
+			"si_bandera": "vicente_en_el_puente",
+			"si_no_bandera": "riada_palmas",
+			"guion": "combate",
+			"especie": "orejarroja",
+			"nivel": 5,
+			"equipo": "orejarroja:6",
+			"perras": 30,
+			"se_aparta": "10,2",
+			"texto": [
+				"Vicente: ¿Qué pasa? Han crecido mucho y en la pecera no caben. En el río estarán mejor, ¿no?"
+			],
+			"texto_entre": "Vicente: ¡Eh, que me queda otro en el cubo!",
+			"texto_gana": [
+				"Vicente: Vale, vale. Los llevo al centro de recuperación y no suelto ni uno más."
+			],
+			"texto_despues": [
+				"Vicente: Que sí, que ya voy. Al centro de recuperación."
+			]
+		},
+		{
+			"x": 8,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"texto": [
+				"Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.",
+				"El puente de enfrente es de la misma época. Crúzalo andando, que no se queja."
+			],
+			"id": "obrero_puente",
+			"nombre": "el obrero del puente"
+		},
+		{
+			"x": 12,
+			"y": 12,
+			"tipo": "cartel",
+			"texto": [
+				"BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana."
+			]
+		},
+		{
+			"x": 2,
+			"y": 16,
 			"rotulo": "Tu casa",
 			"tipo": "cartel",
 			"texto": [
@@ -116,25 +458,17 @@
 			]
 		},
 		{
-			"x": 13,
-			"y": 9,
+			"x": 18,
+			"y": 16,
+			"rotulo": "Espartería",
 			"tipo": "cartel",
 			"texto": [
-				"BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana."
+				"Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie."
 			]
 		},
 		{
-			"x": 16,
-			"y": 4,
-			"rotulo": "Alcazaba",
-			"tipo": "cartel",
-			"texto": [
-				"Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años."
-			]
-		},
-		{
-			"x": 21,
-			"y": 9,
+			"x": 2,
+			"y": 26,
 			"rotulo": "Laboratorio",
 			"tipo": "cartel",
 			"texto": [
@@ -142,24 +476,55 @@
 			]
 		},
 		{
-			"x": 26,
-			"y": 9,
+			"x": 30,
+			"y": 17,
+			"rotulo": "Alcazaba",
 			"tipo": "cartel",
 			"texto": [
-				"Camino del este: Vegas del Guadiana, Mérida y, mucho más allá, la Siberia."
+				"Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años.",
+				"Dentro, el Museo Arqueológico."
 			]
 		},
 		{
-			"x": 5,
-			"y": 9,
-			"tipo": "cartel",
+			"x": 29,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/madre",
 			"texto": [
-				"Río Guadiana. Entre los carrizos de la orilla se esconden aves y galápagos."
+				"Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva."
+			],
+			"id": "vecina_lince",
+			"nombre": "la vecina de la plaza"
+		},
+		{
+			"x": 19,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/botanica",
+			"id": "chica_plaza_alta",
+			"nombre": "la chica de la Plaza Alta",
+			"si_bandera": "inicial_elegido",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "derecha",
+			"especie": "crotora",
+			"nivel": 4,
+			"equipo": "charquera:5",
+			"perras": 20,
+			"texto": [
+				"Chica: ¡Tú! En la Plaza Alta, el que cruza, combate. Es tradición desde esta mañana."
+			],
+			"texto_entre": "Chica: ¡Charquera, te toca!",
+			"texto_gana": [
+				"Chica: Vale. La tradición se acaba hoy."
+			],
+			"texto_despues": [
+				"Chica: Fíjate en las fachadas: coloradas y blancas, como un tablero."
 			]
 		},
 		{
-			"x": 28,
-			"y": 10,
+			"x": 38,
+			"y": 23,
 			"tipo": "npc",
 			"sprite": "personas/vecino",
 			"si_no_bandera": "inicial_elegido",
@@ -171,52 +536,30 @@
 			"nombre": "el vecino del camino"
 		},
 		{
-			"x": 2,
-			"y": 10,
-			"tipo": "npc",
-			"sprite": "personas/obrero",
+			"x": 38,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
 			"texto": [
-				"El puente hacia Elvas está cortado por obras.",
-				"Portugal tendrá que esperar."
-			],
-			"id": "obrero_puente",
-			"nombre": "el obrero del puente"
-		},
-		{
-			"x": 12,
-			"y": 11,
-			"tipo": "npc",
-			"sprite": "personas/vecino",
-			"texto": [
-				"Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol.",
-				"Y cigüeñas, claro. Aquí las hay hasta en la catedral."
-			],
-			"id": "vecino_rio",
-			"nombre": "el vecino del río"
-		},
-		{
-			"x": 17,
-			"y": 15,
-			"tipo": "npc",
-			"sprite": "personas/madre",
-			"texto": [
-				"Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva."
-			],
-			"id": "vecina_lince",
-			"nombre": "la vecina de la plaza"
-		},
-		{
-			"x": 12,
-			"y": 16,
-			"rotulo": "Espartería",
-			"tipo": "cartel",
-			"texto": [
-				"Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie."
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
 			]
 		},
 		{
-			"x": 27,
-			"y": 9,
+			"x": 38,
+			"y": 25,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
+			]
+		},
+		{
+			"x": 37,
+			"y": 22,
 			"tipo": "npc",
 			"sprite": "personas/vecino",
 			"id": "vecino_este",
@@ -227,103 +570,122 @@
 			]
 		},
 		{
-			"x": 28,
-			"y": 13,
+			"x": 35,
+			"y": 26,
+			"tipo": "cartel",
+			"texto": [
+				"Camino del este: Vegas del Guadiana, Mérida y, mucho más allá, la Siberia."
+			]
+		},
+		{
+			"x": 37,
+			"y": 26,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "Las Vegas",
 			"texto": [
 				"Al este, las Vegas del Guadiana."
 			]
-		},
-		{
-			"x": 24,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
-		},
-		{
-			"x": 23,
-			"y": 1,
-			"tipo": "cartel",
-			"sprite": "casillas/cartel_arriba",
-			"rotulo": "Alburquerque",
-			"texto": [
-				"Al norte, la dehesa y Alburquerque."
-			]
-		},
-		{
-			"x": 28,
-			"y": 11,
-			"tipo": "cosa",
-			"sprite": "casillas/valla",
-			"si_no_bandera": "inicial_elegido",
-			"texto": [
-				"Una valla de obra cierra el camino del este.",
-				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
-			]
-		},
-		{
-			"x": 28,
-			"y": 12,
-			"tipo": "cosa",
-			"sprite": "casillas/valla",
-			"si_no_bandera": "inicial_elegido",
-			"texto": [
-				"Una valla de obra cierra el camino del este.",
-				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
-			]
-		},
-		{
-			"x": 25,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
-		},
-		{
-			"x": 26,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
 		}
 	],
 	"mirar": [
 		{
+			"x1": 9,
+			"y1": 3,
+			"x2": 11,
+			"y2": 7,
+			"texto": [
+				"Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras.",
+				"Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros."
+			]
+		},
+		{
+			"x1": 8,
+			"y1": 11,
+			"x2": 12,
+			"y2": 11,
+			"solo": "@",
+			"texto": [
+				"Puerta de Palmas, del siglo XVI. Fue la entrada del puente y un arco de triunfo en honor de Carlos I.",
+				"Una lápida de 1551 nombra a su hijo Felipe. Sus dos torreones redondos son hoy el símbolo de Badajoz."
+			]
+		},
+		{
+			"x1": 5,
+			"y1": 1,
+			"x2": 15,
+			"y2": 2,
+			"solo": "m",
+			"texto": [
+				"Hornabeque de la cabeza del puente. Fortín levantado desde 1658, tras un asedio portugués, para que nadie tomara el puente."
+			]
+		},
+		{
+			"x1": 25,
+			"y1": 16,
+			"x2": 25,
+			"y2": 16,
+			"texto": [
+				"Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade.",
+				"Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece. El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad."
+			]
+		},
+		{
+			"x1": 31,
+			"y1": 16,
+			"x2": 31,
+			"y2": 16,
+			"texto": [
+				"Puerta del Capitel, la entrada de la Alcazaba desde la Plaza Alta."
+			]
+		},
+		{
+			"x1": 29,
+			"y1": 10,
+			"x2": 34,
+			"y2": 12,
+			"solo": "TW",
+			"texto": [
+				"El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 25,
+			"y1": 8,
+			"x2": 38,
+			"y2": 16,
+			"solo": "AK",
+			"texto": [
+				"Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875.",
+				"Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa."
+			]
+		},
+		{
 			"x1": 19,
-			"y1": 1,
-			"x2": 19,
-			"y2": 1,
+			"y1": 17,
+			"x2": 36,
+			"y2": 18,
+			"solo": "TI",
 			"texto": [
-				"La torre de Espantaperros: ocho lados y unos treinta metros. Los almohades la levantaron en el siglo XII para vigilar el contorno."
+				"Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros.",
+				"Fíjate en las fachadas coloradas y en los soportales."
 			]
 		},
 		{
-			"x1": 10,
-			"y1": 1,
-			"x2": 19,
-			"y2": 3,
-			"solo": "KAm",
+			"x1": 9,
+			"y1": 18,
+			"x2": 15,
+			"y2": 22,
 			"texto": [
-				"La Alcazaba de Badajoz, de tiempos de los almohades, siglo XII. Dentro cabía una ciudad entera."
+				"Catedral de San Juan Bautista, empezada en el siglo XIII. Parece una fortaleza: muros gruesos y torre maciza.",
+				"Las cigüeñas lo saben y anidan arriba."
 			]
 		},
 		{
-			"x1": 0,
-			"y1": 1,
-			"x2": 28,
-			"y2": 20,
+			"x1": 1,
+			"y1": 3,
+			"x2": 38,
+			"y2": 7,
 			"solo": "~",
 			"texto": [
 				"El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo."

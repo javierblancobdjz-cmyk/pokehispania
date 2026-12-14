@@ -97,13 +97,19 @@ Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloq
 - Necesitan a alguien que las dé (`la_da`). Ninguna misión de la historia puede ir `despues_de` una secundaria (`misiones.py` no lo deja).
 - Si una persona tiene a la vez algo de la historia y algo de una secundaria, primero atiende lo que se le trae (un encargo de `hablar` o `llevar`) y luego lo demás: a veces hay que hablarle dos veces.
 
-| Ficha | Misión | Quién la da (todas en Cáceres) | Premio |
+| Ficha | Misión | Quién la da (S1 a S5 en Cáceres; S6 a S9 en Badajoz) | Premio |
 |---|---|---|---|
 | `S1_el_melon_del_campanero.txt` | El melón del campanero (`llevar`, con vuelta) | La frutera, en su frutería | 40 perras y 1 red fina |
 | `S2_por_san_blas.txt` | Por San Blas (`capturar` una Crotora) | La abuela Petra, en su casa | 2 redes finas |
 | `S3_el_campeon_del_barrio.txt` | El campeón del barrio (`vencer`) | El campeón, en la posada | 150 perras |
 | `S4_visita_guiada.txt` | Visita guiada (`recoger`: mirar tres cuadros) | La guía del palacio | 1 red fina, 2 ungüentos y un apunte en el Cuaderno |
 | `S5_la_revancha.txt` | La revancha (`vencer`; solo tras ganar a la cetrera) | Aldonza, en su halconera | 300 perras |
+| `S6_crece_el_guadiana.txt` | Crece el Guadiana (`recoger` tres galápagos varados; empieza con el fundido «Tres días lloviendo») | Remigio, el barquero, junto a la Puerta de Palmas | 50 perras y un apunte |
+| `S7_los_ojos_del_puente.txt` | Los ojos del puente (`recoger` cuatro matas de camalote desde el puente; después de la S6) | Remigio | 2 ungüentos y un apunte |
+| `S8_el_que_suelta_tortugas.txt` | El que suelta tortugas (`vencer` a Vicente en el puente, `sola: si`; después de la S7) | Remigio | 2 redes finas y 150 perras; deja `riada_palmas` (se van los charcos) |
+| `S9_la_campana_de_espantaperros.txt` | La campana de Espantaperros (`recoger`: mirar tres piezas) | La guía del museo de la Alcazaba | 2 ungüentos |
+
+Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier el 14-12). Una secundaria puede ir `despues_de` otra secundaria (nunca de una de la historia, ni al revés) y poner una `bandera` que solo usen los mapas. Una secundaria de `vencer` solo se cumple sola al ganar si su ficha dice `sola: si`; las demás siguen volviendo a quien las dio. Quien da varias seguidas (Remigio) ofrece la siguiente en la misma conversación en que se cumple la anterior.
 
 ## Las misiones de hoy
 

@@ -28,24 +28,24 @@
 			"x": 0,
 			"y": 7,
 			"a": "badajoz",
-			"ax": 28,
-			"ay": 10,
+			"ax": 38,
+			"ay": 23,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 28,
-			"ay": 11,
+			"ax": 38,
+			"ay": 24,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 9,
 			"a": "badajoz",
-			"ax": 28,
-			"ay": 12,
+			"ax": 38,
+			"ay": 25,
 			"dir": "izquierda"
 		},
 		{

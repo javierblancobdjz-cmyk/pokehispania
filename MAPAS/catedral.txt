@@ -1,0 +1,50 @@
+// Mapa «catedral». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La Catedral de San Juan Bautista de Badajoz por dentro (puerta 12,22): una nave con columnas y bancos, el sacristán y
+// una vecina. Regla de la casa: lo que por fuera parece un edificio con puerta, se entra y dentro hay algo que hacer.
+
+nombre: Catedral de San Juan
+rotulo: CATEDRAL
+interior: si
+region: badajoz
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xsssaasssx
+02 xscsaascsx
+03 xssnaanssx
+04 xscsaascsx
+05 xssnaanssx
+06 xscsaascsx
+07 xsssaasssx
+08 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,8 -> badajoz 12,23 abajo
+5,8 -> badajoz 12,23 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,1
+tipo: npc
+sprite: personas/campanero
+id: sacristan_catedral
+nombre: el sacristán
+texto: Sacristán: Habla bajito, que aquí todo retumba. | Sacristán: Los muros son gordos como los de un castillo. Y arriba, en la torre, mandan las cigüeñas: cuando crotoran no se oye ni el órgano.
+
+COSA 2,5
+tipo: npc
+sprite: personas/madre
+id: vecina_catedral
+nombre: la vecina del banco
+texto: Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria.
+
+COSA 8,1
+tipo: objeto
+objeto: unguento
+cantidad: 1
+texto: Detrás de la última columna hay un tarro de ungüento olvidado. Te lo guardas.

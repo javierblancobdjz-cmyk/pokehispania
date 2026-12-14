@@ -105,6 +105,9 @@ Las casillas se cuentan desde 0: primero la columna (de izquierda a derecha), lu
 | `k` | banco sobre calzada (el `n` va sobre hierba) | no se pisa |
 | `<` | murito de lado | solo se cruza saltando hacia la izquierda (ver «Mapas con barreras») |
 | `>` | murito de lado | solo se cruza saltando hacia la derecha |
+| `!` | puente de piedra en vertical | se pisa; el juego le pinta el pretil en los lados donde el puente se acaba (Puente de Palmas) |
+| `@` | torreón redondo | no se pisa (los dos de la Puerta de Palmas) |
+| `&` | carrizal espeso | no se pisa: solo para islas y orillas a las que no se llega (no es hierba alta: no saltan alimañas) |
 
 `python3 herramientas/mapas.py leyenda` enseña esta lista al día. Las letras nuevas se añaden en `datos/casillas.json` (eso sí es cosa de Claude: hace falta su dibujo).
 

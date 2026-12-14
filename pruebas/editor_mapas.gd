@@ -18,7 +18,7 @@ const EntradaTexto = preload("res://codigo/entrada_texto.gd")
 const NOMBRE := "probeta"   ## cuenta de mentira: solo existe en el servidor simulado
 const PIN := "4821"
 const MAPA := "badajoz"
-const INICIO := Vector2i(17, 10)
+const INICIO := Vector2i(10, 14)
 const CARTEL := "Al río por el camino de abajo."
 const PERSONA := ["Rosa", "¡Qué calor hace hoy en la plaza!"]
 const AL_MAC := "Arbustos y piedra para cortar la calle recta."
@@ -334,76 +334,76 @@ func _con_marca(filas_antes: Array) -> void:
 
 	# --- poner con el dedo
 	comprobar(ed.herramienta == "arbusto", "empieza con Arbusto elegido")
-	await tocar_casilla(ed, Vector2i(18, 9))
-	await tocar_casilla(ed, Vector2i(19, 9))
-	comprobar(ed.cambios.has(Vector2i(18, 9)) and ed.cambios.has(Vector2i(19, 9)) and M.letra(18, 9) == "b" and M.letra(19, 9) == "b", "tocar dos casillas con Arbusto las pone (y el mapa las pinta)")
-	comprobar(str(Datos.mapa(MAPA)["filas"][9]) == str(filas_antes[9]), "el mapa de verdad (el de Datos) sigue igual: solo cambia la copia en memoria")
+	await tocar_casilla(ed, Vector2i(11, 13))
+	await tocar_casilla(ed, Vector2i(12, 13))
+	comprobar(ed.cambios.has(Vector2i(11, 13)) and ed.cambios.has(Vector2i(12, 13)) and M.letra(11, 13) == "b" and M.letra(12, 13) == "b", "tocar dos casillas con Arbusto las pone (y el mapa las pinta)")
+	comprobar(str(Datos.mapa(MAPA)["filas"][13]) == str(filas_antes[13]), "el mapa de verdad (el de Datos) sigue igual: solo cambia la copia en memoria")
 	await tocar_boton(ed, "herramienta:piedra")
 	comprobar(ed.herramienta == "piedra", "tocar «Piedra» en la paleta la elige")
-	await tocar_casilla(ed, Vector2i(20, 11))
+	await tocar_casilla(ed, Vector2i(13, 15))
 	await tocar_boton(ed, "herramienta:hierba")
-	await tocar_casilla(ed, Vector2i(16, 11))
-	comprobar(M.letra(20, 11) == "Z" and M.letra(16, 11) == ed.letra_hierba and ed.letra_hierba == "r", "Piedra pone granito (Z) y Hierba la hierba alta del mapa (%s)" % ed.letra_hierba)
+	await tocar_casilla(ed, Vector2i(9, 15))
+	comprobar(M.letra(13, 15) == "Z" and M.letra(9, 15) == ed.letra_hierba and ed.letra_hierba == "r", "Piedra pone granito (Z) y Hierba la hierba alta del mapa (%s)" % ed.letra_hierba)
 	await foto("2_paleta_y_cambios")
 	# Quitar: lo puesto vuelve a como estaba; un arbusto de antes se quita; un cartel suelto, también.
 	await tocar_boton(ed, "herramienta:quitar")
-	await tocar_casilla(ed, Vector2i(20, 11))
-	comprobar(not ed.cambios.has(Vector2i(20, 11)) and M.letra(20, 11) == str(filas_antes[11])[20], "Quitar sobre lo puesto lo deshace (la casilla vuelve a «%s»)" % str(filas_antes[11])[20])
-	await ed.poner(Vector2i(9, 3))
-	comprobar(ed.cambios.has(Vector2i(9, 3)) and ed.cambios[Vector2i(9, 3)]["antes"] == "b" and ed.cambios[Vector2i(9, 3)]["despues"] == ".", "Quitar sobre un arbusto del mapa deja hierba (b -> .)")
-	var cartel_viejo = M.objeto_en(9, 9)
-	await ed.poner(Vector2i(9, 9))
-	comprobar(cartel_viejo != null and M.objeto_en(9, 9) == null and ed.cambios[Vector2i(9, 9)].has("quitar"), "Quitar sobre un cartel suelto lo quita (en la copia)")
-	var vecino = M.objeto_en(12, 11)
-	var r_v: String = await ed.poner(Vector2i(12, 11))
-	comprobar(vecino != null and r_v == EditorMapas.TEXTOS["no_se_quita"] and M.objeto_en(12, 11) != null, "una persona de misión no se quita: «%s»" % r_v)
-	var r_n: String = await ed.poner(Vector2i(17, 10))
+	await tocar_casilla(ed, Vector2i(13, 15))
+	comprobar(not ed.cambios.has(Vector2i(13, 15)) and M.letra(13, 15) == str(filas_antes[15])[13], "Quitar sobre lo puesto lo deshace (la casilla vuelve a «%s»)" % str(filas_antes[15])[13])
+	await ed.poner(Vector2i(15, 15))
+	comprobar(ed.cambios.has(Vector2i(15, 15)) and ed.cambios[Vector2i(15, 15)]["antes"] == "b" and ed.cambios[Vector2i(15, 15)]["despues"] == ".", "Quitar sobre un arbusto del mapa deja hierba (b -> .)")
+	var cartel_viejo = M.objeto_en(12, 12)
+	await ed.poner(Vector2i(12, 12))
+	comprobar(cartel_viejo != null and M.objeto_en(12, 12) == null and ed.cambios[Vector2i(12, 12)].has("quitar"), "Quitar sobre un cartel suelto lo quita (en la copia)")
+	var vecino = M.objeto_en(8, 12)
+	var r_v: String = await ed.poner(Vector2i(8, 12))
+	comprobar(vecino != null and r_v == EditorMapas.TEXTOS["no_se_quita"] and M.objeto_en(8, 12) != null, "una persona de misión no se quita: «%s»" % r_v)
+	var r_n: String = await ed.poner(Vector2i(10, 14))
 	comprobar(r_n == EditorMapas.TEXTOS["nada_que_quitar"], "Quitar en el camino: «%s»" % r_n)
 	# Deshacer: el botón de la barra.
 	var n_antes: int = ed.cambios.size()
 	await tocar_boton(ed, "deshacer")
-	comprobar(ed.cambios.size() == n_antes - 1 and not ed.cambios.has(Vector2i(9, 9)) and M.objeto_en(9, 9) != null, "«Deshacer» devuelve el cartel quitado")
-	await ed.poner(Vector2i(9, 9))
+	comprobar(ed.cambios.size() == n_antes - 1 and not ed.cambios.has(Vector2i(12, 12)) and M.objeto_en(12, 12) != null, "«Deshacer» devuelve el cartel quitado")
+	await ed.poner(Vector2i(12, 12))
 	await tocar_boton(ed, "deshacer")
 	await tocar_boton(ed, "deshacer")   # y el quitar de 9,3
 	await tocar_boton(ed, "deshacer")   # y el quitar de 20,11 (vuelve la piedra)
-	comprobar(not ed.cambios.has(Vector2i(9, 3)) and ed.cambios.has(Vector2i(20, 11)) and M.letra(20, 11) == "Z", "«Deshacer» va hacia atrás paso a paso (vuelve la piedra que se había quitado)")
-	await ed.poner(Vector2i(9, 3))
-	await ed.poner(Vector2i(9, 9))
+	comprobar(not ed.cambios.has(Vector2i(15, 15)) and ed.cambios.has(Vector2i(13, 15)) and M.letra(13, 15) == "Z", "«Deshacer» va hacia atrás paso a paso (vuelve la piedra que se había quitado)")
+	await ed.poner(Vector2i(15, 15))
+	await ed.poner(Vector2i(12, 12))
 	# Cartel y Persona: piden su texto.
 	await tocar_boton(ed, "herramienta:cartel")
-	ed.poner(Vector2i(18, 11))
+	ed.poner(Vector2i(11, 15))
 	var ok_c := await contestar(CARTEL)
 	await esperar(func(): return editor() != null, 30)
-	comprobar(ok_c and ed.cambios.has(Vector2i(18, 11)) and ed.cambios[Vector2i(18, 11)].get("texto") == CARTEL and M.objeto_en(18, 11) != null, "Cartel pide el texto y lo pone: «%s»" % CARTEL)
+	comprobar(ok_c and ed.cambios.has(Vector2i(11, 15)) and ed.cambios[Vector2i(11, 15)].get("texto") == CARTEL and M.objeto_en(11, 15) != null, "Cartel pide el texto y lo pone: «%s»" % CARTEL)
 	ed.elegir_herramienta("persona")
-	ed.poner(Vector2i(20, 12))
+	ed.poner(Vector2i(13, 16))
 	var ok_n := await contestar(PERSONA[0])
 	var ok_f := await contestar(PERSONA[1])
 	await esperar(func(): return editor() != null, 30)
-	var cp: Dictionary = ed.cambios.get(Vector2i(20, 12), {})
-	comprobar(ok_n and ok_f and cp.get("nombre") == PERSONA[0] and cp.get("texto") == PERSONA[1] and M.objeto_en(20, 12) != null, "Persona pide nombre y frase y la pone: %s, «%s»" % PERSONA)
+	var cp: Dictionary = ed.cambios.get(Vector2i(13, 16), {})
+	comprobar(ok_n and ok_f and cp.get("nombre") == PERSONA[0] and cp.get("texto") == PERSONA[1] and M.objeto_en(13, 16) != null, "Persona pide nombre y frase y la pone: %s, «%s»" % PERSONA)
 	ed.elegir_herramienta("cartel")
-	ed.poner(Vector2i(14, 9))
+	ed.poner(Vector2i(7, 13))
 	var cancelado := await contestar("")
 	await esperar(func(): return editor() != null, 30)
-	comprobar(cancelado and not ed.cambios.has(Vector2i(14, 9)), "si se cancela el texto, no se pone nada")
-	var r_o: String = await ed.poner(Vector2i(17, 10))
+	comprobar(cancelado and not ed.cambios.has(Vector2i(7, 13)), "si se cancela el texto, no se pone nada")
+	var r_o: String = await ed.poner(Vector2i(10, 14))
 	comprobar(r_o == EditorMapas.TEXTOS["ahi_estas"], "encima del jugador no: «%s»" % r_o)
 	ed.elegir_herramienta("arbusto")
-	var r_e: String = await ed.poner(Vector2i(18, 11))
+	var r_e: String = await ed.poner(Vector2i(11, 15))
 	comprobar(r_e == EditorMapas.TEXTOS["ocupada"], "sobre un cartel no se pone un arbusto: «%s»" % r_e)
 	await foto("3_cambios_borde_ocre")
 	comprobar(ed.aviso == "", "con estos cambios no se cierra nada (sin aviso; quitar el cartel de 9,9 a propósito no cuenta): «%s»" % ed.aviso)
 
 	# --- aviso de cierre de paso
 	var n1: int = ed.cambios.size()
-	await ed.poner(Vector2i(8, 9))
+	await ed.poner(Vector2i(3, 16))
 	comprobar(ed.aviso.begins_with("Esto cierra el paso") and ed.aviso.contains("la salida hacia Tu casa"), "un arbusto delante de la puerta de casa avisa: «%s»" % ed.aviso)
-	comprobar(ed.cambios.has(Vector2i(8, 9)), "es un aviso, no una prohibición: el arbusto se queda")
+	comprobar(ed.cambios.has(Vector2i(3, 16)), "es un aviso, no una prohibición: el arbusto se queda")
 	ed.deshacer()
 	comprobar(ed.aviso == "" and ed.cambios.size() == n1, "al deshacerlo, el aviso se va")
-	for c in [Vector2i(17, 9), Vector2i(16, 10), Vector2i(18, 10), Vector2i(17, 11)]:
+	for c in [Vector2i(10, 13), Vector2i(9, 14), Vector2i(11, 14), Vector2i(10, 15)]:
 		await ed.poner(c)
 	comprobar(ed.aviso == EditorMapas.TEXTOS["encierra"], "rodear al jugador: «%s»" % ed.aviso)
 	_asomar_jugador(ed)
@@ -419,7 +419,7 @@ func _con_marca(filas_antes: Array) -> void:
 		llenos[Vector2i(-1000 - i_f, -1000)] = {}
 		i_f += 1
 	ed.cambios = llenos
-	var r_t: String = await ed._poner(Vector2i(14, 12))
+	var r_t: String = await ed._poner(Vector2i(7, 16))
 	ed.cambios = guardados
 	comprobar(r_t == EditorMapas.TEXTOS["tope"] % PanelBeta.CAMBIOS_MAX, "con %d cambios no deja poner más: «%s»" % [PanelBeta.CAMBIOS_MAX, r_t])
 
@@ -428,13 +428,13 @@ func _con_marca(filas_antes: Array) -> void:
 		await tecla(KEY_2)
 		comprobar(ed.herramienta == "quitar", "en ordenador, la tecla 2 elige «Quitar»")
 		await tecla(KEY_1)
-		ed.cursor = Vector2i(14, 12)
+		ed.cursor = Vector2i(7, 16)
 		await pulsar("derecha")
-		comprobar(ed.cursor == Vector2i(15, 12), "las flechas mueven el recuadro blanco")
+		comprobar(ed.cursor == Vector2i(8, 16), "las flechas mueven el recuadro blanco")
 		await pulsar("aceptar")
-		comprobar(ed.cambios.has(Vector2i(15, 12)) and M.letra(15, 12) == "b", "espacio/Z/Intro ponen lo elegido en el recuadro")
+		comprobar(ed.cambios.has(Vector2i(8, 16)) and M.letra(8, 16) == "b", "espacio/Z/Intro ponen lo elegido en el recuadro")
 		await tecla(KEY_BACKSPACE)
-		comprobar(not ed.cambios.has(Vector2i(15, 12)), "Retroceso deshace")
+		comprobar(not ed.cambios.has(Vector2i(8, 16)), "Retroceso deshace")
 
 	# --- mover el mapa arrastrando y con la cruceta
 	var cam0: Vector2 = M.camara()
@@ -455,16 +455,16 @@ func _con_marca(filas_antes: Array) -> void:
 	comprobar(ed.fase == "probar", "«Probar andando» empieza a probar")
 	comprobar(not M.is_processing() and Partida.datos.get("fantasma", false) == false, "probando, el mundo no hace nada por su cuenta y no se atraviesa nada")
 	await foto("5_probando_andando")
-	comprobar(ed.paso_de_prueba("derecha") and M.jx == 18 and M.jy == 10, "probando se anda (a 18,10)")
-	comprobar(not ed.paso_de_prueba("arriba") and M.jy == 10, "el arbusto puesto en 18,9 es sólido")
-	comprobar(not ed.paso_de_prueba("abajo") and M.jy == 11 - 1, "el cartel puesto en 18,11 tapa su casilla")
+	comprobar(ed.paso_de_prueba("derecha") and M.jx == 11 and M.jy == 14, "probando se anda (a 11,14)")
+	comprobar(not ed.paso_de_prueba("arriba") and M.jy == 14, "el arbusto puesto en 11,13 es sólido")
+	comprobar(not ed.paso_de_prueba("abajo") and M.jy == 14, "el cartel puesto en 11,15 tapa su casilla")
 	ed.hablar()
 	await esperar(func(): return arriba() is Dialogo, 30)
 	var d = arriba()
 	comprobar(d is Dialogo and str(d.paginas[0]) == CARTEL, "mirando al cartel nuevo se lee su texto")
 	await pasar_textos()
 	await esperar(func(): return editor() != null, 30)
-	comprobar(ed.paso_de_prueba("izquierda") and ed.paso_de_prueba("abajo") and ed.paso_de_prueba("izquierda") and M.jx == 16 and M.jy == 11, "la hierba puesta en 16,11 se pisa")
+	comprobar(ed.paso_de_prueba("izquierda") and ed.paso_de_prueba("abajo") and ed.paso_de_prueba("izquierda") and M.jx == 9 and M.jy == 15, "la hierba puesta en 9,15 se pisa")
 	# Andar de verdad: con la tecla apretada o con el dedo en la cruceta.
 	var x0: int = M.jx
 	if movil:
@@ -535,10 +535,10 @@ func _con_marca(filas_antes: Array) -> void:
 	var por: Dictionary = {}
 	for c in cs:
 		por["%d,%d" % [c["x"], c["y"]]] = c
-	comprobar(por.get("18,9", {}).get("despues") == "b" and por.get("20,11", {}).get("despues") == "Z" and por.get("16,11", {}).get("despues") == "r" and por.get("9,3", {}).get("despues") == ".", "arbusto b, piedra Z, hierba r y quitar (b -> .)")
-	comprobar(por.get("18,11", {}).get("que") == "cartel" and por.get("18,11", {}).get("texto") == CARTEL and por.get("18,11", {}).get("antes") == por.get("18,11", {}).get("despues"), "el cartel va con su texto (y la letra de debajo no cambia)")
-	comprobar(por.get("20,12", {}).get("que") == "persona" and por.get("20,12", {}).get("nombre") == PERSONA[0] and por.get("20,12", {}).get("texto") == PERSONA[1] and str(por.get("20,12", {}).get("sprite", "")) != "", "la persona, con nombre, frase y dibujo")
-	comprobar(typeof(por.get("9,9", {}).get("quitar")) == TYPE_DICTIONARY and por["9,9"]["quitar"].get("tipo") == "cartel", "quitar un cartel lleva qué se quita: %s" % str(por.get("9,9", {}).get("quitar")))
+	comprobar(por.get("11,13", {}).get("despues") == "b" and por.get("13,15", {}).get("despues") == "Z" and por.get("9,15", {}).get("despues") == "r" and por.get("15,15", {}).get("despues") == ".", "arbusto b, piedra Z, hierba r y quitar (b -> .)")
+	comprobar(por.get("11,15", {}).get("que") == "cartel" and por.get("11,15", {}).get("texto") == CARTEL and por.get("11,15", {}).get("antes") == por.get("11,15", {}).get("despues"), "el cartel va con su texto (y la letra de debajo no cambia)")
+	comprobar(por.get("13,16", {}).get("que") == "persona" and por.get("13,16", {}).get("nombre") == PERSONA[0] and por.get("13,16", {}).get("texto") == PERSONA[1] and str(por.get("13,16", {}).get("sprite", "")) != "", "la persona, con nombre, frase y dibujo")
+	comprobar(typeof(por.get("12,12", {}).get("quitar")) == TYPE_DICTIONARY and por["12,12"]["quitar"].get("tipo") == "cartel", "quitar un cartel lleva qué se quita: %s" % str(por.get("12,12", {}).get("quitar")))
 	var limpio := true
 	for c in cs:
 		for k in c:
@@ -553,7 +553,7 @@ func _con_marca(filas_antes: Array) -> void:
 	await tocar_boton(ed, "vale")
 	await cuadros(4)
 	comprobar(editor() == null and P.pila.is_empty() and not M.bloqueado, "«Vale» cierra el editor y el juego sigue")
-	comprobar(is_same(M.mapa, Datos.mapa(MAPA)) and M.letra(18, 9) == str(filas_antes[9])[18] and M.objeto_en(18, 11) == null and M.objeto_en(9, 9) != null, "al salir, el mapa es el de verdad: sin arbusto, sin cartel nuevo y con el cartel de antes")
+	comprobar(is_same(M.mapa, Datos.mapa(MAPA)) and M.letra(11, 13) == str(filas_antes[13])[11] and M.objeto_en(11, 15) == null and M.objeto_en(12, 12) != null, "al salir, el mapa es el de verdad: sin arbusto, sin cartel nuevo y con el cartel de antes")
 	comprobar(M.desplazo_editor == Vector2.ZERO and M.jx == INICIO.x and M.jy == INICIO.y and Partida.datos["mapa"] == MAPA, "la cámara y el jugador, como estaban")
 	tmp_nota = n
 	# Salir sin mandar pide confirmación; con nada puesto, sale sin preguntar.
@@ -561,7 +561,7 @@ func _con_marca(filas_antes: Array) -> void:
 	await esperar(func(): return editor() != null, 30)
 	var ed2 = editor()
 	if ed2 != null:
-		await ed2.poner(Vector2i(18, 9))
+		await ed2.poner(Vector2i(11, 13))
 		await tocar_boton(ed2, "salir")
 		comprobar(ed2.fase == "salir", "«Salir» con cambios pregunta antes")
 		await foto("8_salir_sin_mandar")
@@ -574,7 +574,7 @@ func _con_marca(filas_antes: Array) -> void:
 		await pulsar("izquierda")
 		await pulsar("aceptar")
 		await cuadros(4)
-		comprobar(editor() == null and P.pila.is_empty() and M.letra(18, 9) == str(filas_antes[9])[18], "«Sí, salir» cierra sin mandar y el mapa queda como estaba")
+		comprobar(editor() == null and P.pila.is_empty() and M.letra(11, 13) == str(filas_antes[13])[11], "«Sí, salir» cierra sin mandar y el mapa queda como estaba")
 	EditorMapas.empezar(P)
 	await esperar(func(): return editor() != null, 30)
 	if editor() != null:
@@ -666,7 +666,7 @@ func _herramienta_mac() -> void:
 		if str(filas[int(c["y"])])[int(c["x"])] != str(c["despues"]):
 			letras_bien = false
 	comprobar(letras_bien, "en la copia, cada casilla tiene su letra nueva")
-	comprobar(texto.contains("COSA 18,11\ntipo: cartel\ntexto: " + CARTEL) and texto.contains("COSA 20,12\ntipo: npc") and texto.contains("nombre: " + PERSONA[0]) and not texto.contains("COSA 9,9\n"), "el cartel y la persona nuevos están en COSAS, y el cartel quitado ya no")
+	comprobar(texto.contains("COSA 11,15\ntipo: cartel\ntexto: " + CARTEL) and texto.contains("COSA 13,16\ntipo: npc") and texto.contains("nombre: " + PERSONA[0]) and not texto.contains("COSA 12,12\n"), "el cartel y la persona nuevos están en COSAS, y el cartel quitado ya no")
 	var r_ok: Array = _python([ProjectSettings.globalize_path("res://herramientas/mapas.py"), "comprobar", "--carpeta", carpeta, "--destino", ProjectSettings.globalize_path(base + "/json")])
 	comprobar(r_ok[0] == 0, "y mapas.py comprobar la da por buena: %s" % str(r_ok[1]).strip_edges().split("\n")[-1])
 	# Otra vez: «antes» ya no coincide -> falla sin tocar nada.
@@ -675,7 +675,7 @@ func _herramienta_mac() -> void:
 	comprobar(r2[0] != 0 and str(r2[1]).contains("NO SE APLICA NADA") and FileAccess.get_md5(copia) == md5_1, "aplicarla otra vez falla («antes» no coincide) sin tocar nada")
 	# Una nota que deja al jugador sin salida: el verificador la para.
 	var mala := tmp_nota.duplicate(true)
-	mala["cambios"] = [{"x": 8, "y": 9, "antes": ",", "despues": "b", "que": "arbusto"}]
+	mala["cambios"] = [{"x": 3, "y": 16, "antes": ",", "despues": "b", "que": "arbusto"}]
 	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://MAPAS/%s.txt" % MAPA), ProjectSettings.globalize_path(copia))
 	var md5_2 := FileAccess.get_md5(copia)
 	var nota_mala := ProjectSettings.globalize_path(base + "/mala.json")

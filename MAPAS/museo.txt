@@ -1,0 +1,84 @@
+// Mapa «museo». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El Museo Arqueológico, dentro de la Alcazaba de Badajoz (puerta 31,12). Interior propio: tres piezas en la pared del
+// fondo, dos vitrinas y la guía, que da la secundaria S9 («La campana de Espantaperros»).
+
+nombre: Museo Arqueológico
+rotulo: MUSEO
+interior: si
+region: badajoz
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xssssssssx
+02 xssssssssx
+03 xsMssssMsx
+04 xssssssssx
+05 xssssssssx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> badajoz 31,13 abajo
+5,7 -> badajoz 31,13 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// La guía del museo da la secundaria S9 y a ella se vuelve.
+COSA 6,5
+tipo: npc
+sprite: personas/guia
+id: guia_museo
+nombre: la guía del museo
+texto: Guía: Mira lo que quieras, con calma. Aquí todo tiene más años que prisa.
+
+// Las tres piezas están en la pared del fondo (fila 0) y se miran desde debajo. Cada una va DOS veces en su casilla, como
+// los cuadros del palacio de Cáceres: la primera vez que se mira cuenta para la visita («tipo: recoger», suma uno a
+// «pieza_museo») y deja la bandera cogido_museo_<columna>_0; desde entonces es una cosa normal. La pieza no se va.
+COSA 2,0
+tipo: recoger
+objeto_mision: pieza_museo
+sprite: casillas/campana
+texto: La campana de Espantaperros: estuvo en la torre desde el siglo XVI hasta el XIX; arriba hay una nueva desde 2021.
+
+COSA 2,0
+tipo: cosa
+sprite: casillas/campana
+si_bandera: cogido_museo_2_0
+texto: La campana de Espantaperros: estuvo en la torre desde el siglo XVI hasta el XIX; arriba hay una nueva desde 2021.
+
+COSA 5,0
+tipo: recoger
+objeto_mision: pieza_museo
+sprite: casillas/grabado_riada
+texto: Grabado de la riada de 1876, de una revista de la época.
+
+COSA 5,0
+tipo: cosa
+sprite: casillas/grabado_riada
+si_bandera: cogido_museo_5_0
+texto: Grabado de la riada de 1876, de una revista de la época.
+
+COSA 8,0
+tipo: recoger
+objeto_mision: pieza_museo
+sprite: casillas/maqueta_puente
+texto: Maqueta del Puente de Palmas con sus 32 ojos.
+
+COSA 8,0
+tipo: cosa
+sprite: casillas/maqueta_puente
+si_bandera: cogido_museo_8_0
+texto: Maqueta del Puente de Palmas con sus 32 ojos.
+
+COSA 2,3
+tipo: invisible
+texto: Una vitrina con monedas y cacharros de barro. El cartelito dice: «No tocar. Mirar, todo lo que se quiera».
+
+COSA 7,3
+tipo: invisible
+texto: Una vitrina con una lápida escrita en árabe. Debajo, en un papel, alguien la ha traducido a mano.

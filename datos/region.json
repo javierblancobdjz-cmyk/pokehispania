@@ -209,14 +209,16 @@
 				"badajoz",
 				"casa",
 				"laboratorio",
-				"tienda"
+				"tienda",
+				"museo",
+				"catedral"
 			],
 			"entrada": {
-				"x": 14,
-				"y": 10,
+				"x": 10,
+				"y": 13,
 				"dir": "abajo"
 			},
-			"nota": "Tu casa, el laboratorio y la espartería.",
+			"nota": "Tu casa, el laboratorio, la espartería, la Catedral y el museo de la Alcazaba.",
 			"tipo": "ciudad",
 			"celda": [
 				5,

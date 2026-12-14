@@ -1,0 +1,26 @@
+# Secundaria S6. «La riada del Puente de Palmas», 1 de 3. Tipo RECOGER: tres galápagos varados en el paseo del río de Badajoz.
+# La da Remigio, el barquero, junto a la Puerta de Palmas, a quien ya lleva una alimaña (inicial_elegido).
+# Al empezar: fundido «Tres días lloviendo» y queda riada_empieza, con la que aparecen en MAPAS/badajoz.txt los galápagos y los
+# charcos de la riada. Textos del diseño aprobado por Javier el 14-12 (Drive POKEHISPANIA/diseno_badajoz_riada_2026-12-14.md).
+
+id: crece_el_guadiana
+titulo: Crece el Guadiana
+secundaria: si
+
+tipo: recoger
+la_da: remigio
+despues_de: 
+necesita_bandera: inicial_elegido
+
+cosa: galapago_varado
+cuantas: 3
+fundido: Tres días lloviendo
+bandera_inicio: riada_empieza
+
+resumen: Recoge los tres galápagos que la riada ha dejado en el paseo del río de Badajoz y llévaselos a Remigio.
+texto_inicio: Remigio: ¡Eh, tú, el de la alimaña! El río se ha salido y ha dejado galápagos tirados por el paseo, lejos del agua. | Remigio: Tráemelos, que yo los devuelvo a un remanso tranquilo. Son tres. Con cuidado, que muerden.
+texto_pendiente: Remigio: Faltan galápagos. Mira entre los charcos del paseo, junto a los carrizos.
+texto_fin: Remigio: A ver... Estos dos son leprosos, de aquí de toda la vida: al remanso. | Remigio: Y este de las manchas rojas en la cara es un galápago de Florida. Alguien lo soltó. Come de todo y les quita el sitio a los nuestros. | Remigio: Este no vuelve al río: se lo llevo a los del centro de recuperación.
+
+recompensa: perras:50
+apunte: Galápago leproso, el del Guadiana. El de Florida, con orejas rojas, es invasor: nunca sueltes una mascota en el campo.

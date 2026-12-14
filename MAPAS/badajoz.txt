@@ -1,5 +1,10 @@
 // Mapa «badajoz». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz nuevo (14-12, D-POKEHISPANIA-BADAJOZ-MONUMENTOS-RIADA): el norte arriba, con el Guadiana pasando por encima de la
+// ciudad como en la realidad. Puente de Palmas (columnas 9 a 11) con el hornabeque y la cancela del norte al otro lado;
+// Puerta de Palmas con sus dos torreones (8,11 y 12,11); paseo del río (filas 8 a 10); Alcazaba (25-38, 8-16) con el museo
+// dentro, la torre de Espantaperros (25,16) y la Puerta del Capitel (31,16); Plaza Alta (19-36, 17-21); Catedral (9-15, 18-22),
+// que también se entra; tu casa (puerta 3,15), la espartería (17,15) y el laboratorio (4,25); salida ancha al este.
 
 nombre: Badajoz
 rotulo: BADAJOZ
@@ -7,77 +12,315 @@ interior: no
 region: badajoz
 pesca: badajoz_pesca
 hierba r: badajoz_rio
+hierba j: badajoz_rio
 
 MAPA
-   0         1         2         
-   012345678901234567890123456789
-00 EEEEEEEEEEEEEEEEEEEEEEEE,,,EEE
-01 ~~~rr.....KAAAAAAAAQ....,,,..E
-02 ~~~rr.....m,,,,,,,,m...f,,,..E
-03 ~~~r.....bKAAK,,KAAKb...,....E
-04 ~~~rr.........,,........,f...E
-05 ~~~rr..f......,,,,,,,,,,,....E
-06 ~~~r...TTTT...,,....TTTTTT...E
-07 ~~~rr..TTTT...,,....TTTTTT...E
-08 ~~~rr.bWP#Wb..,,...bW#P#WWb..E
-09 ~~~r....,.....,,......,......E
-10 BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,
-11 ~~~r..........,,..,......,,,,,
-12 ~~~rr.....f...,,..,..f...,,,,,
-13 ~~~rr.......TTTT..,..EE......E
-14 ~~~r........TTTT..,..EE...f..E
-15 ~~~rr......bWP#Wb.,..........E
-16 ~~~rr....f...,,,,,,..vvvvvv..E
-17 ~~~r.................v.ff.v..E
-18 ~~~rr................vvvvvv..E
-19 ~~~rr........f...............E
-20 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
-21 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+   0         1         2         3         
+   0123456789012345678901234567890123456789
+00 EEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEE
+01 EJJJ.mmmm,,,mmmm.JJ..EEE..JJJ..EE..JJ.EE
+02 E&&..m...,,,...m&..&&&...&&..&&&...&&&.E
+03 E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+04 E~~~~~~~~!!!~~~~~~&&&&~~~~~~~~~~~~~~~~~E
+05 E~~~~~~~~!!!~~~~~&&&&&~~~~~~~~~~~~~~~~~E
+06 E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E
+07 Errrrr~~r!!!rrr~~rrrrrr~~~~~~~~~~~~~~~~E
+08 E..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE
+09 E.b,..,,,,.,,,.,,,,,,,,..A.ff.........AE
+10 E..f..b...,,,..b...f..,,.A...TTTTTT...AE
+11 EAAAAAAA@,,,@AAAAAAAAAAAAA...TTTTTT...AE
+12 E........,,,.........b.f.A...WWPWWW...AE
+13 ETTTTT....,,...TTTTTT....A...,,,,,,..fAE
+14 ETTTTT.....,,..TTTTTT.E..A.b.,...,..b.AE
+15 EbWPWb......,..bWPWWb....A...,..,,,...AE
+16 E..,...,,,,,,,,,,,.......QAAAAA,AAAAAAKE
+17 E..,,,,,.........,,TTTTRRRRRRRRRRTTTT..E
+18 E........NTTTTTT..,IIIIRRRRRRRRRRIIII..E
+19 E.jj.....TTTTTTT..,RRRRRRRFRRRRRR..E...E
+20 E..b.E...TTTTTTT..,RRRRRRRRRRRRRR.b..E.E
+21 Ejj......TTTTTTT.,,RRRRRRRRRRRRRR...j..E
+22 E........WW#P#WW.,...,,,,,,,,..,...jj..E
+23 ETTTTTT.,,,,,,,,,,..,,......,,,,,,,,,,,,
+24 ETTTTTT.,........,,,,.............,,,,,,
+25 EbWWP#b.,..b....jj.......jjj..b..E....,,
+26 E..,,,,,,.......E.........jjj....EE....E
+27 E..f...jj..b...EE..f.......b...jj......E
+28 E.......................EE....jjj......E
+29 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-8,8 -> casa 4,6 arriba
-22,8 -> laboratorio 5,7 arriba
-13,15 -> tienda 4,6 arriba
-29,10 -> vegas 1,7 derecha
-29,11 -> vegas 1,8 derecha
-29,12 -> vegas 1,9 derecha
-24,0 -> dehesa_norte 21,30 arriba
-25,0 -> dehesa_norte 22,30 arriba
-26,0 -> dehesa_norte 23,30 arriba
+3,15 -> casa 4,6 arriba
+4,25 -> laboratorio 5,7 arriba
+17,15 -> tienda 4,6 arriba
+31,12 -> museo 4,6 arriba
+12,22 -> catedral 4,7 arriba
+39,23 -> vegas 1,7 derecha
+39,24 -> vegas 1,8 derecha
+39,25 -> vegas 1,9 derecha
+9,0 -> dehesa_norte 21,30 arriba
+10,0 -> dehesa_norte 22,30 arriba
+11,0 -> dehesa_norte 23,30 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-COSA 9,9
+// ---- salida del norte, pasado el Puente de Palmas, en el hornabeque: a la dehesa y Alburquerque. La cancela la abre la
+// Profesora Encina con la misión 20 («La cancela del norte»): bandera cancela_norte.
+COSA 9,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 10,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 11,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 6,2
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Alburquerque
+texto: Al norte, la dehesa y Alburquerque.
+
+// ---- el paseo del río (filas 8 a 10, fuera de la muralla)
+COSA 4,9
+tipo: cartel
+texto: El Guadiana. Entre los carrizos viven galápagos, ranas y garzas. | Ojo con el camalote: una planta de América que llegó al río hacia 2004, tapa el agua y se amontona contra los puentes.
+
+COSA 14,9
+tipo: npc
+sprite: personas/vecino
+texto: Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol. | Y cigüeñas, claro. Aquí las hay hasta en la catedral.
+id: vecino_rio
+nombre: el vecino del río
+
+// El pescador del paseo: te ve venir por el camino de la orilla (fila 8) y te reta. Solo cuando ya llevas una alimaña.
+COSA 1,8
+tipo: npc
+sprite: personas/pescador
+id: pescador_paseo
+nombre: el pescador del paseo
+si_bandera: inicial_elegido
+guion: combate
+vista: 4
+mira: derecha
+especie: barbillo
+nivel: 3
+equipo: galapozo:4
+perras: 20
+texto: Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas.
+texto_entre: Pescador: Me queda el Galapozo, que muerde.
+texto_gana: Pescador: Pues nada. Hoy no pico ni yo.
+texto_despues: Pescador: Con el río así de revuelto no hay quien pesque. Ni quien gane.
+
+// Remigio, el barquero del Guadiana: da las secundarias S6, S7 y S8 (la riada). Hasta que el río baja está junto a la
+// Puerta de Palmas; después (riada_palmas) se queda en el paseo con su barca.
+COSA 9,10
+tipo: npc
+sprite: personas/barquero
+id: remigio
+nombre: Remigio, el barquero
+si_no_bandera: riada_palmas
+texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
+
+COSA 17,8
+tipo: npc
+sprite: personas/barquero
+id: remigio
+nombre: Remigio, el barquero
+si_bandera: riada_palmas
+texto: Remigio: El río ya va por su sitio. Cuando quieras pescar, ya sabes dónde está la barca.
+
+COSA 18,8
+tipo: cosa
+sprite: casillas/barca
+si_bandera: riada_palmas
+texto: La barca de Remigio, varada en la orilla. Huele a brea y a río.
+
+// S6: tres galápagos varados por la riada (aparecen al empezarla: riada_empieza).
+COSA 5,9
+tipo: recoger
+objeto_mision: galapago_varado
+sprite: alimanas/galapozo
+si_bandera: riada_empieza
+texto: Un galápago varado, lejos del agua. Lo coges con cuidado: esconde la cabeza y bufa.
+
+COSA 14,10
+tipo: recoger
+objeto_mision: galapago_varado
+sprite: alimanas/galapozo
+si_bandera: riada_empieza
+texto: Otro galápago, panza arriba en un charco. Lo coges. Pesa más de lo que parece.
+
+COSA 23,9
+tipo: recoger
+objeto_mision: galapago_varado
+sprite: alimanas/galapozo
+si_bandera: riada_empieza
+texto: Un galápago con manchas rojas a los lados de la cabeza. Lo coges. Este intenta morderte.
+
+// Los charcos de la riada tapan trozos del camino del paseo desde que empieza S6 hasta que acaba S8.
+COSA 4,8
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+COSA 5,8
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+COSA 12,9
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+COSA 13,9
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+COSA 17,9
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+COSA 18,9
+tipo: cosa
+sprite: casillas/charco
+si_bandera: riada_empieza
+si_no_bandera: riada_palmas
+texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
+
+// S7: cuatro matas de camalote en los ojos del puente; se quitan desde el puente, mirando al agua.
+COSA 8,4
+tipo: recoger
+objeto_mision: camalote
+sprite: casillas/camalote
+si_bandera: camalote_en_el_puente
+texto: Una mata de camalote atascada contra el arco. Tiras de ella desde el pretil y sale chorreando.
+
+COSA 8,6
+tipo: recoger
+objeto_mision: camalote
+sprite: casillas/camalote
+si_bandera: camalote_en_el_puente
+texto: Más camalote. Tiene las hojas gordas, como esponjas, y una flor lila muy bonita. No te fíes.
+
+COSA 12,4
+tipo: recoger
+objeto_mision: camalote
+sprite: casillas/camalote
+si_bandera: camalote_en_el_puente
+texto: Otra mata de camalote contra el ojo del puente. La sacas a pulso.
+
+COSA 12,6
+tipo: recoger
+objeto_mision: camalote
+sprite: casillas/camalote
+si_bandera: camalote_en_el_puente
+texto: La última mata. Debajo, el agua vuelve a pasar por el arco con ruido de alivio.
+
+// S8: Vicente, el que suelta galápagos de Florida, en mitad del puente con su cubo (dos Orejarrojas, niveles 5 y 6).
+// Al perder se va andando puente arriba (se_aparta) y desaparece al cumplirse la misión (riada_palmas).
+COSA 10,5
+tipo: npc
+sprite: personas/mozo
+id: vicente_tortugas
+nombre: Vicente, el del cubo
+si_bandera: vicente_en_el_puente
+si_no_bandera: riada_palmas
+guion: combate
+especie: orejarroja
+nivel: 5
+equipo: orejarroja:6
+perras: 30
+se_aparta: 10,2
+texto: Vicente: ¿Qué pasa? Han crecido mucho y en la pecera no caben. En el río estarán mejor, ¿no?
+texto_entre: Vicente: ¡Eh, que me queda otro en el cubo!
+texto_gana: Vicente: Vale, vale. Los llevo al centro de recuperación y no suelto ni uno más.
+texto_despues: Vicente: Que sí, que ya voy. Al centro de recuperación.
+
+// ---- dentro de la muralla
+COSA 8,12
+tipo: npc
+sprite: personas/obrero
+texto: Estamos repasando la Puerta de Palmas: quinientos años aguantando carros. | El puente de enfrente es de la misma época. Crúzalo andando, que no se queja.
+id: obrero_puente
+nombre: el obrero del puente
+
+COSA 12,12
+tipo: cartel
+texto: BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana.
+
+COSA 2,16
 rotulo: Tu casa
 tipo: cartel
 texto: Tu casa.
 
-COSA 13,9
+COSA 18,16
+rotulo: Espartería
 tipo: cartel
-texto: BADAJOZ. La Batalyaws que fundó Ibn Marwan en el año 875, a orillas del Guadiana.
+texto: Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie.
 
-COSA 16,4
-rotulo: Alcazaba
-tipo: cartel
-texto: Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años.
-
-COSA 21,9
+COSA 2,26
 rotulo: Laboratorio
 tipo: cartel
 texto: Laboratorio de la Profesora Encina. Estudio de las alimañas de Extremadura.
 
-COSA 26,9
+COSA 30,17
+rotulo: Alcazaba
 tipo: cartel
-texto: Camino del este: Vegas del Guadiana, Mérida y, mucho más allá, la Siberia.
+texto: Alcazaba de Badajoz. Sus murallas vigilan el río desde hace más de mil años. | Dentro, el Museo Arqueológico.
 
-COSA 5,9
-tipo: cartel
-texto: Río Guadiana. Entre los carrizos de la orilla se esconden aves y galápagos.
+COSA 29,20
+tipo: npc
+sprite: personas/madre
+texto: Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva.
+id: vecina_lince
+nombre: la vecina de la plaza
 
-COSA 28,10
+// La chica de la Plaza Alta: te ve cruzar la plaza por la fila 20 y te reta. Solo cuando ya llevas una alimaña.
+COSA 19,20
+tipo: npc
+sprite: personas/botanica
+id: chica_plaza_alta
+nombre: la chica de la Plaza Alta
+si_bandera: inicial_elegido
+guion: combate
+vista: 4
+mira: derecha
+especie: crotora
+nivel: 4
+equipo: charquera:5
+perras: 20
+texto: Chica: ¡Tú! En la Plaza Alta, el que cruza, combate. Es tradición desde esta mañana.
+texto_entre: Chica: ¡Charquera, te toca!
+texto_gana: Chica: Vale. La tradición se acaba hoy.
+texto_despues: Chica: Fíjate en las fachadas: coloradas y blancas, como un tablero.
+
+// ---- salida del este, a las Vegas: cerrada hasta tener la inicial
+COSA 38,23
 tipo: npc
 sprite: personas/vecino
 si_no_bandera: inicial_elegido
@@ -85,33 +328,19 @@ texto: ¡Quieto ahí! Sin una alimaña a tu lado no se sale al campo. | Pásate 
 id: vecino_salida
 nombre: el vecino del camino
 
-COSA 2,10
-tipo: npc
-sprite: personas/obrero
-texto: El puente hacia Elvas está cortado por obras. | Portugal tendrá que esperar.
-id: obrero_puente
-nombre: el obrero del puente
+COSA 38,24
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: inicial_elegido
+texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
 
-COSA 12,11
-tipo: npc
-sprite: personas/vecino
-texto: Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol. | Y cigüeñas, claro. Aquí las hay hasta en la catedral.
-id: vecino_rio
-nombre: el vecino del río
+COSA 38,25
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: inicial_elegido
+texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
 
-COSA 17,15
-tipo: npc
-sprite: personas/madre
-texto: Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva.
-id: vecina_lince
-nombre: la vecina de la plaza
-
-COSA 12,16
-rotulo: Espartería
-tipo: cartel
-texto: Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie.
-
-COSA 27,9
+COSA 37,22
 tipo: npc
 sprite: personas/vecino
 id: vecino_este
@@ -119,52 +348,26 @@ nombre: el vecino del camino del este
 si_bandera: inicial_elegido
 texto: ¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor.
 
-COSA 28,13
+COSA 35,26
+tipo: cartel
+texto: Camino del este: Vegas del Guadiana, Mérida y, mucho más allá, la Siberia.
+
+COSA 37,26
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Las Vegas
 texto: Al este, las Vegas del Guadiana.
 
-// ---- salida del norte: a la dehesa y Alburquerque. La cancela la abre la Profesora Encina con la misión 20
-// («La cancela del norte», que sale al acabar la matriarca del parque): bandera cancela_norte.
-COSA 24,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
-COSA 23,1
-tipo: cartel
-sprite: casillas/cartel_arriba
-rotulo: Alburquerque
-texto: Al norte, la dehesa y Alburquerque.
-
-COSA 28,11
-tipo: cosa
-sprite: casillas/valla
-si_no_bandera: inicial_elegido
-texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
-
-COSA 28,12
-tipo: cosa
-sprite: casillas/valla
-si_no_bandera: inicial_elegido
-texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
-
-COSA 25,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
-COSA 26,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-19,1: La torre de Espantaperros: ocho lados y unos treinta metros. Los almohades la levantaron en el siglo XII para vigilar el contorno.
-10,1-19,3 KAm: La Alcazaba de Badajoz, de tiempos de los almohades, siglo XII. Dentro cabía una ciudad entera.
-0,1-28,20 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.
+// Los nueve textos del diseño aprobado por Javier (14-12), tal cual. Si dos zonas se pisan, gana la de arriba.
+9,3-11,7: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.
+8,11-12,11 @: Puerta de Palmas, del siglo XVI. Fue la entrada del puente y un arco de triunfo en honor de Carlos I. | Una lápida de 1551 nombra a su hijo Felipe. Sus dos torreones redondos son hoy el símbolo de Badajoz.
+5,1-15,2 m: Hornabeque de la cabeza del puente. Fortín levantado desde 1658, tras un asedio portugués, para que nadie tomara el puente.
+25,16: Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade. | Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece. El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad.
+31,16: Puerta del Capitel, la entrada de la Alcazaba desde la Plaza Alta.
+29,10-34,12 TW: El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta.
+25,8-38,16 AK: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa.
+19,17-36,18 TI: Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros. | Fíjate en las fachadas coloradas y en los soportales.
+9,18-15,22: Catedral de San Juan Bautista, empezada en el siglo XIII. Parece una fortaleza: muros gruesos y torre maciza. | Las cigüeñas lo saben y anidan arriba.
+1,3-38,7 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.

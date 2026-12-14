@@ -1,0 +1,126 @@
+{
+	"nombre": "Museo Arqueológico",
+	"rotulo": "MUSEO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxx",
+		"xssssssssx",
+		"xssssssssx",
+		"xsMssssMsx",
+		"xssssssssx",
+		"xssssssssx",
+		"xssssssssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 31,
+			"ay": 13,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 7,
+			"a": "badajoz",
+			"ax": 31,
+			"ay": 13,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "guia_museo",
+			"nombre": "la guía del museo",
+			"texto": [
+				"Guía: Mira lo que quieras, con calma. Aquí todo tiene más años que prisa."
+			]
+		},
+		{
+			"x": 2,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "pieza_museo",
+			"sprite": "casillas/campana",
+			"texto": [
+				"La campana de Espantaperros: estuvo en la torre desde el siglo XVI hasta el XIX; arriba hay una nueva desde 2021."
+			],
+			"bandera": "cogido_museo_2_0"
+		},
+		{
+			"x": 2,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/campana",
+			"si_bandera": "cogido_museo_2_0",
+			"texto": [
+				"La campana de Espantaperros: estuvo en la torre desde el siglo XVI hasta el XIX; arriba hay una nueva desde 2021."
+			]
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "pieza_museo",
+			"sprite": "casillas/grabado_riada",
+			"texto": [
+				"Grabado de la riada de 1876, de una revista de la época."
+			],
+			"bandera": "cogido_museo_5_0"
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/grabado_riada",
+			"si_bandera": "cogido_museo_5_0",
+			"texto": [
+				"Grabado de la riada de 1876, de una revista de la época."
+			]
+		},
+		{
+			"x": 8,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "pieza_museo",
+			"sprite": "casillas/maqueta_puente",
+			"texto": [
+				"Maqueta del Puente de Palmas con sus 32 ojos."
+			],
+			"bandera": "cogido_museo_8_0"
+		},
+		{
+			"x": 8,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/maqueta_puente",
+			"si_bandera": "cogido_museo_8_0",
+			"texto": [
+				"Maqueta del Puente de Palmas con sus 32 ojos."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con monedas y cacharros de barro. El cartelito dice: «No tocar. Mirar, todo lo que se quiera»."
+			]
+		},
+		{
+			"x": 7,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una vitrina con una lápida escrita en árabe. Debajo, en un papel, alguien la ha traducido a mano."
+			]
+		}
+	]
+}

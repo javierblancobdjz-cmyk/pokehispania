@@ -1,0 +1,23 @@
+# Secundaria S7. «La riada del Puente de Palmas», 2 de 3. Tipo RECOGER: cuatro matas de camalote atascadas en los ojos del
+# Puente de Palmas. Están en el agua, a los lados del puente: se quitan desde arriba, mirando al agua (Hablar · Ver).
+# Al empezar queda camalote_en_el_puente, con la que aparecen las matas. Textos del diseño aprobado por Javier el 14-12.
+
+id: los_ojos_del_puente
+titulo: Los ojos del puente
+secundaria: si
+
+tipo: recoger
+la_da: remigio
+despues_de: crece_el_guadiana
+
+cosa: camalote
+cuantas: 4
+bandera_inicio: camalote_en_el_puente
+
+resumen: Quita desde el Puente de Palmas las cuatro matas de camalote atascadas en sus ojos y vuelve con Remigio.
+texto_inicio: Remigio: Ahora el puente. El agua trae camalote y se amontona contra los arcos: si tapa los ojos, el agua empuja y el puente sufre. | Remigio: Asómate desde arriba y quita las cuatro matas que veas atascadas.
+texto_pendiente: Remigio: Cuatro matas. Desde el puente, mirando al agua.
+texto_fin: Remigio: Ya respira el puente. | Remigio: ¿Sabes que esto no es nada? En 1603 una riada se llevó dieciséis de sus veintiocho arcos. | Remigio: Y la noche del 7 de diciembre de 1876 subió tanto que el gobernador mandó un telegrama a Madrid: «El Guadiana se fue, ha llegado el océano». | Remigio: Se cayeron siete ojos. Durante años se cruzó en barca hasta la estación, y mi tatarabuelo era uno de los barqueros. | Remigio: Dicen que la vía del tren quedó cubierta de culebras y galápagos. Como hoy el paseo, pero a lo grande.
+
+recompensa: unguento:2
+apunte: Riadas del Guadiana: 1603, 16 arcos perdidos; 1876, siete ojos y años en barca.

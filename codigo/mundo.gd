@@ -88,7 +88,24 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 ## Al continuar una partida: si donde se guardó ya no se puede estar (el mapa ha cambiado y ahí hay ahora una casa o
 ## una persona), deja al jugador en la casilla pisable más cercana, sin tocar nada más de la partida.
 func desatascar() -> bool:
-	if ancho <= 0 or (letra(jx, jy) != "" and not casilla(jx, jy).get("solido", false) and objeto_en(jx, jy) == null):
+	if ancho <= 0:
+		return false
+	# Casillas desde las que se llega andando a alguna salida (sin contar las cosas): si el mapa se ha rehecho, una partida
+	# guardada puede caer en un rincón pisable pero cerrado (la otra orilla del río) y de ahí tampoco se saldría.
+	var con_salida := {}
+	var frente: Array = _en_salida.keys()
+	for c in frente:
+		con_salida[c] = true
+	while not frente.is_empty():
+		var c: Vector2i = frente.pop_back()
+		for d in VEC:
+			var n: Vector2i = c + VEC[d]
+			if n.x < 0 or n.y < 0 or n.x >= ancho or n.y >= alto or con_salida.has(n) or casilla(n.x, n.y).get("solido", false):
+				continue
+			con_salida[n] = true
+			frente.append(n)
+	var aqui := Vector2i(jx, jy)
+	if letra(jx, jy) != "" and not casilla(jx, jy).get("solido", false) and objeto_en(jx, jy) == null and (con_salida.is_empty() or con_salida.has(aqui)):
 		return false
 	var vistas := {Vector2i(jx, jy): true}
 	var cola: Array = [Vector2i(jx, jy)]
@@ -99,7 +116,7 @@ func desatascar() -> bool:
 			if q.x < 0 or q.y < 0 or q.x >= ancho or q.y >= alto or vistas.has(q):
 				continue
 			vistas[q] = true
-			if not casilla(q.x, q.y).get("solido", false) and objeto_en(q.x, q.y) == null and not _en_salida.has(q):
+			if not casilla(q.x, q.y).get("solido", false) and objeto_en(q.x, q.y) == null and not _en_salida.has(q) and (con_salida.is_empty() or con_salida.has(q)):
 				print("DESATASCADO %s %d,%d -> %d,%d" % [mapa_id, jx, jy, q.x, q.y])
 				jx = q.x
 				jy = q.y
@@ -1281,6 +1298,15 @@ func _pintar_seguidores(cam: Vector2) -> void:
 ## nenúfares y rocas en el agua. Salen de la posición de la casilla, no hay que colocarlos a mano.
 func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 	var c: Dictionary = Datos.casillas.get(l, {})
+	# Puente en vertical: pretil de piedra en los lados donde el puente se acaba (al otro lado, el agua).
+	if c.get("pretil_lados", false):
+		var gr := T / 16.0
+		for lado in [-1, 1]:
+			if not _es_puente(x + lado, y):
+				var px0 := p.x if lado < 0 else p.x + T - 3.0 * gr
+				draw_rect(Rect2(px0, p.y, 3.0 * gr, T), Color("8c9896"))
+				draw_rect(Rect2(px0 + (2.0 * gr if lado < 0 else 0.0), p.y, gr, T), Color("2a2e33"))
+				draw_rect(Rect2(px0 + (0.0 if lado < 0 else 2.0 * gr), p.y, gr, T), Color("2a2e33"))
 	var adornos: Array = c.get("adornos", [])
 	if not adornos.is_empty():
 		var tirada := _azar(x, y)

@@ -1,0 +1,17 @@
+// Torreón redondo de la Puerta de Palmas, con almenas
+....kkkkkkkk....
+..kkSkkSSkkSkk..
+.kSSSkkSSkkSSSk.
+.kSSSSSSSSSSSSk.
+kAAAAAAAAAAAAAAk
+kSSSSSSSASSSSSak
+kSaaaaaaAaaaaaak
+kSaaaakkAaaaaaak
+kSAAAAkkAAAAAAak
+kSSSSAkkSSSASSak
+kSaaaAaaaaaAaaak
+kSaaaAaaaaaAaaak
+kSAAAAAAAAAAAAak
+kSSSSSSSASSSSSak
+.kaaaaaaAaaaaak.
+..kkkkkkkkkkkk..

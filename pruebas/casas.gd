@@ -253,15 +253,19 @@ func _correr() -> void:
 	var sec: Array = []
 	for m in Misiones.secundarias():
 		sec.append(str(m["id"]))
-	ok(sec == SECUNDARIAS and Misiones.todas().size() == n_historia + 5, "hay 5 misiones secundarias (%s), aparte de las %d de la historia" % [str(sec), n_historia])
+	ok(sec.slice(0, 5) == SECUNDARIAS and sec.size() == 9 and Misiones.todas().size() == n_historia + 9, "hay 9 misiones secundarias: las cinco de Cáceres y, desde el 14-12, las cuatro de Badajoz (%s), aparte de las %d de la historia" % [str(sec), n_historia])
 	var limpias := true
 	for m in Misiones.lista():
 		if bool(m.get("secundaria", false)) or sec.has(str(m.get("despues_de", ""))):
 			limpias = false
 	for m in Misiones.secundarias():
-		if str(m.get("despues_de", "")) != "" or str(m.get("bandera", "")) != "" or str(m.get("la_da", "")) == "":
+		# Una secundaria solo puede ir detrás de otra secundaria (la riada de Badajoz son tres seguidas), y su bandera no la pide la historia.
+		if (str(m.get("despues_de", "")) != "" and not sec.has(str(m.get("despues_de", "")))) or str(m.get("la_da", "")) == "":
 			limpias = false
-	ok(limpias, "ninguna misión de la historia es secundaria ni depende de una; las secundarias no van «después de» nada, no ponen banderas y las da alguien")
+		for h in Misiones.lista():
+			if str(m.get("bandera", "")) != "" and str(h.get("necesita_bandera", "")) == str(m.get("bandera", "")):
+				limpias = false
+	ok(limpias, "ninguna misión de la historia es secundaria ni depende de una ni de su bandera; las secundarias solo van «después de» otra secundaria y las da alguien")
 
 	# ---- ninguna pantalla de texto nueva pasa de tres líneas
 	var largos: Array = []
@@ -542,7 +546,7 @@ func _correr() -> void:
 	# El diario va por páginas que caben en la caja: las secundarias cumplidas delante y, al final, las de la historia.
 	var sec_txt := ""
 	for pag in d:
-		if str(pag).begins_with("Secundarias cumplidas (5 de 5)"):
+		if str(pag).begins_with("Secundarias cumplidas (5 de 9)"):
 			sec_txt += str(pag)
 	var sec_bien := true
 	for t in ["El melón del campanero", "Por San Blas", "El campeón del barrio", "Visita guiada", "La revancha"]:

@@ -1,0 +1,21 @@
+# Secundaria S9. Tipo RECOGER: mirar las tres piezas del Museo Arqueológico de la Alcazaba de Badajoz (MAPAS/museo.txt) y
+# volver con la guía. Las piezas no se van: se quedan en la pared. Textos del diseño aprobado por Javier el 14-12.
+
+id: la_campana_de_espantaperros
+titulo: La campana de Espantaperros
+secundaria: si
+
+tipo: recoger
+la_da: guia_museo
+despues_de: 
+necesita_bandera: inicial_elegido
+
+cosa: pieza_museo
+cuantas: 3
+
+resumen: Mira las tres piezas del museo de la Alcazaba de Badajoz y vuelve con la guía.
+texto_inicio: Guía: Tres piezas y te cuento un secreto: la campana de la torre, el grabado de la riada y la maqueta del puente.
+texto_pendiente: Guía: Son tres, en la pared del fondo: la campana, el grabado y la maqueta.
+texto_fin: Guía: El secreto: cuando sonaba esa campana, se enteraba todo Badajoz. Ahora te has enterado tú.
+
+recompensa: unguento:2

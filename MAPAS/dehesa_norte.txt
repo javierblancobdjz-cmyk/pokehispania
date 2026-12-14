@@ -49,9 +49,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-21,31 -> badajoz 24,1 abajo
-22,31 -> badajoz 25,1 abajo
-23,31 -> badajoz 26,1 abajo
+21,31 -> badajoz 9,1 abajo
+22,31 -> badajoz 10,1 abajo
+23,31 -> badajoz 11,1 abajo
 3,0 -> alburquerque 10,14 arriba
 4,0 -> alburquerque 11,14 arriba
 5,0 -> alburquerque 12,14 arriba

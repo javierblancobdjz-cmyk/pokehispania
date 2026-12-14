@@ -1,0 +1,24 @@
+# Secundaria S8. «La riada del Puente de Palmas», 3 de 3. Tipo VENCER: Vicente, que suelta galápagos de Florida, en mitad del
+# Puente de Palmas (rival vicente_tortugas: dos Orejarrojas, niveles 5 y 6; lo que dice antes y al perder está en MAPAS/badajoz.txt).
+# Al empezar queda vicente_en_el_puente (aparece Vicente). Se cumple sola al ganarle: Remigio sube andando al puente, habla y
+# se vuelve. Al cumplirla queda riada_palmas: se van los charcos y Vicente, y Remigio pasa al paseo con su barca.
+
+id: el_que_suelta_tortugas
+titulo: El que suelta tortugas
+secundaria: si
+
+tipo: vencer
+la_da: remigio
+despues_de: los_ojos_del_puente
+
+rival: vicente_tortugas
+sola: si
+bandera_inicio: vicente_en_el_puente
+
+resumen: Párale los pies a Vicente, el del cubo, en mitad del Puente de Palmas.
+texto_inicio: Remigio: ¿Ves a ese del puente con el cubo? Ya me olía yo de dónde venía el galápago de Florida. | Remigio: Ve y párale los pies, que a mí no me hace caso.
+texto_pendiente: Remigio: Sigue en el puente, con el cubo. Párale los pies.
+texto_fin: {entra=remigio} Remigio: Bien hecho. Y mira: el río ya baja. | Remigio: Toma, por echar una mano. Cuando quieras pescar, ya sabes dónde está la barca.
+
+recompensa: red_fina:2 | perras:150
+bandera: riada_palmas

@@ -94,8 +94,10 @@ func _sola(m: Dictionary) -> bool:
 ## Tras ganar un combate fijo o cumplir una prueba del mapa: las misiones que se cumplen solas. Devuelve si ha cumplido alguna.
 func al_lograr(P) -> bool:
 	var hubo := false
-	for m in lista():
-		if estado(m["id"]) == "activa" and m["tipo"] in ["vencer", "prueba"] and _sola(m) and cumplida(m):
+	for m in todas():
+		# Una secundaria solo se cumple sola si su ficha lo dice («sola: si», la S8); las demás siguen volviendo a quien las dio.
+		var vale: bool = bool(m.get("sola", false)) if bool(m.get("secundaria", false)) else _sola(m)
+		if estado(m["id"]) == "activa" and m["tipo"] in ["vencer", "prueba"] and vale and cumplida(m):
 			await completar(P, m)
 			hubo = true
 	return hubo

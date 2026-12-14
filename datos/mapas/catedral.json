@@ -1,0 +1,71 @@
+{
+	"nombre": "Catedral de San Juan",
+	"rotulo": "CATEDRAL",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxx",
+		"xsssaasssx",
+		"xscsaascsx",
+		"xssnaanssx",
+		"xscsaascsx",
+		"xssnaanssx",
+		"xscsaascsx",
+		"xsssaasssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 12,
+			"ay": 23,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 12,
+			"ay": 23,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "sacristan_catedral",
+			"nombre": "el sacristán",
+			"texto": [
+				"Sacristán: Habla bajito, que aquí todo retumba.",
+				"Sacristán: Los muros son gordos como los de un castillo. Y arriba, en la torre, mandan las cigüeñas: cuando crotoran no se oye ni el órgano."
+			]
+		},
+		{
+			"x": 2,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "vecina_catedral",
+			"nombre": "la vecina del banco",
+			"texto": [
+				"Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Detrás de la última columna hay un tarro de ungüento olvidado. Te lo guardas."
+			],
+			"bandera": "cogido_catedral_8_1"
+		}
+	]
+}
