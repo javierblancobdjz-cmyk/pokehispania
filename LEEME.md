@@ -220,3 +220,10 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Partidas guardadas**: quien guardó en una casilla del Badajoz viejo que ahora es agua, muro o un rincón cerrado aparece en la casilla libre más cercana desde la que se llega a una salida (`Mundo.desatascar()`).
 - **Motor**: `pretil_lados` en `datos/casillas.json` (pretil del puente vertical); letra `&` (carrizal que no se pisa); `Misiones.al_lograr()` cumple también las secundarias con `sola: si`.
 - **Prueba**: `pruebas/badajoz_riada.gd` (todo andado: casas, salidas, los nueve textos, los dos entrenadores, S6 a S9 y diez partidas viejas). Diseño: Drive `POKEHISPANIA/diseno_badajoz_riada_2026-12-14.md`.
+
+## Cambios del 14-12, tarde: carteles de sitio
+
+- **Cartel al entrar en cada sitio** (`codigo/cartel_sitio.gd`, `datos/carteles.json`): al cruzar una salida de un sitio a otro (no al entrar o salir de una casa, un jaral o una cueva del mismo sitio) hay un fundido y, la primera vez, un cartel con el tema del juego: NOMBRE y subtítulo, «¿Sabías que…?» y «Aquí descubrirás…». Se salta tocando o con aceptar (en el móvil, además, «Seguir» en el panel). Las demás veces solo sale una banda con el nombre 1,8 s, sin parar el juego. Lo visto va en la partida (`carteles`, y `sitio` = último sitio con cartel).
+- **Un sitio nuevo:** otra entrada en `datos/carteles.json` con sus `mapas` de fuera; mientras no tenga textos, solo sale la banda.
+- En las pruebas los carteles están apagados salvo con `--carteles=1`. Prueba: `pruebas/carteles.gd` (parte de la partida que deja humo.gd; con ventana y `--cap=<carpeta>` deja capturas).
+- `pruebas/tanda1.gd` falla en «la mata saca raras bastante más a menudo» desde antes de estos cambios (4 de 4 pasadas sobre la fuente 2a13647): pendiente de mirar.

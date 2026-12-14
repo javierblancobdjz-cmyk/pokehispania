@@ -6,6 +6,7 @@ const Alimana = preload("res://codigo/alimana.gd")
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
+const CartelSitio = preload("res://codigo/cartel_sitio.gd")    ## cartel de presentación al entrar en cada sitio
 
 const T := 48
 const VEL := 6.0  # casillas por segundo
@@ -28,6 +29,8 @@ var pos_visual := Vector2.ZERO
 var moviendo := false
 var bloqueado := false
 var rotulo_t := 0.0
+var banda := {}            ## cartel del sitio cuyo nombre se enseña en una banda (al volver a un sitio ya presentado)
+var banda_t := 0.0
 var _beta := ""  # letrero de la versión beta; "-" si no toca
 var _aviso_t := 0.0
 var sin_encuentros := 0
@@ -82,6 +85,8 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	_saltando = false
 	_polvo_t = -1.0
 	rotulo_t = 2.5 if str(mapa.get("rotulo", "")) != "" else 0.0
+	if CartelSitio.de_mapa(id) != "":
+		Partida.datos["sitio"] = CartelSitio.de_mapa(id)
 	_anotar()
 	queue_redraw()
 
@@ -183,6 +188,9 @@ func _process(delta: float) -> void:
 		return
 	if rotulo_t > 0.0:
 		rotulo_t -= delta
+		queue_redraw()
+	if banda_t > 0.0:
+		banda_t -= delta
 		queue_redraw()
 	_aviso_t += delta
 	if _aviso_t > 0.16:
@@ -295,8 +303,17 @@ func _al_llegar() -> void:
 	_anotar()
 	for s in mapa.get("salidas", []):
 		if s["x"] == jx and s["y"] == jy:
+			# De un sitio a otro (no al entrar o salir de una casa, un jaral o una cueva del mismo): fundido y cartel.
+			var sitio_nuevo := CartelSitio.de_mapa(str(s["a"]))
+			var presenta: bool = sitio_nuevo != "" and sitio_nuevo != str(Partida.datos.get("sitio", "")) and CartelSitio.activos()
+			if presenta:
+				bloqueado = true
+				await funde(1.0, 0.22)
 			cargar_mapa(s["a"], s["ax"], s["ay"], str(s.get("dir", dir)))
 			Partida.guardar_solo()
+			if presenta:
+				await CartelSitio.presentar(self, sitio_nuevo)
+				bloqueado = false
 			await _al_entrar()
 			await _misiones_al_pisar()
 			await _vigilancia()
@@ -1097,6 +1114,19 @@ func _seguir_rastro() -> bool:
 	queue_redraw()
 	return true
 
+## Lleva el fundido a negro hasta «hasta» (0 = nada, 1 = negro) en «dur» segundos.
+func funde(hasta: float, dur: float) -> void:
+	var desde := _fundido
+	dur *= minf(1.0, principal.ritmo() * 5.0)  # en las pruebas, casi al momento
+	var t := 0.0
+	while t < dur:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		_fundido = lerpf(desde, hasta, minf(1.0, t / dur))
+		queue_redraw()
+	_fundido = hasta
+	queue_redraw()
+
 ## Fundido a negro con un letrero en medio («Al día siguiente»): lo piden las misiones con «fundido:» al empezar.
 func fundido(texto: String) -> void:
 	var antes := bloqueado
@@ -1642,6 +1672,10 @@ func _draw() -> void:
 	if _fundido > 0.0:
 		var vista := pantalla * scale
 		draw_rect(Rect2(Vector2.ZERO, vista), Color(0.02, 0.03, 0.05, _fundido))
+	if banda_t > 0.0 and not banda.is_empty():
+		CartelSitio.pinta_banda(self, banda, Vector2(pantalla.x, pantalla.y - tapa) * scale, clampf(banda_t / 0.3, 0.0, 1.0))
+	if _fundido > 0.0:
+		var vista := pantalla * scale
 		if _fundido_texto != "":
 			var tf := 40
 			UI.texto(self, Vector2((vista.x - UI.ancho_texto(_fundido_texto, tf)) / 2.0, vista.y / 2.0 - tf), _fundido_texto, tf, Color(UI.PAPEL, _fundido))

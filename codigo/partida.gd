@@ -142,6 +142,12 @@ func aplicar(d: Variant) -> bool:
 	if typeof(d.get("visitados")) == TYPE_DICTIONARY:
 		for k in d["visitados"]:
 			datos["visitados"][str(k)] = true
+	# Carteles de sitio ya vistos enteros, y el último sitio con cartel por el que se ha pasado.
+	datos["carteles"] = {}
+	if typeof(d.get("carteles")) == TYPE_DICTIONARY:
+		for k in d["carteles"]:
+			datos["carteles"][str(k)] = true
+	datos["sitio"] = str(d.get("sitio", "")) if typeof(d.get("sitio")) == TYPE_STRING else ""
 	if typeof(d.get("objetos")) == TYPE_DICTIONARY:
 		for k in d["objetos"]:
 			if typeof(d["objetos"][k]) in [TYPE_FLOAT, TYPE_INT]:

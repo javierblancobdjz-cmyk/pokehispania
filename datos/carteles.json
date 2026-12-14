@@ -1,0 +1,104 @@
+{
+	"_leeme": "Carteles de presentación de cada sitio (D-POKEHISPANIA-CARTELES-DE-SITIO). Salen al cruzar una salida entre zonas de fuera: la primera vez, el cartel entero (nombre, subtítulo, «¿Sabías que…?» y «Aquí descubrirás…»); después, solo una banda con el nombre un par de segundos. mapas: los mapas de fuera que cuentan como ese sitio (los interiores, jarales y cuevas no llevan cartel). Un sitio nuevo: otra entrada aquí; si aún no tiene «sabias» ni «descubriras», solo sale la banda. Textos aprobados por Javier el 14-12 (Drive POKEHISPANIA/carteles_de_sitio_2026-12-14.md). Contrastado el 14-12: la alcazaba de Badajoz mide unas 8 hectáreas (caben de sobra varios campos de fútbol); lo de Espantaperros es la tradición popular y el texto ya dice «según la leyenda»; la inscripción del templete de Alcántara dice «puente destinado a durar por siempre en los siglos del mundo», y la cita se ha ajustado a eso (antes: «para que dure por siempre»).",
+	"sitios": {
+		"badajoz": {
+			"mapas": [
+				"badajoz"
+			],
+			"nombre": "BADAJOZ",
+			"subtitulo": "La ciudad del Guadiana",
+			"sabias": "La fundó en el año 875 un rebelde muladí, Ibn Marwán, «el hijo del Gallego», que se plantó ante el emir de Córdoba. Su alcazaba es una de las más grandes de Europa: dentro cabrían varios campos de fútbol. Y la Torre de Espantaperros, la ochavada, tiene ese nombre por su campana: según la leyenda, sus toques «espantaban a los perros», que era como llamaban al enemigo.",
+			"descubriras": "el laboratorio de la Profesora Encina, tu primera alimaña y la cancela del norte que lleva a las dehesas."
+		},
+		"vegas": {
+			"mapas": [
+				"vegas"
+			],
+			"nombre": "VEGAS DEL GUADIANA",
+			"subtitulo": "La huerta que salió del río",
+			"sabias": "Hasta los años cincuenta esto era secano. Con el Plan Badajoz se hicieron canales y pueblos nuevos, y hoy de aquí sale buena parte del tomate de las latas de toda Europa. En los arrozales se juntan garzas, cigüeñas y moritos a comer cangrejos.",
+			"descubriras": "a la Dra. Blanco, experta en jabalíes, y tu primera misión de campo entre acequias y hierba alta."
+		},
+		"merida": {
+			"mapas": [
+				"merida"
+			],
+			"nombre": "MÉRIDA",
+			"subtitulo": "Augusta Emerita",
+			"sabias": "Roma la fundó en el año 25 a. C. para los soldados jubilados, los «eméritos»; de ahí viene su nombre. Su teatro tiene más de 2.000 años y todavía se usa: desde 1933 hay un festival de teatro clásico cada verano. Su puente romano sobre el Guadiana mide casi 800 metros, uno de los más largos que dejaron los romanos.",
+			"descubriras": "piedras con historia, alimañas escondidas entre ruinas y gente que sabe más de lo que parece."
+		},
+		"siberia": {
+			"mapas": [
+				"siberia"
+			],
+			"nombre": "LA SIBERIA",
+			"subtitulo": "Agua, jara y silencio",
+			"sabias": "Dicen que se llama así por lo aislada y lejos de todo que estaba. Desde 2019 es Reserva de la Biosfera de la UNESCO. Tiene tantos embalses que en Orellana hay una playa de agua dulce con bandera azul, a cientos de kilómetros del mar.",
+			"descubriras": "un laberinto de jara donde es fácil perderse… y algo que espera en el claro."
+		},
+		"llanos": {
+			"mapas": [
+				"llanos"
+			],
+			"nombre": "LLANOS DE CÁCERES",
+			"subtitulo": "El mar de hierba",
+			"sabias": "Esta llanura es uno de los mejores sitios de Europa para ver aves esteparias. Aquí vive la avutarda, una de las aves más pesadas que pueden volar. Y el sisón macho, en primavera, se pone un collar negro y suelta un «prrrt» que se oye de lejos.",
+			"descubriras": "a Ulpiano el anillador, a Pedorrín, y que en la hierba alta nunca estás solo."
+		},
+		"caceres": {
+			"mapas": [
+				"caceres"
+			],
+			"nombre": "CÁCERES",
+			"subtitulo": "La ciudad de piedra",
+			"sabias": "Su ciudad monumental es Patrimonio de la Humanidad desde 1986 y es una de las mejor conservadas de Europa, tanto que se rodaron aquí escenas de «Juego de Tronos». En sus tejados y torres anidan colonias de cernícalo primilla, un halcón pequeñito que pasa el invierno en África.",
+			"descubriras": "casas con encargos, la torre de la halconera Aldonza y tu combate más difícil hasta ahora."
+		},
+		"parque": {
+			"mapas": [
+				"parque"
+			],
+			"nombre": "PARQUE DEL PRÍNCIPE",
+			"subtitulo": "Visitas con hocico",
+			"sabias": "Los jabalíes son listos y tienen buen olfato: en muchas ciudades de España bajan a parques y jardines buscando comida fácil. Cuando hozan levantan el césped como si lo hubieran arado. Por eso dar de comer a un jabalí no le ayuda nada: le enseña a volver.",
+			"descubriras": "el Plan Periurbano de la Dra. Blanco, a Rayón… y a un jabalí con collar que ya conoces."
+		},
+		"dehesa_norte": {
+			"mapas": [
+				"dehesa_norte"
+			],
+			"nombre": "DEHESA DEL NORTE",
+			"subtitulo": "Encinas hasta donde alcanza la vista",
+			"sabias": "La dehesa no es un bosque salvaje: la hace la gente con siglos de trabajo, con encinas y alcornoques separados para que crezca pasto debajo. Una encina puede vivir cientos de años, y de sus bellotas comen cerdos, ciervos, grullas y jabalíes.",
+			"descubriras": "a Cipriano el vaquero, entrenadores que te ven de lejos y el camino hacia la frontera."
+		},
+		"alburquerque": {
+			"mapas": [
+				"alburquerque"
+			],
+			"nombre": "ALBURQUERQUE",
+			"subtitulo": "El castillo en la peña",
+			"sabias": "Su castillo de Luna está encaramado en una roca a un paso de Portugal y fue de Álvaro de Luna, el hombre más poderoso de Castilla en el siglo XV. Desde sus torres se vigilaba la frontera durante siglos de guerras con el país vecino.",
+			"descubriras": "un buen sitio para descansar y curar a tu equipo antes de meterte en la sierra."
+		},
+		"sierra_san_pedro": {
+			"mapas": [
+				"sierra_san_pedro"
+			],
+			"nombre": "SIERRA DE SAN PEDRO",
+			"subtitulo": "Alcornoques, granito y buitres",
+			"sabias": "Aquí cría una de las colonias de buitre negro más grandes del mundo, el ave rapaz más grande de Europa. Los alcornoques se descorchan cada nueve años más o menos, y el número pintado en el tronco dice cuándo se sacó el corcho. Y en sus cuevas y canchales se esconden rastros de quien menos te esperas.",
+			"descubriras": "las pruebas del corchero y la pastora, una cueva oscura y las huellas del lince."
+		},
+		"alcantara": {
+			"mapas": [
+				"alcantara"
+			],
+			"nombre": "ALCÁNTARA",
+			"subtitulo": "El puente",
+			"sabias": "Su nombre viene del árabe al-qantara, «el puente». El puente romano lo mandó construir el emperador Trajano hacia el año 104 y lo diseñó Cayo Julio Lácer, que lo dejó escrito en el templete: un puente «destinado a durar por siempre». Casi 2.000 años después sigue en pie sobre el Tajo, sin argamasa, solo con bloques de granito.",
+			"descubriras": "al barquero del Tajo y su equipo de agua, y el camino río arriba hacia Monfragüe."
+		}
+	}
+}

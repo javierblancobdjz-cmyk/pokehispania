@@ -9,6 +9,7 @@ var config := {}
 var alimanas := {}
 var orden_alimanas: Array = []
 var ataques := {}
+var carteles := {}  ## carteles de presentación de cada sitio (datos/carteles.json)
 var tipos := {}
 var casillas := {}
 var encuentros := {}
@@ -78,6 +79,7 @@ func cargar() -> void:
 	objetos = leer_json("objetos.json")
 	tienda = leer_json("tienda.json")
 	region = leer_json("region.json")
+	carteles = leer_json("carteles.json").get("sitios", {}) if FileAccess.file_exists(ruta("carteles.json")) else {}
 	var mis = leer_json("misiones.json")
 	misiones = mis.get("misiones", []) if typeof(mis) == TYPE_DICTIONARY else []
 	personas = mis.get("personas", {}) if typeof(mis) == TYPE_DICTIONARY else {}
