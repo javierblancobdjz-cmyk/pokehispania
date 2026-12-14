@@ -127,6 +127,14 @@ func mapa(id: String) -> Dictionary:
 		_mapas[id] = m
 	return _mapas[id]
 
+## Huella de la forma de un mapa (sus filas de casillas): cambia si el mapa cambia de forma. "" si no existe.
+var _huellas := {}
+func huella(id: String) -> String:
+	if not _huellas.has(id):
+		var m := mapa(id)
+		_huellas[id] = str(str(m["filas"]).hash()) if m.has("filas") else ""
+	return _huellas[id]
+
 ## Un artículo de la tienda por su id ({} si no existe).
 func articulo(id: String) -> Dictionary:
 	for a in tienda.get("articulos", []):

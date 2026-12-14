@@ -331,7 +331,7 @@ func _pestana() -> void:
 	for n in p.jug_lista:
 		firmas[n["firma"]] = true
 	ok(firmas.has("normal") and firmas.has("Anónimo"), "se ven las firmadas y las anónimas")
-	ok(PanelBeta.CHAPAS_ASUNTO == {"me_gusta": "ME GUSTA", "algo_falla": "ALGO FALLA", "pido_algo": "PIDO ALGO"} and PanelBeta.TEMA["chapa_me_gusta"] == PanelBeta.TEMA["oliva"] and PanelBeta.TEMA["chapa_algo_falla"] == PanelBeta.TEMA["teja"] and PanelBeta.TEMA["chapa_pido_algo"] == PanelBeta.TEMA["pizarra"], "chapas de asunto: oliva, teja y pizarra")
+	ok(PanelBeta.CHAPAS_ASUNTO["me_gusta"] == "ME GUSTA" and PanelBeta.CHAPAS_ASUNTO["algo_falla"] == "ALGO FALLA" and PanelBeta.CHAPAS_ASUNTO["pido_algo"] == "PIDO ALGO" and PanelBeta.TEMA["chapa_me_gusta"] == PanelBeta.TEMA["oliva"] and PanelBeta.TEMA["chapa_algo_falla"] == PanelBeta.TEMA["teja"] and PanelBeta.TEMA["chapa_pido_algo"] == PanelBeta.TEMA["pizarra"], "chapas de asunto: oliva, teja y pizarra")
 	ok(ids(p).has("leido:0") and ids(p).has("almac:0") and not ids(p).has("pasar"), "cada tarjeta nueva lleva «Leído» y «Mandar al Mac»; aquí no hay botón de pasar a todos")
 	await foto("instancia_5_jugadores")
 	antes = S.llamadas.size()

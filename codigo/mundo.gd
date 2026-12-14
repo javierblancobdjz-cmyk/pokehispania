@@ -167,6 +167,7 @@ func _anotar() -> void:
 	Partida.datos["x"] = jx
 	Partida.datos["y"] = jy
 	Partida.datos["dir"] = dir
+	Partida.anotar_paquete()  # de qué paquete es este mapa y su huella (partida segura al cambiar de versión)
 	if typeof(Partida.datos.get("visitados")) != TYPE_DICTIONARY:
 		Partida.datos["visitados"] = {}
 	Partida.datos["visitados"][mapa_id] = true

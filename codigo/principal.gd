@@ -44,6 +44,7 @@ var solape := 0.0        ## alto del mapa que queda bajo las esquinas redondeada
 var zoom_pedido := 0.0   ## acercamiento pedido para probar: --zoom=1.5, o ?zoom=1.5 en la dirección de la web
 var boton_completa: Button  ## «pantalla completa», solo en la versión de navegador
 var panel: Control       ## panel táctil de debajo del juego (móvil en vertical); null en ordenador
+var acceso: Control      ## interruptor «Acceso adelantado» y botón «Sugerir aquí» (codigo/acceso.gd)
 
 func _ready() -> void:
 	for a in TECLAS:
@@ -94,6 +95,7 @@ func _ready() -> void:
 	_recolocar()
 	NotaMal.instalar(self)  # solo se ve y responde con la marca de creador (ver codigo/nota_mal.gd)
 	CambiarFrase.instalar(self)  # la chapa de los bocadillos, también solo con la marca (ver codigo/cambiar_frase.gd)
+	acceso = load("res://codigo/acceso.gd").instalar(self)  # interruptor del acceso adelantado, solo en las partidas marcadas
 	abrir_titulo()
 	if Partida.args.has("prueba"):
 		var guion = load(Partida.args["prueba"])
@@ -313,12 +315,16 @@ func elegir(pregunta: String, opciones: Array, cancelable: bool = false, inicial
 
 func abrir_titulo() -> void:
 	mundo.visible = false
-	var t := Titulo.new()
-	t.principal = self
-	abrir(t)
-	await Version.al_abrir(self)  # «Novedades de la v0.X», una vez por versión y por aparato
-	var op: String = await t.cerrado
-	cerrar(t)
+	var op := ""
+	if Nube.tomar_seguir() and Partida.hay_partida():
+		op = "continuar"  # se acaba de cambiar de versión con el interruptor del acceso adelantado: sigue la misma partida
+	else:
+		var t := Titulo.new()
+		t.principal = self
+		abrir(t)
+		await Version.al_abrir(self)  # «Novedades de la v0.X», una vez por versión y por aparato
+		op = await t.cerrado
+		cerrar(t)
 	Nube.creador = false  # se vuelve a preguntar al servidor con la partida que se abra
 	var es_nueva := true
 	if op == "recuperar":
@@ -348,6 +354,9 @@ func abrir_titulo() -> void:
 	if mundo.casilla(mundo.jx, mundo.jy).get("solido", false) or mundo.objeto_en(mundo.jx, mundo.jy) != null:
 		# El guardado apunta a una casilla que ya no se puede pisar (mapa cambiado): a casa.
 		mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
+	if Partida.movida_de_sitio:
+		Partida.movida_de_sitio = false
+		await decir("El sitio donde lo dejaste es distinto en esta versión. Amaneces en tu casa, con todo lo tuyo.")
 	load("res://codigo/novedades_beta.gd").al_entrar(self)  # sin esperar: «Nuevo en tu beta», solo al creador y una vez por subida
 	if es_nueva:
 		mundo.bloqueado = true
@@ -789,7 +798,7 @@ func entrar_en_cuenta() -> bool:
 	Partida.datos["nube"] = {"nombre": np[0], "pin": np[1]}
 	Creador.preparar()
 	Partida.guardar()
-	Nube.ajustar_canal(Nube.probador)  # la cuenta probadora salta a la versión beta; las demás, a la de todos
+	Nube.ajustar_canal()  # la cuenta probadora salta a la versión beta; las demás, a la que les toca
 	return true
 
 func copia_de_partida() -> void:

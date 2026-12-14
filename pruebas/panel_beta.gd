@@ -49,6 +49,7 @@ class Servidor:
 			"pkh_panel_notas": r = panel_notas(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_nota_foto": r = panel_nota_foto(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"))
 			"pkh_instancia_entregar": r = instancia_entregar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_asunto"), cuerpo.get("p_texto"), cuerpo.get("p_mapa"), cuerpo.get("p_sello"))
+			"pkh_sugerencia_enviar": r = sugerencia_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"))
 			"pkh_panel_instancias": r = panel_instancias(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_instancia_marcar": r = panel_instancia_marcar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
 			"pkh_panel_obras": r = panel_obras(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
@@ -205,6 +206,36 @@ class Servidor:
 			"creada": ahora(), "leida": false, "al_mac_nota": null})
 		return {"estado": "ok"}
 
+	## pkh_sugerencia_enviar («Sugerir aquí» del acceso adelantado): solo partidas marcadas, con nombre y PIN.
+	## 10 al día y 20 segundos entre una y otra. Se guarda en la misma tabla que las instancias, con sitio, casilla y canal.
+	var adelantadas := {}      ## clave de la partida -> true (la columna partidas.adelantado)
+	var espera_activa := false ## true = hace como si la anterior fuera de hace menos de 20 segundos
+	func sugerencia_enviar(nombre, pin, datos) -> Dictionary:
+		var e := comprobar(nombre, pin)
+		if e != "ok":
+			return {"estado": e}
+		if not adelantadas.has(_clave(nombre)):
+			return {"estado": "no_adelantado"}
+		if typeof(datos) != TYPE_DICTIONARY or not (datos.get("asunto") in ["mapa", "algo_falla", "idea"]):
+			return {"estado": "asunto"}
+		var v_texto := str(datos.get("texto", "")).strip_edges()
+		if v_texto.length() < 3:
+			return {"estado": "corto"}
+		if v_texto.length() > 500:
+			return {"estado": "largo"}
+		var firma = _clave(nombre)
+		var mias: Array = instancias.slice(inst_viejas).filter(func(i): return i["firma"] == firma and str(i.get("canal", "")) == "adelantado")
+		if mias.size() >= 10:
+			return {"estado": "cupo"}
+		if espera_activa and not mias.is_empty():
+			return {"estado": "espera"}
+		_id_inst += 1
+		instancias.append({"id": _id_inst, "asunto": datos["asunto"], "texto": v_texto, "firma": firma, "firma_visible": firma,
+			"mapa": str(datos.get("mapa", "")).substr(0, 60), "sello_version": str(datos.get("sello", "")).substr(0, 40),
+			"sitio": str(datos.get("sitio", "")).substr(0, 60), "x": int(datos.get("x", 0)), "y": int(datos.get("y", 0)), "canal": "adelantado",
+			"creada": ahora(), "leida": false, "al_mac_nota": null})
+		return {"estado": "ok"}
+
 	func panel_instancias(nombre, pin) -> Dictionary:
 		var e := panel_acceso(nombre, pin)
 		if e != "ok":
@@ -214,7 +245,8 @@ class Servidor:
 		var filas: Array = []
 		for i in r.slice(0, 60):
 			filas.append({"id": i["id"], "asunto": i["asunto"], "texto": i["texto"], "firma": i["firma_visible"] if i["firma_visible"] != null else "Anónimo",
-				"mapa": i["mapa"], "sello_version": i["sello_version"], "creada": i["creada"], "leida": i["leida"], "al_mac_nota": i["al_mac_nota"]})
+				"mapa": i["mapa"], "sello_version": i["sello_version"], "creada": i["creada"], "leida": i["leida"], "al_mac_nota": i["al_mac_nota"],
+				"sitio": i.get("sitio"), "x": i.get("x"), "y": i.get("y"), "canal": i.get("canal")})
 		return {"estado": "ok", "nuevas": instancias.filter(func(i): return not i["leida"]).size(), "instancias": filas}
 
 	func panel_instancia_marcar(nombre, pin, id, accion) -> Dictionary:

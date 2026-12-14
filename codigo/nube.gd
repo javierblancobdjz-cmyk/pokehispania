@@ -11,6 +11,15 @@ var _pendiente := false
 var ultimo_estado := ""
 var probador := false  ## cuenta que ve la versión beta (creador o probador, dicho por el servidor). Solo en memoria.
 var creador := false  ## el servidor ha dicho «creador: true» para la partida cargada. Solo en memoria: nunca se guarda.
+## ACCESO ADELANTADO (D-POKEHISPANIA-ACCESO-ADELANTADO): el servidor ha dicho «adelantado: true» para la partida cargada.
+## Esa partida puede jugar el paquete de pruebas (los mapas nuevos) sin poderes de creador, con el interruptor de
+## codigo/acceso.gd. Solo en memoria; en el aparato queda apuntado que la última partida lo tenía (clave
+## «pkh_adelantado» del navegador) para poder enseñar el interruptor ya en la pantalla de entrada.
+var adelantado := false
+var _recordado := -1          ## lo apuntado en el aparato (-1 = sin mirar)
+var simular_web := false      ## solo para las pruebas: hace como si hubiera navegador (claves en memoria, sin recargar)
+var _claves_falsas := {}      ## fuera del navegador: hace de localStorage
+signal recarga_pedida         ## fuera del navegador, en lugar de recargar la página (para las pruebas)
 
 func activa() -> bool:
 	if Partida.args.has("prueba") and not Partida.args.has("nube"):
@@ -48,35 +57,110 @@ func cargar(nombre: String, pin: String) -> Dictionary:
 	if str(r.get("estado", "")) in ["ok", "nuevo"]:
 		creador = str(r.get("estado", "")) == "ok" and typeof(r.get("creador")) == TYPE_BOOL and r["creador"] == true
 		probador = _es_probador(r)
+		adelantado = _es_adelantado(r)
 	return r
 
-## Canal de la web: «pruebas» (versión beta, solo para las cuentas probadoras) o «estable» (la de todos).
-## La página elige el paquete del juego según la clave «pkh_canal» del navegador, antes de arrancar.
-func canal() -> String:
-	if not OS.has_feature("web"):
-		return "estable"
-	var v = JavaScriptBridge.eval("(function(){try{return localStorage.getItem('pkh_canal')||''}catch(e){return ''}})()", true)
-	return "pruebas" if str(v) == "pruebas" else "estable"
+func _es_adelantado(r) -> bool:
+	return typeof(r) == TYPE_DICTIONARY and str(r.get("estado", "")) == "ok" and typeof(r.get("adelantado")) == TYPE_BOOL and r["adelantado"] == true
 
-var _beta := -1
-## ¿Se está jugando la versión beta? (se mira una vez)
-func en_beta() -> bool:
-	if _beta < 0:
-		_beta = 1 if canal() == "pruebas" else 0
-	return _beta == 1
-
-## Tras contestar el servidor: la cuenta probadora pasa a la versión beta y las demás vuelven a la de todos.
-## La marca viene solo del servidor (creador o probador); aquí no hay nombres ni claves.
-func ajustar_canal(probador: bool) -> void:
+## Claves del navegador (localStorage). Fuera del navegador, un diccionario en memoria.
+func _clave(nombre: String) -> String:
 	if not OS.has_feature("web"):
+		return str(_claves_falsas.get(nombre, ""))
+	return str(JavaScriptBridge.eval("(function(){try{return localStorage.getItem('%s')||''}catch(e){return ''}})()" % nombre, true))
+
+func _poner_clave(nombre: String, valor: String) -> void:
+	if not OS.has_feature("web"):
+		_claves_falsas[nombre] = valor
 		return
-	var quiero := "pruebas" if probador else "estable"
-	if canal() == quiero:
-		return
-	JavaScriptBridge.eval("(function(){try{localStorage.setItem('pkh_canal','%s')}catch(e){}})()" % quiero, true)
+	if valor == "":
+		JavaScriptBridge.eval("(function(){try{localStorage.removeItem('%s')}catch(e){}})()" % nombre, true)
+	else:
+		JavaScriptBridge.eval("(function(){try{localStorage.setItem('%s','%s')}catch(e){}})()" % [nombre, valor], true)
+
+func _recargar() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.location.reload()", true)
+	else:
+		_beta = -1
+		recarga_pedida.emit()
+
+## ¿Hay que enseñar el interruptor del acceso adelantado? La partida cargada lo tiene (o, antes de cargar ninguna, la
+## última de este aparato lo tenía) y no es de creador ni probadora (esas van siempre a la versión de pruebas).
+func con_acceso() -> bool:
+	if probador:
+		return false
+	if _recordado < 0:
+		_recordado = 1 if _clave("pkh_adelantado") == "1" else 0
+	return adelantado or _recordado == 1
+
+func _recordar_adelantado() -> void:
+	_recordado = 1 if adelantado and not probador else 0
+	_poner_clave("pkh_adelantado", "1" if _recordado == 1 else "")
+
+## El interruptor: guarda la partida (en el aparato y, si tiene cuenta, en internet), cambia de versión y recarga.
+## Al volver a arrancar, el juego sigue con la misma partida sin pasar por la entrada (clave «pkh_seguir»).
+func cambiar_acceso() -> void:
+	var quiero := "estable" if canal() == "adelantado" else "adelantado"
+	if not Partida.datos["equipo"].is_empty():
+		Partida.guardar()
+		if con_cuenta():
+			await guardar()
+	_poner_clave("pkh_canal", quiero)
 	if canal() != quiero:
 		return  # el navegador no deja guardar la clave: no se recarga, para no dar vueltas
-	JavaScriptBridge.eval("window.location.reload()", true)
+	if not Partida.datos["equipo"].is_empty():
+		_poner_clave("pkh_seguir", "1")
+	_recargar()
+
+## ¿Hay que seguir con la partida sin pasar por la entrada? (se acaba de cambiar de versión). Se mira una vez.
+func tomar_seguir() -> bool:
+	if _clave("pkh_seguir") != "1":
+		return false
+	_poner_clave("pkh_seguir", "")
+	return true
+
+## Canal de la web: «pruebas» (versión beta, para las cuentas probadoras), «adelantado» (el mismo paquete de pruebas,
+## para las partidas con acceso adelantado y el interruptor activado) o «estable» (la de todos).
+## La página elige el paquete del juego según la clave «pkh_canal» del navegador, antes de arrancar.
+func canal() -> String:
+	if not OS.has_feature("web") and not simular_web:
+		return "estable"
+	var v := _clave("pkh_canal")
+	return v if v in ["pruebas", "adelantado"] else "estable"
+
+var _beta := -1
+## ¿Se está jugando el paquete de pruebas? (se mira una vez)
+func en_beta() -> bool:
+	if _beta < 0:
+		_beta = 0 if canal() == "estable" else 1
+	return _beta == 1
+
+## El canal que le toca a la partida cargada, según lo que ha dicho el servidor: la probadora, «pruebas»; la que tiene
+## acceso adelantado, el que tenga elegido con el interruptor; cualquier otra, «estable».
+func canal_debido() -> String:
+	if probador:
+		return "pruebas"
+	if adelantado:
+		return "adelantado" if canal() == "adelantado" else "estable"
+	return "estable"
+
+## Tras contestar el servidor: la cuenta probadora pasa a la versión beta, la que ha perdido el acceso adelantado
+## vuelve a la de todos y las demás se quedan donde les toca.
+## La marca viene solo del servidor (creador, probador o adelantado); aquí no hay nombres ni claves.
+func ajustar_canal(_antes = null) -> void:
+	_recordar_adelantado()
+	if not OS.has_feature("web") and not simular_web:
+		return
+	var quiero := canal_debido()
+	if canal() == quiero:
+		return
+	_poner_clave("pkh_canal", quiero)
+	if canal() != quiero:
+		return  # el navegador no deja guardar la clave: no se recarga, para no dar vueltas
+	if not Partida.datos["equipo"].is_empty():
+		_poner_clave("pkh_seguir", "1")
+	_recargar()
 
 func _es_probador(r) -> bool:
 	if typeof(r) != TYPE_DICTIONARY or str(r.get("estado", "")) != "ok":
@@ -88,6 +172,11 @@ func _es_probador(r) -> bool:
 func comprobar_creador() -> void:
 	creador = false
 	if not con_cuenta():
+		# Una partida sin cuenta no puede tener acceso adelantado: si se venía de él, se vuelve a la versión de todos.
+		adelantado = false
+		if canal() == "adelantado":
+			probador = false
+			ajustar_canal()
 		return
 	var n: Dictionary = Partida.datos["nube"]
 	var nombre := str(n["nombre"])
@@ -98,7 +187,9 @@ func comprobar_creador() -> void:
 	if creador:
 		Creador.preparar()
 	if typeof(r) == TYPE_DICTIONARY and str(r.get("estado", "")) == "ok":
-		ajustar_canal(_es_probador(r))  # solo si el servidor ha contestado bien
+		probador = _es_probador(r)
+		adelantado = _es_adelantado(r)
+		ajustar_canal()  # solo si el servidor ha contestado bien
 
 ## Sube la partida actual y espera la respuesta.
 func guardar() -> String:

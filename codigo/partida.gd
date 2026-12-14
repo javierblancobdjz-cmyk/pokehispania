@@ -207,11 +207,31 @@ func aplicar(d: Variant) -> bool:
 	_antigua = false
 	while datos["equipo"].size() > 6:
 		datos["caja"].append(datos["equipo"].pop_back())
-	if not Datos.mapa(datos["mapa"]).has("filas"):
+	# PARTIDA SEGURA AL CAMBIAR DE VERSIÓN (acceso adelantado): la partida recuerda en qué paquete se guardó («mapas_de»:
+	# pruebas o estable) y la huella del mapa donde estaba. Si ahora se abre con el otro paquete y ese mapa no existe
+	# aquí o tiene otra forma (Badajoz), se amanece en casa: no se pierde nada, solo cambia el sitio.
+	var de := str(d.get("mapas_de", "")) if typeof(d.get("mapas_de")) == TYPE_STRING else ""
+	var huella := str(d.get("huella", "")) if typeof(d.get("huella")) == TYPE_STRING else ""
+	var existe: bool = Datos.mapa(datos["mapa"]).has("filas")
+	movida_de_sitio = false
+	if not existe or (de != "" and de != mapas_de() and huella != "" and huella != Datos.huella(datos["mapa"])):
+		movida_de_sitio = de != "" and de != mapas_de()
 		datos["mapa"] = str(Datos.cfg("mapa_inicial", "casa"))
 		datos["x"] = int(Datos.cfg("x_inicial", 4))
 		datos["y"] = int(Datos.cfg("y_inicial", 4))
+	anotar_paquete()
 	return true
+
+var movida_de_sitio := false  ## al cargar, la partida venía del otro paquete y su sitio no vale aquí: se ha puesto en casa
+
+## De qué paquete son los mapas que se están jugando: «pruebas» (beta y acceso adelantado) o «estable».
+func mapas_de() -> String:
+	return "pruebas" if Nube.en_beta() else "estable"
+
+## Apunta en la partida el paquete y la huella del mapa donde está (lo llama el mundo en cada casilla).
+func anotar_paquete() -> void:
+	datos["mapas_de"] = mapas_de()
+	datos["huella"] = Datos.huella(str(datos["mapa"]))
 
 ## Deja una alimaña leída de un guardado o recibida de otro jugador en valores que el juego entiende. {} si no vale.
 func sanear(ind: Variant) -> Dictionary:

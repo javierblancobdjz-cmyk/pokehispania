@@ -2,7 +2,8 @@
 """Deja index.html de la web con los dos paquetes del juego: el estable (el de todos) y el de pruebas (versión beta).
 Uso: pagina_web.py <index.html> <juego-estable-X.pck> <juego-pruebas-Y.pck>   (los dos ficheros, en la misma carpeta)
 La página arranca el estable salvo que el navegador tenga la clave «pkh_canal» = «pruebas» (la pone el propio juego
-cuando el servidor dice que la cuenta es probadora). Vale tanto para una página recién exportada como para una ya puesta."""
+cuando el servidor dice que la cuenta es probadora) o «adelantado» (la pone el interruptor del acceso adelantado, solo
+en las partidas que el servidor marca). Vale tanto para una página recién exportada como para una ya puesta."""
 import os, re, sys
 
 def poner(html, estable, pruebas):
@@ -20,8 +21,9 @@ def poner(html, estable, pruebas):
     nuevo = 'const GODOT_CONFIG = {"mainPack":"%s",%s;' % (estable, cuerpo[1:])
     s = s[:m.start()] + nuevo + s[m.end():]
     # La elección del paquete, antes de arrancar el motor.
-    s = re.sub(r'\n// pkh_canal:.*?\n', '\n', s)
-    eleccion = '\n// pkh_canal: la cuenta probadora ve la versión beta\ntry { if (localStorage.getItem("pkh_canal") === "pruebas") { GODOT_CONFIG.mainPack = "%s"; } } catch (e) {}\n' % pruebas
+    s = re.sub(r'\n// pkh_canal:[^\n]*', '', s)
+    s = re.sub(r'\ntry \{[^\n]*pkh_canal[^\n]*', '', s)   # la elección de una pasada anterior (página ya puesta)
+    eleccion = '\n// pkh_canal: la cuenta probadora y la de acceso adelantado ven la versión beta\ntry { var pkhCanal = localStorage.getItem("pkh_canal"); if (pkhCanal === "pruebas" || pkhCanal === "adelantado") { GODOT_CONFIG.mainPack = "%s"; } } catch (e) {}\n' % pruebas
     i = s.index(nuevo) + len(nuevo)
     s = s[:i] + eleccion + s[i:]
     if 'manifest.webmanifest' not in s:
