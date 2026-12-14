@@ -33,5 +33,7 @@ func _correr() -> void:
 		print("%s  el guardado ilegible se avisa: %s" % ["OK    " if textos.size() > 0 and "no se puede leer" in textos[0] else "FALLO ", str(textos.slice(0, 2))])
 		print("%s  y queda apartado en vez de pisado (existe copia .ilegible: %s; el original ya no está: %s)" % ["OK    " if apartado and not FileAccess.file_exists(Partida.ruta_guardado) else "FALLO ", apartado, not FileAccess.file_exists(Partida.ruta_guardado)])
 	elif caso == "encerrado":
-		print("%s  un guardado en casilla no pisable arranca en casa: %s (%d,%d), equipo %d" % ["OK    " if M.mapa_id == "casa" and Partida.datos["equipo"].size() == 2 else "FALLO ", M.mapa_id, M.jx, M.jy, Partida.datos["equipo"].size()])
+		# Antes se mandaba siempre a casa; ahora primero se le saca a la casilla pisable más cercana (mundo.desatascar).
+		var pisable: bool = not M.casilla(M.jx, M.jy).get("solido", false) and M.objeto_en(M.jx, M.jy) == null
+		print("%s  un guardado en casilla no pisable arranca en una casilla pisable (o en casa): %s (%d,%d), equipo %d" % ["OK    " if pisable and Partida.datos["equipo"].size() == 2 else "FALLO ", M.mapa_id, M.jx, M.jy, Partida.datos["equipo"].size()])
 	get_tree().quit()

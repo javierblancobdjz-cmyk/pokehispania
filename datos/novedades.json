@@ -1,0 +1,11 @@
+{
+	"_leeme": "Novedades para los jugadores: número de versión -> de 3 a 6 líneas cortas, en lenguaje de jugador (sin nombres técnicos). Cada línea: «Título corto: detalle» (el título, de 30 letras como mucho, va en grande y el detalle debajo). Las rellena el Mac en cada paso a todos a partir de lo hecho; Javier puede cambiarlas. La hoja sale sola una vez por versión y por aparato, y está en Menú > Novedades.",
+	"0.5": [
+		"Cruceta más grande: se maneja como un joystick. Empuja poco para girar y más para andar.",
+		"Colocar mandos: en el Menú, pon la cruceta donde te caiga el pulgar.",
+		"Combates en el móvil: botones grandes y la ficha de cada ataque.",
+		"Tajo arriba: camino nuevo desde Alcántara hasta Monfragüe.",
+		"Zapatillas de regalo: te las da la Fermina en Badajoz. Si ya las tenías, las conservas.",
+		"Ayuntamiento de Badajoz: deja escrito lo que te gusta, lo que falla o lo que pides."
+	]
+}

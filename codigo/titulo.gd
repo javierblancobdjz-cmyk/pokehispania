@@ -4,6 +4,7 @@ extends Control
 signal cerrado(valor)
 
 const UI = preload("res://codigo/ui.gd")
+const Version = preload("res://codigo/version.gd")
 
 var principal
 var opciones: Array = []
@@ -67,8 +68,7 @@ func _draw() -> void:
 			UI.marca(self, Vector2(x + 34, fr.get_center().y), 32)
 		UI.texto_t(self, Vector2(x + 60, fr.get_center().y - 32 * 0.7), opciones[k][0], 32)
 	# Versión, para saber si el aparato enseña la última
-	var fv := FileAccess.open("res://datos/version.txt", FileAccess.READ)
-	if fv != null:
-		UI.texto_t(self, Vector2(0, 640), ("versión beta " if Nube.en_beta() else "versión ") + fv.get_as_text().strip_edges(), 20, UI.OLIVA.darkened(0.4), 960, HORIZONTAL_ALIGNMENT_CENTER)
+	if Version.sello() != "":
+		UI.texto_t(self, Vector2(0, 640), Version.rotulo() + "  ·  " + Version.sello(), 20, UI.OLIVA.darkened(0.4), 960, HORIZONTAL_ALIGNMENT_CENTER)
 	var ayuda := ("Toca los botones de abajo" if principal.panel.visible else "Cruceta: moverse  ·  A: aceptar  ·  B: atrás  ·  M: menú") if principal != null and principal.tactil != null else "Flechas: moverse  ·  Z o Intro: aceptar  ·  X o Esc: atrás  ·  M: menú"
 	UI.texto_t(self, Vector2(0, 674), ayuda, 22, UI.T_TINTA, 960, HORIZONTAL_ALIGNMENT_CENTER)

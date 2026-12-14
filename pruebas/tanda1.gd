@@ -388,7 +388,9 @@ func _hierba() -> void:
 		var parte_mata := float(raras) / n
 		if parte_normal > 0.0 and parte_normal < 1.0:
 			zonas_con_raras += 1
-			if parte_mata < minf(0.95, parte_normal * 1.5):
+			# Vez y media más que en la hierba normal; donde las raras ya son mayoría y eso no cabe (los Llanos, 67 %),
+			# que al menos recorra el 60 % de lo que le falta hasta el 100 %.
+			if parte_mata < minf(parte_normal * 1.5, parte_normal + (1.0 - parte_normal) * 0.6):
 				prefiere = false
 			lineas.append("%s: raras %.0f %% normal → %.0f %% en la mata" % [z, parte_normal * 100.0, parte_mata * 100.0])
 	print("REPARTO (4.000 tiradas por zona, de día)\n  " + "\n  ".join(lineas))

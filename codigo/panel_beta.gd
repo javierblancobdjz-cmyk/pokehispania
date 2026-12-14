@@ -266,7 +266,7 @@ static func _transporte(funcion: String, cuerpo: Dictionary) -> Variant:
 
 ## Sello de la versión que se está jugando (datos/version.txt del paquete), p. ej. «14-12 00:08». "" si no hay.
 static func sello_propio() -> String:
-	return FileAccess.get_file_as_string("res://datos/version.txt").strip_edges() if FileAccess.file_exists("res://datos/version.txt") else ""
+	return preload("res://codigo/version.gd").sello()
 
 ## ¿Lo que se está jugando es la versión de pruebas?
 static func es_beta() -> bool:

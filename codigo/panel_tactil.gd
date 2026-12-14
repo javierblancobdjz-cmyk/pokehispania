@@ -931,7 +931,7 @@ func _pinta_hoja_t(d) -> void:
 	UI.pinta_hoja(self, Rect2(0, arriba, size.x, size.y - arriba + 2.0), d.extra["hoja"], d.i, pie)
 	var m := 18.0 * u
 	var ultima: bool = d._ultima()
-	_boton_t(Rect2(m, size.y - m - alto_boton, size.x - 2 * m, alto_boton), MIEL if ultima else HUESO, "Volver" if ultima else "Seguir", 40, func(): P.pulsar("aceptar"), [], false, "volver" if ultima else "seguir")
+	_boton_t(Rect2(m, size.y - m - alto_boton, size.x - 2 * m, alto_boton), MIEL if ultima else HUESO, str(d.extra["hoja"].get("boton", "Volver")) if ultima else "Seguir", 40, func(): P.pulsar("aceptar"), [], false, "volver" if ultima else "seguir")
 
 func _elige(d, k: int) -> void:
 	d.sel = k

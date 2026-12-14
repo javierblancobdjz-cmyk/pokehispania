@@ -7,6 +7,7 @@ const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y sal
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
 const CartelSitio = preload("res://codigo/cartel_sitio.gd")    ## cartel de presentación al entrar en cada sitio
+const Version = preload("res://codigo/version.gd")
 const Instancia = preload("res://codigo/instancia.gd")       ## la instancia de la ventanilla del Ayuntamiento
 
 const T := 48
@@ -1784,7 +1785,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
 	if _beta == "":
-		_beta = "Versión beta " + FileAccess.get_file_as_string("res://datos/version.txt").strip_edges() if Nube.en_beta() else "-"
+		_beta = (Version.corta() if Version.corta() != "" else "Versión beta") + " · " + Version.sello() if Nube.en_beta() else "-"
 	if Nube.creador or _beta != "-":
 		var letrero := "Modo creador" if Nube.creador else ""
 		if _beta != "-":

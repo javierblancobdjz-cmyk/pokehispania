@@ -13,10 +13,12 @@ ID=$(gh api user --jq .id)
 SELLO=$(TZ=Europe/Madrid date '+%m%d%H%M')
 # Primero el fuente: se guarda en la rama «fuente» y se sube. La web (rama main) lleva su hash.
 [ "$(git branch --show-current)" = "fuente" ] || { echo "Hay que estar en la rama «fuente» para publicar."; exit 1; }
-TZ=Europe/Madrid date '+%d-%m %H:%M' > datos/version.txt
+# datos/version.txt: línea 1, el sello de esta publicación; línea 2, el número de la próxima versión para todos (v0.X).
+NUM=$(sed -n 2p datos/version.txt 2>/dev/null); [ -n "$NUM" ] || NUM="v0.5"
+{ TZ=Europe/Madrid date '+%d-%m %H:%M'; echo "$NUM"; } > datos/version.txt
 git config user.name "$U"; git config user.email "$ID+$U@users.noreply.github.com"
 git add -A
-git diff --cached --quiet || git commit -q -m "Versión $(cat datos/version.txt)"
+git diff --cached --quiet || git commit -q -m "Versión $(head -1 datos/version.txt) ($NUM beta)"
 git push -q origin fuente
 FUENTE=$(git rev-parse --short HEAD)
 godot --headless --path . --export-release "Web" exportado/web/index.html >/dev/null 2>&1
@@ -36,8 +38,9 @@ ESTABLE=$(ls juego-estable-*.pck 2>/dev/null | head -1)
 git rm -q --cached --ignore-unmatch juego-pruebas-*.pck; rm -f juego-pruebas-*.pck
 cp "$AQUI/exportado/web/index.pck" "juego-pruebas-$SELLO.pck"
 python3 -I "$AQUI/herramientas/pagina_web.py" index.html "$ESTABLE" "juego-pruebas-$SELLO.pck"
+echo "$FUENTE $NUM" > beta.txt  # de qué fuente y de qué número es la beta publicada (lo lee pasar_a_todos.sh)
 git config user.name "$U"; git config user.email "$ID+$U@users.noreply.github.com"
 git add -A
 git commit -q -m "Versión beta $(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M') (fuente $FUENTE); la de todos sigue en $ESTABLE" || { echo "Sin cambios"; exit 0; }
 git push -q
-echo "Subido como versión beta: https://$U.github.io/pokehispania/ (la de todos sigue en $ESTABLE)"
+echo "Subido como versión beta $NUM: https://$U.github.io/pokehispania/ (la de todos sigue en $ESTABLE)"

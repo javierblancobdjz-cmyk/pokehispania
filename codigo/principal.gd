@@ -7,6 +7,7 @@ const Alimana = preload("res://codigo/alimana.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Mundo = preload("res://codigo/mundo.gd")
 const Titulo = preload("res://codigo/titulo.gd")
+const Version = preload("res://codigo/version.gd")  ## versión numerada (v0.5…) y hoja de Novedades
 const Combate = preload("res://codigo/combate.gd")
 const PantallaEquipo = preload("res://codigo/pantalla_equipo.gd")
 const PantallaCuaderno = preload("res://codigo/pantalla_cuaderno.gd")
@@ -315,6 +316,7 @@ func abrir_titulo() -> void:
 	var t := Titulo.new()
 	t.principal = self
 	abrir(t)
+	await Version.al_abrir(self)  # «Novedades de la v0.X», una vez por versión y por aparato
 	var op: String = await t.cerrado
 	cerrar(t)
 	Nube.creador = false  # se vuelve a preguntar al servidor con la partida que se abra
@@ -374,6 +376,8 @@ func abrir_menu() -> void:
 	if tactil != null:
 		opciones.insert(9, "Vibración")  # solo con botones en pantalla
 		opciones.insert(10, "Colocar mandos")
+	if Version.numero() != "":
+		opciones.insert(opciones.find("Salir al título"), "Novedades · " + Version.corta())
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(opciones.find("Salir al título"), "Creador")
@@ -430,6 +434,8 @@ func abrir_menu() -> void:
 			Partida.datos["vibracion"] = not panel.vibracion_activa()
 			Partida.guardar_solo()
 			panel.vibrar()  # al encenderla, se nota en el momento
+		elif que.begins_with("Novedades"):
+			await Version.ver(self)
 		elif que == "Colocar mandos":
 			# La cruceta, donde caiga el pulgar. Queda guardado con la partida.
 			await panel.colocar_mandos()

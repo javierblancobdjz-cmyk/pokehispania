@@ -1,0 +1,100 @@
+extends RefCounted
+## Versión numerada para los jugadores (v0.5, v0.6…) y hoja de «Novedades».
+##  - datos/version.txt: primera línea, el sello de la publicación («14-12 19:04»); segunda, el número («v0.5»).
+##    El número es el del próximo paso a todos: la beta enseña «v0.X beta» y, cuando Javier dice «pásalo a todos»,
+##    ese mismo paquete pasa a ser la «v0.X» (herramientas/pasar_a_todos.sh sube luego el número del fuente).
+##  - datos/novedades.json: número → de 3 a 6 líneas cortas en lenguaje de jugador. Se rellena en cada paso a todos.
+##  - La hoja sale sola al abrir el juego, una vez por versión y por aparato (user://novedades.json), y se puede
+##    volver a ver en el Menú («Novedades · v0.X»).
+
+const RUTA := "res://datos/version.txt"
+const RUTA_NOVEDADES := "res://datos/novedades.json"
+const NOMBRE := "PokeHispania"
+
+static var ruta_vistas := "user://novedades.json"  ## "" = ni se lee ni se guarda (las pruebas)
+static var _nov = null
+
+static func _lineas() -> PackedStringArray:
+	if not FileAccess.file_exists(RUTA):
+		return PackedStringArray()
+	return FileAccess.get_file_as_string(RUTA).strip_edges().split("\n")
+
+## Sello de la publicación que se está jugando («14-12 19:04»), o "".
+static func sello() -> String:
+	var l := _lineas()
+	return l[0].strip_edges() if l.size() > 0 else ""
+
+## Número sin la «v» («0.5»), o "" si el paquete no lo lleva.
+static func numero() -> String:
+	var l := _lineas()
+	return l[1].strip_edges().trim_prefix("v") if l.size() > 1 else ""
+
+## «v0.5» para todos y «v0.5 beta» en la versión beta. "" sin número.
+static func corta() -> String:
+	var n := numero()
+	if n == "":
+		return ""
+	return "v" + n + (" beta" if Nube.en_beta() else "")
+
+## «PokeHispania v0.5» (lo que se enseña en el título).
+static func rotulo() -> String:
+	return NOMBRE if corta() == "" else NOMBRE + " " + corta()
+
+## Líneas de novedades de un número (el de este paquete si no se dice otro). [] si no hay.
+static func novedades(n: String = "") -> Array:
+	if _nov == null:
+		_nov = {}
+		if FileAccess.file_exists(RUTA_NOVEDADES):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(RUTA_NOVEDADES))
+			if d is Dictionary:
+				_nov = d
+	var l = _nov.get(n if n != "" else numero(), [])
+	return l if l is Array else []
+
+## Última versión cuyas novedades se han visto en este aparato ("" si ninguna).
+static func vista() -> String:
+	if ruta_vistas == "" or not FileAccess.file_exists(ruta_vistas):
+		return ""
+	var d = JSON.parse_string(FileAccess.get_file_as_string(ruta_vistas))
+	return str(d.get("vista", "")) if d is Dictionary else ""
+
+static func marcar_vista() -> void:
+	if ruta_vistas == "":
+		return
+	var f := FileAccess.open(ruta_vistas, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify({"vista": numero()}))
+
+## ¿Toca enseñar la hoja al abrir? Hay novedades de esta versión y en este aparato no se han visto.
+static func toca() -> bool:
+	return ruta_vistas != "" and numero() != "" and not novedades().is_empty() and vista() != numero()
+
+## La hoja del tema común: título, una fila por novedad y el botón «¡A jugar!».
+static func hoja() -> Dictionary:
+	var filas: Array = []
+	for l in novedades():
+		var s := str(l)
+		var k := s.find(": ")
+		# «Título corto: detalle»: el título en grande y el detalle debajo.
+		if k > 0 and k <= 30:
+			filas.append({"titulo": s.substr(0, k), "sub": s.substr(k + 2, 1).to_upper() + s.substr(k + 3), "icono": [Color("d9a63a"), "aviso"]})
+		else:
+			filas.append({"titulo": s, "sub": "", "icono": [Color("d9a63a"), "aviso"]})
+	return {"titulo": "Novedades de la v" + numero(), "dato": NOMBRE, "filas": filas, "fila_de_pagina": [-1], "boton": "¡A jugar!"}
+
+## Enseña la hoja y espera a «¡A jugar!».
+static func ver(P) -> void:
+	if novedades().is_empty():
+		await P.decir("Esta versión no trae novedades apuntadas.")
+		return
+	await P.decir([" · ".join(PackedStringArray(novedades()))], {}, {"hoja": hoja()})
+
+## Al abrir el juego: la hoja, si toca. Quien empieza de cero en este aparato no la ve (no tiene «antes»).
+static func al_abrir(P) -> void:
+	if Partida.args.has("prueba") and ruta_vistas.begins_with("user://"):
+		return  # las pruebas no tocan lo apuntado en el aparato (la suya pone su propio fichero)
+	if not toca():
+		return
+	if Partida.hay_partida():
+		await ver(P)
+	marcar_vista()
