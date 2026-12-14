@@ -654,15 +654,7 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	var res: String = await c.terminado
 	cerrar(c)
 	if res == "derrota":
-		Partida.curar_equipo()
-		var sitio := al_perder.strip_edges().split(" ", false)
-		var xy := (sitio[1] if sitio.size() > 1 else "").split(",")
-		if sitio.size() >= 2 and xy.size() == 2 and Datos.mapa(sitio[0]).has("filas"):
-			mundo.cargar_mapa(sitio[0], int(xy[0]), int(xy[1]), sitio[2] if sitio.size() > 2 else "arriba")
-			await decir("Tus alimañas no pueden más. Te apartas a un lado y esperáis a que se repongan.")
-		else:
-			mundo.cargar_mapa(str(Datos.cfg("mapa_inicial", "casa")), int(Datos.cfg("x_inicial", 4)), int(Datos.cfg("y_inicial", 4)), "abajo")
-			await decir("Tus alimañas no pueden más. Vuelves a casa para que descansen.")
+		await Tiempo.desmayo(self, al_perder)  # transición suave: se despierta en el sitio de descanso más cercano
 	mundo.bloqueado = antes
 	Partida.guardar_solo()
 	return res

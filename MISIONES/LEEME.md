@@ -63,6 +63,8 @@ python3 herramientas/misiones.py lista
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
 | `sola` | `si` = en `vencer` y `prueba`, se cumple sola al ganar o al cumplir la prueba, sin volver a quien la dio (la 27: la da la cámara y se cumple al ganar al cabecilla). |
 | `fundido` | Un letrero (por ejemplo `Al día siguiente`): al empezar la misión la pantalla se va a negro con ese letrero y vuelve, antes de `texto_inicio`. |
+| `espera_pasos` | Pasos que hay que andar desde que se cumple la misión de `despues_de` para que esta se ofrezca (de 0 a 2000). Si no se pone: 150 entre dos secundarias seguidas (`datos/tiempo.json`) y 0 en la historia principal. Mientras espera, quien la da no lleva aviso amarillo. |
+| `texto_espera` | Lo que dice quien da la misión mientras se espera («vuelve luego»). Si falta, una frase genérica de `datos/tiempo.json`. |
 | `{inicial=pincelin}` | Delante de una pantalla de un texto: esa pantalla solo sale a quien eligió esa inicial. Desde el 14-12 la Profesora da Raposín (zorro) en vez de Pincelín (lince): cada pantalla `{inicial=pincelin}` (para las partidas de antes) va con su versión `{inicial=raposin}`; `misiones.py` lo comprueba. |
 | `{entra=…}`, `{sale}`, `{voz}` | Órdenes de escena, delante de una pantalla de un texto (no se ven). Ver abajo, «Personajes en escena». |
 | `bandera` | Marca que queda puesta al cumplirla. En los mapas, una cosa con `si_no_bandera` desaparece al ponerse esa marca y una con `si_bandera` aparece (así se van las ovejas de la calzada y se quita la cadena del jaral). `cuaderno` da el Cuaderno de campo. |

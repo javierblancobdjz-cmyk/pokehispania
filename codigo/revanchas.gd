@@ -2,7 +2,7 @@ extends Node
 ## Revanchas (autoload «Revanchas»). Un entrenador ya vencido, cuando se han andado unos cuantos pasos, vuelve a
 ## retar: lleva un bocadillo pequeño sobre la cabeza y pregunta «¿La revancha?». Se puede decir que no; no tapa el
 ## paso ni se acerca. Su equipo viene unos niveles más alto y crecido de etapa si su ficha lo dice. Ganar da perras.
-## Disparador: pasos andados (Partida.datos["pasos"]). Lo que se apunta va en las banderas de la partida con
+## Disparador: pasos andados, con el reloj del juego (autoload «Tiempo»: Tiempo.apuntar y Tiempo.pasados). Lo que se apunta va en las banderas de la partida con
 ## nombres propios («rev_<id>»: pasos que se llevaban al vencerle; «revn_<id>»: revanchas ganadas): no se toca
 ## ninguna bandera de misión ni «vencido_<id>». Números y frases: datos/revanchas.json.
 ## No dan revancha: los rivales de una misión de vencer, los jefes («entrada: jefe»), los combates de captura y lo
@@ -46,14 +46,14 @@ func lista(M, o: Dictionary) -> bool:
 	var b: Dictionary = Partida.datos["banderas"]
 	if not Partida.bandera("vencido_" + id) or not b.has("rev_" + id):
 		return false
-	return int(Partida.datos.get("pasos", 0)) - int(b["rev_" + id]) >= pasos_de_espera()
+	return Tiempo.pasados("rev_" + id) >= pasos_de_espera()
 
 ## Apunta desde cuándo corre la espera de los vencidos de este mapa que aún no la tenían apuntada.
 func apuntar(M) -> void:
 	var b: Dictionary = Partida.datos["banderas"]
 	for o in M.mapa.get("objetos", []):
 		if candidata(o) and Partida.bandera("vencido_" + str(o["id"])) and not b.has("rev_" + str(o["id"])):
-			b["rev_" + str(o["id"])] = int(Partida.datos.get("pasos", 0))
+			Tiempo.apuntar("rev_" + str(o["id"]))
 
 ## Niveles que sube cada alimaña del equipo en esta revancha.
 func _subida(id: String) -> int:
@@ -127,7 +127,7 @@ func ofrecer(M, o: Dictionary) -> String:
 		res = await P.combatir(equipo[0], false, "", str(o.get("al_perder", M.al_perder_del_mapa())), {"reserva": equipo.slice(1), "frases": M._trozos(o.get("texto_entre", ""))})
 		if res == "victoria":
 			var b: Dictionary = Partida.datos["banderas"]
-			b["rev_" + id] = int(Partida.datos.get("pasos", 0))
+			Tiempo.apuntar("rev_" + id)
 			b["revn_" + id] = int(b.get("revn_" + id, 0)) + 1
 			var n := premio(o)
 			Partida.sumar("perras", n)

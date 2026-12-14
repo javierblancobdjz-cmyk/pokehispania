@@ -895,6 +895,7 @@
 			"vuelve": false,
 			"bandera_inicio": "camalote_en_el_puente",
 			"pide": [],
+			"texto_espera": "Remigio: Déjame que suelte estos galápagos, que pesan lo suyo. Date una vuelta por ahí y vuelve en un rato.",
 			"cosa": "camalote",
 			"cuantas": 4,
 			"secundaria": true,
@@ -926,6 +927,7 @@
 			"bandera_inicio": "vicente_en_el_puente",
 			"rival": "vicente_tortugas",
 			"sola": true,
+			"texto_espera": "Remigio: Uf, estoy molío. Ve a dar un paseo, que el río no se va a ir a ninguna parte… o eso espero.",
 			"secundaria": true
 		},
 		{

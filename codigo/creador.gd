@@ -269,6 +269,7 @@ static func filas_menu(P) -> Array:
 		{"id": "salvajes", "bloque": "Probar", "titulo": "Alimañas salvajes", "ayuda": "Encendido: te salen en la hierba, como a todos." if not amuleto() else "Apagado: no te sale ninguna en la hierba.", "icono": [UI.OLIVA, "flor"], "tipo": "interruptor", "on": not amuleto()},
 		{"id": "retos", "bloque": "Probar", "titulo": "Entrenadores te retan", "ayuda": "Encendido: te retan al verte, como a todos." if not sin_retos() else "Apagado: pasas a su lado sin pelear.", "icono": [UI.TEJA_SUAVE, "aviso"], "tipo": "interruptor", "on": not sin_retos()},
 		{"id": "laboratorio", "bloque": "Probar", "titulo": "Laboratorio de combates", "ayuda": "Peleas de prueba con el equipo y nivel que quieras. Tu partida no cambia.", "icono": [UI.TEJA_SUAVE, "espadas"], "tipo": "abre"},
+		{"id": "tiempo", "bloque": "Probar", "titulo": "Pasar el tiempo (+%d pasos)" % Tiempo.numero("pasos_creador", 100), "ayuda": "Llevas %d pasos. Para probar esperas sin andar." % Tiempo.ahora(), "icono": [UI.MIEL, "flecha"], "tipo": "abre"},
 		{"id": "personajes", "bloque": "Probar", "titulo": "Personajes de este mapa", "ayuda": "Lee lo que dice cada uno y ve a su lado.", "icono": [UI.PIZARRA, "cara"], "tipo": "abre"},
 		{"id": "panel", "bloque": "Decidir y corregir", "titulo": "Panel de la beta", "ayuda": "Lo nuevo: dale «Vale» o «A corregir», y pásalo a todos.", "icono": [UI.MIEL, "visto"], "tipo": "abre"},
 		{"id": "novedades_beta", "bloque": "Decidir y corregir", "titulo": "Novedades de la beta", "ayuda": "Lo último que ha subido el Mac: qué probar y dónde.", "icono": [UI.PIZARRA, "visto"], "tipo": "abre"},
@@ -311,6 +312,9 @@ static func menu(P) -> bool:
 				await personajes(P)
 				P.mundo.sin_escena = false
 				return true
+			"tiempo":
+				Tiempo.pasar(Tiempo.numero("pasos_creador", 100))
+				P.mundo.queue_redraw()
 			"rapido":
 				Partida.datos["rapido"] = not rapido()
 			"fantasma":

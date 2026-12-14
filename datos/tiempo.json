@@ -1,0 +1,17 @@
+{
+	"_leeme": "El reloj del juego (codigo/tiempo.gd, D-POKEHISPANIA-TIEMPO-POR-PASOS). El tiempo se mide en pasos andados. espera_secundarias: pasos que tarda en ofrecerse una misión secundaria que va detrás de otra secundaria (una ficha puede poner su propio espera_pasos; en la historia principal es 0). texto_espera: lo que dice quien da la misión mientras tanto si la ficha no trae texto_espera ({quien} = su nombre). pasos_desmayo: pasos que pasan al caer derrotado. pasos_creador: lo que suma «Pasar el tiempo» del modo creador. Al perder se despierta en el sitio de descanso ya visitado más cercano (cualquier mapa con alguien que cura, contando saltos de mapa), y quien lo cuida dice una de frases_despertar. sin_descanso: mapas que no valen para despertar. Las revanchas usan este mismo reloj (sus pasos, en revanchas.json).",
+	"espera_secundarias": 150,
+	"texto_espera": "{quien}: Ahora mismo no tengo nada para ti. Date una vuelta y vuelve en un rato, chiquinino.",
+	"pasos_desmayo": 100,
+	"pasos_creador": 100,
+	"texto_derrota": "Tus alimañas no pueden más…",
+	"letrero_despertar": "Un rato después…",
+	"frases_despertar": [
+		"¡Hombre, ya abres los ojos! Te encontró un pastor en la cuneta y te trajo en el carro. | Tus alimañas ya están repuestas.",
+		"¡Válgame, qué susto! Llegaste blanco como la cal. | Ya estáis todos como nuevos, pero la próxima vez, despacito y con buena letra.",
+		"Anda, que te has echado una buena siesta. | Tus bichos han comido y bebido, y tú también deberías.",
+		"¡Arrea! Si estás más fresco que una lechuga. | Hala, vuelve al camino, pero sin hacer el bruto, chiquinino."
+	],
+	"texto_despertar_solo": "Abres los ojos un rato después. Tus alimañas ya están repuestas.",
+	"sin_descanso": []
+}

@@ -500,9 +500,13 @@ func _correr() -> void:
 
 	# ---- 6. S7 «Los ojos del puente»
 	var ung: int = cuantos("unguento")
-	print("       (tras cumplir S6, sin volver a hablar: S7 está «%s»)" % Misiones.estado("los_ojos_del_puente"))
-	if Misiones.estado("los_ojos_del_puente") == "":
-		await hablar("arriba")
+	# Desde el 14-12 (D-POKEHISPANIA-TIEMPO-POR-PASOS) la siguiente no sale al momento: Remigio dice «vuelve en un rato»
+	# hasta que se andan 150 pasos. Aquí el tiempo se hace pasar con el reloj, sin andar.
+	var marca_e: int = vistos.size()
+	await hablar("arriba")
+	ok(Misiones.estado("los_ojos_del_puente") == "" and dicho("Déjame que suelte estos galápagos", marca_e), "recién cumplida S6, Remigio no da la siguiente: dice que vuelvas en un rato")
+	Tiempo.pasar(150)
+	await hablar("arriba")
 	ok(Misiones.estado("los_ojos_del_puente") == "activa" and Partida.bandera("camalote_en_el_puente") and dichas("los_ojos_del_puente", "texto_inicio", marca), "Remigio da después «Los ojos del puente»")
 	ok(visible_en(8, 4, "casillas/camalote") and visible_en(8, 6, "casillas/camalote") and visible_en(12, 4, "casillas/camalote") and visible_en(12, 6, "casillas/camalote"), "aparecen cuatro matas de camalote en el agua, pegadas al puente")
 	r = await ir_a(9, 4)
@@ -517,8 +521,11 @@ func _correr() -> void:
 	ok(Misiones.estado("los_ojos_del_puente") == "hecha" and dichas("los_ojos_del_puente", "texto_fin", marca) and cuantos("unguento") == ung + 2, "Remigio cuenta las riadas de 1603 y 1876 y da 2 ungüentos (%s, +%d)" % [Misiones.estado("los_ojos_del_puente"), cuantos("unguento") - ung])
 
 	# ---- 7. S8 «El que suelta tortugas»
-	if Misiones.estado("el_que_suelta_tortugas") == "":
-		await hablar("arriba")
+	marca_e = vistos.size()
+	await hablar("arriba")
+	ok(Misiones.estado("el_que_suelta_tortugas") == "" and dicho("estoy molío", marca_e), "recién cumplida S7, lo mismo: «Uf, estoy molío. Ve a dar un paseo…»")
+	Tiempo.pasar(150)
+	await hablar("arriba")
 	var vic: Dictionary = persona("vicente_tortugas")
 	ok(Misiones.estado("el_que_suelta_tortugas") == "activa" and dichas("el_que_suelta_tortugas", "texto_inicio", marca) and not vic.is_empty() and int(vic["x"]) == 10 and int(vic["y"]) == 5, "Remigio da «El que suelta tortugas» y Vicente aparece en mitad del puente")
 	perras = cuantos("perras")

@@ -47,7 +47,40 @@ func disponible(m: Dictionary) -> bool:
 	if str(m.get("necesita_bandera", "")) != "" and not Partida.bandera(str(m["necesita_bandera"])):
 		return false  # «necesita_bandera» en la ficha: no se ofrece hasta que esa marca esté puesta
 	var antes := str(m.get("despues_de", ""))
-	return antes == "" or estado(antes) == "hecha"
+	return antes == "" or (estado(antes) == "hecha" and Tiempo.pasados("mis_" + antes) >= espera_de(m))
+
+func _por_id(id: String) -> Dictionary:
+	for m in todas():
+		if str(m["id"]) == id:
+			return m
+	return {}
+
+## Pasos que hay que andar desde que se cumplió la anterior para que esta se ofrezca (D-POKEHISPANIA-TIEMPO-POR-PASOS).
+## «espera_pasos» en la ficha; si no lo trae, 150 (datos/tiempo.json) entre dos secundarias seguidas y 0 en la historia.
+func espera_de(m: Dictionary) -> int:
+	if m.has("espera_pasos"):
+		return int(m["espera_pasos"])
+	var antes := str(m.get("despues_de", ""))
+	if antes == "" or not bool(m.get("secundaria", false)) or not bool(_por_id(antes).get("secundaria", false)):
+		return 0
+	return Tiempo.numero("espera_secundarias", 150)
+
+## ¿Está esta misión esperando a que pase el tiempo? (lo demás ya se cumple: solo faltan pasos)
+func en_espera(m: Dictionary) -> bool:
+	if estado(m["id"]) != "" or not Partida.bandera("inicial_elegido"):
+		return false
+	if str(m.get("necesita_bandera", "")) != "" and not Partida.bandera(str(m["necesita_bandera"])):
+		return false
+	var antes := str(m.get("despues_de", ""))
+	return antes != "" and estado(antes) == "hecha" and Tiempo.pasados("mis_" + antes) < espera_de(m)
+
+## Lo que dice quien da la misión mientras se recarga: «texto_espera» de la ficha o la frase genérica.
+func texto_espera(m: Dictionary) -> String:
+	var t := str(m.get("texto_espera", ""))
+	if t != "":
+		return t
+	var n := _persona(str(m.get("la_da", "")))
+	return Tiempo.texto("texto_espera", "{quien}: Ahora mismo no tengo nada para ti. Date una vuelta y vuelve en un rato.").replace("{quien}", n.substr(0, 1).to_upper() + n.substr(1))
 
 ## Capturar: la alimaña consta como capturada en el Cuaderno. Vencer: se ha ganado ese combate fijo.
 func cumplida(m: Dictionary) -> bool:
@@ -187,6 +220,7 @@ func _empezar(P, m: Dictionary) -> void:
 
 func completar(P, m: Dictionary) -> void:
 	_poner(m["id"], "hecha")
+	Tiempo.apuntar("mis_" + str(m["id"]))  # desde aquí corre la espera de la misión que venga detrás
 	if str(m.get("bandera", "")) != "":
 		Partida.poner_bandera(str(m["bandera"]))
 	for r in m.get("recompensa", []):
@@ -244,7 +278,14 @@ func al_hablar(P, o: Dictionary) -> bool:
 			var t := str(m.get("texto_pendiente", ""))
 			await P.decir(paginas(t) if t != "" else [resumen(m)])
 			return true
-	return await _ofrecer(P, quien)
+	if await _ofrecer(P, quien):
+		return true
+	for m in todas():
+		if m.get("la_da", "") == quien and not _de_frente(m) and en_espera(m):
+			print("MISION espera ", m["id"], " faltan ", espera_de(m) - Tiempo.pasados("mis_" + str(m["despues_de"])))
+			await P.decir(paginas(texto_espera(m)))
+			return true
+	return false
 
 ## Si esa persona tiene una misión que dar, la da. Devuelve si la ha dado.
 func _ofrecer(P, quien: String) -> bool:

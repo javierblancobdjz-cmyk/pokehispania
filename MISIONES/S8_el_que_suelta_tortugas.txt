@@ -10,6 +10,7 @@ secundaria: si
 tipo: vencer
 la_da: remigio
 despues_de: los_ojos_del_puente
+texto_espera: Remigio: Uf, estoy molío. Ve a dar un paseo, que el río no se va a ir a ninguna parte… o eso espero.
 
 rival: vicente_tortugas
 sola: si

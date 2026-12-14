@@ -22,7 +22,7 @@ TIPOS = {
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
           'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
-          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'cosa', 'cuantas', 'apunte']
+          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
                 'prueba': ['prueba'], 'recoger': []}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'],
@@ -309,6 +309,17 @@ def comprobar(carpeta):
             m['sola'] = True
         if f.get('fundido'):
             m['fundido'] = f['fundido']
+        if f.get('espera_pasos', '') != '':
+            if not f['espera_pasos'].isdigit() or not 0 <= int(f['espera_pasos']) <= 2000:
+                e('espera_pasos: un número entero de 0 a 2000 (pone «%s»)' % f['espera_pasos'])
+            elif not antes:
+                e('espera_pasos: solo vale en una misión con «despues_de» (se espera desde que se cumple la anterior)')
+            else:
+                m['espera_pasos'] = int(f['espera_pasos'])
+        if f.get('texto_espera'):
+            if not antes:
+                e('texto_espera: solo vale en una misión con «despues_de»')
+            m['texto_espera'] = f['texto_espera']
         if tipo == 'capturar':
             m['alimana'] = f.get('alimana', '')
         if tipo in ('hablar', 'llevar'):

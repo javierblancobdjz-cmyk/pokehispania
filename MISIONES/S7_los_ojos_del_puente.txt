@@ -9,6 +9,7 @@ secundaria: si
 tipo: recoger
 la_da: remigio
 despues_de: crece_el_guadiana
+texto_espera: Remigio: Déjame que suelte estos galápagos, que pesan lo suyo. Date una vuelta por ahí y vuelve en un rato.
 
 cosa: camalote
 cuantas: 4

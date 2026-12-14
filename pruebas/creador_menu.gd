@@ -106,7 +106,7 @@ func _correr() -> void:
 			bloques.append(str(f["bloque"]))
 		titulos.append(str(f["titulo"]))
 	comprobar(bloques == ["Moverte", "Probar", "Decidir y corregir"], "tres bloques: %s" % str(bloques))
-	comprobar(titulos == ["Ir a un mapa", "Andar rápido", "Atravesar paredes", "Alimañas salvajes", "Entrenadores te retan", "Laboratorio de combates", "Personajes de este mapa", "Panel de la beta", "Novedades de la beta", "Qué hay y qué falta", "Editor de mapas"], "las once opciones en su orden: %s" % str(titulos))
+	comprobar(titulos == ["Ir a un mapa", "Andar rápido", "Atravesar paredes", "Alimañas salvajes", "Entrenadores te retan", "Laboratorio de combates", "Pasar el tiempo (+100 pasos)", "Personajes de este mapa", "Panel de la beta", "Novedades de la beta", "Qué hay y qué falta", "Editor de mapas"], "las doce opciones en su orden: %s" % str(titulos))
 	comprobar(arriba().opciones == titulos + ["Cerrar"], "la lista lleva esas opciones y «Cerrar»")
 	var sin_ayuda := 0
 	for f in filas():
@@ -123,13 +123,13 @@ func _correr() -> void:
 	comprobar(not bool(fila("editor").get("gris", false)), "andando por un mapa, «Editor de mapas» no está en gris")
 	if movil:
 		var zs: Array = P.panel.zonas
-		var dentro := zs.size() == 12
+		var dentro := zs.size() == 13
 		var alto: float = get_viewport().get_visible_rect().size.y
 		for z in zs:
 			var g: Rect2 = P.panel.get_global_transform() * (z["r"] as Rect2)
 			if g.position.y < 0.0 or g.end.y > alto + 1.0 or g.size.y < 30.0:
 				dentro = false
-		comprobar(dentro, "móvil: las once filas y «Cerrar» caben enteras en pantalla (%d zonas)" % zs.size())
+		comprobar(dentro, "móvil: las doce filas y «Cerrar» caben enteras en pantalla (%d zonas)" % zs.size())
 	await foto("1_creador")
 	# Interruptores: cambian al momento, el menú sigue abierto en la misma fila, y por dentro se guarda lo de siempre.
 	await tocar("fantasma")
