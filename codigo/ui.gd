@@ -291,7 +291,7 @@ const ICONOS := [
 	["Equipo", "c4573a", "huella"], ["Cuaderno", "8a9a45", "libro"], ["Mochila", "b98a35", "bolsa"],
 	["Guardar", "8b8b84", "disco"], ["Cuenta", "6d5aa0", "persona"], ["Conexión", "3f8f7f", "enlace"],
 	["Misiones", "4a6f8c", "escudo"], ["Mapa", "3f5f8f", "mapa"], ["Aviso de misión", "d9a63a", "aviso"],
-	["Vibración", "3f8f7f", "sol"], ["Sonido", "3f8f7f", "nota"], ["Creador", "b4583a", "lapiz"],
+	["Vibración", "3f8f7f", "sol"], ["Colocar mandos", "4a6f8c", "sol"], ["Sonido", "3f8f7f", "nota"], ["Creador", "b4583a", "lapiz"],
 	["Salir al título", "8b8b84", "salir"],
 ]
 

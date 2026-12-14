@@ -373,6 +373,7 @@ func abrir_menu() -> void:
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
 	if tactil != null:
 		opciones.insert(9, "Vibración")  # solo con botones en pantalla
+		opciones.insert(10, "Colocar mandos")
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(opciones.find("Salir al título"), "Creador")
@@ -429,6 +430,9 @@ func abrir_menu() -> void:
 			Partida.datos["vibracion"] = not panel.vibracion_activa()
 			Partida.guardar_solo()
 			panel.vibrar()  # al encenderla, se nota en el momento
+		elif que == "Colocar mandos":
+			# La cruceta, donde caiga el pulgar. Queda guardado con la partida.
+			await panel.colocar_mandos()
 		elif que.begins_with("Sonido: "): Sonido.alternar()
 		elif que == "Salir al título":
 			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)

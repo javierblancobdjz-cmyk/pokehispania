@@ -103,10 +103,10 @@ func _correr() -> void:
 	ok(absf(p1.y - 0.88) < tol and absf(pm.y - 0.88) < tol and absf(p2.y - 0.88) < tol, "fila de abajo a la altura del 88 %")
 	var alto_ancho := v.y / 960.0
 	if alto_ancho >= 2.1:
-		ok(absf(m["lado"] / 960.0 - 0.38) < 0.005 and absf(m["d_hablar"] / 960.0 - 0.23) < 0.005, "pantalla alta: cruceta del 38 % del ancho y Hablar del 23 %")
+		ok(absf(m["lado"] / 960.0 - 0.49) < 0.005 and absf(m["d_hablar"] / 960.0 - 0.25) < 0.005, "pantalla alta: cruceta del 49 % del ancho y Hablar del 25 %")
 	else:
 		var k: float = P.panel._k
-		ok(k < 1.0 and absf(m["lado"] / 960.0 - 0.38 * k) < 0.005 and absf(m["d_hablar"] / 960.0 - 0.23 * k) < 0.005, "pantalla baja: botones encogidos x%.2f, mismas proporciones" % k)
+		ok(k < 1.0 and absf(m["lado"] / 960.0 - 0.49 * k) < 0.005 and absf(m["d_hablar"] / 960.0 - 0.25 * k) < 0.005, "pantalla baja: botones encogidos x%.2f, mismas proporciones" % k)
 	var cruz_r: Rect2 = Rect2(m["cruz"] - Vector2.ONE * m["lado"] / 2.0, Vector2.ONE * m["lado"])
 	ok(cruz_r.position.y > 8.0 and m["herr1"].y + m["d_herr"] / 2.0 + 40.0 < P.panel.size.y, "todo cabe dentro del panel (cruceta desde y=%.0f; herramientas hasta y=%.0f de %.0f)" % [cruz_r.position.y, m["herr1"].y + m["d_herr"] / 2.0, P.panel.size.y])
 	ok(P.get("boton_menu") == null and P.panel.zona_id("menu") >= 0, "el botón Menú ya no está arriba a la derecha: va en el panel")
@@ -119,7 +119,7 @@ func _correr() -> void:
 	var casos := [
 		[0.0, 0.3, "derecha"], [90.0, 0.3, "abajo"], [180.0, 0.3, "izquierda"], [-90.0, 0.3, "arriba"],
 		[30.0, 0.4, "derecha"], [60.0, 0.4, "abajo"], [-120.0, 0.45, "arriba"], [160.0, 0.2, "izquierda"],
-		[0.0, 0.62, "derecha"], [90.0, 0.68, "abajo"], [135.0 + 10.0, 0.6, "izquierda"],  # fuera del dibujo, dentro del margen
+		[-90.0, 0.62, "arriba"], [180.0, 0.6, "izquierda"], [135.0 + 10.0, 0.6, "izquierda"],  # fuera del dibujo, dentro del margen
 		[20.0, 0.12, "derecha"],  # cerca del centro, fuera de la zona muerta
 	]
 	for c in casos:
@@ -129,9 +129,9 @@ func _correr() -> void:
 		await dedo(0, "suelta", punto(c[0], c[1]))
 	ok(pulsadas().is_empty(), "al soltar no queda ninguna dirección apretada")
 	# Fuera del margen no cuenta (pero el toque sí es del panel).
-	await dedo(0, "pulsa", punto(0.0, 0.85))
-	ok(P.panel.direccion() == "", "a 0,85 lados del centro ya no es la cruceta")
-	await dedo(0, "suelta", punto(0.0, 0.85))
+	await dedo(0, "pulsa", punto(-90.0, 0.95))
+	ok(P.panel.direccion() == "", "a 0,95 lados del centro ya no es la cruceta")
+	await dedo(0, "suelta", punto(-90.0, 0.95))
 	# Zona muerta: al apoyar justo en el centro no anda.
 	await dedo(0, "pulsa", punto(0.0, 0.02))
 	ok(P.panel.direccion() == "", "zona muerta en el centro: sin dirección")

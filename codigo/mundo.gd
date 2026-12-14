@@ -58,6 +58,7 @@ var _vuelo := {}            ## animación de Volar en marcha (codigo/vuelo.gd); 
 const SALTO_DUR := 0.36    ## segundos que dura el saltito de un bancal o de un murito
 const POLVO_DUR := 0.32    ## segundos que dura el polvillo al caer
 var _pila_dir: Array = []   ## flechas apretadas, por orden: manda la última
+var solo_girar := false     ## la cruceta del móvil con empuje corto (cerca del centro): gira, pero no da el paso
 var _giro_d := ""           ## dirección a la que se acaba de girar y aún no se ha echado a andar
 var _giro_t := 0.0
 var _esperar_soltar := false  ## al cerrarse un texto, menú o combate: no se anda hasta soltar la flecha
@@ -252,6 +253,12 @@ func dir_apretada() -> String:
 func _andar_si_aprieta(delta := 0.0, seguido := false) -> bool:
 	var d := dir_apretada()
 	if d == "" or _esperar_soltar:
+		return false
+	if solo_girar:
+		if dir != d:
+			dir = d
+			queue_redraw()
+		_giro_d = ""  # si luego empuja más, echa a andar sin esperar
 		return false
 	if seguido or (d == dir and _giro_d != d):
 		_giro_d = ""

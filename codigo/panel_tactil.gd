@@ -28,9 +28,9 @@ const MARCO := GRIS
 const ALTO_MAPA := 0.58             ## el panel empieza al 58 % del alto; el mapa queda encima
 const CRUZ_X := 0.32                ## centro de la cruceta (x en W, y en H)
 const CRUZ_Y := 0.695
-const CRUZ_TAM := 0.38              ## lado de la cruceta, en W
+const CRUZ_TAM := 0.49              ## lado de la cruceta, en W (un 30 % más que la primera, decisión de Javier 14-12)
 const HABLAR_X := 0.77              ## centro de «Hablar · Ver» (a la altura de la cruceta)
-const HABLAR_TAM := 0.23            ## diámetro, en W
+const HABLAR_TAM := 0.25            ## diámetro, en W
 const FILA_Y := 0.88                ## fila de abajo: herramienta 1, Menú, herramienta 2
 const HERR1_X := 0.22
 const HERR2_X := 0.78
@@ -52,7 +52,11 @@ const RADIO_CRUZ_PX := 6.0
 const ALTO_ZONA_MAX := 660.0        ## alto máximo de los botones de menús y combate (unidades)
 
 # Sensibilidad de la cruceta: decide por el ángulo desde su centro.
-const CRUZ_ALCANCE := 0.75          ## radio de la zona sensible, en lados de cruceta (0,5 = solo el dibujo)
+const CRUZ_ALCANCE := 0.85          ## radio de la zona sensible, en lados de cruceta (0,5 = solo el dibujo)
+const CRUZ_GIRO := 0.20             ## empuje corto: a menos de esto del centro (40 % del radio del dibujo) solo gira, sin dar paso
+const CRUZ_GIRO_VUELTA := 0.15      ## andando, hay que volver más adentro que esto para quedarse solo girando (que no tiemble)
+const LADEO_GIRO := 0.018           ## lo que se inclina la cruz hacia el lado empujado al girar, en lados
+const LADEO_ANDA := 0.04            ## y al andar
 const CRUZ_MUERTA := 0.07           ## zona muerta del centro, en lados de cruceta
 const HISTERESIS := 12.0            ## grados de más que aguanta la dirección actual antes de pasar a la vecina
 const MARGEN_BOTON := 14.0          ## unidades de más alrededor de los botones redondos
@@ -74,6 +78,10 @@ var _huella := ""          ## para repintar solo cuando cambia lo que se ve
 var _mantenida := ""       ## dirección que se está apretando (se anda mientras dure)
 var _dedos := {}           ## índice de dedo → {k: zona, t: ms al apoyar, largo: ya abrió el selector, fuera: se ha salido}
 var _dedo_cruceta := -1    ## dedo que lleva la cruceta (-1: ninguno)
+var _solo_gira := false    ## el pulgar empuja poco: gira al personaje sin dar paso
+var colocando := false     ## «Colocar mandos»: el pulgar dice dónde va el centro de la cruceta
+var _dedo_coloca := -1
+signal colocado
 var _cruz_c := Vector2.ZERO
 var _cruz_lado := 0.0
 var _u := 1.0              ## unidades por píxel de la maqueta
@@ -110,7 +118,7 @@ func _arriba():
 func _calcular_huella() -> String:
 	var t = _arriba()
 	if t == null:
-		return "mundo:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, Partida.datos.get("corriendo", false), Partida.datos.get("atajo", "")]
+		return "mundo:%s:%s:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, Partida.datos.get("corriendo", false), Partida.datos.get("atajo", ""), colocando, Partida.datos.get("mandos", "")]
 	var h := str(t.get_instance_id())
 	if t is Dialogo:
 		h += ":%d:%d:%s:%s:%s" % [t.i, t.sel, t.en_escena, t.extra.get("_mochila", ""), t.extra.get("_ayuda", "")]
@@ -158,6 +166,12 @@ func dedo_pulsa(idx: int, p: Vector2) -> bool:
 	if _dedos.has(idx) or idx == _dedo_cruceta:
 		dedo_suelta(idx, p)  # un toque que no se soltó (no debería pasar): se da por soltado
 	var k := _zona_en(p)
+	if colocando and k < 0:
+		if p.y < 0.0:
+			return true  # en la tarjeta de arriba, fuera de sus botones: nada
+		_dedo_coloca = idx
+		_colocar_en(p)
+		return true
 	if k < 0:
 		return true
 	if zonas[k].has("cruceta"):
@@ -170,6 +184,9 @@ func dedo_pulsa(idx: int, p: Vector2) -> bool:
 	return true
 
 func dedo_mueve(idx: int, p: Vector2) -> bool:
+	if idx == _dedo_coloca:
+		_colocar_en(p)
+		return true
 	if idx == _dedo_cruceta:
 		_apuntar(p)  # deslizar cambia de dirección sin levantar; fuera del dibujo sigue valiendo hasta soltar
 		return true
@@ -183,8 +200,12 @@ func dedo_mueve(idx: int, p: Vector2) -> bool:
 	return false
 
 func dedo_suelta(idx: int, p: Vector2) -> bool:
+	if idx == _dedo_coloca:
+		_dedo_coloca = -1
+		return true
 	if idx == _dedo_cruceta:
 		_dedo_cruceta = -1
+		_girar_solo(false)
 		_mantener("")
 		queue_redraw()
 		return true
@@ -201,12 +222,18 @@ func dedo_suelta(idx: int, p: Vector2) -> bool:
 func soltar_todo() -> void:
 	_dedos.clear()
 	_dedo_cruceta = -1
+	_dedo_coloca = -1
+	_girar_solo(false)
 	_mantener("")
 	queue_redraw()
 
 ## Dirección de la cruceta según el ángulo del dedo desde su centro.
 func _apuntar(p: Vector2) -> void:
 	var nueva := direccion_de(p - _cruz_c, _mantenida, _cruz_lado)
+	var gira := solo_gira_a((p - _cruz_c).length(), _solo_gira and _mantenida != "", _cruz_lado)
+	if gira != _solo_gira:
+		_girar_solo(gira)
+		queue_redraw()
 	if nueva != _mantenida:
 		_mantener(nueva)
 		if nueva != "":
@@ -225,6 +252,19 @@ static func direccion_de(v: Vector2, actual: String, lado: float) -> String:
 	if absf(v.x) >= absf(v.y):
 		return "derecha" if v.x > 0 else "izquierda"
 	return "abajo" if v.y > 0 else "arriba"
+
+## Sensación de joystick: cerca del centro el empuje es corto y solo gira; más allá, anda.
+## «girando»: ya estaba solo girando (para pasar a andar hay que llegar a CRUZ_GIRO; para volver, bajar de CRUZ_GIRO_VUELTA).
+static func solo_gira_a(dist: float, girando: bool, lado: float) -> bool:
+	return dist < (CRUZ_GIRO if girando else CRUZ_GIRO_VUELTA) * lado
+
+func _girar_solo(si: bool) -> void:
+	_solo_gira = si
+	if P != null and P.mundo != null:
+		P.mundo.solo_girar = si
+
+func solo_gira() -> bool:
+	return _solo_gira
 
 func _mantener(accion: String) -> void:
 	if _mantenida != "":
@@ -404,7 +444,10 @@ func _draw() -> void:
 	if t == null and P.mundo.visible:
 		# Caminando: el mapa se ve detrás de las esquinas redondeadas de arriba.
 		_caja(Rect2(0, 0, w, h + radio), FONDO, radio, 0)
-		_pinta_mundo()
+		if colocando:
+			_pinta_colocar()
+		else:
+			_pinta_mundo()
 		return
 	if _combate() and t != null and (t is Dialogo or t.has_method("saltar_entrada")):
 		_pinta_combate(t)  # combate (maqueta v4): caja de texto y botones grandes en el panel
@@ -1003,16 +1046,91 @@ func medidas_mundo() -> Dictionary:
 	var h := get_viewport_rect().size.y
 	var y0 := position.y
 	var lado := w * CRUZ_TAM * _k
-	var cruz := Vector2(w * CRUZ_X, maxf(h * CRUZ_Y - y0, lado / 2.0 + 16.0 * _u))
 	var d_herr := w * HERR_TAM * _k
-	var fila_y := maxf(h * FILA_Y - y0, cruz.y + lado / 2.0 + d_herr / 2.0 + 10.0 * _u)
+	var d_hablar := w * HABLAR_TAM * _k
+	var borde := 6.0 * _u
+	var hueco := 10.0 * _u
+	var cruz := Vector2(w * CRUZ_X, maxf(h * CRUZ_Y - y0, lado / 2.0 + borde))
+	var hablar_x := w * HABLAR_X
+	var fila_y := maxf(h * FILA_Y - y0, cruz.y + lado / 2.0 + d_herr / 2.0 + hueco)
+	var aviso_y := h * AVISO_Y - y0
+	var puesta = Partida.datos.get("mandos")
+	if typeof(puesta) == TYPE_DICTIONARY and size.y > 0.0:
+		# «Colocar mandos»: la cruceta va donde cae el pulgar, acotada para que quepa entera y nada se pise.
+		var q := Vector2(float(puesta.get("x", CRUZ_X)) * w, float(puesta.get("y", CRUZ_Y)) * h - y0)
+		var sitio_hablar := d_hablar + 3.0 * borde  # lo que necesita «Hablar · Ver» al otro lado
+		if q.x <= w / 2.0:
+			cruz.x = clampf(q.x, lado / 2.0 + borde, maxf(lado / 2.0 + borde, w - sitio_hablar - lado / 2.0))
+			hablar_x = maxf(w * HABLAR_X, cruz.x + lado / 2.0 + borde + d_hablar / 2.0)
+		else:
+			cruz.x = clampf(q.x, minf(w - lado / 2.0 - borde, sitio_hablar + lado / 2.0), w - lado / 2.0 - borde)
+			hablar_x = minf(w * (1.0 - HABLAR_X), cruz.x - lado / 2.0 - borde - d_hablar / 2.0)
+		# Arriba o abajo: la fila de herramientas y Menú se queda debajo de la cruceta o, si esta baja mucho, pasa encima.
+		var rotulo := 44.0 * _k + SOMBRA_PX * _u  # el nombre de la herramienta, debajo de su botón
+		var y_min := lado / 2.0 + borde
+		var y_max := size.y - lado / 2.0 - borde
+		var tope_a := size.y - borde - rotulo - d_herr - hueco - lado / 2.0  # lo más bajo con la fila debajo
+		var base_b := borde + d_herr + rotulo + hueco + lado / 2.0           # lo más alto con la fila encima
+		if base_b > y_max or q.y <= (tope_a + base_b) / 2.0:
+			cruz.y = clampf(q.y, y_min, maxf(y_min, tope_a))
+			fila_y = maxf(h * FILA_Y - y0, cruz.y + lado / 2.0 + d_herr / 2.0 + hueco)
+		else:
+			cruz.y = clampf(q.y, base_b, y_max)
+			fila_y = borde + d_herr / 2.0
+		aviso_y = size.y * 2.0  # con los mandos movidos, el aviso de abajo no se pinta
 	return {
 		"cruz": cruz, "lado": lado,
-		"hablar": Vector2(w * HABLAR_X, cruz.y), "d_hablar": w * HABLAR_TAM * _k,
+		"hablar": Vector2(hablar_x, cruz.y), "d_hablar": d_hablar,
 		"herr1": Vector2(w * HERR1_X, fila_y), "herr2": Vector2(w * HERR2_X, fila_y), "d_herr": d_herr,
 		"menu": Rect2(w / 2.0 - w * MENU_ANCHO * _k / 2.0, fila_y - w * MENU_ALTO * _k / 2.0, w * MENU_ANCHO * _k, w * MENU_ALTO * _k),
-		"aviso_y": h * AVISO_Y - y0,
+		"aviso_y": aviso_y,
 	}
+
+## «Colocar mandos»: el centro de la cruceta pasa a donde está el pulgar (se guarda en proporción de la pantalla).
+func _colocar_en(p: Vector2) -> void:
+	var w := size.x
+	var h := get_viewport_rect().size.y
+	if w <= 0.0 or h <= 0.0:
+		return
+	Partida.datos["mandos"] = {"x": p.x / w, "y": (p.y + position.y) / h}
+	var m := medidas_mundo()  # se apunta ya acotada: lo guardado es lo que se ve
+	Partida.datos["mandos"] = {"x": snappedf(m["cruz"].x / w, 0.001), "y": snappedf((m["cruz"].y + position.y) / h, 0.001)}
+	queue_redraw()
+
+## Abre «Colocar mandos» y espera a «Listo». Devuelve si la cruceta ha quedado movida de su sitio de serie.
+func colocar_mandos() -> bool:
+	colocando = true
+	queue_redraw()
+	await colocado
+	colocando = false
+	_dedo_coloca = -1
+	Partida.guardar_solo()
+	queue_redraw()
+	return Partida.datos.has("mandos")
+
+## Lo que se ve mientras se colocan: los mandos donde van a quedar (sin funcionar) y, encima del panel, la tarjeta
+## con la instrucción, «Volver a como estaba» y «Listo».
+func _pinta_colocar() -> void:
+	_pinta_mundo()
+	zonas.clear()
+	var u := _u
+	var alto := 250.0
+	var r := Rect2(24, -alto - 24, size.x - 48, alto)
+	_alcance_arriba = r.position.y - 10.0
+	_caja(Rect2(r.position + Vector2(0, SOMBRA_PX * u), r.size), TINTA, RADIO_BOTON_PX * u, 0)
+	_caja(r, FONDO, RADIO_BOTON_PX * u, 3, TINTA)
+	UI.texto(self, Vector2(r.position.x, r.position.y + 22), "Pon el pulgar donde te resulte cómodo", 34, TINTA, r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	UI.texto(self, Vector2(r.position.x, r.position.y + 70), "La cruceta se queda ahí.", 26, GRIS, r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	var by := r.position.y + 122.0
+	var ancho := (r.size.x - 60.0) / 2.0
+	_boton_id(Rect2(r.position.x + 20, by, ancho * 1.25, 100), HUESO, "Volver a como estaba", 28, func(): Partida.datos.erase("mandos"); queue_redraw(), "mandos_serie")
+	_boton_id(Rect2(r.position.x + 40 + ancho * 1.25, by, ancho * 0.75, 100), ACEITUNA, "Listo", 34, func(): colocado.emit(), "mandos_listo")
+
+func _boton_id(r: Rect2, color: Color, rotulo: String, tam: int, f: Callable, id: String) -> void:
+	var k := zonas.size()
+	zonas.append({"r": r, "f": f, "id": id})
+	var cara := _relieve(Rect2(r.position, r.size + Vector2(0, SOMBRA_PX * _u)), color, RADIO_BOTON_PX * _u, _apretada(k))
+	UI.texto(self, Vector2(cara.position.x, cara.get_center().y - tam * 0.62), rotulo, tam, HUESO if color == ACEITUNA else TINTA, cara.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## Caminando: cruceta a la izquierda, «Hablar · Ver» a la derecha y, abajo, herramienta 1, Menú y herramienta 2.
 func _pinta_mundo() -> void:
@@ -1063,23 +1181,29 @@ func _pinta_mundo() -> void:
 	var tam_a := int(round(22 * k))
 	if m["aviso_y"] + tam_a < size.y - 4:
 		UI.texto(self, Vector2(0, m["aviso_y"] - tam_a / 2.0), "Mantén pulsada una herramienta para cambiarla", tam_a, GRIS, size.x, HORIZONTAL_ALIGNMENT_CENTER)
-	if P.mundo.bloqueado:
+	if P.mundo.bloqueado and not colocando:
 		_caja(Rect2(0, 0, size.x, size.y + 40), Color(FONDO, 0.6), RADIO_PANEL_PX * u, 0)
 
 func _pinta_cruceta(c: Vector2, lado: float) -> void:
 	var u := _u
 	_cruz_c = c
 	_cruz_lado = lado
+	_alcance_arriba = minf(_alcance_arriba, c.y - lado * CRUZ_ALCANCE)  # el círculo sensible sigue por encima del borde del panel
 	zonas.append({"r": Rect2(c - Vector2.ONE * lado * CRUZ_ALCANCE, Vector2.ONE * lado * CRUZ_ALCANCE * 2.0), "c": c, "radio": lado * CRUZ_ALCANCE, "f": func(): pass, "cruceta": true, "id": "cruceta"})
 	_circulo_pulgar(c, lado * 0.36)
 	var b := lado * 0.38   # grueso de cada brazo
 	var rad := RADIO_CRUZ_PX * u
 	var borde := BORDE_PX * u
 	var s := SOMBRA_PX * u
+	# La sombra se queda en su sitio y la cruz se ladea hacia donde empuja el pulgar: poco al girar, del todo al andar.
+	var base_h := Rect2(c - Vector2(lado, b) / 2.0, Vector2(lado, b))
+	var base_v := Rect2(c - Vector2(b, lado) / 2.0, Vector2(b, lado))
+	for r in [base_h, base_v]:
+		_caja(Rect2(r.position + Vector2(0, s), r.size), TINTA, rad, 0)
+	if _mantenida != "":
+		c += Vector2.from_angle(deg_to_rad(ANGULO[_mantenida])) * lado * (LADEO_GIRO if _solo_gira else LADEO_ANDA)
 	var barra_h := Rect2(c - Vector2(lado, b) / 2.0, Vector2(lado, b))
 	var barra_v := Rect2(c - Vector2(b, lado) / 2.0, Vector2(b, lado))
-	for r in [barra_h, barra_v]:
-		_caja(Rect2(r.position + Vector2(0, s), r.size), TINTA, rad, 0)
 	for r in [barra_h, barra_v]:
 		_caja(r, TINTA, rad, 0)
 	for r in [barra_h, barra_v]:
@@ -1095,8 +1219,8 @@ func _pinta_cruceta(c: Vector2, lado: float) -> void:
 			var largo := lado / 2.0 - borde - b / 2.0   # del borde del centro a la punta, por dentro
 			var grueso := b - 2.0 * borde
 			var r_brazo := Rect2(c.x - grueso / 2.0, c.y + (b / 2.0 if v.y > 0 else -b / 2.0 - largo), grueso, largo) if v.x == 0 else Rect2(c.x + (b / 2.0 if v.x > 0 else -b / 2.0 - largo), c.y - grueso / 2.0, largo, grueso)
-			_caja(r_brazo, HUESO.darkened(OSCURO_PULSADO), maxf(0.0, rad - borde), 0)
-			hundido = Vector2(0, HUNDIDO_PX * u)
+			_caja(r_brazo, HUESO.darkened(OSCURO_PULSADO * (0.45 if _solo_gira else 1.0)), maxf(0.0, rad - borde), 0)
+			hundido = Vector2(0, HUNDIDO_PX * u * (0.5 if _solo_gira else 1.0))
 		var q := lado * 0.075
 		var perp := Vector2(-v.y, v.x)
 		var mm := centro_brazo + hundido
