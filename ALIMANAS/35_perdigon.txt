@@ -1,0 +1,37 @@
+# Perdigón · Perdiz roja (pollo)
+# Dibujo: dibujos/perdigon.png (se pinta en arte/alimanas/perdigon.txt)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: perdigon
+nombre: Perdigón
+nombre_comun: Perdiz roja (pollo)
+nombre_latin: Alectoris rufa
+
+# tipo: uno de datos/tipos.json
+tipo: tierra
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: patirroja
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 9
+
+vida: 32
+ataque: 32
+defensa: 32
+velocidad: 52
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | carrera:3 | escarbar:6 | aleteo:10 | polvareda:14 | arranque:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Campos de cultivo, dehesas abiertas y monte bajo
+comportamiento: Sale del huevo y a las pocas horas ya corre detrás de sus padres
+dato: Una pollada de perdiz puede tener más de diez perdigones
+fuente: Sin contrastar

@@ -1,6 +1,8 @@
 extends Node
 ## Lee todos los ficheros de datos/. Nada del contenido del juego vive en el código.
 
+## Los efectos que entiende el combate (codigo/alimana.gd). Columna «efecto» de datos/ataques.csv.
+const EFECTOS := ["baja_ataque", "baja_defensa", "baja_precision", "sube_ataque", "sube_defensa", "primero", "cura_mitad", "aturde"]
 const NUMERICAS := ["nivel_evolucion", "vida", "ataque", "defensa", "velocidad", "potencia", "precision"]
 
 var config := {}
@@ -81,6 +83,9 @@ func cargar() -> void:
 	personas = mis.get("personas", {}) if typeof(mis) == TYPE_DICTIONARY else {}
 	ataques.clear()
 	for a in leer_tabla("ataques.csv"):
+		a["efecto"] = str(a.get("efecto", "")).strip_edges().to_lower()  # tablas de antes, sin la columna: sin efecto
+		if a["efecto"] != "" and not (a["efecto"] in EFECTOS):
+			push_warning("Efecto desconocido «%s» en el ataque %s: no hará nada" % [a["efecto"], a["id"]])
 		ataques[a["id"]] = a
 	alimanas.clear()
 	orden_alimanas.clear()

@@ -1,6 +1,6 @@
 # Uñiblanca · Cernícalo primilla
 # Dibujo: dibujos/uniblanca.png (se pinta en arte/alimanas/uniblanca.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: uniblanca
@@ -25,7 +25,7 @@ defensa: 40
 velocidad: 76
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1  |  aleteo:5  |  cernido:12  |  picado:20
+ataques: picotazo:1 | aleteo:5 | cernido:10 | picado:17 | ventolera:26
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

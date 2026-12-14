@@ -74,7 +74,7 @@ En ordenador: C pone o quita las zapatillas y V usa el objeto a mano. Los objeto
 
 ## Sin confirmar por Javier (valores por defecto del encargo)
 
-Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio de etapa (16 y 32), Profesora Encina, Cuaderno de campo. Los datos de fauna llevan su marca «sin contrastar» en la columna `fuente`; los apuntes históricos de los carteles tampoco están contrastados.
+Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio de etapa (14 y 28 desde la progresión del 14-12), Profesora Encina, Cuaderno de campo. Los datos de fauna llevan su marca «sin contrastar» en la columna `fuente`; los apuntes históricos de los carteles tampoco están contrastados.
 
 ## Cambios del 13-12 por la tarde
 
@@ -122,3 +122,14 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - **Revanchas** (`codigo/revanchas.gd`, `datos/revanchas.json`): un entrenador ya vencido vuelve a retar cuando se han andado 300 pasos: bocadillo «¿?» sobre la cabeza (`arte/iconos/revancha.txt`) y pregunta «¿La revancha?» al hablarle o al cruzar su vista. Se puede decir que no; no se acerca ni tapa el paso. Su equipo sube de 3 a 5 niveles (2 más por cada revancha ya ganada) y cambia de etapa si su ficha lo dice. Ganar da la mitad de las perras de la primera vez (20 como poco). No hay revancha de jefes ni de rivales de misión.
 - **Música y sonidos** (`codigo/sonido.gd`, `sonido/partituras.json`): todo propio y sintetizado por el juego al vuelo; no hay ficheros de audio. Cinco músicas (ciudad, campo, sierra, combate salvaje, combate de entrenador) escritas como partitura de texto; efectos cortos y un sonido por alimaña. Menú → «Sonido: sí/no» (se guarda en el aparato). En el navegador no suena nada hasta el primer toque. Para oírlo fuera del juego: `godot --headless --path . -- --prueba=res://herramientas/sonidos_muestra.gd --guardado=/dev/null --muestras=<carpeta>`.
 - Prueba: `pruebas/tanda1.gd` (parte de la partida que deja humo.gd); capturas: `pruebas/tanda1_fotos.gd`.
+
+## Cambios del 14-12: progresión de alimañas
+
+- **64 ataques y 38 alimañas** (8 nuevas, todas crías o jóvenes de las que ya había, más el Navajero). Tabla de ataques con columna `efecto` (`datos/ataques.csv`); lista y reglas en `ALIMANAS/LEEME.md`, «Efectos».
+- **Efectos en combate** (`codigo/alimana.gd`, apartado de efectos; `codigo/combate.gd` los enseña por la caja de texto): bajar ataque, defensa o puntería del rival, subir ataque o defensa propios, golpear antes, curarse la mitad del daño y aturdir. Por pasos, con tope 2, y se borran al acabar el combate o al cambiar de alimaña. Números en `datos/config.json`, apartado `efectos`.
+- **El rival** elige al azar entre sus ataques, pero nunca uno de solo efecto dos turnos seguidos ni uno cuyo efecto ya esté al tope (`Alimana.ataque_de_maquina`).
+- **Quinto ataque:** el jugador elige cuál olvida o que no aprenda el nuevo (`Combate._quinto_ataque`). Los rivales, como antes.
+- **Evoluciones:** iniciales a 14 y 28; Rayón → Hozón 14 → Navajero 28; Gabatín → Varetón 10 → Berreón 22; Crotorín → Crotora 12; Perdigón → Patirroja 9; Rastrojín → Barbona 18; Cuchareta → Charquera 7; Ululín → Granduque 18.
+- **Partidas guardadas:** siguen valiendo. Cada alimaña conserva sus ataques; al subir de nivel repasa los ataques nuevos de los niveles que ya había pasado (`sabe_hasta`), y crece si ya está en el nivel nuevo o por encima.
+- **Añadir alimañas o ataques** sigue siendo cosa de datos: fila en `datos/ataques.csv`, ficha de la alimaña y, si sale por el campo, `datos/encuentros.json`. El código no lleva nombres de especies ni de ataques.
+- Pruebas: `pruebas/progresion.gd` (parte de la partida que deja humo.gd). `pruebas/medir_jefes.gd` no es una prueba: mide cada jefe con 15 combates de verdad por inicial.

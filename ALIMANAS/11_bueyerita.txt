@@ -1,6 +1,6 @@
 # Bueyerita · Garcilla bueyera
 # Dibujo: dibujos/bueyerita.png (se pinta en arte/alimanas/bueyerita.txt)
-# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
+# Sale en: vegas_rio (niveles 2 a 4)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: bueyerita
@@ -25,7 +25,7 @@ defensa: 40
 velocidad: 58
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | aleteo:7 | hozada:15
+ataques: picotazo:1 | aleteo:5 | espulgo:9 | carrera:13 | picado:18 | ventolera:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

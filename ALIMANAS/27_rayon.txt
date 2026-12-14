@@ -25,7 +25,7 @@ defensa: 42
 velocidad: 52
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1 | hozada:4 | polvareda:12
+ataques: embestida:1 | carrera:3 | hozada:6 | polvareda:10 | revolcadero:13 | piara:17 | topetazo:22 | navajazo:29
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

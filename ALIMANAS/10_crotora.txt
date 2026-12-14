@@ -1,6 +1,6 @@
 # Crotora · Cigüeña blanca
 # Dibujo: dibujos/crotora.png (se pinta en arte/alimanas/crotora.txt)
-# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4); dehesa (niveles 8 a 10)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: crotora
@@ -25,7 +25,7 @@ defensa: 46
 velocidad: 52
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | aleteo:6 | picado:18
+ataques: picotazo:1 | aleteo:5 | crotoreo:9 | termica:13 | picado:17 | ventolera:26
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

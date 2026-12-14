@@ -381,7 +381,7 @@ func _correr() -> void:
 	var cria := Alimana.crear("rayon", 13)
 	var ev: Array = Alimana.ganar_exp(cria, Alimana.exp_para_subir(13))
 	ok(cria["especie"] == "hozon" and cria["nivel"] == 14 and ev.any(func(e): return e["tipo"] == "etapa"), "un Rayón que llega al nivel 14 se convierte en Hozón")
-	ok(Alimana.crear("rayon", 12)["ataques"] == ["embestida", "hozada", "polvareda"] and Datos.alimanas["rayon"]["tipo"] == "tierra" and str(Datos.alimanas["rayon"]["fuente"]) == "Sin contrastar", "ficha de Rayón: tierra, sus tres ataques y fuente «Sin contrastar»")
+	ok(Alimana.crear("rayon", 12)["ataques"] == ["embestida", "carrera", "hozada", "polvareda"] and Datos.alimanas["rayon"]["tipo"] == "tierra" and str(Datos.alimanas["rayon"]["fuente"]) == "Sin contrastar", "ficha de Rayón: tierra, sus cuatro ataques del nivel 12 (tabla de progresión) y fuente «Sin contrastar»")
 
 	# ---- misión 18: Barrigón, otra vez (primero se pierde a propósito)
 	M.cargar_mapa("parque", 5, 7, "izquierda")

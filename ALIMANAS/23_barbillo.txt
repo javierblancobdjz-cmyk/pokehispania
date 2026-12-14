@@ -25,7 +25,7 @@ defensa: 52
 velocidad: 48
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: chapuzon:1  |  embestida:5  |  coletazo:12  |  remolino:22
+ataques: chapuzon:1 | embestida:5 | coletazo:10 | remolino:20 | riada:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

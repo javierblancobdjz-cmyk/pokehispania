@@ -1,6 +1,6 @@
 # Gazapín · Conejo
 # Dibujo: dibujos/gazapin.png (se pinta en arte/alimanas/gazapin.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: badajoz_rio (niveles 2 a 4); dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: gazapin
@@ -25,7 +25,7 @@ defensa: 38
 velocidad: 70
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1  |  hozada:4  |  polvareda:12  |  mordisco:18
+ataques: embestida:1 | carrera:3 | escarbar:7 | madriguera:11 | mordisco:15 | polvareda:19
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

@@ -124,6 +124,13 @@ func jugar_combate(red_primero: bool = false) -> void:
 			if primera == "Luchar" and red:
 				red = false
 				t.sel = 1
+			elif str(t.extra.get("estilo", "")) == "ataques":
+				# Con la tabla nueva el primer ataque puede ser de solo efecto: se usa el de más fuerza.
+				var ids: Array = t.extra.get("ids", [])
+				t.sel = 0
+				for k in ids.size():
+					if int(Datos.ataques[ids[k]]["potencia"]) > int(Datos.ataques[ids[t.sel]]["potencia"]):
+						t.sel = k
 			else:
 				t.sel = 0
 			await pulsar("aceptar")
@@ -226,6 +233,30 @@ func _con_marca() -> void:
 				if not g["fallo"] and (g["danio"] < r[0] or g["danio"] > r[1]):
 					mal += 1
 	comprobar(mal == 0, "el «de X a Y» que se enseña casa con el daño que calcula el combate (%d fuera)" % mal)
+	# Lo mismo con subidas y bajadas de ataque y defensa, con todos los ataques de la tabla (también los de solo efecto).
+	var mal2 := 0
+	var vistos2 := 0
+	for ea_n in [-2, -1, 0, 1, 2]:
+		for ed_n in [-2, 0, 2]:
+			var ea := {"ataque": ea_n, "defensa": 0, "precision": 0, "aturdida": false}
+			var ed := {"ataque": 0, "defensa": ed_n, "precision": 0, "aturdida": false}
+			for id in Datos.ataques:
+				var b2 := Alimana.crear("hozon", 30)
+				var r2: Array = Lab.rango(a, b2, id, ea, ed)
+				var alto := 0
+				var bajo := 99999
+				for i in 60:
+					var g2 := Alimana.golpe(a, b2, id, Partida.rng, ea, ed)
+					if g2["fallo"]:
+						continue
+					vistos2 += 1
+					alto = max(alto, int(g2["danio"]))
+					bajo = min(bajo, int(g2["danio"]))
+					if g2["danio"] < r2[0] or g2["danio"] > r2[1]:
+						mal2 += 1
+				if Alimana.solo_efecto(id) and (r2 != [0, 0] or alto != 0):
+					mal2 += 1
+	comprobar(mal2 == 0 and vistos2 > 1000, "también casa con ataque y defensa subidos o bajados, y un ataque de solo efecto da 0 (%d golpes, %d fuera)" % [vistos2, mal2])
 	comprobar(Lab.veces(2.0) == "x2" and Lab.veces(0.5) == "x0,5" and Lab.veces(1.0) == "x1", "el multiplicador de tipo se escribe x2, x0,5, x1")
 
 	P.abrir_menu()
@@ -298,7 +329,7 @@ func _con_marca() -> void:
 	await elige("Golpe a golpe")
 	vistos.clear()
 	await pasar_textos()
-	comprobar(not vistos.is_empty() and str(vistos[0]).begins_with("Tú: ") and Lab.lineas_registro().size() >= 4, "«Golpe a golpe» repasa el combate (%d líneas): «%s»" % [Lab.lineas_registro().size(), str(vistos[0]).replace("\n", " / ") if not vistos.is_empty() else ""])
+	comprobar(not vistos.is_empty() and (str(vistos[0]).begins_with("Tú: ") or str(vistos[0]).begins_with("Rival: ")) and Lab.lineas_registro().size() >= 4, "«Golpe a golpe» repasa el combate (%d líneas): «%s»" % [Lab.lineas_registro().size(), str(vistos[0]).replace("\n", " / ") if not vistos.is_empty() else ""])
 	comprobar(foto_partida() == antes, "tras el combate de laboratorio Partida.datos es idéntico (JSON igual)")
 	comprobar(fichero() == disco, "y el guardado en disco no se ha tocado")
 	comprobar(pregunta().begins_with("Laboratorio de combates") and not Lab.en_combate, "se vuelve al menú del laboratorio")

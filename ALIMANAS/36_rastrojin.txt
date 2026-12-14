@@ -1,0 +1,37 @@
+# Rastrojín · Avutarda (pollo)
+# Dibujo: dibujos/rastrojin.png (se pinta en arte/alimanas/rastrojin.txt)
+# Sale en: llanos (niveles 7 a 9)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: rastrojin
+nombre: Rastrojín
+nombre_comun: Avutarda (pollo)
+nombre_latin: Otis tarda
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: barbona
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 18
+
+vida: 54
+ataque: 44
+defensa: 44
+velocidad: 36
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | carrera:4 | aleteo:8 | polvareda:12 | rueda:16 | picado:20 | ventolera:28
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Llanuras cerealistas y pastizales abiertos, sin árboles
+comportamiento: Se esconde entre el cereal y los rastrojos pegado a su madre; los machos no ayudan a criar
+dato: Al macho le salen las barbas blancas después de varios años
+fuente: Sin contrastar

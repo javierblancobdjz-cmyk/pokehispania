@@ -1,24 +1,65 @@
-id,nombre,tipo,potencia,precision
-zarpazo,Zarpazo,neutro,40,100
-embestida,Embestida,neutro,38,95
-mordisco,Mordisco,neutro,50,95
-cornada,Cornada,neutro,62,90
-picotazo,Picotazo,aire,40,100
-aleteo,Aleteo,aire,48,95
-picado,Picado,aire,72,90
-chispa,Chispa,fuego,40,100
-mirada_ambar,Mirada ámbar,fuego,58,95
-salto_candela,Salto candela,fuego,80,85
-chapuzon,Chapuzón,agua,40,100
-coletazo,Coletazo,agua,58,95
-remolino,Remolino,agua,80,85
-hojarasca,Hojarasca,planta,40,100
-latigo_jara,Látigo de jara,planta,58,95
-sol_dehesa,Sol de dehesa,planta,80,85
-hozada,Hozada,tierra,45,100
-polvareda,Polvareda,tierra,60,90
-berrea,Berrea,tierra,70,85
-acecho,Acecho,noche,50,100
-garra_sigilosa,Garra sigilosa,noche,72,90
-pedorreta,Pedorreta,aire,45,100
-cernido,Cernido,aire,65,95
+id,nombre,tipo,potencia,precision,efecto
+zarpazo,Zarpazo,neutro,40,100,
+embestida,Embestida,neutro,38,95,
+carrera,Carrera,neutro,40,100,primero
+mordisco,Mordisco,neutro,50,95,
+bufido,Bufido,neutro,0,100,baja_ataque
+marca_territorio,Marca de territorio,neutro,0,100,baja_defensa
+cornada,Cornada,neutro,62,90,
+topetazo,Topetazo,neutro,70,90,
+chispa,Chispa,fuego,40,100,
+mirada_ambar,Mirada ámbar,fuego,58,95,baja_ataque
+pincel_fuego,Pinceles de fuego,fuego,65,95,
+salto_candela,Salto candela,fuego,80,85,
+emboscada,Emboscada candente,fuego,90,90,aturde
+chapuzon,Chapuzón,agua,40,100,
+lenguetazo,Lengüetazo,agua,45,100,
+croar,Croar,agua,0,100,baja_precision
+caparazon,Caparazón,agua,0,100,sube_defensa
+tobogan,Tobogán de barro,agua,55,100,primero
+coletazo,Coletazo,agua,58,95,
+cangrejo,Caza de cangrejos,agua,70,95,cura_mitad
+zambullida,Zambullida,agua,75,90,
+remolino,Remolino,agua,80,85,
+riada,Riada,agua,90,85,
+hojarasca,Hojarasca,planta,40,100,
+jara_pringosa,Jara pringosa,planta,50,95,baja_precision
+bellotazo,Bellotazo,planta,55,100,
+latigo_jara,Látigo de jara,planta,58,95,
+ramoneo,Ramoneo,planta,60,100,cura_mitad
+cola_suelta,Cola suelta,planta,0,100,sube_defensa
+sol_dehesa,Sol de dehesa,planta,80,85,
+cuerna_nueva,Cuerna nueva,planta,80,90,sube_ataque
+fauces_jara,Fauces de jara,planta,90,90,
+hozada,Hozada,tierra,45,100,
+escarbar,Escarbar,tierra,55,95,
+madriguera,Madriguera,tierra,50,100,primero
+polvareda,Polvareda,tierra,60,90,baja_precision
+revolcadero,Revolcadero,tierra,0,100,sube_defensa
+berrea,Berrea,tierra,70,85,baja_ataque
+piara,Piara,tierra,75,90,
+mata_viboras,Matavíboras,tierra,80,90,aturde
+navajazo,Navajazo,tierra,95,85,
+picotazo,Picotazo,aire,40,100,
+pedorreta,Pedorreta,aire,45,100,baja_precision
+aleteo,Aleteo,aire,48,95,
+espulgo,Espulgo,aire,50,100,cura_mitad
+crotoreo,Crotoreo,aire,0,100,baja_defensa
+termica,Térmica,aire,0,100,sube_ataque
+rueda,Rueda,aire,0,100,sube_defensa
+siseo,Siseo de ala,aire,55,100,primero
+cernido,Cernido,aire,65,95,
+arpon,Arpón,aire,70,95,
+picado,Picado,aire,72,90,
+arranque,Arranque,aire,75,95,
+ventolera,Ventolera,aire,85,85,
+acecho,Acecho,noche,50,100,
+ululato,Ululato,noche,0,100,baja_ataque
+letrina,Letrina,noche,0,100,baja_precision
+bola_puas,Bola de púas,noche,0,100,sube_defensa
+puas,Púas,noche,55,100,
+vuelo_silencioso,Vuelo silencioso,noche,60,100,primero
+trepa,Trepa nocturna,noche,65,95,
+garra_sigilosa,Garra sigilosa,noche,72,90,
+noche_cerrada,Noche cerrada,noche,85,85,
+presa_nocturna,Presa nocturna,noche,90,90,aturde

@@ -1,0 +1,37 @@
+# Ululín · Búho real (pollo)
+# Dibujo: dibujos/ululin.png (se pinta en arte/alimanas/ululin.txt)
+# Sale en: siberia_jaras (niveles 3 a 5, solo de noche)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: ululin
+nombre: Ululín
+nombre_comun: Búho real (pollo)
+nombre_latin: Bubo bubo
+
+# tipo: uno de datos/tipos.json
+tipo: noche
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: granduque
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 18
+
+vida: 46
+ataque: 46
+defensa: 42
+velocidad: 40
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: zarpazo:1 | acecho:4 | ululato:8 | vuelo_silencioso:12 | garra_sigilosa:16 | presa_nocturna:24 | noche_cerrada:30
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Cortados rocosos, riberos y sierras con buenas vistas
+comportamiento: Nace en una repisa de roca, cubierto de plumón; antes de volar ya anda por las rocas cerca del nido
+dato: Los padres le traen conejos, ratas y hasta erizos
+fuente: Sin contrastar

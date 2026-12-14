@@ -17,7 +17,7 @@ etapa: cría
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
 evoluciona_a: nutrio
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 16
+nivel_evolucion: 14
 
 vida: 48
 ataque: 44
@@ -25,7 +25,7 @@ defensa: 46
 velocidad: 50
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1 | chapuzon:5 | coletazo:14 | mordisco:22 | remolino:34
+ataques: embestida:1 | chapuzon:4 | tobogan:8 | mordisco:11 | coletazo:15 | cangrejo:19 | remolino:23 | riada:30
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

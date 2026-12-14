@@ -182,11 +182,11 @@ def texto_leeme():
     for f in filas:
         l.append('%s · %s · %s · %s / %s / %s / %s · %s' % (f['nombre'], f['nombre_comun'], f['tipo'], f['vida'], f['ataque'], f['defensa'], f['velocidad'],
                  ('%s al nivel %s' % (f['evoluciona_a'], f['nivel_evolucion'])) if f['evoluciona_a'] else 'no cambia'))
-    l += ['', 'ATAQUES QUE EXISTEN (id · nombre · tipo · potencia · precisión)']
+    l += ['', 'ATAQUES QUE EXISTEN (id · nombre · tipo · potencia · precisión · efecto). Potencia 0 = no quita vida, solo hace su efecto.']
     import csv
     with open(os.path.join(RAIZ, 'datos', 'ataques.csv'), encoding='utf-8-sig', newline='') as fa:
         for a in csv.DictReader(fa):
-            l.append('%s · %s · %s · %s · %s' % (a.get('id', ''), a.get('nombre', ''), a.get('tipo', ''), a.get('potencia', ''), a.get('precision', '')))
+            l.append('%s · %s · %s · %s · %s%s' % (a.get('id', ''), a.get('nombre', ''), a.get('tipo', ''), a.get('potencia', ''), a.get('precision', ''), (' · ' + a['efecto']) if a.get('efecto') else ''))
     l += ['', 'Los dibujos de la carpeta «dibujos» de las alimañas que ya existían son para mirar: cambiarlos no cambia el juego, que pinta con sus propios dibujos de texto (se le piden a Claude). Solo el PNG de una alimaña NUEVA se pasa al juego, y si luego lo cambias, se vuelve a pasar.']
     return l
 

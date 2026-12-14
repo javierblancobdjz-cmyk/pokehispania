@@ -1,6 +1,6 @@
 # Galapozo · Galápago leproso
 # Dibujo: dibujos/galapozo.png (se pinta en arte/alimanas/galapozo.txt)
-# Sale en: badajoz_rio (niveles 3 a 5); badajoz_pesca (niveles 3 a 6); vegas_rio (niveles 3 a 4)
+# Sale en: badajoz_rio (niveles 3 a 5); badajoz_pesca (niveles 3 a 6); vegas_rio (niveles 3 a 4); vegas_pesca (niveles 3 a 6); dehesa_charca (niveles 8 a 10); tajo_pesca (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: galapozo
@@ -25,7 +25,7 @@ defensa: 78
 velocidad: 28
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1 | chapuzon:4 | mordisco:14 | coletazo:20
+ataques: embestida:1 | chapuzon:4 | caparazon:8 | mordisco:12 | zambullida:18 | riada:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

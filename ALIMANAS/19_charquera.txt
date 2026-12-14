@@ -1,6 +1,6 @@
 # Charquera · Rana común
 # Dibujo: dibujos/charquera.png (se pinta en arte/alimanas/charquera.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: badajoz_rio (niveles 2 a 4); dehesa_charca (niveles 8 a 10)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: charquera
@@ -25,7 +25,7 @@ defensa: 40
 velocidad: 56
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: chapuzon:1  |  embestida:4  |  coletazo:12  |  remolino:22
+ataques: chapuzon:1 | embestida:3 | lenguetazo:7 | croar:10 | coletazo:13 | remolino:22
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

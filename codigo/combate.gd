@@ -32,6 +32,10 @@ var intro_salta := false
 var _base := Vector2.ZERO  ## temblor de toda la pantalla (entrada de los grandes)
 var participantes: Array = []  ## las mías que han salido al campo en este combate
 var nueva := false  ## primera vez que se ve esta especie (con el Cuaderno ya en la mochila)
+## Subidas y bajadas de este combate (Alimana.estado_nuevo) de la que está en el campo en cada lado.
+## No van en la partida: se borran al acabar el combate, y las de un lado al cambiar o caer su alimaña.
+var estados := {"mia": Alimana.estado_nuevo(), "rival": Alimana.estado_nuevo()}
+var ultimo_rival := ""  ## último ataque que usó el rival (para que no repita uno de solo efecto)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -121,8 +125,27 @@ func mia() -> Dictionary:
 	return Partida.datos["equipo"][activo]
 
 func _fin(resultado: String) -> bool:
+	_sale("mia")
+	_sale("rival")
 	terminado.emit(resultado)
 	return true
+
+## La alimaña de ese lado deja el campo (cambio, caída o fin del combate): sus subidas y bajadas se borran.
+func _sale(lado: String) -> void:
+	estados[lado] = Alimana.estado_nuevo()
+	if lado == "rival":
+		ultimo_rival = ""
+
+## Cómo se llama en los textos a la de ese lado.
+func _nombre(lado: String) -> String:
+	if lado == "mia":
+		return Alimana.nombre(mia())
+	return Alimana.nombre(rival) + (" salvaje" if salvaje else "")
+
+## El ataque que usa el rival este turno (la regla está en Alimana.ataque_de_maquina).
+func _elige_rival() -> String:
+	ultimo_rival = Alimana.ataque_de_maquina(rival, estados["rival"], estados["mia"], ultimo_rival, Partida.rng)
+	return ultimo_rival
 
 func _bucle() -> void:
 	var P = principal
@@ -197,6 +220,7 @@ func _bucle() -> void:
 				await P.decir("%s no está para combatir." % Alimana.nombre(Partida.datos["equipo"][i]))
 				continue
 			activo = i
+			_sale("mia")
 			_apunta()
 			queue_redraw()
 			await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
@@ -215,10 +239,16 @@ func _bucle() -> void:
 			if await _ataque_rival():
 				return
 
-## Una ronda completa: las dos atacan, primero la más rápida. Devuelve true si el combate ha terminado.
+## Una ronda completa: las dos atacan, primero la más rápida (o la que usa un ataque que «golpea antes»).
+## Devuelve true si el combate ha terminado.
 func _ronda(id_mio: String) -> bool:
-	var id_rival: String = rival["ataques"][Partida.rng.randi() % rival["ataques"].size()]
-	if Alimana.valor(mia(), "velocidad") >= Alimana.valor(rival, "velocidad"):
+	var id_rival: String = _elige_rival()
+	var yo_antes: bool = Alimana.valor(mia(), "velocidad") >= Alimana.valor(rival, "velocidad")
+	var ad := Alimana.adelanta(id_mio, id_rival)
+	if ad != 0 and (ad > 0) != yo_antes:
+		yo_antes = ad > 0
+		await principal.decir("¡%s se adelanta!" % _nombre("mia" if yo_antes else "rival"))
+	if yo_antes:
 		await _atacar(mia(), rival, id_mio, true)
 		if rival["vida"] <= 0:
 			return await _rival_cae()
@@ -235,7 +265,7 @@ func _ronda(id_mio: String) -> bool:
 	return false
 
 func _ataque_rival() -> bool:
-	var id_rival: String = rival["ataques"][Partida.rng.randi() % rival["ataques"].size()]
+	var id_rival: String = _elige_rival()
 	await _atacar(rival, mia(), id_rival, false)
 	if mia()["vida"] <= 0:
 		return await _mia_cae()
@@ -244,37 +274,51 @@ func _ataque_rival() -> bool:
 func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: bool) -> void:
 	var P = principal
 	var atq: Dictionary = Datos.ataques[id]
-	var quien := Alimana.nombre(atacante)
-	if not soy_yo and salvaje:
-		quien += " salvaje"
+	var lado := "mia" if soy_yo else "rival"
+	var otro := "rival" if soy_yo else "mia"
+	var quien := _nombre(lado)
+	var ea: Dictionary = estados[lado]
+	var ed: Dictionary = estados[otro]
+	if ea["aturdida"]:
+		ea["aturdida"] = false
+		await P.decir("%s está aturdida y pierde el turno." % quien)
+		return
 	# El aviso se queda en pantalla, un respiro, la embestida, y solo entonces se ve qué ha pasado.
 	var aviso = P.mostrar("%s usa %s." % [quien, atq["nombre"]])
 	await P.pausa(0.7)
-	embiste = "mia" if soy_yo else "rival"
+	embiste = lado
 	embiste_t = T_EMBISTE
 	await P.pausa(T_EMBISTE)
-	var g := Alimana.golpe(atacante, defensor, id, Partida.rng)
-	var num := Laboratorio.golpe(atacante, defensor, id, g, soy_yo)  # números del laboratorio del creador; fuera de él, ""
+	var num := Laboratorio.antes_del_golpe(atacante, defensor, id, ea, ed)  # el «de X a Y» se calcula antes de que el efecto cambie nada
+	var g := Alimana.golpe(atacante, defensor, id, Partida.rng, ea, ed)
+	num = Laboratorio.golpe(atacante, defensor, id, g, soy_yo, num)  # números del laboratorio del creador; fuera de él, ""
 	if g["fallo"]:
 		await P.pausa(0.5)
 		P.cerrar(aviso)
 		await P.decir("¡Falla!" + num)
 		return
-	defensor["vida"] = max(0, defensor["vida"] - g["danio"])
-	golpe_a = "rival" if soy_yo else "mia"
-	golpe_t = 0.45
-	Sonido.efecto("golpe")
-	if g["eficacia"] > 1.0 and P.panel != null: P.panel.vibrar(P.panel.VIBRA_GOLPE)  # golpe fuerte: vibración más larga
-	queue_redraw()
-	await _esperar_barras()
+	if g["danio"] > 0:
+		defensor["vida"] = max(0, defensor["vida"] - g["danio"])
+		golpe_a = otro
+		golpe_t = 0.45
+		Sonido.efecto("golpe")
+		if g["eficacia"] > 1.0 and P.panel != null: P.panel.vibrar(P.panel.VIBRA_GOLPE)  # golpe fuerte: vibración más larga
+		queue_redraw()
+		await _esperar_barras()
 	await P.pausa(0.45)
 	P.cerrar(aviso)
-	if g["eficacia"] > 1.0:
-		await P.decir("¡Le hace mucho daño!" + num)
-	elif g["eficacia"] < 1.0:
-		await P.decir("Apenas le hace daño." + num)
+	# Lo que se dice: primero cuánto daño, después el efecto. Una frase por pantalla.
+	var paginas: Array = []
+	if g["danio"] > 0 and g["eficacia"] > 1.0:
+		paginas.append("¡Le hace mucho daño!" + num)
+	elif g["danio"] > 0 and g["eficacia"] < 1.0:
+		paginas.append("Apenas le hace daño." + num)
 	elif num != "":
-		await P.decir(num.strip_edges())
+		paginas.append(num.strip_edges())
+	paginas.append_array(Alimana.aplicar_efecto(id, g, atacante, ea, ed, Partida.rng, quien, _nombre(otro), defensor["vida"] > 0))
+	queue_redraw()
+	if not paginas.is_empty():
+		await P.decir(paginas)
 
 func _rival_cae() -> bool:
 	await principal.pausa(0.4)
@@ -290,6 +334,7 @@ func _rival_cae() -> bool:
 		if not frases_entre.is_empty():
 			await P.decir(str(frases_entre.pop_front()))
 		rival = reserva.pop_front()
+		_sale("rival")
 		vista["rival"] = -1.0
 		Partida.marcar_vista(rival["especie"])
 		queue_redraw()
@@ -317,7 +362,7 @@ func _dar_exp(cantidad: int) -> void:
 	var quienes: String = nombres[0] if nombres.size() == 1 else ", ".join(nombres.slice(0, nombres.size() - 1)) + " y " + nombres[-1]
 	await P.decir("%s %s %d puntos de experiencia." % [quienes, "gana" if nombres.size() == 1 else "ganan", cantidad])
 	for ind in ganan:
-		for e in Alimana.ganar_exp(ind, cantidad):
+		for e in Alimana.ganar_exp(ind, cantidad, true):
 			queue_redraw()
 			match e["tipo"]:
 				"nivel":
@@ -325,9 +370,38 @@ func _dar_exp(cantidad: int) -> void:
 					await P.decir("¡%s sube al nivel %d!" % [e["nombre"], e["nivel"]])
 				"ataque":
 					await P.decir("¡%s aprende %s!" % [e["nombre"], Datos.ataques[e["ataque"]]["nombre"]])
+				"ataque_lleno":
+					await _quinto_ataque(ind, str(e["ataque"]), str(e["nombre"]))
 				"etapa":
 					Partida.marcar_capturada(e["especie"])
 					await P.decir(["¡%s ha crecido!" % e["de"], "Ahora es %s." % e["a"]])
+
+## Ya sabe cuatro ataques y le toca aprender otro: el jugador elige cuál olvida, o que no aprenda el nuevo.
+## Usa la caja de texto y la lista de siempre (en el móvil, los botones del panel).
+## quien: cómo se llamaba al subir de nivel (si después ha crecido, eso se cuenta más tarde).
+func _quinto_ataque(ind: Dictionary, nuevo: String, quien: String) -> void:
+	var P = principal
+	var a: Dictionary = Datos.ataques[nuevo]
+	var que := "%s · fuerza %d" % [Datos.nombre_tipo(a["tipo"]), int(a["potencia"])]
+	if Alimana.texto_efecto(nuevo) != "":
+		que += " · " + Alimana.texto_efecto(nuevo)
+	await P.decir(["¡%s quiere aprender %s!\n%s." % [quien, a["nombre"], que], "Pero ya sabe cuatro ataques.\nElige cuál olvida, o que no aprenda %s." % a["nombre"]])
+	while true:
+		var sabe: Array = ind["ataques"].duplicate()
+		var ops: Array = []
+		for id in sabe:
+			ops.append("%s · %s %d" % [Datos.ataques[id]["nombre"], Datos.nombre_tipo(Datos.ataques[id]["tipo"]), int(Datos.ataques[id]["potencia"])])
+		ops.append("No aprender %s" % a["nombre"])
+		var k: int = await P.elegir("¿Qué ataque olvida %s?" % quien, ops, false, sabe.size(), {"aprender": nuevo, "olvidar": sabe})
+		if k < 0 or k >= sabe.size():
+			var seguro: int = await P.elegir("¿Seguro que %s no aprende %s?" % [quien, a["nombre"]], ["Sí, no lo aprende", "No, vuelvo a elegir"], false, 0, {"confirma": nuevo})
+			if seguro != 0:
+				continue
+			await P.decir("%s no aprende %s." % [quien, a["nombre"]])
+			return
+		Alimana.aprender(ind, nuevo, sabe[k])
+		await P.decir("%s olvida %s y aprende %s." % [quien, Datos.ataques[sabe[k]]["nombre"], a["nombre"]])
+		return
 
 func _mia_cae() -> bool:
 	await principal.pausa(0.4)
@@ -337,6 +411,7 @@ func _mia_cae() -> bool:
 	if sig < 0:
 		return _fin("derrota")
 	activo = sig
+	_sale("mia")
 	_apunta()
 	queue_redraw()
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))

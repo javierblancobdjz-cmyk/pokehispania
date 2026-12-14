@@ -25,7 +25,7 @@ defensa: 84
 velocidad: 70
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: zarpazo:1 | hojarasca:5 | latigo_jara:14 | mordisco:22 | sol_dehesa:34
+ataques: zarpazo:1 | hojarasca:4 | bufido:8 | jara_pringosa:11 | latigo_jara:15 | cola_suelta:18 | sol_dehesa:23 | fauces_jara:30
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

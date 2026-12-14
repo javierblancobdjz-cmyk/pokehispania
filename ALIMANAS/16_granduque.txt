@@ -1,6 +1,6 @@
 # Granduque · Búho real
 # Dibujo: dibujos/granduque.png (se pinta en arte/alimanas/granduque.txt)
-# Sale en: siberia_jaras (niveles 3 a 5, solo de noche); jaral (niveles 6 a 8, solo de noche)
+# Sale en: siberia_jaras (niveles 3 a 5, solo de noche); jaral (niveles 6 a 8, solo de noche); sierra_san_pedro (niveles 10 a 12, solo de noche); cueva_san_pedro (niveles 10 a 12)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: granduque
@@ -25,7 +25,7 @@ defensa: 58
 velocidad: 56
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: zarpazo:1 | acecho:4 | aleteo:10 | garra_sigilosa:18
+ataques: zarpazo:1 | acecho:4 | ululato:8 | vuelo_silencioso:12 | garra_sigilosa:16 | presa_nocturna:24 | noche_cerrada:30
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

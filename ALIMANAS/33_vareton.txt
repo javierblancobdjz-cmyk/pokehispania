@@ -1,0 +1,37 @@
+# Varetón · Ciervo ibérico (joven)
+# Dibujo: dibujos/vareton.png (se pinta en arte/alimanas/vareton.txt)
+# Sale en: sierra_san_pedro (niveles 10 a 11)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: vareton
+nombre: Varetón
+nombre_comun: Ciervo ibérico (joven)
+nombre_latin: Cervus elaphus hispanicus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: berreon
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 22
+
+vida: 56
+ataque: 54
+defensa: 46
+velocidad: 58
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hojarasca:3 | carrera:6 | bellotazo:9 | ramoneo:12 | topetazo:16 | cornada:19 | berrea:23 | cuerna_nueva:28
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Dehesas y sierras con monte y pastos
+comportamiento: El macho joven va con otros machos jóvenes y aún no se atreve en la berrea
+dato: Su primera cuerna es una vara sin puntas; de ahí «varetón»
+fuente: Sin contrastar

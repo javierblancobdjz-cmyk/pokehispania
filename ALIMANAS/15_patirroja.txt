@@ -1,6 +1,6 @@
 # Patirroja · Perdiz roja
 # Dibujo: dibujos/patirroja.png (se pinta en arte/alimanas/patirroja.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6); llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9); dehesa (niveles 8 a 10)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: patirroja
@@ -25,7 +25,7 @@ defensa: 42
 velocidad: 64
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | hozada:5 | aleteo:11 | polvareda:18
+ataques: picotazo:1 | carrera:3 | escarbar:6 | aleteo:10 | polvareda:14 | arranque:20
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

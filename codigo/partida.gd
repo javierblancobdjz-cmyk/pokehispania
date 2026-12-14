@@ -189,6 +189,8 @@ func sanear(ind: Variant) -> Dictionary:
 	if limpia["ataques"].is_empty():
 		limpia["ataques"] = Alimana.ataques_a_nivel(limpia["especie"], limpia["nivel"])
 	limpia["vida"] = clampi(num.call("vida", Alimana.vida_max(limpia)), 0, Alimana.vida_max(limpia))
+	# Las guardadas antes de la tabla de ataques nueva no traen «sabe_hasta»: 0 = al subir de nivel repasa toda su lista.
+	limpia["sabe_hasta"] = clampi(num.call("sabe_hasta", 0), 0, limpia["nivel"])
 	return limpia
 
 ## Aparta un guardado que no se puede leer, para que no lo pise el siguiente «Guardar». Devuelve el nombre de la copia.

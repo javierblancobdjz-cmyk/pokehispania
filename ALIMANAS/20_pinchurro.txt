@@ -1,6 +1,6 @@
 # Pinchurro · Erizo europeo
 # Dibujo: dibujos/pinchurro.png (se pinta en arte/alimanas/pinchurro.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: badajoz_rio (niveles 3 a 5); dehesa (niveles 9 a 11, solo de noche); cueva_san_pedro (niveles 10 a 12)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: pinchurro
@@ -25,7 +25,7 @@ defensa: 72
 velocidad: 36
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1  |  acecho:4  |  mordisco:12  |  garra_sigilosa:20
+ataques: embestida:1 | bufido:4 | puas:8 | bola_puas:12 | mordisco:16 | noche_cerrada:26
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

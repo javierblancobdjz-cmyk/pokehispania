@@ -26,21 +26,43 @@ static func activo() -> bool:
 
 # ---------------------------------------------------------------- lo que llama combate.gd
 
+## Antes del golpe: el trozo de los números que depende de cómo están las dos en ese momento (el «de X a Y», las
+## subidas y bajadas y la puntería de verdad). Se pide antes de que el efecto del ataque cambie nada. «» si no toca.
+static func antes_del_golpe(atacante: Dictionary, defensor: Dictionary, id: String, ea: Dictionary = {}, ed: Dictionary = {}) -> String:
+	if not activo() or not en_combate or not numeros:
+		return ""
+	var prec := int(round(Alimana.precision_de(id, ea)))
+	var cambios := ""
+	if int(ea.get("ataque", 0)) != 0:
+		cambios += " · ataque %s" % veces(Alimana.mult_etapa(int(ea["ataque"])))
+	if int(ed.get("defensa", 0)) != 0:
+		cambios += " · defensa %s" % veces(Alimana.mult_etapa(int(ed["defensa"])))
+	if Alimana.solo_efecto(id):
+		return "Solo efecto · precisión %d %%" % prec
+	var r := rango(atacante, defensor, id, ea, ed)
+	return "(de %d a %d)|Precisión %d %%%s" % [r[0], r[1], prec, cambios]
+
 ## Apunta un golpe del combate de laboratorio y devuelve el texto de los números («» si no toca enseñarlos).
 ## No calcula nada del combate: enseña lo que Alimana.golpe ya ha calculado (g) y lo que dicen las tablas.
-static func golpe(atacante: Dictionary, defensor: Dictionary, id: String, g: Dictionary, soy_yo: bool) -> String:
+## previo: lo que devolvió antes_del_golpe.
+static func golpe(atacante: Dictionary, defensor: Dictionary, id: String, g: Dictionary, soy_yo: bool, previo: String = "") -> String:
 	if not activo() or not en_combate:
 		return ""
 	var atq: Dictionary = Datos.ataques[id]
 	var afin: bool = atq["tipo"] == Alimana.ficha(atacante)["tipo"]
 	var prec := int(float(atq["precision"]))
-	registro.append({"yo": soy_yo, "ataque": str(atq["nombre"]), "fallo": bool(g["fallo"]), "danio": int(g["danio"]), "eficacia": float(g["eficacia"]), "afin": afin, "precision": prec})
+	registro.append({"yo": soy_yo, "ataque": str(atq["nombre"]), "fallo": bool(g["fallo"]), "danio": int(g["danio"]), "eficacia": float(g["eficacia"]), "afin": afin, "precision": prec, "solo": Alimana.solo_efecto(id)})
 	if not numeros:
 		return ""
+	var trozos := previo.split("|")
 	if g["fallo"]:
 		return "\nPrecisión de %s: %d %%" % [atq["nombre"], prec]
-	var r := rango(atacante, defensor, id)
-	return "\nDaño %d (de %d a %d) · tipo %s%s\nPrecisión %d %%" % [g["danio"], r[0], r[1], veces(g["eficacia"]), " · afín x1,3" if afin else "", prec]
+	if Alimana.solo_efecto(id):
+		return "\n" + (previo if previo != "" else "Solo efecto · precisión %d %%" % prec)
+	if trozos.size() < 2:
+		var r := rango(atacante, defensor, id)
+		trozos = PackedStringArray(["(de %d a %d)" % [r[0], r[1]], "Precisión %d %%" % prec])
+	return "\nDaño %d %s · tipo %s%s\n%s" % [g["danio"], trozos[0], veces(g["eficacia"]), " · afín x1,3" if afin else "", trozos[1]]
 
 ## Apunta la experiencia que da un rival al caer.
 static func cae(ind: Dictionary) -> void:
@@ -51,12 +73,15 @@ static func cae(ind: Dictionary) -> void:
 	registro.append({"cae": Alimana.nombre(ind), "nivel": int(ind["nivel"]), "exp": n})
 
 ## Daño más bajo y más alto que puede hacer ese ataque si acierta (la misma cuenta que Alimana.golpe, con la suerte
-## en sus dos extremos). Solo para enseñarlo: el combate no lo usa. pruebas/laboratorio.gd comprueba que casan.
-static func rango(atacante: Dictionary, defensor: Dictionary, id: String) -> Array:
+## en sus dos extremos; ea y ed, las subidas y bajadas de cada una). Solo para enseñarlo: el combate no lo usa.
+## Un ataque de solo efecto da [0, 0]. pruebas/laboratorio.gd comprueba que casan.
+static func rango(atacante: Dictionary, defensor: Dictionary, id: String, ea: Dictionary = {}, ed: Dictionary = {}) -> Array:
+	if Alimana.solo_efecto(id):
+		return [0, 0]
 	var atq: Dictionary = Datos.ataques[id]
 	var efic := Datos.eficacia(atq["tipo"], Alimana.ficha(defensor)["tipo"])
 	var afin := 1.3 if atq["tipo"] == Alimana.ficha(atacante)["tipo"] else 1.0
-	var bruto: float = float(atq["potencia"]) * Alimana.valor(atacante, "ataque") / float(Alimana.valor(defensor, "defensa"))
+	var bruto: float = float(atq["potencia"]) * (Alimana.valor(atacante, "ataque") * Alimana.mult_etapa(int(ea.get("ataque", 0)))) / (float(Alimana.valor(defensor, "defensa")) * Alimana.mult_etapa(int(ed.get("defensa", 0))))
 	var d: float = bruto * (atacante["nivel"] + 10) / 60.0 * efic * afin
 	return [max(1, int(round(d * 0.85))), max(1, int(round(d * 1.0)))]
 
@@ -231,6 +256,8 @@ static func lineas_registro() -> Array:
 			r.append("Cae %s (Nv %d): %d de experiencia" % [e["cae"], e["nivel"], e["exp"]])
 		elif e["fallo"]:
 			r.append("%s: %s falla · %d %%" % ["Tú" if e["yo"] else "Rival", e["ataque"], e["precision"]])
+		elif e.get("solo", false):
+			r.append("%s: %s · solo efecto · %d %%" % ["Tú" if e["yo"] else "Rival", e["ataque"], e["precision"]])
 		else:
 			r.append("%s: %s %d · %s%s · %d %%" % ["Tú" if e["yo"] else "Rival", e["ataque"], e["danio"], veces(e["eficacia"]), " · afín" if e["afin"] else "", e["precision"]])
 	return r

@@ -1,6 +1,6 @@
 # Barbona · Avutarda
 # Dibujo: dibujos/barbona.png (se pinta en arte/alimanas/barbona.txt)
-# Sale en: siberia_jaras (niveles 4 a 6)
+# Sale en: siberia_jaras (niveles 4 a 6); llanos (niveles 9 a 11); llanos_charca (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: barbona
@@ -25,7 +25,7 @@ defensa: 62
 velocidad: 48
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | aleteo:5 | polvareda:12 | picado:20
+ataques: picotazo:1 | carrera:4 | aleteo:8 | polvareda:12 | rueda:16 | picado:20 | ventolera:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

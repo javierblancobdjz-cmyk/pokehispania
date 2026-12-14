@@ -13,6 +13,9 @@ AVISOS = []   # cosas que no impiden aplicar, pero conviene saber
 RAREZAS = ['comun', 'rara', 'muy_rara']
 ETAPAS = ['cría', 'joven', 'adulto']
 NUMEROS = ['nivel_evolucion', 'vida', 'ataque', 'defensa', 'velocidad']
+# Efectos de los ataques (columna «efecto» de datos/ataques.csv); los entiende codigo/alimana.gd
+EFECTOS_SOLOS = ['baja_ataque', 'baja_defensa', 'baja_precision', 'sube_ataque', 'sube_defensa']
+EFECTOS = EFECTOS_SOLOS + ['primero', 'cura_mitad', 'aturde']
 AYUDA = {
     'tipo': 'uno de datos/tipos.json',
     'rareza': 'comun, muy_rara, rara',
@@ -88,7 +91,15 @@ def comprobar():
     campos, filas, errores = leer_fichas()
     tipos = json.load(open(os.path.join(RAIZ, 'datos', 'tipos.json'), encoding='utf-8'))['nombres']
     with open(os.path.join(RAIZ, 'datos', 'ataques.csv'), encoding='utf-8-sig', newline='') as f:
-        ataques = {a['id'] for a in csv.DictReader(f)}
+        tabla_ataques = list(csv.DictReader(f))
+    ataques = {a['id'] for a in tabla_ataques}
+    # La tabla de ataques también se mira: efecto conocido, y los de fuerza 0 con un efecto que suba o baje algo.
+    for a in tabla_ataques:
+        efecto = (a.get('efecto') or '').strip()
+        if efecto and efecto not in EFECTOS:
+            errores.append('datos/ataques.csv: el ataque «%s» tiene el efecto «%s», que no existe (hay: %s)' % (a['id'], efecto, ', '.join(EFECTOS)))
+        if (a.get('potencia') or '').strip() == '0' and efecto not in EFECTOS_SOLOS:
+            errores.append('datos/ataques.csv: el ataque «%s» tiene fuerza 0 y no hace nada: ponle uno de estos efectos: %s' % (a['id'], ', '.join(EFECTOS_SOLOS)))
     ids = [f.get('id', '') for _, f in filas]
     for nombre, f in filas:
         if not f.get('id'):

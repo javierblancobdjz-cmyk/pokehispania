@@ -1,6 +1,6 @@
 # Zancanegra · Cigüeña negra
-# Dibujo: provisional, pintado a mano en arte/alimanas/zancanegra.txt
-# Sale en: ninguna zona: la lleva el tío Lucio, el barquero de Alcántara
+# Dibujo: dibujos/zancanegra.png (se pinta en arte/alimanas/zancanegra.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: zancanegra
@@ -25,7 +25,7 @@ defensa: 50
 velocidad: 56
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: picotazo:1 | aleteo:5 | chapuzon:9 | picado:18
+ataques: picotazo:1 | aleteo:5 | chapuzon:9 | arpon:16 | picado:20 | ventolera:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

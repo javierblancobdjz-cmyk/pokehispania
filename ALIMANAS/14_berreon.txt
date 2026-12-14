@@ -1,6 +1,6 @@
 # Berreón · Ciervo ibérico
 # Dibujo: dibujos/berreon.png (se pinta en arte/alimanas/berreon.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7); sierra_san_pedro (niveles 9 a 10)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: berreon
@@ -19,13 +19,13 @@ evoluciona_a:
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
 nivel_evolucion: 0
 
-vida: 62
-ataque: 58
-defensa: 50
-velocidad: 60
+vida: 74
+ataque: 72
+defensa: 60
+velocidad: 64
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1 | hojarasca:4 | cornada:12 | berrea:20
+ataques: embestida:1 | hojarasca:3 | carrera:6 | bellotazo:9 | ramoneo:12 | topetazo:16 | cornada:19 | berrea:23 | cuerna_nueva:28
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

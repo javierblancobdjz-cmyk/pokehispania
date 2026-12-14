@@ -25,7 +25,7 @@ defensa: 66
 velocidad: 90
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: zarpazo:1 | chispa:5 | mirada_ambar:14 | mordisco:22 | salto_candela:34
+ataques: zarpazo:1 | chispa:4 | acecho:8 | mirada_ambar:11 | marca_territorio:15 | pincel_fuego:18 | salto_candela:23 | emboscada:30
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

@@ -1,0 +1,37 @@
+# Navajero · Jabalí (macho viejo)
+# Dibujo: dibujos/navajero.png (se pinta en arte/alimanas/navajero.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: navajero
+nombre: Navajero
+nombre_comun: Jabalí (macho viejo)
+nombre_latin: Sus scrofa
+
+# tipo: uno de datos/tipos.json
+tipo: tierra
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 84
+ataque: 84
+defensa: 68
+velocidad: 46
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | carrera:3 | hozada:6 | polvareda:10 | revolcadero:13 | piara:17 | topetazo:22 | navajazo:29
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: no
+
+habitat: Encinares, jarales y monte cerrado
+comportamiento: Los machos viejos dejan la piara y viven solos; se les ven los colmillos fuera de la boca
+dato: En el campo llaman «navajas» a los colmillos de abajo, que se afilan rozando con los de arriba
+fuente: Sin contrastar

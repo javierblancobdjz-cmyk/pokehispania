@@ -1,0 +1,37 @@
+# Crotorín · Cigüeña blanca (pollo)
+# Dibujo: dibujos/crotorin.png (se pinta en arte/alimanas/crotorin.txt)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: crotorin
+nombre: Crotorín
+nombre_comun: Cigüeña blanca (pollo)
+nombre_latin: Ciconia ciconia
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: crotora
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 12
+
+vida: 40
+ataque: 36
+defensa: 34
+velocidad: 38
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:5 | crotoreo:9 | termica:13 | picado:17 | ventolera:26
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Vegas, dehesas, charcas y torres de pueblos y ciudades
+comportamiento: Pasa unos dos meses en el nido; los padres le traen comida y en verano le echan agua por encima
+dato: Los pollos tienen el pico negro; se les pone rojo al hacerse mayores
+fuente: Sin contrastar

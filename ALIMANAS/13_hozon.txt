@@ -1,6 +1,6 @@
 # Hozón · Jabalí
 # Dibujo: dibujos/hozon.png (se pinta en arte/alimanas/hozon.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7)
+# Sale en: badajoz_rio (niveles 3 a 5, solo de noche); siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7); llanos_charca (niveles 8 a 10); parque (niveles 12 a 14, solo de noche); dehesa (niveles 9 a 11, solo de noche); sierra_san_pedro (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: hozon
@@ -15,9 +15,9 @@ rareza: comun
 # etapa: adulto, cría, joven
 etapa: adulto
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
-evoluciona_a: 
+evoluciona_a: navajero
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 0
+nivel_evolucion: 28
 
 vida: 66
 ataque: 60
@@ -25,7 +25,7 @@ defensa: 56
 velocidad: 44
 
 # ataques: ataque:nivel al que lo aprende, separados por |
-ataques: embestida:1 | hozada:4 | polvareda:12 | cornada:20
+ataques: embestida:1 | carrera:3 | hozada:6 | polvareda:10 | revolcadero:13 | piara:17 | topetazo:22 | navajazo:29
 # capturable: si o no
 capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento

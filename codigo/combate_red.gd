@@ -6,6 +6,9 @@ var mi_equipo: Array = []
 var su_equipo: Array = []
 var su_activo := 0
 var esperando := false
+## Solo el anfitrión: subidas y bajadas de la alimaña que cada lado tiene en el campo (Alimana.estado_nuevo).
+## El invitado no las necesita: recibe los textos y las vidas ya resueltos.
+var est := {"a": Alimana.estado_nuevo(), "b": Alimana.estado_nuevo()}
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -141,12 +144,18 @@ func _resolver(ea: Dictionary, eb: Dictionary) -> Dictionary:
 					activo = i
 				else:
 					su_activo = i
+				est[lado] = Alimana.estado_nuevo()
 				ev.append(_foto("%s saca a %s." % [nombres[lado], Alimana.nombre(eq[i])]))
 	var orden := ["a", "b"]
 	var va := Alimana.valor(mi_equipo[activo], "velocidad")
 	var vb := Alimana.valor(su_equipo[su_activo], "velocidad")
 	if vb > va or (vb == va and Partida.rng.randf() < 0.5):
 		orden = ["b", "a"]
+	# Un ataque que «golpea antes» manda sobre la velocidad (si lo usan los dos, decide la velocidad).
+	if str(ea.get("tipo", "")) == "ataque" and str(eb.get("tipo", "")) == "ataque":
+		var ad := Alimana.adelanta(_ataque_valido(mi_equipo[activo], ea), _ataque_valido(su_equipo[su_activo], eb))
+		if ad != 0:
+			orden = ["a", "b"] if ad > 0 else ["b", "a"]
 	var fin := ""
 	for lado in orden:
 		if fin != "":
@@ -159,22 +168,29 @@ func _resolver(ea: Dictionary, eb: Dictionary) -> Dictionary:
 		var defensor: Dictionary = su_equipo[su_activo] if lado == "a" else mi_equipo[activo]
 		if atacante["vida"] <= 0:
 			continue
-		var id := str(e2.get("id", ""))
-		if not atacante["ataques"].has(id):
-			id = atacante["ataques"][0]
-		var g := Alimana.golpe(atacante, defensor, id, Partida.rng)
-		var frase := "%s de %s usa %s." % [Alimana.nombre(atacante), nombres[lado], Datos.ataques[id]["nombre"]]
+		var id := _ataque_valido(atacante, e2)
+		var na := "%s de %s" % [Alimana.nombre(atacante), nombres[lado]]
+		var nd := "%s de %s" % [Alimana.nombre(defensor), nombres[otro]]
+		if est[lado]["aturdida"]:
+			est[lado]["aturdida"] = false
+			ev.append(_foto("%s está aturdida y pierde el turno." % na))
+			continue
+		var g := Alimana.golpe(atacante, defensor, id, Partida.rng, est[lado], est[otro])
+		var frase := "%s usa %s." % [na, Datos.ataques[id]["nombre"]]
 		if g["fallo"]:
 			ev.append(_foto(frase))
 			ev.append(_foto("¡Falla!"))
 			continue
 		defensor["vida"] = max(0, defensor["vida"] - g["danio"])
 		ev.append(_foto(frase))
-		if g["eficacia"] > 1.0:
+		if g["danio"] > 0 and g["eficacia"] > 1.0:
 			ev.append(_foto("¡Le hace mucho daño!"))
-		elif g["eficacia"] < 1.0:
+		elif g["danio"] > 0 and g["eficacia"] < 1.0:
 			ev.append(_foto("Apenas le hace daño."))
+		for t in Alimana.aplicar_efecto(id, g, atacante, est[lado], est[otro], Partida.rng, na, nd, defensor["vida"] > 0):
+			ev.append(_foto(str(t)))
 		if defensor["vida"] <= 0:
+			est[otro] = Alimana.estado_nuevo()
 			ev.append(_foto("%s de %s no puede seguir." % [Alimana.nombre(defensor), nombres[otro]]))
 			var sig := _primera(equipos[otro])
 			if sig < 0:
@@ -186,6 +202,13 @@ func _resolver(ea: Dictionary, eb: Dictionary) -> Dictionary:
 					su_activo = sig
 				ev.append(_foto("%s saca a %s." % [nombres[otro], Alimana.nombre(equipos[otro][sig])]))
 	return {"ev": ev, "fin": fin}
+
+## El ataque que de verdad se usa: el pedido si esa alimaña lo sabe (y este juego lo conoce); si no, el primero suyo.
+func _ataque_valido(atacante: Dictionary, e: Dictionary) -> String:
+	var id := str(e.get("id", ""))
+	if not atacante["ataques"].has(id) or not Datos.ataques.has(id):
+		id = atacante["ataques"][0]
+	return id
 
 ## Pone en pantalla el estado que viene en un suceso (visto desde mi lado).
 func _aplicar(ev: Dictionary) -> void:
