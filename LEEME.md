@@ -198,3 +198,9 @@ Reparto de tipos y nombres de las iniciales, tabla de tipos, niveles de cambio d
 - La cortijera ya no dice que el cortijo está cerrado.
 - **Partidas guardadas:** nada cambia en la partida. Solo si alguien guardó en una casilla donde ahora hay una casa (Alcántara, fila 5), al continuar aparece en la casilla libre más cercana (`Mundo.desatascar()`, llamado al cargar la partida).
 - Prueba: `pruebas/casas_extremeno.gd` (todas las casas de todos los mapas tienen puerta a un interior; entra andando en las 11 nuevas, habla con las 19 personas, coge los 3 regalos y sale por el felpudo).
+
+## Cambios del 14-12: al Volar se ve echar a volar (solo beta)
+
+- Añadido de Javier al encargo del vuelo («que parezca que echamos a volar»). En vez del fundido a negro: 1) el ave llega aleteando junto al jugador, él se sube y despegan en diagonal, con la sombra alejándose por el suelo; 2) cielo con nubes que pasan y el ave cruzando (por debajo se cambia de mapa); 3) bajan desde arriba al punto de llegada, la sombra crece, aterrizan con polvillo, el ave se va y el jugador queda **mirando abajo**. Unos 2,6 segundos; suena el aleteo al despegar y al aterrizar. Mientras dura no se puede andar.
+- Dibujos propios del aleteo (3 por ave, 48 × 32): `arte/vuelo/ciguena_*.txt` (Crotora y Crotorín), `ciguena_negra_*.txt` (Zancanegra) y `buho_*.txt` (Granduque y Ululín). Los dibuja `herramientas/dibujos_vuelo.py`; otra especie que aprenda Vuelo usa la cigüeña hasta que tenga los suyos (`Vuelo.dibujo_de`).
+- Código: `codigo/vuelo.gd` (`volar`, `_animar`, `pintar`) y `Mundo._vuelo` (lo pinta `Mundo._draw` al final). Prueba: `pruebas/vuelo.gd` (fases en orden, jugador subido, cielo, sin poder andar, mira abajo, los 9 dibujos).

@@ -4,6 +4,7 @@ extends Node2D
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
+const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
 
 const T := 48
@@ -44,6 +45,7 @@ var _rastro_bolo := Vector2i(-1, -1)  ## casilla del último bolo de granito por
 var _estela: Array = []    ## últimas casillas pisadas: por ahí van las ovejas que siguen al jugador
 var _fundido := 0.0        ## fundido a negro (0 = nada, 1 = negro del todo)
 var _fundido_texto := ""
+var _vuelo := {}            ## animación de Volar en marcha (codigo/vuelo.gd); vacío = no hay
 # --- andar y saltar (pasos del jugador y de lo que camina; saltito de bancales y muritos)
 const SALTO_DUR := 0.36    ## segundos que dura el saltito de un bancal o de un murito
 const POLVO_DUR := 0.32    ## segundos que dura el polvillo al caer
@@ -1176,6 +1178,8 @@ func _pintar_polvo(cam: Vector2) -> void:
 		draw_rect(Rect2(base + Vector2(cx + lado * 3.0 * px - 0.5 * px, arriba - k * px * 0.5), Vector2(px, px)), claro)
 
 func _pintar_jugador(pj: Vector2) -> void:
+	if bool(_vuelo.get("sin_jugador", false)):
+		return  # va subido en el ave: lo pinta Vuelo.pintar
 	var px := T / 16.0
 	if _saltando:
 		_pintar_sombra(pj, altura_salto())
@@ -1570,6 +1574,8 @@ func _draw() -> void:
 		UI.caja(self, Rect2(16, 16, w, 72), UI.TARJETA, 18.0, 5.0, 4.5)
 		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 28), 4.0)
 		UI.texto_t(self, Vector2(88, 28), rot, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	if not _vuelo.is_empty():
+		Vuelo.pintar(self, cam)
 	if _fundido > 0.0:
 		var vista := pantalla * scale
 		draw_rect(Rect2(Vector2.ZERO, vista), Color(0.02, 0.03, 0.05, _fundido))

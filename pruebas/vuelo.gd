@@ -147,6 +147,10 @@ func indice_de(especie: String) -> int:
 
 ## Intenta volar con la alimaña de esa especie a ese sitio. Devuelve lo que pasó: "volado", "no_deja" (aviso sin mapa),
 ## "no_viaja" (se abre el mapa pero ese sitio no admite viaje) o "sin_opcion".
+var vio_jinete := false   ## durante el último vuelo: se vio al jugador subido en el ave
+var vio_cielo := false    ## ... y el cielo tapándolo todo
+var vio_suelto := false   ## ... y en algún momento se pudo andar (no debe)
+
 func volar(especie: String, sitio: String, foto_menu: String = "", foto_llegada: String = "") -> String:
 	var k := indice_de(especie)
 	var ops := await menu_alimana(k)
@@ -180,13 +184,26 @@ func volar(especie: String, sitio: String, foto_menu: String = "", foto_llegada:
 		reg.entrada("cancelar")
 		await cerrar_todo()
 		return "no_viaja"
-	var foto_fundido := foto_llegada != ""
-	for i in 300:
-		await cuadros(2)
+	var filmar: bool = foto_llegada != "" and Partida.args.has("cap") and DisplayServer.get_name() != "headless"
+	var n_foto := 0
+	for i in 3000:
+		if filmar:
+			# Película del vuelo: una captura cada pocos cuadros mientras dura la animación.
+			await cuadros(4)
+			if not M._vuelo.is_empty():
+				await RenderingServer.frame_post_draw
+				n_foto += 1
+				get_viewport().get_texture().get_image().save_png(str(Partida.args["cap"]).path_join("%s_vuelo_%02d_%s.png" % [foto_llegada, n_foto, str(Vuelo.fases.back()) if not Vuelo.fases.is_empty() else ""]))
+		else:
+			await cuadros(2)
 		_apuntar()
-		if M._fundido > 0.9 and foto_fundido:
-			await foto(foto_llegada + "_fundido")
-			foto_fundido = false
+		if not M._vuelo.is_empty():
+			if bool(M._vuelo.get("jinete", false)):
+				vio_jinete = true
+			if float(M._vuelo.get("cielo", 0.0)) >= 1.0:
+				vio_cielo = true
+			if not M.bloqueado:
+				vio_suelto = true
 		if arriba() is Dialogo and str(arriba().paginas.back()).contains("te deja en"):
 			if foto_llegada != "":
 				await foto(foto_llegada)
@@ -280,6 +297,30 @@ func _correr() -> void:
 	ok(r == "volado" and M.mapa_id == "badajoz" and M.jx == int(lb[1]) and M.jy == int(lb[2]), "desde las Vegas, Volar lleva a Badajoz (visitado), a su entrada %d,%d (%s %d,%d)" % [lb[1], lb[2], M.mapa_id, M.jx, M.jy])
 	ok(Sonido.cuenta.get("aleteo", 0) >= 2 and dicho("Crotora te deja en Badajoz.", marca), "con aleteo (%d) y «Crotora te deja en Badajoz.»" % int(Sonido.cuenta.get("aleteo", 0)))
 	ok(Partida.datos["mapa"] == "badajoz" and M._fundido == 0.0 and not M.bloqueado and P.pila.is_empty(), "la partida queda en Badajoz, el fundido acabado y se puede andar")
+	# La animación (añadido del 14-12): despega, cielo, aterriza y polvillo, por ese orden; acaba mirando abajo.
+	ok(Vuelo.fases == ["despega", "cielo", "aterriza", "polvo"] and M._vuelo.is_empty() and M.dir == "abajo" and Partida.datos["dir"] == "abajo" and not vio_suelto,
+		"se ve echar a volar: fases %s, sin poder andar mientras, y el jugador queda mirando abajo (%s)" % [str(Vuelo.fases), M.dir])
+	ok(Vuelo.dibujo_de(crotora) == "vuelo/ciguena" and Vuelo.dibujo_de({"especie": "zancanegra"}) == "vuelo/ciguena_negra" and Vuelo.dibujo_de({"especie": "granduque"}) == "vuelo/buho" and Vuelo.dibujo_de({"especie": "otra"}) == "vuelo/ciguena",
+		"cada ave que vuela tiene su dibujo de aleteo: cigüeña blanca, cigüeña negra y búho")
+	var dibujos := 0
+	for ave in ["ciguena", "ciguena_negra", "buho"]:
+		for k in [1, 2, 3]:
+			var tx = Arte.textura("vuelo/%s_%d" % [ave, k])
+			if tx != null and tx.get_size() == Vector2(48, 32):
+				dibujos += 1
+	ok(dibujos == 9, "los 9 dibujos de aleteo existen y miden 48 × 32 (%d)" % dibujos)
+	# Con el ritmo de verdad dura entre 2 y 3 segundos, y se ve al jugador subido y el cielo.
+	Partida.args["ritmo"] = 1.0
+	vio_jinete = false
+	vio_cielo = false
+	vio_suelto = false
+	M.cargar_mapa("vegas", 11, 7, "derecha")
+	var t0 := Time.get_ticks_msec()
+	r = await volar("crotora", "badajoz", "", "12_pelicula")
+	var seg: float = (Time.get_ticks_msec() - t0) / 1000.0
+	Partida.args.erase("ritmo")
+	ok(r == "volado" and vio_jinete and vio_cielo and not vio_suelto and M.mapa_id == "badajoz" and M.dir == "abajo", "a ritmo normal se ve al jugador subido en el ave y el cielo con nubes, y no se puede andar mientras (%s)" % r)
+	print("       (el vuelo entero, con elegir destino y pasar el texto: %.1f s)" % seg)
 	r = await volar("crotora", "alburquerque", "", "11_llegada_alburquerque")
 	var la: Array = Vuelo.llegada("alburquerque")
 	var curador = null
@@ -288,7 +329,7 @@ func _correr() -> void:
 			curador = o
 	ok(r == "volado" and M.mapa_id == "alburquerque" and M.jx == int(la[1]) and M.jy == int(la[2]) and curador != null and absi(M.jx - int(curador["x"])) + absi(M.jy - int(curador["y"])) == 1, "a Alburquerque llega junto a su punto de curar (%s %d,%d; cura en %d,%d)" % [M.mapa_id, M.jx, M.jy, int(curador["x"]) if curador else -1, int(curador["y"]) if curador else -1])
 	var o_frente = M.objeto_en(M.jx + {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}[M.dir].x, M.jy + {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}[M.dir].y)
-	ok(o_frente != null and str(o_frente.get("guion", "")) == "curar", "y mirando a quien cura")
+	ok(M.dir == "abajo" and (o_frente == null or str(o_frente.get("guion", "")) != "curar"), "y queda mirando abajo (añadido del 14-12), con quien cura al lado")
 	r = await volar("crotora", "alcantara")
 	ok(r == "no_viaja" and M.mapa_id == "alburquerque", "a un sitio sin visitar (Alcántara) no se vuela (%s)" % r)
 	r = await volar("crotora", "zafra")

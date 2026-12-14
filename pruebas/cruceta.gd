@@ -300,9 +300,10 @@ func _correr() -> void:
 	P.pulsar("aceptar")
 	await cuadros(6)
 	P.mundo._guion_tienda()
-	for i in 20:
+	for i in 200:   # la tía Paca habla sin estar delante (aquí se llama al guion a mano): entra andando y se va (escena.gd)
 		await cuadros(2)
 		if P.pila.back() is Dialogo and not P.pila.back().opciones.is_empty():
+			print("       (la lista de la tienda sale a la vuelta %d)" % i)
 			break
 		P.pulsar("aceptar")
 	await foto("tienda")
