@@ -6,6 +6,7 @@ extends RefCounted
 const Alimana = preload("res://codigo/alimana.gd")
 const Laboratorio = preload("res://codigo/laboratorio.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")  ## pantalla aparte: decidir qué pasa a todos y qué se corrige
+const EditorMapas = preload("res://codigo/editor_mapas.gd")  ## editor de mapas de la beta: solo manda una nota al Mac
 const PERSONAJE := "Anton van Leeuwenhoek"
 
 static func activo() -> bool:
@@ -254,7 +255,7 @@ static func menu(P) -> bool:
 		return false
 	var sel := 0
 	while true:
-		var op: int = await P.elegir("Modo creador · %s" % PERSONAJE, [
+		var ops: Array = [
 			"Ir a un mapa",
 			"Personajes de este mapa",
 			"Andar rápido: %s" % ("sí" if rapido() else "no"),
@@ -263,12 +264,18 @@ static func menu(P) -> bool:
 			"Los entrenadores me llaman: %s" % ("no" if sin_retos() else "sí"),
 			"Laboratorio de combates",
 			"Panel de la beta",
-			"Atrás",
-		], true, sel)
-		if op < 0 or op == 8:
+		]
+		if EditorMapas.se_puede_abrir(P):
+			ops.append("Editor de mapas")  # solo con la marca, fuera de salas y andando por un mapa (codigo/editor_mapas.gd)
+		ops.append("Atrás")
+		var op: int = await P.elegir("Modo creador · %s" % PERSONAJE, ops, true, sel)
+		if op < 0 or op >= ops.size() or ops[op] == "Atrás":
 			return false
 		sel = op
-		if op == 6:
+		if ops[op] == "Editor de mapas":
+			EditorMapas.empezar_luego(P)  # se abre en cuanto se cierre el menú
+			return true
+		elif op == 6:
 			await Laboratorio.menu(P)
 		elif op == 7:
 			await PanelBeta.abrir(P)  # sin la marca del servidor (o con una sala abierta) no hace nada

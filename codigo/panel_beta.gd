@@ -37,7 +37,7 @@ extends Control
 ##   pkh_panel_notas(p_nombre, p_pin)                  -> ok + notas[] (las 40 últimas, sin foto)
 ##   pkh_panel_nota_foto(p_nombre, p_pin, p_id)        -> ok + foto (o null)
 ## Estados nuevos: tipo, falta_texto, cambios, foto_grande, demasiadas. El cliente añade sin_foto y foto_rota.
-## Quien manda notas: codigo/nota_mal.gd («Esto está mal»); «Cambiar frase» y el editor de mapas usarán enviar_nota().
+## Quien manda notas: codigo/nota_mal.gd («Esto está mal»), codigo/cambiar_frase.gd («frase») y codigo/editor_mapas.gd («mapa»).
 
 signal cerrado(valor)   ## la pantalla pide cerrarse (lo emite «Volver»)
 signal asentado         ## ha terminado lo que estaba haciendo (para las pruebas)
@@ -191,6 +191,7 @@ const TEMA := {
 	"tinta_enviada": Color("2a2a2a"), "tinta_en_curso": Color("ffffff"), "tinta_en_beta": Color("ffffff"), "tinta_descartada": Color("ffffff"),
 	"boton_mal": Color("d98a62"), "marca_foto": Color("c8321e"),
 	"icono_mal": Color("d98a62"), "icono_frase": Color("4a6f8c"), "icono_mapa": Color("8a9a45"),
+	"editor_nuevo": Color("d99a2b"), "editor_rejilla": Color(0.08, 0.1, 0.09, 0.22),   # editor de mapas: borde discontinuo de lo nuevo y rejilla
 	"halo": Color(0.784, 0.314, 0.157, 0.35),                      # alrededor de lo elegido
 	"velo": Color(0.082, 0.098, 0.090, 0.45),                      # sobre la pantalla, bajo un cuadro
 	# medidas

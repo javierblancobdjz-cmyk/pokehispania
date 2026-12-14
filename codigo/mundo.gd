@@ -9,6 +9,7 @@ const T := 48
 const VEL := 6.0  # casillas por segundo
 var pantalla := Vector2(960, 720)  ## trozo de mapa que se ve; en el móvil en vertical es más alto
 var tapa := 0.0  ## alto de pantalla (unidades del mapa) que tapa el panel táctil por abajo: la cámara centra sin él
+var desplazo_editor := Vector2.ZERO  ## editor de mapas (codigo/editor_mapas.gd): corre la cámara sin mover al jugador
 const VEC := {"arriba": Vector2i(0, -1), "abajo": Vector2i(0, 1), "izquierda": Vector2i(-1, 0), "derecha": Vector2i(1, 0)}
 
 var principal
@@ -1078,7 +1079,7 @@ func camara() -> Vector2:
 			c[eje] = (tam[eje] - vista[eje]) / 2.0
 		else:
 			c[eje] = clampf(c[eje], 0.0, tam[eje] - vista[eje])
-	return c.round()
+	return c.round() + desplazo_editor  # el editor de mapas lo acota él mismo (deja asomar los bordes bajo su barra)
 
 func _pintar_casilla(l: String, p: Vector2) -> void:
 	var c: Dictionary = Datos.casillas.get(l, {})

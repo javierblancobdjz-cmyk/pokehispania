@@ -406,7 +406,7 @@ func _con_marca() -> void:
 	await cuadros(4)
 	comprobar(opciones().has("Creador"), "con la marca, el menú tiene «Creador»")
 	await elige("Creador")
-	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 9, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
+	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 10, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
 	await foto("0_menu_creador")
 	await elige("Panel de la beta")
 	await cuadros(4)
