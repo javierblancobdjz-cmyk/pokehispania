@@ -341,7 +341,7 @@ texto: Calle San Juan. Abajo, Santa Marina y La Alimaña Inglesa.
 COSA 12,28
 tipo: cartel
 rotulo: Badajoz nuevo
-texto: OBRAS. Por aquí se baja al Badajoz nuevo, el del plano grande. | Está a medio poner: las casas aún tienen la puerta cerrada.
+texto: OBRAS. Por aquí se baja al Badajoz nuevo, el del plano grande. | Está a medio poner: ya se entra en las casas, pero la historia sigue de este lado.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
