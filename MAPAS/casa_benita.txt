@@ -33,14 +33,14 @@ tipo: npc
 sprite: personas/senora_migas
 id: tia_benita
 nombre: la tía Benita
-texto: Tía Benita: Aquí nació San Pedro de Alcántara, en 1499. Dicin que dormía sentao, y mu poquino. | Tía Benita: En agohto jacen teatro clásico en er conventual de San Benito. Al fresco, debajo de las ehtrellas.
+texto: Tía Benita: Aquí nació San Pedro de Alcántara, en 1499. Dicin que dormía sentao, y muy poquino. | Tía Benita: En agosto hacen teatro clásico en el conventual de San Benito. Al fresco, debajo de las estrellas.
 
 COSA 7,5
 tipo: npc
 sprite: personas/mozo
 id: lolo_alcantara
 nombre: el Lolo
-texto: Lolo: Con la caña se pesca mirando al agua. En er Tajo pican Barbillos y Galapozos. | Lolo: Y si no pica a la primera, tú echa otra vez. Er río no tiene prisa.
+texto: Lolo: Con la caña se pesca mirando al agua. En el Tajo pican Barbillos y Galapozos. | Lolo: Y si no pica a la primera, tú echa otra vez. El río no tiene prisa.
 
 COSA 2,3
 tipo: cosa

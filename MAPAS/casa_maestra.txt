@@ -33,14 +33,14 @@ tipo: npc
 sprite: personas/profesora
 id: dona_rufina
 nombre: doña Rufina, la maestra
-texto: Doña Rufina: Ehto que hablo yo es extremeño. Castúo, le dicin algunos. Lo hablaban mis agüelos y no se me cae de la boca. | Doña Rufina: En diciembre, por Santa Olalla, vienen las nieblas. «Las nieblas de la Mártir», le dicimos en Mérida. | Doña Rufina: Y apunta ehta lección: er Aire puede con la Planta, y la Noche puede con er Aire.
+texto: Doña Rufina: Esto que hablo yo es extremeño. Castúo, le dicen algunos. Lo hablaban mis abuelos y no se me cae de la boca. | Doña Rufina: En diciembre, por Santa Olalla, vienen las nieblas. «Las nieblas de la Mártir», le decimos en Mérida. | Doña Rufina: Y apunta esta lección, criatura: el Aire puede con la Planta, y la Noche puede con el Aire.
 
 COSA 6,5
 tipo: npc
 sprite: personas/nino
 id: tito_merida
 nombre: el Tito
-texto: Tito: Los Llanos de Cáceres ehtán calzada arriba. Allí vive la Barbona. | Tito: Dice la maehtra que la avutarda de verdá es de los pájaros que más pesan de tos los que vuelan.
+texto: Tito: Los Llanos de Cáceres están calzada arriba. Allí vive la Barbona. | Tito: Dice la maestra que la avutarda de verdad es de los pájaros que más pesan de todos los que vuelan.
 
 COSA 2,1
 tipo: invisible

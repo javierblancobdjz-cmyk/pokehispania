@@ -77,11 +77,11 @@
 			"tipo": "hablar",
 			"la_da": "cazador",
 			"despues_de": "",
-			"resumen": "Encuentra a Canelo, el perro del cazador, en algún rincón del jaral, y vuelve con el cazador.",
-			"texto_inicio": "Cazador: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.",
-			"texto_pendiente": "Cazador: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.",
+			"resumen": "Encuentra a Canelo, el perro de Eusebio, el cazador, en algún rincón del jaral, y vuelve con Eusebio.",
+			"texto_inicio": "Eusebio: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.",
+			"texto_pendiente": "Eusebio: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.",
 			"texto_persona": "El perro te mira. Mueve el rabo. | Sabe perfectamente dónde está la salida. | Canelo echa a andar detrás de ti.",
-			"texto_fin": "Cazador: ¡Canelo! ¿Dónde te habías metido? | ...Ah. Que el perdido era yo. | Toma, que esto a mí ya no me hace falta. Yo de aquí no vuelvo a salir sin el perro.",
+			"texto_fin": "Eusebio: ¡Canelo! ¿Dónde te habías metido? | ...Ah. Que el perdido era yo. | Toma, que esto a mí ya no me hace falta. Yo de aquí no vuelvo a salir sin el perro.",
 			"recompensa": [
 				{
 					"objeto": "red_fina",
@@ -670,15 +670,15 @@
 		},
 		{
 			"id": "ovejas_de_anselmo",
-			"titulo": "Las ovejas de Anselmo",
+			"titulo": "Las ovejas del tío Anselmo",
 			"tipo": "prueba",
 			"la_da": "anselmo",
 			"despues_de": "la_foto",
-			"resumen": "Busca las tres ovejas de Anselmo por la sierra y llévaselas hasta el corral.",
-			"texto_inicio": "Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.",
+			"resumen": "Busca las tres ovejas del tío Anselmo por la sierra y llévaselas hasta el corral.",
+			"texto_inicio": "Tío Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.",
 			"texto_pendiente": "",
 			"texto_persona": "",
-			"texto_fin": "Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.",
+			"texto_fin": "Tío Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Tío Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.",
 			"recompensa": [
 				{
 					"objeto": "perras",
@@ -1322,7 +1322,7 @@
 			"y": 2
 		},
 		"aguela_visita": {
-			"nombre": "la agüela Visita",
+			"nombre": "la tía Visita",
 			"mapa": "cortijo",
 			"x": 3,
 			"y": 5
@@ -1466,7 +1466,7 @@
 			"y": 7
 		},
 		"cazador": {
-			"nombre": "el cazador perdido",
+			"nombre": "Eusebio, el cazador",
 			"mapa": "jaral_2",
 			"x": 9,
 			"y": 3
@@ -1826,7 +1826,7 @@
 			"y": 7
 		},
 		"anselmo": {
-			"nombre": "Anselmo, el pastor",
+			"nombre": "el tío Anselmo",
 			"mapa": "sierra_san_pedro",
 			"x": 31,
 			"y": 5

@@ -33,14 +33,14 @@ tipo: npc
 sprite: personas/abuelo
 id: abuelo_celedonio
 nombre: el abuelo Celedonio
-texto: Abuelo Celedonio: Er cahtillo se llama de Luna por don Álvaro de Luna, que lo jizo grande allá por er siglo quince. | Abuelo Celedonio: En agohto, er pueblo entero se vihte de la Edá Media. Jahta yo, mia tú.
+texto: Abuelo Celedonio: El castillo se llama de Luna por don Álvaro de Luna, que lo hizo grande allá por el siglo quince. | Abuelo Celedonio: En agosto, el pueblo entero se viste de la Edad Media. Hasta yo, cucha tú.
 
 COSA 6,5
 tipo: npc
 sprite: personas/nino
 id: nieto_celedonio
 nombre: el nieto del abuelo Celedonio
-texto: Nieto: De noche salen alimañas que de día no ves. En la dehesa, er Hozón y er Pinchurro. | Nieto: Yo las apunto en er cuaderno, que se queda con toas las que ves.
+texto: Nieto: De noche salen alimañas que de día no ves. En la dehesa, el Hozón y el Pinchurro. | Nieto: Yo las apunto en el cuaderno, que se queda con todas las que ves.
 
 COSA 2,3
 tipo: cosa

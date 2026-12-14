@@ -33,13 +33,13 @@ tipo: npc
 sprite: personas/guarda_campo
 id: tio_nicasio
 nombre: el tío Nicasio
-texto: Tío Nicasio: Río abajo, er Tajo jace de raya con Portugal. A eso le dicin er Tajo Internacional, y es parque natural. | Tío Nicasio: Allí cría la cigüeña negra, que no quiere pueblos ni torres: anida en los riscos, ondi no la vea naide. | Tío Nicasio: Con los prismáticos sabes qué alimañas viven en ca sitio. Mira antes de metete en la hierba.
+texto: Tío Nicasio: Río abajo, el Tajo hace de raya con Portugal. A eso le dicen el Tajo Internacional, y es parque natural. | Tío Nicasio: Allí cría la cigüeña negra, que no quiere pueblos ni torres: anida en los riscos, donde no la vea nadie. | Tío Nicasio: Con los prismáticos sabes qué alimañas viven en cada sitio. Mira antes de meterte en la hierba, chacho.
 
 COSA 1,5
 tipo: objeto
 objeto: red_fina
 cantidad: 1
-texto: Una red fina, bien doblada. «Era de cuando yo andaba por er monte. Pa ti», dice er tío Nicasio.
+texto: Una red fina, bien doblada. «Era de cuando yo andaba por el monte. Para ti», dice el tío Nicasio.
 
 COSA 8,6
 tipo: cosa

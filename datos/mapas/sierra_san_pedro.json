@@ -569,10 +569,10 @@
 			"tipo": "npc",
 			"sprite": "personas/pastor",
 			"id": "anselmo",
-			"nombre": "Anselmo, el pastor",
+			"nombre": "el tío Anselmo",
 			"si_no_bandera": "foto_lince",
 			"texto": [
-				"Anselmo: La cancela está cerrada."
+				"Tío Anselmo: La cancela está cerrada."
 			]
 		},
 		{
@@ -581,13 +581,13 @@
 			"tipo": "prueba",
 			"sprite": "personas/pastor",
 			"id": "anselmo",
-			"nombre": "Anselmo, el pastor",
+			"nombre": "el tío Anselmo",
 			"si_bandera": "foto_lince",
 			"pide": "oveja x3",
 			"bloquea": "si",
 			"se_aparta": "31,2",
 			"texto_despues": [
-				"Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera."
+				"Tío Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera."
 			],
 			"bandera": "hecha_anselmo"
 		},
@@ -637,7 +637,7 @@
 			"sprite": "personas/oveja",
 			"si_bandera": "ovejas_anselmo",
 			"texto": [
-				"Una oveja de Anselmo, en su corral."
+				"Una oveja del tío Anselmo, en su corral."
 			]
 		},
 		{
@@ -647,7 +647,7 @@
 			"sprite": "personas/oveja",
 			"si_bandera": "ovejas_anselmo",
 			"texto": [
-				"Una oveja de Anselmo, en su corral."
+				"Una oveja del tío Anselmo, en su corral."
 			]
 		},
 		{
@@ -657,7 +657,7 @@
 			"sprite": "personas/oveja",
 			"si_bandera": "ovejas_anselmo",
 			"texto": [
-				"Una oveja de Anselmo, en su corral."
+				"Una oveja del tío Anselmo, en su corral."
 			]
 		},
 		{

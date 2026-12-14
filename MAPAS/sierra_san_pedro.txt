@@ -390,28 +390,28 @@ nombre: Tomasa, la guarda
 si_bandera: vencido_cabecilla_furtivos
 texto: Tomasa: Por cierto, los guardas de verdad llevamos uniforme verde y placa, y te enseñamos el camino en vez de cerrártelo.
 
-// ---- 10. Anselmo, el pastor (misión 28, «Las ovejas de Anselmo»): tapa la cancela final de la sierra.
+// ---- 10. El tío Anselmo (misión 28, «Las ovejas de Anselmo»): tapa la cancela final de la sierra.
 // Antes de la foto (foto_lince) solo está ahí; después es la prueba: pide las tres ovejas, que le siguen a uno hasta el corral.
 // Lo que dice al pedirlas y al recibirlas está en MISIONES/28_las_ovejas_de_anselmo.txt; la recompensa la da la misión.
 COSA 31,5
 tipo: npc
 sprite: personas/pastor
 id: anselmo
-nombre: Anselmo, el pastor
+nombre: el tío Anselmo
 si_no_bandera: foto_lince
 // PROVISIONAL
-texto: Anselmo: La cancela está cerrada.
+texto: Tío Anselmo: La cancela está cerrada.
 
 COSA 31,5
 tipo: prueba
 sprite: personas/pastor
 id: anselmo
-nombre: Anselmo, el pastor
+nombre: el tío Anselmo
 si_bandera: foto_lince
 pide: oveja x3
 bloquea: si
 se_aparta: 31,2
-texto_despues: Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
+texto_despues: Tío Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
 
 // Las tres ovejas (salen al empezar la misión 28: ovejas_buscadas): en el alcornocal, junto a la charca y entre los granitos.
 COSA 14,3
@@ -447,21 +447,21 @@ tipo: cosa
 sprite: personas/oveja
 si_bandera: ovejas_anselmo
 // PROVISIONAL
-texto: Una oveja de Anselmo, en su corral.
+texto: Una oveja del tío Anselmo, en su corral.
 
 COSA 33,6
 tipo: cosa
 sprite: personas/oveja
 si_bandera: ovejas_anselmo
 // PROVISIONAL
-texto: Una oveja de Anselmo, en su corral.
+texto: Una oveja del tío Anselmo, en su corral.
 
 COSA 33,7
 tipo: cosa
 sprite: personas/oveja
 si_bandera: ovejas_anselmo
 // PROVISIONAL
-texto: Una oveja de Anselmo, en su corral.
+texto: Una oveja del tío Anselmo, en su corral.
 
 // ---- objetos
 COSA 3,16

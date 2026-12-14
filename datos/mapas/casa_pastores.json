@@ -40,9 +40,9 @@
 			"id": "tio_goro",
 			"nombre": "el tío Goro, el pastor",
 			"texto": [
-				"Tío Goro: En la sierra de San Pedro cría er buitre negro, er pájaro más grande que vas a vel volando por aquí.",
-				"Tío Goro: Y er águila imperial, que de esas quedan mu poquinas en er mundo y aquí tenemos unas cuantas.",
-				"Tío Goro: Si vas pa la sierra, lleva algo de Fuego: las alimañas de Noche lo llevan mu mal."
+				"Tío Goro: En la sierra de San Pedro cría el buitre negro, el pájaro más grande que vas a ver volando por aquí.",
+				"Tío Goro: Y el águila imperial, que de esas quedan muy poquinas en el mundo y aquí tenemos unas cuantas.",
+				"Tío Goro: Si vas para la sierra, lleva algo de Fuego: las alimañas de Noche lo llevan muy mal."
 			]
 		},
 		{
@@ -53,8 +53,8 @@
 			"id": "chelo_pastora",
 			"nombre": "la Chelo, la pastora",
 			"texto": [
-				"Chelo: La Torta der Casar es un queso de oveja tan blandino que se come a cucharás.",
-				"Chelo: Y pa cuajala se le echa la flor de un cardo. No te creas que es cuento."
+				"Chelo: La Torta del Casar es un queso de oveja tan blandino que se come a cucharadas.",
+				"Chelo: Y para cuajarla se le echa la flor de un cardo. No te creas que es cuento."
 			]
 		},
 		{

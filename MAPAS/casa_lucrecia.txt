@@ -33,14 +33,14 @@ tipo: npc
 sprite: personas/madre
 id: tia_lucrecia
 nombre: la tía Lucrecia
-texto: Tía Lucrecia: La perdiz al modo de Alcántara dicin que es receta de los frailes der conventual. Jahta en libros de cocina franceses viene. | Tía Lucrecia: Pero a las Patirrojas der monte no se las guisa, ¿eh? A esas se las cuida.
+texto: Tía Lucrecia: La perdiz al modo de Alcántara dicen que es receta de los frailes del conventual. Hasta en libros de cocina franceses viene. | Tía Lucrecia: Pero a las Patirrojas del monte no se las guisa, ¿eh? A esas se las cuida.
 
 COSA 7,4
 tipo: npc
 sprite: personas/nino
 id: chiqui_alcantara
 nombre: el Chiqui
-texto: Chiqui: Mi Crotorín se jizo Crotora al nivel 12. ¡Pegó un ehtirón...! | Chiqui: Y er Perdigón se jace Patirroja al 9. Tú no dejes de entrenal.
+texto: Chiqui: Mi Crotorín se hizo Crotora al nivel 12. ¡Pegó un estirón...! | Chiqui: Y el Perdigón se hace Patirroja al 9. Tú no dejes de entrenar.
 
 COSA 2,1
 tipo: cosa

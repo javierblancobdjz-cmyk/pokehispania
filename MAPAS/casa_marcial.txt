@@ -33,14 +33,14 @@ tipo: npc
 sprite: personas/vecino
 id: tio_marcial
 nombre: el tío Marcial
-texto: Tío Marcial: Mérida la fundaron los romanos er año 25 antes de Cristo, pa los soldaos viejos que ya se retiraban. | Tío Marcial: Por eso la llamaron Emerita Augusta: la de los eméritos der emperador Augusto. | Tío Marcial: Y er puente romano mide casi ochocientos metros. Crúzalo andando y verás si es largo.
+texto: Tío Marcial: Mérida la fundaron los romanos el año 25 antes de Cristo, para los soldados viejos que ya se retiraban. | Tío Marcial: Por eso la llamaron Emerita Augusta: la de los eméritos del emperador Augusto. | Tío Marcial: Y el puente romano mide casi ochocientos metros. Crúzalo andando, chacho, y verás si es largo.
 
 COSA 6,5
 tipo: npc
 sprite: personas/madre
 id: tia_olalla
 nombre: la tía Olalla
-texto: Tía Olalla: En verano jacen teatro en er teatro romano, como jace dos mil años. Er fehtival lleva dende 1933. | Tía Olalla: Las alimañas de Agua pueden con las de Fuego y con las de Tierra. En las Vegas, río abajo, las hay a puñaos.
+texto: Tía Olalla: En verano hacen teatro en el teatro romano, como hace dos mil años. El festival lleva desde 1933. | Tía Olalla: Las alimañas de Agua pueden con las de Fuego y con las de Tierra. En las Vegas, río abajo, las hay a puñaos.
 
 COSA 8,1
 tipo: cosa

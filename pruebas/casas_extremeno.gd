@@ -202,8 +202,9 @@ const NUEVAS := [
 	["casa_corchero", "alburquerque", 15, 3], ["casa_cuesta", "alburquerque", 12, 7], ["casa_sabina", "alburquerque", 22, 10], ["casa_pastores", "alburquerque", 2, 11],
 	["casa_cantero", "alcantara", 7, 8], ["casa_benita", "alcantara", 21, 7], ["casa_nicasio", "alcantara", 24, 12], ["casa_lucrecia", "alcantara", 7, 15],
 	["casa_marcial", "merida", 9, 15], ["casa_maestra", "merida", 21, 15], ["cortijo", "dehesa_norte", 3, 14]]
-## Rasgos de habla extremeña que tiene que llevar lo que dice cada persona (al menos uno).
-const RASGOS := [" er ", "Er ", "der ", " pa ", "mu ", "Mu ", "ondi", "jac", "jiz", "jic", "eht", "aht", "iht", "oht", "poquin", "blandin", "dicin", "dicim", "Mia tú", "mia tú", "lao", "ganao", "sentao", "soldaos", "puñaos", "cucharás", " to ", "toas", "tos ", "mejol", "comel", "cogel", "vel ", "decí", "probá", "dende", "naide", " ca ", "agüel", "Agüel", "entrenal", "vellas", "verdá", "Edá", "jambre", "jumo", "Jahta", "jahta", "cuajala", "metete"]
+## Castúo ligero (fichas de personajes, 14-12): nada de las formas fuertes que Javier quitó. Giros sueltos sí valen
+## («sentao», «chacho», «cucha», «chiquinino», «criatura», «poquino»).
+const PROHIBIDAS := [" er ", "Er ", " der ", " ar ", " pa ", "Pa ", " mu ", "Mu ", "ondi", "jac", "jiz", "jic", "eht", "aht", "iht", "oht", "dicin", "dicim", "Mia tú", "mia tú", "mejol", "comel", "cogel", " vel ", "decí ", "probá", "dende", "naide", "asina", "asín", "agüel", "Agüel", " to ", "toas", " tos "]
 
 func captura(nombre: String) -> void:
 	if not Partida.args.has("cap") or DisplayServer.get_name() == "headless":
@@ -333,17 +334,17 @@ func _correr() -> void:
 				for pag in pags:
 					if not dicho(str(pag), marca):
 						todas = false
-					var tiene := false
-					for rasgo in RASGOS:
-						if str(pag).contains(rasgo):
-							tiene = true
+					var tiene := true
+					for mala in PROHIBIDAS:
+						if (" " + str(pag) + " ").contains(mala):
+							tiene = false
 					if tiene:
 						con_rasgo += 1
 					if str(pag).length() > 190:
 						todas = false
 				frases += pags.size()
 				var quieta: bool = M.objeto_en(ox, oy) != null and (M.mapa["objetos"] as Array).size() == n_cosas
-				ok(todas and con_rasgo == pags.size() and quieta and P.pila.is_empty() and not M.bloqueado, "%s: se llega andando hasta %s y dice sus %d pantallas, todas con habla extremeña, sin que entre nadie más (%s)" % [id, str(o.get("nombre", "")), pags.size(), r])
+				ok(todas and con_rasgo == pags.size() and quieta and P.pila.is_empty() and not M.bloqueado, "%s: se llega andando hasta %s y dice sus %d pantallas, todas en castúo ligero (sin las formas fuertes), sin que entre nadie más (%s)" % [id, str(o.get("nombre", "")), pags.size(), r])
 			elif tipo == "objeto":
 				regalos += 1
 				var que: String = str(o["objeto"])
@@ -378,7 +379,7 @@ func _correr() -> void:
 	var marca4 := vistos.size()
 	P.pulsar("aceptar")
 	await pasar_textos()
-	ok(dicho("ehtá abierto", marca4) and not dicho("cerrado", marca4), "la cortijera dice que el cortijo está abierto")
+	ok(dicho("está abierto", marca4) and not dicho("cerrado", marca4), "la cortijera dice que el cortijo está abierto")
 
 	# ---- 4. Una partida guardada donde ahora hay una casa (Alcántara 21,5) no se queda atrapada al continuar
 	var antes_mis: String = JSON.stringify(Partida.datos["misiones"])

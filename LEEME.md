@@ -251,3 +251,9 @@ Todo en `codigo/mundo.gd` (la cruceta del panel no se ha tocado). Prueba: `prueb
 - 11 mapas nuevos (Vía de la Plata, Plasencia, Valle del Jerte, Cabezuela, Garganta de los Infiernos y seis interiores) del parche de Drive `POKEHISPANIA/plasencia_jerte_2026-12-14`. Textos PROVISIONALES (misiones 39-46 en otro encargo). El oeste del Salto del Gitano sigue con vallas hasta la bandera `hecha_correo_herminia`, que **todavía no la pone nadie** (la pondrá la misión del correo, encargo de textos de Tajo arriba): hoy solo se entra con el perfil de creador.
 - **Cambiado al meterlo:** Cabezuela dejaba en la garganta en 4-6,28 (ya pasado el puzle de los saltos); ahora en 26-28,28, enfrente de su salida. La cría `perdigon` de dos zonas pasa a la forma crecida o a otra común. «El zagal del tío Anselmo». Bandas de sitio nuevas en `datos/carteles.json` (Riberos, Garrovillas, Monfragüe, Vía de la Plata, Plasencia, Valle del Jerte y Garganta), con subtítulos puestos por la máquina.
 - Sin hacer: la casilla «piedra en el agua» (las piedras son `H` y los saltos se ven como muritos); medir a los jefes del tramo.
+
+## Nombres y castúo ligero (14-12, solo beta)
+
+- Norma: `fichas_personajes_2026-12-14 (1).md` en Drive `POKEHISPANIA/`. Leerla antes de escribir o cambiar textos de personajes.
+- Las 11 casas de Mérida, la dehesa, Alburquerque y Alcántara (y la cortijera de la dehesa) hablan en castúo ligero: fuera «er», «pa», «mu», «jacen», «dicin», «ehto»…; queda como mucho un giro por pantalla. `pruebas/casas_extremeno.gd` ahora comprueba que NO salgan las formas fuertes (lista `PROHIBIDAS`).
+- Nombres: «la tía Visita» (cortijo), «Eusebio, el cazador» (jaral de la Siberia y misión 4), «el tío Anselmo» en la sierra y la misión 28 («Las ovejas del tío Anselmo»), y el tío Fabián dice que su hijo Ramiro descorcha ahora en la sierra.

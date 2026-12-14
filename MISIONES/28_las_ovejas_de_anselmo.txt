@@ -4,7 +4,7 @@
 # te siguen) y al cumplirla, ovejas_anselmo: las ovejas están en el corral y Anselmo abre la cancela.
 
 id: ovejas_de_anselmo
-titulo: Las ovejas de Anselmo
+titulo: Las ovejas del tío Anselmo
 
 tipo: prueba
 la_da: anselmo
@@ -12,9 +12,9 @@ despues_de: la_foto
 
 prueba: anselmo
 
-resumen: Busca las tres ovejas de Anselmo por la sierra y llévaselas hasta el corral.
-texto_inicio: Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.
-texto_fin: Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
+resumen: Busca las tres ovejas del tío Anselmo por la sierra y llévaselas hasta el corral.
+texto_inicio: Tío Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.
+texto_fin: Tío Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Tío Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
 
 recompensa: perras:60 | caldo:1
 bandera: ovejas_anselmo

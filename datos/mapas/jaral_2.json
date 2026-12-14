@@ -60,9 +60,9 @@
 			"tipo": "npc",
 			"sprite": "personas/cazador",
 			"id": "cazador",
-			"nombre": "el cazador perdido",
+			"nombre": "Eusebio, el cazador",
 			"texto": [
-				"Cazador: Canelo y yo vamos tirando. Él delante, claro."
+				"Eusebio: Canelo y yo vamos tirando. Él delante, claro."
 			]
 		},
 		{

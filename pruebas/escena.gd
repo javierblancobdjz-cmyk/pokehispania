@@ -152,8 +152,8 @@ func _correr() -> void:
 		if str(m["id"]) == "perro_del_cazador":
 			m4 = m
 	v = await leer(Misiones.paginas(str(m4["texto_fin"])), perro, {0: "2_cazador_entra"})
-	ok(v.size() == 3 and v[0]["quien"] == "Cazador" and v[0]["escondida"] and v[0]["junto"].has("el cazador perdido"), "jaral: «Cazador: ¡Canelo!…» y el cazador, que no estaba en este mapa, ha entrado y está a su lado")
-	ok(M.mapa["objetos"].size() == n_antes and sobras() == 0 and de_nombre("el cazador perdido").is_empty(), "al acabar se va por donde vino y no queda en el mapa")
+	ok(v.size() == 3 and v[0]["quien"] == "Eusebio" and v[0]["escondida"] and v[0]["junto"].has("Eusebio, el cazador"), "jaral: «Eusebio: ¡Canelo!…» y el cazador, que no estaba en este mapa, ha entrado y está a su lado")
+	ok(M.mapa["objetos"].size() == n_antes and sobras() == 0 and de_nombre("Eusebio, el cazador").is_empty(), "al acabar se va por donde vino y no queda en el mapa")
 
 	# ---- 3. Con quien se habla, y quien está al lado, no se mueven
 	M.cargar_mapa("laboratorio", 4, 4, "arriba")
@@ -217,7 +217,7 @@ func _correr() -> void:
 
 	# ---- 7. Sin escena: el creador leyendo personajes, y con otra pantalla abierta
 	M.sin_escena = true
-	v = await leer(["Cazador: ¡Canelo!"])
+	v = await leer(["Eusebio: ¡Canelo!"])
 	ok(v.size() == 1 and not v[0]["con_escena"] and not v[0]["escondida"] and M.mapa["objetos"].size() == n_antes, "con Mundo.sin_escena (el creador leyendo), nadie entra")
 	M.sin_escena = false
 	ok(P.hay_escena(), "andando por el mapa, hay escena")

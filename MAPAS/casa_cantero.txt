@@ -33,7 +33,7 @@ tipo: npc
 sprite: personas/obrero
 id: tio_quico
 nombre: el tío Quico, el cantero
-texto: Tío Quico: «Alcántara» quiere decí «er puente» en árabe. Mia tú si será importante er puente. | Tío Quico: Tiene seis arcos, y en er medio un arco de triunfo. Lo jicieron los romanos y ahí sigue. | Tío Quico: Las alimañas de Tierra son duras como er granito. Tú échales Agua o Planta.
+texto: Tío Quico: «Alcántara» quiere decir «el puente» en árabe. Cucha tú si será importante el puente. | Tío Quico: Tiene seis arcos, y en el medio un arco de triunfo. Lo hicieron los romanos y ahí sigue. | Tío Quico: Las alimañas de Tierra son duras como el granito. Tú échales Agua o Planta.
 
 COSA 1,3
 tipo: invisible

@@ -158,7 +158,7 @@ sprite: personas/madre
 id: cortijera
 nombre: la cortijera
 // PROVISIONAL
-texto: Cortijera: Er cortijo ehtá abierto: pasa y saluda. Si buscas Alburquerque, tira por er camino pal norte.
+texto: Cortijera: El cortijo está abierto: pasa y saluda. Si buscas Alburquerque, tira por el camino del norte, chacho.
 
 // ---- callejón del sureste: premio a la vista
 COSA 25,25

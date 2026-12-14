@@ -11,11 +11,11 @@ persona: perro_canelo
 # vuelve: si = después de hablar con la persona hay que volver a quien dio la misión
 vuelve: si
 
-resumen: Encuentra a Canelo, el perro del cazador, en algún rincón del jaral, y vuelve con el cazador.
-texto_inicio: Cazador: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.
-texto_pendiente: Cazador: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.
+resumen: Encuentra a Canelo, el perro de Eusebio, el cazador, en algún rincón del jaral, y vuelve con Eusebio.
+texto_inicio: Eusebio: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.
+texto_pendiente: Eusebio: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.
 # texto_persona: lo que pasa al encontrar a la persona (solo con vuelve: si)
 texto_persona: El perro te mira. Mueve el rabo. | Sabe perfectamente dónde está la salida. | Canelo echa a andar detrás de ti.
-texto_fin: Cazador: ¡Canelo! ¿Dónde te habías metido? | ...Ah. Que el perdido era yo. | Toma, que esto a mí ya no me hace falta. Yo de aquí no vuelvo a salir sin el perro.
+texto_fin: Eusebio: ¡Canelo! ¿Dónde te habías metido? | ...Ah. Que el perdido era yo. | Toma, que esto a mí ya no me hace falta. Yo de aquí no vuelvo a salir sin el perro.
 
 recompensa: red_fina:1

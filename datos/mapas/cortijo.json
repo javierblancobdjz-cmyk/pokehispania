@@ -40,9 +40,9 @@
 			"id": "tio_ventura",
 			"nombre": "el tío Ventura",
 			"texto": [
-				"Tío Ventura: La dehesa no es monte ni es campo: es las dos cosas. Encinas, pahto y ganao, to junto.",
-				"Tío Ventura: En otoño bajan las grullas der norte de Europa a comel bellota. Las oyes antes de vellas.",
-				"Tío Ventura: En la charca de ahí al lao pican Charqueras, Galapozos y Barbillos. Pero jace falta caña."
+				"Tío Ventura: La dehesa no es monte ni es campo: es las dos cosas. Encinas, pasto y ganao, todo junto.",
+				"Tío Ventura: En otoño bajan las grullas del norte de Europa a comer bellota. Las oyes antes de verlas.",
+				"Tío Ventura: En la charca de ahí al lado pican Charqueras, Galapozos y Barbillos. Pero hace falta caña."
 			]
 		},
 		{
@@ -51,10 +51,10 @@
 			"tipo": "npc",
 			"sprite": "personas/senora_migas",
 			"id": "aguela_visita",
-			"nombre": "la agüela Visita",
+			"nombre": "la tía Visita",
 			"texto": [
-				"Agüela Visita: Er gazpacho de aquí lleva tomate, pimiento, ajo, pan y aceite. Y jambre, que es lo que mejol sabe.",
-				"Agüela Visita: Si se te cae una alimaña en un combate, un caldo la levanta. Se da dende la Mochila."
+				"Tía Visita: El gazpacho de aquí lleva tomate, pimiento, ajo, pan y aceite. Y hambre, que es lo que mejor sabe.",
+				"Tía Visita: Si se te cae una alimaña en un combate, un caldo la levanta, criatura. Se da desde la Mochila."
 			]
 		},
 		{
@@ -82,7 +82,7 @@
 			"objeto": "caldo",
 			"cantidad": 1,
 			"texto": [
-				"Un puchero pequeño de caldo, todavía caliente. «Ese es pa ti, pa er camino», dice la agüela Visita."
+				"Un puchero pequeño de caldo, todavía caliente. «Ese es para ti, para el camino», dice la tía Visita."
 			],
 			"bandera": "cogido_cortijo_1_4"
 		},
