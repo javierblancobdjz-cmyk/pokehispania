@@ -1,0 +1,106 @@
+// Mapa «olivenza». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz grande, etapa 3 (plano v8 de Javier, 14-12): Olivenza, al final de la carretera. Fue portuguesa hasta 1801 y los
+// mayores todavía hablan el portugués oliventino: aquí la gente mezcla palabras de los dos idiomas. Personas inventadas.
+// La avó Glória cura a las alimañas (está lejos del hospital). Al oeste, el Guadiana y lo que queda del Puente de Ajuda.
+
+nombre: Olivenza
+rotulo: OLIVENZA · OLIVENÇA
+interior: no
+region: badajoz
+pesca: badajoz_pesca
+
+MAPA
+   0         1         2         3 
+   012345678901234567890123456789012345
+00 ~~&EEEEEEEEEEEEERRREEEEEEEEEEEEEEEEE
+01 ~~&.E....E......RRR...E..........E.E
+02 ~~&..........E..RRR................E
+03 ~~&.............RRR.....KAAAAAAK...E
+04 ~~&..........f..RRR..f..A......A...E
+05 ~~&.TTTTTTTT..E.RRR.....A..KK..A...E
+06 ~~&.TTTTTTTT....RRR.....A..KK..A...E
+07 ~~&.TTTTTTTT....RRR.....A......A...E
+08 ~~&.TTTTTTTT.f..RRR.....KAAAAAAK...E
+09 ~~&.TTTTTTTT....RRR..f.b........b..E
+10 ~~&bWW#WP#WWb...RRR...............EE
+11 ~~&.....,.......RRR........f.......E
+12 ~~&.f....RRkRRRRRRRRRRRRkRR.E......E
+13 ~~&......RRRRRRRRFRRRRRRRRR........E
+14 ~~&.E....RRRRRRRRRRRRRRRRRR....f...E
+15 ~~&......RRRRkRRRRRRRRkRRRR........E
+16 ~~&.............RRR..............E.E
+17 ~~&..TTTTTT..f..RRR...TTTTTT.......E
+18 ~~&..TTTTTT.....RRR.f.TTTTTT.......E
+19 ~~&.bW#P#WWb....RRR..bW#P#WWb......E
+20 ~~&....,........RRR.....,....f.....E
+21 ~~&.,,,,,,,,,,,,,,,,,,,,,,,........E
+22 ~~&BB,,,,,,,,,,,,,,,,,,,,,,...E....E
+23 ~~&..E......E.......E.....f.......EE
+24 ~~&................................E
+25 ~~&EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+16,0 -> carretera_olivenza 12,36 arriba
+17,0 -> carretera_olivenza 13,36 arriba
+18,0 -> carretera_olivenza 14,36 arriba
+8,10 -> olivenza_iglesia 5,7 arriba
+7,19 -> olivenza_dulces 5,7 arriba
+24,19 -> olivenza_casa 5,7 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 19,2
+tipo: cartel
+rotulo: Olivenza
+texto: OLIVENZA · OLIVENÇA. Bienvenido. Bem-vindo.
+
+COSA 15,13
+tipo: npc
+sprite: personas/abuelo
+id: tio_joaquim
+nombre: el tío Joaquim
+texto: Tío Joaquim: Bom dia, criatura. Aquí decimos «bom dia» por la mañana y «buenas tardes» por la tarde, para repartir. | Olivenza fue portuguesa hasta 1801. Mi abuelo contaba que la frontera se movió una noche y nadie avisó a las gallinas.
+
+COSA 21,14
+tipo: npc
+sprite: personas/madre
+id: conceicao
+nombre: la Conceição
+texto: La Conceição: ¿Vienes de Badajoz? Pois has andado un bom bocado. | Los mayores todavía hablamos el portugués de aquí, el oliventino. Los chiquininos ya lo mezclan todo. Como yo, vaya.
+
+COSA 12,14
+tipo: npc
+sprite: personas/nino
+id: nino_olivenza
+nombre: un niño
+texto: Niño: Mi avó me riñe en portugués y me da la merienda en español. | Yo entiendo las dos cosas. Sobre todo la merienda.
+
+COSA 19,16
+tipo: cartel
+texto: Mira el suelo: piedrecitas blancas y negras haciendo dibujos, como en las plazas de Portugal.
+
+COSA 6,22
+tipo: npc
+sprite: personas/pescador
+id: pescador_ajuda
+nombre: el Zé
+texto: El Zé: Ese es el Puente de Ajuda. Por ahí se iba a Elvas andando. Lleva siglos roto y nadie se pone de acuerdo en quién lo arregla. | Mientras lo discuten, yo pesco. A los barbos les da igual de qué lado pican.
+
+COSA 23,10
+tipo: cartel
+rotulo: Castillo
+texto: Castillo de Olivenza. La torre del homenaje la mandaron levantar los reyes de Portugal.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+4,5-11,10 TW#: Iglesia de Santa María Magdalena, de estilo manuelino, el gótico portugués. Dentro, las columnas se retuercen como sogas. La puerta está abierta.
+24,3-31,8 AK: El castillo de Olivenza, con su torre del homenaje en medio. Desde arriba, dicen, se ve Portugal sin ponerse de puntillas.
+5,17-10,19 TW#: Una dulcería. El escaparate tiene más almendra que cristal. La puerta está abierta.
+22,17-27,19 TW#: Una casa blanca con azulejos azules junto a la puerta, a la portuguesa. La puerta está abierta.
+3,22-4,22 B: Lo que queda del Puente de Ajuda. Los arcos se quedan a medio río, mirando a Portugal.
+2,1-2,24 &: Carrizos y, detrás, el Guadiana. La otra orilla ya es Portugal.
+17,13 F: La fuente de la plaza. El agua no entiende de fronteras.

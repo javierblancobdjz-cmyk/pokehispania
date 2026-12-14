@@ -236,7 +236,14 @@
 				"valdepasillas_bloque",
 				"pena_blanquinegra",
 				"cerro_casa",
-				"churreria"
+				"churreria",
+				"carretera_olivenza",
+				"nuevo_vivero",
+				"cortijo_toros",
+				"olivenza",
+				"olivenza_iglesia",
+				"olivenza_dulces",
+				"olivenza_casa"
 			],
 			"entrada": {
 				"x": 10,

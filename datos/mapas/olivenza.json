@@ -1,0 +1,233 @@
+{
+	"nombre": "Olivenza",
+	"rotulo": "OLIVENZA · OLIVENÇA",
+	"interior": false,
+	"region": "badajoz",
+	"pesca": "badajoz_pesca",
+	"filas": [
+		"~~&EEEEEEEEEEEEERRREEEEEEEEEEEEEEEEE",
+		"~~&.E....E......RRR...E..........E.E",
+		"~~&..........E..RRR................E",
+		"~~&.............RRR.....KAAAAAAK...E",
+		"~~&..........f..RRR..f..A......A...E",
+		"~~&.TTTTTTTT..E.RRR.....A..KK..A...E",
+		"~~&.TTTTTTTT....RRR.....A..KK..A...E",
+		"~~&.TTTTTTTT....RRR.....A......A...E",
+		"~~&.TTTTTTTT.f..RRR.....KAAAAAAK...E",
+		"~~&.TTTTTTTT....RRR..f.b........b..E",
+		"~~&bWW#WP#WWb...RRR...............EE",
+		"~~&.....,.......RRR........f.......E",
+		"~~&.f....RRkRRRRRRRRRRRRkRR.E......E",
+		"~~&......RRRRRRRRFRRRRRRRRR........E",
+		"~~&.E....RRRRRRRRRRRRRRRRRR....f...E",
+		"~~&......RRRRkRRRRRRRRkRRRR........E",
+		"~~&.............RRR..............E.E",
+		"~~&..TTTTTT..f..RRR...TTTTTT.......E",
+		"~~&..TTTTTT.....RRR.f.TTTTTT.......E",
+		"~~&.bW#P#WWb....RRR..bW#P#WWb......E",
+		"~~&....,........RRR.....,....f.....E",
+		"~~&.,,,,,,,,,,,,,,,,,,,,,,,........E",
+		"~~&BB,,,,,,,,,,,,,,,,,,,,,,...E....E",
+		"~~&..E......E.......E.....f.......EE",
+		"~~&................................E",
+		"~~&EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 16,
+			"y": 0,
+			"a": "carretera_olivenza",
+			"ax": 12,
+			"ay": 36,
+			"dir": "arriba"
+		},
+		{
+			"x": 17,
+			"y": 0,
+			"a": "carretera_olivenza",
+			"ax": 13,
+			"ay": 36,
+			"dir": "arriba"
+		},
+		{
+			"x": 18,
+			"y": 0,
+			"a": "carretera_olivenza",
+			"ax": 14,
+			"ay": 36,
+			"dir": "arriba"
+		},
+		{
+			"x": 8,
+			"y": 10,
+			"a": "olivenza_iglesia",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 7,
+			"y": 19,
+			"a": "olivenza_dulces",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 24,
+			"y": 19,
+			"a": "olivenza_casa",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 19,
+			"y": 2,
+			"tipo": "cartel",
+			"rotulo": "Olivenza",
+			"texto": [
+				"OLIVENZA · OLIVENÇA. Bienvenido. Bem-vindo."
+			]
+		},
+		{
+			"x": 15,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "tio_joaquim",
+			"nombre": "el tío Joaquim",
+			"texto": [
+				"Tío Joaquim: Bom dia, criatura. Aquí decimos «bom dia» por la mañana y «buenas tardes» por la tarde, para repartir.",
+				"Olivenza fue portuguesa hasta 1801. Mi abuelo contaba que la frontera se movió una noche y nadie avisó a las gallinas."
+			]
+		},
+		{
+			"x": 21,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "conceicao",
+			"nombre": "la Conceição",
+			"texto": [
+				"La Conceição: ¿Vienes de Badajoz? Pois has andado un bom bocado.",
+				"Los mayores todavía hablamos el portugués de aquí, el oliventino. Los chiquininos ya lo mezclan todo. Como yo, vaya."
+			]
+		},
+		{
+			"x": 12,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_olivenza",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: Mi avó me riñe en portugués y me da la merienda en español.",
+				"Yo entiendo las dos cosas. Sobre todo la merienda."
+			]
+		},
+		{
+			"x": 19,
+			"y": 16,
+			"tipo": "cartel",
+			"texto": [
+				"Mira el suelo: piedrecitas blancas y negras haciendo dibujos, como en las plazas de Portugal."
+			]
+		},
+		{
+			"x": 6,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "pescador_ajuda",
+			"nombre": "el Zé",
+			"texto": [
+				"El Zé: Ese es el Puente de Ajuda. Por ahí se iba a Elvas andando. Lleva siglos roto y nadie se pone de acuerdo en quién lo arregla.",
+				"Mientras lo discuten, yo pesco. A los barbos les da igual de qué lado pican."
+			]
+		},
+		{
+			"x": 23,
+			"y": 10,
+			"tipo": "cartel",
+			"rotulo": "Castillo",
+			"texto": [
+				"Castillo de Olivenza. La torre del homenaje la mandaron levantar los reyes de Portugal."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 4,
+			"y1": 5,
+			"x2": 11,
+			"y2": 10,
+			"solo": "TW#",
+			"texto": [
+				"Iglesia de Santa María Magdalena, de estilo manuelino, el gótico portugués. Dentro, las columnas se retuercen como sogas. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 24,
+			"y1": 3,
+			"x2": 31,
+			"y2": 8,
+			"solo": "AK",
+			"texto": [
+				"El castillo de Olivenza, con su torre del homenaje en medio. Desde arriba, dicen, se ve Portugal sin ponerse de puntillas."
+			]
+		},
+		{
+			"x1": 5,
+			"y1": 17,
+			"x2": 10,
+			"y2": 19,
+			"solo": "TW#",
+			"texto": [
+				"Una dulcería. El escaparate tiene más almendra que cristal. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 22,
+			"y1": 17,
+			"x2": 27,
+			"y2": 19,
+			"solo": "TW#",
+			"texto": [
+				"Una casa blanca con azulejos azules junto a la puerta, a la portuguesa. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 3,
+			"y1": 22,
+			"x2": 4,
+			"y2": 22,
+			"solo": "B",
+			"texto": [
+				"Lo que queda del Puente de Ajuda. Los arcos se quedan a medio río, mirando a Portugal."
+			]
+		},
+		{
+			"x1": 2,
+			"y1": 1,
+			"x2": 2,
+			"y2": 24,
+			"solo": "&",
+			"texto": [
+				"Carrizos y, detrás, el Guadiana. La otra orilla ya es Portugal."
+			]
+		},
+		{
+			"x1": 17,
+			"y1": 13,
+			"x2": 17,
+			"y2": 13,
+			"solo": "F",
+			"texto": [
+				"La fuente de la plaza. El agua no entiende de fronteras."
+			]
+		}
+	]
+}

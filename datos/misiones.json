@@ -952,6 +952,34 @@
 			"cuantas": 3,
 			"secundaria": true,
 			"necesita_bandera": "inicial_elegido"
+		},
+		{
+			"id": "el_balon_del_vivero",
+			"titulo": "El balón del Nuevo Vivero",
+			"tipo": "recoger",
+			"la_da": "utillero_vivero",
+			"despues_de": "",
+			"resumen": "Busca en Valdepasillas el balón que salió por encima de la grada y llévaselo al utillero del Nuevo Vivero.",
+			"texto_inicio": "Utillero: ¡Otra vez! El delantero ha chutado a puerta y el balón ha salido por encima de la grada. Botó en la carretera y tiró para Valdepasillas. | Si lo ves, tráemelo, que es el bueno. El otro está pinchado.",
+			"texto_pendiente": "Utillero: Por Valdepasillas, seguro. Mira en la hierba alta, que ese balón tiene querencia.",
+			"texto_persona": "",
+			"texto_fin": "Utillero: ¡El bueno! Ni un rasguño. Toma, por la carrera. | Y dile al delantero que la portería es lo blanco. Lo de abajo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "balon_vivero",
+			"cuantas": 1,
+			"secundaria": true
 		}
 	],
 	"personas": {
@@ -1207,6 +1235,30 @@
 			"x": 2,
 			"y": 13
 		},
+		"taquillera_vivero": {
+			"nombre": "la taquillera",
+			"mapa": "carretera_olivenza",
+			"x": 10,
+			"y": 10
+		},
+		"aficionado_aparcamiento": {
+			"nombre": "el Pepe Luis",
+			"mapa": "carretera_olivenza",
+			"x": 14,
+			"y": 11
+		},
+		"casero_norte": {
+			"nombre": "el casero",
+			"mapa": "carretera_olivenza",
+			"x": 25,
+			"y": 10
+		},
+		"mayoral_sur": {
+			"nombre": "el mayoral",
+			"mapa": "carretera_olivenza",
+			"x": 16,
+			"y": 30
+		},
 		"mama": {
 			"nombre": "Mamá",
 			"mapa": "casa",
@@ -1370,7 +1422,7 @@
 			"y": 2
 		},
 		"chelo_disfraces": {
-			"nombre": "la Chelo",
+			"nombre": "la Maruja",
 			"mapa": "cerro_casa",
 			"x": 6,
 			"y": 2
@@ -1416,6 +1468,12 @@
 			"mapa": "cortijo",
 			"x": 3,
 			"y": 5
+		},
+		"casera_cortijo": {
+			"nombre": "la casera",
+			"mapa": "cortijo_toros",
+			"x": 6,
+			"y": 2
 		},
 		"vaquero_cipriano": {
 			"nombre": "Cipriano, el vaquero",
@@ -1680,6 +1738,78 @@
 			"mapa": "museo",
 			"x": 6,
 			"y": 5
+		},
+		"utillero_vivero": {
+			"nombre": "el utillero",
+			"mapa": "nuevo_vivero",
+			"x": 4,
+			"y": 9
+		},
+		"delantero_vivero": {
+			"nombre": "el delantero",
+			"mapa": "nuevo_vivero",
+			"x": 13,
+			"y": 5
+		},
+		"portero_vivero": {
+			"nombre": "el portero",
+			"mapa": "nuevo_vivero",
+			"x": 3,
+			"y": 5
+		},
+		"abonado_vivero": {
+			"nombre": "el tío Marcelino",
+			"mapa": "nuevo_vivero",
+			"x": 11,
+			"y": 2
+		},
+		"tio_joaquim": {
+			"nombre": "el tío Joaquim",
+			"mapa": "olivenza",
+			"x": 15,
+			"y": 13
+		},
+		"conceicao": {
+			"nombre": "la Conceição",
+			"mapa": "olivenza",
+			"x": 21,
+			"y": 14
+		},
+		"nino_olivenza": {
+			"nombre": "un niño",
+			"mapa": "olivenza",
+			"x": 12,
+			"y": 14
+		},
+		"pescador_ajuda": {
+			"nombre": "el Zé",
+			"mapa": "olivenza",
+			"x": 6,
+			"y": 22
+		},
+		"avo_gloria": {
+			"nombre": "la avó Glória",
+			"mapa": "olivenza_casa",
+			"x": 6,
+			"y": 3
+		},
+		"fatima_dulces": {
+			"nombre": "la Fátima",
+			"mapa": "olivenza_dulces",
+			"x": 3,
+			"y": 3
+		},
+		"turista_dulces": {
+			"nombre": "un turista",
+			"mapa": "olivenza_dulces",
+			"x": 8,
+			"y": 4
+		},
+		"rosario_iglesia": {
+			"nombre": "la Rosário",
+			"mapa": "olivenza_iglesia",
+			"x": 4,
+			"y": 4
 		},
 		"guia_palacio": {
 			"nombre": "la guía del palacio",
@@ -2102,7 +2232,7 @@
 			"y": 15
 		},
 		"abuela_patos": {
-			"nombre": "la tía Felisa",
+			"nombre": "la tía Nati",
 			"mapa": "valdepasillas",
 			"x": 31,
 			"y": 6

@@ -1,0 +1,166 @@
+// Mapa «carretera_olivenza». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz grande, etapa 3 (plano v8 de Javier, 14-12): la carretera de Olivenza. Sale del Cerro de Reyes (arriba, 22-24) y
+// baja hacia el suroeste por la vega, junto al Guadiana, que aquí va hacia el sur. Arriba, el estadio Nuevo Vivero, pegado
+// al río, con aparcamiento y taquillas. Después, las dehesas y fincas de toros bravos: se miran desde la cerca, no se pisa
+// el cercado. Fincas y personas, inventadas. Abajo (12-14), Olivenza. Hierba alta con alimañas; ningún entrenador.
+
+nombre: Carretera de Olivenza
+rotulo: CARRETERA DE OLIVENZA
+interior: no
+region: badajoz
+pesca: badajoz_pesca
+hierba j: dehesa_olivenza
+
+MAPA
+   0         1         2         3 
+   0123456789012345678901234567890123
+00 ~~~&EEEEEEEEEEEEEEEEEERRREEEEEEEEE
+01 ~~~&.E.........E..i...RRR..E...E.E
+02 ~~~&..i..E............RRR........E
+03 ~~~&...............E..RRR.vvvvvvvE
+04 ~~~&...TTTTTTTTTT.....RRR.v.....vE
+05 ~~~&...TTTTTTTTTT...i.RRR.v.E...vE
+06 ~~~&...TTTTTTTTTT.....RRR.v.....vE
+07 ~~~&...TTTTTTTTTT.....RRR.v....EvE
+08 ~~~&.i.TTTTTTTTTT.....RRR.v..E..vE
+09 ~~~&...WW#WWP#WW#.....RRR.vvvvvvvE
+10 ~~~&..RkRRRRRRRRRkRRRRRRR........E
+11 ~~~&..RRRRRRRRRRRRRRRRRRR...E....E
+12 ~~~&..RRRRRRRRRRRRRRRRRRR........E
+13 ~~~&..................RRR..f...E.E
+14 ~~~&.E............i..RRR....jjjj.E
+15 ~~~&...f......E.....RRR...E.jjjj.E
+16 ~~~&..jjjE......E..RRR......jjjj.E
+17 ~~~&..jjj...f.....RRR.....jjj.E..E
+18 ~~~&..jjj........RRR......jjj....E
+19 ~~~&..E.........RRR.......jjjf...E
+20 ~~~&.......E...RRR....jj...E..j..E
+21 ~~~&....f.....RRR.....jj.f...jjE.E
+22 ~~~&.........RRR....E............E
+23 ~~~&.E....f.RRR.........E........E
+24 ~~~&........RRR..............E...E
+25 ~~~&.....E..RRR.f................E
+26 ~~~&........RRR...vvvvvvvvvvvvvvvE
+27 ~~~&.TTTTTT.RRR...v.........E...vE
+28 ~~~&.TTTTTT.RRR...v..E..........vE
+29 ~~~&.W#P#WW.RRR...v.......E.....vE
+30 ~~~&...,....RRR...v.............vE
+31 ~~~&...,,,,,RRR...v...........E.vE
+32 ~~~&........RRR...v.E..E........vE
+33 ~~~&..f.....RRR...v.............vE
+34 ~~~&.....E..RRR...vvvvvvvvvvvvvvvE
+35 ~~~&.E......RRR.......E........E.E
+36 ~~~&........RRR..E..f.......E....E
+37 ~~~&EEEEEEEERRREEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+22,0 -> valdepasillas 26,28 arriba
+23,0 -> valdepasillas 27,28 arriba
+24,0 -> valdepasillas 28,28 arriba
+12,37 -> olivenza 16,1 abajo
+13,37 -> olivenza 17,1 abajo
+14,37 -> olivenza 18,1 abajo
+12,9 -> nuevo_vivero 8,10 arriba
+7,29 -> cortijo_toros 5,7 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// ---- el Nuevo Vivero
+COSA 18,9
+tipo: cartel
+rotulo: Nuevo Vivero
+texto: ESTADIO NUEVO VIVERO. Taquillas, a la izquierda. Los domingos, paciencia.
+
+COSA 10,10
+tipo: npc
+sprite: personas/guia
+id: taquillera_vivero
+nombre: la taquillera
+texto: Taquillera: Hoy no hay partido, así que la entrada es gratis y el espectáculo, también: no hay. | Pasa si quieres. Están entrenando, y el utillero anda buscando un balón, para variar.
+
+COSA 14,11
+tipo: npc
+sprite: personas/vecino
+id: aficionado_aparcamiento
+nombre: el Pepe Luis
+texto: El Pepe Luis: Vengo los martes a coger sitio para el domingo. | Sí, ya sé que el aparcamiento está vacío. Pero el mío es este.
+
+// ---- las dehesas de toros bravos. Los toros llevan «adorno: si»: se ven tras la cerca y no hace falta poder llegar a ellos.
+COSA 28,6
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro bravo, negro como un tizón. Te mira sin moverse. Mejor así.
+
+COSA 30,5
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro bravo pasta a su aire. La cerca está para algo.
+
+COSA 22,30
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro enorme, tumbado a la sombra de la encina. No tiene pinta de querer visitas.
+
+COSA 27,31
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro bravo. Rasca el suelo con la pezuña, por si acaso.
+
+COSA 29,28
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro joven. Te sigue con la mirada hasta que te cansas tú.
+
+COSA 24,28
+tipo: cosa
+sprite: personas/toro
+adorno: si
+texto: Un toro bravo come bellotas, que en la dehesa hay para todos.
+
+COSA 25,10
+tipo: npc
+sprite: personas/vaquero
+id: casero_norte
+nombre: el casero
+texto: Casero: Toros bravos, criatura. Se miran desde aquí y se dejan en paz. | Viven sueltos en la dehesa cuatro o cinco años, comiendo hierba y bellota. Mejor que tú y que yo.
+
+COSA 16,30
+tipo: npc
+sprite: personas/guarda_campo
+id: mayoral_sur
+nombre: el mayoral
+texto: Mayoral: La cerca no es para que no salgan ellos: es para que no entres tú. | En la dehesa cabe todo: el toro, la encina, la garcilla que le quita los bichos del lomo… Cada uno a lo suyo.
+
+COSA 17,25
+tipo: cartel
+texto: DEHESAS Y FINCAS DE TOROS BRAVOS. No pasar de la cerca. Ganado suelto.
+
+COSA 11,35
+tipo: cartel
+sprite: casillas/cartel_abajo
+rotulo: Olivenza
+texto: Olivenza, todo recto. Olivença, sempre em frente.
+
+COSA 25,1
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Cerro de Reyes
+texto: Carretera de Olivenza. Arriba, el Cerro de Reyes y Badajoz.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+7,4-16,9 TW#: Estadio Nuevo Vivero, la casa del Badajoz desde 1999. Antes jugaba en El Vivero, al otro lado del río. La puerta está abierta.
+26,3-32,9 v: La cerca de una finca de toros bravos. Aguanta lo que tiene que aguantar.
+18,26-32,34 v: La cerca de la dehesa. Al otro lado, encinas y toros bravos.
+5,27-10,29 TW#: Un cortijo encalado, con el zócalo pintado de añil. La puerta está abierta.
+3,1-3,36 &: Carrizos. Detrás, el Guadiana baja aquí hacia el sur, ancho y tranquilo, camino de Olivenza y de Portugal.
+28,14-31,16 j: Jaras entre las encinas. Algo corretea por debajo.

@@ -116,7 +116,9 @@ def mundo():
 
 def leer_fichas(carpeta):
     fichas, errores = [], []
-    for ruta in sorted(glob.glob(os.path.join(carpeta, '*.txt'))):
+    # Orden natural: S9 antes que S16 (por letras, «S16_» se colaba delante de «S1_»).
+    natural = lambda r: [int(x) if x.isdigit() else x for x in __import__('re').split(r'(\d+)', os.path.basename(r))]
+    for ruta in sorted(glob.glob(os.path.join(carpeta, '*.txt')), key=natural):
         nombre = os.path.basename(ruta)
         ficha = {}
         for k, linea in enumerate(open(ruta, encoding='utf-8-sig'), 1):

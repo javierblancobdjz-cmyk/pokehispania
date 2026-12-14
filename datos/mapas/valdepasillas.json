@@ -35,8 +35,8 @@
 		"E.....,,,,,,,,,,,,,,,,RRRRRRRRRRRRRRRRRRRR",
 		"E.........................RRR............E",
 		"E..i........i...f...i...f.RRR....i..f..i.E",
-		"EE.....................E..vvv.E.........EE",
-		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"EE.....................E..RRR.E.........EE",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEERRREEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
@@ -62,6 +62,30 @@
 			"ax": 5,
 			"ay": 20,
 			"dir": "arriba"
+		},
+		{
+			"x": 26,
+			"y": 29,
+			"a": "carretera_olivenza",
+			"ax": 22,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 27,
+			"y": 29,
+			"a": "carretera_olivenza",
+			"ax": 23,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 28,
+			"y": 29,
+			"a": "carretera_olivenza",
+			"ax": 24,
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 41,
@@ -172,9 +196,9 @@
 			"tipo": "npc",
 			"sprite": "personas/abuela_petra",
 			"id": "abuela_patos",
-			"nombre": "la tía Felisa",
+			"nombre": "la tía Nati",
 			"texto": [
-				"Tía Felisa: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no.",
+				"Tía Nati: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no.",
 				"Ahora les echo lechuga. Me miran peor, pero están más finos."
 			]
 		},
@@ -230,8 +254,20 @@
 			"sprite": "casillas/cartel_abajo",
 			"rotulo": "Olivenza",
 			"texto": [
-				"Carretera de Olivenza. Recién asfaltada: no se pisa hasta que seque."
+				"Carretera de Olivenza. Abajo, el estadio Nuevo Vivero, las dehesas de toros bravos y Olivenza."
 			]
+		},
+		{
+			"x": 16,
+			"y": 21,
+			"tipo": "recoger",
+			"objeto_mision": "balon_vivero",
+			"sprite": "casillas/balon",
+			"texto": [
+				"Un balón blanco y negro entre la hierba alta. Alguien le ha puesto «NUEVO VIVERO» con rotulador.",
+				"Te lo llevas."
+			],
+			"bandera": "cogido_valdepasillas_16_21"
 		},
 		{
 			"x": 14,
@@ -315,16 +351,6 @@
 			"solo": "y",
 			"texto": [
 				"Césped alto, levantado a trozos. Hozaduras de jabalí."
-			]
-		},
-		{
-			"x1": 26,
-			"y1": 28,
-			"x2": 28,
-			"y2": 28,
-			"solo": "v",
-			"texto": [
-				"Vallas. Al otro lado, la carretera de Olivenza baja por la vega."
 			]
 		},
 		{

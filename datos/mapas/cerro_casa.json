@@ -39,9 +39,9 @@
 			"tipo": "npc",
 			"sprite": "personas/tomasa",
 			"id": "chelo_disfraces",
-			"nombre": "la Chelo",
+			"nombre": "la Maruja",
 			"texto": [
-				"La Chelo: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río.",
+				"La Maruja: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río.",
 				"El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar."
 			]
 		},

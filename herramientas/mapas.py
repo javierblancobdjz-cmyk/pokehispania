@@ -415,7 +415,7 @@ def recorrido(mapas, cas, inicio, traza=None):
     for c in todas:
         o = cosa(c); cl = clase_de(o)
         donde = '%s.txt, línea %d' % (c[0], o.get('_linea', 0))
-        if cl in ('coger', 'nada', 'aparta') and c not in est['hechas']:
+        if cl in ('coger', 'nada', 'aparta') and c not in est['hechas'] and not o.get('adorno'):   # «adorno: si» = se ve y no se toca (un toro tras la cerca)
             errores.append('%s: no se puede llegar andando hasta la cosa de %d,%d (%s)' % (donde, o['x'], o['y'], o.get('nombre', o.get('tipo', ''))))
         elif cl == 'prueba' and c not in est['hechas']:
             errores.append('%s: la prueba de %d,%d no se puede cumplir: no se llega hasta ella o no se puede reunir lo que pide («%s»)' % (donde, o['x'], o['y'], o.get('pide', '')))
@@ -671,6 +671,8 @@ def comprobar(carpeta):
             if pisable(m, s['x'], s['y']) and (s['x'], s['y']) not in alcanzado:
                 errores.append('%s, línea %d: no se puede llegar andando a la salida de %d,%d: queda una zona sin salida' % (F, s['_linea'], s['x'], s['y']))
         for o in m['objetos']:
+            if o.get('adorno'):
+                continue                                      # adorno: no hace falta poder llegar
             if 0 <= o['y'] < len(filas) and 0 <= o['x'] < ancho:
                 if not any((o['x'] + dx, o['y'] + dy) in alcanzado for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (o['x'], o['y']) not in alcanzado:
                     errores.append('%s, línea %d: no se puede llegar andando hasta la cosa de %d,%d (%s)' % (F, o['_linea'], o['x'], o['y'], o.get('nombre', o.get('tipo', ''))))

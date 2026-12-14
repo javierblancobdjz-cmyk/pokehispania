@@ -1,0 +1,47 @@
+// Mapa «olivenza_casa». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La avó Glória cura a las alimañas: Olivenza está lejos del hospital.
+
+nombre: Casa de la avó Glória
+rotulo: CASA DE LA AVÓ GLÓRIA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLsssssCCsx
+02 xssssssssssx
+03 xssMMssssssx
+04 xssMMssssssx
+05 xssssssssssx
+06 xLsssssssaax
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> olivenza 24,20 abajo
+6,8 -> olivenza 24,20 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/abuela_petra
+id: avo_gloria
+nombre: la avó Glória
+guion: curar
+texto: Avó Glória: Entra, menino, entra. Tus bichinhos vienen cansados del camino. | Un caldinho y a dormir, que eso lo cura todo, aquí y en Portugal.
+texto_despues: Avó Glória: Pronto. Ya están como nuevos. Y tú come algo, que estás muy delgado.
+
+COSA 1,1
+tipo: invisible
+texto: Un gallo de barro pintado, de los portugueses, y al lado una Virgen de Guadalupe. No se llevan mal.
+
+COSA 1,6
+tipo: invisible
+texto: Una radio que coge emisoras de los dos lados. Ahora mismo suena un fado. O una copla. Es difícil saberlo.

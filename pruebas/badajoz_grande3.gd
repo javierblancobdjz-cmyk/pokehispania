@@ -168,10 +168,10 @@ func _correr() -> void:
 	ok(r == "mapa" and aqui("santa_marina", 1, 13), "del Cerro de Reyes se sale al este a Santa Marina (%s, %s)" % [r, donde()])
 	r = await ir_a(0, 13)
 	ok(r == "mapa" and aqui("valdepasillas", 40, 24), "y de Santa Marina se vuelve al Cerro de Reyes (%s, %s)" % [r, donde()])
-	ok(camino(27, 29) == null and M.letra(27, 28) == "v", "la carretera de Olivenza está cortada con vallas hasta la etapa siguiente")
+	ok(M.letra(27, 28) == "R" and M.letra(27, 29) == "R", "y al sur sale la carretera de Olivenza (la recorre badajoz_grande4.gd)")
 
 	# 3. Las cuatro casas.
-	var casas := {"churreria": [Vector2i(33, 19), Vector2i(3, 3), "La Loli:"], "cerro_casa": [Vector2i(7, 23), Vector2i(6, 2), "La Chelo:"], "pena_blanquinegra": [Vector2i(4, 16), Vector2i(5, 2), "Presidente:"], "valdepasillas_bloque": [Vector2i(16, 6), Vector2i(6, 3), "Tía Remedios:"]}
+	var casas := {"churreria": [Vector2i(33, 19), Vector2i(3, 3), "La Loli:"], "cerro_casa": [Vector2i(7, 23), Vector2i(6, 2), "La Maruja:"], "pena_blanquinegra": [Vector2i(4, 16), Vector2i(5, 2), "Presidente:"], "valdepasillas_bloque": [Vector2i(16, 6), Vector2i(6, 3), "Tía Remedios:"]}
 	for c in casas:
 		var puerta: Vector2i = casas[c][0]
 		var quien: Vector2i = casas[c][1]

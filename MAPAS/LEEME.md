@@ -318,3 +318,5 @@ MIRAR
 - Los datos de verdad (fechas, medidas, nombres) se contrastan antes de escribirlos; la lista de lo contrastado y lo que no está en Drive: `POKEHISPANIA/mirar_cosas_textos_2026-12-14.md`.
 
 - **Alguien que regala algo una sola vez** (la Fermina y las zapatillas, en `badajoz.txt`): `guion: regalo`, `objeto: <id de datos/objetos.json>`, `bandera: <marca>`, `texto` (lo que dice antes de darlo), `texto_como` (cómo se usa, una línea) y `texto_despues` (lo que dice las demás veces). Si además lleva `vista` y `mira`, llama al jugador al pasar, como un entrenador pero sin combate. Nunca se dan dos.
+
+**Adornos (14-12).** Una cosa con `adorno: si` se ve pero no hace falta poder llegar hasta ella (los toros bravos detrás de la cerca, en `carretera_olivenza.txt`). Sin eso, el comprobador exige que a toda cosa se pueda llegar andando. Lo que haya que decir de un adorno va en `MIRAR`, sobre la cerca.

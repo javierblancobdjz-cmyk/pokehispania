@@ -1,0 +1,74 @@
+// Mapa «nuevo_vivero». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El estadio por dentro: grada y césped. Hoy no hay partido: entrenan.
+// El utillero da el recado del balón (MISIONES/S16). El partido de los domingos no está hecho.
+
+nombre: Estadio Nuevo Vivero
+rotulo: NUEVO VIVERO
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901234567
+00 xxxxxxxxxxxxxxxxxx
+01 xggggggggggggggggx
+02 xssssssssssssssssx
+03 xs..............sx
+04 xs..............sx
+05 xs..............sx
+06 xs..............sx
+07 xs..............sx
+08 xs..............sx
+09 xssssssssssssssssx
+10 xgggggggssgggggggx
+11 xxxxxxxxaaxxxxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+8,11 -> carretera_olivenza 12,10 abajo
+9,11 -> carretera_olivenza 12,10 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,9
+tipo: npc
+sprite: personas/ayudante
+id: utillero_vivero
+nombre: el utillero
+texto: Utillero: Yo cuento balones. Salen doce y vuelven once. Todos los días.
+
+COSA 13,5
+tipo: npc
+sprite: personas/mozo
+id: delantero_vivero
+nombre: el delantero
+texto: Delantero: Estoy ensayando el chut. Potencia tengo. Lo que me falla es la dirección. | El utillero dice que apunte a lo blanco. Yo veo blanco por todas partes.
+
+COSA 3,5
+tipo: npc
+sprite: personas/guarda
+id: portero_vivero
+nombre: el portero
+texto: Portero: Llevo toda la mañana sin tocar un balón. No sé si es que soy muy bueno o que él es muy malo. | No se lo digas.
+
+COSA 11,2
+tipo: npc
+sprite: personas/abuelo
+id: abonado_vivero
+nombre: el tío Marcelino
+texto: Tío Marcelino: Abonado desde que se abrió, en 1999. Vengo también a los entrenamientos, que son más tranquilos y se pierde igual.
+
+COSA 6,1
+tipo: invisible
+texto: El marcador: Local 0, Visitante 0. Lleva así desde el jueves.
+
+COSA 14,1
+tipo: invisible
+texto: La grada, blanca y negra. En un asiento hay una almohadilla con las iniciales bordadas.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+2,3-15,8 .: El césped del Nuevo Vivero. Recién cortado y con rayas, como un pijama.

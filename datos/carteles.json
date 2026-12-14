@@ -156,6 +156,20 @@
 			],
 			"nombre": "VALDEPASILLAS",
 			"subtitulo": "En diagonal se llega antes"
+		},
+		"carretera_olivenza": {
+			"mapas": [
+				"carretera_olivenza"
+			],
+			"nombre": "CARRETERA DE OLIVENZA",
+			"subtitulo": "El toro, desde la cerca"
+		},
+		"olivenza": {
+			"mapas": [
+				"olivenza"
+			],
+			"nombre": "OLIVENZA",
+			"subtitulo": "Hijas de España y nietas de Portugal"
 		}
 	}
 }

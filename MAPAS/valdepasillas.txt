@@ -2,7 +2,7 @@
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
 // Badajoz grande, etapa 3 (plano v8 de Javier, 14-12): Valdepasillas. La avenida de Sinforiano Madroñero entra por arriba
 // (3-5, viene del Puente Real por el Paseo Fluvial) y baja EN DIAGONAL hasta el Cerro de Reyes (abajo a la derecha).
-// Del Cerro de Reyes se sale al este a Santa Marina (41,23-25) y al sur a la carretera de Olivenza (26-28).
+// Del Cerro de Reyes se sale al este a Santa Marina (41,23-25) y al sur a la carretera de Olivenza (26-28,29).
 // El parque tiene césped alto con alimañas (y jabalíes de noche), pero ningún entrenador: en la ciudad no se pelea.
 
 nombre: Valdepasillas
@@ -42,8 +42,8 @@ MAPA
 25 E.....,,,,,,,,,,,,,,,,RRRRRRRRRRRRRRRRRRRR
 26 E.........................RRR............E
 27 E..i........i...f...i...f.RRR....i..f..i.E
-28 EE.....................E..vvv.E.........EE
-29 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+28 EE.....................E..RRR.E.........EE
+29 EEEEEEEEEEEEEEEEEEEEEEEEEERRREEEEEEEEEEEEE
 FIN
 
 SALIDAS
@@ -51,6 +51,9 @@ SALIDAS
 3,0 -> paseo_oeste 3,20 arriba
 4,0 -> paseo_oeste 4,20 arriba
 5,0 -> paseo_oeste 5,20 arriba
+26,29 -> carretera_olivenza 22,1 abajo
+27,29 -> carretera_olivenza 23,1 abajo
+28,29 -> carretera_olivenza 24,1 abajo
 41,23 -> santa_marina 1,12 derecha
 41,24 -> santa_marina 1,13 derecha
 41,25 -> santa_marina 1,14 derecha
@@ -92,8 +95,8 @@ COSA 31,6
 tipo: npc
 sprite: personas/abuela_petra
 id: abuela_patos
-nombre: la tía Felisa
-texto: Tía Felisa: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no. | Ahora les echo lechuga. Me miran peor, pero están más finos.
+nombre: la tía Nati
+texto: Tía Nati: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no. | Ahora les echo lechuga. Me miran peor, pero están más finos.
 
 COSA 27,8
 tipo: npc
@@ -126,7 +129,14 @@ COSA 25,26
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Olivenza
-texto: Carretera de Olivenza. Recién asfaltada: no se pisa hasta que seque.
+texto: Carretera de Olivenza. Abajo, el estadio Nuevo Vivero, las dehesas de toros bravos y Olivenza.
+
+// El balón del Nuevo Vivero (secundaria S16): cayó entre el césped alto del jardincillo. Se recoge una vez.
+COSA 16,21
+tipo: recoger
+objeto_mision: balon_vivero
+sprite: casillas/balon
+texto: Un balón blanco y negro entre la hierba alta. Alguien le ha puesto «NUEVO VIVERO» con rotulador. | Te lo llevas.
 
 COSA 14,18
 tipo: npc
@@ -144,5 +154,4 @@ MIRAR
 33,4-36,5 ~: El estanque del parque. Los patos hacen cola delante del banco.
 24,4-28,6 y: Césped alto. Algo se mueve dentro.
 33,10-37,12 y: Césped alto, levantado a trozos. Hozaduras de jabalí.
-26,28-28,28 v: Vallas. Al otro lado, la carretera de Olivenza baja por la vega.
 31,24 F: La fuente del Cerro de Reyes.

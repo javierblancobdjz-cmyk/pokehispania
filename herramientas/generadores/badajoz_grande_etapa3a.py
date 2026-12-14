@@ -119,8 +119,8 @@ COSA 31,6
 tipo: npc
 sprite: personas/abuela_petra
 id: abuela_patos
-nombre: la tía Felisa
-texto: Tía Felisa: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no. | Ahora les echo lechuga. Me miran peor, pero están más finos.
+nombre: la tía Nati
+texto: Tía Nati: Vengo a echarles pan a los patos y el médico de los patos dice que no, que pan no. | Ahora les echo lechuga. Me miran peor, pero están más finos.
 
 COSA 27,8
 tipo: npc
@@ -222,15 +222,15 @@ tipo: invisible
 texto: La mesa de la junta: una quiniela a medio rellenar y un plato de aceitunas.
 """)
 
-dentro('cerro_casa', 'Casa del Cerro de Reyes', 'CASA DEL CERRO', ['Una casa del Cerro de Reyes: la Chelo, que cose disfraces de Carnaval.'], [
+dentro('cerro_casa', 'Casa del Cerro de Reyes', 'CASA DEL CERRO', ['Una casa del Cerro de Reyes: la Maruja, que cose disfraces de Carnaval.'], [
     'xxxxxxxxxxxx', 'xLsssssLLLsx', 'xssssssssssx', 'xssssMMssssx', 'xssssssssssx', 'xsaaasssssCx', 'xsaaasssssCx', 'xssssssssssx', 'xxxxxaaxxxxx'],
     '5,8 -> valdepasillas 7,24 abajo\n6,8 -> valdepasillas 7,24 abajo', """
 COSA 6,2
 tipo: npc
 sprite: personas/tomasa
 id: chelo_disfraces
-nombre: la Chelo
-texto: La Chelo: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río. | El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar.
+nombre: la Maruja
+texto: La Maruja: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río. | El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar.
 
 COSA 8,1
 tipo: invisible

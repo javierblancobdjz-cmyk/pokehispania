@@ -787,5 +787,37 @@
 			"nivel_max": 6,
 			"solo_noche": true
 		}
+	],
+	"dehesa_olivenza": [
+		{
+			"id": "gazapin",
+			"peso": 26,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "patirroja",
+			"peso": 24,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "bueyerita",
+			"peso": 20,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "rabonegro",
+			"peso": 14,
+			"nivel_min": 5,
+			"nivel_max": 6
+		}
 	]
 }

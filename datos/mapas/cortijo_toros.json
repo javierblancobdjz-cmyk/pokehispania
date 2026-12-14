@@ -1,0 +1,73 @@
+{
+	"nombre": "Cortijo de los toros",
+	"rotulo": "CORTIJO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLssssssCCx",
+		"xssssssssssx",
+		"xssMMMsssssx",
+		"xssssssssssx",
+		"xssssssaaasx",
+		"xLsssssaaasx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "carretera_olivenza",
+			"ax": 7,
+			"ay": 30,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "carretera_olivenza",
+			"ax": 7,
+			"ay": 30,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "casera_cortijo",
+			"nombre": "la casera",
+			"texto": [
+				"Casera: Pasa, que con este sol no se puede estar fuera.",
+				"Aquí criamos toros bravos, y entre las encinas hay de todo lo demás sin que nadie lo críe: conejos, perdices, garcillas… La dehesa da de comer a mucha gente que no paga."
+			]
+		},
+		{
+			"x": 3,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"En la mesa, un botijo sudando y media hogaza. El botijo gana."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Cencerros de todos los tamaños, colgados por orden. El más grande tiene nombre: «El Catedrático»."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una foto vieja: el cortijo, las mismas encinas y un perro que mira a la cámara como si le debiera dinero."
+			]
+		}
+	]
+}

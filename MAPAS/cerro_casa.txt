@@ -1,6 +1,6 @@
 // Mapa «cerro_casa». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Una casa del Cerro de Reyes: la Chelo, que cose disfraces de Carnaval.
+// Una casa del Cerro de Reyes: la Maruja, que cose disfraces de Carnaval.
 
 nombre: Casa del Cerro de Reyes
 rotulo: CASA DEL CERRO
@@ -33,8 +33,8 @@ COSA 6,2
 tipo: npc
 sprite: personas/tomasa
 id: chelo_disfraces
-nombre: la Chelo
-texto: La Chelo: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río. | El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar.
+nombre: la Maruja
+texto: La Maruja: Coso disfraces para el Carnaval. Este año mi comparsa va de camalote: todo verde y no hay quien nos saque del río. | El año pasado fuimos de cigüeñas. Ganamos el premio al disfraz más difícil de sentar.
 
 COSA 8,1
 tipo: invisible
