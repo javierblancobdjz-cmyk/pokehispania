@@ -131,6 +131,7 @@ func _bucle() -> void:
 	Partida.marcar_vista(rival["especie"])
 	queue_redraw()
 	await _entrada("maleza" if salvaje else str(rival.get("entrada", "coto")))
+	Sonido.grito(rival["especie"])
 	if salvaje:
 		await P.decir("¡Ha salido %s!" % fr["nombre"])
 	_apunta()
@@ -262,6 +263,7 @@ func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: boo
 	defensor["vida"] = max(0, defensor["vida"] - g["danio"])
 	golpe_a = "rival" if soy_yo else "mia"
 	golpe_t = 0.45
+	Sonido.efecto("golpe")
 	if g["eficacia"] > 1.0 and P.panel != null: P.panel.vibrar(P.panel.VIBRA_GOLPE)  # golpe fuerte: vibración más larga
 	queue_redraw()
 	await _esperar_barras()
@@ -291,6 +293,7 @@ func _rival_cae() -> bool:
 		vista["rival"] = -1.0
 		Partida.marcar_vista(rival["especie"])
 		queue_redraw()
+		Sonido.grito(rival["especie"])
 		await P.decir("¡Sale %s!" % Alimana.nombre(rival))
 		return false
 	if salvaje and nueva:
@@ -318,6 +321,7 @@ func _dar_exp(cantidad: int) -> void:
 			queue_redraw()
 			match e["tipo"]:
 				"nivel":
+					Sonido.efecto("nivel")
 					await P.decir("¡%s sube al nivel %d!" % [e["nombre"], e["nivel"]])
 				"ataque":
 					await P.decir("¡%s aprende %s!" % [e["nombre"], Datos.ataques[e["ataque"]]["nombre"]])
@@ -354,6 +358,7 @@ func _intento_captura(factor: float = 1.0) -> bool:
 	P.cerrar(aviso)
 	if dentro and P.panel != null: P.panel.vibrar(P.panel.VIBRA_CAPTURA)  # captura: vibración más larga
 	if dentro:
+		Sonido.efecto("captura")
 		var nombre := Alimana.nombre(rival)
 		if captura_fija:
 			# Se captura para marcarla y soltarla: no va al equipo, pero consta en el Cuaderno.

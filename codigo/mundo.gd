@@ -180,6 +180,7 @@ func _al_llegar() -> void:
 		return
 	if await _pisar_escondido() or await _vigilancia() or await _seguir_rastro():
 		return
+	if await HierbaViva.al_pisar(self) or await Revanchas.al_pisar(self): return  # mata que se mueve; vencido que pide la revancha
 	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
 			sin_encuentros -= 1
@@ -324,6 +325,7 @@ func _guion(o: Dictionary) -> void:
 		return
 	if await _guion_de_ruta(o):
 		return
+	if await Revanchas.al_hablar(self, o): return  # un vencido con la revancha lista
 	match str(o.get("guion", "")):
 		"curar":
 			await P.decir(o.get("texto", ["Descansáis un rato."]))
@@ -727,6 +729,7 @@ func _vigilancia() -> bool:
 	var puesto := Vector2i(int(o["x"]), int(o["y"]))
 	var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
 	_alerta = o
+	Sonido.efecto("alerta")
 	queue_redraw()
 	print("VISTA ", o.get("id", ""))
 	await principal.pausa(0.8)
@@ -1247,6 +1250,7 @@ func _draw() -> void:
 				_perfilar(l, x, y, p)
 	if not exterior:
 		_pintar_salidas_interior(cam)
+	HierbaViva.pintar(self, cam)  # la mata de hierba alta que se agita
 	for o in mapa.get("objetos", []):
 		var tipo := str(o.get("tipo", ""))
 		if tipo == "invisible" or not objeto_visible(o) or str(o.get("oculto", "")) == "si":
@@ -1328,6 +1332,7 @@ func _draw() -> void:
 			letrero += ("  ·  " if letrero != "" else "") + _beta
 		UI.texto(self, Vector2(10, (pantalla.y - tapa) * scale.y - 30), letrero, 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
+	Revanchas.pintar(self, cam)  # bocadillo de los vencidos que piden la revancha
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		var tam := 34
 		var w := UI.ancho_texto(rot, tam) + 104

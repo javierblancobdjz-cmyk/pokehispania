@@ -1,0 +1,17 @@
+// jara agitándose hacia la derecha (dibujo 2 de 2 de la hierba que se mueve; sale de herramientas/hierba_mueve.py)
+......G......G..
+.....G....G....G
+.....GD..GGD..GG
+....GGD.GGGD.GGG
+....GDDwGGDDGGDD
+..GGDwywGDDGGDDG
+..GGDDwGDDGGDwDG
+..GDDDGGDDGDwywG
+..GDDGGDDDGDDwDG
+.GDDGDDdDGDDDGDD
+.DDdGDDdDDDdDGDd
+.DDdDDddDDddDDDd
+.DdddDdddDdddDdd
+.ddd.ddd.ddd.dd.
+................
+................

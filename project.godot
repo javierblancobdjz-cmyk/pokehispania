@@ -15,6 +15,9 @@ Partida="*res://codigo/partida.gd"
 Red="*res://codigo/red.gd"
 Nube="*res://codigo/nube.gd"
 Misiones="*res://codigo/misiones.gd"
+Sonido="*res://codigo/sonido.gd"
+HierbaViva="*res://codigo/hierba_viva.gd"
+Revanchas="*res://codigo/revanchas.gd"
 
 [display]
 

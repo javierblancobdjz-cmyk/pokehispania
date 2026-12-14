@@ -1,0 +1,14 @@
+{
+	"_leeme": "Revanchas (codigo/revanchas.gd). Un entrenador ya vencido (persona con combate fijo que no es rival de una misión ni jefe) ofrece la revancha cuando se han andado «pasos» casillas desde que se le venció (o desde la última revancha ganada). Su equipo sube de sube_min a sube_max niveles cada alimaña, más sube_por_ganada por cada revancha ya ganada (hasta sube_tope en total), y cambia de etapa si su ficha lo dice. Al ganar paga parte_perras de lo que pagó la primera vez (perras_min como poco). excluidos: ids que nunca dan revancha.",
+	"pasos": 300,
+	"sube_min": 3,
+	"sube_max": 5,
+	"sube_por_ganada": 2,
+	"sube_tope": 15,
+	"parte_perras": 0.5,
+	"perras_min": 20,
+	"excluidos": [],
+	"pregunta": "¿La revancha?",
+	"texto_no": "Cuando quieras. Por aquí ando.",
+	"texto_gana": "¡Otra vez! Está visto que has aprendido. Toma, te lo has ganado."
+}

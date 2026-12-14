@@ -232,6 +232,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 ## Entrega una acción a la pantalla de arriba de la pila (o al mundo). Las pruebas lo llaman directamente.
 func pulsar(a: String) -> void:
+	Sonido.tecla(a, not pila.is_empty())
 	var destino = pila.back() if not pila.is_empty() else (mundo if mundo.visible else null)
 	if destino != null and destino.has_method("entrada"):
 		destino.entrada(a)
@@ -286,6 +287,7 @@ func elegir(pregunta: String, opciones: Array, cancelable: bool = false, inicial
 	d.sel = clampi(inicial, 0, opciones.size() - 1)
 	abrir(d)
 	var r: int = await d.cerrado
+	Sonido.efecto("menu")
 	cerrar(d)
 	return r
 
@@ -358,8 +360,11 @@ func abrir_menu() -> void:
 	var sel := 0
 	while true:
 		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
+		Sonido.poner_en_menu(opciones)
 		if tactil != null:
-			opciones[9] = "Vibración: sí" if panel.vibracion_activa() else "Vibración: no"
+			for i in opciones.size():
+				if str(opciones[i]).begins_with("Vibración"):
+					opciones[i] = "Vibración: sí" if panel.vibracion_activa() else "Vibración: no"
 		var op: int = await elegir("", opciones, true, sel)
 		if op >= 0:
 			sel = op
@@ -403,6 +408,7 @@ func abrir_menu() -> void:
 			Partida.datos["vibracion"] = not panel.vibracion_activa()
 			Partida.guardar_solo()
 			panel.vibrar()  # al encenderla, se nota en el momento
+		elif que.begins_with("Sonido: "): Sonido.alternar()
 		elif que == "Salir al título":
 			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)
 			if seguro == 1:

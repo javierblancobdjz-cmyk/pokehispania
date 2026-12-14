@@ -1,0 +1,17 @@
+// carrizo agitándose hacia la derecha (dibujo 2 de 2 de la hierba que se mueve; sale de herramientas/hierba_mueve.py)
+......Y.Y....Y..
+.....Y..Yb...Yb.
+.....Yb.Y..Y.Y..
+.....Y..D..Yb.D.
+.....D.tD..Y.tD.
+...tD.tD.tD.tD.D
+...tD.DDt.DtDD.D
+...DDt.DD.DD.DDt
+...dD.tDDtDDt.DD
+.tdDDtdD.DdDtdDD
+..dDtDdDtDdDDdDt
+..dDDDdDDDdDDdDD
+.kdDtDdDDtdDDdDD
+kdDDDdDDDdDtdDDk
+.kddddddddddddk.
+..kkkkkkkkkkkk..

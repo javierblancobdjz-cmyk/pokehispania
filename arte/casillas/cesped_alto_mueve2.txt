@@ -1,0 +1,17 @@
+// cesped_alto agitándose hacia la derecha (dibujo 2 de 2 de la hierba que se mueve; sale de herramientas/hierba_mueve.py)
+......v......v..
+.....v....v.....
+.....vu..vvu...v
+....vvu.vvvu..vv
+....vuu.vvuu.vvu
+..vvuuvvuuuvvuuv
+..vvuuvvuuvvuuuv
+..vuuuvvuuvuuuvv
+..vuuvvuuuvuuvuv
+.vuuvuuDuvuuuvuu
+.uuDvuuDuuuDuvuD
+.uuDuuDDuuDDuuuD
+.uDDDuDDDuDDDuDD
+.DDD.DDD.DDD.DD.
+................
+................

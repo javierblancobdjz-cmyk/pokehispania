@@ -1,0 +1,7 @@
+{
+	"_leeme": "Hierba que se mueve (codigo/hierba_viva.gd). Cada espera_min a espera_max segundos una mata de hierba alta a la vista se agita durante «dura» segundos; pisarla mientras se mueve da un encuentro seguro de esa zona. pesos: por cuánto se multiplica el peso de encuentros.json según la rareza de la alimaña (alimanas.csv): así salen más las raras.",
+	"espera_min": 20,
+	"espera_max": 40,
+	"dura": 7,
+	"pesos": {"comun": 1, "rara": 8, "muy_rara": 12}
+}

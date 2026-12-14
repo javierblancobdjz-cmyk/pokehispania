@@ -1,0 +1,17 @@
+// cueva_pedregal: saltan las piedras de la derecha (dibujo 2 de 2 de la hierba que se mueve; sale de herramientas/hierba_mueve.py)
+AAAAAeeAAeAAAAAA
+AAAAAeAAAkkAAAAA
+AAAAAaAAkSakAAAA
+AAkkAAAAkkkkAeAA
+AkSakAAAAAAAeAAA
+AkkkkaAeAAAAAAAA
+AAAAAAkkkAAAkkee
+AeAAekSakAAkSakA
+AAAAAkkkAAAkkkkA
+AAAAAAAaAAAAAAAA
+AAAAkkAAeAAAAAAA
+AAAkSakAAAkkAAAA
+AAAkkkkeAkSakAAA
+AAeAAAAAAkkkkAAA
+AAAAAAAAAAaAAAAA
+AAAeeAAeAAAAAAAA
