@@ -12,10 +12,10 @@ hierba j: sierra_san_pedro
 MAPA
    0         1         2         3     
    012345678901234567890123456789012345
-00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,YYY
-01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,YY
-02 YYY.....jjjj.....YYYYYYYZ.....Z..,YY
-03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,YY
+00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y
+01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y
+02 YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y
+03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY
 04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
 05 YY......YYYYYY...YYYY....ZZ.ZZY.vvYY
 06 YYYYY...YYYYYY...........jjjjj....vY
@@ -40,16 +40,20 @@ MAPA
 25 YZjjj<.........jjjjjjjjjjj..YY..o..Y
 26 YZjjj<.YY......jjjjjjjjjjj..YYY...YY
 27 YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY
-28 YZ...Z.YY..ZZ.....................YY
-29 YYY,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+28 Y,,,.Z.YY..ZZ.....................YY
+29 Y,,,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-3,29 -> alburquerque 22,1 abajo
-32,0 -> alcantara 14,16 arriba
 3,12 -> cueva_san_pedro 2,12 derecha
 32,25 -> cueva_san_pedro 19,12 izquierda
+1,29 -> alburquerque 20,1 abajo
+2,29 -> alburquerque 21,1 abajo
+3,29 -> alburquerque 22,1 abajo
+32,0 -> alcantara 12,16 arriba
+33,0 -> alcantara 13,16 arriba
+34,0 -> alcantara 14,16 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

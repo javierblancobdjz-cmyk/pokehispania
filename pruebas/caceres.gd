@@ -212,7 +212,7 @@ func _correr() -> void:
 	# ---- la ciudad: plaza con fuente, bancos y soportales; reja del norte; escalera de piedra; calles que conectan; premio del callejón
 	ok(M.letra(11, 12) == "F" and not M.transitable(11, 12) and not M.transitable(9, 10) and not M.transitable(13, 10) and not M.transitable(10, 9), "la plaza: la fuente, los dos bancos y los soportales no se atraviesan")
 	ok(M.letra(12, 2) == "V" and not M.transitable(12, 2) and M.letra(4, 2) == "H" and M.letra(4, 3) == "H", "la puerta del norte es un arco con reja cerrada y la escalera de la muralla es de piedra")
-	ok(not M.transitable(5, 12) and not M.transitable(13, 28) and not M.transitable(7, 17) and not M.transitable(1, 13), "el contenedor y los carteles no se atraviesan")
+	ok(not M.transitable(5, 12) and not M.transitable(14, 26) and not M.transitable(7, 17) and not M.transitable(1, 12), "el contenedor y los carteles no se atraviesan")
 	var llega := _alcance(12, 28)
 	ok(llega.has(Vector2i(11, 13)) and llega.has(Vector2i(12, 4)) and llega.has(Vector2i(18, 6)) and llega.has(Vector2i(4, 4)) and llega.has(Vector2i(2, 14)) and llega.has(Vector2i(20, 28)) and llega.has(Vector2i(19, 16)), "desde el arco se llega andando a la plaza, a la puerta del norte, al campanario, al pie de la escalera, a la puerta del parque, al niño y al callejón")
 	ok(not llega.has(Vector2i(5, 1)) and not llega.has(Vector2i(0, 14)), "y ni a lo alto de la muralla (vigilante) ni al parque (cadena) se pasa todavía")

@@ -21,13 +21,29 @@
 		"J.............J",
 		"JJ...........JJ",
 		"JJJ....,....JJJ",
-		"JJJJJJ.,.JJJJJJ",
-		"JJJJJJJ,JJJJJJJ",
-		"JJJJJJJ,JJJJJJJ"
+		"JJJJJJ,,,JJJJJJ",
+		"JJJJJJ,,,JJJJJJ",
+		"JJJJJJ,,,JJJJJJ"
 	],
 	"salidas": [
 		{
+			"x": 6,
+			"y": 12,
+			"a": "siberia",
+			"ax": 8,
+			"ay": 21,
+			"dir": "arriba"
+		},
+		{
 			"x": 7,
+			"y": 12,
+			"a": "siberia",
+			"ax": 9,
+			"ay": 21,
+			"dir": "arriba"
+		},
+		{
+			"x": 8,
 			"y": 12,
 			"a": "siberia",
 			"ax": 10,
@@ -74,8 +90,8 @@
 			]
 		},
 		{
-			"x": 8,
-			"y": 10,
+			"x": 9,
+			"y": 9,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
 			"rotulo": "La Siberia",

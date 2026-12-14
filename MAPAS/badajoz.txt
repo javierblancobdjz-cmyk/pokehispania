@@ -11,9 +11,9 @@ hierba r: badajoz_rio
 MAPA
    0         1         2         
    012345678901234567890123456789
-00 EEEEEEEEEEEEEEEEEEEEEEEE,EEEEE
-01 ~~~rr.....KAAAAAAAAQ....,....E
-02 ~~~rr.....m,,,,,,,,m...f,....E
+00 EEEEEEEEEEEEEEEEEEEEEEEE,,,EEE
+01 ~~~rr.....KAAAAAAAAQ....,,,..E
+02 ~~~rr.....m,,,,,,,,m...f,,,..E
 03 ~~~r.....bKAAK,,KAAKb...,....E
 04 ~~~rr.........,,........,f...E
 05 ~~~rr..f......,,,,,,,,,,,....E
@@ -22,8 +22,8 @@ MAPA
 08 ~~~rr.bWP#Wb..,,...bW#P#WWb..E
 09 ~~~r....,.....,,......,......E
 10 BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,
-11 ~~~r..........,,..,..........E
-12 ~~~rr.....f...,,..,..f.......E
+11 ~~~r..........,,..,......,,,,,
+12 ~~~rr.....f...,,..,..f...,,,,,
 13 ~~~rr.......TTTT..,..EE......E
 14 ~~~r........TTTT..,..EE...f..E
 15 ~~~rr......bWP#Wb.,..........E
@@ -39,9 +39,13 @@ SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 8,8 -> casa 4,6 arriba
 22,8 -> laboratorio 5,7 arriba
-29,10 -> vegas 1,7 derecha
 13,15 -> tienda 4,6 arriba
+29,10 -> vegas 1,7 derecha
+29,11 -> vegas 1,8 derecha
+29,12 -> vegas 1,9 derecha
 24,0 -> dehesa_norte 21,30 arriba
+25,0 -> dehesa_norte 22,30 arriba
+26,0 -> dehesa_norte 23,30 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -115,7 +119,7 @@ nombre: el vecino del camino del este
 si_bandera: inicial_elegido
 texto: ¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor.
 
-COSA 28,11
+COSA 28,13
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Las Vegas
@@ -134,3 +138,27 @@ tipo: cartel
 sprite: casillas/cartel_arriba
 rotulo: Alburquerque
 texto: Al norte, la dehesa y Alburquerque.
+
+COSA 28,11
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: inicial_elegido
+texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
+
+COSA 28,12
+tipo: cosa
+sprite: casillas/valla
+si_no_bandera: inicial_elegido
+texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
+
+COSA 25,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 26,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.

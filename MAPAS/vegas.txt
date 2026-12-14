@@ -17,10 +17,10 @@ MAPA
 03 Errrr..rrrrr....rrrr..rrrE
 04 E.rrr...rrr......rrr...r.E
 05 E........................E
-06 E........................E
+06 E.......................,,
 07 ,,,,,,,,,,,,,,,,,,,,,,,,,,
-08 E..hhhh..b..hhhhh...hhhh.E
-09 E..hhhh.....hhhhh...hhhh.E
+08 ,,,hhhh..b..hhhhh...hhhh,,
+09 ,,rhhhh.....hhhhh...hhhh.E
 10 E........f...........f...E
 11 E..rrr.......rrrr........E
 12 E..rrr....E..rrrr....E...E
@@ -30,7 +30,11 @@ FIN
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 0,7 -> badajoz 28,10 izquierda
+0,8 -> badajoz 28,11 izquierda
+0,9 -> badajoz 28,12 izquierda
+25,6 -> merida 1,9 derecha
 25,7 -> merida 1,10 derecha
+25,8 -> merida 1,11 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -89,7 +93,7 @@ sprite: casillas/cartel_izquierda
 rotulo: Badajoz
 texto: Al oeste, Badajoz.
 
-COSA 24,6
+COSA 24,5
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Mérida

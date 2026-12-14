@@ -43,9 +43,9 @@ MAPA
 10 mTTTT...RkRRRkR....R...m
 11 mWP#W...RRRRRRRRRRRR...m
 12 m.....RRRRRFRRRTTTR...nm
-13 m.....RRRRRRRRRTTTR....m
+13 ,,....RRRRRRRRRTTTR....m
 14 ,,,,,,RRRRRRRRRWPWR.f..m
-15 m.TTTT.....R...d.fR.fZdm
+15 ,,TTTT.....R...d.fR.fZdm
 16 m.TTTT.....S...dn.....dm
 17 m.WP#Wb....R...ddddddddm
 18 m..........R...E.......m
@@ -56,29 +56,33 @@ MAPA
 23 m.b...R.hhh..E..TTTT...m
 24 m.....R.........TTTT...m
 25 m..f..RRRRRRR...WP#W...m
-26 m.E.........R.......Z..m
-27 m........f..S..f.......m
-28 m...........R..........m
-29 KAAAANAAAAAKRKAAAANAAAAK
+26 m.E........RRR......Z..m
+27 m........f.SSS.f.......m
+28 m..........RRR.........m
+29 KAAAANAAAAKRRRKAAANAAAAK
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-12,29 -> llanos 14,1 abajo
-0,14 -> parque 24,7 izquierda
 // las cinco casas en las que se entra
 2,11 -> fruteria 4,6 arriba
 3,17 -> casa_petra 4,6 arriba
 17,25 -> posada 4,6 arriba
 16,14 -> palacio 4,6 arriba
 21,5 -> halconera 4,6 arriba
+11,29 -> llanos 13,1 abajo
+12,29 -> llanos 14,1 abajo
+13,29 -> llanos 15,1 abajo
+0,13 -> parque 24,6 izquierda
+0,14 -> parque 24,7 izquierda
+0,15 -> parque 24,8 izquierda
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
 // ---- carteles y gente suelta
 
-COSA 13,28
+COSA 14,26
 tipo: cartel
 texto: CÁCERES. Ciudad monumental, Patrimonio de la Humanidad desde 1986. | Murallas, torres y palacios de piedra. Y en cada tejado, alguien con plumas.
 
@@ -271,7 +275,7 @@ si_bandera: muralla_ganada
 si_no_bandera: parque_limpio
 texto: Agente municipal: Sin la doctora no hay plan, y sin plan no hay camino. Lo dice el reglamento. Lo he escrito yo esta mañana, pero lo dice.
 
-COSA 11,28
+COSA 14,28
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Los Llanos
@@ -279,7 +283,7 @@ texto: Al sur, por el Arco de la Estrella, los Llanos de Cáceres.
 
 // ---- tercera parte: la puerta del Parque del Príncipe (salida 0,14), el contenedor de la plaza y la Dra. Blanco
 
-COSA 1,13
+COSA 1,12
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Parque del Príncipe
@@ -359,3 +363,15 @@ COSA 21,13
 tipo: cosa
 sprite: casillas/pozo
 texto: Un pozo con brocal de granito. Tiras una piedrecita. | ...Tarda mucho. Abajo croa algo, ofendido.
+
+COSA 1,13
+tipo: cosa
+sprite: personas/cadena
+si_no_bandera: llave_parque
+texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
+
+COSA 1,15
+tipo: cosa
+sprite: personas/cadena
+si_no_bandera: llave_parque
+texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.

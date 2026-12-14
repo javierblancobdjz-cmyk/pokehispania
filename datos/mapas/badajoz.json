@@ -8,9 +8,9 @@
 		"r": "badajoz_rio"
 	},
 	"filas": [
-		"EEEEEEEEEEEEEEEEEEEEEEEE,EEEEE",
-		"~~~rr.....KAAAAAAAAQ....,....E",
-		"~~~rr.....m,,,,,,,,m...f,....E",
+		"EEEEEEEEEEEEEEEEEEEEEEEE,,,EEE",
+		"~~~rr.....KAAAAAAAAQ....,,,..E",
+		"~~~rr.....m,,,,,,,,m...f,,,..E",
 		"~~~r.....bKAAK,,KAAKb...,....E",
 		"~~~rr.........,,........,f...E",
 		"~~~rr..f......,,,,,,,,,,,....E",
@@ -19,8 +19,8 @@
 		"~~~rr.bWP#Wb..,,...bW#P#WWb..E",
 		"~~~r....,.....,,......,......E",
 		"BBB,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-		"~~~r..........,,..,..........E",
-		"~~~rr.....f...,,..,..f.......E",
+		"~~~r..........,,..,......,,,,,",
+		"~~~rr.....f...,,..,..f...,,,,,",
 		"~~~rr.......TTTT..,..EE......E",
 		"~~~r........TTTT..,..EE...f..E",
 		"~~~rr......bWP#Wb.,..........E",
@@ -49,14 +49,6 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 29,
-			"y": 10,
-			"a": "vegas",
-			"ax": 1,
-			"ay": 7,
-			"dir": "derecha"
-		},
-		{
 			"x": 13,
 			"y": 15,
 			"a": "tienda",
@@ -65,10 +57,50 @@
 			"dir": "arriba"
 		},
 		{
+			"x": 29,
+			"y": 10,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 7,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 11,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 8,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 12,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 9,
+			"dir": "derecha"
+		},
+		{
 			"x": 24,
 			"y": 0,
 			"a": "dehesa_norte",
 			"ax": 21,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 25,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 22,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 26,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 23,
 			"ay": 30,
 			"dir": "arriba"
 		}
@@ -196,7 +228,7 @@
 		},
 		{
 			"x": 28,
-			"y": 11,
+			"y": 13,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "Las Vegas",
@@ -222,6 +254,48 @@
 			"rotulo": "Alburquerque",
 			"texto": [
 				"Al norte, la dehesa y Alburquerque."
+			]
+		},
+		{
+			"x": 28,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
+			]
+		},
+		{
+			"x": 28,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
+			]
+		},
+		{
+			"x": 25,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 26,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
 			]
 		}
 	]

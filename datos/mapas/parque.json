@@ -13,9 +13,9 @@
 		"ib~~b..i.....yyyyyyyyy...i",
 		"ib~~b.........yyyyyyy..G.i",
 		"ib~~b...G................i",
-		"ib~~b....................i",
+		"ib~~b...................,,",
 		"ib~~,,,,,,,,,,,,,,,,,,,,,,",
-		"ib~~b....,...............i",
+		"ib~~b....,..............,,",
 		"ib~~b....,.....n..n...G..i",
 		"ib~~b..G.,..i............i",
 		"ib~~b....,.i..~~~~~..i...i",
@@ -29,17 +29,33 @@
 	"salidas": [
 		{
 			"x": 25,
+			"y": 6,
+			"a": "caceres",
+			"ax": 1,
+			"ay": 13,
+			"dir": "derecha"
+		},
+		{
+			"x": 25,
 			"y": 7,
 			"a": "caceres",
 			"ax": 1,
 			"ay": 14,
+			"dir": "derecha"
+		},
+		{
+			"x": 25,
+			"y": 8,
+			"a": "caceres",
+			"ax": 1,
+			"ay": 15,
 			"dir": "derecha"
 		}
 	],
 	"objetos": [
 		{
 			"x": 24,
-			"y": 8,
+			"y": 9,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "Cáceres",

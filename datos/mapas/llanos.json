@@ -8,8 +8,8 @@
 		"r": "llanos_charca"
 	},
 	"filas": [
-		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv",
-		"v......f......R.........f....v",
+		"vvvvvvvvvvvvvRRRvvvvvvvvvvvvvv",
+		"v......f.....RRR........f....v",
 		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv",
 		"v.............R....,,,,,,....v",
 		"v..jjjj.......R...,,~~~~,,rr.v",
@@ -27,8 +27,8 @@
 		"v....jjjjj....R..E...........v",
 		"v.............R..............v",
 		"v..f..........R..............v",
-		"v.............R..............v",
-		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv"
+		"v.............RRR............v",
+		"vvvvvvvvvvvvvvRRRvvvvvvvvvvvvv"
 	],
 	"salidas": [
 		{
@@ -40,10 +40,42 @@
 			"dir": "abajo"
 		},
 		{
+			"x": 15,
+			"y": 20,
+			"a": "merida",
+			"ax": 15,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 16,
+			"y": 20,
+			"a": "merida",
+			"ax": 16,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 0,
+			"a": "caceres",
+			"ax": 11,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
 			"x": 14,
 			"y": 0,
 			"a": "caceres",
 			"ax": 12,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 15,
+			"y": 0,
+			"a": "caceres",
+			"ax": 13,
 			"ay": 28,
 			"dir": "arriba"
 		}

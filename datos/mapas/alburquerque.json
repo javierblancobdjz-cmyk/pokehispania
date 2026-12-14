@@ -4,9 +4,9 @@
 	"interior": false,
 	"region": "alburquerque",
 	"filas": [
-		"EEEEEEEEEEEEEEEEEEEEEE,EEE",
-		"EKAAAAAQE.....TTTT....,..E",
-		"Em,,,,,mE.f...TTTT....,..E",
+		"EEEEEEEEEEEEEEEEEEEE,,,EEE",
+		"EKAAAAAQE.....TTTT..,,,..E",
+		"Em,,,,,mE.f...TTTT..,,,..E",
 		"Em,,,,,mE.....W##W..,,,..E",
 		"Em,,,,,mE.........,,,....E",
 		"EKAA,AAKE..TTTT...,......E",
@@ -19,9 +19,25 @@
 		"E......,,,,,..........f..E",
 		"E.b....,.................E",
 		"E......,,,,,,............E",
-		"EEEEEEEEEEEE,EEEEEEEEEEEEE"
+		"EEEEEEEEEE,,,EEEEEEEEEEEEE"
 	],
 	"salidas": [
+		{
+			"x": 10,
+			"y": 15,
+			"a": "dehesa_norte",
+			"ax": 3,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 11,
+			"y": 15,
+			"a": "dehesa_norte",
+			"ax": 4,
+			"ay": 1,
+			"dir": "abajo"
+		},
 		{
 			"x": 12,
 			"y": 15,
@@ -29,6 +45,22 @@
 			"ax": 5,
 			"ay": 1,
 			"dir": "abajo"
+		},
+		{
+			"x": 20,
+			"y": 0,
+			"a": "sierra_san_pedro",
+			"ax": 1,
+			"ay": 28,
+			"dir": "arriba"
+		},
+		{
+			"x": 21,
+			"y": 0,
+			"a": "sierra_san_pedro",
+			"ax": 2,
+			"ay": 28,
+			"dir": "arriba"
 		},
 		{
 			"x": 22,

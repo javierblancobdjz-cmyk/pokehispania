@@ -21,9 +21,9 @@ MAPA
 03 ib~~b..i.....yyyyyyyyy...i
 04 ib~~b.........yyyyyyy..G.i
 05 ib~~b...G................i
-06 ib~~b....................i
+06 ib~~b...................,,
 07 ib~~,,,,,,,,,,,,,,,,,,,,,,
-08 ib~~b....,...............i
+08 ib~~b....,..............,,
 09 ib~~b....,.....n..n...G..i
 10 ib~~b..G.,..i............i
 11 ib~~b....,.i..~~~~~..i...i
@@ -36,15 +36,17 @@ MAPA
 FIN
 
 SALIDAS
-// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+25,6 -> caceres 1,13 derecha
 25,7 -> caceres 1,14 derecha
+25,8 -> caceres 1,15 derecha
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
 // ---- la puerta
 
-COSA 24,8
+COSA 24,9
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Cáceres

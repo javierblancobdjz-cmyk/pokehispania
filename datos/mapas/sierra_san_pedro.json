@@ -8,10 +8,10 @@
 		"j": "sierra_san_pedro"
 	},
 	"filas": [
-		"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,YYY",
-		"YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,YY",
-		"YYY.....jjjj.....YYYYYYYZ.....Z..,YY",
-		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,YY",
+		"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y",
+		"YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y",
+		"YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y",
+		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY",
 		"YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY",
 		"YY......YYYYYY...YYYY....ZZ.ZZY.vvYY",
 		"YYYYY...YYYYYY...........jjjjj....vY",
@@ -36,26 +36,10 @@
 		"YZjjj<.........jjjjjjjjjjj..YY..o..Y",
 		"YZjjj<.YY......jjjjjjjjjjj..YYY...YY",
 		"YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY",
-		"YZ...Z.YY..ZZ.....................YY",
-		"YYY,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+		"Y,,,.Z.YY..ZZ.....................YY",
+		"Y,,,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
 	],
 	"salidas": [
-		{
-			"x": 3,
-			"y": 29,
-			"a": "alburquerque",
-			"ax": 22,
-			"ay": 1,
-			"dir": "abajo"
-		},
-		{
-			"x": 32,
-			"y": 0,
-			"a": "alcantara",
-			"ax": 14,
-			"ay": 16,
-			"dir": "arriba"
-		},
 		{
 			"x": 3,
 			"y": 12,
@@ -71,6 +55,54 @@
 			"ax": 19,
 			"ay": 12,
 			"dir": "izquierda"
+		},
+		{
+			"x": 1,
+			"y": 29,
+			"a": "alburquerque",
+			"ax": 20,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 2,
+			"y": 29,
+			"a": "alburquerque",
+			"ax": 21,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 3,
+			"y": 29,
+			"a": "alburquerque",
+			"ax": 22,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 32,
+			"y": 0,
+			"a": "alcantara",
+			"ax": 12,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 33,
+			"y": 0,
+			"a": "alcantara",
+			"ax": 13,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 34,
+			"y": 0,
+			"a": "alcantara",
+			"ax": 14,
+			"ay": 16,
+			"dir": "arriba"
 		}
 	],
 	"objetos": [

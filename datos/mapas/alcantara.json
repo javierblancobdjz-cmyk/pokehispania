@@ -23,14 +23,30 @@
 		"E..,..TTTT.bbUUUbbbbbbbbbbbbbE",
 		"E..,..W##W...........b.......E",
 		"E..,,,,,,,,,,,,..............E",
-		"EEEEEEEEEEEEEE,EEEEEEEEEEEEEEE"
+		"EEEEEEEEEEEE,,,EEEEEEEEEEEEEEE"
 	],
 	"salidas": [
+		{
+			"x": 12,
+			"y": 17,
+			"a": "sierra_san_pedro",
+			"ax": 32,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 17,
+			"a": "sierra_san_pedro",
+			"ax": 33,
+			"ay": 1,
+			"dir": "abajo"
+		},
 		{
 			"x": 14,
 			"y": 17,
 			"a": "sierra_san_pedro",
-			"ax": 32,
+			"ax": 34,
 			"ay": 1,
 			"dir": "abajo"
 		}

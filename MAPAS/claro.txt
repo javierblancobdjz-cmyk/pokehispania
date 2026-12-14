@@ -21,14 +21,16 @@ MAPA
 07 J.............J
 08 JJ...........JJ
 09 JJJ....,....JJJ
-10 JJJJJJ.,.JJJJJJ
-11 JJJJJJJ,JJJJJJJ
-12 JJJJJJJ,JJJJJJJ
+10 JJJJJJ,,,JJJJJJ
+11 JJJJJJ,,,JJJJJJ
+12 JJJJJJ,,,JJJJJJ
 FIN
 
 SALIDAS
+6,12 -> siberia 8,21 arriba
+7,12 -> siberia 9,21 arriba
+8,12 -> siberia 10,21 arriba
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-7,12 -> siberia 10,21 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -55,7 +57,7 @@ COSA 5,9
 tipo: cartel
 texto: Alguien ha grabado en la madera: «Por aquí se sale. De nada. — Canelo».
 
-COSA 8,10
+COSA 9,9
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: La Siberia

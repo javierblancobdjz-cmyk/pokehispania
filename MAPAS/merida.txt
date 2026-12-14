@@ -9,8 +9,8 @@ region: merida
 MAPA
    0         1         2       
    0123456789012345678901234567
-00 EEEEEEEEEEEEEEREEEEEEEEEEEEE
-01 E...~~~.......R............E
+00 EEEEEEEEEEEEEERRREEEEEEEEEEE
+01 E...~~~.......RRR..........E
 02 E...~~~vvvvvvvRvvvvvvvvEvvvE
 03 E.E.~~~..E....R..ccccccc...E
 04 E...~~~.......R..ccccccc...E
@@ -18,9 +18,9 @@ MAPA
 06 E...~~~....E..R..ggggggg...E
 07 E...~~~.......R..bgggggb...E
 08 E...~~~.....f.R............E
-09 E...~~~.......R......f.....E
+09 ,,,,~~~.......R......f....,,
 10 ,,,BBBBB,,,,,,,,,,,,,,,,,,,,
-11 E...~~~..f....,.......f....E
+11 ,,,,~~~..f....,.......f...,,
 12 E...~~~.......,............E
 13 E...~~~.TTTT..,....TTTTT...E
 14 E...~~~.TTTT..,....TTTTT...E
@@ -33,9 +33,15 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,9 -> vegas 24,6 izquierda
 0,10 -> vegas 24,7 izquierda
+0,11 -> vegas 24,8 izquierda
+27,9 -> siberia 1,10 derecha
 27,10 -> siberia 1,11 derecha
+27,11 -> siberia 1,12 derecha
 14,0 -> llanos 14,19 arriba
+15,0 -> llanos 15,19 arriba
+16,0 -> llanos 16,19 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -104,7 +110,7 @@ id: nino_merida
 nombre: el niño de Mérida
 texto: Mi abuela dice que por esta calzada pasaron las legiones. | Ahora no pasa ni mi bici.
 
-COSA 2,9
+COSA 2,8
 rotulo: Puente romano
 tipo: cartel
 texto: Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras.
@@ -126,13 +132,13 @@ sprite: casillas/cartel_arriba
 rotulo: Vía de la Plata
 texto: Vía de la Plata. Al norte, los Llanos de Cáceres.
 
-COSA 26,11
+COSA 26,12
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: La Siberia
 texto: Al este, la Siberia.
 
-COSA 1,11
+COSA 1,12
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Las Vegas

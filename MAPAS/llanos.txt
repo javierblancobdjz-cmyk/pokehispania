@@ -14,8 +14,8 @@ hierba r: llanos_charca
 MAPA
    0         1         2
    012345678901234567890123456789
-00 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
-01 v......f......R.........f....v
+00 vvvvvvvvvvvvvRRRvvvvvvvvvvvvvv
+01 v......f.....RRR........f....v
 02 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
 03 v.............R....,,,,,,....v
 04 v..jjjj.......R...,,~~~~,,rr.v
@@ -33,14 +33,18 @@ MAPA
 16 v....jjjjj....R..E...........v
 17 v.............R..............v
 18 v..f..........R..............v
-19 v.............R..............v
-20 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
+19 v.............RRR............v
+20 vvvvvvvvvvvvvvRRRvvvvvvvvvvvvv
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 14,20 -> merida 14,1 abajo
+15,20 -> merida 15,1 abajo
+16,20 -> merida 16,1 abajo
+13,0 -> caceres 11,28 arriba
 14,0 -> caceres 12,28 arriba
+15,0 -> caceres 13,28 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

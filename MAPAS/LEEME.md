@@ -204,6 +204,8 @@ rotulo: Al jaral
 texto: Al sur, el jaral.
 ```
 
+**Salidas anchas (norma del 14-12):** el paso entre dos zonas de fuera es un camino de 3 casillas de ancho (3 o 4) que llega al borde; cada casilla del borde lleva su línea en SALIDAS y deja en la casilla de enfrente del camino ancho del otro mapa, una más adentro y mirando hacia dentro (los dos mapas, mismo ancho y alineados). Si una barrera (cancela, cadena, ovejas, el vecino) cierra el camino, cierra todo su ancho: se pone una cosa igual en cada casilla, con la misma `si_no_bandera`. Las puertas de las casas, las bocas de cueva y el laberinto del jaral (sus flores son la pista) siguen con una casilla. `pruebas/salidas.gd` lo comprueba cruzando cada casilla, ida y vuelta.
+
 En las casas no hace falta: el felpudo de la salida lleva su flecha solo. Fuera del mapa, el camino de la salida sigue pintado hasta el borde de la pantalla.
 
 ## Casas: si hay una casa, se entra

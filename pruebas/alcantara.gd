@@ -895,7 +895,7 @@ func _correr() -> void:
 	ok(int(pas["x"]) == 31 and int(pas["y"]) == 2 and M.transitable(31, 5) and M._seguidores().is_empty() and M.objeto_en(32, 6) != null and M.objeto_en(33, 6) != null and M.objeto_en(33, 7) != null, "Anselmo se aparta a 31,2 y las tres ovejas quedan en el corral (ya no te siguen)")
 	ok(not Partida.bandera("vencido_furtivo_granito"), "toda la sierra se ha cruzado sin combatir con el guarda falso del granito (el que se esquiva)")
 	r = await ir_a(32, 0)
-	ok(r == "mapa" and aqui("alcantara", 14, 16), "por el norte de la sierra se entra andando en Alcántara (%s, %s)" % [r, donde()])
+	ok(r == "mapa" and aqui("alcantara", 12, 16), "por el norte de la sierra se entra andando en Alcántara (%s, %s)" % [r, donde()])
 
 	# ---- Alcántara: curación, cartel y el tío Lucio, el barquero (misión 29, jefe)
 	ok(str(M.objeto_en(15, 16).get("rotulo", "")) == "Sierra de San Pedro" and M.letra(14, 17) == ",", "Alcántara: la salida a la sierra tiene camino y cartel con flecha")

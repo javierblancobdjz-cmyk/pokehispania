@@ -10,9 +10,9 @@ region: alburquerque
 MAPA
    0         1         2     
    01234567890123456789012345
-00 EEEEEEEEEEEEEEEEEEEEEE,EEE
-01 EKAAAAAQE.....TTTT....,..E
-02 Em,,,,,mE.f...TTTT....,..E
+00 EEEEEEEEEEEEEEEEEEEE,,,EEE
+01 EKAAAAAQE.....TTTT..,,,..E
+02 Em,,,,,mE.f...TTTT..,,,..E
 03 Em,,,,,mE.....W##W..,,,..E
 04 Em,,,,,mE.........,,,....E
 05 EKAA,AAKE..TTTT...,......E
@@ -25,12 +25,16 @@ MAPA
 12 E......,,,,,..........f..E
 13 E.b....,.................E
 14 E......,,,,,,............E
-15 EEEEEEEEEEEE,EEEEEEEEEEEEE
+15 EEEEEEEEEE,,,EEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+10,15 -> dehesa_norte 3,1 abajo
+11,15 -> dehesa_norte 4,1 abajo
 12,15 -> dehesa_norte 5,1 abajo
+20,0 -> sierra_san_pedro 1,28 arriba
+21,0 -> sierra_san_pedro 2,28 arriba
 22,0 -> sierra_san_pedro 3,28 arriba
 
 COSAS

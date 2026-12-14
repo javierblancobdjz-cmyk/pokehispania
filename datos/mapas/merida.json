@@ -4,8 +4,8 @@
 	"interior": false,
 	"region": "merida",
 	"filas": [
-		"EEEEEEEEEEEEEEREEEEEEEEEEEEE",
-		"E...~~~.......R............E",
+		"EEEEEEEEEEEEEERRREEEEEEEEEEE",
+		"E...~~~.......RRR..........E",
 		"E...~~~vvvvvvvRvvvvvvvvEvvvE",
 		"E.E.~~~..E....R..ccccccc...E",
 		"E...~~~.......R..ccccccc...E",
@@ -13,9 +13,9 @@
 		"E...~~~....E..R..ggggggg...E",
 		"E...~~~.......R..bgggggb...E",
 		"E...~~~.....f.R............E",
-		"E...~~~.......R......f.....E",
+		",,,,~~~.......R......f....,,",
 		",,,BBBBB,,,,,,,,,,,,,,,,,,,,",
-		"E...~~~..f....,.......f....E",
+		",,,,~~~..f....,.......f...,,",
 		"E...~~~.......,............E",
 		"E...~~~.TTTT..,....TTTTT...E",
 		"E...~~~.TTTT..,....TTTTT...E",
@@ -28,11 +28,35 @@
 	"salidas": [
 		{
 			"x": 0,
+			"y": 9,
+			"a": "vegas",
+			"ax": 24,
+			"ay": 6,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
 			"y": 10,
 			"a": "vegas",
 			"ax": 24,
 			"ay": 7,
 			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 11,
+			"a": "vegas",
+			"ax": 24,
+			"ay": 8,
+			"dir": "izquierda"
+		},
+		{
+			"x": 27,
+			"y": 9,
+			"a": "siberia",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
 		},
 		{
 			"x": 27,
@@ -43,10 +67,34 @@
 			"dir": "derecha"
 		},
 		{
+			"x": 27,
+			"y": 11,
+			"a": "siberia",
+			"ax": 1,
+			"ay": 12,
+			"dir": "derecha"
+		},
+		{
 			"x": 14,
 			"y": 0,
 			"a": "llanos",
 			"ax": 14,
+			"ay": 19,
+			"dir": "arriba"
+		},
+		{
+			"x": 15,
+			"y": 0,
+			"a": "llanos",
+			"ax": 15,
+			"ay": 19,
+			"dir": "arriba"
+		},
+		{
+			"x": 16,
+			"y": 0,
+			"a": "llanos",
+			"ax": 16,
 			"ay": 19,
 			"dir": "arriba"
 		}
@@ -166,7 +214,7 @@
 		},
 		{
 			"x": 2,
-			"y": 9,
+			"y": 8,
 			"rotulo": "Puente romano",
 			"tipo": "cartel",
 			"texto": [
@@ -205,7 +253,7 @@
 		},
 		{
 			"x": 26,
-			"y": 11,
+			"y": 12,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "La Siberia",
@@ -215,7 +263,7 @@
 		},
 		{
 			"x": 1,
-			"y": 11,
+			"y": 12,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Las Vegas",

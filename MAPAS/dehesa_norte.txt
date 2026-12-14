@@ -13,9 +13,9 @@ hierba j: dehesa
 MAPA
    0         1         2         
    012345678901234567890123456789
-00 EEEEE,EEEEEEEEEEEEEEEEEEEEEEEE
-01 EEEE.,.EEEEEEEEEEEE...f..EEEEE
-02 EEE..,..EEjjjjjjj........EEEEE
+00 EEE,,,EEEEEEEEEEEEEEEEEEEEEEEE
+01 EEE,,,.EEEEEEEEEEEE...f..EEEEE
+02 EEZj,,..EEjjjjjjj........EEEEE
 03 EE...,,,,,jjjjjjj..EE.E....EEE
 04 EE.E....b,jjjjjjj..EE..jjj..EE
 05 E........,,,,,,,,,,,,..jjj...E
@@ -43,13 +43,17 @@ MAPA
 27 EEjjjbEE..bbbbbbbbbbbbbbbbbbbE
 28 E.jjj....................,...E
 29 EE.f......E....E.....,,,,,...E
-30 EEEEE.....EEEEEE.....,EEEEEEEE
-31 EEEEEEEEEEEEEEEEEEEEE,EEEEEEEE
+30 EEEEE.....EEEEEE.....,,,ZEEEEE
+31 EEEEEEEEEEEEEEEEEEEEZ,,,EEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 21,31 -> badajoz 24,1 abajo
+22,31 -> badajoz 25,1 abajo
+23,31 -> badajoz 26,1 abajo
+3,0 -> alburquerque 10,14 arriba
+4,0 -> alburquerque 11,14 arriba
 5,0 -> alburquerque 12,14 arriba
 
 COSAS

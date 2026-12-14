@@ -17,9 +17,9 @@
 		"EjjjjjE...............DDDDDDDD...jjjjj.E",
 		"Ejjjjj....E....jjjjjj....E.......jjj...E",
 		"E.jjj.........jjjjjjjj.................E",
-		"E.............jjjjjjjj.................E",
+		",,,...........jjjjjjjj.................E",
 		",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E",
-		"E....jjjjj,...E.....jjjjjjj............E",
+		",,j..jjjjj,...E.....jjjjjjj............E",
 		"E...jjjjjj,.........jjjjjjjj....E......E",
 		"E...jjjjjj,....E....jjjjjjjj...........E",
 		"E....jjjjj,..........jjjjjj.....jjjj...E",
@@ -28,10 +28,18 @@
 		"E......jjj,jj......E....f.......jjjj...E",
 		"E......jjj,jj.............E............E",
 		"E..E....jj,j.....f.....................E",
-		"E.........,................E...........E",
-		"EEEEEEEEEv,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+		"E.......,,,................E...........E",
+		"EEEEEEEE,,,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
+		{
+			"x": 0,
+			"y": 10,
+			"a": "merida",
+			"ax": 26,
+			"ay": 9,
+			"dir": "izquierda"
+		},
 		{
 			"x": 0,
 			"y": 11,
@@ -39,6 +47,30 @@
 			"ax": 26,
 			"ay": 10,
 			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 12,
+			"a": "merida",
+			"ax": 26,
+			"ay": 11,
+			"dir": "izquierda"
+		},
+		{
+			"x": 8,
+			"y": 22,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
+		},
+		{
+			"x": 9,
+			"y": 22,
+			"a": "jaral_1",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
 		},
 		{
 			"x": 10,
@@ -146,7 +178,7 @@
 			]
 		},
 		{
-			"x": 9,
+			"x": 7,
 			"y": 21,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
@@ -167,12 +199,34 @@
 		},
 		{
 			"x": 1,
-			"y": 10,
+			"y": 9,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Mérida",
 			"texto": [
 				"Al oeste, Mérida."
+			]
+		},
+		{
+			"x": 8,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"si_no_bandera": "jaral_abierto",
+			"texto": [
+				"COTO DE LA SIBERIA. Jaral cerrado al paso.",
+				"Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa."
+			]
+		},
+		{
+			"x": 9,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"si_no_bandera": "jaral_abierto",
+			"texto": [
+				"COTO DE LA SIBERIA. Jaral cerrado al paso.",
+				"Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa."
 			]
 		}
 	]

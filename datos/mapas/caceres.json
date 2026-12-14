@@ -17,9 +17,9 @@
 		"mTTTT...RkRRRkR....R...m",
 		"mWP#W...RRRRRRRRRRRR...m",
 		"m.....RRRRRFRRRTTTR...nm",
-		"m.....RRRRRRRRRTTTR....m",
+		",,....RRRRRRRRRTTTR....m",
 		",,,,,,RRRRRRRRRWPWR.f..m",
-		"m.TTTT.....R...d.fR.fZdm",
+		",,TTTT.....R...d.fR.fZdm",
 		"m.TTTT.....S...dn.....dm",
 		"m.WP#Wb....R...ddddddddm",
 		"m..........R...E.......m",
@@ -30,28 +30,12 @@
 		"m.b...R.hhh..E..TTTT...m",
 		"m.....R.........TTTT...m",
 		"m..f..RRRRRRR...WP#W...m",
-		"m.E.........R.......Z..m",
-		"m........f..S..f.......m",
-		"m...........R..........m",
-		"KAAAANAAAAAKRKAAAANAAAAK"
+		"m.E........RRR......Z..m",
+		"m........f.SSS.f.......m",
+		"m..........RRR.........m",
+		"KAAAANAAAAKRRRKAAANAAAAK"
 	],
 	"salidas": [
-		{
-			"x": 12,
-			"y": 29,
-			"a": "llanos",
-			"ax": 14,
-			"ay": 1,
-			"dir": "abajo"
-		},
-		{
-			"x": 0,
-			"y": 14,
-			"a": "parque",
-			"ax": 24,
-			"ay": 7,
-			"dir": "izquierda"
-		},
 		{
 			"x": 2,
 			"y": 11,
@@ -91,12 +75,60 @@
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
+		},
+		{
+			"x": 11,
+			"y": 29,
+			"a": "llanos",
+			"ax": 13,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 12,
+			"y": 29,
+			"a": "llanos",
+			"ax": 14,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 13,
+			"y": 29,
+			"a": "llanos",
+			"ax": 15,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 0,
+			"y": 13,
+			"a": "parque",
+			"ax": 24,
+			"ay": 6,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 14,
+			"a": "parque",
+			"ax": 24,
+			"ay": 7,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 15,
+			"a": "parque",
+			"ax": 24,
+			"ay": 8,
+			"dir": "izquierda"
 		}
 	],
 	"objetos": [
 		{
-			"x": 13,
-			"y": 28,
+			"x": 14,
+			"y": 26,
 			"tipo": "cartel",
 			"texto": [
 				"CÁCERES. Ciudad monumental, Patrimonio de la Humanidad desde 1986.",
@@ -389,7 +421,7 @@
 			]
 		},
 		{
-			"x": 11,
+			"x": 14,
 			"y": 28,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
@@ -400,7 +432,7 @@
 		},
 		{
 			"x": 1,
-			"y": 13,
+			"y": 12,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Parque del Príncipe",
@@ -524,6 +556,26 @@
 			"texto": [
 				"Un pozo con brocal de granito. Tiras una piedrecita.",
 				"...Tarda mucho. Abajo croa algo, ofendido."
+			]
+		},
+		{
+			"x": 1,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"si_no_bandera": "llave_parque",
+			"texto": [
+				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
+			]
+		},
+		{
+			"x": 1,
+			"y": 15,
+			"tipo": "cosa",
+			"sprite": "personas/cadena",
+			"si_no_bandera": "llave_parque",
+			"texto": [
+				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
 			]
 		}
 	]

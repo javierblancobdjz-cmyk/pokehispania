@@ -29,12 +29,14 @@ MAPA
 14 E..,..TTTT.bbUUUbbbbbbbbbbbbbE
 15 E..,..W##W...........b.......E
 16 E..,,,,,,,,,,,,..............E
-17 EEEEEEEEEEEEEE,EEEEEEEEEEEEEEE
+17 EEEEEEEEEEEE,,,EEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
+12,17 -> sierra_san_pedro 32,1 abajo
+13,17 -> sierra_san_pedro 33,1 abajo
+14,17 -> sierra_san_pedro 34,1 abajo
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-14,17 -> sierra_san_pedro 32,1 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

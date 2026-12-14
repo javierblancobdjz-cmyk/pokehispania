@@ -14,10 +14,10 @@
 		"Errrr..rrrrr....rrrr..rrrE",
 		"E.rrr...rrr......rrr...r.E",
 		"E........................E",
-		"E........................E",
+		"E.......................,,",
 		",,,,,,,,,,,,,,,,,,,,,,,,,,",
-		"E..hhhh..b..hhhhh...hhhh.E",
-		"E..hhhh.....hhhhh...hhhh.E",
+		",,,hhhh..b..hhhhh...hhhh,,",
+		",,rhhhh.....hhhhh...hhhh.E",
 		"E........f...........f...E",
 		"E..rrr.......rrrr........E",
 		"E..rrr....E..rrrr....E...E",
@@ -33,11 +33,43 @@
 			"dir": "izquierda"
 		},
 		{
+			"x": 0,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 28,
+			"ay": 11,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 9,
+			"a": "badajoz",
+			"ax": 28,
+			"ay": 12,
+			"dir": "izquierda"
+		},
+		{
+			"x": 25,
+			"y": 6,
+			"a": "merida",
+			"ax": 1,
+			"ay": 9,
+			"dir": "derecha"
+		},
+		{
 			"x": 25,
 			"y": 7,
 			"a": "merida",
 			"ax": 1,
 			"ay": 10,
+			"dir": "derecha"
+		},
+		{
+			"x": 25,
+			"y": 8,
+			"a": "merida",
+			"ax": 1,
+			"ay": 11,
 			"dir": "derecha"
 		}
 	],
@@ -131,7 +163,7 @@
 		},
 		{
 			"x": 24,
-			"y": 6,
+			"y": 5,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "Mérida",

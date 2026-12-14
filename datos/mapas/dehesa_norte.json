@@ -9,9 +9,9 @@
 		"j": "dehesa"
 	},
 	"filas": [
-		"EEEEE,EEEEEEEEEEEEEEEEEEEEEEEE",
-		"EEEE.,.EEEEEEEEEEEE...f..EEEEE",
-		"EEE..,..EEjjjjjjj........EEEEE",
+		"EEE,,,EEEEEEEEEEEEEEEEEEEEEEEE",
+		"EEE,,,.EEEEEEEEEEEE...f..EEEEE",
+		"EEZj,,..EEjjjjjjj........EEEEE",
 		"EE...,,,,,jjjjjjj..EE.E....EEE",
 		"EE.E....b,jjjjjjj..EE..jjj..EE",
 		"E........,,,,,,,,,,,,..jjj...E",
@@ -39,8 +39,8 @@
 		"EEjjjbEE..bbbbbbbbbbbbbbbbbbbE",
 		"E.jjj....................,...E",
 		"EE.f......E....E.....,,,,,...E",
-		"EEEEE.....EEEEEE.....,EEEEEEEE",
-		"EEEEEEEEEEEEEEEEEEEEE,EEEEEEEE"
+		"EEEEE.....EEEEEE.....,,,ZEEEEE",
+		"EEEEEEEEEEEEEEEEEEEEZ,,,EEEEEE"
 	],
 	"salidas": [
 		{
@@ -50,6 +50,38 @@
 			"ax": 24,
 			"ay": 1,
 			"dir": "abajo"
+		},
+		{
+			"x": 22,
+			"y": 31,
+			"a": "badajoz",
+			"ax": 25,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 23,
+			"y": 31,
+			"a": "badajoz",
+			"ax": 26,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 3,
+			"y": 0,
+			"a": "alburquerque",
+			"ax": 10,
+			"ay": 14,
+			"dir": "arriba"
+		},
+		{
+			"x": 4,
+			"y": 0,
+			"a": "alburquerque",
+			"ax": 11,
+			"ay": 14,
+			"dir": "arriba"
 		},
 		{
 			"x": 5,

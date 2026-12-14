@@ -20,9 +20,9 @@ MAPA
 07 EjjjjjE...............DDDDDDDD...jjjjj.E
 08 Ejjjjj....E....jjjjjj....E.......jjj...E
 09 E.jjj.........jjjjjjjj.................E
-10 E.............jjjjjjjj.................E
+10 ,,,...........jjjjjjjj.................E
 11 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,E
-12 E....jjjjj,...E.....jjjjjjj............E
+12 ,,j..jjjjj,...E.....jjjjjjj............E
 13 E...jjjjjj,.........jjjjjjjj....E......E
 14 E...jjjjjj,....E....jjjjjjjj...........E
 15 E....jjjjj,..........jjjjjj.....jjjj...E
@@ -31,13 +31,17 @@ MAPA
 18 E......jjj,jj......E....f.......jjjj...E
 19 E......jjj,jj.............E............E
 20 E..E....jj,j.....f.....................E
-21 E.........,................E...........E
-22 EEEEEEEEEv,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+21 E.......,,,................E...........E
+22 EEEEEEEE,,,vEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,10 -> merida 26,9 izquierda
 0,11 -> merida 26,10 izquierda
+0,12 -> merida 26,11 izquierda
+8,22 -> jaral_1 6,9 arriba
+9,22 -> jaral_1 6,9 arriba
 10,22 -> jaral_1 6,9 arriba
 
 COSAS
@@ -97,7 +101,7 @@ id: guarda_jaral
 nombre: el guarda del jaral
 texto: Guarda del coto: ¿Al jaral? Tú mismo. Yo entré una vez de chico y salí con barba. | Si das con el venado viejo, lleva algo con alas. A los ciervos, los picotazos no les hacen ninguna gracia.
 
-COSA 9,21
+COSA 7,21
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Al jaral
@@ -109,8 +113,20 @@ sprite: casillas/cartel_abajo
 rotulo: Al jaral
 texto: Senda del jaral: todo al sur.
 
-COSA 1,10
+COSA 1,9
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Mérida
 texto: Al oeste, Mérida.
+
+COSA 8,21
+tipo: cosa
+sprite: personas/cadena
+si_no_bandera: jaral_abierto
+texto: COTO DE LA SIBERIA. Jaral cerrado al paso. | Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa.
+
+COSA 9,21
+tipo: cosa
+sprite: personas/cadena
+si_no_bandera: jaral_abierto
+texto: COTO DE LA SIBERIA. Jaral cerrado al paso. | Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa.
