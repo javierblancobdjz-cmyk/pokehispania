@@ -1,0 +1,76 @@
+{
+	"nombre": "Casa del guarda del parque",
+	"rotulo": "CASA DEL GUARDA DEL PARQUE",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 62,
+			"ay": 50,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 62,
+			"ay": 50,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/guarda_campo",
+			"id": "v6_c56_vecino",
+			"nombre": "el Venancio",
+			"texto": [
+				"Venancio: Soy el guarda de Castelar. Conozco a cada pavo real por su nombre.",
+				"El más chulo se llama Marqués. Si te quita el bocadillo, no es nada personal."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"cantidad": 1,
+			"bandera": "v6_c56_cogido",
+			"texto": [
+				"Venancio te da una red: «Fina, de las buenas. En el césped alto del parque hay bichos que con la otra se te escapan»."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una pluma de pavo real en un jarrón. Larga como tu brazo."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un silbato y una gorra de plato colgados del perchero."
+			]
+		}
+	]
+}

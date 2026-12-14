@@ -1,0 +1,65 @@
+{
+	"nombre": "Imprenta",
+	"rotulo": "IMPRENTA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLssMMsLLx",
+		"xssssssssssx",
+		"xsMssssssssx",
+		"xsMssssssMsx",
+		"xsssssssMMsx",
+		"xsssssssss=x",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 52,
+			"ay": 54,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 52,
+			"ay": 54,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c63_vecino",
+			"nombre": "el Aurelio",
+			"texto": [
+				"Aurelio: Aquí se imprimen los programas de la feria, las esquelas y las coplas de Carnaval.",
+				"Todo con las mismas letras. Hay que saber colocarlas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Cajas llenas de letras de plomo. La «ñ» está muy gastada."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un cartel recién impreso: «Gran Concurso de Murgas». La tinta aún mancha."
+			]
+		}
+	]
+}

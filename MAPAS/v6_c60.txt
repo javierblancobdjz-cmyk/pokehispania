@@ -1,0 +1,47 @@
+// Mapa «v6_c60». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Churrería. Se entra desde badajoz_v6 37,53.
+
+nombre: Churrería
+rotulo: CHURRERÍA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLLLLLsssx
+02 xssssssssssx
+03 xMMMMMMsssMx
+04 xssssssssssx
+05 xsMssMsss=sx
+06 xsssssssMssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 37,54 abajo
+6,8 -> badajoz_v6 37,54 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 2,2
+tipo: npc
+sprite: personas/posadera
+id: v6_c60_vecino
+nombre: la Mari Luz
+guion: curar
+texto: Mari Luz: Churros y porras, recién hechos. El chocolate, espeso: si la cuchara no se tiene de pie, no vale.
+texto_despues: Mari Luz: Con el estómago lleno se anda mejor. Tus alimañas también han mojado.
+
+COSA 7,1
+tipo: invisible
+texto: Una sartén enorme de aceite. Mejor no acercarse.
+
+COSA 8,6
+tipo: invisible
+texto: Un cucurucho de papel de estraza, transparente de grasa. Así tiene que ser.

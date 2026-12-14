@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del Tinín",
+	"rotulo": "CASA DEL TINÍN",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 93,
+			"ay": 47,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 93,
+			"ay": 47,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "v6_c47_vecino",
+			"nombre": "el Tinín",
+			"texto": [
+				"Tinín: Yo pesco en el Rivillas. Se ríen de mí porque no hay más que ranas.",
+				"Pues a mí las ranas me hacen compañía, y no hay que limpiarlas."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una caña cortita, de niño. «Para el arroyo sobra», dice."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un bote de lombrices. Mejor no abrirlo."
+			]
+		}
+	]
+}

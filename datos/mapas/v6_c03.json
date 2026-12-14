@@ -1,0 +1,65 @@
+{
+	"nombre": "Bar de la plaza",
+	"rotulo": "BAR DE LA PLAZA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLLLsssx",
+		"xssssssssssx",
+		"xMMMMMMsssMx",
+		"xssssssssssx",
+		"xsMssMsss=sx",
+		"xsssssssMssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 96,
+			"ay": 22,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 96,
+			"ay": 22,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c03_vecino",
+			"nombre": "el Sixto",
+			"texto": [
+				"Sixto: Aquí se juega al dominó. Las reglas: no se habla, no se canta la jugada y el que pierde paga.",
+				"La cuarta regla es que no hay cuarta regla."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Fichas de dominó boca abajo. Alguien ha marcado el seis doble con una muesca."
+			]
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un trofeo de latón: «Campeón de San Roque». Lleva ahí desde antes del bar."
+			]
+		}
+	]
+}

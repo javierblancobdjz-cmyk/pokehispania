@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del barquero",
+	"rotulo": "CASA DEL BARQUERO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 2,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 2,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "v6_c21_vecino",
+			"nombre": "el Gervasio del río",
+			"texto": [
+				"Gervasio: Antes de los puentes nuevos yo pasaba a la gente en barca. Ahora paso las tardes.",
+				"El río es el mismo. Los que tienen prisa son otros."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un remo colgado sobre la chimenea, como una escopeta."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una foto de una barca llena de gente endomingada."
+			]
+		}
+	]
+}

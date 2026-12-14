@@ -1,0 +1,76 @@
+{
+	"nombre": "Casa de la enfermera",
+	"rotulo": "CASA DE LA ENFERMERA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsxLLLsssCx",
+		"xssxsssssssx",
+		"xssxsMMssssx",
+		"xssssssssssx",
+		"xxxxsssss=sx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c69_vecino",
+			"nombre": "la Maite",
+			"texto": [
+				"Maite: Soy enfermera en el hospital, al otro lado del río. Turno de noche.",
+				"Si me ves bostezar no es por ti."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"bandera": "v6_c69_cogido",
+			"texto": [
+				"Maite te alcanza un tarro: «Ungüento. Para las alimañas, que para ti no vale. Bueno, para los rozones, sí»."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un uniforme blanco planchado, listo para esta noche."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un despertador enorme. Y otro al lado, por si el primero falla."
+			]
+		}
+	]
+}

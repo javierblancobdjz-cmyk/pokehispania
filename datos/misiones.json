@@ -1262,7 +1262,7 @@
 		"v6_posadera_59": {
 			"nombre": "una vecina",
 			"mapa": "badajoz_v6",
-			"x": 53,
+			"x": 55,
 			"y": 30
 		},
 		"v6_turista_60": {
@@ -1406,7 +1406,7 @@
 		"v6_profesora_131": {
 			"nombre": "una señora",
 			"mapa": "badajoz_v6",
-			"x": 99,
+			"x": 98,
 			"y": 42
 		},
 		"v6_madre_132": {
@@ -1442,13 +1442,13 @@
 		"v6_nino_142": {
 			"nombre": "un niño",
 			"mapa": "badajoz_v6",
-			"x": 2,
+			"x": 3,
 			"y": 45
 		},
 		"v6_posadera_145": {
 			"nombre": "una vecina",
 			"mapa": "badajoz_v6",
-			"x": 20,
+			"x": 21,
 			"y": 45
 		},
 		"v6_nino_154": {
@@ -1532,7 +1532,7 @@
 		"v6_madre_195": {
 			"nombre": "una vecina",
 			"mapa": "badajoz_v6",
-			"x": 92,
+			"x": 93,
 			"y": 52
 		},
 		"v6_posadera_198": {
@@ -1904,7 +1904,7 @@
 		"v6_profesora_455": {
 			"nombre": "una señora",
 			"mapa": "badajoz_v6",
-			"x": 60,
+			"x": 61,
 			"y": 113
 		},
 		"v6_pescador_468": {
@@ -1964,13 +1964,13 @@
 		"v6_profesora_491": {
 			"nombre": "una señora",
 			"mapa": "badajoz_v6",
-			"x": 59,
+			"x": 61,
 			"y": 120
 		},
 		"v6_abuelo_493": {
 			"nombre": "un abuelo",
 			"mapa": "badajoz_v6",
-			"x": 65,
+			"x": 64,
 			"y": 120
 		},
 		"v6_hortelano_497": {
@@ -3064,6 +3064,474 @@
 			"mapa": "v6_alcazaba_museo",
 			"x": 6,
 			"y": 2
+		},
+		"v6_c01_vecino": {
+			"nombre": "la tía Antoñita",
+			"mapa": "v6_c01",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c02_vecino": {
+			"nombre": "el guarda del fuerte",
+			"mapa": "v6_c02",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c03_vecino": {
+			"nombre": "el Sixto",
+			"mapa": "v6_c03",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c04_vecino": {
+			"nombre": "el Eulogio",
+			"mapa": "v6_c04",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c05_vecino": {
+			"nombre": "el Froilán",
+			"mapa": "v6_c05",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c06_vecino": {
+			"nombre": "la tía Engracia",
+			"mapa": "v6_c06",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c07_vecino": {
+			"nombre": "la Paulina",
+			"mapa": "v6_c07",
+			"x": 4,
+			"y": 2
+		},
+		"v6_c08_vecino": {
+			"nombre": "la Casilda",
+			"mapa": "v6_c08",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c09_vecino": {
+			"nombre": "el maestro Evaristo",
+			"mapa": "v6_c09",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c10_vecino": {
+			"nombre": "el tío Ceferino",
+			"mapa": "v6_c10",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c11_vecino": {
+			"nombre": "la Lolina",
+			"mapa": "v6_c11",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c12_vecino": {
+			"nombre": "el Ildefonso",
+			"mapa": "v6_c12",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c13_vecino": {
+			"nombre": "la Pura",
+			"mapa": "v6_c13",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c14_vecino": {
+			"nombre": "el Chato",
+			"mapa": "v6_c14",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c15_vecino": {
+			"nombre": "la Nati",
+			"mapa": "v6_c15",
+			"x": 6,
+			"y": 4
+		},
+		"v6_c16_vecino": {
+			"nombre": "la Remigia",
+			"mapa": "v6_c16",
+			"x": 6,
+			"y": 4
+		},
+		"v6_c17_vecino": {
+			"nombre": "la Florentina",
+			"mapa": "v6_c17",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c18_vecino": {
+			"nombre": "don Anselmo, el practicante",
+			"mapa": "v6_c18",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c19_vecino": {
+			"nombre": "el Chispa",
+			"mapa": "v6_c19",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c20_vecino": {
+			"nombre": "la tía Visitación",
+			"mapa": "v6_c20",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c21_vecino": {
+			"nombre": "el Gervasio del río",
+			"mapa": "v6_c21",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c22_vecino": {
+			"nombre": "la tía Carmela",
+			"mapa": "v6_c22",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c23_vecino": {
+			"nombre": "la Nuria",
+			"mapa": "v6_c23",
+			"x": 8,
+			"y": 3
+		},
+		"v6_c24_vecino": {
+			"nombre": "el Míster",
+			"mapa": "v6_c24",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c25_vecino": {
+			"nombre": "la Pepa",
+			"mapa": "v6_c25",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c26_vecino": {
+			"nombre": "el Serafín",
+			"mapa": "v6_c26",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c27_vecino": {
+			"nombre": "el tío Ricardo",
+			"mapa": "v6_c27",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c28_vecino": {
+			"nombre": "el Braulio",
+			"mapa": "v6_c28",
+			"x": 4,
+			"y": 2
+		},
+		"v6_c29_vecino": {
+			"nombre": "el Rober",
+			"mapa": "v6_c29",
+			"x": 8,
+			"y": 3
+		},
+		"v6_c30_vecino": {
+			"nombre": "el Segismundo",
+			"mapa": "v6_c30",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c31_vecino": {
+			"nombre": "la Rosalía",
+			"mapa": "v6_c31",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c32_vecino": {
+			"nombre": "la Tomasa del corral",
+			"mapa": "v6_c32",
+			"x": 6,
+			"y": 4
+		},
+		"v6_c33_vecino": {
+			"nombre": "el Nicanor",
+			"mapa": "v6_c33",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c34_vecino": {
+			"nombre": "la Sole",
+			"mapa": "v6_c34",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c35_vecino": {
+			"nombre": "el Policarpo",
+			"mapa": "v6_c35",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c36_vecino": {
+			"nombre": "doña Amparo",
+			"mapa": "v6_c36",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c37_vecino": {
+			"nombre": "la Isabelita",
+			"mapa": "v6_c37",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c38_vecino": {
+			"nombre": "la Feli",
+			"mapa": "v6_c38",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c39_vecino": {
+			"nombre": "la Rosario",
+			"mapa": "v6_c39",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c40_vecino": {
+			"nombre": "el señor Amândio",
+			"mapa": "v6_c40",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c41_vecino": {
+			"nombre": "la Presen",
+			"mapa": "v6_c41",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c42_vecino": {
+			"nombre": "el Germán",
+			"mapa": "v6_c42",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c43_vecino": {
+			"nombre": "el Antolín",
+			"mapa": "v6_c43",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c44_vecino": {
+			"nombre": "la tía Milagros",
+			"mapa": "v6_c44",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c45_vecino": {
+			"nombre": "el Salmonete",
+			"mapa": "v6_c45",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c46_vecino": {
+			"nombre": "la Petronila",
+			"mapa": "v6_c46",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c47_vecino": {
+			"nombre": "el Tinín",
+			"mapa": "v6_c47",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c48_vecino": {
+			"nombre": "la Reme",
+			"mapa": "v6_c48",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c49_vecino": {
+			"nombre": "la Custodia",
+			"mapa": "v6_c49",
+			"x": 8,
+			"y": 3
+		},
+		"v6_c50_vecino": {
+			"nombre": "el Toñín",
+			"mapa": "v6_c50",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c51_vecino": {
+			"nombre": "el Paquito",
+			"mapa": "v6_c51",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c52_vecino": {
+			"nombre": "la Dolores",
+			"mapa": "v6_c52",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c53_vecino": {
+			"nombre": "la Fidela",
+			"mapa": "v6_c53",
+			"x": 6,
+			"y": 4
+		},
+		"v6_c54_vecino": {
+			"nombre": "el maestro Leandro",
+			"mapa": "v6_c54",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c55_vecino": {
+			"nombre": "la Chari",
+			"mapa": "v6_c55",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c56_vecino": {
+			"nombre": "el Venancio",
+			"mapa": "v6_c56",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c57_vecino": {
+			"nombre": "la Vero",
+			"mapa": "v6_c57",
+			"x": 8,
+			"y": 3
+		},
+		"v6_c58_vecino": {
+			"nombre": "el tío Blas",
+			"mapa": "v6_c58",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c59_vecino": {
+			"nombre": "la Paca",
+			"mapa": "v6_c59",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c60_vecino": {
+			"nombre": "la Mari Luz",
+			"mapa": "v6_c60",
+			"x": 2,
+			"y": 2
+		},
+		"v6_c61_vecino": {
+			"nombre": "el Wenceslao",
+			"mapa": "v6_c61",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c62_vecino": {
+			"nombre": "la Trini",
+			"mapa": "v6_c62",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c63_vecino": {
+			"nombre": "el Aurelio",
+			"mapa": "v6_c63",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c64_vecino": {
+			"nombre": "el tío Liborio",
+			"mapa": "v6_c64",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c65_vecino": {
+			"nombre": "la Agustina",
+			"mapa": "v6_c65",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c66_vecino": {
+			"nombre": "la tía Montaña",
+			"mapa": "v6_c66",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c67_vecino": {
+			"nombre": "el Faustino",
+			"mapa": "v6_c67",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c68_vecino": {
+			"nombre": "el Juanma",
+			"mapa": "v6_c68",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c69_vecino": {
+			"nombre": "la Maite",
+			"mapa": "v6_c69",
+			"x": 8,
+			"y": 3
+		},
+		"v6_c70_vecino": {
+			"nombre": "el Saúl",
+			"mapa": "v6_c70",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c71_vecino": {
+			"nombre": "el Isidro",
+			"mapa": "v6_c71",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c72_vecino": {
+			"nombre": "la Conchi",
+			"mapa": "v6_c72",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c73_vecino": {
+			"nombre": "el tío Valentín",
+			"mapa": "v6_c73",
+			"x": 6,
+			"y": 4
+		},
+		"v6_c74_vecino": {
+			"nombre": "la señorita Elvira",
+			"mapa": "v6_c74",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c75_vecino": {
+			"nombre": "el Emiliano",
+			"mapa": "v6_c75",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c76_vecino": {
+			"nombre": "la Macarena",
+			"mapa": "v6_c76",
+			"x": 2,
+			"y": 3
+		},
+		"v6_c77_vecino": {
+			"nombre": "el tío Tobías",
+			"mapa": "v6_c77",
+			"x": 6,
+			"y": 3
+		},
+		"v6_c78_vecino": {
+			"nombre": "la tía Josefa",
+			"mapa": "v6_c78",
+			"x": 2,
+			"y": 3
 		},
 		"corredor_sinforiano": {
 			"nombre": "el Fali",

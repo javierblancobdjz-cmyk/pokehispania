@@ -1,0 +1,69 @@
+{
+	"nombre": "Casa de la Milagros",
+	"rotulo": "CASA DE LA MILAGROS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 47,
+			"ay": 46,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 47,
+			"ay": 46,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "v6_c44_vecino",
+			"nombre": "la tía Milagros",
+			"guion": "curar",
+			"texto": [
+				"Tía Milagros: Tengo seis nietos y ninguno viene a verme. Bueno, vienen los domingos.",
+				"Bueno, y los jueves. Pero hoy no ha venido ninguno."
+			],
+			"texto_despues": [
+				"Tía Milagros: Ea, caldo para todos. Y ahora os quedáis un rato, que no tenéis prisa."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Seis fotos de primera comunión en fila. Todos con la misma cara de susto."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una caja de galletas de lata. Dentro hay hilos y botones, como en todas."
+			]
+		}
+	]
+}

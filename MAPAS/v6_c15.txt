@@ -1,0 +1,45 @@
+// Mapa «v6_c15». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Corralón de San Roque. Se entra desde badajoz_v6 97,31.
+
+nombre: Corralón de San Roque
+rotulo: CORRALÓN DE SAN ROQUE
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xscscsssscsx
+02 xssssssssssx
+03 xssss=sssssx
+04 xscsssssscsx
+05 xssssssssssx
+06 xs=sssss=ssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 97,32 abajo
+6,8 -> badajoz_v6 97,32 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,4
+tipo: npc
+sprite: personas/tia_paca
+id: v6_c15_vecino
+nombre: la Nati
+texto: Nati: En el corralón criamos gallinas, tres familias a medias. | Los huevos se reparten bien. El gallo es de todos y canta para todos, a las cinco.
+
+COSA 4,1
+tipo: invisible
+texto: Un ponedero con paja. Hay un huevo todavía caliente.
+
+COSA 8,6
+tipo: invisible
+texto: Un gallo en lo alto de la tapia. Te mira como a un forastero.

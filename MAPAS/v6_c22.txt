@@ -1,0 +1,47 @@
+// Mapa «v6_c22». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Casa de la Carmela. Se entra desde badajoz_v6 6,36.
+
+nombre: Casa de la Carmela
+rotulo: CASA DE LA CARMELA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLLLsssLLx
+02 xssssssssssx
+03 xssssMMMsssx
+04 xssssssssssx
+05 xssssssss=sx
+06 xssssssssMsx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 6,37 abajo
+6,8 -> badajoz_v6 6,37 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 2,3
+tipo: npc
+sprite: personas/abuela_petra
+id: v6_c22_vecino
+nombre: la tía Carmela
+guion: curar
+texto: Tía Carmela: Desde mi cocina se ve la Alcazaba. Cuando se pone colorada es hora de hacer la cena. | Pasa, que algo habrá también para tus bichos.
+texto_despues: Tía Carmela: Listos. Han cenado mejor que tú.
+
+COSA 5,1
+tipo: invisible
+texto: Una ventana con la Alcazaba enmarcada, como un cuadro.
+
+COSA 9,6
+tipo: invisible
+texto: Una sartén de patatas a lo pobre. Poco pobre: lleva huevo.

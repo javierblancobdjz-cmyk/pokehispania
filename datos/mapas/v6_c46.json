@@ -1,0 +1,65 @@
+{
+	"nombre": "Horno de la calle",
+	"rotulo": "HORNO DE LA CALLE",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 54,
+			"ay": 46,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 54,
+			"ay": 46,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "v6_c46_vecino",
+			"nombre": "la Petronila",
+			"texto": [
+				"Petronila: Aquí se ha cocido el pan de esta calle desde antes de mi abuela.",
+				"Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"La boca del horno, todavía caliente. Huele a pan como para quedarse a vivir."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Tablas con hogazas reposando bajo un paño."
+			]
+		}
+	]
+}

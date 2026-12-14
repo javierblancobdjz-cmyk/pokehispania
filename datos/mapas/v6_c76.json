@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Macarena",
+	"rotulo": "CASA DE LA MACARENA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 120,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 120,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c76_vecino",
+			"nombre": "la Macarena",
+			"texto": [
+				"Macarena: Tengo la casa llena de plantas y de gatos. Los gatos se comen las plantas.",
+				"Es un equilibrio."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un gato dormido dentro de una maceta. La planta se ha resignado."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Cuencos de agua por todos los rincones."
+			]
+		}
+	]
+}

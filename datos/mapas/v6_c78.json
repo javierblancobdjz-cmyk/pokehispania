@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Josefa",
+	"rotulo": "CASA DE LA JOSEFA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 86,
+			"ay": 120,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 86,
+			"ay": 120,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "v6_c78_vecino",
+			"nombre": "la tía Josefa",
+			"texto": [
+				"Tía Josefa: Cuando la riada yo era chica. El agua subió hasta ese clavo.",
+				"Mi madre nos sacó por el tejado. Desde entonces, cuando llueve fuerte, duermo vestida."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un clavo en la pared, alto. Debajo, una raya a lápiz y una fecha."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una estampa y una vela apagada. «Por si acaso», dice la Josefa."
+			]
+		}
+	]
+}

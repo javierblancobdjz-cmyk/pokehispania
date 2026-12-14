@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la costurera",
+	"rotulo": "CASA DE LA COSTURERA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 60,
+			"ay": 38,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 60,
+			"ay": 38,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c31_vecino",
+			"nombre": "la Rosalía",
+			"texto": [
+				"Rosalía: Coso para toda la calle. Bajos, cremalleras y disfraces de Carnaval.",
+				"Este año me han pedido doce de cigüeña. No sé qué van a hacer doce cigüeñas juntas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una máquina de coser de pedal, negra y dorada. Funciona mejor que las nuevas."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un acerico lleno de alfileres. Parece un erizo chico."
+			]
+		}
+	]
+}

@@ -1,0 +1,76 @@
+{
+	"nombre": "Casa del hortelano",
+	"rotulo": "CASA DEL HORTELANO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 98,
+			"ay": 22,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 98,
+			"ay": 22,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "v6_c04_vecino",
+			"nombre": "el Eulogio",
+			"texto": [
+				"Eulogio: Mi huerta está pasado el Rivillas. Tomates como puños.",
+				"El secreto es el agua del arroyo y hablarles poco: los tomates son tímidos."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"cantidad": 1,
+			"bandera": "v6_c04_cogido",
+			"texto": [
+				"Eulogio señala una fiambrera: «Caldo de mi mujer, con verdura de la huerta. Llévatelo, que resucita a un muerto»."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una cesta de tomates recién cogidos. Huelen a mata."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una azada con el mango pulido de tanto uso."
+			]
+		}
+	]
+}

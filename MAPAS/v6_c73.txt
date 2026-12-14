@@ -1,0 +1,45 @@
+// Mapa «v6_c73». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Patio del pozo. Se entra desde badajoz_v6 39,119.
+
+nombre: Patio del pozo
+rotulo: PATIO DEL POZO
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xscscsssscsx
+02 xssssssssssx
+03 xssss=sssssx
+04 xscsssssscsx
+05 xssssssssssx
+06 xs=sssss=ssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 39,120 abajo
+6,8 -> badajoz_v6 39,120 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,4
+tipo: npc
+sprite: personas/abuelo
+id: v6_c73_vecino
+nombre: el tío Valentín
+texto: Tío Valentín: Cuando hice esta casa, esto era campo. Venían las perdices a comer al patio. | Ahora vienen los gorriones. Algo es algo.
+
+COSA 4,1
+tipo: invisible
+texto: Un pozo tapado con una tabla. «Tiene agua», dice. «Y una rana».
+
+COSA 8,6
+tipo: invisible
+texto: Un banco de piedra a la sombra. El mejor sitio de la casa.

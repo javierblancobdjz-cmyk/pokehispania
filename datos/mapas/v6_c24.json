@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del entrenador",
+	"rotulo": "CASA DEL ENTRENADOR",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 19,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 19,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c24_vecino",
+			"nombre": "el Míster",
+			"texto": [
+				"Míster: Entreno a los alevines. Jugaban donde estaba el campo viejo, aquí mismo.",
+				"No ganamos nunca, pero nos lo pasamos como si sí."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una pizarra con flechas y círculos. La táctica: «Todos arriba»."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una red llena de balones. Ninguno está inflado del todo."
+			]
+		}
+	]
+}

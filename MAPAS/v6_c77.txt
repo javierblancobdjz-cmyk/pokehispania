@@ -1,0 +1,45 @@
+// Mapa «v6_c77». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Casa del Tobías. Se entra desde badajoz_v6 82,119.
+
+nombre: Casa del Tobías
+rotulo: CASA DEL TOBÍAS
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLsssssCCx
+02 xssssssssssx
+03 xssMMssssssx
+04 xssssssssssx
+05 xsssssss=Msx
+06 xsssssssssCx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 82,120 abajo
+6,8 -> badajoz_v6 82,120 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/abuelo
+id: v6_c77_vecino
+nombre: el tío Tobías
+texto: Tío Tobías: Por las noches oigo hozar en el parque. Los vecinos dicen que es el viento. | El viento no deja huellas de pezuña, chacho.
+
+COSA 3,1
+tipo: invisible
+texto: Unos prismáticos en el alféizar, apuntando al parque.
+
+COSA 9,5
+tipo: invisible
+texto: Una libreta: «Martes, 3 de la mañana: ruido. Miércoles: más ruido».

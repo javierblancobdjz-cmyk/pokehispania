@@ -1,0 +1,45 @@
+// Mapa «v6_c29». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Piso de estudiantes. Se entra desde badajoz_v6 41,37.
+
+nombre: Piso de estudiantes
+rotulo: PISO DE ESTUDIANTES
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xCsxLLLsssCx
+02 xssxsssssssx
+03 xssxsMMssssx
+04 xssssssssssx
+05 xxxxsssss=sx
+06 xsMssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 41,38 abajo
+6,8 -> badajoz_v6 41,38 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 8,3
+tipo: npc
+sprite: personas/mozo
+id: v6_c29_vecino
+nombre: el Rober
+texto: Rober: Somos cuatro en el piso y un solo flexo. Estudiamos por turnos. | A mí me toca de tres a cinco de la mañana. Por eso tengo esta cara.
+
+COSA 6,1
+tipo: invisible
+texto: Una torre de apuntes subrayados en cuatro colores. Ya no se lee lo de debajo.
+
+COSA 2,6
+tipo: invisible
+texto: Una nevera con una nota: «El yogur es de Marta. Se sabrá quién ha sido».

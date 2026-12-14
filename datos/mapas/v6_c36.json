@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de doña Amparo",
+	"rotulo": "CASA DE DOÑA AMPARO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 42,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 42,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "v6_c36_vecino",
+			"nombre": "doña Amparo",
+			"texto": [
+				"Doña Amparo: He sido maestra de medio barrio. Al alcalde le enseñé yo a dividir.",
+				"No se le da bien todavía."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un mapa de Extremadura de hule, con el Guadiana y el Tajo en azul. Has pisado ya un buen trozo."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Cuadernos antiguos, forrados de papel de estraza. Buena letra, toda."
+			]
+		}
+	]
+}

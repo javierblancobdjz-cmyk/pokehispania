@@ -1,0 +1,45 @@
+// Mapa «v6_c46». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Horno de la calle. Se entra desde badajoz_v6 54,45.
+
+nombre: Horno de la calle
+rotulo: HORNO DE LA CALLE
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLLLsssLLx
+02 xssssssssssx
+03 xssssMMMsssx
+04 xssssssssssx
+05 xssssssss=sx
+06 xssssssssMsx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 54,46 abajo
+6,8 -> badajoz_v6 54,46 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 2,3
+tipo: npc
+sprite: personas/posadera
+id: v6_c46_vecino
+nombre: la Petronila
+texto: Petronila: Aquí se ha cocido el pan de esta calle desde antes de mi abuela. | Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo.
+
+COSA 5,1
+tipo: invisible
+texto: La boca del horno, todavía caliente. Huele a pan como para quedarse a vivir.
+
+COSA 9,6
+tipo: invisible
+texto: Tablas con hogazas reposando bajo un paño.

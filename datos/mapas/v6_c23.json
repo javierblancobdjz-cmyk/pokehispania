@@ -1,0 +1,76 @@
+{
+	"nombre": "Piso de la residente",
+	"rotulo": "PISO DE LA RESIDENTE",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsxLLLsssCx",
+		"xssxsssssssx",
+		"xssxsMMssssx",
+		"xssssssssssx",
+		"xxxxsssss=sx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 13,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 13,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c23_vecino",
+			"nombre": "la Nuria",
+			"texto": [
+				"Nuria: Soy médica residente en el hospital de aquí al lado. Llevo treinta horas despierta.",
+				"Si digo algo raro, es el café el que habla."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"bandera": "v6_c23_cogido",
+			"texto": [
+				"Nuria abre un cajón: «Me dieron esto en un congreso. Ungüento para animales. Yo solo curo personas»."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una cafetera italiana, todavía caliente. Es la tercera de hoy."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Libros gordísimos con marcapáginas de colores."
+			]
+		}
+	]
+}

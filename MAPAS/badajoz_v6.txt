@@ -29,50 +29,50 @@ MAPA
 07 i.ǒűǒűǒőǒőűǒǒǒǒőǒǒǒǒǒ..~~~~~~~~~~~~~.&&.&.&.&&&&&&&&&~~~~~~~~&&&&&&&&.&&&&&&.&~~~~~~āāārň~rr.rr.rrrr
 08 ^.űǒűǒǒǒǒǒǒǒőűǒǒǒőőőǒ.r~~~~~~őAKAAAAKAAAAKAAAAKAAAAKAAAK...KKK.................KKK.ǎāīāǎň~ǎT7TTT7TT0
 09 i.ǒűǒőűőőǒǒőǒǒűǒǒőőǒǒ.r~~~~~~ǒA...i........Y...........AǒǒǒKKKAAAAAAAAKAAAAAAAAKKKǒǹāāāǹ~~ǎªº§§§ºªºE
-10 0Eǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ..rň~~&~~ǒK..ǒǒ0......i...Y.Q......AǒǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǎāīāǎ~ňǎII§§§IIƙǔ
+10 0Eǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ..rň~~&~~ǒK..ǒǒ0......i...Y.Q......AǒǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǎāīāǎ~ňǎII§§§II«ǔ
 11 EEǒKKKǒǒǒǒǒǒǒǒǒǒǒKKK..r~~~~~~őA..Y...TTTTTTTTTT........AǒǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒőǒǒAǒǒǎāāāǎ~~ǎǎǎ§§§ǎǎǎǎ
 12 0.ǒKKKAAAAAKAAAAAKKK..r~~~~~~ǒA.Y....WIIIIIIW#W...0..i.AǒǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǹāīāǹňňǧǧǧǧǧǧǧǧǧǧ
 13 0.ǒKKǒǒǒǒǒǒ,ǒ8788ǒKK..r~~~~~~őA..Y...2IIIIII1P1.i......KǒǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǎāāāǎ~~ǎǧŀǧǧƒǧǧŀǧ
-14 0^ǒǒAǒZǒǒǒZ,ǒ6ƥNǒǒAǒ..r~~~~&~ǒA.....,,,,,,,,,,,,.......AǒǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāīāǎ~~ǧǧǧǧǧǧǧǧǧǧ
+14 0^ǒǒAǒZǒǒǒZ,ǒ63NǒǒAǒ..r~~~~&~ǒA.....,,,,,,,,,,,,.......AǒǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāīāǎ~~ǧǧǧǧǧǧǧǧǧǧ
 15 0.ǒǒAǒǒǒǒǒǒ,ǒǒǒǒǒǒAǒ..~~~~~~&őKiY.YYǔY..i,i............A,SS,,,,,,,,,ççFçç,,,,,,,Aǒǒǹāāāǹ~~ǧǧǧǧǧǧǧǧǧǧ
 16 E.ǒǒAǒǒőǒǒǒ,ǒǒǒǒǒǒAǒ.r~~~~~~&ǒA.....Y..YY,.....~~...0..AǒǒǒǒA,,,,,,,ççççç,,,,,,,Aǒǒǎāīāǎ~~ǧĺǧǧķǧǧĺǧű
 17 ^^ǒǒAǒǒǒǒǒǒ,ǒǒǒǒǒǒAǒ.r~~&~~~&őA.,,,,,,,,,,i............AǒǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāāāǎ~~ǧǧǧǧǧǧǧǧǧǧ
 18 ^.ǒǒK,,,,,,,,,,,,,Kǒ..~~~~~~&ǒAi.........,.iǔǔ.......Y.KǒǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǹāīāǹ~~ǧǧǧǧǧǧǧǧǧǧ
 19 i^ǒǒAǒǒǒǒǒǒ,ǒǒǒǒǒǒAǒ.r~~~~~ň&őAi..N.....i,ii...........AǒǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǎāāāǎ~~ǎ7TT878TTT
 20 ^.ǒǒAǒǔǔǒǒǒ,ǒǒǒǒǒǒAǒ.r~~~~~~&ǒK..0....i..,i........YȁȁiAǒǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒőǒǒAǒǒǎāīāǎ~~ǎªºª512ºªº
-21 i.ǒǒAǒNǒǒǒǒ,ǒǒZǒǒǒAǒ.r~~~~~~.ǒA.........i,i.Y.......ȁȁ.AǒǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǹāāāǹ~~ǎªªI1WƥªƙI
+21 i.ǒǒAǒNǒǒǒǒ,ǒǒZǒǒǒAǒ.r~~~~~~.ǒA.........i,i.Y.......ȁȁ.AǒǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǹāāāǹ~~ǎªªI1W3ª«I
 22 ^.ǒǒAǒőűőǒǒ,ǒǒőǒǒǒAǒ..~~~~~~.ǒAKAAAAKAAAAHAAAAKAAAAHȁȁAAǒǒǒKKKAAAAAAAA,AAAAAAAAKKKǒǎāīāǎň~RRRRRRRRRR
 23 E^ǒKKǒǒǒǒǒǒ,ǒǒǒǒǒǒKK.~~~~~~~&ǒAR7TTTTTTTTTTTTTTTTT7.8TTTTTTT7TǒǒR7T7TǒǒR.......KKK.ǎāāāǎ~~,,,,,,,,,,
 24 ^0ǒKKKAAAAASAAAAAKKKr~~~~~~~~ǒAR2ŜŝŜŝºªººªºªŴŵŴŴŵŴŵ.2251255522ǒǒR2252ǒǒRǐǐǐǐǐ,ǐǐǐǐǐǹāīāǹ~ňǎTTT888888
-25 E.ǒKKKǒǒǒǒǒSǒǒǒǒǒKKKr~~~~~~~~őKR6IIIIIIIIIIIIIIIIII.66Wƈ162Wƥ2űǔRƤ226ǔǔRǐǒǒǒǒ,ǒǒǒǒǐǎāāāǎ~~ǎªºª222525
-26 0.ǒǒǒǒǒǒǒǒǒSǒǒǒǒǒǒǒǒr~~~~~~~~őARRǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧRRRĥRRRRĥRRRRRRRRRRRǐǒǒǒ,,,ǒǒǒǐǎāīāǎ~ňǎIªIƤ21216
+25 E.ǒKKKǒǒǒǒǒSǒǒǒǒǒKKKr~~~~~~~~őKR6IIIIIIIIIIIIIIIIII.66W4162W32űǔRP226ǔǔRǐǒǒǒǒ,ǒǒǒǒǐǎāāāǎ~~ǎªºª222525
+26 0.ǒǒǒǒǒǒǒǒǒSǒǒǒǒǒǒǒǒr~~~~~~~~őARRǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧRRRĥRRRRĥRRRRRRRRRRRǐǒǒǒ,,,ǒǒǒǐǎāīāǎ~ňǎIªIP21216
 27 ^.ǒǒǒǒűűǒőűǒǒűűűǒǒǒǒőň~~~~~~~őARRǧǧǧŀǧŀǧǧǧĺǧǧǧŀǧŀǧǧǧ¡TTT87878878RT7TTTTRǐǒþ,ǒǒǒ,þǒǐǹāāāǹ~~RRRRRRRRRR
 28 i.ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ~~~~~~~ǒ§§§ǧǧǧǧǧǧǧļǧǧƒǧǧǧǧǧǧǧǧªºªº15525221RºªººªºRǐǒǒ,ǒǒǒ,ǒǒǐǎāīāǎň~,,,,,,,,,,
-29 9.ǧǧűǧĺǧűǧĺǧűǧǧǧǧǧǧǧBǧBBBBBBBőRRRǧǧǧǧŀǧǧǧŀǧǧǧǧǧŀǧǧǧŀªƙªªƈ116ƤW26RªIƙƙªªRǐǒ,,ȅȅȅ,,ǒǐǎāāāǎ~~ǎ888TTTTǒ^
+29 9.ǧǧűǧĺǧűǧĺǧűǧǧǧǧǧǧǧBǧBBBBBBBőRRRǧǧǧǧŀǧǧǧŀǧǧǧǧǧŀǧǧǧŀª«ªª4116PW26RªI««ªªRǐǒ,,ȅȅȅ,,ǒǐǎāāāǎ~~ǎ888TTTTǒ^
 30 ^0ǧǧǧǧǧǧǧǧǧǧǧǧƒǧǧǧǧǧBǧBBBBBBBǒRRRǧǧǧļǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRRRRĥĥRRR,,,ǒȅȅȅǒ,ǒǐǹāīāǎBBRRRRRRRRRR
-31 ^.ǧǧűǧĺǧűǧĺǧűǧǧǧǧǧǧǧBǧBBBBBBBǒRRRRRRRRRRTTT7ǧǧǧǧǧǧǧǧǧǧǧǧTTTT8887R8888ǒǒRǐǒ,ǒȅȅȅǒ,ǒǐǎāāāǎ~~ǎ2ƥ16W1ƈǔǔ
+31 ^.ǧǧűǧĺǧűǧĺǧűǧǧǧǧǧǧǧBǧBBBBBBBǒRRRRRRRRRRTTT7ǧǧǧǧǧǧǧǧǧǧǧǧTTTT8887R8888ǒǒRǐǒ,ǒȅȅȅǒ,ǒǐǎāāāǎ~~ǎ2316W14ǔǔ
 32 ^.ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ~~~~~~~ő§§§§5525ǒRºªºªǧļǧǧǧǧǧǧǧǧļǧ25121252R2222ǒǒRǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~~RRRRRRRRRR
-33 E.......ǎāāāǎ.......r~~~~~~~~ǒAR6WƤW21ǔRªªƙªǧǧǧǧǧǧǧǧǧǧǧǧ11Wƥ62ƈ2RƤWW6űǔRǐǒǔǒǒǒǒǒǔǒǐǹāāāǹ~ň,,,,,,,,,,
+33 E.......ǎāāāǎ.......r~~~~~~~~ǒAR6WPW21ǔRªª«ªǧǧǧǧǧǧǧǧǧǧǧǧ11W36242RPWW6űǔRǐǒǔǒǒǒǒǒǔǒǐǹāāāǹ~ň,,,,,,,,,,
 34 0T7TTTTTǹāīāǹ7TTűTTT7ǒ~~~~~~~ǒARRRĥRRRRRRRĥRǧǧǧ§§§§§§ǧǧǧRRRRRRRRRRRRRRRRǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~~ǎTTT777TT7
 35 Eºªºª252ǎāāāǎ522,2525ǒ~~~~~~~őKRT7TTTTǒRTTTTǧǧǧ§§§§§§ǥǧǧ7TT7TTǒǒRTTT7TTRǐ,þǒǒǒǒǒþ,ǐǎāāāǎ~~ǎ255ºªººªº
-36 iªƙIª2Ƥ2ǎāīāǎƤ2W,2WƤWű~~~~&~ňǒAR552525ǒRºªºªǧļǧ§§§§§§ǥļǧ122522ǒǒR115522Rǐ,ǒǒǒþǒǒǒ,ǐǹāīāǹň~ǎƥ2Wªƙªªƙª
-37 ^ǎǎǎǎǎǎǎǹāāāǹǎǹǎǎǹǎǎǹǎ~~~~~~~ǒARƤ22226ǔRªƙªªǧǧǧ§§§§§§ǥǧǧ2Wƥ2Ƥ2ǔűR622ƈW2Rǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ňRRRRRRRRRR
+36 iª«Iª2P2ǎāīāǎP2W,2WPWű~~~~&~ňǒAR552525ǒRºªºªǧļǧ§§§§§§ǥļǧ122522ǒǒR115522Rǐ,ǒǒǒþǒǒǒ,ǐǹāīāǹň~ǎ32Wª«ªª«ª
+37 ^ǎǎǎǎǎǎǎǹāāāǹǎǹǎǎǹǎǎǹǎ~~~~~~~ǒARP22226ǔRª«ªªǧǧǧ§§§§§§ǥǧǧ2W32P2ǔűR6224W2Rǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ňRRRRRRRRRR
 38 Eǒǒǒǒǒǒǒǎāīāǎǒǒǒǒǒǒǒǒǒ~~~~~~&ǒARRRRRRRRRRRRRǧǧǧǧǧǧǧǧǧǧǧǧRRRRĥRRRRRRRRRRRǐ,ǒǘǒǒǒǒǒ,ǐǎāīāǎ~~,,,,,,,,,,
 39 i.......ǎāāāǎ.........~&~~~~~ǒARTTT7TTǒRT7TTǧķǧĺǧļǧǧǧļǧĺRk7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~~ǎT7TTűTT77
 40 iE......ǹāīāǹ........r~~~~~~~ǒKR225521ǒRºªºªǧǧǧǧǧŧǧǧǧǧǧǧRR25211§§§121ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǎāīāǎ~~ǎ1252,5151
-41 ^.......ǎāāāǎ.........~~~~~~~ǒAR61WƥW2ǔRƙªªIǧļǧǧǧǧǧǧǧǧļǧRñƥW122§§§22ƈǔǔRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~~ǎ1126,61WƤ
+41 ^.......ǎāāāǎ.........~~~~~~~ǒAR61W3W2ǔR«ªªIǧļǧǧǧǧǧǧǧǧļǧRñ3W122§§§224ǔǔRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~~ǎ1126,61WP
 42 ^TTT7TTǒǎāīāǎTTTTT7T7T.~~~~~~ǒARRRRRRRRRRRRRRRRRRRRRRRRRRRǧǧǧǧǧǧǧǧǧǧǧǧǧRǐǒ,ň~~~~,ǒǐǹāīāǹ~~RRRRRRRRRR
 43 E252252ǒǹāāāǹ252525ºªºrň~~~~~ǒAR88778ǒǒRTTTTTT7T7TTTTT7ñRñǧŀǧŀǧļǧǧǧļǧŀǧµǐǒ,~~~~~,ǒǐǎāāāǎ~~,,,,,,,,,,
-44 ^2Ƥ22Ƥ2űǎāīāǎ2W2Ƥ2Wªƙª.~~~~~~ǒAR22122ǒǒR551222121122121RRRǧǧǧǧǧǧǧǧǧǧǧǧǧR,,,~~~~ň,ǒǐǎāīāǎ~~ǎTTT77TTT^
-45 ^ǎǎǎǎǎǎǎǎāāāǎǎǹǎǎǹǎǎǹǎ.~~~~~~ǒKR62W1ƈǔǔR62Wƥ612Ƥ22Ƥ6WWƤñRñǧļǧǧĺǧǧƒǧǧĺǧǧñǐǒ,~~~~~,ǒǐǹāāāǹň~ǎªºªººªºª^
-46 ^Eǒǒǒǒǒǒǹāīāǹǒǒǒǒǒǒǒǒǒr~~~~~rǒARRRRRRRRRRRRRRRRRRRRRRRĥRRRǧǧǧǧǧǧǧǧǧǧǧǧǧRǐǒ,ǒ~~~ǒ,ǒǐǎāīāǎ~~ǎªIƙªƙªªªű
+44 ^2P22P2űǎāīāǎ2W2P2Wª«ª.~~~~~~ǒAR22122ǒǒR551222121122121RRRǧǧǧǧǧǧǧǧǧǧǧǧǧR,,,~~~~ň,ǒǐǎāīāǎ~~ǎTTT77TTT^
+45 ^ǎǎǎǎǎǎǎǎāāāǎǎǹǎǎǹǎǎǎǎ.~~~~~~ǒKR62W14ǔǔR62W3612P22P6WWPñRñǧļǧǧĺǧǧƒǧǧĺǧǧñǐǒ,~~~~~,ǒǐǹāāāǹň~ǎªºªººªºª^
+46 ^Eǒǒǒǒǒǒǹāīāǹǒǒǒǒǒǒǒǒǒr~~~~~rǒARRRRRRRRRRRRRRRRRRRRRRRĥRRRǧǧǧǧǧǧǧǧǧǧǧǧǧRǐǒ,ǒ~~~ǒ,ǒǐǎāīāǎ~~ǎªI«ª«ªªªű
 47 E.......ǎāāāǎ..........~~~~~rőAR7TT788ǒRTTT788ű77TTTTTTñRñTTT888ǒǒǒǒǒǒǒRǐǒ,,ǒǒǒ,,ǒǐǎāāāǎ~~RRRRRRRRRR
 48 ^ȁȁȁȁȁȁ.ǎāīāǎȁȁȁȁȁȁ...r~~~~~rǒAR222222ǒR122151,ºªºªº221RRR222112ǒǒǒǒǒǒ§§ǐǒǒ,ǒǒǒ,ǒǒǐǹāīāǹ~~,,,,,,,,,,
-49 0ȁȁȁȁȁȁ.ǹāāāǹȁȁȁȁȁȁ...rň~~~~rőAR22Ƥƥ21űRƤ22WƤ1,IªIªƙƤ21ñRñƤ221ƥ2ǒǒǒǒǒǒ§§ǐǒǒ,ǒǒǒǘǒǒǐǎāāāǎ~ňǎ7T*888877
+49 0ȁȁȁȁȁȁ.ǹāāāǹȁȁȁȁȁȁ...rň~~~~rőAR22P321űRP22WP1,IªIª«P21ñRñP22132ǒǒǒǒǒǒ§§ǐǒǒ,ǒǒǒǘǒǒǐǎāāāǎ~ňǎ7T*888877
 50 ^ȁȁȁȁȁȁ.ǎāīāǎȁȁȁȁȁȁ...r~~~~~rǒKRRRRRRRRRRRRRĥRRRRRRĥRRRRRRRRRRRR§§§§§§ǒRǐǒþǒ,,,ǒþǒǐǎāīāǎ~~ǎ52,125115
-51 ^ȁȁȁȁȁȁ.ǎāāāǎȁȁȁȁȁȁ...r~~~~ňrǒART7T7888R87887T7TTTTT77ǒñRñTTT77ǒ§§§§§§ǒRǐǒǒǒǒǒǒǒǒǒǐǹāāāǹ~~ǎ1Ƥ,61ƤW12
+51 ^ȁȁȁȁȁȁ.ǎāāāǎȁȁȁȁȁȁ...r~~~~ňrǒART7T7888R87887T7TTTTT77ǒñRñTTT77ǒ§§§§§§ǒRǐǒǒǒǒǒǒǒǒǒǐǹāāāǹ~~ǎ1P,61PW12
 52 ^ěěěěěěěǹāīāǹǎǎǎǎǎǎǎǎǎ.~~~~~rőAR5552212R212221551ºªºªºǒRRR12151ǒ§§§§§§ǒRǐǒǒǒǒ,ǒǒǒǒǐǎāīāǎ~~RRRRRRRRRR
-53 ^ěěěěěěěǎāāāǎǎǚǜǎǎǎǎǎǎ~~~~~~.ǒAR1ƥ262ƈ2Rƥ1226ƈ226ªªªƙªűñRñ622Ƥ2ű§§§§§§ǒRǐǐǐǐǐ,ǐǐǐǐǐǎāāāǎ~ň,,,,,,,,,,
+53 ^ěěěěěěěǎāāāǎǎǚǜǎǎǎǎǎǎ~~~~~~.ǒAR1326242R312264226ªªª«ªűñRñ622P2ű§§§§§§ǒRǐǐǐǐǐ,ǐǐǐǐǐǎāāāǎ~ň,,,,,,,,,,
 54 Eěěěěěěěǎāīāǎǎǎǎǎǎǘǎǘǎ~~~~~~rǒARRĥRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRçççççççR...........ǹāīāǹ~~ǒǒǒǒǒǒǒǒǒE
 55 0ěěěěěěěǹāāāǹǎǎǎǎǎǎǎǎǎ~~~~~~~ǒKAAAAAKAAAAAKAAAAAKAAAAAKRRRAAKAAAAAKAAAARKAAAAAKAAAAǎāāāǎ~~ǒǒǒǒǒǒǒǒǒ^
 56 ǎǹǎǎǎǹǎǎǎǹīāǎǹǎǎǎǹǎǎǎǎ~~~~~~~ǎAǹǎǎǎAKAǎǎǎǹǎǎǎǎAKAǎǎǹǎǎǎRRRǎǎȁȁKAǎǎǹǎǎǎǎǹẽẽǎAKAǎǎǎǹǎǎāīāǎ~~ǒǒǒǒǒǒǒǒǒ^
@@ -131,15 +131,15 @@ MAPA
 109 ^.yy.y....y..y..y.....ň~~~~~rǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎBB........iE
 110 ^yy......Z...yy....Y..~~&~~~.TT7T77TTTTTTTTǒǐǐǐǐǐǐ,ǐǐǐǐǐǐTTTTTTTT7TT7ǐǐǐǐǐ,ǐǐǐǐǐTTT7TTǒǒ~~ø,øø~ø,øøø
 111 ^..yy..y.yy..y.E...E..~~~~~~.25252221125252ǒǒǚǜǚǒǒ,ǒǒȅȅȅǒ252525ºªºªºªǒǚǜǚǒ,ǒǒǒǒǒ252525ǒǒ~~h,hhňh,hhh
-112 0E..y..y......y.yy.yy.~~&~~~r2WƤW61ƥ222WƤW2űǒǒǒǒǒǒ,ǒǒȅȅȅǒ2W2Ƥ2WªIªªIƙǒǒǒǒǒ,ǒǒǒőǒ2W2Ƥ2Wǔǔ~~h,hh~h,hhh
+112 0E..y..y......y.yy.yy.~~&~~~r2WPW613222WPW2űǒǒǒǒǒǒ,ǒǒȅȅȅǒ2W2P2WªIªªI«ǒǒǒǒǒ,ǒǒǒőǒ2W2P2Wǔǔ~~h,hh~h,hhh
 113 ^9y.y..y..y.....yy...y~~~~~~rǎǹǎǎǎǹǎǎǎǹǎǎǎǹǎǒǒǒǒǒǒ,ǒǒȅȅȅǒǎǹǎǎǎǹǎǎǎǹǎǎǒǒǒǒǒ,ǒǒǒǒǒǎǹǎǎǎǹǎǎ~~h,h,B,,hhh
 114 0...y..y...y....yy.y..~~~~~~rāāāāāāāāāāāāāāāǒǒǒǒǒǒ,ǒǒǒǒǒǒāāāāīāāāāāāāǒǒǒǒǒ,ǒǒǒǒǒāāāāāāāā~~h,ȅȅ~h,hȅȅ
 115 ^.yy....Yyy..y..yZy..y~~~~~~rāāāāāāāāāāāāāāāǒǒǒǒǒǒ,ǒǒǒǒǒǒāāāāāāāāāāāāǒǒǒǒǒ,ǒǒǒǒǒāāāāāāāāň~,,ȅȅ~,,,ȅȅ
 116 0....Ey.........y...yy~~~~~ňrǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǒǒǒǘǒçççǒǒǒǒǒǎǎẽāīāǎǎǎǎǎǎǒǒǘǒçççǒǒǒǒǎǎǎǎǎǎǎǎň~....~....^
 117 ^9..EE.....y....EEEyE.~~~~~~.T7T*TT7TTTT7TTǒ,,,,,çFç,,,,,TT7āāāTTTTTT,,,,çFç,,,,TT7TT7TT~~ø,øø~ø,øøø
 118 0E...E..Ey...y.E.Y.....~~~~~~252,2525255521ǒǒǒǒǒǒçççǒǘǒǒǒ252āīā52ºªºªǒǒǒǒçççǒǘǒǒºªºª2525~~h,hh~h,hhh
-119 E.y.yy....E..y.......y.~~~~~~2Ƥ2,2W2Ƥ2Wƈ226ǔǒǒǒǒǒǒ,ǒǒǒǒǒǒ2WƤāāāƤ2ƙIIªǒǒǒǒǒ,ǒǒǒǒǒIªƙI2WƤW~~h,hh~h,hhh
-120 ^..y.......y.E........r~~~~~~ǎǹǎǎǎǹǎǎǎǹǎǎǎǹǎǒǒǒǒǒǒ,ǒǒǒǒǒǒǎǹǎāīāǎǎǎǹǎǎǒǒǒǒǒ,ǒǒǒǒǒǎǹǎǎǎǹǎǎ~~h,h,B,,hhh
+119 E.y.yy....E..y.......y.~~~~~~2P2,2W2P2W4226ǔǒǒǒǒǒǒ,ǒǒǒǒǒǒ2WPāāāP2«IIªǒǒǒǒǒ,ǒǒǒǒǒIª«I2WPW~~h,hh~h,hhh
+120 ^..y.......y.E........r~~~~~~ǎǎǎǎǎǹǎǎǎǹǎǎǎǹǎǒǒǒǒǒǒ,ǒǒǒǒǒǒǎǹǎāīāǎǎǎǹǎǎǒǒǒǒǒ,ǒǒǒǒǒǎǹǎǎǎǹǎǎ~~h,h,B,,hhh
 121 ^Ey..y.....Yyȅȅȅȅȅ.yy.r~~~~~~ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǒǒǒǒǒǒǒāāāǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǒǒǒǒǒǒǒǒǒǒǒ~~h,hh~h,hhh
 122 0yy....y....øȅȅȅȅȅ.....~~~~~~őǒǒűǒǒűǒǒűǒǒǔǒǒǒűǒǒǒǒ,ǒǒǒǒǒǒǔǒǒāīāőǒǒǔǒǒǒűǒǒǒ,ǒǒǒǒǒűǒǒőǒǒűǒ~~,,,ỹň,,,,ỹ
 123 ^y..y...y.yyøȅȅȅȅȅ.....~~~~~ňǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǒǔǔǒǒǒǒāāāǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǔǔǒǒǒǒǒǒǒǒǒ~~....~....0
@@ -157,6 +157,84 @@ SALIDAS
 85,0 -> badajoz 10,28 arriba
 86,0 -> badajoz 11,28 arriba
 45,13 -> v6_alcazaba_museo 5,7 arriba
+98,10 -> v6_c01 5,7 arriba
+14,14 -> v6_c02 5,7 arriba
+96,21 -> v6_c03 5,7 arriba
+98,21 -> v6_c04 5,7 arriba
+55,25 -> v6_c05 5,7 arriba
+60,25 -> v6_c06 5,7 arriba
+65,25 -> v6_c07 5,7 arriba
+94,26 -> v6_c08 5,7 arriba
+53,29 -> v6_c09 5,7 arriba
+56,29 -> v6_c10 5,7 arriba
+60,29 -> v6_c11 5,7 arriba
+67,29 -> v6_c12 5,7 arriba
+68,29 -> v6_c13 5,7 arriba
+92,31 -> v6_c14 5,7 arriba
+97,31 -> v6_c15 5,7 arriba
+34,33 -> v6_c16 5,7 arriba
+42,33 -> v6_c17 5,7 arriba
+59,33 -> v6_c18 5,7 arriba
+62,33 -> v6_c19 5,7 arriba
+65,33 -> v6_c20 5,7 arriba
+2,36 -> v6_c21 5,7 arriba
+6,36 -> v6_c22 5,7 arriba
+13,36 -> v6_c23 5,7 arriba
+19,36 -> v6_c24 5,7 arriba
+91,36 -> v6_c25 5,7 arriba
+95,36 -> v6_c26 5,7 arriba
+98,36 -> v6_c27 5,7 arriba
+32,37 -> v6_c28 5,7 arriba
+41,37 -> v6_c29 5,7 arriba
+58,37 -> v6_c30 5,7 arriba
+60,37 -> v6_c31 5,7 arriba
+68,37 -> v6_c32 5,7 arriba
+35,41 -> v6_c33 5,7 arriba
+40,41 -> v6_c34 5,7 arriba
+58,41 -> v6_c35 5,7 arriba
+68,41 -> v6_c36 5,7 arriba
+99,41 -> v6_c37 5,7 arriba
+2,44 -> v6_c38 5,7 arriba
+5,44 -> v6_c39 5,7 arriba
+16,44 -> v6_c40 5,7 arriba
+20,44 -> v6_c41 5,7 arriba
+36,45 -> v6_c42 5,7 arriba
+43,45 -> v6_c43 5,7 arriba
+47,45 -> v6_c44 5,7 arriba
+50,45 -> v6_c45 5,7 arriba
+54,45 -> v6_c46 5,7 arriba
+93,46 -> v6_c47 5,7 arriba
+95,46 -> v6_c48 5,7 arriba
+34,49 -> v6_c49 5,7 arriba
+35,49 -> v6_c50 5,7 arriba
+40,49 -> v6_c51 5,7 arriba
+44,49 -> v6_c52 5,7 arriba
+51,49 -> v6_c53 5,7 arriba
+52,49 -> v6_c54 5,7 arriba
+58,49 -> v6_c55 5,7 arriba
+62,49 -> v6_c56 5,7 arriba
+92,51 -> v6_c57 5,7 arriba
+96,51 -> v6_c58 5,7 arriba
+33,53 -> v6_c59 5,7 arriba
+37,53 -> v6_c60 5,7 arriba
+40,53 -> v6_c61 5,7 arriba
+45,53 -> v6_c62 5,7 arriba
+52,53 -> v6_c63 5,7 arriba
+61,53 -> v6_c64 5,7 arriba
+31,112 -> v6_c65 5,7 arriba
+35,112 -> v6_c66 5,7 arriba
+40,112 -> v6_c67 5,7 arriba
+60,112 -> v6_c68 5,7 arriba
+68,112 -> v6_c69 5,7 arriba
+83,112 -> v6_c70 5,7 arriba
+30,119 -> v6_c71 5,7 arriba
+36,119 -> v6_c72 5,7 arriba
+39,119 -> v6_c73 5,7 arriba
+59,119 -> v6_c74 5,7 arriba
+63,119 -> v6_c75 5,7 arriba
+65,119 -> v6_c76 5,7 arriba
+82,119 -> v6_c77 5,7 arriba
+86,119 -> v6_c78 5,7 arriba
 
 COSAS
 // Personas, animales, coches, farolas y edificios grandes, cada uno en la casilla de la maqueta.
@@ -319,11 +397,6 @@ COSA 97,21
 tipo: cosa
 sprite: casillas/maceta
 texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 97,21
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
 
 COSA 21,22
 tipo: npc
@@ -500,7 +573,7 @@ tipo: cosa
 sprite: casillas/farola
 texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
 
-COSA 53,30
+COSA 55,30
 tipo: npc
 sprite: personas/posadera
 id: v6_posadera_59
@@ -914,7 +987,7 @@ sprite: casillas/pato
 texto: Un pato. Te mira las manos por si llevas pan.
 adorno: si
 
-COSA 99,42
+COSA 98,42
 tipo: npc
 sprite: personas/profesora
 id: v6_profesora_131
@@ -982,24 +1055,24 @@ id: v6_senora_migas_141
 nombre: una señora
 texto: Señora: Las tinajas eran para el aceite y el vino. Ahora son para que tropiecen los turistas.
 
-COSA 2,45
+COSA 3,45
 tipo: npc
 sprite: personas/nino
 id: v6_nino_142
 nombre: un niño
 texto: Niño: Me han dicho que no me mueva de aquí. Llevo sin moverme lo menos un minuto.
 
-COSA 5,45
+COSA 6,45
 tipo: cosa
 sprite: personas/perro
 texto: Un perro sin collar pero con dueño: todo el barrio.
 
-COSA 16,45
+COSA 15,45
 tipo: cosa
 sprite: casillas/farola
 texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
 
-COSA 20,45
+COSA 21,45
 tipo: npc
 sprite: personas/posadera
 id: v6_posadera_145
@@ -1085,11 +1158,6 @@ COSA 94,46
 tipo: cosa
 sprite: casillas/tinaja
 texto: Una tinaja con una grieta arreglada con lañas.
-
-COSA 94,46
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
 
 COSA 96,46
 tipo: cosa
@@ -1282,7 +1350,7 @@ tipo: cosa
 sprite: casillas/farola
 texto: Una farola. Todavía está apagada.
 
-COSA 92,52
+COSA 93,52
 tipo: npc
 sprite: personas/madre
 id: v6_madre_195
@@ -2756,7 +2824,7 @@ tipo: cosa
 sprite: casillas/farola
 texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
 
-COSA 40,113
+COSA 41,113
 tipo: cosa
 sprite: casillas/farola
 texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
@@ -2767,19 +2835,14 @@ sprite: casillas/quiosco
 texto: El quiosco de la música. Los domingos toca la banda.
 ancla: esquina
 
-COSA 60,113
+COSA 61,113
 tipo: npc
 sprite: personas/profesora
 id: v6_profesora_455
 nombre: una señora
 texto: Señora: Mi hijo dice que de mayor quiere ser naturalista, como tú. Yo le digo que primero se coma las lentejas.
 
-COSA 60,113
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 83,113
+COSA 84,113
 tipo: cosa
 sprite: casillas/farola
 texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
@@ -2976,7 +3039,7 @@ tipo: cosa
 sprite: casillas/farola
 texto: Una farola. Todavía está apagada.
 
-COSA 59,120
+COSA 61,120
 tipo: npc
 sprite: personas/profesora
 id: v6_profesora_491
@@ -2988,7 +3051,7 @@ tipo: cosa
 sprite: casillas/farola
 texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
 
-COSA 65,120
+COSA 64,120
 tipo: npc
 sprite: personas/abuelo
 id: v6_abuelo_493

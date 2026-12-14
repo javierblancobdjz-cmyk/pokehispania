@@ -1,0 +1,66 @@
+{
+	"nombre": "Casa de la Visitación",
+	"rotulo": "CASA DE LA VISITACIÓN",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 34,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 34,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "v6_c20_vecino",
+			"nombre": "la tía Visitación",
+			"texto": [
+				"Tía Visitación: Estoy haciendo perrunillas. No se tocan hasta que se enfríen.",
+				"…",
+				"Bueno, una. Pero no se lo digas a nadie."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una bandeja de perrunillas recién hechas. Huelen a manteca y a canela."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una orza de barro con la tapa atada. Lo que hay dentro es para Navidad."
+			]
+		}
+	]
+}

@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del relojero",
+	"rotulo": "CASA DEL RELOJERO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 58,
+			"ay": 38,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 58,
+			"ay": 38,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "v6_c30_vecino",
+			"nombre": "el Segismundo",
+			"texto": [
+				"Segismundo: Arreglo relojes. Tengo treinta en casa y cada uno da una hora.",
+				"Así siempre acierto con alguno."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un reloj de pared con el péndulo parado. Marca las cinco. Siempre son las cinco."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una lupa, unas pinzas y un muelle diminuto que no hay que tocar."
+			]
+		}
+	]
+}

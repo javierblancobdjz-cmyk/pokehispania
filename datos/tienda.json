@@ -71,5 +71,27 @@
 		"otra": "Boticaria: Otro.",
 		"sin_dinero": "Boticaria: No le llega. Y fiar, aquí, no se fía.",
 		"salir": "Boticaria: Que no le haga falta."
+	},
+	"surtido_v6_ultramarinos": [
+		"unguento",
+		"caldo"
+	],
+	"textos_v6_ultramarinos": {
+		"entrar": "Paulina: Ultramarinos La Parra. Ungüento del de siempre y caldo de la casa. ¿Qué te pongo?",
+		"compra": "Paulina: Apuntado. Bueno, cobrado, que aquí ya no se fía.",
+		"otra": "Paulina: ¿Algo más?",
+		"sin_dinero": "Paulina: No te llega, hijo. Vuelve cuando vendas algo.",
+		"salir": "Paulina: Con Dios. Y cierra, que se escapa el fresco."
+	},
+	"surtido_v6_esparteria": [
+		"red",
+		"red_fina"
+	],
+	"textos_v6_esparteria": {
+		"entrar": "Braulio: Redes de esparto y redes finas. Las hago yo. ¿Cuántas?",
+		"compra": "Braulio: Ahí va. Trenzada esta misma semana.",
+		"otra": "Braulio: ¿Otra?",
+		"sin_dinero": "Braulio: Con eso no te llega ni para la soga.",
+		"salir": "Braulio: Que se te dé bien. Y no las tires al río."
 	}
 }

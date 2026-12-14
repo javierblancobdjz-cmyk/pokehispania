@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la peña",
+	"rotulo": "CASA DE LA PEÑA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 60,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 60,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "v6_c68_vecino",
+			"nombre": "el Juanma",
+			"texto": [
+				"Juanma: Los domingos vamos al estadio, llueva o truene. Blanquinegros hasta la muerte.",
+				"Este año subimos. Lo digo todos los años, y algún año acertaré."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una bufanda blanca y negra clavada en la pared como un cuadro."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una radio vieja: para oír el partido cuando no hay entradas."
+			]
+		}
+	]
+}

@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Benita",
+	"rotulo": "CASA DE LA BENITA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 94,
+			"ay": 27,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 94,
+			"ay": 27,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "v6_c08_vecino",
+			"nombre": "la Casilda",
+			"texto": [
+				"Casilda: Cuando la riada, el Rivillas se nos metió en casa sin llamar.",
+				"Lo perdimos todo menos las ganas. Aquí seguimos."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una marca oscura en la pared, a la altura del pecho. Hasta ahí llegó el agua."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una foto de la calle llena de barro y de vecinos con escobas."
+			]
+		}
+	]
+}

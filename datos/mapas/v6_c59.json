@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Paca la del estanco",
+	"rotulo": "CASA DE LA PACA LA DEL ESTANCO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 33,
+			"ay": 54,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 33,
+			"ay": 54,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "v6_c59_vecino",
+			"nombre": "la Paca",
+			"texto": [
+				"Paca: Yo lo sé todo de todos. No por cotilla: es que me lo cuentan.",
+				"De ti ya sé que vienes del campo, que has subido a la Alcazaba y que no has merendado."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un visillo descorrido lo justo. Desde aquí se ve toda la calle."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una silla baja junto a la puerta. El puesto de mando."
+			]
+		}
+	]
+}

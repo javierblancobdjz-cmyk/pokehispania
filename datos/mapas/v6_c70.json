@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de los mellizos",
+	"rotulo": "CASA DE LOS MELLIZOS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 83,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 83,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "v6_c70_vecino",
+			"nombre": "el Saúl",
+			"texto": [
+				"Saúl: Mi hermano y yo tenemos una caja con bichos bola. Los soltamos todas las noches y los volvemos a coger por la mañana.",
+				"Mamá no lo sabe. Los bichos bola, sí."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una caja de zapatos con agujeros en la tapa. Dentro se mueve algo, despacito."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Dos mochilas iguales con dos nombres distintos."
+			]
+		}
+	]
+}

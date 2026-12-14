@@ -1,0 +1,65 @@
+{
+	"nombre": "Carpintería",
+	"rotulo": "CARPINTERÍA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLssMMsLLx",
+		"xssssssssssx",
+		"xsMssssssssx",
+		"xsMssssssMsx",
+		"xsssssssMMsx",
+		"xsssssssss=x",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 95,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 95,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c26_vecino",
+			"nombre": "el Serafín",
+			"texto": [
+				"Serafín: Puertas, ventanas y ataúdes. De lo último no hay prisa, que nadie viene a reclamar.",
+				"Las puertas de esta calle son todas mías. Por eso cierran bien."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un banco de carpintero lleno de serrín. Huele a pino."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una puerta a medio hacer, apoyada en la pared. Aún no sabe de quién será."
+			]
+		}
+	]
+}

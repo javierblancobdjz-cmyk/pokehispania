@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del pescador",
+	"rotulo": "CASA DEL PESCADOR",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 50,
+			"ay": 46,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 50,
+			"ay": 46,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "v6_c45_vecino",
+			"nombre": "el Salmonete",
+			"texto": [
+				"Salmonete: Me llaman Salmonete y soy pescador. No es broma, es el mote.",
+				"En el Guadiana hay barbos como mi brazo. El que diga que exagero, que venga conmigo a las seis."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Cañas apoyadas en la pared, de la más corta a la más larga."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un barbo disecado sobre una tabla. La placa dice: «Casi»."
+			]
+		}
+	]
+}

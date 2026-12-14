@@ -1,0 +1,52 @@
+// Mapa «v6_c71». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Casa del jardinero. Se entra desde badajoz_v6 30,119.
+
+nombre: Casa del jardinero
+rotulo: CASA DEL JARDINERO
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xCsssLLLsssx
+02 xssssssssssx
+03 xsssssssMMsx
+04 xssssssssssx
+05 xs=ssssssssx
+06 xsMssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 30,120 abajo
+6,8 -> badajoz_v6 30,120 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/hortelano
+id: v6_c71_vecino
+nombre: el Isidro
+texto: Isidro: Yo cuido los parques del barrio. El césped alto lo dejo a propósito en un rincón: ahí crían los bichos. | Los vecinos protestan. Los erizos me dan las gracias.
+
+COSA 9,6
+tipo: objeto
+objeto: red
+cantidad: 2
+bandera: v6_c71_cogido
+texto: Isidro te da dos redes: «Me las encuentro enganchadas en los setos. Algún naturalista con peor puntería que tú».
+
+COSA 5,1
+tipo: invisible
+texto: Unas botas de agua llenas de barro seco.
+
+COSA 2,6
+tipo: invisible
+texto: Semillas en sobres de papel, con el nombre a lápiz.

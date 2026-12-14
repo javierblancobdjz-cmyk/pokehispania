@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Chari",
+	"rotulo": "CASA DE LA CHARI",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 58,
+			"ay": 50,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 58,
+			"ay": 50,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c55_vecino",
+			"nombre": "la Chari",
+			"texto": [
+				"Chari: Tengo tres chiquininos y los tres quieren ser naturalistas desde que te han visto pasar.",
+				"Ayer me trajeron un sapo. Lo tengo en el lebrillo hasta que decidan quién lo devuelve."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un lebrillo con agua. Dentro, un sapo con cara de resignación."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Dibujos pegados en la pared: un zorro, un lince y algo que puede ser una vaca."
+			]
+		}
+	]
+}

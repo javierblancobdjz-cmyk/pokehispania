@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del Ceferino",
+	"rotulo": "CASA DEL CEFERINO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 56,
+			"ay": 30,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 56,
+			"ay": 30,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "v6_c10_vecino",
+			"nombre": "el tío Ceferino",
+			"texto": [
+				"Tío Ceferino: Yo de aquí no me he movido en ochenta años. ¿Para qué? Todo lo que quiero ver pasa por delante de mi ventana.",
+				"Tú también has pasado. Dos veces."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un sillón de orejas mirando a la ventana. Tiene la forma exacta de su dueño."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un almanaque de hace seis años. «Era un año bueno», dice una nota a lápiz."
+			]
+		}
+	]
+}

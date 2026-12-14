@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del Ricardo",
+	"rotulo": "CASA DEL RICARDO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 98,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 98,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "v6_c27_vecino",
+			"nombre": "el tío Ricardo",
+			"texto": [
+				"Tío Ricardo: Cuentan que el arroyo se llevó una vez un puente entero y lo dejó de pie en una huerta.",
+				"Yo lo conté tantas veces que ya no sé si lo vi."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una garrota colgada del respaldo de la silla."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una boina en el perchero. Hay otra igual en su cabeza."
+			]
+		}
+	]
+}

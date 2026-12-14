@@ -1,0 +1,45 @@
+// Mapa «v6_c59». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Casa de la Paca la del estanco. Se entra desde badajoz_v6 33,53.
+
+nombre: Casa de la Paca la del estanco
+rotulo: CASA DE LA PACA LA DEL ESTANCO
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLLsssssCCx
+02 xssssssssssx
+03 xssMMssssssx
+04 xssssssssssx
+05 xsssssss=Msx
+06 xsssssssssCx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 33,54 abajo
+6,8 -> badajoz_v6 33,54 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/tia_paca
+id: v6_c59_vecino
+nombre: la Paca
+texto: Paca: Yo lo sé todo de todos. No por cotilla: es que me lo cuentan. | De ti ya sé que vienes del campo, que has subido a la Alcazaba y que no has merendado.
+
+COSA 3,1
+tipo: invisible
+texto: Un visillo descorrido lo justo. Desde aquí se ve toda la calle.
+
+COSA 9,5
+tipo: invisible
+texto: Una silla baja junto a la puerta. El puesto de mando.

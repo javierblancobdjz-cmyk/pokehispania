@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la murga",
+	"rotulo": "CASA DE LA MURGA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 62,
+			"ay": 34,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 62,
+			"ay": 34,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "v6_c19_vecino",
+			"nombre": "el Chispa",
+			"texto": [
+				"Chispa: ¡Chsss! Estamos ensayando la murga para Carnaval. La letra es secreta.",
+				"Va de un alcalde, de una rotonda y de un pavo real. No puedo decir más."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un bombo y unos platillos. Y un disfraz de pavo real a medio coser."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Una libreta con rimas tachadas. «Rotonda» no rima con casi nada."
+			]
+		}
+	]
+}

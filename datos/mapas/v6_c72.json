@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Conchi",
+	"rotulo": "CASA DE LA CONCHI",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 36,
+			"ay": 120,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 36,
+			"ay": 120,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "v6_c72_vecino",
+			"nombre": "la Conchi",
+			"texto": [
+				"Conchi: Antes de salir al campo pásate por La Alimaña Inglesa, que tienen de todo.",
+				"Yo voy solo a mirar. Mirar es gratis y se echa la tarde."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Bolsas de la tienda dobladas y guardadas dentro de otra bolsa."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un catálogo con las esquinas dobladas. Hay muchas esquinas dobladas."
+			]
+		}
+	]
+}

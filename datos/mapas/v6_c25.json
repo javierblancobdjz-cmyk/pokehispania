@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la Pepa",
+	"rotulo": "CASA DE LA PEPA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 91,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 91,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "v6_c25_vecino",
+			"nombre": "la Pepa",
+			"texto": [
+				"Pepa: Trabajo en una de las torres de Santa Marina, limpiando. Subo en ascensor y bajo andando, por ver quién vive.",
+				"Hay más macetas en mi patio que en todas esas torres juntas."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un cubo, una fregona y un mandil colgado. Uniforme de faena."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una maceta de hierbabuena en el alféizar."
+			]
+		}
+	]
+}

@@ -1,0 +1,69 @@
+{
+	"nombre": "Casa de la Carmela",
+	"rotulo": "CASA DE LA CARMELA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 6,
+			"ay": 37,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 6,
+			"ay": 37,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "v6_c22_vecino",
+			"nombre": "la tía Carmela",
+			"guion": "curar",
+			"texto": [
+				"Tía Carmela: Desde mi cocina se ve la Alcazaba. Cuando se pone colorada es hora de hacer la cena.",
+				"Pasa, que algo habrá también para tus bichos."
+			],
+			"texto_despues": [
+				"Tía Carmela: Listos. Han cenado mejor que tú."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una ventana con la Alcazaba enmarcada, como un cuadro."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una sartén de patatas a lo pobre. Poco pobre: lleva huevo."
+			]
+		}
+	]
+}

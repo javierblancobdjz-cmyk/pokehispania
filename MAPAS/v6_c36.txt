@@ -1,0 +1,45 @@
+// Mapa «v6_c36». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Casa de doña Amparo. Se entra desde badajoz_v6 68,41.
+
+nombre: Casa de doña Amparo
+rotulo: CASA DE DOÑA AMPARO
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xCsssLLLsssx
+02 xssssssssssx
+03 xsssssssMMsx
+04 xssssssssssx
+05 xs=ssssssssx
+06 xsMssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 68,42 abajo
+6,8 -> badajoz_v6 68,42 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,3
+tipo: npc
+sprite: personas/profesora
+id: v6_c36_vecino
+nombre: doña Amparo
+texto: Doña Amparo: He sido maestra de medio barrio. Al alcalde le enseñé yo a dividir. | No se le da bien todavía.
+
+COSA 5,1
+tipo: invisible
+texto: Un mapa de Extremadura de hule, con el Guadiana y el Tajo en azul. Has pisado ya un buen trozo.
+
+COSA 2,6
+tipo: invisible
+texto: Cuadernos antiguos, forrados de papel de estraza. Buena letra, toda.

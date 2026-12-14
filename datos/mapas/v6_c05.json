@@ -1,0 +1,65 @@
+{
+	"nombre": "Taberna de la Puerta",
+	"rotulo": "TABERNA DE LA PUERTA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLLLsssx",
+		"xssssssssssx",
+		"xMMMMMMsssMx",
+		"xssssssssssx",
+		"xsMssMsss=sx",
+		"xsssssssMssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 55,
+			"ay": 26,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 55,
+			"ay": 26,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c05_vecino",
+			"nombre": "el Froilán",
+			"texto": [
+				"Froilán: Bienvenido a la taberna. Aquí se sirve vino de pitarra, migas los domingos y conversación a todas horas.",
+				"A las alimañas, agua. Que luego se ponen tontas."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Botellas sin etiqueta. El Froilán sabe cuál es cuál; los demás se fían."
+			]
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una mesa de dominó a medio jugar. Alguien va perdiendo y se ha ido «un momento»."
+			]
+		}
+	]
+}

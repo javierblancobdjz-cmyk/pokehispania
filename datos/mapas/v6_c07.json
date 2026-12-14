@@ -1,0 +1,66 @@
+{
+	"nombre": "Ultramarinos La Parra",
+	"rotulo": "ULTRAMARINOS LA PARRA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssLLLLx",
+		"xssssssssssx",
+		"xsMMMMsssLLx",
+		"xssssssssssx",
+		"xLsssssssLsx",
+		"xLMssssssLsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 26,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 65,
+			"ay": 26,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/frutera",
+			"id": "v6_c07_vecino",
+			"nombre": "la Paulina",
+			"guion": "tienda",
+			"puesto": "v6_ultramarinos",
+			"texto": [
+				"Paulina: Ultramarinos La Parra, lo que no hay aquí no hace falta."
+			]
+		},
+		{
+			"x": 10,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Latas apiladas en pirámide. Sacar la de abajo sería una mala idea."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un bacalao colgado, tieso como una tabla. Huele a Cuaresma."
+			]
+		}
+	]
+}

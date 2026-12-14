@@ -1,0 +1,65 @@
+{
+	"nombre": "Bodega del Pilar",
+	"rotulo": "BODEGA DEL PILAR",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLLLsssx",
+		"xssssssssssx",
+		"xMMMMMMsssMx",
+		"xssssssssssx",
+		"xsMssMsss=sx",
+		"xsssssssMssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 43,
+			"ay": 46,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 43,
+			"ay": 46,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c43_vecino",
+			"nombre": "el Antolín",
+			"texto": [
+				"Antolín: Esta bodega está pegada a la muralla. Cuentan que detrás de esa pared hay un pasadizo que sale al río.",
+				"Yo no la pico por si acaso es verdad y se me escapa el fresco."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Tinajas enormes, de las de vino. Dentro cabría un hombre de pie."
+			]
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una pared de piedra fría y húmeda. Es la muralla misma."
+			]
+		}
+	]
+}

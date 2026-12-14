@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de la parra",
+	"rotulo": "CASA DE LA PARRA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 31,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 31,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "v6_c65_vecino",
+			"nombre": "la Agustina",
+			"texto": [
+				"Agustina: La parra de la puerta la plantó mi padre. Da uvas para todo el barrio y avispas para todo el verano.",
+				"Coge un racimo al salir. Con cuidado."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Un cesto de uvas. Dulces y con pepitas, como tienen que ser."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Unas tijeras de podar colgadas junto a la puerta."
+			]
+		}
+	]
+}

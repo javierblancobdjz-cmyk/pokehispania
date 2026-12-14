@@ -1,0 +1,45 @@
+// Mapa «v6_c32». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Corral de vecinos. Se entra desde badajoz_v6 68,37.
+
+nombre: Corral de vecinos
+rotulo: CORRAL DE VECINOS
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xscscsssscsx
+02 xssssssssssx
+03 xssss=sssssx
+04 xscsssssscsx
+05 xssssssssssx
+06 xs=sssss=ssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 68,38 abajo
+6,8 -> badajoz_v6 68,38 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 6,4
+tipo: npc
+sprite: personas/tia_paca
+id: v6_c32_vecino
+nombre: la Tomasa del corral
+texto: Tomasa: En este corral vivimos seis familias y hay un solo pozo. Nos llevamos bien. | Menos los lunes, que es día de colada.
+
+COSA 4,1
+tipo: invisible
+texto: Ropa tendida de lado a lado. Hay que agacharse para pasar.
+
+COSA 8,6
+tipo: invisible
+texto: Un pozo con su carrillo. El agua está fresca hasta en agosto.

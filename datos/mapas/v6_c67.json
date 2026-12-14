@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa del taxista",
+	"rotulo": "CASA DEL TAXISTA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsssLLLsssx",
+		"xssssssssssx",
+		"xsssssssMMsx",
+		"xssssssssssx",
+		"xs=ssssssssx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 40,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 40,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "v6_c67_vecino",
+			"nombre": "el Faustino",
+			"texto": [
+				"Faustino: Soy taxista. Me conozco todas las rotondas de Badajoz. Hay más rotondas que calles.",
+				"Mi récord son siete vueltas a la misma con un cliente que no se decidía."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Las llaves del taxi y un ambientador de pino."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un plano de Badajoz lleno de círculos rojos. Son las rotondas."
+			]
+		}
+	]
+}

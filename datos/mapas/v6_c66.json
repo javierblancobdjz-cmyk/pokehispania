@@ -1,0 +1,69 @@
+{
+	"nombre": "Casa de la Montaña",
+	"rotulo": "CASA DE LA MONTAÑA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLLLsssLLx",
+		"xssssssssssx",
+		"xssssMMMsssx",
+		"xssssssssssx",
+		"xssssssss=sx",
+		"xssssssssMsx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 35,
+			"ay": 113,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 35,
+			"ay": 113,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "v6_c66_vecino",
+			"nombre": "la tía Montaña",
+			"guion": "curar",
+			"texto": [
+				"Tía Montaña: Me pusieron Montaña por la Virgen de Cáceres, y aquí en el llano me tienes.",
+				"Entra, que esos animalitos tuyos vienen con la lengua fuera."
+			],
+			"texto_despues": [
+				"Tía Montaña: Ya están. Les he dado sopas de ajo, que eso levanta a cualquiera."
+			]
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una cazuela de sopas de ajo. Huele a pimentón de La Vera."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Una estampa de la Virgen de la Montaña, con su vela."
+			]
+		}
+	]
+}

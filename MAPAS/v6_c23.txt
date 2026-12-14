@@ -1,0 +1,52 @@
+// Mapa «v6_c23». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz de la maqueta v6: Piso de la residente. Se entra desde badajoz_v6 13,36.
+
+nombre: Piso de la residente
+rotulo: PISO DE LA RESIDENTE
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xCsxLLLsssCx
+02 xssxsssssssx
+03 xssxsMMssssx
+04 xssssssssssx
+05 xxxxsssss=sx
+06 xsMssssssssx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> badajoz_v6 13,37 abajo
+6,8 -> badajoz_v6 13,37 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 8,3
+tipo: npc
+sprite: personas/madre
+id: v6_c23_vecino
+nombre: la Nuria
+texto: Nuria: Soy médica residente en el hospital de aquí al lado. Llevo treinta horas despierta. | Si digo algo raro, es el café el que habla.
+
+COSA 1,6
+tipo: objeto
+objeto: unguento
+cantidad: 1
+bandera: v6_c23_cogido
+texto: Nuria abre un cajón: «Me dieron esto en un congreso. Ungüento para animales. Yo solo curo personas».
+
+COSA 6,1
+tipo: invisible
+texto: Una cafetera italiana, todavía caliente. Es la tercera de hoy.
+
+COSA 2,6
+tipo: invisible
+texto: Libros gordísimos con marcapáginas de colores.

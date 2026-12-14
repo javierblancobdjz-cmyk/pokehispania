@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de los primos",
+	"rotulo": "CASA DE LOS PRIMOS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xCsxLLLsssCx",
+		"xssxsssssssx",
+		"xssxsMMssssx",
+		"xssssssssssx",
+		"xxxxsssss=sx",
+		"xsMssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 92,
+			"ay": 52,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 92,
+			"ay": 52,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "v6_c57_vecino",
+			"nombre": "la Vero",
+			"texto": [
+				"Vero: Somos siete primos y dormimos en dos camas. Yo me pido siempre el lado de la pared.",
+				"Cuando vengas otro día te enseño mi colección de chapas."
+			]
+		},
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una caja de zapatos llena de chapas. Están ordenadas por colores."
+			]
+		},
+		{
+			"x": 2,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Dos camas juntas con una sola manta enorme."
+			]
+		}
+	]
+}

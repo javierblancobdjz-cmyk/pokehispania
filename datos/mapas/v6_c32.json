@@ -1,0 +1,65 @@
+{
+	"nombre": "Corral de vecinos",
+	"rotulo": "CORRAL DE VECINOS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xscscsssscsx",
+		"xssssssssssx",
+		"xssss=sssssx",
+		"xscsssssscsx",
+		"xssssssssssx",
+		"xs=sssss=ssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 38,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 38,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "v6_c32_vecino",
+			"nombre": "la Tomasa del corral",
+			"texto": [
+				"Tomasa: En este corral vivimos seis familias y hay un solo pozo. Nos llevamos bien.",
+				"Menos los lunes, que es día de colada."
+			]
+		},
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Ropa tendida de lado a lado. Hay que agacharse para pasar."
+			]
+		},
+		{
+			"x": 8,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un pozo con su carrillo. El agua está fresca hasta en agosto."
+			]
+		}
+	]
+}

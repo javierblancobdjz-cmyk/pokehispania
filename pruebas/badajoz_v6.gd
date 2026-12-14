@@ -246,17 +246,42 @@ func _correr() -> void:
 	ok(gente >= 120, "hay gente por la calle: %d personas" % gente)
 	ok(lejos_gente == 0, "a todas las personas se puede llegar para hablarles (%d sin llegar)" % lejos_gente)
 	ok(mudos == 0, "todas las cosas dicen algo (%d mudas)" % mudos)
+	# Las casas: ninguna puerta cerrada; cada una lleva a su interior, con alguien dentro, y de él se sale delante de la puerta.
 	var cerradas := 0
-	var abiertas := 0
 	for y in M.alto:
 		for x in M.ancho:
-			var l: String = M.letra(x, y)
-			if l in ["ƥ", "ƈ", "ƙ", "Ƥ"]:
+			if M.letra(x, y) in ["ƥ", "ƈ", "ƙ", "Ƥ"]:
 				cerradas += 1
-				if M.transitable(x, y):
-					abiertas += 1
-	ok(cerradas >= 70 and abiertas == 0, "las %d puertas están cerradas: no se pisan (%d se pisan)" % [cerradas, abiertas])
-	ok(not (Datos.casillas.get("Ƥ", {}).get("mirar", []) as Array).is_empty(), "y al mirarlas dicen algo")
+	ok(cerradas == 0, "no queda ninguna puerta cerrada (%d)" % cerradas)
+	var casas := 0
+	var casas_mal: Array = []
+	var curan := 0
+	var tiendas := 0
+	var regalos := 0
+	for s in M.mapa.get("salidas", []):
+		var a := str(s["a"])
+		if not a.begins_with("v6_"):
+			continue
+		casas += 1
+		var mi: Dictionary = Datos.mapa(a)
+		var vuelve := false
+		for s2 in mi.get("salidas", []):
+			if str(s2["a"]) == "badajoz_v6" and int(s2["ax"]) == int(s["x"]) and int(s2["ay"]) == int(s["y"]) + 1:
+				vuelve = true
+		var vecino := false
+		for o in mi.get("objetos", []):
+			if str(o.get("tipo", "")) == "npc":
+				vecino = true
+			if str(o.get("guion", "")) == "curar":
+				curan += 1
+			if str(o.get("guion", "")) == "tienda":
+				tiendas += 1
+			if str(o.get("tipo", "")) == "objeto":
+				regalos += 1
+		if not vuelve or not vecino or not bool(mi.get("interior", false)) or not M.transitable(int(s["x"]), int(s["y"]) + 1) or M.objeto_en(int(s["x"]), int(s["y"]) + 1) != null:
+			casas_mal.append(a)
+	ok(casas >= 79 and casas_mal.is_empty(), "las %d casas se entran, tienen a alguien dentro y se sale delante de su puerta (mal: %s)" % [casas, str(casas_mal)])
+	ok(curan >= 8 and tiendas == 2 and regalos >= 8, "en las casas hay quien cura (%d), dos tiendas (%d) y cosas que te dan (%d)" % [curan, tiendas, regalos])
 	var toros := 0
 	var toros_tocan := 0
 	for o in cosas:
@@ -291,6 +316,70 @@ func _correr() -> void:
 		var c := libre(int(f[1]), int(f[2]))
 		M.cargar_mapa("badajoz_v6", c.x, c.y, "abajo")
 		await foto("badajoz_v6_" + str(f[0]))
+
+	# Entrar de verdad en tres casas: una en la que curan, una con algo que llevarse y una tienda.
+	var visto_curar := false
+	var visto_objeto := false
+	var visto_tienda := false
+	for s in Datos.mapa("badajoz_v6").get("salidas", []):
+		var a := str(s["a"])
+		if not a.begins_with("v6_c"):
+			continue
+		var mi: Dictionary = Datos.mapa(a)
+		var que := ""
+		for o in mi.get("objetos", []):
+			if str(o.get("guion", "")) == "curar" and not visto_curar:
+				que = "curar"
+			elif str(o.get("tipo", "")) == "objeto" and not visto_objeto:
+				que = "objeto"
+			elif str(o.get("guion", "")) == "tienda" and not visto_tienda:
+				que = "tienda"
+		if que == "":
+			continue
+		M.cargar_mapa("badajoz_v6", int(s["x"]), int(s["y"]) + 1, "arriba")
+		await cuadros(3)
+		M.paso("arriba")
+		for i in 40:
+			await cuadros(1)
+			if M.mapa_id == a:
+				break
+		await cuadros(6)
+		await pasar_textos()
+		var dentro := aqui(a)
+		var bien := dentro
+		if dentro:
+			await foto("badajoz_v6_casa_" + que)
+			for o in M.mapa.get("objetos", []):
+				if que == "curar" and str(o.get("guion", "")) == "curar":
+					var v0 := vistos.size()
+					await hablar_con(int(o["x"]), int(o["y"]))
+					bien = vistos.size() > v0 + 1
+					visto_curar = true
+				elif que == "objeto" and str(o.get("tipo", "")) == "objeto":
+					var antes_n := Partida.cuantos(str(o["objeto"]))
+					await hablar_con(int(o["x"]), int(o["y"]))
+					await cuadros(4)
+					await pasar_textos()
+					bien = Partida.cuantos(str(o["objeto"])) > antes_n
+					visto_objeto = true
+				elif que == "tienda" and str(o.get("guion", "")) == "tienda":
+					await hablar_con(int(o["x"]), int(o["y"]))
+					await cuadros(6)
+					bien = not P.pila.is_empty()
+					for i in 12:
+						if P.pila.is_empty():
+							break
+						P.pulsar("atras")
+						await cuadros(3)
+						await pasar_textos()
+					visto_tienda = true
+			ok(bien, "%s (%s): %s" % [str(mi.get("nombre", a)), a, {"curar": "curan a las alimañas", "objeto": "te dan algo y llega a la mochila", "tienda": "se abre la tienda"}[que]])
+			var rs := await ir_a(5, 8)
+			await cuadros(6)
+			ok(aqui("badajoz_v6", int(s["x"]), int(s["y"]) + 1), "y se sale delante de su puerta (%s, %s)" % [rs, donde()])
+		else:
+			ok(false, "no se entra en %s (%s)" % [a, donde()])
+	ok(visto_curar and visto_objeto and visto_tienda, "probadas una casa de cada clase")
 
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit(1 if fallos > 0 else 0)

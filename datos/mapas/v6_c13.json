@@ -1,0 +1,65 @@
+{
+	"nombre": "Casa de las mellizas",
+	"rotulo": "CASA DE LAS MELLIZAS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLLsssssCCx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xsssssss=Msx",
+		"xsssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 30,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "badajoz_v6",
+			"ax": 68,
+			"ay": 30,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "v6_c13_vecino",
+			"nombre": "la Pura",
+			"texto": [
+				"Pura: Mi hermana y yo vivimos juntas desde que nacimos. Ella dice que el caldo se hace con apio. Yo digo que no.",
+				"Llevamos sesenta años con la misma conversación y sin aburrirnos."
+			]
+		},
+		{
+			"x": 3,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Dos mecedoras iguales. Una se mueve sola todavía: su dueña acaba de levantarse."
+			]
+		},
+		{
+			"x": 9,
+			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Dos tazas, dos platos, dos cucharas. Y un solo mando de la tele, que es el problema."
+			]
+		}
+	]
+}
