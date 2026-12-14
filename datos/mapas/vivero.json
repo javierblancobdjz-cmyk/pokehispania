@@ -1,0 +1,313 @@
+{
+	"nombre": "El Vivero",
+	"rotulo": "EL VIVERO · AVENIDA DE ELVAS",
+	"interior": false,
+	"region": "badajoz",
+	"filas": [
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEE",
+		"EE................E...........E.......E.....,,,.......EE",
+		"E.i...i................i.....i..............,,,,.......E",
+		"E..................i....................i....,,,,....i.E",
+		"E...i.....................i...................,,,,.....E",
+		"E........TTTTTTTT....i.....................b...,,,..i..E",
+		"E........TTTTTTTT...............TTTTTT...i.....,,,,....E",
+		"E.i......TTTTTTTT........f..i...TTTTTT..........,,,,.i.E",
+		"E.......bWW#P#WWWb..i...f......bW#P#WWbf..f......,,,...E",
+		"Ebbv........,.....................,..............,,,...E",
+		"RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE",
+		"RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE",
+		"RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE",
+		"Ebbv..,,,.....n.......n...,,,....n........n......,,,...E",
+		"EE...b,,,b............f..b,,,b...f..............b,,,b.EE",
+		"E.....,,,..f...E..........,,,...f...E......f.E...,,,...E",
+		"E.E...,,,...f.......E.....,,,...........E........,,,..EE",
+		"EEEEEE,,,EEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEE,,,EEEE"
+	],
+	"salidas": [
+		{
+			"x": 44,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 21,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 45,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 22,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 46,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 23,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 49,
+			"y": 17,
+			"a": "badajoz",
+			"ax": 9,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 50,
+			"y": 17,
+			"a": "badajoz",
+			"ax": 10,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 51,
+			"y": 17,
+			"a": "badajoz",
+			"ax": 11,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 6,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 7,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 7,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 8,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 8,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 26,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 26,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 27,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 27,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 28,
+			"y": 17,
+			"a": "paseo_oeste",
+			"ax": 28,
+			"ay": 1,
+			"dir": "abajo"
+		},
+		{
+			"x": 12,
+			"y": 8,
+			"a": "hospital",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 34,
+			"y": 8,
+			"a": "vivero_casa",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 44,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 45,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 46,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 49,
+			"y": 3,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"rotulo": "Alburquerque",
+			"texto": [
+				"Calle Luis Chamizo. Arriba del todo, la dehesa y el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 4,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"id": "obrera_portugal",
+			"nombre": "la obrera",
+			"texto": [
+				"Obrera: Hacia Portugal tampoco, cariño. Elvas no se va a mover de donde está.",
+				"Mientras tanto, date una vuelta por Badajoz, que para algo has venido."
+			]
+		},
+		{
+			"x": 5,
+			"y": 9,
+			"tipo": "cartel",
+			"texto": [
+				"PORTUGAL · ELVAS. Carretera cortada por obras."
+			]
+		},
+		{
+			"x": 10,
+			"y": 9,
+			"tipo": "cartel",
+			"rotulo": "Hospital",
+			"texto": [
+				"Hospital. Aquí se cura a personas y a alimañas, cada uno en su planta."
+			]
+		},
+		{
+			"x": 9,
+			"y": 13,
+			"tipo": "cartel",
+			"texto": [
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros."
+			]
+		},
+		{
+			"x": 29,
+			"y": 13,
+			"tipo": "cartel",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960."
+			]
+		},
+		{
+			"x": 52,
+			"y": 13,
+			"tipo": "cartel",
+			"texto": [
+				"Puente de Palmas. Al otro lado, la Puerta de Palmas y el casco antiguo."
+			]
+		},
+		{
+			"x": 21,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "vecina_vivero",
+			"nombre": "la Encarna",
+			"texto": [
+				"La Encarna: Esto es El Vivero, criatura. La avenida de Elvas, de punta a punta, con sus tres puentes.",
+				"El hospital lo tienes al fondo, junto al Puente Real. Si llevas las alimañas tocás, allí te las ponen buenas."
+			]
+		},
+		{
+			"x": 41,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_banco_vivero",
+			"nombre": "el tío Fermín",
+			"texto": [
+				"Tío Fermín: Desde este banco veo pasar los coches que no pueden ir a Portugal.",
+				"Llegan a la valla, dan la vuelta y vuelven. Entretenido estoy."
+			]
+		},
+		{
+			"x": 47,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "mozo_chamizo",
+			"nombre": "el Chiqui",
+			"texto": [
+				"El Chiqui: Por la calle Luis Chamizo arriba se sale al campo.",
+				"Cuentan que la cancela la cerraron un día por las vacas y ya nadie se acordó de abrirla."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 0,
+			"y1": 10,
+			"x2": 2,
+			"y2": 12,
+			"solo": "R",
+			"texto": [
+				"La autovía sigue hacia Portugal. De momento, solo la siguen las máquinas."
+			]
+		},
+		{
+			"x1": 3,
+			"y1": 9,
+			"x2": 3,
+			"y2": 13,
+			"solo": "v",
+			"texto": [
+				"Vallas de obra. «Disculpen las molestias. Estamos trabajando para usted.»"
+			]
+		},
+		{
+			"x1": 9,
+			"y1": 5,
+			"x2": 16,
+			"y2": 8,
+			"solo": "TW#",
+			"texto": [
+				"El hospital de Badajoz, en la avenida de Elvas. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 32,
+			"y1": 6,
+			"x2": 37,
+			"y2": 8,
+			"solo": "TW#",
+			"texto": [
+				"Una casa baja de El Vivero, con la persiana a medio echar. La puerta está abierta."
+			]
+		}
+	]
+}

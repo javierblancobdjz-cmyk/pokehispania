@@ -1,0 +1,91 @@
+{
+	"nombre": "Hospital de Badajoz",
+	"rotulo": "HOSPITAL",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLsssssLLLx",
+		"xMMMMsMMMMMx",
+		"xssssssssssx",
+		"xCssssssssCx",
+		"xssssssssssx",
+		"xCssssssssCx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "vivero",
+			"ax": 12,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "vivero",
+			"ax": 12,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "enfermera_hospital",
+			"nombre": "la enfermera",
+			"guion": "curar",
+			"texto": [
+				"Enfermera: ¡Pasa, pasa! Aquí curamos a personas y a alimañas, cada uno en su planta."
+			],
+			"texto_despues": [
+				"Enfermera: Ya están como nuevas. Y no corras por los pasillos."
+			]
+		},
+		{
+			"x": 2,
+			"y": 4,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "paciente_hospital",
+			"nombre": "el tío Ramón",
+			"texto": [
+				"Tío Ramón: A mí me han dicho que reposo. Y yo, reposando, soy el mejor de la planta."
+			]
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_hospital",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: Mi Gazapín se comió un calcetín. La enfermera dice que sale solo.",
+				"Yo es que quiero el calcetín."
+			]
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"El mostrador. Un cartel: «Alimañas, segunda planta. Se ruega no soltarlas en el ascensor»."
+			]
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Una pila de historiales. El de arriba dice: «Paciente: galápago. Motivo: prisa»."
+			]
+		}
+	]
+}

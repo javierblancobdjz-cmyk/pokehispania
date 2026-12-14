@@ -213,7 +213,13 @@
 				"tienda",
 				"museo",
 				"catedral",
-				"ayuntamiento"
+				"ayuntamiento",
+				"vivero",
+				"paseo_oeste",
+				"hospital",
+				"vivero_casa",
+				"bar_ribera",
+				"discoteca"
 			],
 			"entrada": {
 				"x": 10,

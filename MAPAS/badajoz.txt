@@ -25,9 +25,9 @@ MAPA
 05 E~~~~~~~~!!!~~~~~&&&&&~~~~~~~~~~~~~~~~~E
 06 E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E
 07 Errrrr~~r!!!rrr~~rrrrrr~~~~~~~~~~~~~~~~E
-08 E..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE
-09 E.b,..,,,,.,,,.,,,,,,,,..A.ff.........AE
-10 E..f..b...,,,..b...f..,,.A...TTTTTT...AE
+08 ,..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE
+09 ,.,,..,,,,.,,,.,,,,,,,,..A.ff.........AE
+10 ,..f..b...,,,..b...f..,,.A...TTTTTT...AE
 11 EAAAAAAA@,,,@AAAAAAAAAAAAA...TTTTTT...AE
 12 E........,,,.........b.f.A...WWPWWW...AE
 13 ETTTTT....,,...TTTTTT....A...,,,,,,..fAE
@@ -60,38 +60,23 @@ SALIDAS
 39,23 -> vegas 1,7 derecha
 39,24 -> vegas 1,8 derecha
 39,25 -> vegas 1,9 derecha
-9,0 -> dehesa_norte 21,30 arriba
-10,0 -> dehesa_norte 22,30 arriba
-11,0 -> dehesa_norte 23,30 arriba
+9,0 -> vivero 49,16 arriba
+10,0 -> vivero 50,16 arriba
+11,0 -> vivero 51,16 arriba
+0,8 -> paseo_oeste 38,8 izquierda
+0,9 -> paseo_oeste 38,9 izquierda
+0,10 -> paseo_oeste 38,10 izquierda
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-// ---- salida del norte, pasado el Puente de Palmas, en el hornabeque: a la dehesa y Alburquerque. La cancela la abre la
-// Profesora Encina con la misión 20 («La cancela del norte»): bandera cancela_norte.
-COSA 9,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
-COSA 10,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
-COSA 11,1
-tipo: cosa
-sprite: casillas/cancela
-si_no_bandera: cancela_norte
-texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
-
+// ---- salida del norte, pasado el Puente de Palmas, en el hornabeque: a El Vivero (avenida de Elvas). La cancela de la
+// misión 20 está ahora al final de la calle Luis Chamizo (MAPAS/vivero.txt).
 COSA 6,2
 tipo: cartel
 sprite: casillas/cartel_arriba
-rotulo: Alburquerque
-texto: Al norte, la dehesa y Alburquerque.
+rotulo: Avenida de Elvas
+texto: Al norte, la avenida de Elvas. Por la calle Luis Chamizo arriba, la dehesa y Alburquerque.
 
 // ---- el paseo del río (filas 8 a 10, fuera de la muralla)
 COSA 4,9

@@ -1,0 +1,138 @@
+// Mapa «vivero». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz grande, etapa 1 (plano v8 de Javier, 14-12): la otra orilla. La avenida de Elvas une las cabezas de los puentes
+// Real (6-8), de la Universidad (26-28) y de Palmas (49-51). El hospital cura. Al oeste, la autovía de Portugal, cortada.
+// La calle Luis Chamizo sube desde la altura del Puente de Palmas hasta la salida de Alburquerque (la cancela de la misión 20).
+
+nombre: El Vivero
+rotulo: EL VIVERO · AVENIDA DE ELVAS
+interior: no
+region: badajoz
+
+MAPA
+   0         1         2         3         4         5 
+   01234567890123456789012345678901234567890123456789012345
+00 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE,,,EEEEEEEEE
+01 EE................E...........E.......E.....,,,.......EE
+02 E.i...i................i.....i..............,,,,.......E
+03 E..................i....................i....,,,,....i.E
+04 E...i.....................i...................,,,,.....E
+05 E........TTTTTTTT....i.....................b...,,,..i..E
+06 E........TTTTTTTT...............TTTTTT...i.....,,,,....E
+07 E.i......TTTTTTTT........f..i...TTTTTT..........,,,,.i.E
+08 E.......bWW#P#WWWb..i...f......bW#P#WWbf..f......,,,...E
+09 Ebbv........,.....................,..............,,,...E
+10 RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE
+11 RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE
+12 RRRvRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE
+13 Ebbv..,,,.....n.......n...,,,....n........n......,,,...E
+14 EE...b,,,b............f..b,,,b...f..............b,,,b.EE
+15 E.....,,,..f...E..........,,,...f...E......f.E...,,,...E
+16 E.E...,,,...f.......E.....,,,...........E........,,,..EE
+17 EEEEEE,,,EEEEEEEEEEEEEEEEE,,,EEEEEEEEEEEEEEEEEEEE,,,EEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+44,0 -> dehesa_norte 21,30 arriba
+45,0 -> dehesa_norte 22,30 arriba
+46,0 -> dehesa_norte 23,30 arriba
+49,17 -> badajoz 9,1 abajo
+50,17 -> badajoz 10,1 abajo
+51,17 -> badajoz 11,1 abajo
+6,17 -> paseo_oeste 6,1 abajo
+7,17 -> paseo_oeste 7,1 abajo
+8,17 -> paseo_oeste 8,1 abajo
+26,17 -> paseo_oeste 26,1 abajo
+27,17 -> paseo_oeste 27,1 abajo
+28,17 -> paseo_oeste 28,1 abajo
+12,8 -> hospital 5,7 arriba
+34,8 -> vivero_casa 5,7 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// ---- la salida de Alburquerque, al final de la calle Luis Chamizo: la cancela que abre la misión 20 (bandera cancela_norte)
+COSA 44,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 45,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 46,1
+tipo: cosa
+sprite: casillas/cancela
+si_no_bandera: cancela_norte
+texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+COSA 49,3
+tipo: cartel
+sprite: casillas/cartel_arriba
+rotulo: Alburquerque
+texto: Calle Luis Chamizo. Arriba del todo, la dehesa y el camino de Alburquerque.
+
+// ---- la autovía de Portugal, cortada por obras
+COSA 4,11
+tipo: npc
+sprite: personas/obrero
+id: obrera_portugal
+nombre: la obrera
+texto: Obrera: Hacia Portugal tampoco, cariño. Elvas no se va a mover de donde está. | Mientras tanto, date una vuelta por Badajoz, que para algo has venido.
+
+COSA 5,9
+tipo: cartel
+texto: PORTUGAL · ELVAS. Carretera cortada por obras.
+
+// ---- el hospital
+COSA 10,9
+tipo: cartel
+rotulo: Hospital
+texto: Hospital. Aquí se cura a personas y a alimañas, cada uno en su planta.
+
+// ---- las cabezas de los puentes
+COSA 9,13
+tipo: cartel
+texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.
+
+COSA 29,13
+tipo: cartel
+texto: Puente de la Universidad, de arcos de hormigón, de 1960.
+
+COSA 52,13
+tipo: cartel
+texto: Puente de Palmas. Al otro lado, la Puerta de Palmas y el casco antiguo.
+
+// ---- gente del barrio
+COSA 21,9
+tipo: npc
+sprite: personas/madre
+id: vecina_vivero
+nombre: la Encarna
+texto: La Encarna: Esto es El Vivero, criatura. La avenida de Elvas, de punta a punta, con sus tres puentes. | El hospital lo tienes al fondo, junto al Puente Real. Si llevas las alimañas tocás, allí te las ponen buenas.
+
+COSA 41,13
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_banco_vivero
+nombre: el tío Fermín
+texto: Tío Fermín: Desde este banco veo pasar los coches que no pueden ir a Portugal. | Llegan a la valla, dan la vuelta y vuelven. Entretenido estoy.
+
+COSA 47,8
+tipo: npc
+sprite: personas/mozo
+id: mozo_chamizo
+nombre: el Chiqui
+texto: El Chiqui: Por la calle Luis Chamizo arriba se sale al campo. | Cuentan que la cancela la cerraron un día por las vacas y ya nadie se acordó de abrirla.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+0,10-2,12 R: La autovía sigue hacia Portugal. De momento, solo la siguen las máquinas.
+3,9-3,13 v: Vallas de obra. «Disculpen las molestias. Estamos trabajando para usted.»
+9,5-16,8 TW#: El hospital de Badajoz, en la avenida de Elvas. La puerta está abierta.
+32,6-37,8 TW#: Una casa baja de El Vivero, con la persiana a medio echar. La puerta está abierta.

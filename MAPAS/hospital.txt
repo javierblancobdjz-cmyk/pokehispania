@@ -1,0 +1,61 @@
+// Mapa «hospital». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// El hospital de la avenida de Elvas: el centro de curación de Badajoz. La enfermera cura gratis.
+
+nombre: Hospital de Badajoz
+rotulo: HOSPITAL
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLLsssssLLLx
+02 xMMMMsMMMMMx
+03 xssssssssssx
+04 xCssssssssCx
+05 xssssssssssx
+06 xCssssssssCx
+07 xssssssssssx
+08 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,8 -> vivero 12,9 abajo
+6,8 -> vivero 12,9 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 5,2
+tipo: npc
+sprite: personas/dra
+id: enfermera_hospital
+nombre: la enfermera
+guion: curar
+texto: Enfermera: ¡Pasa, pasa! Aquí curamos a personas y a alimañas, cada uno en su planta.
+texto_despues: Enfermera: Ya están como nuevas. Y no corras por los pasillos.
+
+COSA 2,4
+tipo: npc
+sprite: personas/abuelo
+id: paciente_hospital
+nombre: el tío Ramón
+texto: Tío Ramón: A mí me han dicho que reposo. Y yo, reposando, soy el mejor de la planta.
+
+COSA 9,6
+tipo: npc
+sprite: personas/nino
+id: nino_hospital
+nombre: un niño
+texto: Niño: Mi Gazapín se comió un calcetín. La enfermera dice que sale solo. | Yo es que quiero el calcetín.
+
+COSA 3,2
+tipo: invisible
+texto: El mostrador. Un cartel: «Alimañas, segunda planta. Se ruega no soltarlas en el ascensor».
+
+COSA 8,2
+tipo: invisible
+texto: Una pila de historiales. El de arriba dice: «Paciente: galápago. Motivo: prisa».

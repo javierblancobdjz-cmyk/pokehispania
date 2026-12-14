@@ -1,0 +1,76 @@
+{
+	"nombre": "Discoteca El Camalote",
+	"rotulo": "EL CAMALOTE",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xeeeeeeeeeex",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xssaaaaaassx",
+		"xssaaaaaassx",
+		"xssssssssssx",
+		"xMMsssssssLx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "paseo_oeste",
+			"ax": 33,
+			"ay": 16,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "paseo_oeste",
+			"ax": 33,
+			"ay": 16,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "pinchadiscos",
+			"nombre": "el Dani",
+			"texto": [
+				"El Dani: De día esto es mío: pruebo las luces, barro la pista y pongo lo que me da la gana.",
+				"Vuelve cuando caiga el sol. O no vuelvas, que mañana madrugas."
+			]
+		},
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "bailona",
+			"nombre": "una chica",
+			"texto": [
+				"Chica: He venido a ensayar un paso. Se llama «el galápago»: es como bailar, pero sin prisa."
+			]
+		},
+		{
+			"x": 1,
+			"y": 7,
+			"tipo": "invisible",
+			"texto": [
+				"La barra, con los taburetes patas arriba. Huele a lejía y a tarde de domingo."
+			]
+		},
+		{
+			"x": 10,
+			"y": 7,
+			"tipo": "invisible",
+			"texto": [
+				"Una torre de altavoces. Tiene pegado un papel: «NO subir del 7. Los vecinos»."
+			]
+		}
+	]
+}

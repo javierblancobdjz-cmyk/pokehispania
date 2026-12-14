@@ -593,7 +593,7 @@ func _guion(o: Dictionary) -> void:
 			await P.decir(o.get("texto", ["Descansáis un rato."]))
 			Partida.curar_equipo()
 			if not Partida.datos["equipo"].is_empty():
-				await P.decir("Tus alimañas han recuperado las fuerzas.")
+				await P.decir(o.get("texto_despues", ["Tus alimañas han recuperado las fuerzas."]))
 		"profesora":
 			await _guion_profesora()
 		"inicial":

@@ -13,6 +13,7 @@ const RUTA_NOVEDADES := "res://datos/novedades.json"
 const NOMBRE := "PokeHispania"
 
 static var ruta_vistas := "user://novedades.json"  ## "" = ni se lee ni se guarda (las pruebas)
+static var numero_de_prueba := ""                  ## solo para las pruebas: hace de número de este paquete
 static var _nov = null
 
 static func _lineas() -> PackedStringArray:
@@ -27,6 +28,8 @@ static func sello() -> String:
 
 ## Número sin la «v» («0.5»), o "" si el paquete no lo lleva.
 static func numero() -> String:
+	if numero_de_prueba != "":
+		return numero_de_prueba
 	var l := _lineas()
 	return l[1].strip_edges().trim_prefix("v") if l.size() > 1 else ""
 
@@ -52,6 +55,22 @@ static func novedades(n: String = "") -> Array:
 	var l = _nov.get(n if n != "" else numero(), [])
 	return l if l is Array else []
 
+## El número más alto, sin pasar del de este paquete, que tiene novedades apuntadas ("" si ninguno). La beta lleva el
+## número de la versión siguiente, que aún no las tiene: en el Menú se enseñan las de la última que salió.
+static func ultima_con_novedades() -> String:
+	novedades()
+	var mejor := ""
+	for k in _nov:
+		if str(k).begins_with("_") or not (_nov[k] is Array) or (_nov[k] as Array).is_empty():
+			continue
+		if _orden(str(k)) <= _orden(numero()) and (mejor == "" or _orden(str(k)) > _orden(mejor)):
+			mejor = str(k)
+	return mejor
+
+static func _orden(n: String) -> int:
+	var p := n.split(".")
+	return int(p[0]) * 1000 + (int(p[1]) if p.size() > 1 else 0)
+
 ## Última versión cuyas novedades se han visto en este aparato ("" si ninguna).
 static func vista() -> String:
 	if ruta_vistas == "" or not FileAccess.file_exists(ruta_vistas):
@@ -72,10 +91,12 @@ static func toca() -> bool:
 
 ## La hoja del tema común (formato de Javier, 14-12 19:06): «En esta actualización», debajo y pequeño
 ## «PokeHispania v0.X», las novedades en lista numerada (1, 2, 3…) y el botón «¡A jugar!».
-static func hoja() -> Dictionary:
+static func hoja(n: String = "") -> Dictionary:
+	if n == "":
+		n = numero()
 	var filas: Array = []
 	var k := 0
-	for l in novedades():
+	for l in novedades(n):
 		k += 1
 		var s := str(l)
 		var c := s.find(": ")
@@ -84,14 +105,15 @@ static func hoja() -> Dictionary:
 			filas.append({"titulo": "%d. %s" % [k, s.substr(0, c)], "sub": s.substr(c + 2, 1).to_upper() + s.substr(c + 3)})
 		else:
 			filas.append({"titulo": "%d. %s" % [k, s], "sub": ""})
-	return {"titulo": "En esta actualización", "dato": NOMBRE + " v" + numero(), "filas": filas, "fila_de_pagina": [-1], "boton": "¡A jugar!"}
+	return {"titulo": "En esta actualización", "dato": NOMBRE + " v" + n, "filas": filas, "fila_de_pagina": [-1], "boton": "¡A jugar!"}
 
 ## Enseña la hoja y espera a «¡A jugar!».
 static func ver(P) -> void:
-	if novedades().is_empty():
+	var n := ultima_con_novedades()
+	if n == "":
 		await P.decir("Esta versión no trae novedades apuntadas.")
 		return
-	await P.decir([" · ".join(PackedStringArray(novedades()))], {}, {"hoja": hoja()})
+	await P.decir([" · ".join(PackedStringArray(novedades(n)))], {}, {"hoja": hoja(n)})
 
 ## Al abrir el juego, antes de entrar en la partida: la hoja, si toca. Sale a todos, una vez por versión y aparato.
 static func al_abrir(P) -> void:

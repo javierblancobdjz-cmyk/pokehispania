@@ -1,0 +1,73 @@
+{
+	"nombre": "Casa de El Vivero",
+	"rotulo": "CASA DEL TÍO PACO",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLLsssssCCsx",
+		"xssssssssssx",
+		"xssMMssssssx",
+		"xssMMssssssx",
+		"xssssssssssx",
+		"xLsssssssaax",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 8,
+			"a": "vivero",
+			"ax": 34,
+			"ay": 9,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"a": "vivero",
+			"ax": 34,
+			"ay": 9,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "tio_paco_vivero",
+			"nombre": "el tío Paco",
+			"texto": [
+				"Tío Paco: Yo he visto jugar al Badajoz en el campo viejo, con barro hasta las orejas.",
+				"Desde 1999 juega en el Nuevo Vivero, río abajo. Más bonito, sí. Pero el barro era nuestro."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una foto en blanco y negro: once hombres con bigote y un balón que parece de piedra."
+			]
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Una bufanda blanquinegra, doblada con más mimo que la ropa de los domingos."
+			]
+		},
+		{
+			"x": 1,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un transistor. Cuentan que solo coge una emisora, y que al tío Paco le sobra."
+			]
+		}
+	]
+}

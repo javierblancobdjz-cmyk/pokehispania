@@ -51,7 +51,12 @@ func _correr() -> void:
 	ok(Version.corta() == "v" + n + " beta", "en la versión beta, «%s»" % Version.corta())
 	Nube._beta = 0
 	await foto("novedades_1_titulo")
-	# 2. Novedades de este número.
+	# 2. Novedades. El fuente lleva el número de la versión siguiente, que no tiene novedades hasta que se va a pasar:
+	# lo demás se prueba con la última versión que las tiene, como si este paquete fuera ella.
+	if Version.novedades().is_empty():
+		ok(not Version.toca() and Version.ultima_con_novedades() != "", "la v%s aún no tiene novedades apuntadas: al abrir no sale nada, y el Menú enseña las de la v%s" % [n, Version.ultima_con_novedades()])
+		Version.numero_de_prueba = Version.ultima_con_novedades()
+		n = Version.numero()
 	var l: Array = Version.novedades()
 	ok(l.size() >= 3 and l.size() <= 6, "hay %d novedades de la v%s (de 3 a 6)" % [l.size(), n])
 	var largas := 0
@@ -131,6 +136,7 @@ func _correr() -> void:
 		P.pulsar("aceptar")
 		await cuadros(6)
 	Version.ruta_vistas = ""
+	Version.numero_de_prueba = ""
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TMP))
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit(0 if fallos == 0 else 1)

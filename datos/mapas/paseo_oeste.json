@@ -1,0 +1,289 @@
+{
+	"nombre": "Paseo Fluvial",
+	"rotulo": "PASEO FLUVIAL",
+	"interior": false,
+	"region": "badajoz",
+	"pesca": "badajoz_pesca",
+	"filas": [
+		"EEEEEE,,,EEEEEEEEEEEEEEEEE,,,EEEEEEEEEEE",
+		"&&&&&&,,,&&&&&&&&&&&&&&&&&,,,&&&&&&&&&&&",
+		"~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~",
+		"~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~",
+		"~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~",
+		"~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~",
+		"~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~",
+		"~~&&&&,,,&&&&&&&&&&&&&&&&&,,,&&&&&&&&&&&",
+		"~~&RRRRRRRRRRRkRRRRRRRkRRRRRRRRRkRRRRRRR",
+		"~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+		"~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+		"~~&.............i..,,...b..,,,...b...,,E",
+		"~~&.i....i...i.....,,TTTTTT,,,TTTTTTT,,E",
+		"~~&f.............i.,,TTTTTT,,,TTTTTTT,,E",
+		"~~&...uu....n......,,TTTTTT,,,TTTTTTT,,E",
+		"~~&.......t....i...,,W#P#WW,,,WW#P#WW,,E",
+		"~~&..i..........f..,,,,,,,,,,,,,,,,,,,,E",
+		"~~&....n.f.i..n....,,,,,,,,,,,,,,,,,,,,E",
+		"~~&..............i.......b........b....E",
+		"~~&.i...i....i....f..b........b......b.E",
+		"~~&E......E.......E...E.....E....E....EE",
+		"~~&EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 0,
+			"a": "vivero",
+			"ax": 6,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 7,
+			"y": 0,
+			"a": "vivero",
+			"ax": 7,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 8,
+			"y": 0,
+			"a": "vivero",
+			"ax": 8,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 26,
+			"y": 0,
+			"a": "vivero",
+			"ax": 26,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 27,
+			"y": 0,
+			"a": "vivero",
+			"ax": 27,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 28,
+			"y": 0,
+			"a": "vivero",
+			"ax": 28,
+			"ay": 16,
+			"dir": "arriba"
+		},
+		{
+			"x": 39,
+			"y": 8,
+			"a": "badajoz",
+			"ax": 1,
+			"ay": 8,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 9,
+			"a": "badajoz",
+			"ax": 1,
+			"ay": 9,
+			"dir": "derecha"
+		},
+		{
+			"x": 39,
+			"y": 10,
+			"a": "badajoz",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		},
+		{
+			"x": 23,
+			"y": 15,
+			"a": "bar_ribera",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 33,
+			"y": 15,
+			"a": "discoteca",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 15,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_paseo",
+			"nombre": "el tío Julián",
+			"texto": [
+				"Tío Julián: Aquí es donde mejor se está en primavera… los dos o tres días que dura."
+			]
+		},
+		{
+			"x": 23,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "senora_paseo",
+			"nombre": "la Puri",
+			"texto": [
+				"La Puri: En Badajoz hay dos estaciones: el horno y la nevera.",
+				"Hoy ha tocado entretiempo, aprovecha."
+			]
+		},
+		{
+			"x": 25,
+			"y": 16,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "mozo_terraza",
+			"nombre": "el Rafa",
+			"texto": [
+				"El Rafa: Una caña con el Guadiana delante y no me cambio por nadie."
+			]
+		},
+		{
+			"x": 8,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_columpios",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: ¡Te echo una carrera hasta el tobogán!",
+				"…Vale, has ganado. Pero yo iba con chanclas."
+			]
+		},
+		{
+			"x": 11,
+			"y": 13,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "nina_pinar",
+			"nombre": "una niña",
+			"texto": [
+				"Niña: Mi madre dice que cuando den las dos, a comer.",
+				"Aún no han dado. Creo."
+			]
+		},
+		{
+			"x": 13,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"id": "madre_pinar",
+			"nombre": "la Toñi",
+			"texto": [
+				"La Toñi: Yo me siento aquí, a la sombra del pino, y ellos que se cansen solos.",
+				"Chacho, qué invento el columpio."
+			]
+		},
+		{
+			"x": 9,
+			"y": 11,
+			"tipo": "cartel",
+			"texto": [
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros."
+			]
+		},
+		{
+			"x": 25,
+			"y": 7,
+			"tipo": "invisible",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960."
+			]
+		},
+		{
+			"x": 20,
+			"y": 18,
+			"tipo": "cartel",
+			"texto": [
+				"PASEO FLUVIAL. A un lado, pinos y columpios. Al otro, bares que abren cuando cae el sol."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 6,
+			"y1": 2,
+			"x2": 8,
+			"y2": 6,
+			"solo": "!",
+			"texto": [
+				"Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros."
+			]
+		},
+		{
+			"x1": 26,
+			"y1": 2,
+			"x2": 28,
+			"y2": 6,
+			"solo": "!",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960."
+			]
+		},
+		{
+			"x1": 2,
+			"y1": 8,
+			"x2": 2,
+			"y2": 20,
+			"solo": "&",
+			"texto": [
+				"Carrizos. Detrás, el Guadiana gira aquí y baja hacia el sur, camino de Olivenza."
+			]
+		},
+		{
+			"x1": 21,
+			"y1": 12,
+			"x2": 26,
+			"y2": 15,
+			"solo": "TW#",
+			"texto": [
+				"«La Ribera», bar con terraza al río. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 30,
+			"y1": 12,
+			"x2": 36,
+			"y2": 15,
+			"solo": "TW#",
+			"texto": [
+				"«El Camalote», discoteca. De día ensayan; de noche no se oye ni el río. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 6,
+			"y1": 14,
+			"x2": 7,
+			"y2": 14,
+			"solo": "u",
+			"texto": [
+				"Unos columpios. Chirrían lo justo."
+			]
+		},
+		{
+			"x1": 10,
+			"y1": 15,
+			"x2": 10,
+			"y2": 15,
+			"solo": "t",
+			"texto": [
+				"Un tobogán de los de antes, de chapa. En agosto no se puede ni mirar."
+			]
+		}
+	]
+}

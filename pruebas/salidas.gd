@@ -101,7 +101,18 @@ func _correr() -> void:
 				por[k] = []
 			por[k].append(s)
 		for k in por:
-			grupos.append({"mapa": id, "lado": k.split(">")[0], "a": k.split(">")[1], "salidas": por[k]})
+			# Dos pasos distintos al mismo mapa por el mismo lado (los puentes Real y de la Universidad, del Paseo Fluvial a
+			# El Vivero) son dos salidas: se parte por los huecos del borde.
+			var hor: bool = k.split(">")[0] in ["arriba", "abajo"]
+			var orden: Array = por[k].duplicate()
+			orden.sort_custom(func(a, b): return (int(a["x"]) if hor else int(a["y"])) < (int(b["x"]) if hor else int(b["y"])))
+			var tramo: Array = []
+			for s in orden:
+				if not tramo.is_empty() and (int(s["x"]) if hor else int(s["y"])) - (int(tramo[-1]["x"]) if hor else int(tramo[-1]["y"])) > 1:
+					grupos.append({"mapa": id, "lado": k.split(">")[0], "a": k.split(">")[1], "salidas": tramo})
+					tramo = []
+				tramo.append(s)
+			grupos.append({"mapa": id, "lado": k.split(">")[0], "a": k.split(">")[1], "salidas": tramo})
 	ok(grupos.size() >= 20, "hay salidas exteriores que mirar (%d)" % grupos.size())
 	var casillas_total := 0
 	for g in grupos:

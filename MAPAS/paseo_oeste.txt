@@ -1,0 +1,123 @@
+// Mapa «paseo_oeste». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Badajoz grande, etapa 1 (plano v8 de Javier, 14-12): el Paseo Fluvial, la calle-paseo de la orilla del casco. Dos puentes:
+// el Real (6-8) y el de la Universidad (26-28). Tramo de pinos con columpios cerca del Real y tramo de bares y discotecas
+// hacia Palmas. Al este (filas 8-10) sigue al Badajoz del Puente de Palmas. Al oeste el Guadiana gira y baja al sur.
+// Las avenidas de Santa Marina y de Sinforiano Madroñero salen de aquí hacia el sur en la etapa siguiente.
+
+nombre: Paseo Fluvial
+rotulo: PASEO FLUVIAL
+interior: no
+region: badajoz
+pesca: badajoz_pesca
+
+MAPA
+   0         1         2         3 
+   0123456789012345678901234567890123456789
+00 EEEEEE,,,EEEEEEEEEEEEEEEEE,,,EEEEEEEEEEE
+01 &&&&&&,,,&&&&&&&&&&&&&&&&&,,,&&&&&&&&&&&
+02 ~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~
+03 ~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~
+04 ~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~
+05 ~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~
+06 ~~~~~~!!!~~~~~~~~~~~~~~~~~!!!~~~~~~~~~~~
+07 ~~&&&&,,,&&&&&&&&&&&&&&&&&,,,&&&&&&&&&&&
+08 ~~&RRRRRRRRRRRkRRRRRRRkRRRRRRRRRkRRRRRRR
+09 ~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+10 ~~&RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+11 ~~&.............i..,,...b..,,,...b...,,E
+12 ~~&.i....i...i.....,,TTTTTT,,,TTTTTTT,,E
+13 ~~&f.............i.,,TTTTTT,,,TTTTTTT,,E
+14 ~~&...uu....n......,,TTTTTT,,,TTTTTTT,,E
+15 ~~&.......t....i...,,W#P#WW,,,WW#P#WW,,E
+16 ~~&..i..........f..,,,,,,,,,,,,,,,,,,,,E
+17 ~~&....n.f.i..n....,,,,,,,,,,,,,,,,,,,,E
+18 ~~&..............i.......b........b....E
+19 ~~&.i...i....i....f..b........b......b.E
+20 ~~&E......E.......E...E.....E....E....EE
+21 ~~&EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+6,0 -> vivero 6,16 arriba
+7,0 -> vivero 7,16 arriba
+8,0 -> vivero 8,16 arriba
+26,0 -> vivero 26,16 arriba
+27,0 -> vivero 27,16 arriba
+28,0 -> vivero 28,16 arriba
+39,8 -> badajoz 1,8 derecha
+39,9 -> badajoz 1,9 derecha
+39,10 -> badajoz 1,10 derecha
+23,15 -> bar_ribera 5,7 arriba
+33,15 -> discoteca 5,7 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+// ---- gente sentada al sol (las tres frases del diseño)
+COSA 15,8
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_paseo
+nombre: el tío Julián
+texto: Tío Julián: Aquí es donde mejor se está en primavera… los dos o tres días que dura.
+
+COSA 23,8
+tipo: npc
+sprite: personas/madre
+id: senora_paseo
+nombre: la Puri
+texto: La Puri: En Badajoz hay dos estaciones: el horno y la nevera. | Hoy ha tocado entretiempo, aprovecha.
+
+COSA 25,16
+tipo: npc
+sprite: personas/mozo
+id: mozo_terraza
+nombre: el Rafa
+texto: El Rafa: Una caña con el Guadiana delante y no me cambio por nadie.
+
+// ---- los niños del pinar
+COSA 8,15
+tipo: npc
+sprite: personas/nino
+id: nino_columpios
+nombre: un niño
+texto: Niño: ¡Te echo una carrera hasta el tobogán! | …Vale, has ganado. Pero yo iba con chanclas.
+
+COSA 11,13
+tipo: npc
+sprite: personas/nino_tirachinas
+id: nina_pinar
+nombre: una niña
+texto: Niña: Mi madre dice que cuando den las dos, a comer. | Aún no han dado. Creo.
+
+COSA 13,14
+tipo: npc
+sprite: personas/madre
+id: madre_pinar
+nombre: la Toñi
+texto: La Toñi: Yo me siento aquí, a la sombra del pino, y ellos que se cansen solos. | Chacho, qué invento el columpio.
+
+// ---- carteles
+COSA 9,11
+tipo: cartel
+texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.
+
+COSA 25,7
+tipo: invisible
+texto: Puente de la Universidad, de arcos de hormigón, de 1960.
+
+COSA 20,18
+tipo: cartel
+texto: PASEO FLUVIAL. A un lado, pinos y columpios. Al otro, bares que abren cuando cae el sol.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+6,2-8,6 !: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros.
+26,2-28,6 !: Puente de la Universidad, de arcos de hormigón, de 1960.
+2,8-2,20 &: Carrizos. Detrás, el Guadiana gira aquí y baja hacia el sur, camino de Olivenza.
+21,12-26,15 TW#: «La Ribera», bar con terraza al río. La puerta está abierta.
+30,12-36,15 TW#: «El Camalote», discoteca. De día ensayan; de noche no se oye ni el río. La puerta está abierta.
+6,14-7,14 u: Unos columpios. Chirrían lo justo.
+10,15 t: Un tobogán de los de antes, de chapa. En agosto no se puede ni mirar.

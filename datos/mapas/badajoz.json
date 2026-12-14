@@ -17,9 +17,9 @@
 		"E~~~~~~~~!!!~~~~~&&&&&~~~~~~~~~~~~~~~~~E",
 		"E~~~~~~~~!!!~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
 		"Errrrr~~r!!!rrr~~rrrrrr~~~~~~~~~~~~~~~~E",
-		"E..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE",
-		"E.b,..,,,,.,,,.,,,,,,,,..A.ff.........AE",
-		"E..f..b...,,,..b...f..,,.A...TTTTTT...AE",
+		",..,,,,,..,,,,,,,..b..ff.KAAAAAAAAAAAAKE",
+		",.,,..,,,,.,,,.,,,,,,,,..A.ff.........AE",
+		",..f..b...,,,..b...f..,,.A...TTTTTT...AE",
 		"EAAAAAAA@,,,@AAAAAAAAAAAAA...TTTTTT...AE",
 		"E........,,,.........b.f.A...WWPWWW...AE",
 		"ETTTTT....,,...TTTTTT....A...,,,,,,..fAE",
@@ -116,67 +116,61 @@
 		{
 			"x": 9,
 			"y": 0,
-			"a": "dehesa_norte",
-			"ax": 21,
-			"ay": 30,
+			"a": "vivero",
+			"ax": 49,
+			"ay": 16,
 			"dir": "arriba"
 		},
 		{
 			"x": 10,
 			"y": 0,
-			"a": "dehesa_norte",
-			"ax": 22,
-			"ay": 30,
+			"a": "vivero",
+			"ax": 50,
+			"ay": 16,
 			"dir": "arriba"
 		},
 		{
 			"x": 11,
 			"y": 0,
-			"a": "dehesa_norte",
-			"ax": 23,
-			"ay": 30,
+			"a": "vivero",
+			"ax": 51,
+			"ay": 16,
 			"dir": "arriba"
+		},
+		{
+			"x": 0,
+			"y": 8,
+			"a": "paseo_oeste",
+			"ax": 38,
+			"ay": 8,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 9,
+			"a": "paseo_oeste",
+			"ax": 38,
+			"ay": 9,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 10,
+			"a": "paseo_oeste",
+			"ax": 38,
+			"ay": 10,
+			"dir": "izquierda"
 		}
 	],
 	"objetos": [
-		{
-			"x": 9,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
-		},
-		{
-			"x": 10,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
-		},
-		{
-			"x": 11,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/cancela",
-			"si_no_bandera": "cancela_norte",
-			"texto": [
-				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
-			]
-		},
 		{
 			"x": 6,
 			"y": 2,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_arriba",
-			"rotulo": "Alburquerque",
+			"rotulo": "Avenida de Elvas",
 			"texto": [
-				"Al norte, la dehesa y Alburquerque."
+				"Al norte, la avenida de Elvas. Por la calle Luis Chamizo arriba, la dehesa y Alburquerque."
 			]
 		},
 		{
