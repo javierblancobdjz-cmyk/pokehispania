@@ -170,3 +170,7 @@ COSA 22,1
 tipo: objeto
 objeto: unguento
 oculto: si
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+11,11-16,14 ~: La charca de la dehesa. Abrevadero del ganado y casa de ranas y galápagos.

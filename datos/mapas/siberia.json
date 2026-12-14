@@ -229,5 +229,26 @@
 				"Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 22,
+			"y1": 7,
+			"x2": 29,
+			"y2": 7,
+			"texto": [
+				"La presa del embalse. A un lado, toda el agua; al otro, el río otra vez pequeño."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 38,
+			"y2": 6,
+			"solo": "~",
+			"texto": [
+				"El embalse. Tanta agua junta que a esta comarca la llaman la costa dulce de Extremadura."
+			]
+		}
 	]
 }

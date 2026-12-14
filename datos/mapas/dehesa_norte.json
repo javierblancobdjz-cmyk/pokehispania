@@ -239,5 +239,17 @@
 			"oculto": "si",
 			"bandera": "cogido_dehesa_norte_22_1"
 		}
+	],
+	"mirar": [
+		{
+			"x1": 11,
+			"y1": 11,
+			"x2": 16,
+			"y2": 14,
+			"solo": "~",
+			"texto": [
+				"La charca de la dehesa. Abrevadero del ganado y casa de ranas y galápagos."
+			]
+		}
 	]
 }

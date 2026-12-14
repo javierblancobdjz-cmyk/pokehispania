@@ -112,6 +112,19 @@ def leer_txt(ruta):
         if s == 'MAPA': modo = 'MAPA'; cosa = None; continue
         if s == 'SALIDAS': modo = 'SALIDAS'; cosa = None; continue
         if s == 'COSAS': modo = 'COSAS'; cosa = None; continue
+        if s == 'MIRAR': modo = 'MIRAR'; cosa = None; continue
+        if modo == 'MIRAR':
+            # «x1,y1-x2,y2 [letras]: texto | otra pantalla» (o «x,y: texto»): lo que se dice al mirar esa zona con Hablar · Ver
+            r = re.match(r'^(\d+)\s*,\s*(\d+)(?:\s*-\s*(\d+)\s*,\s*(\d+))?(?:\s+(\S+))?\s*:\s*(.+)$', s)
+            if not r:
+                e(n, 'no entiendo esta línea de MIRAR. Se escribe «columna,fila-columna,fila: texto» (o «columna,fila: texto»); con una letra detrás de la zona, solo vale para esa casilla: «1,1-38,6 ~: El embalse.»')
+                continue
+            z = {'x1': int(r.group(1)), 'y1': int(r.group(2)), 'x2': int(r.group(3) or r.group(1)), 'y2': int(r.group(4) or r.group(2))}
+            if r.group(5): z['solo'] = r.group(5)
+            z['texto'] = [t.strip() for t in r.group(6).split('|') if t.strip()]
+            z['_linea'] = n
+            m.setdefault('mirar', []).append(z)
+            continue
         if modo == 'SALIDAS':
             r = re.match(r'^(\d+)\s*,\s*(\d+)\s*->\s*([a-z0-9_]+)\s+(\d+)\s*,\s*(\d+)(?:\s+(\S+))?$', s)
             if not r:
@@ -193,6 +206,8 @@ def limpio(m):
     r['filas'] = m['filas']
     r['salidas'] = [{k: v for k, v in s.items() if not k.startswith('_')} for s in m['salidas']]
     r['objetos'] = [{k: v for k, v in o.items() if not k.startswith('_')} for o in m['objetos']]
+    if m.get('mirar'):
+        r['mirar'] = [{k: v for k, v in z.items() if not k.startswith('_')} for z in m['mirar']]
     return r
 
 # ------------------------------------------------------------------ mapa -> texto
@@ -230,6 +245,11 @@ def escribir_txt(idm, m, ruta, cas):
         for k, v in o.items():
             if k in ('x', 'y'): continue
             l.append('%s: %s' % (k, ' | '.join(v) if isinstance(v, list) else v))
+    if m.get('mirar'):
+        l += ['', 'MIRAR', '// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla']
+        for z in m['mirar']:
+            zona = '%d,%d' % (z['x1'], z['y1']) + ('' if (z['x1'], z['y1']) == (z['x2'], z['y2']) else '-%d,%d' % (z['x2'], z['y2']))
+            l.append('%s%s: %s' % (zona, (' ' + z['solo']) if z.get('solo') else '', ' | '.join(z['texto'])))
     open(ruta, 'w', encoding='utf-8').write('\n'.join(l) + '\n')
 
 # ------------------------------------------------------------------ recorrido con barreras
@@ -627,6 +647,16 @@ def comprobar(carpeta):
                     errores.append('%s: «oculto» tiene que ser si o no' % L)
                 if o.get('cantidad') is not None and not 1 <= o['cantidad'] <= 999:
                     errores.append('%s: «cantidad» va de 1 a 999' % L)
+        # MIRAR: zonas dentro del mapa, con texto corto, y que toquen alguna casilla de la letra que piden
+        for z in m.get('mirar', []):
+            L = '%s, línea %d' % (F, z.get('_linea', 0))
+            if z['x2'] < z['x1'] or z['y2'] < z['y1'] or z['y2'] >= len(filas) or z['x2'] >= ancho:
+                errores.append('%s: la zona de MIRAR %d,%d-%d,%d se sale del mapa o está al revés (primero la esquina de arriba a la izquierda)' % (L, z['x1'], z['y1'], z['x2'], z['y2']))
+                continue
+            if not z['texto'] or len(z['texto']) > 3 or any(len(t) > 200 for t in z['texto']):
+                errores.append('%s: el texto de MIRAR va en 1 a 3 pantallas de 200 letras como mucho' % L)
+            if z.get('solo') and not any(filas[y][x] in z['solo'] for y in range(z['y1'], z['y2'] + 1) for x in range(z['x1'], z['x2'] + 1)):
+                errores.append('%s: en la zona de MIRAR %d,%d-%d,%d no hay ninguna casilla «%s»' % (L, z['x1'], z['y1'], z['x2'], z['y2'], z['solo']))
         # zonas sin salida: desde las salidas, andando, se tiene que llegar a todo
         if not [s for s in m['salidas'] if s['a'] != idm]:
             errores.append('%s: el mapa no tiene ninguna salida a otro mapa: quien entre no puede volver' % F)

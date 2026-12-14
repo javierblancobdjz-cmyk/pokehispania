@@ -181,3 +181,8 @@ tipo: cosa
 sprite: personas/nino
 si_bandera: parque_limpio
 texto: Hay niños en el tobogán.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+2,0-3,17 ~: La Ribera del Marco: un arroyo que entra en la ciudad desde el campo.
+13,11-19,14 ~: El estanque del parque. Patos, carpas y alguna pelota perdida.

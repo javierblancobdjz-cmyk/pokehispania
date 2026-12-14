@@ -291,3 +291,25 @@ Desde el 14-12 **no queda ninguna casa sin puerta** en los mapas de fuera (lo co
 - **Regalos:** son `tipo: objeto` dentro de la casa (se cogen una vez, bandera `cogido_<mapa>_<x>_<y>`); el texto dice quién lo regala.
 - En Alcántara la casa del nordeste estaba pegada a la muralla y no cabía la puerta: **sube una fila** (ahora filas 5 a 7). Si alguien guardó la partida justo ahí, al continuar aparece en la casilla libre de al lado (`Mundo.desatascar()`).
 - Los interiores están en la lista `mapas` de su sitio en `datos/region.json`.
+
+## Mirar las cosas (14-12)
+
+Con «Hablar · Ver» delante de una casilla notable sale un texto corto, aunque no haya ninguna COSA puesta. Hay dos sitios donde escribirlo:
+
+1. **Por tipo de casilla**, en `datos/casillas.json`: el campo `mirar` de cada letra (una encina, un alcornoque, un bolo de granito, la jara, una fuente, la muralla, una torre con nido, la huerta, el agua, la pared de una cueva, un banco…). Puede ser una frase o una lista: si hay varias, a cada casilla le toca siempre la misma. `mirar_dentro` es lo que dice esa letra dentro de una casa (la ventana). Una letra sin `mirar` no dice nada: así se quedan la hierba, el camino, el suelo y la calzada.
+2. **Por mapa**, para un monumento concreto, en un bloque `MIRAR` al final del fichero del mapa. Manda sobre lo de la letra:
+
+```
+MIRAR
+// columna,fila-columna,fila [letras]: texto | otra pantalla
+17,3-23,7: El teatro romano de Mérida. Lo mandó levantar Agripa… | Cada verano vuelve a llenarse…
+19,1: La torre de Espantaperros…
+1,1-38,6 ~: El embalse…
+```
+
+- La zona es un rectángulo (o una sola casilla). Si lleva letras detrás (`~`, `KAm`), solo vale para las casillas de esas letras dentro del rectángulo.
+- Si dos zonas se pisan, gana **la que está escrita antes** (por eso la torre de Espantaperros va antes que la Alcazaba).
+- De una a tres pantallas, de 200 letras como mucho cada una. `mapas.py` lo comprueba.
+- Una COSA puesta en esa casilla (un cartel, una persona, un `invisible`) sigue mandando sobre todo esto.
+- «Cambiar frase» y `frases.py buscar` encuentran estos textos en su fichero y línea.
+- Los datos de verdad (fechas, medidas, nombres) se contrastan antes de escribirlos; la lista de lo contrastado y lo que no está en Drive: `POKEHISPANIA/mirar_cosas_textos_2026-12-14.md`.

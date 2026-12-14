@@ -167,5 +167,27 @@
 				"Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 14,
+			"y1": 2,
+			"x2": 15,
+			"y2": 4,
+			"texto": [
+				"El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano.",
+				"En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 2,
+			"x2": 29,
+			"y2": 4,
+			"solo": "~",
+			"texto": [
+				"El Tajo. Viene de muy lejos y aquí pasa encajado entre riscos, camino de Portugal."
+			]
+		}
 	]
 }

@@ -105,3 +105,8 @@ id: turista_alcantara
 nombre: el turista del puente
 // PROVISIONAL
 texto: Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+14,2-15,4: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.
+0,2-29,4 ~: El Tajo. Viene de muy lejos y aquí pasa encajado entre riscos, camino de Portugal.

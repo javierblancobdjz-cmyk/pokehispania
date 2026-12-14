@@ -190,5 +190,18 @@
 				"Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 7,
+			"y2": 5,
+			"solo": "KAQm",
+			"texto": [
+				"El castillo de Luna. Se llama así por don Álvaro de Luna, que lo reformó en el siglo XV.",
+				"La torre del homenaje mide unos 24 metros. Desde arriba se ve Portugal."
+			]
+		}
 	]
 }

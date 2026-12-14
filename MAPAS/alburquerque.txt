@@ -106,3 +106,7 @@ id: nino_alburquerque
 nombre: el niño de la plaza
 // PROVISIONAL
 texto: Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+1,1-7,5 KAQm: El castillo de Luna. Se llama así por don Álvaro de Luna, que lo reformó en el siglo XV. | La torre del homenaje mide unos 24 metros. Desde arriba se ve Portugal.

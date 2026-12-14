@@ -130,3 +130,8 @@ tipo: cosa
 sprite: personas/cadena
 si_no_bandera: jaral_abierto
 texto: COTO DE LA SIBERIA. Jaral cerrado al paso. | Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+22,7-29,7: La presa del embalse. A un lado, toda el agua; al otro, el río otra vez pequeño.
+1,1-38,6 ~: El embalse. Tanta agua junta que a esta comarca la llaman la costa dulce de Extremadura.

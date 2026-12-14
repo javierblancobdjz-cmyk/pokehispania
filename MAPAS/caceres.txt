@@ -375,3 +375,10 @@ tipo: cosa
 sprite: personas/cadena
 si_no_bandera: llave_parque
 texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+10,29: La torre de Bujaco, almohade, del siglo XII, levantada sobre sillares romanos. Vigila la Plaza Mayor junto al Arco de la Estrella.
+17,2-17,4: El campanario. Arriba, un nido de cigüeña del tamaño de una mesa camilla. | Cuando crotoran, se oye en toda la plaza.
+8,7-14,9: Los soportales de la plaza. A la sombra de estos arcos se ha hecho mercado desde hace siglos.
+11,12: La fuente de la plaza. El agua sale fresca todo el año. Las palomas lo saben.

@@ -162,3 +162,9 @@ tipo: cosa
 sprite: casillas/cancela
 si_no_bandera: cancela_norte
 texto: Una cancela con candado. Al otro lado, el camino de Alburquerque.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+19,1: La torre de Espantaperros: ocho lados y unos treinta metros. Los almohades la levantaron en el siglo XII para vigilar el contorno.
+10,1-19,3 KAm: La Alcazaba de Badajoz, de tiempos de los almohades, siglo XII. Dentro cabía una ciudad entera.
+0,1-28,20 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.

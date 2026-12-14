@@ -52,7 +52,11 @@ def bloques_cosas(lineas):
     r, en_cosas, actual = [], False, None
     for i, cruda in enumerate(lineas):
         s = cruda.strip()
-        if s in ('MAPA', 'SALIDAS'):
+        if s in ('MAPA', 'SALIDAS', 'MIRAR'):
+            if en_cosas and actual:
+                actual[3] = i          # la última COSA acaba donde empieza el bloque siguiente (MIRAR)
+                while actual[3] > actual[2] + 1 and lineas[actual[3] - 1].strip() == '':
+                    actual[3] -= 1
             en_cosas = False
         if s == 'COSAS':
             en_cosas = True
@@ -164,12 +168,23 @@ def preparar(nota, carpeta):
     # Quitar COSAS (de abajo arriba para no mover las de antes) y añadir las nuevas al final.
     for b in sorted([b for b in cosas if b[2] in quitar], key=lambda b: -b[2]):
         del lineas[b[2]:b[3]]
+    # El bloque MIRAR (lo que se dice al mirar una zona) va al final del fichero: las COSAS nuevas se escriben antes.
+    cola = []
+    for k, l in enumerate(lineas):
+        if l.strip() == 'MIRAR':
+            cola = lineas[k:]
+            lineas = lineas[:k]
+            break
     while lineas and lineas[-1].strip() == '':
         lineas.pop()
+    while cola and cola[-1].strip() == '':
+        cola.pop()
     if nuevas and not any(l.strip() == 'COSAS' for l in lineas):
         lineas += ['', 'COSAS']
     for b in nuevas:
         lineas += b
+    if cola:
+        lineas += [''] + cola
     return '\n'.join(lineas) + '\n', [], hecho
 
 

@@ -242,5 +242,27 @@
 				"Hay niños en el tobogán."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 2,
+			"y1": 0,
+			"x2": 3,
+			"y2": 17,
+			"solo": "~",
+			"texto": [
+				"La Ribera del Marco: un arroyo que entra en la ciudad desde el campo."
+			]
+		},
+		{
+			"x1": 13,
+			"y1": 11,
+			"x2": 19,
+			"y2": 14,
+			"solo": "~",
+			"texto": [
+				"El estanque del parque. Patos, carpas y alguna pelota perdida."
+			]
+		}
 	]
 }

@@ -1,5 +1,5 @@
 {
-	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas; solo cosas planas que se pisan (matas, flores): nada que parezca un obstáculo (una piedra de verdad es la casilla Z). alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio. Y: alcornoque (árbol alto). Z: bolo de granito. U: bancal (bancal: solo se cruza bajando, de un salto a la casilla de debajo; desde abajo y de lado es un muro). o: boca de cueva (se pisa: lleva su salida). q: pared de cueva. w: suelo de cueva. z: pedregal de cueva (saltan alimañas). l: salida de la cueva, con luz. H: escalera de piedra (la de la muralla; se pisa). S: cuesta, calle en escalones (se pisa). V: puerta de muralla con reja cerrada. F: fuente de la plaza (encima de la calzada). I: soportal (arco de la plaza). d: tapia entre dos niveles de calle. k: banco sobre la calzada. < y >: muritos de lado (salto: el murito solo se cruza saltando hacia ese lado, de la casilla de un lado a la del otro; desde el otro lado, desde arriba y desde abajo es un muro; nunca hay salto hacia arriba).",
+	"_leeme": "Cada letra de los mapas. solido: no se puede pisar. base: casilla que se pinta debajo. encuentro: hierba alta. agua: se puede pescar mirando hacia ella. adornos: dibujos que salen solos encima, tantos de cada 100 casillas; solo cosas planas que se pisan (matas, flores): nada que parezca un obstáculo (una piedra de verdad es la casilla Z). alto: árbol, se pinta más grande y tapa lo de detrás. W: pared con ventana. b: arbusto. Las casas (T # P W) se perfilan solas y el tejado saca alero donde acaba. J: jara alta (pared del laberinto). X: jara con flores de cinco lunares. O: jara con flores lisas. R: calzada romana. h: huerta. B: puente de piedra (puente: el agua de al lado no saca orilla y la de debajo enseña los arcos). K: torre de muralla. A: muralla con almenas. N: torre con nido de cigüeña. Q: torre ochavada (Alcazaba de Badajoz). c, e, g: columnas, escena y gradas del teatro romano. D: presa del embalse. i: pino (árbol alto). y: césped alto del parque (hierba alta). G: césped hozado por los jabalíes (se pisa). n: banco. t: tobogán. u: columpio. Y: alcornoque (árbol alto). Z: bolo de granito. U: bancal (bancal: solo se cruza bajando, de un salto a la casilla de debajo; desde abajo y de lado es un muro). o: boca de cueva (se pisa: lleva su salida). q: pared de cueva. w: suelo de cueva. z: pedregal de cueva (saltan alimañas). l: salida de la cueva, con luz. H: escalera de piedra (la de la muralla; se pisa). S: cuesta, calle en escalones (se pisa). V: puerta de muralla con reja cerrada. F: fuente de la plaza (encima de la calzada). I: soportal (arco de la plaza). d: tapia entre dos niveles de calle. k: banco sobre la calzada. < y >: muritos de lado (salto: el murito solo se cruza saltando hacia ese lado, de la casilla de un lado a la del otro; desde el otro lado, desde arriba y desde abajo es un muro; nunca hay salto hacia arriba). mirar: lo que se dice al pulsar Hablar · Ver mirando a esa casilla (una frase, o varias y a cada casilla le toca siempre la misma; la barra | pasa de pantalla); mirar_dentro: lo mismo dentro de una casa. Sin «mirar», la casilla no dice nada (hierba, camino). Un monumento concreto lleva su texto en el bloque MIRAR de su mapa, que manda sobre este.",
 	".": {
 		"sprite": "casillas/hierba",
 		"color": "74c365",
@@ -47,7 +47,13 @@
 		"base": ".",
 		"color": "1f4a2c",
 		"solido": true,
-		"alto": true
+		"alto": true,
+		"mirar": [
+			"Una encina. Da sombra en verano y bellotas en otoño. No pide nada a cambio.",
+			"Una encina vieja. Las hojas de abajo pinchan, para que no se las coma el ganado.",
+			"Encina. Con sus bellotas engordan los cerdos ibéricos y media fauna de la dehesa.",
+			"Una encina con un hueco en el tronco. Dentro, algo te mira y no pestañea."
+		]
 	},
 	"~": {
 		"sprite": "casillas/agua",
@@ -66,7 +72,12 @@
 				"lejos_de_orilla": true
 			}
 		],
-		"juncos_de_cada_100": 30
+		"juncos_de_cada_100": 30,
+		"mirar": [
+			"Agua. Con una caña, y mirando hacia aquí, igual pica algo.",
+			"El agua baja tranquila. Un galápago asoma la cabeza y la vuelve a esconder.",
+			"Agua clara. En el fondo se ven piedras y algo que se mueve."
+		]
 	},
 	"p": {
 		"sprite": "casillas/puente",
@@ -90,12 +101,20 @@
 		"sprite": "casillas/valla",
 		"base": ".",
 		"color": "9a6a3c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una valla. Del otro lado, la hierba es igual que la de este."
+		]
 	},
 	"m": {
 		"sprite": "casillas/muralla",
 		"color": "a8b5b2",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una muralla. Piedra sobre piedra, y encima más piedra.",
+			"La muralla está tibia: guarda el sol de todo el día.",
+			"Muralla. En un hueco entre dos piedras ha hecho el nido un pájaro."
+		]
 	},
 	"s": {
 		"sprite": "casillas/suelo",
@@ -114,44 +133,74 @@
 		"sprite": "casillas/mesa",
 		"base": "s",
 		"color": "9a6a3c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una mesa. Encima, un hule de cuadros y migas de pan."
+		]
 	},
 	"L": {
 		"sprite": "casillas/estanteria",
 		"color": "5e3d20",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una estantería. Libros, tarros y polvo, por ese orden."
+		]
 	},
 	"C": {
 		"sprite": "casillas/cama",
 		"base": "s",
 		"color": "8fc7e8",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una cama bien hecha. No es la tuya."
+		]
 	},
 	"W": {
 		"sprite": "casillas/ventana",
 		"color": "f7efd9",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Por la ventana se ve una mesa camilla y un gato dormido.",
+			"Una ventana con visillos. Dentro suena una radio."
+		],
+		"mirar_dentro": [
+			"Por la ventana se ve la calle. Pasa una cigüeña."
+		]
 	},
 	"b": {
 		"sprite": "casillas/arbusto",
 		"base": ".",
 		"color": "52a94b",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Un arbusto espeso. Algo pequeño se mueve dentro y luego se queda muy quieto.",
+			"Un arbusto. No deja pasar."
+		]
 	},
 	"J": {
 		"sprite": "casillas/jara_alta",
 		"color": "1f4a2c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Jaras tan altas que no dejan pasar. Las hojas pringan: es el ládano, que huele a monte.",
+			"Un muro de jaras. Por aquí no se pasa."
+		]
 	},
 	"X": {
 		"sprite": "casillas/flor_manchada",
 		"color": "7a2a22",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Jara pringosa en flor: cinco pétalos blancos, cada uno con su lunar granate."
+		]
 	},
 	"O": {
 		"sprite": "casillas/flor_lisa",
 		"color": "f0f3e6",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Jara en flor, blanca y sin lunares. Cada flor dura un día: mañana habrá otras."
+		]
 	},
 	"R": {
 		"sprite": "casillas/calzada",
@@ -160,7 +209,11 @@
 	"h": {
 		"sprite": "casillas/huerta",
 		"color": "9a6a3c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una huerta bien cuidada. No se pisa: el hortelano tiene buena vista y mejor puntería.",
+			"Tomateras atadas con juncos. Huele a verde."
+		]
 	},
 	"B": {
 		"sprite": "casillas/puente_piedra",
@@ -170,51 +223,81 @@
 	"K": {
 		"sprite": "casillas/torre",
 		"color": "a8b5b2",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una torre de la muralla. Por este lado no tiene puerta.",
+			"Una torre. Arriba silba el viento. O un cernícalo."
+		]
 	},
 	"A": {
 		"sprite": "casillas/almenas",
 		"color": "a8b5b2",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Almenas. Desde ahí arriba se veía venir a cualquiera."
+		]
 	},
 	"N": {
 		"sprite": "casillas/torre_nido",
 		"base": "K",
 		"color": "a8b5b2",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una torre con nido de cigüeña. Lo arreglan cada año: los nidos viejos pesan cientos de kilos.",
+			"Clac-clac-clac. La cigüeña echa la cabeza atrás y castañetea el pico: eso es crotorar."
+		]
 	},
 	"Q": {
 		"sprite": "casillas/torre_ochavada",
 		"base": ".",
 		"color": "e6cfa3",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Una torre de ocho lados. Desde arriba se vigila todo el contorno."
+		]
 	},
 	"c": {
 		"sprite": "casillas/columnas",
 		"color": "f0f3e6",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Columnas de mármol, de pie después de tantos siglos."
+		]
 	},
 	"e": {
 		"sprite": "casillas/escena",
 		"color": "e6cfa3",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"La escena de un teatro romano. Aquí se ponían los actores."
+		]
 	},
 	"g": {
 		"sprite": "casillas/gradas",
 		"color": "d6dcde",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Gradas de piedra. Están gastadas de tanta gente sentada."
+		]
 	},
 	"D": {
 		"sprite": "casillas/presa",
 		"color": "a8b5b2",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"El muro de una presa. Del otro lado, toda el agua."
+		]
 	},
 	"i": {
 		"sprite": "casillas/pino",
 		"base": ".",
 		"color": "2f7d3d",
 		"solido": true,
-		"alto": true
+		"alto": true,
+		"mirar": [
+			"Un pino. Debajo hay piñas roídas: aquí merienda alguien.",
+			"Un pino. La resina huele a verano."
+		]
 	},
 	"y": {
 		"sprite": "casillas/cesped_alto",
@@ -231,19 +314,28 @@
 		"sprite": "casillas/banco",
 		"base": ".",
 		"color": "9a6a3c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Un banco. Te sentarías, pero hay mucho que hacer."
+		]
 	},
 	"t": {
 		"sprite": "casillas/tobogan",
 		"base": ".",
 		"color": "e8553c",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Un tobogán. Está caliente del sol: mejor no."
+		]
 	},
 	"u": {
 		"sprite": "casillas/columpio",
 		"base": ".",
 		"color": "3f8fc0",
-		"solido": true
+		"solido": true,
+		"mirar": [
+			"Un columpio. Todavía se mueve un poco: alguien acaba de irse."
+		]
 	},
 	"Y": {
 		"sprite": "casillas/alcornoque",
@@ -251,33 +343,53 @@
 		"color": "2f6b3a",
 		"solido": true,
 		"alto": true,
-		"nombre": "alcornoque"
+		"nombre": "alcornoque",
+		"mirar": [
+			"Un alcornoque. La corteza es corcho: se le saca cada nueve años y vuelve a crecer.",
+			"Alcornoque recién descorchado: el tronco se queda de color teja. Con los años vuelve a oscurecer.",
+			"Un alcornoque con un número pintado en el tronco: el año de la última saca."
+		]
 	},
 	"Z": {
 		"sprite": "casillas/granito",
 		"base": ".",
 		"color": "a8b5b2",
 		"solido": true,
-		"nombre": "granito"
+		"nombre": "granito",
+		"mirar": [
+			"Un bolo de granito, redondo de tanta lluvia y tantos años. No se mueve ni empujando.",
+			"Granito. Encima toma el sol un lagarto que no piensa apartarse.",
+			"Un berrueco: así llaman por aquí a estas piedras grandes y redondas."
+		]
 	},
 	"U": {
 		"sprite": "casillas/bancal",
 		"color": "d6dcde",
 		"solido": true,
 		"bancal": true,
-		"nombre": "bancal (solo se baja)"
+		"nombre": "bancal (solo se baja)",
+		"mirar": [
+			"Un bancal. De arriba abajo se salta; de abajo arriba, ni lo intentes."
+		]
 	},
 	"o": {
 		"sprite": "casillas/boca_cueva",
 		"base": ".",
 		"color": "14201b",
-		"nombre": "boca de cueva"
+		"nombre": "boca de cueva",
+		"mirar": [
+			"La boca de una cueva. Sale aire fresco y olor a tierra."
+		]
 	},
 	"q": {
 		"sprite": "casillas/cueva_pared",
 		"color": "3d4a4c",
 		"solido": true,
-		"nombre": "pared de cueva"
+		"nombre": "pared de cueva",
+		"mirar": [
+			"Roca fría y húmeda. Gotea.",
+			"La pared de la cueva. Mejor no tocar: algunas cuevas guardan pinturas de hace miles de años."
+		]
 	},
 	"w": {
 		"sprite": "casillas/cueva_suelo",
@@ -309,47 +421,69 @@
 		"sprite": "casillas/reja",
 		"color": "3d4a4c",
 		"solido": true,
-		"nombre": "puerta de muralla con reja"
+		"nombre": "puerta de muralla con reja",
+		"mirar": [
+			"Una reja cerrada. Entre los barrotes se ve la calle del otro lado."
+		]
 	},
 	"F": {
 		"sprite": "casillas/fuente",
 		"base": "R",
 		"color": "8fc7e8",
 		"solido": true,
-		"nombre": "fuente"
+		"nombre": "fuente",
+		"mirar": [
+			"Una fuente. El agua sale fresca. Bebes un poco: nadie te ha visto.",
+			"La fuente. En el pilón hay una moneda y un renacuajo."
+		]
 	},
 	"I": {
 		"sprite": "casillas/soportal",
 		"color": "3d4a4c",
 		"solido": true,
-		"nombre": "soportal"
+		"nombre": "soportal",
+		"mirar": [
+			"Un soportal. A su sombra se está fresco hasta en agosto."
+		]
 	},
 	"d": {
 		"sprite": "casillas/tapia",
 		"base": ".",
 		"color": "a8b5b2",
 		"solido": true,
-		"nombre": "tapia"
+		"nombre": "tapia",
+		"mirar": [
+			"Una tapia encalada. Por encima asoma una parra."
+		]
 	},
 	"k": {
 		"sprite": "casillas/banco",
 		"base": "R",
 		"color": "9a6a3c",
 		"solido": true,
-		"nombre": "banco (sobre calzada)"
+		"nombre": "banco (sobre calzada)",
+		"mirar": [
+			"Un banco de la plaza. A esta hora da la sombra."
+		]
 	},
 	"<": {
 		"sprite": "casillas/murito_izquierda",
 		"color": "d6dcde",
 		"solido": true,
 		"salto": "izquierda",
-		"nombre": "murito (se salta hacia la izquierda)"
+		"nombre": "murito (se salta hacia la izquierda)",
+		"mirar": [
+			"Un murito bajo. Solo se salta hacia un lado: prueba desde el otro."
+		]
 	},
 	">": {
 		"sprite": "casillas/murito_derecha",
 		"color": "d6dcde",
 		"solido": true,
 		"salto": "derecha",
-		"nombre": "murito (se salta hacia la derecha)"
+		"nombre": "murito (se salta hacia la derecha)",
+		"mirar": [
+			"Un murito bajo. Solo se salta hacia un lado: prueba desde el otro."
+		]
 	}
 }

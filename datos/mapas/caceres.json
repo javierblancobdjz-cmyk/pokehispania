@@ -578,5 +578,44 @@
 				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 29,
+			"x2": 10,
+			"y2": 29,
+			"texto": [
+				"La torre de Bujaco, almohade, del siglo XII, levantada sobre sillares romanos. Vigila la Plaza Mayor junto al Arco de la Estrella."
+			]
+		},
+		{
+			"x1": 17,
+			"y1": 2,
+			"x2": 17,
+			"y2": 4,
+			"texto": [
+				"El campanario. Arriba, un nido de cigüeña del tamaño de una mesa camilla.",
+				"Cuando crotoran, se oye en toda la plaza."
+			]
+		},
+		{
+			"x1": 8,
+			"y1": 7,
+			"x2": 14,
+			"y2": 9,
+			"texto": [
+				"Los soportales de la plaza. A la sombra de estos arcos se ha hecho mercado desde hace siglos."
+			]
+		},
+		{
+			"x1": 11,
+			"y1": 12,
+			"x2": 11,
+			"y2": 12,
+			"texto": [
+				"La fuente de la plaza. El agua sale fresca todo el año. Las palomas lo saben."
+			]
+		}
 	]
 }

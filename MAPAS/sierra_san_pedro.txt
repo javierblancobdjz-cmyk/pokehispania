@@ -477,3 +477,8 @@ objeto: red_fina
 COSA 15,19
 tipo: objeto
 objeto: caldo
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+13,10-17,12 ~: Una charca de sierra. En la orilla hay huellas: de ciervo, de jabalí y unas redondas, de gato grande.
+30,21-34,21 ~: El arroyo. Aquí baja a beber todo el monte, cuando nadie mira.

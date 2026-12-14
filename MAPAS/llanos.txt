@@ -188,3 +188,7 @@ tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Mérida
 texto: Al sur, Mérida.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+19,4-24,7 ~: La charca del Revolcadero. En el barro de la orilla hay huellas de pezuña. Muchas.

@@ -683,5 +683,27 @@
 			"objeto": "caldo",
 			"bandera": "cogido_sierra_san_pedro_15_19"
 		}
+	],
+	"mirar": [
+		{
+			"x1": 13,
+			"y1": 10,
+			"x2": 17,
+			"y2": 12,
+			"solo": "~",
+			"texto": [
+				"Una charca de sierra. En la orilla hay huellas: de ciervo, de jabalí y unas redondas, de gato grande."
+			]
+		},
+		{
+			"x1": 30,
+			"y1": 21,
+			"x2": 34,
+			"y2": 21,
+			"solo": "~",
+			"texto": [
+				"El arroyo. Aquí baja a beber todo el monte, cuando nadie mira."
+			]
+		}
 	]
 }

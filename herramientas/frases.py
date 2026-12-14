@@ -24,6 +24,7 @@ import glob, json, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GENERADOS = [re.compile(r'^datos/mapas/'), re.compile(r'^datos/misiones\.json$')]
 CLAVE = re.compile(r'^([A-Za-z_][A-Za-z0-9_ ]*):\s?(.*)$')
+ZONA = re.compile(r'^(\d+\s*,\s*\d+(?:\s*-\s*\d+\s*,\s*\d+)?(?:\s+\S+)?)\s*:\s?(.*)$')
 COSA = re.compile(r'^(?:COSA|PERSONA|CARTEL)?\s*(\d+)\s*,\s*(\d+)$')
 
 
@@ -73,13 +74,13 @@ def entradas(raiz):
                 if en_mapa or not s or s.startswith('//') or s.startswith('#'):
                     continue
                 m = COSA.match(s) if en_cosas else None
-                if s in ('COSAS', 'SALIDAS') or m:
+                if s in ('COSAS', 'SALIDAS', 'MIRAR') or m:
                     yield from soltar()
                     bloque, ident = [], ''
                     en_cosas = (s == 'COSAS') or (en_cosas and bool(m))
                     cosa = 'COSA %s,%s' % (m.group(1), m.group(2)) if m else ''
                     continue
-                m = CLAVE.match(s)
+                m = CLAVE.match(s) or ZONA.match(s)   # «clave: texto», o una línea de MIRAR: «17,3-23,7: texto»
                 if not m:
                     continue
                 clave, valor = m.group(1).strip(), m.group(2)

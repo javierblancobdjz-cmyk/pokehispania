@@ -419,6 +419,15 @@ func interactuar() -> void:
 	var v: Vector2i = VEC[dir]
 	var o = objeto_en(jx + v.x, jy + v.y)
 	if o == null:
+		# No hay nadie ni nada puesto: se mira la casilla (un árbol, una fuente, la muralla, un monumento).
+		var visto: Array = texto_mirar(jx + v.x, jy + v.y)
+		if visto.is_empty():
+			return
+		bloqueado = true
+		print("MIRAR %s %d,%d «%s»" % [mapa_id, jx + v.x, jy + v.y, str(visto[0]).left(40)])
+		await principal.decir(visto)
+		bloqueado = false
+		queue_redraw()
 		return
 	bloqueado = true
 	var antes := CambiarFrase.hablar_con(self, o)
@@ -426,6 +435,34 @@ func interactuar() -> void:
 	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()
+
+## Lo que se dice al mirar la casilla (x,y) con «Hablar · Ver» (D-POKEHISPANIA-MIRAR-COSAS). Primero las zonas MIRAR del
+## mapa (un monumento concreto: el teatro, el puente), y si no hay, el «mirar» de su letra en datos/casillas.json (una
+## encina, una fuente): si la letra tiene varias frases, a cada casilla le toca siempre la misma. Dentro de una casa manda
+## «mirar_dentro» si la letra lo tiene. Las casillas vacías (hierba, camino) no tienen texto: devuelve [].
+func texto_mirar(x: int, y: int) -> Array:
+	var l := letra(x, y)
+	if l == "":
+		return []
+	for z in mapa.get("mirar", []):
+		if x >= int(z["x1"]) and x <= int(z["x2"]) and y >= int(z["y1"]) and y <= int(z["y2"]) and (str(z.get("solo", "")) == "" or str(z["solo"]).contains(l)):
+			return (z["texto"] as Array).duplicate()
+	var c: Dictionary = casilla(x, y)
+	var v = c.get("mirar_dentro") if bool(mapa.get("interior", false)) and c.has("mirar_dentro") else c.get("mirar")
+	if v == null:
+		return []
+	var frase := ""
+	if v is Array:
+		if (v as Array).is_empty():
+			return []
+		frase = str(v[_azar(x, y, 11) % (v as Array).size()])
+	else:
+		frase = str(v)
+	var r: Array = []
+	for t in frase.split("|"):
+		if t.strip_edges() != "":
+			r.append(t.strip_edges())
+	return r
 
 # ---------------------------------------------------------------- guiones
 

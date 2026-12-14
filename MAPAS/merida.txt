@@ -146,3 +146,9 @@ tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Las Vegas
 texto: Al oeste, las Vegas del Guadiana.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+17,3-23,7: El teatro romano de Mérida. Lo mandó levantar Agripa hacia el año 16 antes de Cristo y cabían unas seis mil personas. | Cada verano vuelve a llenarse: aquí se sigue haciendo teatro.
+3,10-7,10: El puente romano sobre el Guadiana: 792 metros y sesenta arcos. Dos mil años pasando gente, carros y ovejas.
+4,1-6,19 ~: El Guadiana. Baja ancho y despacio, camino de Badajoz y de Portugal.

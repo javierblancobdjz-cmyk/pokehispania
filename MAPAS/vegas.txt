@@ -98,3 +98,8 @@ tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: Mérida
 texto: Al este, Mérida.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+1,1-24,2 ~: El Guadiana a su paso por las Vegas. De aquí sale el agua que riega las huertas.
+3,8-23,9 h: Huertas de la vega. Tomate, maíz, fruta: todo lo que se riega con el Guadiana.

@@ -298,5 +298,36 @@
 				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 19,
+			"y1": 1,
+			"x2": 19,
+			"y2": 1,
+			"texto": [
+				"La torre de Espantaperros: ocho lados y unos treinta metros. Los almohades la levantaron en el siglo XII para vigilar el contorno."
+			]
+		},
+		{
+			"x1": 10,
+			"y1": 1,
+			"x2": 19,
+			"y2": 3,
+			"solo": "KAm",
+			"texto": [
+				"La Alcazaba de Badajoz, de tiempos de los almohades, siglo XII. Dentro cabía una ciudad entera."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 1,
+			"x2": 28,
+			"y2": 20,
+			"solo": "~",
+			"texto": [
+				"El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo."
+			]
+		}
 	]
 }

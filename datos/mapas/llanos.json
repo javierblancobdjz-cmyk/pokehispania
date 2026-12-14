@@ -295,5 +295,17 @@
 				"Al sur, Mérida."
 			]
 		}
+	],
+	"mirar": [
+		{
+			"x1": 19,
+			"y1": 4,
+			"x2": 24,
+			"y2": 7,
+			"solo": "~",
+			"texto": [
+				"La charca del Revolcadero. En el barro de la orilla hay huellas de pezuña. Muchas."
+			]
+		}
 	]
 }
