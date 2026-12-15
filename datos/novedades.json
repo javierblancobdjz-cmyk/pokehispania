@@ -1,5 +1,13 @@
 {
 	"_leeme": "Novedades para los jugadores: número de versión -> de 3 a 6 líneas cortas, en lenguaje de jugador (sin nombres técnicos). Cada línea: «Título corto: detalle» (el título, de 30 letras como mucho, va en grande y el detalle debajo). Las rellena el Mac en cada paso a todos a partir de lo hecho; Javier puede cambiarlas. La hoja sale sola una vez por versión y por aparato, y está en Menú > Novedades.",
+	"0.6": [
+		"Menú nuevo: más claro y con todo a mano. Ajustes y Mi cuenta van en su sitio.",
+		"La carta de Herminia: ya se puede tirar para Plasencia. Si ya le ganaste, háblale otra vez, chacho.",
+		"Misiones con su tiempo: las nuevas van saliendo según andas. Sin prisa, criatura.",
+		"Tu alimaña va detrás: la primera del equipo te sigue por el campo. Se quita en Ajustes.",
+		"Combates más claros: quién te reta, cuántas le quedan y qué hace cada ataque.",
+		"Más vida por el campo: música de cada comarca, misiones de naturalista y palabras de aquí."
+	],
 	"0.5": [
 		"Cruceta más grande: se maneja como un joystick. Empuja poco para girar y más para andar.",
 		"Colocar mandos: en el Menú, pon la cruceta donde te caiga el pulgar.",
