@@ -29,6 +29,14 @@ var vista_activo := -1
 var embiste := ""   # "rival" o "mia": quién se lanza a atacar
 var embiste_t := 0.0
 var tiembla_t := 0.0  # la red se menea mientras la alimaña forcejea
+## Lanzar la red (15-12, hilo «Mejorar la animación de la red»): vuela enrollada en arco, se abre en el aire con sus
+## plomos, cae sobre la alimaña como una campana (se la ve debajo), se mece con cada forcejeo y al final se cierra
+## con un nudo y brillos o sale despedida cuando se zafa.
+var red_fase := ""            ## "", "vuela", "abre", "cae", "dentro", "atrapada", "zafa"
+var red_t := 0.0              ## segundos dentro de la fase (al ritmo del combate)
+var red_dur := 1.0
+var red_lado := 1.0           ## hacia dónde se mece en el forcejeo de ahora
+const T_TIEMBLA := 0.55
 const T_EMBISTE := 0.28
 # Entrada al combate: "maleza" (salvaje), "coto" (guardas), "jefe" (el venado y otros grandes) o "sala" (entre móviles).
 var intro := ""
@@ -67,7 +75,10 @@ func _process(delta: float) -> void:
 		embiste_t -= delta
 		queue_redraw()
 	if tiembla_t > 0.0:
-		tiembla_t -= delta
+		tiembla_t -= delta / principal.ritmo()
+		queue_redraw()
+	if red_fase != "":
+		red_t += delta / principal.ritmo()
 		queue_redraw()
 	# Las barras de vida se mueven poco a poco hacia la vida de verdad.
 	if Partida.datos["equipo"].is_empty():
@@ -475,38 +486,66 @@ func _mia_cae() -> bool:
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	return false
 
+func _fase_red(fase: String, dur: float) -> void:
+	red_fase = fase
+	red_t = 0.0
+	red_dur = dur
+	queue_redraw()
+	if dur > 0.0:
+		await principal.pausa(dur)
+
+## La red vuela enrollada, se abre en el aire y cae encima. Al acabar, la alimaña ya está debajo.
+func _lanzar_red() -> void:
+	Sonido.efecto("red_lanza")
+	await _fase_red("vuela", 0.5)
+	await _fase_red("abre", 0.2)
+	await _fase_red("cae", 0.16)
+	Sonido.efecto("red_cae")
+	rival_en_red = true
+	await _fase_red("dentro", 0.0)
+	await principal.pausa(0.45)
+
+## Un forcejeo: la campana se mece hacia un lado, da un saltito y levanta polvo.
+func _forcejeo() -> void:
+	red_lado = -red_lado
+	tiembla_t = T_TIEMBLA
+	Sonido.efecto("red_meneo")
+	await principal.pausa(0.85)
+
+## Se zafa: la alimaña pega un brinco y la red sale despedida.
+func _red_fuera() -> void:
+	Sonido.efecto("red_zafa")
+	tiembla_t = 0.0
+	await _fase_red("zafa", 0.45)
+	red_fase = ""
+	rival_en_red = false
+	queue_redraw()
+
 ## La red que no sirve (el Viejo del Risco): cae, la alimaña forcejea un momento y se suelta siempre. La red se gasta.
 func _red_inutil() -> void:
 	var P = principal
 	var aviso = P.mostrar("Lanzas la red de captura...")
-	await P.pausa(0.6)
-	rival_en_red = true
-	queue_redraw()
-	await P.pausa(0.5)
-	tiembla_t = 0.4
-	await P.pausa(0.85)
+	await _lanzar_red()
+	await _forcejeo()
 	P.cerrar(aviso)
-	rival_en_red = false
-	queue_redraw()
+	await _red_fuera()
 	await P.decir("Se zafa de la red como si no estuviera.")
 
 func _intento_captura(factor: float = 1.0) -> bool:
 	var P = principal
 	var aviso = P.mostrar("Lanzas la red de captura...")
-	await P.pausa(0.6)
 	var tirada := Partida.rng.randf()
 	var dentro: bool = tirada < Alimana.prob_captura(rival) * factor
-	# La red cae y la alimaña forcejea: hasta tres meneos antes de saber si aguanta.
-	rival_en_red = true
-	queue_redraw()
-	await P.pausa(0.5)
+	# La red vuela, cae y la alimaña forcejea: hasta tres meneos antes de saber si aguanta.
+	await _lanzar_red()
 	for k in (3 if dentro else (1 if tirada > 0.8 else 2)):
-		tiembla_t = 0.4
-		await P.pausa(0.85)
+		await _forcejeo()
 	P.cerrar(aviso)
 	if dentro and P.panel != null: P.panel.vibrar(P.panel.VIBRA_CAPTURA)  # captura: vibración más larga
 	if dentro:
 		Sonido.efecto("captura")
+		await _fase_red("atrapada", 0.0)  # el nudo se cierra y brilla
+		await P.pausa(0.6)
 		var nombre := Alimana.nombre(rival)
 		if captura_fija:
 			# Se captura para marcarla y soltarla: no va al equipo, pero consta en el Cuaderno.
@@ -520,8 +559,7 @@ func _intento_captura(factor: float = 1.0) -> bool:
 		if donde == "caja":
 			await P.decir("Tu equipo está completo: %s se queda en el arca, al cuidado de la Dra. Blanco." % nombre)
 		return _fin("captura")
-	rival_en_red = false
-	queue_redraw()
+	await _red_fuera()
 	await P.decir("¡%s se zafa de la red!" % Alimana.nombre(rival))
 	return false
 
@@ -632,15 +670,8 @@ func _draw_movil(pl: Dictionary, mo: Dictionary) -> void:
 	plat.call(pr - Vector2(0, 4.0 * u), 80.0 * u)
 	if not rival.is_empty():
 		var parpadea := golpe_a == "rival" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
-		if rival_en_red:
-			var kr := er / 7.0
-			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0 * kr, 0) if tiembla_t > 0.0 else Vector2.ZERO
-			draw_set_transform(_base + pr + meneo, 0.0, Vector2(kr, kr))
-			_elipse(Vector2(0, -40), Vector2(70, 56), Color("c9a26b"))
-			for j in 5:
-				draw_line(Vector2(-60 + j * 30, -90), Vector2(-60 + j * 30, 14), Color("5e3d20"), 4)
-				draw_line(Vector2(-68, -80 + j * 22), Vector2(68, -80 + j * 22), Color("5e3d20"), 4)
-			draw_set_transform(_base)
+		if _red_tapa():
+			_pinta_red_encima(Arte.alimana_txt(rival["especie"]), (pl["rival_dibujo"] as Rect2).position, pr, er)
 		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea and mo["rival"]:
 			UI.alimana(self, Arte.alimana_txt(rival["especie"]), (pl["rival_dibujo"] as Rect2).position + _salto("rival", er * 0.5) + mo["dx"], er, false, mo["tinte"])
 			_pinta_brillo(pr - Vector2(0, 14) * er, 15.0 * er, mo["brillo"])
@@ -838,6 +869,7 @@ func _draw() -> void:
 		return
 	if pl.get("movil", false):
 		_draw_movil(pl, mo)
+		_pinta_red_vuelo(pl, pl["rival_pie"], pl["rival_esc"])
 		_pinta_filas(pl, bool(mo["ficha"]))
 		_pinta_entrada(pl, mo, arriba)
 		return
@@ -860,14 +892,8 @@ func _draw() -> void:
 	if not rival.is_empty():
 		var tr := Arte.alimana(rival["especie"])
 		var parpadea := golpe_a == "rival" and golpe_t > 0.0 and int(golpe_t * 16) % 2 == 0
-		if rival_en_red:
-			var meneo := Vector2(sin(tiembla_t * 32.0) * 14.0 * kr, 0) if tiembla_t > 0.0 else Vector2.ZERO
-			draw_set_transform(_base + pr + meneo, 0.0, Vector2(kr, kr))
-			_elipse(Vector2(0, -40), Vector2(70, 56), Color("c9a26b"))
-			for k in 5:
-				draw_line(Vector2(-60 + k * 30, -90), Vector2(-60 + k * 30, 14), Color("5e3d20"), 4)
-				draw_line(Vector2(-68, -80 + k * 22), Vector2(68, -80 + k * 22), Color("5e3d20"), 4)
-			draw_set_transform(_base)
+		if _red_tapa():
+			_pinta_red_encima(tr, pr - Vector2(16, 30) * er, pr + Vector2(0, 2) * er, er)
 		elif (rival["vida"] > 0 or float(vista["rival"]) > 0.5) and not parpadea and mo["rival"]:
 			UI.alimana(self, tr, pr - Vector2(16, 30) * er + _salto("rival", er) + mo["dx"], er, false, mo["tinte"])
 			_pinta_brillo(pr - Vector2(0, 14) * er, 15.0 * er, mo["brillo"])
@@ -886,6 +912,7 @@ func _draw() -> void:
 		if (m["vida"] > 0 or float(vista["mia"]) > 0.5) and not parp:
 			UI.alimana(self, tm, pm - Vector2(16, 30) * em + _salto("mia", em), em, true)
 		_caja_info(pl["ficha_mia"], m, true, pl["zoom"])
+	_pinta_red_vuelo(pl, pl["rival_pie"] + Vector2(0, 2) * pl["rival_esc"], pl["rival_esc"])
 	_pinta_filas(pl, bool(mo["ficha"]))
 	_pinta_entrada(pl, mo, arriba)
 
@@ -901,3 +928,173 @@ func _pinta_entrada(pl: Dictionary, mo: Dictionary, arriba: float) -> void:
 
 func _pinta_cartel_sala(_pl: Dictionary, _baja: float) -> void:
 	pass
+
+# ---------------------------------------------------------------- la red (15-12)
+
+const RED_CUERDA := Color("5e3d20")
+const RED_PANO := Color(0.79, 0.64, 0.42, 0.30)
+const RED_PLOMO := Color("3b3a36")
+
+## La red tapa a la alimaña (ya ha caído encima).
+func _red_tapa() -> bool:
+	return red_fase in ["dentro", "atrapada", "zafa"]
+
+func _suave(t: float) -> float:
+	t = clampf(t, 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+## Puntos de la campana de red: u de -1 a 1 (de un lado al otro), v de 0 (el suelo) a 1 (el nudo de arriba).
+func _campana(u: float, v: float, w: float, h: float) -> Vector2:
+	var ancho := w * pow(maxf(0.0, 1.0 - pow(v, 2.2)), 0.55)
+	var comba := (1.0 - u * u) * h * 0.035 * (1.0 - v)  # los hilos cuelgan un poco entre nudo y nudo
+	return Vector2(u * ancho, -v * h + comba)
+
+## La campana de red con su paño, la malla, el ribete con plomos y el nudo, en coordenadas con el suelo en (0, 0).
+func _pinta_campana(w: float, h: float, grueso: float, alfa: float = 1.0, cerrada: float = 0.0) -> void:
+	var cuerda := Color(RED_CUERDA, alfa)
+	var pano := PackedVector2Array()
+	for i in 21:
+		pano.append(_campana(-1.0, 0.04 + 0.96 * i / 20.0, w, h))
+	for i in range(1, 21):
+		pano.append(_campana(1.0, 1.0 - 0.96 * i / 20.0, w, h))
+	draw_colored_polygon(pano, Color(RED_PANO, RED_PANO.a * alfa))
+	# Hilos de arriba abajo (convergen en el nudo) y de lado a lado.
+	for j in 9:
+		var u := -1.0 + j * 0.25
+		var linea := PackedVector2Array()
+		for i in 13:
+			linea.append(_campana(u, 0.04 + 0.92 * i / 12.0, w, h))
+		draw_polyline(linea, cuerda, grueso)
+	for k in 5:
+		var v := 0.18 + k * 0.17
+		var linea := PackedVector2Array()
+		for i in 17:
+			linea.append(_campana(-1.0 + i / 8.0, v, w, h))
+		draw_polyline(linea, cuerda, grueso)
+	# Ribete del suelo, más gordo, con sus plomos.
+	var ribete := PackedVector2Array()
+	for i in 17:
+		ribete.append(_campana(-1.0 + i / 8.0, 0.04, w, h))
+	draw_polyline(ribete, cuerda, grueso * 1.8)
+	for j in 7:
+		var q := _campana(-1.0 + j / 3.0, 0.04, w, h)
+		draw_circle(q + Vector2(0, grueso * 0.6), grueso * 1.5, Color(RED_PLOMO, alfa))
+	# El nudo de arriba con las dos puntas de cuerda; al atrapar, la lazada se aprieta y sube.
+	var cima := _campana(0.0, 1.0, w, h)
+	draw_circle(cima, grueso * (2.0 + cerrada), cuerda)
+	var sube := 1.0 + cerrada * 0.8
+	draw_line(cima, cima + Vector2(-grueso * 3.0, -grueso * 4.0 * sube), cuerda, grueso * 1.4)
+	draw_line(cima, cima + Vector2(grueso * 3.5, -grueso * 3.0 * sube), cuerda, grueso * 1.4)
+	if cerrada > 0.0:
+		var lazo := cima + Vector2(0, h * 0.12)
+		draw_line(lazo + Vector2(-w * 0.32, 0), lazo + Vector2(w * 0.32, 0), cuerda, grueso * 2.2)
+
+## Nubecilla de polvo (círculos que crecen y se apagan).
+func _polvo(c: Vector2, r: float, t: float) -> void:
+	if t <= 0.0 or t >= 1.0:
+		return
+	var col := Color(0.86, 0.80, 0.64, 0.8 * (1.0 - t))
+	for k in 3:
+		draw_circle(c + Vector2((k - 1) * r * 0.9 * (0.6 + t), -r * 0.3 * t - (k % 2) * r * 0.4), r * (0.45 + 0.6 * t), col)
+
+## La alimaña debajo de la red: se mece, da saltitos, se cierra con brillo o sale de un brinco.
+## tex/pos/esc: su dibujo como se pinta sin red; suelo: el punto del suelo bajo ella.
+func _pinta_red_encima(tex: Texture2D, pos: Vector2, suelo: Vector2, esc: float) -> void:
+	var lado := 32.0 * esc
+	var w := lado * 0.54
+	var h := lado * 0.95
+	var grueso := maxf(2.0, lado * 0.022)
+	var ang := 0.0
+	var alto := 0.0
+	var aplasta := 1.0
+	if red_fase == "dentro" and red_t < 0.2:
+		aplasta = 1.0 - 0.12 * sin(PI * red_t / 0.2)  # al caer encima se chafa un poco
+	if tiembla_t > 0.0:
+		var m := 1.0 - tiembla_t / T_TIEMBLA
+		ang = sin(m * TAU) * 0.13 * (1.0 - m * 0.4) * red_lado
+		alto = absf(sin(m * TAU)) * lado * 0.07
+	var respira := 1.0 + 0.012 * sin(Time.get_ticks_msec() / 160.0)
+	var cerrada := 0.0
+	if red_fase == "atrapada":
+		cerrada = _suave(red_t / 0.35)
+		w *= 1.0 - 0.1 * cerrada
+	# Pivota sobre el pie del lado al que se inclina, como un saco que se mece.
+	var pivote := Vector2(w * 0.8 * signf(ang), 0.0) if ang != 0.0 else Vector2.ZERO
+	var base := _base + suelo + pivote - Vector2(0, alto)
+	var esc_v := Vector2(respira, aplasta * respira)
+	if red_fase == "zafa":
+		var t := clampf(red_t / red_dur, 0.0, 1.0)
+		# La alimaña brinca fuera…
+		var brinco := Vector2(0, -sin(PI * t) * lado * 0.28)
+		UI.alimana(self, tex, pos + brinco, esc)
+		# …y la red sale volando hacia arriba a un lado, girando y apagándose.
+		var vuelo := Vector2(lado * 0.9 * t, -lado * 0.7 * t + lado * 0.9 * t * t)
+		draw_set_transform(base + vuelo, t * 1.4, Vector2(1.0 - 0.3 * t, 1.0 - 0.3 * t))
+		_pinta_campana(w, h, grueso, 1.0 - t)
+		draw_set_transform(_base)
+		_polvo(suelo + Vector2(-w, 0), lado * 0.09, t)
+		_polvo(suelo + Vector2(w, 0), lado * 0.09, t)
+		return
+	var xf := Transform2D(ang, esc_v, 0.0, base) * Transform2D(0.0, -pivote)
+	draw_set_transform_matrix(xf)
+	UI.alimana(self, tex, pos - suelo, esc, false, Color(0.86, 0.84, 0.78) if cerrada > 0.0 else Color(0.93, 0.91, 0.86))
+	draw_set_transform_matrix(xf)
+	_pinta_campana(w, h, grueso, 1.0, cerrada)
+	draw_set_transform(_base)
+	if red_fase == "dentro" and red_t < 0.45:
+		_polvo(suelo + Vector2(-w * 1.05, 0), lado * 0.1, red_t / 0.45)
+		_polvo(suelo + Vector2(w * 1.05, 0), lado * 0.1, red_t / 0.45)
+	if tiembla_t > 0.0:
+		var m := 1.0 - tiembla_t / T_TIEMBLA
+		_polvo(suelo + Vector2(w * red_lado, 0), lado * 0.07, m * 1.4)
+		# Rayitas de movimiento al otro lado.
+		if m < 0.7:
+			var c := Color(RED_CUERDA, 0.7 * (1.0 - m / 0.7))
+			for k in 3:
+				var x := suelo.x - red_lado * (w + lado * (0.08 + 0.05 * k))
+				var y := suelo.y - h * (0.35 + 0.18 * k)
+				draw_line(Vector2(x, y), Vector2(x - red_lado * lado * 0.08, y), c, grueso)
+	if cerrada > 0.0:
+		_pinta_brillo(suelo - Vector2(0, h * 0.55), h * 0.7, (1.0 - cerrada * 0.5) * clampf(1.4 - red_t, 0.0, 1.0) * esc / 7.0 * 1.4)
+
+## La red por el aire: sale de abajo a la izquierda (de quien la lanza) enrollada y dando vueltas, sube en arco,
+## se abre sobre la alimaña con los plomos hacia fuera y cae. suelo: el punto del suelo bajo la alimaña.
+func _pinta_red_vuelo(pl: Dictionary, suelo: Vector2, esc: float) -> void:
+	if not red_fase in ["vuela", "abre", "cae"]:
+		return
+	var lado := 32.0 * esc
+	var grueso := maxf(2.0, lado * 0.022)
+	var t := clampf(red_t / red_dur, 0.0, 1.0)
+	var cuerda := RED_CUERDA
+	var arriba := suelo - Vector2(0, lado * 1.1)
+	if red_fase == "vuela":
+		var pm: Vector2 = pl["mia_pie"]
+		var desde := Vector2(minf(pm.x - lado * 0.4, 40.0), pm.y - lado * 0.5)
+		var punto := func(tt: float) -> Vector2:
+			return desde.lerp(arriba, tt) - Vector2(0, sin(PI * tt) * desde.distance_to(arriba) * 0.14)
+		# La cuerda que se queda atrás.
+		var cola := PackedVector2Array()
+		for k in 7:
+			cola.append(punto.call(maxf(0.0, t - k * 0.035)))
+		draw_polyline(cola, Color(cuerda, 0.55), grueso * 1.2)
+		var p: Vector2 = punto.call(t)
+		var r := lado * 0.13
+		draw_set_transform(_base + p, t * TAU * 2.5, Vector2.ONE)
+		draw_circle(Vector2.ZERO, r + grueso, cuerda)
+		draw_circle(Vector2.ZERO, r, Color("c9a26b"))
+		for k in 3:
+			var d := (k - 1) * r * 0.55
+			draw_line(Vector2(-r * 0.9, d), Vector2(r * 0.9, d), cuerda, grueso)
+			draw_line(Vector2(d, -r * 0.9), Vector2(d, r * 0.9), cuerda, grueso)
+		draw_circle(Vector2(r * 0.95, 0), grueso * 1.4, RED_PLOMO)
+		draw_set_transform(_base)
+		return
+	# Se abre (un disco visto de lado que se ensancha y ondea) y cae, ya en forma de campana.
+	var abre := _suave(t) if red_fase == "abre" else 1.0
+	var w := lerpf(lado * 0.15, lado * 0.64, abre)
+	var c := arriba.lerp(suelo - Vector2(0, lado * 0.35), t) if red_fase == "cae" else arriba + Vector2(0, lado * 0.08 * t)
+	var h := lerpf(w * 0.4, lado * 0.98, t) if red_fase == "cae" else w * 0.4
+	var onda := sin(t * TAU * 1.5) * 0.08 if red_fase == "abre" else 0.0
+	draw_set_transform(_base + c + Vector2(0, h * 0.5), onda, Vector2.ONE)
+	_pinta_campana(w, h, grueso)
+	draw_set_transform(_base)
