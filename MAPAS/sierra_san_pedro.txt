@@ -482,6 +482,26 @@ COSA 15,19
 tipo: objeto
 objeto: caldo
 
+// ---- minijuego «Térmicas» (15-12, solo beta): planear de aquí a la Vera, con una alimaña que sepa Vuelo. Texto PROVISIONAL.
+COSA 16,2
+tipo: npc
+sprite: personas/anillador
+id: anillador_termicas
+nombre: el anillador del collado
+guion: minijuego
+juego: termicas
+texto: Anillador: Desde este collado los buitres cogen las corrientes de aire caliente y llegan hasta la Vera sin dar un aletazo. | Anillador: Si llevas quien sepa Vuelo, puedes probar a seguirlos.
+
+// ---- minijuego «La cueva» (15-12, solo beta): junto a la boca de la cueva, con una alimaña de tipo noche. Texto PROVISIONAL.
+COSA 33,25
+tipo: npc
+sprite: personas/guia
+id: guia_murcielagos
+nombre: la guía de los murciélagos
+guion: minijuego
+juego: cueva
+texto: Guía: Al caer la tarde salen los murciélagos de la cueva, a por mosquitos. | Guía: Vuelan a oscuras entre las estalactitas sin tocar ni una. Con una alimaña de tipo noche puedes probar tú.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,10-17,12 ~: Una charca de sierra. En la orilla hay huellas: de ciervo, de jabalí y unas redondas, de gato grande.

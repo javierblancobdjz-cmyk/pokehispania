@@ -669,6 +669,8 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"minijuego":  # un minijuego a pantalla completa (codigo/minijuegos.gd): la línea «juego: tajo» dice cuál
+			await load("res://codigo/minijuegos.gd").guion(self, o)
 		_:
 			# Quien lleva «texto_despues» (y un id) dice «texto» la primera vez y lo otro desde entonces (el tío Ceferino).
 			var idh := str(o.get("id", ""))

@@ -435,11 +435,15 @@ static func menu(P) -> void:
 			"Curar al equipo",
 			"Números: %s" % ("sí" if numeros else "no"),
 			"De verdad: %s" % ("sí" if de_verdad else "no"),
+			"Minijuegos",
 			"Atrás",
 		], true, sel)
-		if op < 0 or op == 8:
+		if op < 0 or op == 9:
 			break
 		sel = op
+		if op == 8:
+			await load("res://codigo/minijuegos.gd").menu_prueba(P)  # los cuatro minijuegos, de prueba (15-12)
+			continue
 		match op:
 			0:
 				await _menu_lista(P, "equipo")

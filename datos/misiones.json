@@ -1464,6 +1464,12 @@
 			"x": 11,
 			"y": 11
 		},
+		"guarda_mirador_tajo": {
+			"nombre": "el guarda del mirador",
+			"mapa": "alcantara",
+			"x": 6,
+			"y": 7
+		},
 		"a11_turista_33": {
 			"nombre": "un turista",
 			"mapa": "alcazaba",
@@ -3228,6 +3234,12 @@
 			"x": 14,
 			"y": 19
 		},
+		"verato_escobazos": {
+			"nombre": "el verato de Jarandilla",
+			"mapa": "plasencia",
+			"x": 9,
+			"y": 18
+		},
 		"posadera": {
 			"nombre": "la posadera",
 			"mapa": "posada",
@@ -3455,6 +3467,18 @@
 			"mapa": "sierra_san_pedro",
 			"x": 31,
 			"y": 5
+		},
+		"anillador_termicas": {
+			"nombre": "el anillador del collado",
+			"mapa": "sierra_san_pedro",
+			"x": 16,
+			"y": 2
+		},
+		"guia_murcielagos": {
+			"nombre": "la guía de los murciélagos",
+			"mapa": "sierra_san_pedro",
+			"x": 33,
+			"y": 25
 		},
 		"acomodador_teatro": {
 			"nombre": "el acomodador",

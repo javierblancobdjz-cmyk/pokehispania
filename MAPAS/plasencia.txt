@@ -135,6 +135,16 @@ tipo: objeto
 objeto: caldo
 oculto: si
 
+// ---- minijuego «Los Escobazos» (15-12, solo beta): lo cuenta un verato en Plasencia (Jarandilla aún no tiene mapa); con una alimaña de tipo fuego. Texto PROVISIONAL.
+COSA 9,18
+tipo: npc
+sprite: personas/vecino
+id: verato_escobazos
+nombre: el verato de Jarandilla
+guion: minijuego
+juego: escobazos
+texto: Verato: Yo soy de Jarandilla de la Vera. La noche del 7 de diciembre encendemos los escobones y nos damos escobazos por las calles. | Verato: Si llevas una alimaña de fuego, te enseño cómo es.
+
 MIRAR
 15,5-23,9 TW: El Ayuntamiento. Arriba, en el reloj, el Abuelo Mayorga da las horas con su mazo.
 25,4-33,8 TW: Las dos catedrales de Plasencia, la vieja y la nueva, pegadas una a la otra.

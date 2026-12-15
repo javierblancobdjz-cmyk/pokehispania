@@ -330,6 +330,20 @@
 				"Niño: El guardia y el del camión llevan así desde que yo era chiquinino.",
 				"Niño: Yo voy con el del camión."
 			]
+		},
+		{
+			"x": 6,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_mirador_tajo",
+			"nombre": "el guarda del mirador",
+			"guion": "minijuego",
+			"juego": "tajo",
+			"texto": [
+				"Guarda: Desde este mirador se ve el Tajo encajado entre los riscos.",
+				"Guarda: Los buitres lo bajan planeando, pegados a la pared. Si llevas quien sepa Vuelo, puedes probar."
+			]
 		}
 	],
 	"mirar": [

@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.26": [
+		{"que": "Vuelo del Tajo (minijuego)", "donde": "Alcántara, en el mirador: habla con el guarda. Hace falta una alimaña con Vuelo.", "mirar": "Pantalla completa, sin cruceta. Toca un lado o desliza para cambiar de carril. Ojo al «!».", "mapa": "alcantara 5,7"},
+		{"que": "Térmicas (minijuego)", "donde": "Sierra de San Pedro, en el collado de arriba: habla con el anillador. Hace falta Vuelo.", "mirar": "Toca para aletear (gasta fuerza) y métete en las corrientes. A ver si llegas a La Vera.", "mapa": "sierra_san_pedro 16,3"},
+		{"que": "Los Escobazos (minijuego)", "donde": "Plasencia, en la plaza: habla con el verato. Hace falta una alimaña de fuego.", "mirar": "Toca las escobas que asoman para encenderlas. A vecinos y gatos, no. Dura 45 segundos.", "mapa": "plasencia 9,19"},
+		{"que": "La cueva (minijuego)", "donde": "Sierra de San Pedro, junto a la boca de la cueva: habla con la guía. Hace falta tipo noche.", "mirar": "Cada toque es un aletazo. Pasa entre las estalactitas y coge mosquitos.", "mapa": "sierra_san_pedro 33,26"},
+		{"que": "Los cuatro, sin ir al sitio", "donde": "Menú > Creador > Laboratorio de combates > Minijuegos.", "mirar": "De prueba: no dan premio ni guardan récord. «Menú», arriba a la derecha, sale del minijuego."}
+	],
 	"0.6.25": [
 		{"que": "Alcántara, rehecha entera", "donde": "Alcántara. Te llevo a la entrada del sur, mirando a la plaza.", "mirar": "Plaza con soportales, terraza, fuente, mercadillo e iglesia. Crece 4 filas; el borde ya no es recto.", "mapa": "alcantara 13,19"},
 		{"que": "Puente romano con el Arco", "donde": "Alcántara, en mitad del puente. Te llevo debajo del arco.", "mirar": "Tres casillas de ancho, pretil, el Arco de Trajano en medio y el templete en la cabecera.", "mapa": "alcantara 14,5"},

@@ -265,7 +265,7 @@ func _con_marca() -> void:
 	await elige("Creador")
 	comprobar(opciones().has("Laboratorio de combates") and opciones().size() <= 13, "el menú del creador tiene «Laboratorio de combates» (%d opciones)" % opciones().size())
 	await elige("Laboratorio de combates")
-	comprobar(pregunta().begins_with("Laboratorio de combates") and opciones().size() == 9, "se abre el laboratorio: %s" % str(opciones()))
+	comprobar(pregunta().begins_with("Laboratorio de combates") and opciones().size() == 10 and str(opciones()[8]) == "Minijuegos", "se abre el laboratorio (con «Minijuegos» desde el 15-12): %s" % str(opciones()))
 	comprobar(lineas(pregunta()) <= 3, "el rótulo del laboratorio cabe en tres líneas (%d)" % lineas(pregunta()))
 	await foto("1_menu_laboratorio")
 

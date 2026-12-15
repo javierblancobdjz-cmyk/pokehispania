@@ -196,6 +196,16 @@ nombre: el niño de Alcántara
 // PROVISIONAL
 texto: Niño: El guardia y el del camión llevan así desde que yo era chiquinino. | Niño: Yo voy con el del camión.
 
+// ---- minijuego «Vuelo del Tajo» (15-12, solo beta): en el mirador, con una alimaña que sepa Vuelo. Texto PROVISIONAL.
+COSA 6,7
+tipo: npc
+sprite: personas/guarda
+id: guarda_mirador_tajo
+nombre: el guarda del mirador
+guion: minijuego
+juego: tajo
+texto: Guarda: Desde este mirador se ve el Tajo encajado entre los riscos. | Guarda: Los buitres lo bajan planeando, pegados a la pared. Si llevas quien sepa Vuelo, puedes probar.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,2-15,6: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.

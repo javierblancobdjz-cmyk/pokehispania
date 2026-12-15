@@ -237,6 +237,20 @@
 			"objeto": "caldo",
 			"oculto": "si",
 			"bandera": "cogido_plasencia_2_22"
+		},
+		{
+			"x": 9,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "verato_escobazos",
+			"nombre": "el verato de Jarandilla",
+			"guion": "minijuego",
+			"juego": "escobazos",
+			"texto": [
+				"Verato: Yo soy de Jarandilla de la Vera. La noche del 7 de diciembre encendemos los escobones y nos damos escobazos por las calles.",
+				"Verato: Si llevas una alimaña de fuego, te enseño cómo es."
+			]
 		}
 	],
 	"mirar": [
