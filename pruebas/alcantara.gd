@@ -432,7 +432,7 @@ func _correr() -> void:
 	var ung: int = cuantos("unguento")
 	marca = vistos.size()
 	await hablar("izquierda")
-	ok(Misiones.estado("cancela_del_norte") == "hecha" and Partida.bandera("cancela_norte") and dichas("cancela_del_norte", "texto_inicio", marca) and dicho("Misión nueva: «La cancela del norte».", marca) and dicho("Misión cumplida: «La cancela del norte».", marca), "misión 20: acabada la matriarca, la Profesora dice lo del guion y la misión empieza y se cumple en la misma conversación")
+	ok(Misiones.estado("cancela_del_norte") == "hecha" and Partida.bandera("cancela_norte") and dichas("cancela_del_norte", "texto_inicio", marca) and dicho("Misión cumplida: «La cancela del norte».", marca), "misión 20: acabada la matriarca, la Profesora dice lo del guion y la misión empieza y se cumple en la misma conversación")
 	ok(cuantos("perras") == perras + 50 and cuantos("unguento") == ung + 2, "misión 20: 50 perras y 2 ungüentos (+%d, +%d)" % [cuantos("perras") - perras, cuantos("unguento") - ung])
 	var dra_parque := {}
 	for o in Datos.mapa("parque")["objetos"]:

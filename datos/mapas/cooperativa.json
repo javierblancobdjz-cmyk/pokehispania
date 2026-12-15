@@ -42,10 +42,16 @@
 			"pide": "cesta x3",
 			"premio": "caldo:3",
 			"texto": [
+				"Cooperativa: Esta mañana vino uno preguntando si había un juego para distinguir las cerezas de las picotas.",
+				"Cooperativa: Le dije que sí, que se llama comérselas. La picota es la que viene sin rabo, listo.",
 				"Cooperativa: ¿Traes cestas? Aquí se pesa todo, que la cereza se paga al kilo."
 			],
 			"texto_cumple": [
 				"Cooperativa: ¡Buen peso! Toma tu propia cesta de picotas. Por el camino te las pedirán, ya verás."
+			],
+			"texto_despues": [
+				"Cooperativa: Esta mañana vino uno preguntando si había un juego para distinguir las cerezas de las picotas.",
+				"Cooperativa: Le dije que sí, que se llama comérselas. La picota es la que viene sin rabo, listo."
 			],
 			"bandera": "hecha_cooperativa"
 		}

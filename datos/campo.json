@@ -222,7 +222,8 @@
 				"cuaderno",
 				"vencido_capataza"
 			],
-			"resumen": "Ayuda a la capataza del Valle del Jerte: a cada flor, su visitante.",
+			"resumen": "Habla con la capataza del Valle del Jerte y dile qué bicho visita cada flor: el cerezo, el cantueso y el castaño.",
+			"pista": "Si fallas, ella te da otra pista. No se pierde nada.",
 			"texto_inicio": "La capataza: Sin bichos no hay cerezas, criatura. | Ayúdame: a cada flor, su visitante. Que no se nos líe la cosa.",
 			"texto_pendiente": "La capataza: A cada flor, su visitante. Venga, otra vez.",
 			"opciones": [

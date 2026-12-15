@@ -11,7 +11,7 @@ despues_de: pedorreta_del_llano
 
 persona: campanero
 
-resumen: Algo pasa en la plaza: hay un montón de ramas al pie del campanario. Habla con el campanero.
+resumen: En la plaza de Cáceres hay un montón de ramas al pie del campanario. Pregúntale al campanero qué ha pasado.
 texto_inicio: Al pie del campanario hay un montón de palos, plumas y un calcetín viejo. Arriba, en lo alto de la torre, dos cigüeñas miran el hueco con cara de mudanza.
 texto_fin: Campanero: El viento de anoche. Zas. Cuarenta años de nido, al suelo. | Campanero: Las cigüeñas vuelven al mismo nido cada año y le van añadiendo palos. Este pesaba más que yo. Y yo como mucho. | Campanero: Si no lo rehacemos pronto, se irán a otra torre, y esta campana sin crotoreo no suena igual. | Campanero: Me hacen falta ramas buenas. Pregunta a los vecinos: la frutera, el abuelo del banco y... bueno, el chiquillo del tirachinas. Ese, el último.
 

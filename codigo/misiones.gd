@@ -177,7 +177,11 @@ func resumen(m: Dictionary) -> String:
 		"llegar":
 			return "Llega a %s." % str(Datos.mapa(m["lugar"]["mapa"]).get("nombre", m["lugar"]["mapa"]))
 		"prueba":
-			return "Ayuda a %s." % _persona(m["prueba"])
+			var D = load("res://codigo/diario.gd")
+			var pr: Array = D.pide(m)
+			if not pr.is_empty():
+				return "Reúne %d de «%s» y llévaselo %s." % [pr[0][1], D.nombre_cosa(pr[0][0]), _a(m["prueba"])]
+			return "Haz lo que te pide %s." % _persona(m["prueba"])
 		"recoger":
 			if str(m.get("cosa", "")) != "":
 				return "Reúne lo que te han pedido (%d) y vuelve a ver %s." % [int(m.get("cuantas", 1)), _a(m["la_da"])]
@@ -223,9 +227,10 @@ func _empezar(P, m: Dictionary) -> void:
 	print("MISION activa ", m["id"])
 	if str(m.get("fundido", "")) != "" and P.mundo != null:
 		await P.mundo.fundido(str(m["fundido"]))  # «Al día siguiente»: la pantalla se va a negro antes de lo que se dice
-	var texto: Array = paginas(str(m.get("texto_inicio", ""))) if str(m.get("texto_inicio", "")) != "" else []
-	texto.append("Misión nueva: «%s». %s" % [m["titulo"], resumen(m)])
-	await P.decir(texto)
+	if str(m.get("texto_inicio", "")) != "":
+		await P.decir(paginas(str(m["texto_inicio"])))
+	if not (m["tipo"] == "hablar" and cumplida(m)):  # la que empieza y acaba en la misma charla no necesita ficha
+		await load("res://codigo/ficha_mision.gd").ver(P, load("res://codigo/diario.gd").de_mision(m), "MISIÓN NUEVA · " + ("RECADO" if bool(m.get("secundaria", false)) else "HISTORIA"))
 	if cumplida(m) and str(m.get("la_da", "")) == "":
 		await completar(P, m)
 
@@ -384,7 +389,6 @@ func encargos() -> Array:
 			r.append("%s (para %s)" % [str(m.get("objeto", "encargo")), _persona(m["persona"])])
 	return r
 
-## Páginas del diario de misiones del menú.
 ## Parte una lista larga de títulos en páginas que caben en la caja de texto (tres líneas en el móvil vertical).
 func _en_paginas(cabecera: String, titulos: Array, letras: int = 80) -> Array:
 	var trozos: Array = []
@@ -406,17 +410,19 @@ func _en_paginas(cabecera: String, titulos: Array, letras: int = 80) -> Array:
 func sin_ver() -> Array:
 	var vistas = Partida.datos.get("misiones_vistas", [])
 	var r: Array = []
-	for m in todas():
-		if estado(m["id"]) in ["activa", "vuelta"] and not (vistas is Array and vistas.has(str(m["id"]))):
-			r.append(str(m["id"]))
+	for id in load("res://codigo/diario.gd").en_marcha():  # también los recados de los mapas y los de naturalista
+		if not (vistas is Array and vistas.has(id)):
+			r.append(id)
 	return r
 
 func marcar_vistas() -> void:
 	if sin_ver().is_empty():
 		return
-	Partida.datos["misiones_vistas"] = Partida.datos["misiones"].keys()
+	Partida.datos["misiones_vistas"] = load("res://codigo/diario.gd").en_marcha()
 	Partida.guardar_solo()
 
+## El diario en texto seguido (para las pruebas y para quien quiera leerlo del tirón). Lo que se ve en el menú lo arma
+## codigo/diario.gd y lo pinta codigo/hoja_misiones.gd.
 func diario() -> Array:
 	var activas: Array = []
 	var hechas: Array = []

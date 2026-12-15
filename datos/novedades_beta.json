@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.7.1": [
+		{"que": "Misiones que se entienden", "donde": "Menú, Misiones. Mira Historia, Recados y Cumplidas.", "mirar": "Cada una dice qué hacer, dónde y cuántas llevas. ¿Hay alguna que siga sin entenderse?"},
+		{"que": "Los recados se apuntan solos", "donde": "Plasencia: habla con la quincallera.", "mirar": "Sale la ficha de misión nueva. Coge una cosa que brille: arriba te dice cuántas llevas."},
+		{"que": "Cerezas y picotas", "donde": "La cooperativa de Cabezuela del Valle.", "mirar": "Habla con el de la báscula. Es una guasa; dime si te ríes."}
+	],
 	"0.6.59": [
 		{"que": "Menú nuevo", "donde": "Toca Menú. En el ordenador, X o Esc.", "mirar": "¿Encuentras todo a la primera? Dime si algún texto se ve pequeño."},
 		{"que": "Ajustes con interruptores", "donde": "Menú, Ajustes.", "mirar": "Toca cada uno: verde es sí. Sal al título y vuelve a entrar: tienen que seguir como los dejaste."},

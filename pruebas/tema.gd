@@ -144,10 +144,10 @@ func _correr() -> void:
 	await cerrar_todo()
 
 	# Misiones
-	var diario: Array = Misiones.diario()
-	P.decir(diario, {}, {"hoja": P.hoja_misiones(diario)})  # como lo abre el menú
+	var hm: Control = load("res://codigo/hoja_misiones.gd").abrir(P)  # como lo abre el menú
 	await cuadros(4)
 	await foto("misiones")
+	hm.quitar()
 	await cerrar_todo()
 
 	# Cuenta: nombre y PIN

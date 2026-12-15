@@ -113,19 +113,19 @@ COSA 8,19
 tipo: recoger
 sprite: casillas/cesta
 objeto_mision: cesta
-texto: La primera cesta, llena de picotas. Sin rabo, como debe ser.
+texto: La primera cesta, llena de picotas. Sin rabo, como debe ser. Es para la báscula de la cooperativa, en Cabezuela.
 
 COSA 35,13
 tipo: recoger
 sprite: casillas/cesta
 objeto_mision: cesta
-texto: La segunda cesta, llena de picotas. Sin rabo, como debe ser.
+texto: La segunda cesta, llena de picotas. Pesa lo suyo. A la báscula de la cooperativa, en Cabezuela.
 
 COSA 11,7
 tipo: recoger
 sprite: casillas/cesta
 objeto_mision: cesta
-texto: La tercera cesta, llena de picotas. Sin rabo, como debe ser.
+texto: La tercera cesta, llena de picotas. Para la báscula de la cooperativa, en Cabezuela.
 
 // plantas: picotas a la vista y castañas escondidas en el castañar (hoy caldo/ungüento)
 COSA 14,18

@@ -1,0 +1,24 @@
+{
+	"_leeme": "Recados de los mapas que no tienen ficha en MISIONES/ (gente con «tipo: prueba» y «pide: clase xN»): cómo salen en Menú > Misiones > Recados (codigo/diario.gd). «que»: qué hay que hacer; «listo»: cuando ya se lleva todo; «para»: qué se abre, si abre algo. «cosas»: cómo se llama cada cosa que se recoge (lo dice el aviso de arriba y la cuenta). Textos de la máquina, castúo ligero; Javier puede cambiarlos.",
+	"recados": {
+		"guarda_adarve": {"titulo": "El reto del adarve", "que": "Toca las 3 torres de este lienzo de la muralla, en la Alcazaba, y vuelve con el guarda.", "listo": "Ya has tocado las 3 torres: díselo al guarda de la Alcazaba."},
+		"cooperativa": {"titulo": "Las cestas de picotas", "que": "Coge las 3 cestas de picotas de los bancales del Valle del Jerte y llévalas a la báscula de la cooperativa, en Cabezuela.", "listo": "Llévale las 3 cestas al de la cooperativa, en la báscula de Cabezuela."},
+		"vecina_soportales": {"titulo": "La colada por los aires", "que": "Busca por la plaza de Garrovillas las 3 cestas de ropa que se llevó el aire y dáselas a la vecina de los soportales.", "listo": "Llévale las 3 cestas a la vecina de los soportales, en la plaza de Garrovillas."},
+		"tia_remedios": {"titulo": "Los panales de la tía Remedios", "que": "Encuentra 4 panales en las colmenas de corcho del cerezal y llévaselos a la tía Remedios.", "listo": "Llévale los 4 panales a la tía Remedios, en el Laberinto de los cerezos.", "para": "Abre el paso al claro del Cerezo Abuelo"},
+		"quincallera": {"titulo": "Lo que se llevó la urraca", "que": "Busca por Plasencia las 3 cosas que brillan (un dedal, una llave y una chapa) y llévaselas a la quincallera.", "listo": "Llévale a la quincallera de Plasencia su dedal, su llave y su chapa."},
+		"relojero": {"titulo": "El reloj que no da las horas", "que": "Saca las 3 ramitas que atascan la maquinaria de la torre y dáselas al relojero.", "listo": "Dale las 3 ramitas al relojero, en la torre del reloj."},
+		"anselmo_via": {"titulo": "Ovejas entre los miliarios", "que": "Reúne las 3 ovejas que se le han desperdigado al tío Anselmo por la Vía de la Plata y vuelve con él.", "listo": "Llévale las 3 ovejas al tío Anselmo, en la Vía de la Plata.", "para": "Deja seguir camino al norte"},
+		"eusebio": {"titulo": "Canelo se ha escapado otra vez", "que": "Encuentra a Canelo, el perro rubio de Eusebio, en el monte de las jaras, y llévaselo a Villarreal de San Carlos.", "listo": "Lleva a Canelo con Eusebio, el cazador, a Villarreal de San Carlos."},
+		"agentes_lazos": {"titulo": "Los lazos del furtivo", "que": "Busca los 2 escondites de lazos en el monte de las jaras y llévaselos al agente, a Villarreal de San Carlos.", "listo": "Llévale los lazos al agente del parque, en Villarreal de San Carlos."}
+	},
+	"cosas": {
+		"anilla": "Anilla del buitre", "ave_espantaperros": "Ave apuntada", "avistamiento": "Nota del buitre", "balon_vivero": "Balón del Nuevo Vivero",
+		"banderin_tono": "Banderín de Toño", "brillo": "Cosa que brilla", "buho": "El búho de Aldonza", "cagada_paloma": "Mancha limpia", "camalote": "Mata de camalote",
+		"canelo": "Canelo", "cesta": "Cesta de picotas", "cesta_colada": "Cesta de la colada", "cochino": "Cochino de Fulgencio", "corcho_anselmo": "Corcho de pesca",
+		"cuadro_palacio": "Cuadro visto", "enjambre": "Enjambre", "galapago_varado": "Galápago varado", "gato_garbanzo": "Garbanzo, el gato", "guardia_piedra": "El guardia de piedra",
+		"hallazgo_alcazaba": "Hallazgo de la Alcazaba", "instrumento_murga": "Instrumento de la murga", "lazo": "Lazo de los furtivos", "lazo_tajo": "Lazos del furtivo",
+		"mata_poleo": "Mata de poleo", "nido_censo": "Nido apuntado", "oveja": "Oveja del tío Anselmo", "pana": "Pana de corcho", "panal": "Panal de miel",
+		"pavo_castelar": "Pavo real", "pieza_museo": "Pieza del museo", "pista": "Pista del lince", "placa_merida": "Placa apuntada", "ramita": "Ramita del nido",
+		"sello_puente": "Sello del puente", "torre_adarve": "Torre tocada"
+	}
+}

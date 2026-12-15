@@ -180,7 +180,7 @@
 			"sprite": "casillas/cesta",
 			"objeto_mision": "cesta",
 			"texto": [
-				"La primera cesta, llena de picotas. Sin rabo, como debe ser."
+				"La primera cesta, llena de picotas. Sin rabo, como debe ser. Es para la báscula de la cooperativa, en Cabezuela."
 			],
 			"bandera": "cogido_valle_jerte_8_19"
 		},
@@ -191,7 +191,7 @@
 			"sprite": "casillas/cesta",
 			"objeto_mision": "cesta",
 			"texto": [
-				"La segunda cesta, llena de picotas. Sin rabo, como debe ser."
+				"La segunda cesta, llena de picotas. Pesa lo suyo. A la báscula de la cooperativa, en Cabezuela."
 			],
 			"bandera": "cogido_valle_jerte_35_13"
 		},
@@ -202,7 +202,7 @@
 			"sprite": "casillas/cesta",
 			"objeto_mision": "cesta",
 			"texto": [
-				"La tercera cesta, llena de picotas. Sin rabo, como debe ser."
+				"La tercera cesta, llena de picotas. Para la báscula de la cooperativa, en Cabezuela."
 			],
 			"bandera": "cogido_valle_jerte_11_7"
 		},

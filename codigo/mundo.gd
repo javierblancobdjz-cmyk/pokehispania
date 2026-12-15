@@ -1,6 +1,7 @@
 extends Node2D
 ## El mapa por casillas: caminar, hablar, cambiar de zona y encuentros en la hierba alta.
 
+const Diario = preload("res://codigo/diario.gd")  ## las misiones, en claro: qué, dónde y cuántas llevas
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
@@ -1321,6 +1322,7 @@ func _guion_de_ruta(o: Dictionary) -> bool:
 			Partida.datos["banderas"]["cuenta_" + clase] = cuenta(clase) + 1
 			_buscar_acompanantes()
 			print("RECOGIDO ", clase, " ", cuenta(clase))
+			Diario.recogido(self, clase)  # arriba: «Cesta de picotas · 2 de 3 · Para el de la cooperativa…»
 			queue_redraw()
 			await P.decir(o.get("texto", ["Lo recoges."]))
 			for q in mapa.get("objetos", []):
@@ -1348,6 +1350,7 @@ func _guion_de_ruta(o: Dictionary) -> bool:
 				await P.decir(o.get("texto_despues", ["..."]))
 				return true
 			if not _cumple(o):
+				var nuevo: bool = _pide(o)[0] != "" and not Diario._con_ficha(str(o.get("id", ""))) and not Partida.bandera("recado_" + str(o.get("id", "")))
 				var falta: Array = (o.get("texto", []) as Array).duplicate()
 				var p := _pide(o)
 				if p[0] != "":
@@ -1355,6 +1358,11 @@ func _guion_de_ruta(o: Dictionary) -> bool:
 				if falta.is_empty():
 					falta.append("Todavía no.")
 				await P.decir(falta)
+				if nuevo:
+					# Un recado del mapa sin ficha de misión: se apunta en el diario al hablar con quien lo pide.
+					Partida.poner_bandera("recado_" + str(o["id"]))
+					await Diario.presentar_recado(P, str(o["id"]))
+					Partida.guardar_solo()
 				return true
 			Partida.poner_bandera(str(o.get("bandera", "")))
 			print("PRUEBA cumplida ", o.get("id", ""))

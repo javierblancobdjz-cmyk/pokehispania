@@ -13,6 +13,7 @@ const PantallaEquipo = preload("res://codigo/pantalla_equipo.gd")
 const PantallaCuaderno = preload("res://codigo/pantalla_cuaderno.gd")
 const EntradaTexto = preload("res://codigo/entrada_texto.gd")
 const Espera = preload("res://codigo/espera.gd")
+const HojaMisiones = preload("res://codigo/hoja_misiones.gd")
 const Menu = preload("res://codigo/menu.gd")  ## el menú de pausa: menú, ajustes y mi cuenta
 const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
@@ -449,8 +450,9 @@ func abrir_menu() -> void:
 			await menu_conexion()
 		elif que == "Misiones":
 			Misiones.marcar_vistas()
-			var diario: Array = Misiones.diario()
-			await decir(diario, {}, {"hoja": hoja_misiones(diario)})
+			var hm: Control = HojaMisiones.abrir(self)
+			await hm.cerrado
+			hm.quitar()
 		elif que == "Palabras de aquí":
 			await decir(Palabras.paginas())
 		elif que == "Mapa":
@@ -543,34 +545,6 @@ func hoja_mochila(paginas: int) -> Dictionary:
 	while de_pagina.size() < paginas:
 		de_pagina.append(-1)
 	return {"titulo": "Mochila", "dato": "%d perras" % Partida.cuantos("perras"), "filas": filas, "fila_de_pagina": de_pagina}
-
-## El diario de misiones como hoja (tema común): una fila por página, la que se lee marcada; las pestañas
-## (Historia, Secundarias, Cumplidas) solo dicen en qué parte del diario se está.
-func hoja_misiones(paginas: Array) -> Dictionary:
-	var filas: Array = []
-	var de_pagina: Array = []
-	var pest_de: Array = []
-	var marcha := 0
-	for p in paginas:
-		var t := str(p)
-		var f := {"titulo": t, "sub": ""}
-		var a := t.find("«")
-		var b := t.find("»")
-		if a >= 0 and b > a:
-			f = {"titulo": t.substr(a + 1, b - a - 1), "sub": t.substr(b + 1).trim_prefix(".").strip_edges(), "cnt": t.substr(0, a).get_slice("(", 1).get_slice(")", 0).replace(" de ", "/")}
-		elif t.find(": ") > 0 and t.find(": ") < 40 and not t.substr(0, t.find(": ")).contains(". "):
-			f = {"titulo": t.substr(0, t.find(": ")), "sub": t.substr(t.find(": ") + 2)}
-		elif t.find(". ") > 0:
-			f = {"titulo": t.substr(0, t.find(". ") + 1), "sub": t.substr(t.find(". ") + 2)}  # primera frase arriba
-		var secundaria := t.begins_with("Secundaria")
-		var cumplida := t.begins_with("Cumplidas") or t.begins_with("Secundarias cumplidas")
-		f["icono"] = [UI.OLIVA if cumplida else (UI.TEJA if secundaria else UI.PIZARRA), "escudo"]
-		if (t.begins_with("En marcha") or t.begins_with("Secundaria en marcha")):
-			marcha += 1
-		pest_de.append(2 if cumplida else (1 if secundaria else 0))
-		de_pagina.append(filas.size())
-		filas.append(f)
-	return {"titulo": "Misiones", "dato": "%d en marcha" % marcha, "filas": filas, "fila_de_pagina": de_pagina, "pestanas": ["Historia", "Secundarias", "Cumplidas"], "pestana_de_pagina": pest_de}
 
 func ver_mochila() -> void:
 	var lineas: Array = ["Mochila: %d perras. %d redes de esparto, %d redes finas, %d ungüentos y %d caldos de la abuela." % [Partida.cuantos("perras"), Partida.cuantos("red"), Partida.cuantos("red_fina"), Partida.cuantos("unguento"), Partida.cuantos("caldo")]]

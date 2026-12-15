@@ -41,6 +41,7 @@ var pagina := "menu"         ## "menu", "ajustes" o "cuenta"
 var info := {}               ## lo que se enseña: ver datos_de() en principal.gd
 var paginas: Array = []      ## como los diálogos (aquí no hay textos que pasar)
 var extra := {}
+var cancelable := true       ## como los diálogos: siempre se puede cerrar
 var con_teclas := false
 var foco := ""               ## lo marcado con las flechas, por su clave
 var S := 1.0

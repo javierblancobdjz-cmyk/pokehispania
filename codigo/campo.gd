@@ -160,6 +160,7 @@ static func al_hablar(M, o: Dictionary) -> bool:
 			await P.decir(str(m["texto_inicio"]))
 			Partida.poner_bandera(_f(id, "dada"))
 			print("CAMPO empieza ", id)
+			await load("res://codigo/ficha_mision.gd").ver(P, load("res://codigo/diario.gd").de_campo(m), "MISIÓN NUEVA · RECADO")
 			Partida.guardar_solo()
 			if tipo != "emparejar":
 				return true
