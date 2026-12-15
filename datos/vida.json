@@ -13,5 +13,19 @@
 	"pasea_min": 3,
 	"pasea_max": 7,
 	"pasea_animal": 2,
-	"pasea_persona": 1
+	"pasea_persona": 1,
+	"_leeme_a_la_vista": "Fase 3. a_la_vista: mapas donde, al entrar, salen de min a max alimañas salvajes a la vista, de las que ya salen en la hierba de ese mapa (encuentros.json). persigue: especies que van a por el jugador; las demás huyen. ve_a: a cuántas casillas te ve la que persigue; deja_a y persigue_s: cuándo se cansa; huye_a: a cuántas casillas echa a correr la que huye; ronda: cuánto se aleja de donde salió cuando deambula; sale_lejos: a cuántas casillas del jugador, como poco, salen; paso_persigue y paso_huye: segundos por casilla (el jugador anda a 0,25 y trota a 0,14).",
+	"a_la_vista": {
+		"sierra_san_pedro": {"min": 1, "max": 3},
+		"dehesa_norte": {"min": 1, "max": 3}
+	},
+	"persigue": ["hozon", "rabonegro", "granduque"],
+	"ve_a": 4,
+	"deja_a": 7,
+	"persigue_s": 10,
+	"huye_a": 3,
+	"ronda": 3,
+	"sale_lejos": 6,
+	"paso_persigue": 0.28,
+	"paso_huye": 0.3
 }

@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.21": [
+		{"que": "Alimañas a la vista", "donde": "Sierra de San Pedro y Dehesa del norte. Te llevo a la entrada de la sierra: anda y búscalas.", "mirar": "Al entrar salen de una a tres, de las de esa hierba, y deambulan. Enciende «Alimañas salvajes».", "mapa": "sierra_san_pedro 4,27"},
+		{"que": "Unas huyen y otras persiguen", "donde": "Sierra de San Pedro, en los claros. Te llevo junto a la charca.", "mirar": "Conejo y ciervo huyen (písalos y hay combate); jabalí y meloncillo sueltan «!» y van a por ti.", "mapa": "sierra_san_pedro 18,11"}
+	],
 	"0.6.20": [
 		{"que": "Paseos cortos", "donde": "Badajoz, Plaza de los Vecinos. Te llevo al centro: quédate quieto medio minuto y mira.", "mirar": "La gente da un paso cada 3 a 7 segundos sin alejarse de su sitio; los perros, hasta dos casillas.", "mapa": "badajoz 30,75"},
 		{"que": "Nadie te corta el paso", "donde": "Badajoz, plaza junto a las casas de los vecinos. Te llevo delante de una puerta.", "mirar": "No pisan puertas, salidas ni pasos estrechos y se paran si te pones al lado. ¿Estorba alguno?", "mapa": "badajoz 50,73"}

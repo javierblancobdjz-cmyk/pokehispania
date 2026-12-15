@@ -440,7 +440,7 @@ func _al_llegar() -> void:
 		return
 	if await _pisar_escondido() or await _vigilancia() or await _seguir_rastro():
 		return
-	if await HierbaViva.al_pisar(self) or await Revanchas.al_pisar(self): return  # mata que se mueve; vencido que pide la revancha
+	if await HierbaViva.al_pisar(self) or await Vida.al_pisar(self) or await Revanchas.al_pisar(self): return  # mata que se mueve; alimaña a la vista; vencido que pide la revancha
 	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
 			sin_encuentros -= 1
@@ -1989,6 +1989,7 @@ func _draw() -> void:
 			draw_rect(Rect2(c + Vector2(-T * 0.04, T * 0.06), Vector2(T * 0.08, T * 0.07)), UI.TINTA)
 	# Las ovejas recogidas van detrás del jugador, por donde ha pasado.
 	_pintar_seguidores(cam)
+	Vida.pintar_sueltas(self, cam)  # mundo vivo: alimañas salvajes a la vista
 	# Árboles y jugador, de arriba abajo: lo de más abajo tapa a lo de más arriba.
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))
@@ -2048,6 +2049,7 @@ func _draw() -> void:
 		draw_rect(Rect2(ca - Vector2(T * 0.18, T * 0.28), Vector2(T * 0.36, T * 0.56)), UI.PAPEL)
 		draw_rect(Rect2(ca + Vector2(-T * 0.05, -T * 0.21), Vector2(T * 0.1, T * 0.26)), UI.ROJO)
 		draw_rect(Rect2(ca + Vector2(-T * 0.05, T * 0.11), Vector2(T * 0.1, T * 0.1)), UI.ROJO)
+	Vida.pintar_avisos(self, cam)  # mundo vivo: el «!» de la alimaña que te acaba de ver
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
