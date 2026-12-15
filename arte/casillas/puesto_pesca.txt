@@ -1,0 +1,17 @@
+// Puesto de pesca del mercadillo de la Plaza Alta: toldo azul y pescado en hielo (arte propio, 15-12).
+................
+.kkkkkkkkkkkkkk.
+kCwCwCwCwCwCwCwk
+kCwCwCwCwCwCwCwk
+kwCwCwCwCwCwCwCk
+.kkkkkkkkkkkkkk.
+.kB..........Bk.
+.kB..cc..cc..Bk.
+.kBmccCmmccCmBk.
+.kbbbbbbbbbbbbk.
+.kTTTTTTTTTTTTk.
+.kTqTqTqTqTqTTk.
+.kkkkkkkkkkkkkk.
+.kB..........Bk.
+.kB..........Bk.
+.kk..........kk.

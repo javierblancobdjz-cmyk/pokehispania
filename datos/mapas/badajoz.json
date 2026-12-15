@@ -4839,6 +4839,64 @@
 			"texto": [
 				"El que iba para Portugal. Mira hacia el río de vez en cuando."
 			]
+		},
+		{
+			"x": 22,
+			"y": 34,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "mercadillo_hierbera",
+			"nombre": "la hierbera",
+			"guion": "tienda",
+			"puesto": "mercadillo_plantas"
+		},
+		{
+			"x": 23,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/puesto_plantas",
+			"texto": [
+				"Un puesto de plantas: macetas de romero, manojos de tomillo y tarros de ungüento."
+			]
+		},
+		{
+			"x": 29,
+			"y": 34,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "mercadillo_cacharrera",
+			"nombre": "la cacharrera",
+			"guion": "tienda",
+			"puesto": "mercadillo_cacharros"
+		},
+		{
+			"x": 30,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/puesto_cacharros",
+			"texto": [
+				"Un puesto de cacharros: redes de esparto colgadas, rollos de cuerda y pucheros de barro."
+			]
+		},
+		{
+			"x": 34,
+			"y": 34,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "mercadillo_pescador",
+			"nombre": "el pescador",
+			"guion": "tienda",
+			"puesto": "mercadillo_pesca"
+		},
+		{
+			"x": 35,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/puesto_pesca",
+			"adorno": "si",
+			"texto": [
+				"Un puesto de pesca: redes finas, corchos y, sobre hielo, lo que ha dado el río esta mañana."
+			]
 		}
 	],
 	"mirar": [

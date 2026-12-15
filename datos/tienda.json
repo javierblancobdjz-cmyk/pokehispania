@@ -122,5 +122,39 @@
 		"otra": "Camarera: Otro caldo.",
 		"sin_dinero": "Camarera: Con eso no te llega. Las vistas sí son gratis.",
 		"salir": "Camarera: Hasta otra. Mira la Alcazaba antes de irte."
+	},
+	"surtido_mercadillo_plantas": [
+		"unguento",
+		"caldo"
+	],
+	"textos_mercadillo_plantas": {
+		"entrar": "Hierbera: Romero, árnica y tomillo, cogidos esta semana. De ahí sale el ungüento; el caldo es cosa de mi madre.",
+		"compra": "Hierbera: Ahí lo llevas. Se da desde la Mochila.",
+		"otra": "Hierbera: Otro.",
+		"sin_dinero": "Hierbera: No te llega, criatura. Oler sí puedes, que es gratis.",
+		"salir": "Hierbera: Con Dios. Los martes estoy aquí; los demás días, también."
+	},
+	"surtido_mercadillo_cacharros": [
+		"red",
+		"cuerda_huida"
+	],
+	"textos_mercadillo_cacharros": {
+		"entrar": "Cacharrera: Redes de esparto y cuerda de la buena. En esta plaza se ha vendido de todo; yo vendo lo que ata.",
+		"sin_bandera": "Cacharrera: ¿Redes sin cuaderno? No, chacho. Primero que te lo dé la doctora.",
+		"compra": "Cacharrera: Ahí va. Y no la dejes al sol, que se reseca.",
+		"otra": "Cacharrera: Otra.",
+		"sin_dinero": "Cacharrera: Con eso no te llega. Aquí ya no se fía desde los romanos.",
+		"salir": "Cacharrera: Hasta luego. Si se te rompe, no me la traigas."
+	},
+	"surtido_mercadillo_pesca": [
+		"red_fina"
+	],
+	"textos_mercadillo_pesca": {
+		"entrar": "Pescador: Aparejos de río. Hoy me queda red fina, de malla prieta. Los anzuelos se los han llevado todos.",
+		"sin_bandera": "Pescador: Sin cuaderno no te vendo red. Lo que se coge, se apunta.",
+		"compra": "Pescador: Malla prieta. En el Guadiana, donde hay carrizo, hay pez. Echa la caña ahí.",
+		"otra": "Pescador: Otra.",
+		"sin_dinero": "Pescador: No te llega. Vuelve cuando piquen.",
+		"salir": "Pescador: Suerte en el río. Y devuelve los chicos al agua."
 	}
 }

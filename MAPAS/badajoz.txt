@@ -2613,6 +2613,50 @@ sprite: personas/pavo_real
 si_bandera: pavos_castelar
 texto: El que iba para Portugal. Mira hacia el río de vez en cuando.
 
+// Mercadillo de la Plaza Alta (Badajoz grande, 15-12): tres puestos bajo los soportales, cada uno con su tendero al lado.
+// Es una tienda más, inventada para el juego: plantas (ungüento y caldo), cacharros (red de esparto y cuerda de huida) y
+// pesca (red fina; en el juego no hay otros aparejos: la caña la da la doctora). Textos MÍOS, provisionales. El puesto de
+// pesca es «adorno»: delante tiene una mesa de terraza y no se llega a mirarlo; a su tendero sí.
+COSA 22,34
+tipo: npc
+sprite: personas/pastora
+id: mercadillo_hierbera
+nombre: la hierbera
+guion: tienda
+puesto: mercadillo_plantas
+
+COSA 23,34
+tipo: cosa
+sprite: casillas/puesto_plantas
+texto: Un puesto de plantas: macetas de romero, manojos de tomillo y tarros de ungüento.
+
+COSA 29,34
+tipo: npc
+sprite: personas/posadera
+id: mercadillo_cacharrera
+nombre: la cacharrera
+guion: tienda
+puesto: mercadillo_cacharros
+
+COSA 30,34
+tipo: cosa
+sprite: casillas/puesto_cacharros
+texto: Un puesto de cacharros: redes de esparto colgadas, rollos de cuerda y pucheros de barro.
+
+COSA 34,34
+tipo: npc
+sprite: personas/pescador
+id: mercadillo_pescador
+nombre: el pescador
+guion: tienda
+puesto: mercadillo_pesca
+
+COSA 35,34
+tipo: cosa
+sprite: casillas/puesto_pesca
+adorno: si
+texto: Un puesto de pesca: redes finas, corchos y, sobre hielo, lo que ha dado el río esta mañana.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.

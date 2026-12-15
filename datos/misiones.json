@@ -2089,6 +2089,24 @@
 			"x": 61,
 			"y": 44
 		},
+		"mercadillo_hierbera": {
+			"nombre": "la hierbera",
+			"mapa": "badajoz",
+			"x": 22,
+			"y": 34
+		},
+		"mercadillo_cacharrera": {
+			"nombre": "la cacharrera",
+			"mapa": "badajoz",
+			"x": 29,
+			"y": 34
+		},
+		"mercadillo_pescador": {
+			"nombre": "el pescador",
+			"mapa": "badajoz",
+			"x": 34,
+			"y": 34
+		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
 			"mapa": "bar_ribera",

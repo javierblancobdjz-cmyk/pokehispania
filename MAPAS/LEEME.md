@@ -361,4 +361,5 @@ Al pisar una salida que lleva de la calle a un mapa `interior: si`, o al revés,
 - **El guarda del adarve** reta sin combate: es una `prueba` que pide `torre_adarve x3` (las tres torres del lienzo este). En la ciudad no pelea nadie.
 - **Jardines:** hierba `y` con la zona `alcazaba_jardines` (gazapín, pinchurro y crotora, niveles 3 a 5).
 - **Textos:** los de monumentos son los aprobados por Javier el 14-12; los del campanero, el guarda, la conserje, las torres y los catalejos son provisionales.
-- **Sin hacer de Badajoz grande:** mercadillo de la Plaza Alta, paseo de murallas, teatro López de Ayala por dentro, y el partido de los domingos (pide tres combates en la grada: choca con «en ciudades y casas no se pelea»).
+- **Mercadillo de la Plaza Alta (15-12):** tres puestos en `badajoz` (fila 34) con dibujo propio (`casillas/puesto_plantas`, `puesto_cacharros`, `puesto_pesca`) y tendero con `guion: tienda`; surtidos `mercadillo_*` en `datos/tienda.json`. No hay aparejos de pesca en el juego: el de pesca vende la red fina.
+- **Sin hacer de Badajoz grande:** paseo de murallas, teatro López de Ayala por dentro, y el partido de los domingos (pide tres combates en la grada: choca con «en ciudades y casas no se pelea»).
