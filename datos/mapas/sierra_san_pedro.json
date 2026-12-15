@@ -5,14 +5,15 @@
 	"region": "sierra_san_pedro",
 	"al_perder": "alburquerque 4,4 arriba",
 	"encuentros": {
-		"j": "sierra_san_pedro"
+		"j": "sierra_san_pedro",
+		"y": "claro_conejos"
 	},
 	"filas": [
 		"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y",
 		"YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y",
-		"YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y",
-		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY",
-		"YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY",
+		"YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y",
+		"YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY",
+		"YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY",
 		"YY......YYYYYY...YYYY....ZZ.ZZY.vvYY",
 		"YYYYY...YYYYYY...........jjjjj....vY",
 		"YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY",

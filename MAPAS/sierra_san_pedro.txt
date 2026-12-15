@@ -8,15 +8,17 @@ interior: no
 region: sierra_san_pedro
 al_perder: alburquerque 4,4 arriba
 hierba j: sierra_san_pedro
+// El claro de los conejos (15-12): la misma hierba de siempre, donde caza el Viejo del Risco (codigo/lince.gd).
+hierba y: claro_conejos
 
 MAPA
    0         1         2         3     
    012345678901234567890123456789012345
 00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y
 01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y
-02 YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y
-03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY
-04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
+02 YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y
+03 YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY
+04 YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY
 05 YY......YYYYYY...YYYY....ZZ.ZZY.vvYY
 06 YYYYY...YYYYYY...........jjjjj....vY
 07 YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY

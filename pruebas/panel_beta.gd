@@ -10,6 +10,7 @@ extends Node
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/panel_beta.gd --guardado=<copia de la partida de humo> --semilla=7
 ## Con ventana y --cap=<carpeta> [--pref=<prefijo>] deja capturas (móvil: --resolution 540x1170 y --tactil=1).
 
+const MenuPausa = preload("res://codigo/menu.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Creador = preload("res://codigo/creador.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
@@ -485,12 +486,12 @@ func pulsar(a: String) -> void:
 
 func en_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 func pasar_textos() -> void:
 	for i in 100:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or en_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or en_lista():
 			return
 		await pulsar("aceptar")
 
