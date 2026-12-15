@@ -3,7 +3,7 @@ extends Node
 ##  1) la partida de creador queda, UNA sola vez, con Lincandela + Zancanegra de nivel 40 (con Vuelo) y lo demás en el arca,
 ##     sin que la regla de «mejor < 25 → iniciales» vuelva a meter nada;
 ##  2) el ataque Vuelo y «Volar» fuera de combate (Menú > Equipo > la alimaña > Volar): lleva a un sitio ya visitado del mapa
-##     de la región, junto a su punto de curar o a su entrada; no desde una casa, una cueva, con ovejas detrás ni a mitad
+##     de la región, junto a su punto de curar o a su entrada; no desde una casa, una cueva ni a mitad
 ##     de un rastro; no a sitios sin visitar. Vale para cualquier partida con un ave que sepa Vuelo, no solo la de creador.
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/vuelo.gd --guardado=<copia de la partida que deja humo.gd> --semilla=7
 ## Con ventana y --cap=<carpeta> deja capturas (móvil: --resolution 540x1170 --tactil=1).
@@ -358,17 +358,53 @@ func _correr() -> void:
 	marca = vistos.size()
 	r = await volar("crotora", "vegas")
 	ok(r == "no_deja" and M.mapa_id == "cueva_san_pedro" and dicho("cueva no se ve el cielo", marca), "desde la cueva tampoco")
-	# Con ovejas detrás y a mitad del rastro del lince
+	# Con animales detrás (ya se puede) y a mitad del rastro del lince (no)
 	M.cargar_mapa("sierra_san_pedro", 14, 4, "abajo")
 	Partida.datos["banderas"]["ovejas_buscadas"] = true
 	Partida.datos["banderas"]["foto_lince"] = true
 	Partida.datos["banderas"]["cogido_sierra_san_pedro_14_3"] = true
-	ok(not M._seguidores().is_empty() and Vuelo.motivo_no(M).contains("ovejas"), "con una oveja siguiéndote no se vuela: «%s»" % Vuelo.motivo_no(M))
+	var B: Dictionary = Partida.datos["banderas"]
+	var cuenta_antes = B.get("cuenta_oveja")
+	B["cuenta_oveja"] = 1
+	ok(M._seguidores().size() == 1 and Vuelo.motivo_no(M) == "", "con una oveja siguiéndote ya se puede volar (D-POKEHISPANIA-VOLAR-CON-ANIMALES)")
 	marca = vistos.size()
 	r = await volar("crotora", "vegas")
-	ok(r == "no_deja" and M.mapa_id == "sierra_san_pedro" and dicho("Las ovejas no vuelan", marca), "(y por el menú tampoco)")
-	for b in ["ovejas_buscadas", "foto_lince", "cogido_sierra_san_pedro_14_3"]:
-		Partida.datos["banderas"].erase(b)
+	ok(r == "volado" and M.mapa_id == "vegas" and dicho("La oveja se vuelve al prao", marca), "vuela y al despegar lo dice: «La oveja se vuelve al prao.»")
+	ok(not Partida.bandera("cogido_sierra_san_pedro_14_3") and M.cuenta("oveja") == 0 and Partida.bandera("ovejas_buscadas"), "la oveja ya no cuenta como cogida y el recado sigue")
+	M.cargar_mapa("sierra_san_pedro", 14, 4, "abajo")
+	ok(M.objeto_en(14, 3) != null and M._seguidores().is_empty(), "y está otra vez donde se encontró")
+	for b in ["ovejas_buscadas", "foto_lince", "cogido_sierra_san_pedro_14_3", "cuenta_oveja"]:
+		B.erase(b)
+	if cuenta_antes != null:
+		B["cuenta_oveja"] = cuenta_antes
+	# El caso de Javier: en Badajoz, con dos pavos de Castelar y con Canelo
+	var guardadas := {}
+	for b in ["pavos_buscados", "pavos_castelar", "hecha_jardinero_castelar", "cuenta_pavo_castelar", "cogido_badajoz_26_34", "cogido_badajoz_37_47", "cogido_badajoz_14_24", "cogido_jaraltajo_centro_8_3", "cuenta_canelo", "hecha_eusebio"]:
+		guardadas[b] = B.get(b)
+		B.erase(b)
+	for b in ["pavos_buscados", "cogido_badajoz_26_34", "cogido_badajoz_37_47", "cogido_jaraltajo_centro_8_3"]:
+		B[b] = true
+	B["cuenta_pavo_castelar"] = 2
+	B["cuenta_canelo"] = 1
+	M.cargar_mapa("badajoz", 61, 45, "abajo")
+	ok(M._seguidores().size() == 3, "en Badajoz, con dos pavos y Canelo detrás")
+	marca = vistos.size()
+	r = await volar("crotora", "alburquerque")
+	ok(r == "volado" and M.mapa_id == "alburquerque" and dicho("Los pavos se vuelven a su sitio", marca) and not dicho("ovejas", marca) and not dicho("Canelo", marca), "se vuela; habla de los pavos y de nadie más")
+	ok(M.cuenta("pavo_castelar") == 0 and not Partida.bandera("cogido_badajoz_26_34") and not Partida.bandera("cogido_badajoz_37_47") and Partida.bandera("pavos_buscados"), "los pavos se descuentan y el recado sigue empezado")
+	var con: Array = M._seguidores()
+	var sitio: Vector2i = M._estela.back() if not M._estela.is_empty() else Vector2i(-9, -9)
+	ok(con.size() == 1 and str(con[0].get("objeto_mision", "")) == "canelo" and M.cuenta("canelo") == 1, "Canelo ha volado contigo y su misión sigue igual")
+	ok(absi(sitio.x - M.jx) + absi(sitio.y - M.jy) == 1 and M.transitable(sitio.x, sitio.y), "y aparece a tu lado nada más aterrizar")
+	await foto("13_canelo_al_aterrizar")
+	M.cargar_mapa("badajoz", 61, 45, "abajo")
+	ok(M.objeto_en(26, 34) != null and M.objeto_en(37, 47) != null and M.objeto_en(14, 24) != null and M._seguidores().size() == 1, "en Badajoz los tres pavos están otra vez en su sitio")
+	for b in guardadas:
+		if guardadas[b] == null:
+			B.erase(b)
+		else:
+			B[b] = guardadas[b]
+	M.cargar_mapa("sierra_san_pedro", 14, 4, "abajo")
 	M._rastro_k = 2
 	ok(Vuelo.motivo_no(M).contains("rastro"), "a mitad de un rastro de huellas tampoco: «%s»" % Vuelo.motivo_no(M))
 	M._rastro_k = -1

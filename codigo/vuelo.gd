@@ -8,7 +8,10 @@ extends RefCounted
 ## en diagonal con la sombra alejándose por el suelo; un cielo con nubes que cruzan; y al llegar bajan desde arriba, la
 ## sombra crece, aterrizan con polvillo, el ave se va y el jugador queda mirando abajo. Unos 2,6 segundos en total.
 ## Dibujos del aleteo: arte/vuelo/<ave>_1.txt a _3.txt (herramientas/dibujos_vuelo.py).
-## No se vuela desde dentro de una casa ni desde una cueva, ni con ovejas detrás, ni a mitad de un rastro.
+## No se vuela desde dentro de una casa ni desde una cueva, ni a mitad de un rastro.
+## Llevar animales detrás no impide volar (D-POKEHISPANIA-VOLAR-CON-ANIMALES, 15-12): los que se entregan en su mismo
+## mapa (ovejas, pavos, cochinos) se vuelven solos a donde se encontraron; los que van de mapa en mapa («sigue_hasta»:
+## Canelo, Garbanzo) vuelan contigo y aparecen detrás al aterrizar.
 ## Es mecánica normal para cualquier partida: no depende del perfil de creador.
 
 const ATAQUE := "vuelo"
@@ -25,13 +28,56 @@ static func motivo_no(M) -> String:
 		return "Aquí dentro de la cueva no se ve el cielo. Sal fuera para volar."
 	if bool(M.mapa.get("interior", false)):
 		return "Bajo techo no se puede volar. Sal a la calle."
-	if not M._seguidores().is_empty():
-		return "Las ovejas no vuelan. Llévalas antes a su corral."
 	if M._rastro_k >= 0:
 		return "Vas siguiendo un rastro: si te vas ahora, lo pierdes."
 	if M._fundido > 0.0:
 		return "Ahora no."
 	return ""
+
+## Lo que se dice al despegar cuando se vuelven a su sitio: clase (objeto_mision) -> [si es uno, si son varios].
+const SE_VUELVEN := {
+	"oveja": ["La oveja se vuelve al prao. Ya irás a por ella.", "Las ovejas se vuelven al prao. Ya irás a por ellas."],
+	"pavo_castelar": ["El pavo se vuelve a su sitio. Ya irás a por él.", "Los pavos se vuelven a su sitio. Ya irás a por ellos."],
+	"cochino": ["El cochino se vuelve a las bellotas. Ya irás a por él.", "Los cochinos se vuelven a las bellotas. Ya irás a por ellos."],
+}
+const SE_VUELVEN_OTROS := ["El animal que llevabas se vuelve a su sitio.", "Los animales que llevabas se vuelven a su sitio."]
+
+## Los que te siguen y se entregan en su mismo mapa vuelven a donde se encontraron: se quita su bandera «cogido_» y se
+## descuentan de la cuenta de la misión. Lo ya entregado no sigue al jugador, así que no se toca. Devuelve las líneas.
+static func soltar_los_de_aqui(M) -> Array:
+	var cuantos := {}
+	for o in M._seguidores():
+		if str(o.get("sigue_hasta", "")) != "":
+			continue
+		var clase := str(o.get("objeto_mision", ""))
+		Partida.datos["banderas"].erase(str(o.get("bandera", "")))
+		Partida.datos["banderas"]["cuenta_" + clase] = maxi(0, M.cuenta(clase) - 1)
+		cuantos[clase] = int(cuantos.get(clase, 0)) + 1
+	var lineas: Array = []
+	for clase in cuantos:
+		lineas.append(SE_VUELVEN.get(clase, SE_VUELVEN_OTROS)[0 if cuantos[clase] == 1 else 1])
+		print("VUELO se vuelven ", clase, " ", cuantos[clase])
+	return lineas
+
+## Al aterrizar, los que viajan de mapa en mapa aparecen detrás: se les pone la estela en casillas libres de al lado.
+static func _colocar_acompanantes(M) -> void:
+	var faltan: int = M._seguidores().size()
+	M._estela.clear()
+	var c := Vector2i(M.jx, M.jy)
+	var usadas := {c: true}
+	while faltan > 0:
+		var sitio = null
+		for d in [Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1)]:
+			var q: Vector2i = c + d
+			if not usadas.has(q) and M.transitable(q.x, q.y) and M.objeto_en(q.x, q.y) == null and not M._en_salida.has(q):
+				sitio = q
+				break
+		if sitio == null:
+			return  # sin hueco: aparecen al dar los primeros pasos
+		M._estela.push_front(sitio)
+		usadas[sitio] = true
+		c = sitio
+		faltan -= 1
 
 ## La casilla en la que se aterriza en un sitio: junto a su punto de curar o, si no tiene, su entrada.
 ## Devuelve [mapa, x, y, dir].
@@ -84,6 +130,10 @@ static func volar(P, ind: Dictionary) -> bool:
 	var antes: bool = M.bloqueado
 	M.bloqueado = true
 	print("VUELO ", Alimana.nombre(ind), " -> ", destino, " ", a)
+	var adios := soltar_los_de_aqui(M)
+	if not adios.is_empty():
+		M.queue_redraw()
+		await P.decir(adios)
 	fases.clear()
 	var px: float = M.T / 16.0
 	var asiento := Vector2(ASIENTO) * px          # dónde va sentado el jugador, dentro del dibujo del ave
@@ -103,6 +153,7 @@ static func volar(P, ind: Dictionary) -> bool:
 		v["sombra_k"] = 0.4 + 0.6 * t)
 	v["jinete"] = true
 	v["sin_jugador"] = true
+	M._estela.clear()  # quien venga detrás se sube también
 	await _animar(P, M, 0.2, func(t: float):
 		v["pos"] = junto + Vector2(0, -sin(t * PI) * 3.0 * px))
 	await _animar(P, M, 0.5, func(t: float):
@@ -142,6 +193,7 @@ static func volar(P, ind: Dictionary) -> bool:
 		v["cielo"] = clampf(1.0 - t / 0.3, 0.0, 1.0))
 	v["jinete"] = false
 	v["sin_jugador"] = false
+	_colocar_acompanantes(M)
 	v["cielo"] = 0.0
 	M.dir = "abajo"
 	M._anotar()

@@ -1,5 +1,8 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.55": [
+		{"que": "Volar con animales detrás", "donde": "Ya se puede. Ovejas, pavos y cochinos se vuelven solos a su sitio y el recado sigue.", "mirar": "Canelo y Garbanzo vuelan contigo y aparecen a tu lado al aterrizar.", "mapa": "badajoz 61,45"}
+	],
 	"0.6.54": [
 		{"que": "El grabado del museo", "donde": "Museo de la Alcazaba, pared del fondo. Se lee con el 75 % de la guía estudiada.", "mirar": "Hablan la guía y la Dra. Blanco y se abre «Los cuatro guardianes» (sale en Menú → Misiones).", "mapa": "museo 4,1"},
 		{"que": "Umbraal y la Reina", "donde": "Mirador del Salto del Gitano (reputación 55) y alcornoque de la Dehesa del norte (60). De 6 a 9.", "mirar": "La red no sirve y a los seis turnos se van. A la Reina no se llega corriendo.", "mapa": "dehesa_norte 18,18"},
