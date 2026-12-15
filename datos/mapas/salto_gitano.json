@@ -432,7 +432,7 @@
 			"x": 7,
 			"y": 23,
 			"tipo": "objeto",
-			"objeto": "caldo",
+			"objeto": "madrono",
 			"oculto": "si",
 			"bandera": "cogido_salto_gitano_7_23"
 		},
@@ -440,7 +440,7 @@
 			"x": 24,
 			"y": 26,
 			"tipo": "objeto",
-			"objeto": "unguento",
+			"objeto": "cantueso",
 			"oculto": "si",
 			"bandera": "cogido_salto_gitano_24_26"
 		},
@@ -467,6 +467,7 @@
 			"mote": "Cuernos",
 			"equipo": "perdigon:13:Pinta | gazapin:13:Rabito",
 			"perras": 100,
+			"premio": "red_fina:1",
 			"texto": [
 				"Eusebio: Por lo de Canelo te debo una. En el pueblo no se pelea, pero aquí sí: ¿una pelea amistosa?"
 			],

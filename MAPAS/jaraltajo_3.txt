@@ -56,5 +56,5 @@ palabra_si: vencido_carbonero
 
 COSA 9,7
 tipo: objeto
-objeto: unguento
+objeto: cantueso
 oculto: si

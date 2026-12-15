@@ -1,5 +1,5 @@
 {
-	"_leeme": "Objetos especiales: no se gastan. clase calzado = se llevan puestos o quitados (velocidad multiplica el paso). clase especial = se pueden poner en el atajo rápido; uso dice qué hacen (pescar, otear). Propuesta de la máquina: Javier no la ha confirmado. icono: dibujo de arte/ que sale en el botón. clase montura = la bici: se monta y se baja con el botón del calzado (codigo/mundo.gd, alternar_calzado). clase recuerdo = no se usa ni se reparte al empezar: solo se gana (recuerdo: id en un combate del mapa) y sale en la Mochila.",
+	"_leeme": "Objetos especiales: no se gastan. clase calzado = se llevan puestos o quitados (velocidad multiplica el paso). clase planta = plantas de la región (codigo/plantas.gd): se gastan; se dan de comer desde la Mochila (cura = parte de la vida que devuelven) o las lleva una alimaña y se las come sola en el combate (cuando: vida_baja = por debajo de un tercio, golpeada, bajada, aturdida; achispa = probabilidad de quedar aturdida). clase especial = se pueden poner en el atajo rápido; uso dice qué hacen (pescar, otear). Propuesta de la máquina: Javier no la ha confirmado. icono: dibujo de arte/ que sale en el botón. clase montura = la bici: se monta y se baja con el botón del calzado (codigo/mundo.gd, alternar_calzado). clase recuerdo = no se usa ni se reparte al empezar: solo se gana (recuerdo: id en un combate del mapa) y sale en la Mochila.",
 	"zapatillas": {
 		"nombre": "Zapatillas",
 		"clase": "calzado",
@@ -32,6 +32,13 @@
 		"clase": "recuerdo",
 		"descripcion": "Una pluma parda con rayas negras, suave como la flor del cerezo. La soltó la Vieja del Cerezo, el búho real que vive en el hueco del Cerezo Abuelo."
 	},
+	"tomillo": {"nombre": "Tomillo", "clase": "planta", "descripcion": "Mata aromática de monte seco. Comida, devuelve un cuarto de la vida.", "cura": 0.25, "cuando": "vida_baja"},
+	"romero": {"nombre": "Romero", "clase": "planta", "descripcion": "Florece casi todo el año y las abejas lo adoran. Si la alimaña lo lleva, al recibir un golpe se lo come y le sube la defensa.", "cuando": "golpeada", "efecto": "sube_defensa"},
+	"poleo": {"nombre": "Poleo", "clase": "planta", "descripcion": "Crece donde la tierra se encharca en invierno. Si la alimaña lo lleva, se lo come cuando le bajan el ataque, la defensa o la puntería, y se le pasa.", "cuando": "bajada", "efecto": "quita_bajadas"},
+	"cantueso": {"nombre": "Cantueso", "clase": "planta", "descripcion": "El de los penachos morados en la punta. Si la alimaña lo lleva, se lo come al quedar aturdida y se despeja.", "cuando": "aturdida", "efecto": "despeja"},
+	"bellota": {"nombre": "Bellota", "clase": "planta", "descripcion": "El fruto de la encina; de ella vive la montanera. Comida, devuelve media vida.", "cura": 0.5, "cuando": "vida_baja"},
+	"madrono": {"nombre": "Madroño", "clase": "planta", "descripcion": "Si el fruto está muy maduro, fermenta en la mata. Comido, devuelve casi toda la vida, pero a veces deja achispada un turno.", "cura": 0.8, "cuando": "vida_baja", "achispa": 0.3},
+	"miel": {"nombre": "Miel de la Maruja", "clase": "planta", "descripcion": "De las colmenas de corcho de la Maruja. Comida, devuelve toda la vida.", "cura": 1.0, "cuando": "vida_baja"},
 	"perrunilla": {"nombre": "Lata de perrunillas", "clase": "recuerdo", "descripcion": "Las hace la mujer del tío Lucio y son para su hermana Herminia, la guía de Monfragüe. Salieron doce: quedan {n}."},
 	"bici": {"nombre": "Bici", "clase": "montura", "icono": "iconos/bici", "descripcion": "Para ir rápido por caminos y hierba corta. En la hierba alta, las cuevas y dentro de las casas no rueda."}
 }

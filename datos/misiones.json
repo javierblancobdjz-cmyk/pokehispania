@@ -788,8 +788,8 @@
 					"cuantos": 80
 				},
 				{
-					"objeto": "unguento",
-					"cuantos": 2
+					"objeto": "bellota",
+					"cuantos": 3
 				}
 			],
 			"bandera": "montanera",
@@ -812,6 +812,10 @@
 				{
 					"objeto": "perras",
 					"cuantos": 110
+				},
+				{
+					"objeto": "poleo",
+					"cuantos": 2
 				}
 			],
 			"bandera": "vencido_pescador_alconetar",
@@ -864,11 +868,11 @@
 			"tramos": [
 				{
 					"desde": 12,
-					"texto": "Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.",
+					"texto": "Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas. Toma, miel de la Maruja, que es de fiar como tú.",
 					"premio": [
 						{
-							"objeto": "caldo",
-							"cuantos": 3
+							"objeto": "miel",
+							"cuantos": 1
 						}
 					]
 				},
@@ -935,6 +939,10 @@
 				{
 					"objeto": "perras",
 					"cuantos": 300
+				},
+				{
+					"objeto": "madrono",
+					"cuantos": 1
 				}
 			],
 			"bandera": "vencido_herminia_buitrera",

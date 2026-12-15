@@ -142,15 +142,15 @@ nombre: el niño de la plaza
 texto: Niño: Mi abuelo dice que los lagartos ocelados son como cocodrilos chiquininos. ¿Me enseñas uno?
 palabra: chiquinino
 
-// plantas escondidas (hoy ungüento/caldo; serán ROMERO y BELLOTA)
+// plantas escondidas: una BELLOTA y un ramo de ROMERO (codigo/plantas.gd)
 COSA 13,24
 tipo: objeto
-objeto: caldo
+objeto: bellota
 oculto: si
 
 COSA 31,7
 tipo: objeto
-objeto: unguento
+objeto: romero
 oculto: si
 
 // Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la vecina de los soportales ya no reta al verte: da un recado corto (tres cestas por la plaza) y paga lo que daba al ganarle.

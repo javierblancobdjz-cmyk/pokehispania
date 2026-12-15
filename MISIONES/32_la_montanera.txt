@@ -1,6 +1,6 @@
 # 32. Tipo PRUEBA «de frente»: Fulgencio, el porquero, tapa la cancela de Garrovillas hasta que le devuelves sus tres cochinos.
 # Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
-# Paga la misión (en el mapa la prueba ya no lleva premio ni texto_cumple). La bellota del premio llega con las plantas (pieza 7): hoy, ungüentos.
+# Paga la misión (en el mapa la prueba ya no lleva premio ni texto_cumple). Da tres bellotas (plantas, codigo/plantas.gd).
 # Dato: cuánta bellota come un cerdo en montanera varía según quién lo cuente (de 7 a 12 kilos al día; la cifra más prudente, 7-8, es de apuntes de la Politécnica de Madrid).
 
 id: la_montanera
@@ -17,5 +17,5 @@ resumen: Devuelve a Fulgencio, el porquero, sus tres cochinos, sueltos por la de
 texto_inicio: Fulgencio: ¡Mis cochinos! Se me han escapao por la dehesa. Hasta que no estén los tres, no abro la cancela.
 texto_fin: Fulgencio: ¡Ahí están! De otoño a invierno se ponen hasta arriba de bellota: a eso le decimos la montanera. | Fulgencio: Un cochino de montanera se come siete kilos de bellota al día, y hay quien dice que diez. Yo, con dos perrunillas, me apaño. | Fulgencio: Ha pasao un perro rubio corriendo hacia el puente.
 
-recompensa: perras:80 | unguento:2
+recompensa: perras:80 | bellota:3
 bandera: montanera

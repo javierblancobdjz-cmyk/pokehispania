@@ -445,6 +445,7 @@ def comprobar(carpeta):
     config = cargar_json('datos/config.json')
     inicial = str(config.get('mapa_inicial', 'casa'))
     se_dan = {'perras'} | {a['id'] for a in cargar_json('datos/tienda.json').get('articulos', [])}   # lo que puede haber en el suelo
+    se_dan |= {k for k, v in cargar_json('datos/objetos.json').items() if isinstance(v, dict) and v.get('clase') == 'planta'}   # y las plantas de la región
     mapas, errores, avisos = {}, [], []
     for ruta in sorted(glob.glob(os.path.join(carpeta, '*.txt'))):
         idm = os.path.basename(ruta)[:-4]

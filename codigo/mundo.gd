@@ -1032,6 +1032,11 @@ func _guion_combate(o: Dictionary) -> void:
 	if rec != "" and Datos.objetos.has(rec) and Partida.cuantos(rec) <= 0:
 		Partida.datos["objetos"][rec] = 1
 		texto.append("Te llevas un recuerdo: %s." % str(Datos.objetos[rec].get("nombre", rec)).to_lower())
+	# «premio: objeto:n» en un combate (15-12): además de las perras, quien pierde da un objeto, una sola vez.
+	var pr := str(o.get("premio", "")).split(":")
+	if pr.size() == 2 and pr[1].strip_edges().is_valid_int():
+		Partida.sumar(pr[0].strip_edges(), int(pr[1]))
+		texto.append("Recibes %s." % Misiones._texto_recompensa({"recompensa": [{"objeto": pr[0].strip_edges(), "cuantos": int(pr[1])}]}))
 	if o.has("texto_cierre"):
 		texto.append_array(o["texto_cierre"])
 	if not texto.is_empty():

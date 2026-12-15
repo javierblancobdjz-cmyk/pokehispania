@@ -146,15 +146,15 @@ palabra: chacho
 texto_gana: Pescador: Pues nada, hoy cenamos tortilla.
 texto_despues: Pescador: Los barbos suben el río a frezar. Los pantanos les cortan el camino.
 
-// plantas escondidas: hoy son ungüentos; cuando existan las plantas, TOMILLO (olivar) y POLEO (orilla)
+// plantas escondidas: TOMILLO (olivar) y POLEO (orilla) (codigo/plantas.gd)
 COSA 7,15
 tipo: objeto
-objeto: unguento
+objeto: tomillo
 oculto: si
 
 COSA 31,4
 tipo: objeto
-objeto: unguento
+objeto: poleo
 oculto: si
 
 COSA 10,20

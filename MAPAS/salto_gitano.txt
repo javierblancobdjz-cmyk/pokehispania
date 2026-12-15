@@ -286,15 +286,15 @@ texto: Fotógrafo: ¡Quieto, que se me va la luz!
 texto_gana: Fotógrafo: Yo sí hago las fotos de lejos, ¿eh? Con este objetivo se le ven las pestañas al buitre.
 texto_despues: Fotógrafo: Al amanecer, arriba del castillo, a veces se posa una imperial.
 
-// plantas escondidas (hoy ungüento/caldo; serán MADROÑO y CANTUESO)
+// plantas escondidas: un MADROÑO y un ramo de CANTUESO (codigo/plantas.gd)
 COSA 7,23
 tipo: objeto
-objeto: caldo
+objeto: madrono
 oculto: si
 
 COSA 24,26
 tipo: objeto
-objeto: unguento
+objeto: cantueso
 oculto: si
 
 COSA 30,15
@@ -315,6 +315,7 @@ nivel: 13
 mote: Cuernos
 equipo: perdigon:13:Pinta | gazapin:13:Rabito
 perras: 100
+premio: red_fina:1
 texto: Eusebio: Por lo de Canelo te debo una. En el pueblo no se pelea, pero aquí sí: ¿una pelea amistosa?
 texto_gana: Eusebio: Ya decía yo que tenías buena mano con los bichos.
 si_no_bandera: vencido_eusebio_reto

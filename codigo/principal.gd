@@ -494,7 +494,10 @@ func hoja_mochila(paginas: int) -> Dictionary:
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
 			de_pagina.append(filas.size())
-			filas.append({"titulo": str(Datos.objetos[id]["nombre"]), "sub": str(Datos.objetos[id].get("descripcion", "")), "icono": [UI.OLIVA, "estrella"]})
+			var fila := {"titulo": str(Datos.objetos[id]["nombre"]), "sub": str(Datos.objetos[id].get("descripcion", "")).replace("{n}", str(Partida.cuantos(id))), "icono": [UI.OLIVA, "estrella"]}
+			if str(Datos.objetos[id].get("clase", "")) == "planta":
+				fila["cnt"] = str(Partida.cuantos(id))
+			filas.append(fila)
 	for e in Misiones.encargos():
 		de_pagina.append(filas.size())
 		filas.append({"titulo": "Encargo", "sub": str(e), "icono": [UI.PIZARRA, "bolsa"]})
@@ -536,7 +539,8 @@ func ver_mochila() -> void:
 		lineas[0] = str(lineas[0]) + " Y %d de cuerda de huida." % Partida.cuantos("cuerda_huida")
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
-			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], str(Datos.objetos[id].get("descripcion", "")).replace("{n}", str(Partida.cuantos(id)))])  # «{n}»: cuántas quedan (la lata de perrunillas)
+			var cuantos_txt := (" (%d)" % Partida.cuantos(id)) if str(Datos.objetos[id].get("clase", "")) == "planta" else ""
+			lineas.append("%s%s. %s" % [Datos.objetos[id]["nombre"], cuantos_txt, str(Datos.objetos[id].get("descripcion", "")).replace("{n}", str(Partida.cuantos(id)))])  # «{n}»: cuántas quedan (la lata de perrunillas)
 	for e in Misiones.encargos():
 		lineas.append("Encargo: %s." % e)
 	await decir(lineas, {}, {"hoja": hoja_mochila(lineas.size())})
@@ -557,6 +561,7 @@ func ver_mochila() -> void:
 		Partida.sumar("caldo", -1)
 		caidas[k]["vida"] = max(1, int(Alimana.vida_max(caidas[k]) * float(Datos.articulo("caldo").get("revive", 0.5))))
 		await decir("%s se toma el caldo y se pone en pie." % Alimana.nombre(caidas[k]))
+	await load("res://codigo/plantas.gd").usar(self)  # plantas de la región: dárselas de comer o que las lleve una alimaña
 	await usar_cuerda()
 
 ## Cuerda de huida (se vende en La Alimaña Inglesa): desde la Mochila, en una cueva o en zona salvaje, saca a la

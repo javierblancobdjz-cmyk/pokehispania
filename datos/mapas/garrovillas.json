@@ -265,7 +265,7 @@
 			"x": 13,
 			"y": 24,
 			"tipo": "objeto",
-			"objeto": "caldo",
+			"objeto": "bellota",
 			"oculto": "si",
 			"bandera": "cogido_garrovillas_13_24"
 		},
@@ -273,7 +273,7 @@
 			"x": 31,
 			"y": 7,
 			"tipo": "objeto",
-			"objeto": "unguento",
+			"objeto": "romero",
 			"oculto": "si",
 			"bandera": "cogido_garrovillas_31_7"
 		},

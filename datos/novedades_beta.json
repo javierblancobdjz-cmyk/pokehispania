@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.37": [
+		{"que": "Plantas en la mochila", "donde": "Mochila, al pasar la lista: sale «Plantas de la mochila» si llevas alguna.", "mirar": "Eliges planta y luego «Dársela a comer ahora» o «Que la lleve una alimaña»."},
+		{"que": "La alimaña se come su planta sola", "donde": "En un combate, con una alimaña que lleve una bellota y baje de un tercio de vida.", "mirar": "Tras el golpe del rival dice que se la come y recupera vida. Ya no la lleva."},
+		{"que": "Siete plantas escondidas", "donde": "Riberos (tomillo, poleo), Garrovillas (bellota, romero), el jaral y el Salto del Gitano.", "mirar": "Donde antes salía un ungüento o un caldo escondido ahora sale una planta."},
+		{"que": "Premios en plantas", "donde": "Fulgencio (3 bellotas), el pescador (2 de poleo), Herminia (madroño; miel con 12 perrunillas).", "mirar": "Eusebio da además una red fina al perder su pelea amistosa. Los efectos son míos: revísalos."}
+	],
 	"0.6.36": [
 		{"que": "Gente que cambia alimañas", "donde": "Los Riberos (junto a la barca), Garrovillas (Lucía), Villarreal (Cesáreo) y la ermita.", "mirar": "Dicen qué tienen y qué quieren. Si llevas la que piden, preguntan si la cambias."},
 		{"que": "Lucía cambia a Don Pacho", "donde": "Garrovillas, casa de Lucía: llévale un Gazapín (en el equipo o en el arca).", "mirar": "Eliges cuál dar o «Ahora no». Llega un Galapozo con mote y el nivel del que diste."},

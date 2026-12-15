@@ -10,7 +10,7 @@ extends Node
 ## empieza al topárselo y se cumple sola al ganarle o al cumplir la prueba. Con «sola: si» también se cumple sola.
 ## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
 
-const NOMBRES := {"perrunilla": ["perrunilla", "perrunillas"], "red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "cuerda_huida": ["cuerda de huida", "cuerdas de huida"], "perras": ["perra", "perras"]}
+const NOMBRES := {"tomillo": ["ramo de tomillo", "ramos de tomillo"], "romero": ["ramo de romero", "ramos de romero"], "poleo": ["ramo de poleo", "ramos de poleo"], "cantueso": ["ramo de cantueso", "ramos de cantueso"], "bellota": ["bellota", "bellotas"], "madrono": ["madroño", "madroños"], "miel": ["tarro de miel de la Maruja", "tarros de miel de la Maruja"], "perrunilla": ["perrunilla", "perrunillas"], "red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "cuerda_huida": ["cuerda de huida", "cuerdas de huida"], "perras": ["perra", "perras"]}
 
 var _historia: Array = []
 var _historia_de: Array = []

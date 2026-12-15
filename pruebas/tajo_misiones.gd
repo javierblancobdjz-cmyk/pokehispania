@@ -200,6 +200,11 @@ func _correr() -> void:
 	P.pulsar("aceptar")  # Continuar
 	await cuadros(5)
 	M = P.mundo
+	for pl in ["poleo", "miel", "madrono", "bellota"]:  # las plantas de los premios empiezan en cero
+		Partida.datos["objetos"][pl] = 0
+	var poleo0 := 0
+	var miel0 := 0
+	var madr0 := 0
 	Datos._noche_forzada = 0
 	M.sin_encuentros = 99999
 	var ids := ["lata_de_lucio", "los_del_selfi", "la_montanera", "el_puente_que_se_mudo", "canelo_en_el_jaral", "la_guia_herminia", "la_anilla_del_buitre", "herminia_la_buitrera", "correo_herminia"]
@@ -267,13 +272,13 @@ func _correr() -> void:
 
 	# ---------------- 4. La 32: Fulgencio y sus cochinos
 	perras0 = Partida.cuantos("perras")
-	var ung0: int = Partida.cuantos("unguento")
+	var bell0: int = Partida.cuantos("bellota")
 	marca = vistos.size()
 	await habla_con("garrovillas", "fulgencio")
 	ok(Misiones.estado("la_montanera") == "activa" and dicho("Fulgencio: ¡Mis cochinos!", marca), "32: empieza al topar con Fulgencio")
 	marca = vistos.size()
 	await logra_ya("hecha_fulgencio")
-	ok(Misiones.estado("la_montanera") == "hecha" and Partida.bandera("montanera") and dicho("a eso le decimos la montanera", marca) and dicho("Ha pasao un perro rubio", marca) and Partida.cuantos("perras") == perras0 + 80 and Partida.cuantos("unguento") == ung0 + 2, "al devolverle los tres, cuenta lo de la montanera, avisa del perro y paga 80 perras y 2 ungüentos")
+	ok(Misiones.estado("la_montanera") == "hecha" and Partida.bandera("montanera") and dicho("a eso le decimos la montanera", marca) and dicho("Ha pasao un perro rubio", marca) and Partida.cuantos("perras") == perras0 + 80 and Partida.cuantos("bellota") == bell0 + 3, "al devolverle los tres, cuenta lo de la montanera, avisa del perro y paga 80 perras y 3 bellotas")
 
 	# ---------------- 5. La 33: el pescador del puente
 	perras0 = Partida.cuantos("perras")
@@ -282,7 +287,7 @@ func _correr() -> void:
 	ok(Misiones.estado("el_puente_que_se_mudo") == "activa" and dicho("Si quieres pasar, gáname.", marca), "33: empieza al topar con el pescador")
 	marca = vistos.size()
 	await logra_ya("vencido_pescador_alconetar")
-	ok(Misiones.estado("el_puente_que_se_mudo") == "hecha" and dicho("lo desmontaron piedra a piedra", marca) and Partida.cuantos("perras") == perras0 + 110, "al ganarle cuenta que el puente se mudó y paga 110 perras")
+	ok(Misiones.estado("el_puente_que_se_mudo") == "hecha" and dicho("lo desmontaron piedra a piedra", marca) and Partida.cuantos("perras") == perras0 + 110 and Partida.cuantos("poleo") == poleo0 + 2, "al ganarle cuenta que el puente se mudó y paga 110 perras y 2 ramos de poleo")
 
 	# ---------------- 6. La 34: la Maruja y Canelo
 	perras0 = Partida.cuantos("perras")
@@ -302,7 +307,7 @@ func _correr() -> void:
 	var caldo0: int = Partida.cuantos("caldo")
 	marca = vistos.size()
 	await habla_con("villarreal", "herminia_villarreal")
-	ok(Misiones.estado("la_guia_herminia") == "hecha" and Partida.bandera("lata_entregada") and dicho("Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.", marca) and dicho("el rey Carlos III", marca) and Partida.cuantos("caldo") == caldo0 + 3 and Partida.cuantos("perrunilla") == 0, "35: Herminia cuenta las doce perrunillas, se queda la lata, habla de Carlos III y cita en el mirador")
+	ok(Misiones.estado("la_guia_herminia") == "hecha" and Partida.bandera("lata_entregada") and dicho("Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.", marca) and dicho("el rey Carlos III", marca) and Partida.cuantos("miel") == miel0 + 1 and Partida.cuantos("perrunilla") == 0, "35: Herminia cuenta las doce perrunillas, da miel de la Maruja, se queda la lata, habla de Carlos III y cita en el mirador")
 
 	# ---------------- 8. La 37 y la del búho
 	perras0 = Partida.cuantos("perras")
@@ -327,7 +332,7 @@ func _correr() -> void:
 	Misiones._ofrecer(P, "herminia_buitrera")
 	await cuadros(2)
 	await pasar_textos()
-	ok(Misiones.estado("herminia_la_buitrera") == "hecha" and dicho("Ganas como mi hermano rema: sin parar.", marca) and Partida.cuantos("perras") == perras0 + 300 and Misiones.estado("correo_herminia") == "activa", "al ganarle paga 300 perras y da la carta para Lucio")
+	ok(Misiones.estado("herminia_la_buitrera") == "hecha" and dicho("Ganas como mi hermano rema: sin parar.", marca) and Partida.cuantos("perras") == perras0 + 300 and Partida.cuantos("madrono") == madr0 + 1 and Misiones.estado("correo_herminia") == "activa", "al ganarle paga 300 perras, da un madroño y la carta para Lucio")
 	var hechas := 0
 	for id in ids.slice(0, 8):
 		if Misiones.estado(id) == "hecha":

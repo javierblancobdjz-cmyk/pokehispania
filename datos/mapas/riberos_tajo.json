@@ -238,7 +238,7 @@
 			"x": 7,
 			"y": 15,
 			"tipo": "objeto",
-			"objeto": "unguento",
+			"objeto": "tomillo",
 			"oculto": "si",
 			"bandera": "cogido_riberos_tajo_7_15"
 		},
@@ -246,7 +246,7 @@
 			"x": 31,
 			"y": 4,
 			"tipo": "objeto",
-			"objeto": "unguento",
+			"objeto": "poleo",
 			"oculto": "si",
 			"bandera": "cogido_riberos_tajo_31_4"
 		},

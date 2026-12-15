@@ -307,6 +307,7 @@ func _ataque_rival() -> bool:
 	await _atacar(rival, mia(), id_rival, false)
 	if mia()["vida"] <= 0:
 		return await _mia_cae()
+	await load("res://codigo/plantas.gd").en_combate(self)  # si lleva una planta y le hace falta, se la come sola
 	return false
 
 func _atacar(atacante: Dictionary, defensor: Dictionary, id: String, soy_yo: bool) -> void:
