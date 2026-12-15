@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.8": [
+		{"que": "Charla del acceso adelantado", "donde": "Botón «Charla» arriba a la derecha, jugando. La ven las partidas marcadas y tú.", "mirar": "Que se lean bien los mensajes, con su sitio, y los tuyos a la derecha.", "mapa": "badajoz 33,49"},
+		{"que": "Avisos fijados", "donde": "En la Charla, pulsa «Aviso fijado» y envía. Les sale arriba en amarillo y en una tira al entrar.", "mirar": "Que el aviso quede arriba y que el mensaje normal no se fije.", "mapa": "badajoz 33,49"},
+		{"que": "Borrar y callar", "donde": "En la Charla, mantén pulsado un mensaje. Sale el menú con borrar, callar y pasar a sugerencias.", "mirar": "Que lo borrado desaparezca y lo pasado llegue a Panel de la beta, Jugadores.", "mapa": "badajoz 33,49"}
+	],
 	"0.6.7": [
 		{"que": "Acceso adelantado", "donde": "Las partidas que marques ven un interruptor arriba a la derecha. Tú no: tú estás siempre en la beta.", "mirar": "Con una partida marcada: que al tocarlo recargue y siga la misma partida, sin perder nada.", "mapa": "badajoz 21,43"},
 		{"que": "Sugerir aquí", "donde": "Botón verde arriba a la derecha, jugando. Apunta solo el mapa, el sitio y la casilla.", "mirar": "Que te llegue al Panel de la beta, pestaña Jugadores, con su sitio.", "mapa": "badajoz 33,49"},
