@@ -1,0 +1,1215 @@
+{
+	"nombre": "Badajoz",
+	"rotulo": "BADAJOZ",
+	"interior": false,
+	"region": "badajoz",
+	"pesca": "badajoz_pesca",
+	"encuentros": {
+		"r": "badajoz_rio",
+		"y": "valdepasillas_parque"
+	},
+	"filas": [
+		"E0^E^iE9^E,,,,,iE^iE0^0EEE00^0^^E0^9iEE0^^E^^^E^^^EEi0^EEE0E^^^E^^Ei0E^,,,EE^E",
+		"^0ǻ0^^ǻ^^^,,,,,EE0ǻ^E^ǻ900ǻ^9Eǻ^9^ǻ^0^ǻ^^iǻ^^^ǻE^EǻiE^ǻEi9ǻ^0iǻEE0ǻi99ǻ,,,ǻi^9",
+		"^^~~~~~~~~,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~",
+		"0^~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~",
+		"00~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~ááá~~~~",
+		"^E~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~&~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~",
+		"^^~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~",
+		"90~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~ň~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ááá~~~~",
+		"iǻ~~~~~~~~ŕŕŕŕŕ~~~~~~~~&&ǻ&&&&ǻ&&&&ǻ&&&&~~~~~~~~&&ǻ&&&&ǻ.&&&ǻ&&.&~~~~~~āāārň~&",
+		"^E~~øøøøøøǧǧǧǧǧ,,,,,,,,,,,,,,,,,ưưưưưưưưưưưưǒǒǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǒǒǒǒǒǒǒǒǒǒǎāīāǎňǎE",
+		"0^~~øǧǧǧǧǧǧǧǧǧǧǧǧǒưưưưưưưưưưưưưHưưưưưưưưưưưưṫṫĊǒT7TTT7TĊǒ,ǒǒǒ8TTT8ǒǒǒǒǎāāāǎ~ǎE",
+		"^ǻ~ňøǧǧǧǧǧǧǧǧǧǧǧǧǒƮKAAAAKAAAAKAHAAKAAAAKAKƯƯḷḷĊfTTTTTTTĊǒ,ǒǒǒTTTTTffǒǒǎāīāǎ~ǎE",
+		"iE~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮA§iY§Y§§§§YYiiYY§iiYYYAƯƯṫḷĊf1515151Ċǒ,ǒǒǒŶŷŶŷŶffǒǒǎāāāǎ~ǎE",
+		"Ei~~øǧǧ§§§ǒǧǧǧǧǒǒǒƮAYiiY§§Y.........i§Y§§AƯƯǒǒĊf1213121Ċǒ,ǒǒǒŷŷPŷŷǒǒǒǒǎāīāǎňǎE",
+		"Eǻ~~øǧǧ§§§ǒǧǧǧǧǒǒǒƮA§ii§§§§..8TTTT8.Yi§§YAƯƯ,,,,,ff,ff,,,,,,,ff,ff,,,çǎāāāǎ~ǎE",
+		"EE~~øǧǧ§§§ǒǧǧǧǧǒǒǒƮKY§§§iY§..TTTTTT.YYY§YKƯƯǒǒǒǒǒǒǒǒǒǒǒǒǒ,ǒǒǒǒǒǒǒǒǒǒǒǒǎāīāǎ~ǎE",
+		"E9~~øǧǧ§§§ǒǧǧǧǧǒǒǒƮAYYY§YYi..ŶŷŶŷŶŷ.YYY§YAƯƯǒǒǒǒǒǒǒǒǒǒǒǒǒ,ǒǒT7TTTT7Tǒǒǎāāāǎ~ǎE",
+		"Eǻ~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYY§§§Y§..ŷ6đ6ŷŷ.§iii§AƯƯǒǒǒ8TTTTT8ǒǒǒ,ǒǒTTTTTTTTǒǒǎāīāǎ~ǎE",
+		"^^~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYYY§iY§....,,,,,,,,§iAƯƯǒfǒTTTTTTTfǒǒ,ǒǒTTTTTTTTǒǒǎāāāǎ~ǎE",
+		"00~~øøøøøǧǧǧǧǧǧǧǧǒƮK§§YY§Y§.........Y§,Y§KƯƯǒfǒºªºªºªºfǒǒ,ǒǒŴŵŴŴŵŴŵŴǒǒǎāīāǎ~ǎE",
+		"Eǻ~~~~~~~ǧǧǧǧǧǧǒǒǒƮAiii§iYY§ii§§YY§Y§YH§§AƯƯǒǒǒIIª«ªIIǒǒǒ,ǒǒŵWŵŵPŵWŵǒǒǎāāāǎ~ǎE",
+		"E^~~~~~~~ǧǧǧǧǧǧǒǒǒƮKAAAAKAAAAKAAAAKAAAH§§KƯƯ,,,,,,,,,,,,,,,,,,,,,,,,,,ǎāīāǎ~ǎE",
+		"0^~~~~~~~ǧǧǧǧǧǧǒǒǒƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǎǎǎT7TTTçT7TTççǒfffǒ,ǒfffǒǎāāāǎ~ǎE",
+		"0ǻ~~~~~~~ǧǧǧǧǧǧǒǒǒƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǎǎǎTTTTTçTTTTççǒfǒǒǒ,ǒǒǒfǒǎāīāǎňǎE",
+		"0E~~~~~~~ǧǧǧǧǧǧǒǒǒǎǎǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎªºªºªçŷŶŶŷççǐǐǐǐǐ,ǐǒǒǒǐǎāāāǎ~ǎE",
+		"^0~~~~~~~ǧǧǧǧǧǧǒǒAǎǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎªIIIªçŷIIŷççǐȅȅȅǐ,ǐǐǐǐǐǎāīāǎ~ǎE",
+		"iǻ~~~~~~~ǧǧǧǧǧǧǒǒKǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧççççççççççççǐȅȅȅf,fǒǒǒçǎāāāǎ~ǎE",
+		"^^~~~~~~~ǧǧǧǧǧǧǧKKǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧƒǧǧǧǧǧǧǧǧǧǧǧǧǧççççççççççççǐȅǒȅ,,,ǒǒǒçǎāīāǎ~ǎE",
+		"iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧççççççççççççǐǒ,,ǒǒǒ,þǒçǎāāāǎ~ǎE",
+		"Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎ88888çT7TTççǐfǒ,ǒǒǒ,ǒfǐǎāīāǎňǎE",
+		"^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧ88888çT7TTTǧǧǧǧǧǧǧǧǧǧǧT7TTT88888çTTTTççǐǒ,,ȅȅȅ,,ǒǐǎāāāǎ~ǎE",
+		"EE~~~~~~~ǧǧǧǧǧǧçççǧǎªºªºªç15151ǧǧǧǎǎǎǎǎǎǎǎŷŶŷŶŷªºªºªç1551çç,,,ǒȅȅȅǒ,ǒǐǎāīāǎBBE",
+		"Eǻ~~~~~~~ǧǧǧǧǧǧçǒçǧǎªIIIªç1III1ǧǧǧǎǎǎǎǎǎǎǎŷIIIŷªIIIªç1II1ççǐǒ,ǒȅȅȅǒ,ǒǐǎāāāǎ~ǎE",
+		"E0~~~~~~~ǧǧǧǧǧǧççç888888ǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎT7TTçT7TTT7Tççǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~ǎE",
+		"^^~~~~~~~ǧǧǧǧǧǧǧǧǧ888888ǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎTTTTçTTTTTTTççǐǒǔǒǒǒǒǒǔǒǐǎāāāǎ~ǎE",
+		"^ǻ~~~~~~~ǧǧǧǧǧǧǧKKŷŶŷŷŶŷǧǧǧǧǧǧǧǧǧǧ§§§§§§ǧǧǧǧǧŷŶŶŷç1515151ççǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~ǎE",
+		"^E~~~~~~~ǧǧǧǧǧǧǧǧKŷWŷƥWŷǧǧǧǧǧǧǧǧǧǧ§§§§§§ǥǧǧǧǧŷWƥŷç121ƥ121ççǐ,þǒǒǒǒǒþ,ǐǎāāāǎ~ǎE",
+		"9^~~~~~~~ǧǧǧǧǧǧǒǒAççççççǧǧǧǧǧǧǧǧǧǧ§§§§§§ǥǧǧǧǧççççççççççççççǐ,ǒǒǒþǒǒǒ,ǐǎāīāǎňǎE",
+		"^ǻ~~~~~~~ǧǧǧǧǧǧǒǒAT7TT7Tǧǧǧǧǧǧǧŧǧǧ§§ǧ§§§ǥǧǧǧǧT7TTç8888888ççǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ǎE",
+		"99~~~~~~~ǧǧǧǧǧǧǒǒATTTTTTǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧŷŶŶŷç1515151ççǐ,ǒǘǒǒǒǒǒ,ǐǎāīāǎ~ǎE",
+		"^E~~~~~~~ǧǧǧǧǧǧǒǒAªºªªºªǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎŷWƥŷç121ƈ121ççǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ǎE",
+		"^ǻ~~~~~~~ǧǧǧǧǧǧǒǒKªWªƙWªǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǎǎǎǎǎǎççǐ,ǒǒǒǒǒǒǒ,ǐǎāīāǎ~ǎE",
+		"^^~~~~~~~ǧǧǧǧǧǧǒǒAçççççç88888çT7TTTçT7TTTǧǧǧǎǎǎǧǧǧǧǧǧǧǧǧǧççǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~ǎE",
+		"^i~~~~~~~ǧǧǧǧǧǧǒǒA88888888888çTTTTTçTTTTTǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧççǧǒ,ň~~~~,ǒǐǎāīāǎ~ǎE",
+		"^ǻ~ň~~~~~ǧǧǧǧǧǧǒǒA888888ŝŜŝŜŝçŵŴŵŴŵçªºªºªǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧççǧǒ,~~~~~,ǒǐǎāāāǎ~ǎE",
+		"i^~~~~~~~ǧǧǧǧǧǧǒǒAŵŴŵŵŴŵŝWƈWŝçŵWƤWŵçªWƙWªǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧççǧ,,~~~~ň,ǒǐǎāīāǎ~ǎE",
+		"iE~~~~~~~ǧǧǧǧǧǧǒǒKŵWŵƤWŵǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǧǧǧǧǧǧǧƒǧǧǧǧççǧǒ,~~~~~,ǒǐǎāāāǎňǎE",
+		"^ǻ~~~~~~~ǧǧǧǧǧǧǒǒAçççççç88888çT7TTTç8888çT7TTǧǧǧǧǧǧǧǧǧǧǧǧççǧǒ,ǒ~~~ǒ,ǒǐǎāīāǎ~ǎE",
+		"^^~~~~~~~ǧǧǧǧǧǧǒǒAT7TT7T88888çTTTTTç8888çTTTTǧǧǧǧǧǧǧǧǧǧǧǧççǧǒ,,ǒǒǒ,,ǒǐǎāāāǎ~ǎE",
+		"EE~~~~~~~ǧǧǧǧǧǧǒǒATTTTTTŷŶŷŶŷçŝŜŝŜŝç1551çŝŜŜŝǧǧǧǧǧǧǧǧǧǧǧǧççǧǒǒ,ǒǒǒ,ǒǒǐǎāīāǎ~ǎE",
+		"0ǻ~ň~~~~~ǧǧǧǧǧǧǒǒAŷŶŷŷŶŷŷWƥWŷçŝWƈWŝç12ƥ1çŝWƈŝǎǧǧǧǧǧǧǧǧǧǧǧççǧǒǒ,ǒǒǒǘǒǒǐǎāāāǎ~ǎE",
+		"09~~~~~~~ǧǧǧǧǧǧǒǒKŷWŷƥWŷçççççççççççççççççççççǎǎǧǧǧǧǧǧǧǧǧǧççǐǒþǒ,,,ǒþǒǐǎāīāǎ~ǎE",
+		"^^~~~~~~~ǧǧǧǧǧççççççççççT7TT7TçT7TTç88888çTTTT7TTTç888888ççǐǒǒǒǒǒǒǒǒǒǐǎāāāǎ~ǎE",
+		"^ǻ~~~~~~~ǧǧǧǧǧççççç7TT7TŝŜŝŝŜŝç1551çŵŴŵŴŵç151ŝŜŝŜŝçŵŴŵŵŴŵççǐǒǒǒǒ,ǒççççǎāīāçB,,",
+		"E9~~~~~~~ǧǧǧǧǧçççççWŷƥWŷŝWŝƈWŝç12ƈ1çŵWƤWŵç1ƥ1ŝWƈWŝçŵWŵƤWŵççǐǐǐǐǐ,ǐççççǎōōōçB,,",
+		"^E~~~~~~~ǧǧǧǧǧǧçççççççççççççççççççççççççççççççççççççççççççççççççççççççǎāīāçB,,",
+		"^ǻ~~~~~~~ǧǧǧǧǧǧǒǒKAAAAAKAAAAAKAAAAAKAAAAAKRRRAAKAAAAHKAAAARKAAAAAKAAAAǎāāāǎ~ǎE",
+		"E^~~~~~~~ǧǧǧǧǧǧǒǒAǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎāīāǎ~ǎE",
+		"i^ụụụụụụụǧǧǧǧǧǧǒāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāBBā",
+		",,ụụụụụụụāāāāāāāāēāēāēāāāāāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēēēāēāēāēāēāēāāāāāBBē",
+		",,ụụụụụụụāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāBBā",
+		",,ň~~~~~~ǎǎǎǎǎǎǎǎǎǒǒǎǎāāāāāǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎāīāǎ~~E",
+		"EE~~~~~~~EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE~~E"
+	],
+	"salidas": [
+		{
+			"x": 71,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 21,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 72,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 22,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 73,
+			"y": 0,
+			"a": "dehesa_norte",
+			"ax": 23,
+			"ay": 30,
+			"dir": "arriba"
+		},
+		{
+			"x": 77,
+			"y": 60,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 7,
+			"dir": "derecha"
+		},
+		{
+			"x": 77,
+			"y": 61,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 8,
+			"dir": "derecha"
+		},
+		{
+			"x": 77,
+			"y": 62,
+			"a": "vegas",
+			"ax": 1,
+			"ay": 9,
+			"dir": "derecha"
+		},
+		{
+			"x": 51,
+			"y": 20,
+			"a": "casa",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 64,
+			"y": 27,
+			"a": "laboratorio",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 50,
+			"y": 27,
+			"a": "tienda",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 31,
+			"y": 24,
+			"a": "museo",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 36,
+			"y": 45,
+			"a": "catedral",
+			"ax": 4,
+			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 63,
+			"y": 20,
+			"a": "casa_tono",
+			"ax": 5,
+			"ay": 7,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 10,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"CORTADO POR OBRAS.",
+				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 11,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"CORTADO POR OBRAS.",
+				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 12,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"CORTADO POR OBRAS.",
+				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 13,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"CORTADO POR OBRAS.",
+				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 14,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"CORTADO POR OBRAS.",
+				"Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 71,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 72,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 73,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/cancela",
+			"si_no_bandera": "cancela_norte",
+			"texto": [
+				"Una cancela con candado. Al otro lado, el camino de Alburquerque."
+			]
+		},
+		{
+			"x": 74,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cartel_arriba",
+			"texto": [
+				"Hacia arriba, el Puente de la Autonomía."
+			]
+		},
+		{
+			"x": 9,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_o",
+			"texto": [
+				"Un tajamar: la cuña de piedra que parte la corriente para que no se lleve el puente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 12,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_e",
+			"texto": [
+				"Un tajamar. El agua se abre en dos al llegar a él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 37,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/pato",
+			"texto": [
+				"Un pato. Te mira las manos por si llevas pan."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 10,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol del puente. De noche se enciende y el río lo repite."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 14,
+			"y": 5,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol de hierro. Las golondrinas se posan en él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 9,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Una mata de camalote atascada contra el arco. Tiras de ella desde el pretil y sale chorreando."
+			],
+			"bandera": "cogido_badajoz_9_6"
+		},
+		{
+			"x": 11,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Más camalote. Tiene las hojas gordas, como esponjas, y una flor lila muy bonita. No te fíes."
+			],
+			"bandera": "cogido_badajoz_15_6"
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_o",
+			"texto": [
+				"Un tajamar: la cuña de piedra que parte la corriente para que no se lleve el puente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 15,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_e",
+			"texto": [
+				"Un tajamar. El agua se abre en dos al llegar a él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 6,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca amarrada. Se mece con la corriente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 10,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol del puente. De noche se enciende y el río lo repite."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 13,
+			"y": 9,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Otro galápago, panza arriba en un charco. Lo coges. Pesa más de lo que parece."
+			],
+			"bandera": "cogido_badajoz_13_9"
+		},
+		{
+			"x": 14,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol de hierro. Las golondrinas se posan en él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 9,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_o",
+			"texto": [
+				"Un tajamar: la cuña de piedra que parte la corriente para que no se lleve el puente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 13,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_e",
+			"texto": [
+				"Un tajamar. El agua se abre en dos al llegar a él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 9,
+			"y": 11,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"Otra mata de camalote contra el ojo del puente. La sacas a pulso."
+			],
+			"bandera": "cogido_badajoz_9_11"
+		},
+		{
+			"x": 15,
+			"y": 11,
+			"tipo": "recoger",
+			"objeto_mision": "camalote",
+			"sprite": "casillas/camalote",
+			"si_bandera": "camalote_en_el_puente",
+			"texto": [
+				"La última mata. Debajo, el agua vuelve a pasar por el arco con ruido de alivio."
+			],
+			"bandera": "cogido_badajoz_15_11"
+		},
+		{
+			"x": 22,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca de pescador. Huele a río."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 70,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/arco_autonomia",
+			"texto": [
+				"El arco del Puente de la Autonomía. De lejos parece el asa de una cesta."
+			],
+			"ancla": "esquina",
+			"adorno": "si"
+		},
+		{
+			"x": 12,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 57,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca amarrada. Se mece con la corriente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 9,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_o",
+			"texto": [
+				"Un tajamar: la cuña de piedra que parte la corriente para que no se lleve el puente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 10,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol del puente. De noche se enciende y el río lo repite."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 11,
+			"y": 13,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Un galápago varado, lejos del agua. Lo coges con cuidado: esconde la cabeza y bufa."
+			],
+			"bandera": "cogido_badajoz_11_13"
+		},
+		{
+			"x": 14,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/farol_puente",
+			"texto": [
+				"Un farol de hierro. Las golondrinas se posan en él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 15,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/tajamar_e",
+			"texto": [
+				"Un tajamar. El agua se abre en dos al llegar a él."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 47,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/pato",
+			"texto": [
+				"Un pato dormido con la cabeza bajo el ala."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 11,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 8,
+			"y": 18,
+			"tipo": "cosa",
+			"sprite": "casillas/charco",
+			"si_bandera": "riada_empieza",
+			"si_no_bandera": "riada_palmas",
+			"texto": [
+				"Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas."
+			]
+		},
+		{
+			"x": 9,
+			"y": 19,
+			"tipo": "recoger",
+			"objeto_mision": "galapago_varado",
+			"sprite": "alimanas/galapozo",
+			"si_bandera": "riada_empieza",
+			"texto": [
+				"Un galápago con manchas rojas a los lados de la cabeza. Lo coges. Este intenta morderte."
+			],
+			"bandera": "cogido_badajoz_9_19"
+		},
+		{
+			"x": 17,
+			"y": 19,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"texto": [
+				"Estamos repasando la Puerta de Palmas: quinientos años aguantando carros.",
+				"El puente de enfrente es de la misma época. Crúzalo andando, que no se queja."
+			],
+			"id": "obrero_puente",
+			"nombre": "el obrero del puente"
+		},
+		{
+			"x": 7,
+			"y": 23,
+			"tipo": "cosa",
+			"sprite": "casillas/puerta_palmas_grande2",
+			"texto": [
+				"Puerta de Palmas, del siglo XVI. Fue la entrada del puente y un arco de triunfo en honor de Carlos I.",
+				"Una lápida de 1551 nombra a su hijo Felipe. Sus dos torreones redondos son hoy el símbolo de Badajoz."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 5,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_bandera": "riada_palmas",
+			"texto": [
+				"La barca de Remigio, varada en la orilla. Huele a brea y a río."
+			]
+		},
+		{
+			"x": 6,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/barquero",
+			"id": "remigio",
+			"nombre": "Remigio, el barquero",
+			"si_bandera": "riada_palmas",
+			"texto": [
+				"Remigio: El río ya va por su sitio. Cuando quieras pescar, ya sabes dónde está la barca."
+			]
+		},
+		{
+			"x": 39,
+			"y": 28,
+			"tipo": "cosa",
+			"sprite": "casillas/torre_espantaperros",
+			"texto": [
+				"Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade.",
+				"Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece. El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 5,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca de pescador. Huele a río."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 11,
+			"y": 34,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"texto": [
+				"Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol.",
+				"Y cigüeñas, claro. Aquí las hay hasta en la catedral."
+			],
+			"id": "vecino_rio",
+			"nombre": "el vecino del río"
+		},
+		{
+			"x": 27,
+			"y": 34,
+			"tipo": "npc",
+			"sprite": "personas/madre",
+			"texto": [
+				"Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva."
+			],
+			"id": "vecina_lince",
+			"nombre": "la vecina de la plaza"
+		},
+		{
+			"x": 62,
+			"y": 36,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"texto": [
+				"Un pavo real. Suelta un grito que se oye en Portugal."
+			]
+		},
+		{
+			"x": 34,
+			"y": 45,
+			"tipo": "cosa",
+			"sprite": "casillas/catedral",
+			"texto": [
+				"La Catedral de Badajoz, de San Juan Bautista. La empezaron en el siglo XIII y parece una fortaleza: almenas, muros gruesos y una torre maciza de 41 metros.",
+				"Las cigüeñas lo saben y anidan arriba."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 66,
+			"y": 47,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"texto": [
+				"Una pava. Más discreta que el pavo, y por eso vive más tranquila."
+			]
+		},
+		{
+			"x": 3,
+			"y": 50,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca amarrada. Se mece con la corriente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 8,
+			"y": 50,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca de pescador. Huele a río."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 63,
+			"y": 50,
+			"tipo": "cosa",
+			"sprite": "casillas/pato",
+			"texto": [
+				"Un pato muy digno. Luego mete la cabeza en el agua y pierde toda la dignidad."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 4,
+			"y": 52,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca amarrada. Se mece con la corriente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 5,
+			"y": 53,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"texto": [
+				"Una barca de pescador. Huele a río."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 65,
+			"y": 53,
+			"tipo": "cosa",
+			"sprite": "casillas/pato",
+			"texto": [
+				"Un pato. Te mira las manos por si llevas pan."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 61,
+			"y": 55,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"texto": [
+				"Un pavo real subido donde no debe. Nadie se atreve a decírselo."
+			]
+		},
+		{
+			"x": 2,
+			"y": 65,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 76,
+			"y": 60,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
+			]
+		},
+		{
+			"x": 76,
+			"y": 62,
+			"tipo": "cosa",
+			"sprite": "casillas/valla",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"Una valla de obra cierra el camino del este.",
+				"«Sin una alimaña a tu lado no se sale al campo», dice el vecino."
+			]
+		},
+		{
+			"x": 2,
+			"y": 66,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 76,
+			"y": 61,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"si_no_bandera": "inicial_elegido",
+			"texto": [
+				"¡Quieto ahí! Sin una alimaña a tu lado no se sale al campo.",
+				"Pásate antes por el laboratorio de la Profesora Encina."
+			],
+			"id": "vecino_salida",
+			"nombre": "el vecino del camino"
+		},
+		{
+			"x": 2,
+			"y": 67,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"Puente de la Universidad, de arcos de hormigón, de 1960.",
+				"CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa."
+			]
+		},
+		{
+			"x": 76,
+			"y": 57,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "vecino_este",
+			"nombre": "el vecino del camino del este",
+			"si_bandera": "inicial_elegido",
+			"texto": [
+				"¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor."
+			]
+		},
+		{
+			"x": 76,
+			"y": 64,
+			"tipo": "cosa",
+			"sprite": "casillas/cartel_derecha",
+			"texto": [
+				"Autovía de Madrid. CORTADA POR OBRAS."
+			]
+		},
+		{
+			"x": 63,
+			"y": 45,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"Uno de los tres escapados. Hace como que no te conoce."
+			]
+		},
+		{
+			"x": 65,
+			"y": 45,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"Un pavo real, de vuelta en su parque. Abre la cola: eso, en pavo, es dar las gracias."
+			]
+		},
+		{
+			"x": 64,
+			"y": 46,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"El que iba para Portugal. Mira hacia el río de vez en cuando."
+			]
+		},
+		{
+			"x": 39,
+			"y": 46,
+			"tipo": "cosa",
+			"sprite": "casillas/cartel_catedral",
+			"texto": [
+				"Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994.",
+				"Entrada libre. Se ruega silencio y llevar las alimañas en la mochila."
+			]
+		},
+		{
+			"x": 9,
+			"y": 26,
+			"tipo": "npc",
+			"sprite": "personas/pescador",
+			"id": "pescador_paseo",
+			"nombre": "el pescador del paseo",
+			"si_bandera": "inicial_elegido",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "derecha",
+			"especie": "barbillo",
+			"nivel": 3,
+			"equipo": "galapozo:4",
+			"perras": 20,
+			"texto": [
+				"Pescador: ¡Chist! Que me espantas la pesca. Ya que has venido, a ver qué llevas."
+			],
+			"texto_entre": "Pescador: Me queda el Galapozo, que muerde.",
+			"texto_gana": [
+				"Pescador: Pues nada. Hoy no pico ni yo."
+			],
+			"texto_despues": [
+				"Pescador: Con el río así de revuelto no hay quien pesque. Ni quien gane."
+			]
+		},
+		{
+			"x": 12,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "vicente_tortugas",
+			"nombre": "Vicente, el del cubo",
+			"si_bandera": "vicente_en_el_puente",
+			"si_no_bandera": "riada_palmas",
+			"guion": "combate",
+			"especie": "orejarroja",
+			"nivel": 5,
+			"equipo": "orejarroja:6",
+			"perras": 30,
+			"se_aparta": "10,2",
+			"texto": [
+				"Vicente: ¿Qué pasa? Han crecido mucho y en la pecera no caben. En el río estarán mejor, ¿no?"
+			],
+			"texto_entre": "Vicente: ¡Eh, que me queda otro en el cubo!",
+			"texto_gana": [
+				"Vicente: Vale, vale. Los llevo al centro de recuperación y no suelto ni uno más."
+			],
+			"texto_despues": [
+				"Vicente: Que sí, que ya voy. Al centro de recuperación."
+			]
+		},
+		{
+			"x": 30,
+			"y": 33,
+			"tipo": "npc",
+			"sprite": "personas/botanica",
+			"id": "chica_plaza_alta",
+			"nombre": "la chica de la Plaza Alta",
+			"si_bandera": "inicial_elegido",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "derecha",
+			"especie": "crotora",
+			"nivel": 4,
+			"equipo": "charquera:5",
+			"perras": 20,
+			"texto": [
+				"Chica: ¡Tú! En la Plaza Alta, el que cruza, combate. Es tradición desde esta mañana."
+			],
+			"texto_entre": "Chica: ¡Charquera, te toca!",
+			"texto_gana": [
+				"Chica: Vale. La tradición se acaba hoy."
+			],
+			"texto_despues": [
+				"Chica: Fíjate en las fachadas: coloradas y blancas, como un tablero."
+			]
+		},
+		{
+			"x": 50,
+			"y": 21,
+			"rotulo": "Tu casa",
+			"tipo": "cartel",
+			"texto": [
+				"Tu casa."
+			]
+		},
+		{
+			"x": 52,
+			"y": 28,
+			"rotulo": "Espartería",
+			"tipo": "cartel",
+			"texto": [
+				"Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie."
+			]
+		},
+		{
+			"x": 77,
+			"y": 65,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"La autovía de Madrid a Lisboa, la que pasa por Badajoz.",
+				"CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas."
+			]
+		},
+		{
+			"x": 77,
+			"y": 66,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"La autovía de Madrid a Lisboa, la que pasa por Badajoz.",
+				"CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas."
+			]
+		},
+		{
+			"x": 77,
+			"y": 67,
+			"tipo": "cosa",
+			"sprite": "casillas/valla_obras",
+			"texto": [
+				"La autovía de Madrid a Lisboa, la que pasa por Badajoz.",
+				"CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas."
+			]
+		},
+		{
+			"x": 9,
+			"y": 68,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_arriba",
+			"texto": [
+				"Autovía de Lisboa. CORTADA POR OBRAS."
+			]
+		},
+		{
+			"x": 74,
+			"y": 59,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel_derecha",
+			"texto": [
+				"Camino de las Vegas. A Mérida."
+			]
+		},
+		{
+			"x": 63,
+			"y": 39,
+			"tipo": "cosa",
+			"sprite": "casillas/quiosco",
+			"texto": [
+				"El quiosco de la música. Los domingos toca la banda."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 60,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/teatro",
+			"texto": [
+				"Teatro López de Ayala. Aquí se celebra el concurso de murgas del Carnaval de Badajoz, fiesta de interés turístico internacional."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 63,
+			"y": 31,
+			"tipo": "cartel",
+			"texto": [
+				"Parque de Castelar. Los pavos reales mandan aquí: no les tires de la cola."
+			]
+		},
+		{
+			"x": 63,
+			"y": 28,
+			"tipo": "cartel",
+			"texto": [
+				"Laboratorio de la Profesora Encina. La puerta da al parque de Castelar."
+			]
+		},
+		{
+			"x": 62,
+			"y": 21,
+			"tipo": "cartel",
+			"texto": [
+				"Casa de Tono, el vecino."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 10,
+			"y1": 2,
+			"x2": 14,
+			"y2": 15,
+			"texto": [
+				"Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras.",
+				"Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros."
+			]
+		},
+		{
+			"x1": 38,
+			"y1": 30,
+			"x2": 38,
+			"y2": 30,
+			"texto": [
+				"Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano."
+			]
+		},
+		{
+			"x1": 18,
+			"y1": 17,
+			"x2": 43,
+			"y2": 18,
+			"texto": [
+				"Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875.",
+				"Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla."
+			]
+		},
+		{
+			"x1": 18,
+			"y1": 30,
+			"x2": 37,
+			"y2": 32,
+			"texto": [
+				"Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros.",
+				"Fíjate en las fachadas coloradas y en los soportales."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 2,
+			"x2": 77,
+			"y2": 14,
+			"solo": "~",
+			"texto": [
+				"El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo."
+			]
+		},
+		{
+			"x1": 31,
+			"y1": 45,
+			"x2": 31,
+			"y2": 45,
+			"texto": [
+				"Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad.",
+				"La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento.",
+				"¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente."
+			]
+		},
+		{
+			"x1": 58,
+			"y1": 40,
+			"x2": 70,
+			"y2": 52,
+			"solo": "~ň",
+			"texto": [
+				"Parque de Castelar, de 1903. Palmeras altas, un estanque con patos y pavos reales que se pasean como si fuera suyo."
+			]
+		},
+		{
+			"x1": 9,
+			"y1": 65,
+			"x2": 77,
+			"y2": 67,
+			"texto": [
+				"La autovía de Madrid a Lisboa, la que pasa por Badajoz.",
+				"CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas."
+			]
+		},
+		{
+			"x1": 29,
+			"y1": 21,
+			"x2": 34,
+			"y2": 24,
+			"texto": [
+				"El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta."
+			]
+		}
+	]
+}
