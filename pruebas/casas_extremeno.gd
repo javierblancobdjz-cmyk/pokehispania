@@ -201,7 +201,7 @@ func cuantos(id: String) -> int:
 const NUEVAS := [
 	["casa_corchero", "alburquerque", 15, 3], ["casa_cuesta", "alburquerque", 12, 7], ["casa_sabina", "alburquerque", 22, 10], ["casa_pastores", "alburquerque", 2, 11],
 	["casa_cantero", "alcantara", 6, 10], ["casa_benita", "alcantara", 22, 10], ["casa_nicasio", "alcantara", 25, 15], ["casa_lucrecia", "alcantara", 4, 17],
-	["casa_marcial", "merida", 9, 15], ["casa_maestra", "merida", 21, 15], ["cortijo", "dehesa_norte", 3, 14]]
+	["casa_marcial", "merida", 22, 20], ["casa_maestra", "merida", 34, 12], ["cortijo", "dehesa_norte", 3, 14]]
 ## Castúo ligero (fichas de personajes, 14-12): nada de las formas fuertes que Javier quitó. Giros sueltos sí valen
 ## («sentao», «chacho», «cucha», «chiquinino», «criatura», «poquino»).
 const PROHIBIDAS := [" er ", "Er ", " der ", " ar ", " pa ", "Pa ", " mu ", "Mu ", "ondi", "jac", "jiz", "jic", "eht", "aht", "iht", "oht", "dicin", "dicim", "Mia tú", "mia tú", "mejol", "comel", "cogel", " vel ", "decí ", "probá", "dende", "naide", "asina", "asín", "agüel", "Agüel", " to ", "toas", " tos "]

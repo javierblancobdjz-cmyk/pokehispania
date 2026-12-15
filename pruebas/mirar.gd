@@ -64,11 +64,11 @@ func _correr() -> void:
 	Datos._noche_forzada = 0
 
 	# ---- 1. Los monumentos: el texto de su mapa
-	var v: Array = await delante("merida", 20, 8, "arriba", "1_teatro")
-	ok(v.size() == 2 and str(v[0]).begins_with("El teatro romano de Mérida.") and str(v[0]).contains("Agripa") and M.letra(20, 7) == "g", "Mérida: delante de las gradas, Hablar · Ver dice «El teatro romano de Mérida…» en 2 pantallas (%s)" % str(v).left(80))
-	v = await delante("merida", 2, 10, "derecha")
+	var v: Array = await delante("merida", 33, 9, "arriba", "1_teatro")
+	ok(v.size() == 2 and str(v[0]).begins_with("El teatro romano de Mérida.") and str(v[0]).contains("Agripa") and M.letra(33, 8) == "g", "Mérida: delante de las gradas, Hablar · Ver dice «El teatro romano de Mérida…» en 2 pantallas (%s)" % str(v).left(80))
+	v = await delante("merida", 2, 15, "derecha")
 	ok(v.size() == 1 and str(v[0]).contains("792 metros"), "Mérida: mirando al puente romano, sus 792 metros y sesenta arcos")
-	v = await delante("merida", 3, 4, "derecha")
+	v = await delante("merida", 2, 4, "derecha")
 	ok(v.size() == 1 and str(v[0]).begins_with("El Guadiana."), "Mérida: mirando al río, «El Guadiana…» (la zona solo vale para el agua)")
 	v = await delante("merida", 2, 4, "abajo")
 	ok(v.is_empty() and P.pila.is_empty(), "Mérida: mirando a la hierba de esa misma zona no sale nada")
@@ -106,7 +106,7 @@ func _correr() -> void:
 	ok(v.size() == 1 and str(v[0]).begins_with("Huertas de la vega"), "las huertas de las Vegas tienen su texto de zona")
 
 	# ---- 3. Lo que ya había manda: un cartel o una persona siguen diciendo lo suyo
-	v = await delante("merida", 15, 3, "arriba")
+	v = await delante("merida", 27, 3, "arriba")
 	ok(v.size() >= 1 and str(v[0]).contains("Vía de la Plata"), "un cartel sigue diciendo lo suyo (%s)" % str(v).left(60))
 	v = await delante("casa_petra", 1, 2, "arriba")
 	ok(v.size() >= 1 and str(v[0]).contains("foto de boda"), "dentro de casa, lo puesto a mano en el mapa (la foto de Petra) manda sobre el texto de la estantería")

@@ -154,18 +154,18 @@ func _correr() -> void:
 	ok(total == 38, "hay 38 misiones (%d)" % total)
 
 	# ---- misión 5: calzada arriba
-	M.cargar_mapa("merida", 14, 8, "arriba")
+	M.cargar_mapa("merida", 26, 9, "arriba")
 	await cuadros(2)
 	ok(Misiones.estado("calzada_arriba") == "", "«Calzada arriba» no empieza lejos de la calzada del norte")
-	ok(M.objeto_en(13, 1) != null and M.transitable(14, 1), "Mérida: el cartel de la Vía de la Plata está a un lado y la calzada queda libre")
-	await paso_desde("merida", 14, 5, "arriba")
+	ok(M.objeto_en(25, 1) != null and M.transitable(26, 1), "Mérida: el cartel de la Vía de la Plata está a un lado y la calzada queda libre")
+	await paso_desde("merida", 26, 5, "arriba")
 	ok(Misiones.estado("calzada_arriba") == "activa", "al pisar la calzada del norte empieza sola «Calzada arriba»")
 	var perras: int = Partida.cuantos("perras")
-	await paso_desde("merida", 14, 1, "arriba")
+	await paso_desde("merida", 26, 1, "arriba")
 	ok(M.mapa_id == "llanos" and M.jx == 14 and M.jy == 19, "por el norte de Mérida se llega andando a los Llanos (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 	ok(Misiones.estado("calzada_arriba") == "hecha" and Partida.bandera("llanos_visitados") and Partida.cuantos("perras") == perras + 20, "llegar a los Llanos cumple la misión 5 y da 20 perras")
 	await paso_desde("llanos", 14, 19, "abajo")
-	ok(M.mapa_id == "merida" and M.jx == 14 and M.jy == 1, "y de los Llanos se vuelve a Mérida (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "merida" and M.jx == 26 and M.jy == 1, "y de los Llanos se vuelve a Mérida (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 
 	# ---- Llanos: cartel de Ulpiano, guarda, Barrigón antes de tiempo
 	M.cargar_mapa("llanos", 14, 4, "arriba")

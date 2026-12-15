@@ -53,7 +53,7 @@
 			"y": 6,
 			"a": "merida",
 			"ax": 1,
-			"ay": 9,
+			"ay": 14,
 			"dir": "derecha"
 		},
 		{
@@ -61,7 +61,7 @@
 			"y": 7,
 			"a": "merida",
 			"ax": 1,
-			"ay": 10,
+			"ay": 15,
 			"dir": "derecha"
 		},
 		{
@@ -69,7 +69,7 @@
 			"y": 8,
 			"a": "merida",
 			"ax": 1,
-			"ay": 11,
+			"ay": 16,
 			"dir": "derecha"
 		}
 	],

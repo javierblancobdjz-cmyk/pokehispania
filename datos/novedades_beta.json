@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.39": [
+		{"que": "Mérida, rehecha y más grande", "donde": "Mérida entera: entra por el puente desde las Vegas.", "mirar": "Guadiana ancho, puente romano largo, Alcazaba, teatro, anfiteatro, templo de Diana, olivar y vega.", "mapa": "merida 16,15"},
+		{"que": "Monumentos que se miran", "donde": "Delante de la Alcazaba, el anfiteatro, el templo, el teatro, el olivar o la vega.", "mirar": "Con Hablar · Ver cuentan lo suyo en una o dos pantallas. Los datos son míos: revísalos."},
+		{"que": "La excursión de doña Rufina", "donde": "La vecina, junto a la casa de la maestra, bajo el teatro.", "mirar": "Pide apuntar cuatro placas, una junto a cada monumento. Paga 40 perras y 2 ungüentos.", "mapa": "merida 34,13"},
+		{"que": "Las ovejas siguen tapando", "donde": "Calzada del norte, antes de abrirla: una sola fila con valla a los lados.", "mirar": "No se puede rodear a las ovejas. Las misiones 2 y 5 van como antes, en su sitio nuevo.", "mapa": "merida 26,9"}
+	],
 	"0.6.38": [
 		{"que": "La barca del tío Lucio", "donde": "Tras «El correo de Herminia»: habla con Lucio (Riberos) o mira la barca amarrada.", "mirar": "Pregunta adónde: Alcántara, Garrovillas o el Salto del Gitano. Te baja en la orilla."},
 		{"que": "El censo de nidos", "donde": "Salto del Gitano: gana a Ulpiano su pelea amistosa y háblale otra vez.", "mirar": "Seis catalejos: Riberos, Garrovillas, Villarreal y tres en el Salto. Cada uno cuenta un nido."},

@@ -36,24 +36,24 @@
 			"x": 0,
 			"y": 10,
 			"a": "merida",
-			"ax": 26,
-			"ay": 9,
+			"ax": 46,
+			"ay": 14,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 11,
 			"a": "merida",
-			"ax": 26,
-			"ay": 10,
+			"ax": 46,
+			"ay": 15,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 12,
 			"a": "merida",
-			"ax": 26,
-			"ay": 11,
+			"ax": 46,
+			"ay": 16,
 			"dir": "izquierda"
 		},
 		{

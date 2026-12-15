@@ -124,6 +124,7 @@ Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloq
 | `S22_los_tres_puentes_romanos.txt` | Los tres puentes romanos (`recoger`: sellar en Mérida, Alconétar y Alcántara; tras el correo de Herminia) | El tío Lucio, en los Riberos | 150 perras, 1 red fina y un apunte |
 | `S23_la_anilla_viajera.txt` | La anilla viajera (`recoger`: tres perchas en los Llanos, la Sierra de San Pedro y Villarreal; después de la S20) | Ulpiano | 2 redes finas, 1 caldo y un apunte |
 | `S24_los_tres_hermanos_del_agua.txt` | Los tres hermanos del agua (`llevar`, con vuelta, a Remigio en Badajoz; tras el correo de Herminia) | Herminia la Buitrera | 200 perras y 1 tarro de miel |
+| `S25_la_excursion_de_dona_rufina.txt` | La excursión de doña Rufina (`recoger`: apuntar las placas del teatro, el anfiteatro, la Alcazaba y el templo de Diana) | La vecina de Mérida, junto a la casa de la maestra | 2 ungüentos, 40 perras y un apunte |
 
 Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier el 14-12). Una secundaria puede ir `despues_de` otra secundaria (nunca de una de la historia, ni al revés) y poner una `bandera` que solo usen los mapas. Una secundaria de `vencer` solo se cumple sola al ganar si su ficha dice `sola: si`; las demás siguen volviendo a quien las dio. Quien da varias seguidas (Remigio) ofrece la siguiente en la misma conversación en que se cumple la anterior.
 

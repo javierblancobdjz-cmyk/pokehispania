@@ -275,9 +275,9 @@ func _correr() -> void:
 	ok(Vida.reloj > reloj_antes and Vida.giros >= giros_antes and aqui("badajoz", 30, 75) and el_combate() == null, "encendido de verdad, el reloj corre solo y el juego sigue como estaba")
 
 	# ---------------- 2. Lo que es cosa no se mueve
-	M.cargar_mapa("merida", 15, 9, "arriba")
+	M.cargar_mapa("merida", 27, 10, "arriba")
 	await cuadros(3)
-	var mil = M.objeto_en(15, 7)
+	var mil = M.objeto_en(27, 8)
 	cuerda(8.0)
 	ok(mil != null and str(mil.get("sprite", "")) == "personas/miliario" and Vida.clase(mil) == "" and Vida.pinta(M, numero(mil), mil).is_empty(), "un miliario (dibujo de la carpeta personas) no se gira ni respira")
 	var estatua := {"tipo": "cosa", "sprite": "personas/nino", "vida": "no"}

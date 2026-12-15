@@ -39,9 +39,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-14,20 -> merida 14,1 abajo
-15,20 -> merida 15,1 abajo
-16,20 -> merida 16,1 abajo
+14,20 -> merida 26,1 abajo
+15,20 -> merida 27,1 abajo
+16,20 -> merida 28,1 abajo
 13,0 -> caceres 11,28 arriba
 14,0 -> caceres 12,28 arriba
 15,0 -> caceres 13,28 arriba

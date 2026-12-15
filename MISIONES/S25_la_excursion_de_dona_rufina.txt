@@ -1,0 +1,23 @@
+# S25. SECUNDARIA, tipo RECOGER (mirar): la vecina de Mérida (junto a la casa de la maestra, bajo el teatro) pide, para doña Rufina, las placas de los cuatro
+# monumentos de la Mérida nueva: teatro, anfiteatro, Alcazaba y templo de Diana. 15-12, D-POKEHISPANIA-PUEBLOS-COMO-BADAJOZ
+# (regla de Javier del 13-12: en cada casa, alguien con un recado o una misión). Textos de la máquina.
+
+id: la_excursion_de_dona_rufina
+titulo: La excursión de doña Rufina
+secundaria: si
+
+tipo: recoger
+la_da: vecina_merida
+despues_de:
+necesita_bandera: inicial_elegido
+
+cosa: placa_merida
+cuantas: 4
+
+resumen: Apunta las placas del teatro, el anfiteatro, la Alcazaba y el templo de Diana, y vuelve con la vecina.
+texto_inicio: Vecina: Doña Rufina, la maestra, lleva mañana a los chiquillos de excursión y me ha pedido las fechas. | Vecina: Apúntame las cuatro placas: teatro, anfiteatro, Alcazaba y templo de Diana.
+texto_pendiente: Vecina: Cuatro placas: teatro, anfiteatro, Alcazaba y templo de Diana. Están al lado de cada uno.
+texto_fin: Vecina: Dos mil años el teatro y mil doscientos la Alcazaba. Se lo llevo ahora a doña Rufina. | Vecina: En Mérida, lo nuevo es lo que tiene menos de quinientos.
+
+recompensa: unguento:2 | perras:40
+apunte: Mérida: teatro (siglo I a. C.), anfiteatro (8 a. C.), templo de Diana (siglo I) y Alcazaba (835).

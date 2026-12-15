@@ -177,7 +177,7 @@ const COSAS := [
 	["riberos_tajo", 10, 14, "nido_censo", true], ["garrovillas", 9, 7, "nido_censo", true], ["villarreal", 25, 4, "nido_censo", true],
 	["salto_gitano", 10, 2, "nido_censo", true], ["salto_gitano", 19, 4, "nido_censo", true], ["salto_gitano", 15, 15, "nido_censo", true],
 	["riberos_tajo", 30, 18, "enjambre", false], ["garrovillas", 2, 13, "enjambre", false], ["villarreal", 3, 11, "enjambre", false], ["salto_gitano", 12, 16, "enjambre", false],
-	["merida", 8, 11, "sello_puente", true], ["garrovillas", 23, 6, "sello_puente", true], ["alcantara", 10, 7, "sello_puente", true],
+	["merida", 16, 18, "sello_puente", true], ["garrovillas", 23, 6, "sello_puente", true], ["alcantara", 10, 7, "sello_puente", true],
 	["llanos", 18, 11, "avistamiento", true], ["sierra_san_pedro", 23, 6, "avistamiento", true], ["villarreal", 15, 3, "avistamiento", true]]
 
 func mision(id: String) -> Dictionary:

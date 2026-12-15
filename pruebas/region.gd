@@ -220,7 +220,7 @@ func _correr() -> void:
 	reg = await abrir()
 	ok(esperado_m != "" and reg.sitio_de_mision() == esperado_m and reg.marca_pintada == esperado_m, "en las Vegas, la marca «!» se pinta en el sitio del siguiente paso (%s; pintada en: %s)" % [esperado_m, reg.marca_pintada])
 	P.cerrar(reg)
-	M.cargar_mapa("merida", 12, 10, "derecha")
+	M.cargar_mapa("merida", 16, 15, "derecha")
 	for i in 40:
 		await cuadros(2)
 		if P.pila.is_empty():

@@ -37,9 +37,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-0,10 -> merida 26,9 izquierda
-0,11 -> merida 26,10 izquierda
-0,12 -> merida 26,11 izquierda
+0,10 -> merida 46,14 izquierda
+0,11 -> merida 46,15 izquierda
+0,12 -> merida 46,16 izquierda
 8,22 -> jaral_1 6,9 arriba
 9,22 -> jaral_1 6,9 arriba
 10,22 -> jaral_1 6,9 arriba

@@ -253,7 +253,7 @@ func _correr() -> void:
 	var sec: Array = []
 	for m in Misiones.secundarias():
 		sec.append(str(m["id"]))
-	ok(sec.slice(0, 5) == SECUNDARIAS and sec.size() == 31 and Misiones.todas().size() == n_historia + 31, "hay 31 misiones secundarias: las cinco de Cáceres, las nueve de Badajoz, el balón del Nuevo Vivero, el salto de leyenda de Monfragüe, las ocho de la Plaza de los Vecinos y las dos de Tajo arriba (%s), aparte de las %d de la historia" % [str(sec), n_historia])
+	ok(sec.slice(0, 5) == SECUNDARIAS and sec.size() == 32 and Misiones.todas().size() == n_historia + 32, "hay 32 misiones secundarias: las cinco de Cáceres, las nueve de Badajoz, el balón del Nuevo Vivero, el salto de leyenda de Monfragüe, las ocho de la Plaza de los Vecinos y las dos de Tajo arriba (%s), aparte de las %d de la historia" % [str(sec), n_historia])
 	var limpias := true
 	for m in Misiones.lista():
 		if bool(m.get("secundaria", false)) or sec.has(str(m.get("despues_de", ""))):
@@ -566,7 +566,7 @@ func _correr() -> void:
 	# El diario va por páginas que caben en la caja: las secundarias cumplidas delante y, al final, las de la historia.
 	var sec_txt := ""
 	for pag in d:
-		if str(pag).begins_with("Secundarias cumplidas (5 de 31)"):
+		if str(pag).begins_with("Secundarias cumplidas (5 de 32)"):
 			sec_txt += str(pag)
 	var sec_bien := true
 	for t in ["El melón del campanero", "Por San Blas", "El campeón del barrio", "Visita guiada", "La revancha"]:

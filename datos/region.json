@@ -360,8 +360,8 @@
 				"casa_maestra"
 			],
 			"entrada": {
-				"x": 12,
-				"y": 10,
+				"x": 16,
+				"y": 15,
 				"dir": "derecha"
 			},
 			"nota": "Cruce de caminos. Puente romano y Vía de la Plata.",
