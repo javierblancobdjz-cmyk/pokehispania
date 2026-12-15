@@ -372,6 +372,9 @@ for y in range(16, 20):                       # la puerta sube a la orilla y se 
     for x in range(7, 18):
         F[y][x] = '§' if (y == 16 and x in (8, 9, 10, 14, 15, 16)) else 'ǧ'
 F[16][17] = ','
+# v17i: paseo junto al río por todo el norte de la Alcazaba, de la Puerta de Palmas a tu casa (Javier 21:31)
+for x in range(17, 44):
+    if F[16][x] in 'ưǒ': F[16][x] = ','
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
