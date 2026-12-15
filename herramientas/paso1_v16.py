@@ -18,7 +18,11 @@ for y in range(16, 32):
 for x in range(44, 70): F[21][x] = ','; F[28][x] = ','      # calles de la zona
 for y in range(16, 32): F[y][57] = ','                        # calle que baja
 CASA = ["T7TTT7T", "TTTTTTT", "1515151", "1213121"]           # tu casa: blanca, puerta verde, chimeneas
-pinta(CASA, 48, 17); F[20][51] = '3'                          # puerta 51,20
+for y in range(16, 21):                                       # tu casa: dibujo propio (arte/casillas/tu_casa.txt), distinta a todas
+    for x in range(48, 55): F[y][x] = '§'
+F[20][51] = ','
+obj.append({'x': 48, 'y': 20, 'tipo': 'cosa', 'sprite': 'casillas/tu_casa', 'ancla': 'esquina',
+            'texto': ['Tu casa. Huele a guiso desde la parra.', 'En el buzón pone tu nombre, escrito por mamá.']})
 # jardín de tu casa: valla fina, flores y un huerto pequeño
 for y in range(17, 21): F[y][46] = 'Ċ'; F[y][55] = 'Ċ'
 for (x, y) in [(47, 18), (47, 19), (47, 20)]: F[y][x] = 'f'
@@ -30,7 +34,11 @@ for (x, y) in [(61, 21), (62, 21), (64, 21), (65, 21)]: F[y][x] = 'f'
 TIENDA = ["8TTTTT8", "TTTTTTT", "ºªºªºªº", "IIª«ªII"]          # la tienda, colorada y con soportales
 pinta(TIENDA, 47, 24)                                         # puerta 50,27
 LAB = ["T7TTTT7T", "TTTTTTTT", "TTTTTTTT", "ŴŵŴŴŵŴŵŴ", "ŵWŵŵPŵWŵ"]
-pinta(LAB, 60, 23)                                            # puerta 64,27, mirando a Castelar
+for y in range(23, 28):                                       # laboratorio: dibujo propio (arte/casillas/laboratorio_encina.txt)
+    for x in range(60, 68): F[y][x] = '§'
+F[27][64] = ','
+obj.append({'x': 60, 'y': 27, 'tipo': 'cosa', 'sprite': 'casillas/laboratorio_encina', 'ancla': 'esquina',
+            'texto': ['El laboratorio de la Profesora Encina. Bajo la cúpula de cristal crecen plantas de toda Extremadura.']})
 for y in range(28, 32): F[y][64] = ','
 for (x, y) in [(60, 29), (61, 29), (62, 29), (66, 29), (67, 29), (68, 29), (60, 30), (68, 30)]: F[y][x] = 'f'
 for (x, y) in [(66, 18), (67, 18), (66, 19), (67, 19), (45, 25), (45, 26), (54, 25), (54, 26)]: F[y][x] = 'f'
@@ -145,7 +153,7 @@ def manzana(x0, y0, x1, y1, estilo='normal'):
 def chaflan(xa, ya, xb, yb, c=2):
     return {(x, y) for y in range(ya, yb+1) for x in range(xa, xb+1)
             if not (min(x-xa, xb-x) + min(y-ya, yb-y) < c and min(x-xa, xb-x) < c and min(y-ya, yb-y) < c)}
-BAJA = 5                                                                   # la Catedral baja 5 filas para que la Plaza Alta crezca
+BAJA = 4                                                                   # la Catedral baja 5 filas para que la Plaza Alta crezca
 huella = [(x, y, F[y][x]) for y in range(38, 48) for x in range(24, 45) if F[y][x] in '§ǥŧ']
 for y in range(31, 62):
     for x in range(18, 57): F[y][x] = 'ǎ'
@@ -157,28 +165,28 @@ for o in obj:
 for s_ in sal:
     if s_['a'] == 'catedral': s_['y'] += BAJA; s_['x'] += DER
 # el Ayuntamiento vuelve, al lado de la Catedral, más grande (dibujo nuevo de 7 x 6 casillas)
-for y in range(46, 51):
-    for x in range(29, 36): F[y][x] = 'ǥ'
+for y in range(45, 50):
+    for x in range(27, 34): F[y][x] = 'ǥ'
 for o in A0['objetos']:
     if o.get('sprite') == 'casillas/ayuntamiento':
-        t = dict(o); t['x'], t['y'] = 29, 50; t['sprite'] = 'casillas/ayuntamiento_grande'
+        t = dict(o); t['x'], t['y'] = 27, 49; t['sprite'] = 'casillas/ayuntamiento_grande'
         t['texto'] = ['El Ayuntamiento de Badajoz, en la Plaza de España, con su torre del reloj y sus balcones.', 'Dentro está la ventanilla de las instancias.']
         obj.append(t)
-sal.append({'x': 32, 'y': 50, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
+sal.append({'x': 30, 'y': 49, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
 F[53][28] = 'ŧ'
 PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 42)}            # Plaza Alta, más grande
 PLAZA |= {(x, y) for x in range(14, 20) for y in range(34, 38)}            # entrada desde la Puerta de Palmas
 PLAZA |= {(x, y) for x in range(37, 40) for y in range(31, 34)}            # subida a la Alcazaba
-PLAZA |= {(x, y) for x in range(31, 42) for y in range(42, 46)}            # bajada a la Catedral
+PLAZA |= {(x, y) for x in range(27, 44) for y in range(42, 46)}            # bajada a la Catedral
 PLAZA |= chaflan(26, 45, 46, 55)                                           # Plaza de España y la de abajo, juntas
 for (x, y) in PLAZA:
     if F[y][x] not in '§ǥŧ~': F[y][x] = 'ǧ'
-F[50][32] = 'ǧ'
+F[49][30] = 'ǧ'
 F[37][33] = 'ƒ'; F[54][42] = 'ƒ'
 PASEO_OK = PLAZA | CALLE
 MANZANAS = [
     (20, 31, 36, 33, 'alta'), (40, 31, 46, 33, 'alta'),       # soportales rojos al norte de la Plaza Alta
-    (20, 42, 30, 44, 'alta'), (42, 42, 46, 44, 'alta'),       # y al sur (por el medio se baja a la Catedral)
+    (20, 42, 26, 44, 'alta'), (44, 42, 46, 44, 'alta'),       # y al sur (por el medio se baja a la Catedral)
     (47, 29, 56, 32), (47, 36, 56, 39),                       # casas del centro detrás de la Plaza Alta, a los dos lados de la calle
     (47, 41, 56, 58),                                         # al este de la plaza grande
     (18, 45, 25, 61),                                         # al oeste de la Plaza de España
