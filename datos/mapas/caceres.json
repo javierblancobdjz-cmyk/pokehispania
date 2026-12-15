@@ -7,32 +7,32 @@
 		"KAAAKAAAAAANAAAANAAAAAAK",
 		"mRRRRRRRRRRRRRRRRRRRRRRm",
 		"mmmmHmmmmmmKVKmmmTmmmmmm",
-		"m...H.......R....#..TTTm",
-		"m.n.R..f....R....#..TTTm",
-		"m...RRRRR...R.......WPWm",
+		"m0..H.......R....#..878m",
+		"m.n.R..f....R....#..656m",
+		"m...RRRRR...R.......636m",
 		"m.f.....RRRRRRRRRRRR..bm",
 		"mdddddddTTTTTTTddddSdddm",
-		"m.......TTTTTTT....S...m",
-		"mTTTT...IIIIIII....R.f.m",
-		"mTTTT...RkRRRkR....R...m",
-		"mWP#W...RRRRRRRRRRRR...m",
-		"m.....RRRRRFRRRTTTR...nm",
-		",,....RRRRRRRRRTTTR....m",
-		",,,,,,RRRRRRRRRWPWR.f..m",
-		",,TTTT.....R...d.fR.fZdm",
-		"m.TTTT.....S...dn.....dm",
-		"m.WP#Wb....R...ddddddddm",
-		"m..........R...E.......m",
+		"m.......TTTTTTT....S..0m",
+		"m8878...IIIIIII....R.f.m",
+		"m6526...RkRRRkR....R...m",
+		"m6326...RRRRRRRRRRRR...m",
+		"m.....RRRRRFRR¡878R...nm",
+		",,....RRRĐRRRRR656R....m",
+		",,,,,,RRRRRRRĐR6đ6R.f..m",
+		",,8788.....R...d.fR.fZdm",
+		"m.6256.....S...dn.....dm",
+		"m.6326b....R...ddddddddm",
+		"m0.........R...E......0m",
 		"m.E...RRRRRR.......hhh.m",
 		"m.....S........f...hhh.m",
 		"mdddddSddddddddddddddddm",
-		"m.....R.hhh............m",
-		"m.b...R.hhh..E..TTTT...m",
-		"m.....R.........TTTT...m",
-		"m..f..RRRRRRR...WP#W...m",
+		"m0....R.hhh...........0m",
+		"m.b...R.hhh..E..8878...m",
+		"m.....R.........6526...m",
+		"m..f..RRRRRRR...6326...m",
 		"m.E........RRR......Z..m",
-		"m........f.SSS.f.......m",
-		"m..........RRR.........m",
+		"m........f.SSS.f......0m",
+		"m0.........RRR.........m",
 		"KAAAANAAAAKRRRKAAANAAAAK"
 	],
 	"salidas": [
@@ -562,6 +562,34 @@
 			"y2": 12,
 			"texto": [
 				"La fuente de la plaza. El agua sale fresca todo el año. Las palomas lo saben."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 23,
+			"y2": 0,
+			"texto": [
+				"La muralla de Cáceres. La levantaron los almohades en el siglo XII sobre la romana, y guarda dentro la ciudad vieja."
+			]
+		},
+		{
+			"x1": 14,
+			"y1": 29,
+			"x2": 14,
+			"y2": 29,
+			"texto": [
+				"El Arco de la Estrella, la puerta de la ciudad vieja. Lo hicieron torcido en el siglo XVIII para que pudieran girar los carros."
+			]
+		},
+		{
+			"x1": 9,
+			"y1": 13,
+			"x2": 13,
+			"y2": 14,
+			"solo": "Đ",
+			"texto": [
+				"Un puesto del mercadillo de la plaza: quesos, pimentón y cestas de mimbre."
 			]
 		}
 	]

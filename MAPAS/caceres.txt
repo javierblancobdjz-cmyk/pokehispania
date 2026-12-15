@@ -9,6 +9,9 @@
 // fila 11 hacia el este, cuesta de la columna 19, calle alta (fila 6) y puerta del norte (columna 12).
 // La fila 1 es el paseo de ronda («lo alto de la muralla»), al que se sube por la escalera de piedra «H» de la columna 4.
 // La puerta del norte (12,2) es un arco con reja de hierro cerrada («V»): todavía no hay mapa de Plasencia.
+// 15-12 (D-POKEHISPANIA-PUEBLOS-COMO-BADAJOZ con MAPAS-MEJORES-RESTO): mismo trazado, otro aspecto. Las casas son de granito, de dos
+// plantas, con rejas, balcones y chimenea; el palacio lleva portada de granito; en la plaza, dos puestos de mercadillo y una
+// farola; berrocal en los rincones. No se ha movido ninguna puerta, persona ni cosa.
 // La misión 13 empieza sola al pisar junto a 12,4 (MISIONES/13_camino_cortado.txt): esa casilla no se mueve.
 // Tercera parte (misiones 13 a 19): a la izquierda, por el camino de la fila 14, la puerta del Parque del Príncipe (mapa «parque»),
 // cerrada con una cadena hasta que la Dra. Blanco da la llave (bandera llave_parque, al empezar la misión 14).
@@ -33,32 +36,32 @@ MAPA
 00 KAAAKAAAAAANAAAANAAAAAAK
 01 mRRRRRRRRRRRRRRRRRRRRRRm
 02 mmmmHmmmmmmKVKmmmTmmmmmm
-03 m...H.......R....#..TTTm
-04 m.n.R..f....R....#..TTTm
-05 m...RRRRR...R.......WPWm
+03 m0..H.......R....#..878m
+04 m.n.R..f....R....#..656m
+05 m...RRRRR...R.......636m
 06 m.f.....RRRRRRRRRRRR..bm
 07 mdddddddTTTTTTTddddSdddm
-08 m.......TTTTTTT....S...m
-09 mTTTT...IIIIIII....R.f.m
-10 mTTTT...RkRRRkR....R...m
-11 mWP#W...RRRRRRRRRRRR...m
-12 m.....RRRRRFRRRTTTR...nm
-13 ,,....RRRRRRRRRTTTR....m
-14 ,,,,,,RRRRRRRRRWPWR.f..m
-15 ,,TTTT.....R...d.fR.fZdm
-16 m.TTTT.....S...dn.....dm
-17 m.WP#Wb....R...ddddddddm
-18 m..........R...E.......m
+08 m.......TTTTTTT....S..0m
+09 m8878...IIIIIII....R.f.m
+10 m6526...RkRRRkR....R...m
+11 m6326...RRRRRRRRRRRR...m
+12 m.....RRRRRFRR¡878R...nm
+13 ,,....RRRĐRRRRR656R....m
+14 ,,,,,,RRRRRRRĐR6đ6R.f..m
+15 ,,8788.....R...d.fR.fZdm
+16 m.6256.....S...dn.....dm
+17 m.6326b....R...ddddddddm
+18 m0.........R...E......0m
 19 m.E...RRRRRR.......hhh.m
 20 m.....S........f...hhh.m
 21 mdddddSddddddddddddddddm
-22 m.....R.hhh............m
-23 m.b...R.hhh..E..TTTT...m
-24 m.....R.........TTTT...m
-25 m..f..RRRRRRR...WP#W...m
+22 m0....R.hhh...........0m
+23 m.b...R.hhh..E..8878...m
+24 m.....R.........6526...m
+25 m..f..RRRRRRR...6326...m
 26 m.E........RRR......Z..m
-27 m........f.SSS.f.......m
-28 m..........RRR.........m
+27 m........f.SSS.f......0m
+28 m0.........RRR.........m
 29 KAAAANAAAAKRRRKAAANAAAAK
 FIN
 
@@ -350,3 +353,6 @@ MIRAR
 17,2-17,4: El campanario. Arriba, un nido de cigüeña del tamaño de una mesa camilla. | Cuando crotoran, se oye en toda la plaza.
 8,7-14,9: Los soportales de la plaza. A la sombra de estos arcos se ha hecho mercado desde hace siglos.
 11,12: La fuente de la plaza. El agua sale fresca todo el año. Las palomas lo saben.
+0,0-23,0: La muralla de Cáceres. La levantaron los almohades en el siglo XII sobre la romana, y guarda dentro la ciudad vieja.
+14,29: El Arco de la Estrella, la puerta de la ciudad vieja. Lo hicieron torcido en el siglo XVIII para que pudieran girar los carros.
+9,13-13,14 Đ: Un puesto del mercadillo de la plaza: quesos, pimentón y cestas de mimbre.

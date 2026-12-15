@@ -199,7 +199,7 @@ func _textos_de(v) -> Array:
 ## Entra andando por la puerta (px,py) de Cáceres, desde la casilla de debajo. Comprueba mapa, rótulo y sitio de la región.
 func entrar(casa: String, px: int, py: int, rotulo: String) -> void:
 	var r: String = await ir_a(px, py + 1)
-	var puerta: bool = M.letra(px, py) == "P"
+	var puerta: bool = "P3đ".contains(M.letra(px, py))  # 15-12: puertas verdes y portada de granito (aspecto nuevo de Cáceres)
 	if r == "llega":
 		await tocar("arriba")
 	var reg := PantallaRegion.new()
@@ -303,13 +303,15 @@ func _correr() -> void:
 	var puertas: Array = []
 	for y in M.alto:
 		for x in M.ancho:
-			if M.letra(x, y) == "P":
+			if "P3đ".contains(M.letra(x, y)):
 				puertas.append("%d,%d" % [x, y])
-	# Casas: grupos de fachada («W», «#», «P») contados por su primera casilla de la fila de fachada.
+	# Casas: grupos de fachada contados por su primera casilla de la fila de abajo (la de la puerta). Desde el 15-12 las casas
+	# de Cáceres son de granito y dos plantas: fachada «6», «2», «3», «đ»; encima, el piso alto («6», «5», «2»).
+	var fach := "W#P632đ"
 	for y in M.alto:
 		for x in M.ancho:
 			# (de tres casillas de ancho o más: la torre del campanario, de una, no es una casa)
-			if "W#P".contains(M.letra(x, y)) and M.letra(x, y - 1) == "T" and not "W#P".contains(M.letra(x - 1, y)) and "W#P".contains(M.letra(x + 1, y)) and "W#P".contains(M.letra(x + 2, y)):
+			if fach.contains(M.letra(x, y)) and "T652".contains(M.letra(x, y - 1)) and not fach.contains(M.letra(x, y + 1)) and not fach.contains(M.letra(x - 1, y)) and fach.contains(M.letra(x + 1, y)) and fach.contains(M.letra(x + 2, y)):
 				tejados += 1
 	ok(tejados == 5 and puertas == ["21,5", "2,11", "16,14", "3,17", "17,25"], "en Cáceres quedan 5 casas y las 5 tienen puerta (%d casas; puertas en %s)" % [tejados, str(puertas)])
 	var huecos := true

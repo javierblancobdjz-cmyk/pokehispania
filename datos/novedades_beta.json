@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.40": [
+		{"que": "Cáceres, con otro aspecto", "donde": "Cáceres entera, sin mover nada de sitio: mismas calles, puertas y gente.", "mirar": "Casas de granito de dos plantas, con rejas, balcones y chimenea. El palacio, con portada.", "mapa": "caceres 12,28"},
+		{"que": "Mercadillo en la plaza", "donde": "Plaza de Cáceres: dos puestos, cada uno delante de un vecino, y una farola.", "mirar": "Los puestos no se atraviesan y se sigue cruzando la plaza. Al mirarlos dicen qué venden.", "mapa": "caceres 11,13"},
+		{"que": "Muralla, Arco y berrocal", "donde": "Arriba, la muralla; abajo, la torre a la derecha del arco; bolos en los rincones.", "mirar": "Hablar · Ver cuenta la muralla y el Arco de la Estrella. Los datos son míos: revísalos."}
+	],
 	"0.6.39": [
 		{"que": "Mérida, rehecha y más grande", "donde": "Mérida entera: entra por el puente desde las Vegas.", "mirar": "Guadiana ancho, puente romano largo, Alcazaba, teatro, anfiteatro, templo de Diana, olivar y vega.", "mapa": "merida 16,15"},
 		{"que": "Monumentos que se miran", "donde": "Delante de la Alcazaba, el anfiteatro, el templo, el teatro, el olivar o la vega.", "mirar": "Con Hablar · Ver cuentan lo suyo en una o dos pantallas. Los datos son míos: revísalos."},
