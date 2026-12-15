@@ -194,6 +194,13 @@ func casilla_a(ox: int, oy: int, dist: int) -> Vector2i:
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
 
+## Lleva al jugador a esa casilla sin recargar el mapa (recargarlo deja el mundo vivo como al entrar).
+func ir(c: Vector2i) -> void:
+	M.jx = c.x
+	M.jy = c.y
+	M.pos_visual = Vector2(c) * 48.0
+	M.queue_redraw()
+
 func cuerda(segundos: float, paso: float = 0.25) -> void:
 	var t := 0.0
 	while t < segundos - 0.0001:
@@ -209,6 +216,8 @@ func _correr() -> void:
 	M.sin_encuentros = 99999
 	ok(not Vida.activa, "en las pruebas el mundo vivo está parado (las demás pruebas no cambian)")
 	Vida.rng.seed = 20261215
+	Vida.cfg["pasea_persona"] = 0  # aquí se mide la fase 1 (girarse, respirar, volar) con todos en su sitio;
+	Vida.cfg["pasea_animal"] = 0   # los paseos tienen su prueba: pruebas/mundo_vivo_paseos.gd
 
 	# ---------------- 1. La gente de la Plaza de los Vecinos se gira y respira
 	M.cargar_mapa("badajoz", 30, 75, "abajo")
@@ -320,11 +329,11 @@ func _correr() -> void:
 		se_fue = se_fue or bool(pv["fuera"]) or float(pv["alfa"]) < 1.0
 	ok(aleteo and not se_fue, "a cinco casillas se queda posado y aletea de vez en cuando")
 	var a3 := casilla_a(26, 1, 3)
-	M.cargar_mapa("sierra_san_pedro", a3.x, a3.y, "arriba")
+	ir(a3)
 	cuerda(1.0, 0.1)
 	ok(not Vida.volando(M, bui) and float(Vida.pinta(M, nb, bui)["alfa"]) == 1.0, "a tres casillas todavía no se asusta")
 	var cerca := casilla_a(26, 1, 2)
-	M.cargar_mapa("sierra_san_pedro", cerca.x, cerca.y, "arriba")
+	ir(cerca)
 	await cuadros(3)
 	cuerda(0.4, 0.1)
 	var subiendo: Dictionary = Vida.pinta(M, nb, bui)
@@ -334,7 +343,7 @@ func _correr() -> void:
 	ok(bool(Vida.pinta(M, nb, bui)["fuera"]) and Vida.volando(M, bui), "en menos de un segundo ya no está en la roca")
 	cuerda(12.0)
 	ok(Vida.volando(M, bui), "mientras sigas cerca, no vuelve")
-	M.cargar_mapa("sierra_san_pedro", lejos.x, lejos.y, "arriba")
+	ir(lejos)
 	cuerda(0.3, 0.1)
 	var bajando: Dictionary = Vida.pinta(M, nb, bui)
 	ok(not bool(bajando["fuera"]) and float(bajando["mueve"].y) < 0.0, "al alejarte, baja a posarse")

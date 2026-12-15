@@ -105,6 +105,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	for s in mapa.get("salidas", []):
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
 	_recolocar_cosas()
+	Vida.al_cargar(self)  # mundo vivo: cada uno en su sitio y a empezar de cero
 	_buscar_acompanantes()
 	_rastro_k = -1
 	_rastro_en = false
@@ -1961,6 +1962,8 @@ func _draw() -> void:
 			p += vida["mueve"]
 			if bool(vida["b"]) and Arte.textura(ruta + "_b") != null:
 				tex = Arte.textura(ruta + "_b")
+			if int(vida["paso"]) > 0 and tex != null:
+				tex = Arte.paso(ruta, int(vida["paso"]))  # va de paseo
 		if tex != null:
 			var rc := _rect_cosa(o, ruta, tex, p)
 			if not rc.intersects(Rect2(Vector2.ZERO, pantalla)):

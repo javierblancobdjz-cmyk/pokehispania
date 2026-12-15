@@ -9,7 +9,17 @@ extends Node
 ##   · sin «gira»: si miran a un lado, alternan izquierda y derecha (se ve en el espejo del dibujo); si miran arriba o
 ##     abajo NO giran solos, porque no hay dibujo de espaldas y sería una trampa que no se ve.
 ## Una cosa con «vida: no» se queda quieta (una estatua). Qué dibujos son animal, pájaro o cosa quieta: datos/vida.json.
-## Mundo la llama en tres sitios: pinta() al dibujar cada cosa, y mira_de() en quien_me_ve() y _vigilancia().
+##
+## Fase 2: paseos cortos. Los animales sueltos y la gente de la calle dan un paso cada pocos segundos alrededor de su
+## casilla de origen, sin alejarse más de su radio: «pasea: N» en la cosa (de 0 a 3; 0 o «no» = no pasea); sin «pasea»,
+## 2 los animales y 1 la gente, y solo en mapas de exterior. No pasean: quien tiene vista, guion (tienda, curar, combate),
+## prueba, cosas que se recogen, quien tapa un paso, quien comparte casilla con otra cosa, ni quien tiene una misión que
+## dar o recibir (para que se le encuentre donde siempre). Nadie pisa una salida ni la casilla de al lado, ni la casilla
+## del jugador, ni una casilla que sea paso obligado (la que al taparla corta el camino), ni hierba alta si no vive en
+## ella; y se quedan quietos mientras el jugador está al lado. Al cargar el mapa todos vuelven a su sitio (se mueven con
+## _mover_cosa de mundo.gd, que apunta el puesto en «_x0»).
+## Mundo la llama en cuatro sitios: al_cargar() en cargar_mapa(), pinta() al dibujar cada cosa, y mira_de() en
+## quien_me_ve() y _vigilancia(). El editor de mapas la para mientras está abierto (pausada).
 ## Tiene su propio azar (sale de --semilla). En las pruebas (--prueba) está parada salvo que la prueba ponga activa = true
 ## y llame a avanzar() a mano: así las demás pruebas no cambian.
 
@@ -20,8 +30,13 @@ const VIVOS := ["npc", "cosa", "prueba", "recoger"]
 const VUELO_DUR := 0.7      ## segundos que tarda un pájaro en alzar el vuelo, y otro tanto en posarse
 const ALETEO_DUR := 0.6     ## segundos que aletea posado
 const ALETEO_PASO := 0.12   ## segundos por dibujo al aletear
+const PASEO_DUR := 0.45     ## segundos que tarda un paso de paseo (poco más de dos casillas por segundo)
+const ANILLO := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
+const CUATRO := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 
 var activa := true
+var pausada := false         ## el editor de mapas está abierto: nadie se mueve
+var pasos := 0               ## pasos de paseo que se han dado (lo miran las pruebas)
 var cfg := {}
 var rng := RandomNumberGenerator.new()
 var reloj := 0.0             ## segundos que lleva corriendo (para la respiración)
@@ -63,8 +78,147 @@ func _nueva_espera() -> float:
 
 func _estado(i: int, o: Dictionary) -> Dictionary:
 	if not _est.has(i):
-		_est[i] = {"espera": _nueva_espera(), "vuelta": false, "fase": rng.randf() * float(cfg.get("respira_periodo", 2.4)), "mira": "", "vuela": 0, "vt": 0.0, "aleteo": 0.0}
+		_est[i] = {"espera": _nueva_espera(), "vuelta": false, "fase": rng.randf() * float(cfg.get("respira_periodo", 2.4)), "mira": "", "vuela": 0, "vt": 0.0, "aleteo": 0.0,
+			"casa": Vector2i(int(o["x"]), int(o["y"])), "radio": -1, "pasea_t": _espera_paseo(), "anda": -1.0, "de": Vector2i.ZERO, "n": 0}
 	return _est[i]
+
+func _espera_paseo() -> float:
+	return rng.randf_range(float(cfg.get("pasea_min", 3)), float(cfg.get("pasea_max", 7)))
+
+## Al cargar un mapa (mundo.gd ya ha devuelto cada cosa a su sitio): se empieza de cero.
+func al_cargar(M) -> void:
+	_mapa_visto = str(M.mapa_id)
+	_est.clear()
+
+## Devuelve a su sitio a todo el que haya paseado (lo llama el editor de mapas antes de copiar el mapa).
+func a_su_sitio(M) -> void:
+	if M == null:
+		return
+	for o in M.mapa.get("objetos", []):
+		if o.has("_x0") and not o.has("se_aparta"):
+			o["x"] = o["_x0"]
+			o["y"] = o["_y0"]
+	_est.clear()
+	M.queue_redraw()
+
+func _dentro(M, c: Vector2i) -> bool:
+	return c.x >= 0 and c.y >= 0 and c.x < int(M.ancho) and c.y < int(M.alto)
+
+func _cosas_en(M, c: Vector2i, menos = null) -> int:
+	var n := 0
+	for o in M.mapa.get("objetos", []):
+		if int(o["x"]) == c.x and int(o["y"]) == c.y and not is_same(o, menos):
+			n += 1
+	return n
+
+## ¿Es c un paso obligado? Mira las ocho casillas de alrededor: si las de los cuatro lados por las que se puede andar
+## no están unidas entre sí rodeando c, tapar c corta el camino. «libre» cuenta como pisable (la casilla que deja quien
+## va a dar el paso).
+func paso_obligado(M, c: Vector2i, libre: Vector2i = Vector2i(-99, -99)) -> bool:
+	var anda: Array = []
+	for v in ANILLO:
+		var q: Vector2i = c + v
+		anda.append(_dentro(M, q) and (q == libre or q == Vector2i(int(M.jx), int(M.jy)) or M.transitable(q.x, q.y)))
+	# Grupos de casillas pisables seguidas en el anillo que tienen dentro alguna de los cuatro lados (los índices pares).
+	var grupos := 0
+	if not anda.has(false):
+		return false
+	var ini := anda.find(false)
+	var en_grupo := false
+	var con_lado := false
+	for k in range(1, 9):
+		var j := (ini + k) % 8
+		if anda[j]:
+			en_grupo = true
+			if j % 2 == 0:
+				con_lado = true
+		else:
+			if en_grupo and con_lado:
+				grupos += 1
+			en_grupo = false
+			con_lado = false
+	return grupos > 1
+
+## Cuántas casillas puede alejarse esa cosa de su sitio paseando (0 = no pasea).
+func radio(M, o: Dictionary, e: Dictionary) -> int:
+	if int(e["radio"]) >= 0:
+		return int(e["radio"])
+	var r := 0
+	var c := clase(o)
+	var casa: Vector2i = e["casa"]
+	var fijo: bool = int(o.get("vista", 0)) > 0 or str(o.get("guion", "")) != "" or str(o.get("tipo", "")) in ["prueba", "recoger"]
+	fijo = fijo or o.has("se_aparta") or o.has("bloquea") or o.has("sigue") or c == "pajaro" or c == ""
+	if not fijo and _cosas_en(M, casa, o) == 0 and not paso_obligado(M, casa):
+		if o.has("pasea"):
+			r = clampi(int(str(o["pasea"])) if str(o["pasea"]).is_valid_int() else 0, 0, 3)
+		elif not bool(M.mapa.get("interior", false)):
+			r = int(cfg.get("pasea_animal", 2)) if c == "animal" else int(cfg.get("pasea_persona", 1))
+	e["radio"] = r
+	return r
+
+## ¿Puede esa cosa dar ahora un paso a q?
+func _vale_paso(M, o: Dictionary, e: Dictionary, q: Vector2i) -> bool:
+	var casa: Vector2i = e["casa"]
+	var aqui := Vector2i(int(o["x"]), int(o["y"]))
+	if not _dentro(M, q) or maxi(absi(q.x - casa.x), absi(q.y - casa.y)) > int(e["radio"]):
+		return false
+	if q == Vector2i(int(M.jx), int(M.jy)) or not M.transitable(q.x, q.y) or _cosas_en(M, q) > 0:
+		return false
+	if M._en_salida.has(q) or M.salto_de(q.x, q.y) != "":
+		return false
+	for v in CUATRO:
+		if M._en_salida.has(q + v):
+			return false  # delante de una puerta o de una salida no se para nadie
+	if bool(M.casilla(q.x, q.y).get("encuentro", false)) and not bool(M.casilla(casa.x, casa.y).get("encuentro", false)):
+		return false  # la gente de la calle no se mete en la hierba alta
+	if paso_obligado(M, q, aqui):
+		return false
+	# Tampoco se pone en la única casilla desde la que se llega a otra persona o a otra cosa (un cartel en un rincón).
+	for v in CUATRO:
+		var vecina: Vector2i = q + v
+		if vecina == aqui or M.objeto_en(vecina.x, vecina.y) == null:
+			continue
+		var entradas := 0
+		for w in CUATRO:
+			var e2: Vector2i = vecina + w
+			if e2 != q and _dentro(M, e2) and (e2 == aqui or e2 == Vector2i(int(M.jx), int(M.jy)) or M.transitable(e2.x, e2.y)):
+				entradas += 1
+		if entradas == 0:
+			return false
+	return true
+
+func _pasear(M, o: Dictionary, e: Dictionary, delta: float) -> void:
+	if float(e["anda"]) >= 0.0:
+		e["anda"] = float(e["anda"]) + delta / PASEO_DUR
+		if float(e["anda"]) >= 1.0:
+			e["anda"] = -1.0
+		return
+	e["pasea_t"] = float(e["pasea_t"]) - delta
+	if float(e["pasea_t"]) > 0.0:
+		return
+	e["pasea_t"] = _espera_paseo()
+	if radio(M, o, e) <= 0 or M.bloqueado or is_same(o, M._anda_cosa) or is_same(o, M._alerta) or not M.objeto_visible(o):
+		return
+	var aqui := Vector2i(int(o["x"]), int(o["y"]))
+	if maxi(absi(aqui.x - int(M.jx)), absi(aqui.y - int(M.jy))) <= 1 or Misiones.marca(o) != "":
+		return  # con el jugador al lado se queda quieto; quien tiene una misión, donde siempre
+	var orden := [0, 1, 2, 3]
+	for k in range(3, 0, -1):
+		var j := rng.randi_range(0, k)
+		var tmp: int = orden[k]
+		orden[k] = orden[j]
+		orden[j] = tmp
+	for k in orden:
+		var q: Vector2i = aqui + CUATRO[k]
+		if _vale_paso(M, o, e, q):
+			M._mover_cosa(o, q)
+			e["de"] = aqui
+			e["anda"] = 0.0
+			e["n"] = int(e["n"]) + 1
+			if q.x != aqui.x:
+				e["vuelta"] = q.x < aqui.x
+			pasos += 1
+			return
 
 func _indice(M, o: Dictionary) -> int:
 	var objetos: Array = M.mapa.get("objetos", [])
@@ -120,7 +274,7 @@ func sube(e: Dictionary) -> float:
 
 func _process(delta: float) -> void:
 	var M = _mundo()
-	if M == null or not M.visible or not activa:
+	if M == null or not M.visible or not activa or pausada:
 		return
 	if M.principal == null or not M.principal.pila.is_empty():
 		return  # con un texto, un menú o un combate abierto, el reloj no corre
@@ -144,6 +298,8 @@ func avanzar(M, delta: float) -> bool:
 		var e := _estado(i, o)
 		if c == "pajaro":
 			_pajaro(M, o, e, delta)
+		else:
+			_pasear(M, o, e, delta)
 		e["espera"] = float(e["espera"]) - delta
 		if float(e["espera"]) > 0.0:
 			continue
@@ -161,7 +317,7 @@ func avanzar(M, delta: float) -> bool:
 			var ahora := str(e["mira"]) if str(e["mira"]) != "" else str(o.get("mira", "abajo"))
 			e["mira"] = ds[(ds.find(ahora) + 1) % ds.size()]
 			giro_con_vista = true
-		else:
+		elif float(e["anda"]) < 0.0:
 			e["vuelta"] = not bool(e["vuelta"])
 		giros += 1
 	if giro_con_vista and M.activo():
@@ -197,12 +353,22 @@ func volando(M, o: Dictionary) -> bool:
 	return _mapa_visto == str(M.mapa_id) and i >= 0 and _est.has(i) and int(_est[i]["vuela"]) == 2
 
 ## Cómo se pinta ahora la cosa número i del mapa. {} = como siempre. Si no:
-## {"fuera": no se pinta, "mueve": Vector2 que se suma a su sitio, "espejo": bool, "b": usa el dibujo <sprite>_b, "alfa": 0..1}
+## {"fuera": no se pinta, "mueve": Vector2 que se suma a su sitio, "espejo": bool, "b": usa el dibujo <sprite>_b, "alfa": 0..1,
+##  "paso": 0, o 1 o 2 si va andando y toca ese dibujo de paso}
 func pinta(M, i: int, o: Dictionary) -> Dictionary:
 	if _mapa_visto != str(M.mapa_id) or not _est.has(i) or is_same(o, M._anda_cosa):
 		return {}
 	var e: Dictionary = _est[i]
-	var r := {"fuera": false, "mueve": Vector2(0, -sube(e)), "espejo": _en_espejo(o, e), "b": false, "alfa": 1.0}
+	var r := {"fuera": false, "mueve": Vector2(0, -sube(e)), "espejo": _en_espejo(o, e), "b": false, "alfa": 1.0, "paso": 0}
+	if float(e["anda"]) >= 0.0:
+		# De paseo: va de la casilla que deja a la suya, con sus dos pasos alternando (como quien anda por guion).
+		var f := clampf(float(e["anda"]), 0.0, 1.0)
+		var de: Vector2i = e["de"]
+		r["mueve"] = Vector2(de.x - int(o["x"]), de.y - int(o["y"])) * T * (1.0 - f)
+		r["paso"] = (1 + int(e["n"]) % 2) if (1.0 - f) > 0.42 else 0
+		if int(r["paso"]) == 0:
+			r["mueve"] += Vector2(0, -T / 16.0)
+		return r
 	var v := int(e["vuela"])
 	if v == 2:
 		r["fuera"] = true

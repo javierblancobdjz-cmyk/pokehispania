@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.20": [
+		{"que": "Paseos cortos", "donde": "Badajoz, Plaza de los Vecinos. Te llevo al centro: quédate quieto medio minuto y mira.", "mirar": "La gente da un paso cada 3 a 7 segundos sin alejarse de su sitio; los perros, hasta dos casillas.", "mapa": "badajoz 30,75"},
+		{"que": "Nadie te corta el paso", "donde": "Badajoz, plaza junto a las casas de los vecinos. Te llevo delante de una puerta.", "mirar": "No pisan puertas, salidas ni pasos estrechos y se paran si te pones al lado. ¿Estorba alguno?", "mapa": "badajoz 50,73"}
+	],
 	"0.6.19": [
 		{"que": "Gente y animales con vida", "donde": "En todos los mapas. Te llevo a la Plaza de los Vecinos de Badajoz, que está llena de gente.", "mirar": "Cada 2 a 5 segundos se giran (dibujo en espejo) y respiran. ¿Se nota bastante o lo quieres más?", "mapa": "badajoz 30,75"},
 		{"que": "Buitres que alzan el vuelo", "donde": "Sierra de San Pedro, rocas del norte. Te llevo a cuatro casillas de dos buitres posados.", "mirar": "Aletean; a dos casillas echan a volar y vuelven cuando te alejas. El dibujo de alas es mío.", "mapa": "sierra_san_pedro 27,5"},

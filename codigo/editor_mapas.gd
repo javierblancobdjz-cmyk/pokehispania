@@ -201,6 +201,8 @@ var hierba_con_zona := true
 ## Deja el editor listo: copia el mapa en memoria y mide a dónde se llega. Lo llama empezar().
 func preparar() -> void:
 	M = P.mundo
+	Vida.a_su_sitio(M)  # mundo vivo: quien haya paseado, a su casilla, y nadie se mueve con el editor abierto
+	Vida.pausada = true
 	mapa_id = str(M.mapa_id)
 	original = M.mapa
 	filas0 = (original.get("filas", []) as Array).duplicate()
@@ -222,6 +224,7 @@ func preparar() -> void:
 func devolver_mapa() -> void:
 	if fase == "probar":
 		_dejar_de_probar()
+	Vida.pausada = false
 	if M == null:
 		return
 	M.mapa = original

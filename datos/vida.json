@@ -8,5 +8,10 @@
 	"pajaros": ["casillas/buitre"],
 	"pajaro_cerca": 2,
 	"pajaro_vuelve_s": 8,
-	"pajaro_lejos": 4
+	"pajaro_lejos": 4,
+	"_leeme_paseos": "Fase 2. Quien pasea da un paso cada pasea_min a pasea_max segundos. Radio por defecto (casillas alrededor de su sitio): pasea_animal y pasea_persona; en el mapa se cambia con «pasea: N» (0 a 3) en la cosa.",
+	"pasea_min": 3,
+	"pasea_max": 7,
+	"pasea_animal": 2,
+	"pasea_persona": 1
 }
