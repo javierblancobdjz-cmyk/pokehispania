@@ -83,6 +83,8 @@ static func _senal(M, o: Dictionary) -> void:
 static func al_encuentro(M, zona: String) -> bool:
 	if zona != ZONA or not buscando() or not Datos.es_crepusculo() or combates() < num("combates", 30):
 		return false
+	if not load("res://codigo/guardianes.gd").deja_salir("viejo_risco"):
+		return false  # desde el 15-12 (GUARDIANES) pide además reputación 65
 	if Partida.primera_en_pie() < 0 or Partida.rng.randi() % max(1, num("uno_de", 50)) != 0:
 		return false
 	var o: Dictionary = _cosa(M, "viejo_risco")

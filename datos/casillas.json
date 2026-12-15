@@ -129,6 +129,16 @@
 		"sprite": "casillas/alfombra",
 		"color": "b8432f"
 	},
+	"$": {
+		"sprite": "casillas/pasaderas",
+		"color": "8fa3a6",
+		"vadear": true,
+		"nombre": "pasaderas (piedras en el agua: se cruzan con el poder «Vadear»)",
+		"mirar": [
+			"Piedras planas en el agua, una detrás de otra. Están mojadas y resbalan.",
+			"Un paso de piedras. La cigüeña negra lo cruza sin mirar; tú, todavía no."
+		]
+	},
 	"M": {
 		"sprite": "casillas/mesa",
 		"base": "s",

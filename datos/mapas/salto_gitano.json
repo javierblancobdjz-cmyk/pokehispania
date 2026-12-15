@@ -607,6 +607,39 @@
 			"texto": [
 				"Al pie de la peña hay un trozo de carne con algo encima. Al lado, un buitre caído, que apenas se mueve."
 			]
+		},
+		{
+			"x": 29,
+			"y": 14,
+			"tipo": "npc",
+			"sprite": "alimanas/capuchon",
+			"id": "umbraal",
+			"nombre": "Umbraal",
+			"guion": "combate",
+			"entrada": "jefe",
+			"guardian": "umbraal",
+			"red_inutil": "si",
+			"huye_turnos": "6",
+			"si_no_bandera": "vencido_umbraal",
+			"hora": "amanecer",
+			"especie": "capuchon",
+			"nivel": 18,
+			"mote": "Umbraal",
+			"cuaderno": "visto",
+			"recuerdo": "pluma_umbraal",
+			"texto": [
+				"Una sombra enorme pasa por encima del mirador y se posa en la baranda.",
+				"El guarda del parque: Ese es Umbraal. Lleva aquí desde antes que el parque.",
+				"Desde que quitaste aquel cebo, baja al mirador a mirar quién eres."
+			],
+			"texto_turnos": "El buitre negro es la rapaz más grande de Europa. | Hace el nido en lo alto de los árboles, no en las peñas.",
+			"texto_gana": [
+				"Umbraal te mira, abre las alas y se va hacia la peña. En el suelo deja una pluma negra."
+			],
+			"texto_se_va": "Umbraal se cansa de mirarte. Abre las alas y se deja caer hacia la peña.",
+			"texto_pierde": [
+				"Cuando vuelves a mirar, la baranda está vacía. Umbraal volverá otro amanecer."
+			]
 		}
 	],
 	"mirar": [

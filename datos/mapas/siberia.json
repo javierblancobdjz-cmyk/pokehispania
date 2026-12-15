@@ -11,9 +11,9 @@
 		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
 		"E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E",
 		"E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E",
-		"E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE",
-		"E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE",
-		"Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE",
+		"E..~~~~~~~~~~~~~~~$~~~~~~~~~~~~~~~..jjjE",
+		"E.....~~~~~~~~~~~~$~~~~~~~~~.....jjjjjjE",
+		"Ejjj.........~~~~~$~~~~~~~~~~~E..jjjjjjE",
 		"EjjjjjE...............DDDDDDDD...jjjjj.E",
 		"Ejjjjj....E....jjjjjj....E.......jjj...E",
 		"E.jjj.........jjjjjjjj.................E",
@@ -228,6 +228,45 @@
 				"COTO DE LA SIBERIA. Jaral cerrado al paso.",
 				"Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa."
 			]
+		},
+		{
+			"x": 28,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "alimanas/zancanegra",
+			"id": "zanca",
+			"nombre": "la Abuela Zanca",
+			"guion": "combate",
+			"entrada": "jefe",
+			"guardian": "zanca",
+			"red_inutil": "si",
+			"huye_turnos": "6",
+			"si_no_bandera": "vencido_zanca",
+			"especie": "zancanegra",
+			"nivel": 24,
+			"mote": "Abuela Zanca",
+			"cuaderno": "visto",
+			"recuerdo": "pluma_zanca",
+			"texto": [
+				"El guarda del embalse: ¿Licencia de paseo? Hoy no te la pido: hoy se habla bajito.",
+				"Esa cigüeña negra es la más vieja del río. Aquí la llamamos la Abuela Zanca."
+			],
+			"texto_turnos": "La cigüeña negra es tímida: quiere ríos limpios y sitios donde nadie la moleste. | En invierno se va a África y en primavera vuelve.",
+			"texto_gana": [
+				"La Abuela Zanca da tres pasos largos por el agua, sin prisa, y se va río arriba. En la orilla queda una pluma negra con brillo verde."
+			],
+			"texto_se_va": "La Abuela Zanca se cansa de ti. Abre las alas y se va río arriba, rozando el agua.",
+			"texto_pierde": [
+				"Cuando vuelves a mirar, en el río solo queda el reflejo de los juncos. La Abuela Zanca volverá."
+			]
+		},
+		{
+			"x": 18,
+			"y": 2,
+			"tipo": "objeto",
+			"objeto": "red_fina",
+			"cantidad": 3,
+			"bandera": "cogido_siberia_18_2"
 		}
 	],
 	"mirar": [

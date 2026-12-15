@@ -1,0 +1,69 @@
+{
+	"_leeme": "Los cuatro guardianes (codigo/guardianes.gd). Textos aprobados por Javier el 14-12-2026 (Drive POKEHISPANIA/naturalista_2026-12-14/textos_misiones_guardianes_2026-12-14.md). Lo que no viene de ese documento (grabado_antes, grabado_despues, texto_susto, falta, y las frases de «entra» y «se abre») es PROVISIONAL. Los combates están en los mapas (cosas con «guardian: id»); los niveles son orientativos.",
+	"guia_minima": 75,
+	"grabado_antes": "Un grabado antiguo en una losa: cuatro animales alrededor de un árbol. | Está muy gastado. Con la guía más llena sabrías decir qué animales son.",
+	"grabado": [
+		"La guía del museo: Este grabado lleva aquí más años que yo, y ya es decir. | Cuatro animales alrededor de un árbol: un buitre, un águila, un lince y una cigüeña negra. Cuentan que son los guardianes del campo. Yo creo que es un dibujo y ya está.",
+		"La Dra. Blanco entra a paso ligero, con los prismáticos al cuello.",
+		"Dra. Blanco: ¿Un dibujo? ¡El lince es el Viejo del Risco, seguro! | Paso uno: los encontramos. Paso dos: no los molestamos. Paso tres: los apuntamos. No preguntes en qué orden."
+	],
+	"grabado_despues": "El grabado de los cuatro guardianes: un buitre, un águila, un lince y una cigüeña negra alrededor de un árbol. | Detrás del árbol hay algo pintado, muy borrado.",
+	"cierre": [
+		"Profesora Encina: Cuatro plumas, un pincel y una guía casi llena. No está mal. | Sin las plantas, los hongos y los bichos pequeños, ninguno de los cuatro tendría casa. Apúntalo.",
+		"Dra. Blanco: Y el grabado del museo tiene un camino pintado detrás del árbol. ¿Adónde lleva? Ni idea. Ya lo veremos."
+	],
+	"guardianes": [
+		{
+			"id": "umbraal",
+			"nombre": "Umbraal",
+			"sitio": "Peña Falcón, en el Salto del Gitano, al amanecer",
+			"reputacion": 55,
+			"necesita": [
+				"campo_alarma_hecha"
+			],
+			"falta": "haber hecho «La señal de alarma»",
+			"poder": "poder_desde_arriba",
+			"poder_nombre": "Desde arriba",
+			"texto_poder": "Poder «Desde arriba»: en el Mapa se ven los pasos ocultos del sitio donde estás."
+		},
+		{
+			"id": "reina",
+			"nombre": "La Reina de la dehesa",
+			"sitio": "un alcornoque solo de la Dehesa del norte, al amanecer",
+			"reputacion": 60,
+			"sin_correr": true,
+			"poder": "poder_vista_larga",
+			"poder_nombre": "Vista larga",
+			"texto_susto": "Algo grande levanta el vuelo desde el alcornoque y se pierde hacia la sierra. | Has llegado con prisa. Hoy ya no vuelve: habrá que venir otro día, andando.",
+			"texto_poder": "Poder «Vista larga»: al entrar en un mapa, los objetos escondidos brillan un momento."
+		},
+		{
+			"id": "viejo_risco",
+			"nombre": "El Viejo del Risco",
+			"sitio": "Sierra de San Pedro",
+			"reputacion": 65,
+			"poder": "poder_rastreo",
+			"poder_nombre": "Rastreo",
+			"texto_ganar": [
+				"Dra. Blanco: No lo hemos cogido. Lo hemos conocido, que es mejor. | Mira el suelo: ha dejado un pincel de la oreja."
+			],
+			"texto_poder": "Poder «Rastreo»: en cada mapa salen huellas que llevan a la alimaña más rara que haya."
+		},
+		{
+			"id": "zanca",
+			"nombre": "La Abuela Zanca",
+			"sitio": "el río del embalse, en la Siberia",
+			"reputacion": 70,
+			"necesita": [
+				"campo_pinzas_hecha",
+				"campo_charca_hecha"
+			],
+			"falta": "haber hecho «El visitante de las pinzas rojas» y «Una charca con vida»",
+			"sin_correr": true,
+			"poder": "poder_vadear",
+			"poder_nombre": "Vadear",
+			"texto_susto": "Una cigüeña negra echa a volar río arriba, sin un ruido. | Has llegado corriendo. Hoy ya no vuelve: habrá que venir otro día, despacio.",
+			"texto_poder": "Poder «Vadear»: se cruzan los pasos de piedras marcados en el agua."
+		}
+	]
+}

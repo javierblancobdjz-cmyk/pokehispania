@@ -82,3 +82,11 @@ texto: Una vitrina con monedas y cacharros de barro. El cartelito dice: «No toc
 COSA 7,3
 tipo: invisible
 texto: Una vitrina con una lápida escrita en árabe. Debajo, en un papel, alguien la ha traducido a mano.
+
+// ---- El grabado de los cuatro guardianes (15-12, codigo/guardianes.gd): en la pared del fondo. Se lee con el 75 % de la guía.
+COSA 4,0
+tipo: cosa
+sprite: casillas/grabado_guardianes
+id: grabado_guardianes
+guion: guardianes_grabado
+texto: Un grabado antiguo.

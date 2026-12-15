@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.54": [
+		{"que": "El grabado del museo", "donde": "Museo de la Alcazaba, pared del fondo. Se lee con el 75 % de la guía estudiada.", "mirar": "Hablan la guía y la Dra. Blanco y se abre «Los cuatro guardianes» (sale en Menú → Misiones).", "mapa": "museo 4,1"},
+		{"que": "Umbraal y la Reina", "donde": "Mirador del Salto del Gitano (reputación 55) y alcornoque de la Dehesa del norte (60). De 6 a 9.", "mirar": "La red no sirve y a los seis turnos se van. A la Reina no se llega corriendo.", "mapa": "dehesa_norte 18,18"},
+		{"que": "El Viejo y la Abuela Zanca", "donde": "El lince pide ahora reputación 65. La cigüeña, en el río de la Siberia, pide 70 y dos misiones.", "mirar": "Los niveles (18, 20, 24) son orientativos: decid si quedan fáciles o imposibles.", "mapa": "siberia 28,6"},
+		{"que": "Cuatro poderes para siempre", "donde": "Desde arriba (al cerrar el Mapa), Vista larga y Rastreo (al entrar en un mapa), Vadear.", "mirar": "Pasos ocultos con un aro, objetos escondidos que brillan, huellas a la más rara."},
+		{"que": "Pasaderas en el embalse", "donde": "La Siberia: tres piedras en el agua, al norte del guarda del embalse. Solo con «Vadear».", "mirar": "Llevan a un islote con un premio. Sin el poder, no se pisan.", "mapa": "siberia 18,7"}
+	],
 	"0.6.53": [
 		{"que": "Diez misiones de naturalista", "donde": "Menú → Misiones las lista aparte. Quien tiene una lleva aviso amarillo. Hace falta el Cuaderno.", "mirar": "Se mira, se avisa y se arregla; nunca se toca. Equivocarse se explica y se repite, sin castigo."},
 		{"que": "Badajoz, Salto y Vegas", "donde": "Vicente en la orilla del Guadiana (tras la riada); el guarda del Salto (ya vencido); la Dra. Blanco.", "mirar": "Tres galápagos, el cebo al pie de la peña y tres cangrejos rojos. Prueba a elegir «Cogerlo».", "mapa": "badajoz 12,77"},

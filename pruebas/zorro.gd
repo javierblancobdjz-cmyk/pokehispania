@@ -146,6 +146,7 @@ func _correr() -> void:
 	P.pulsar("aceptar")  # Continuar
 	await cuadros(5)
 	M = P.mundo
+	Partida.datos["reputacion"] = 65  # desde el 15-12 (GUARDIANES) el Viejo del Risco pide reputación 65
 	Datos._noche_forzada = 0
 
 	# ---------------------------------------------------------------- A. datos del zorro

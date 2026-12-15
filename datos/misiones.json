@@ -3268,6 +3268,12 @@
 			"x": 10,
 			"y": 12
 		},
+		"reina": {
+			"nombre": "la Reina de la dehesa",
+			"mapa": "dehesa_norte",
+			"x": 18,
+			"y": 17
+		},
 		"pinchadiscos": {
 			"nombre": "el Dani",
 			"mapa": "discoteca",
@@ -3682,6 +3688,12 @@
 			"x": 6,
 			"y": 5
 		},
+		"grabado_guardianes": {
+			"nombre": "grabado_guardianes",
+			"mapa": "museo",
+			"x": 4,
+			"y": 0
+		},
 		"utillero_vivero": {
 			"nombre": "el utillero",
 			"mapa": "nuevo_vivero",
@@ -3970,6 +3982,12 @@
 			"x": 9,
 			"y": 24
 		},
+		"umbraal": {
+			"nombre": "Umbraal",
+			"mapa": "salto_gitano",
+			"x": 29,
+			"y": 14
+		},
 		"sacristana_almocovar": {
 			"nombre": "la sacristana de Santa María",
 			"mapa": "santa_maria_almocovar",
@@ -4005,6 +4023,12 @@
 			"mapa": "siberia",
 			"x": 11,
 			"y": 21
+		},
+		"zanca": {
+			"nombre": "la Abuela Zanca",
+			"mapa": "siberia",
+			"x": 28,
+			"y": 5
 		},
 		"ramiro": {
 			"nombre": "Ramiro, el corchero",

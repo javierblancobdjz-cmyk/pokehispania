@@ -443,6 +443,9 @@ func abrir_menu() -> void:
 		elif que == "Mapa":
 			if await ver_region():
 				break  # ha viajado: el menú se cierra
+			if Partida.bandera("poder_desde_arriba"):
+				load("res://codigo/guardianes.gd").tras_mapa(mundo)  # poder «Desde arriba»: los pasos ocultos del sitio
+				break
 		elif que.begins_with("Aviso de misión"):
 			# Se enciende o se apaga la flecha que señala el siguiente paso; queda guardado con la partida.
 			Partida.datos["guia"] = not Partida.guia_activa()
@@ -737,6 +740,7 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	c.captura_fija = bool(extra.get("captura", false))
 	c.red_inutil = bool(extra.get("red_inutil", false))
 	c.huye_turnos = int(extra.get("huye_turnos", 0))
+	c.entre_turnos = (extra.get("entre_turnos", []) as Array).duplicate()
 	c.texto_se_va = str(extra.get("texto_se_va", ""))
 	c.retador = (extra.get("retador", {}) as Dictionary).duplicate()
 	abrir(c)

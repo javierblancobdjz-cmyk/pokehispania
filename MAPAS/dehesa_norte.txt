@@ -29,7 +29,7 @@ MAPA
 13 E.TTTT.....~~~~~~..jjjjj.....E
 14 E.WPW#.E....~~~~...jjjjj..E..E
 15 E......,,,,,,,,,,,,,,,,,,,,.jE
-16 EE..f.,.jj.E...ZZ....E....,.jE
+16 EE..f.,.jj.E...ZZY...E....,.jE
 17 E.....,..........f........,..E
 18 UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE
 19 E.....,...................,.EE
@@ -82,6 +82,8 @@ COSA 26,18
 tipo: npc
 sprite: personas/vaquero
 id: vaquero_cipriano
+avisa_guardian: reina
+texto_avisa: Cipriano: Por ese alcornoque no pasa nadie con prisa. Ahí se posa la Reina. | Yo la llevo viendo desde chico. Y ella a mí, que es peor.
 nombre: Cipriano, el vaquero
 guion: combate
 bloquea: si
@@ -263,6 +265,33 @@ tipo: cosa
 sprite: casillas/junco
 si_bandera: campo_charca_hecha
 texto: Juncos nuevos. Entre ellos croa algo.
+
+// ---- GUARDIÁN: la Reina de la dehesa, una Hombrera (águila imperial) vieja, posada al amanecer en el alcornoque solo
+// de 18,16 (puesto el 15-12 para ella). Reputación 60. Si se llega corriendo, se va hasta otro día. Poder «Vista larga».
+COSA 18,17
+tipo: npc
+sprite: alimanas/hombrera
+id: reina
+nombre: la Reina de la dehesa
+guion: combate
+entrada: jefe
+guardian: reina
+red_inutil: si
+huye_turnos: 6
+si_no_bandera: vencido_reina
+hora: amanecer
+especie: hombrera
+nivel: 20
+mote: Reina
+cuaderno: visto
+recuerdo: pluma_reina
+texto: En la rama más baja del alcornoque hay un águila grande, con los hombros blancos. No se mueve. Te está midiendo.
+texto_turnos: El águila imperial ibérica solo vive en la península ibérica. | Las manchas blancas de los hombros la delatan de lejos.
+texto_gana: La Reina te mira un momento más y echa a volar hacia la sierra. En el suelo queda una pluma con una mancha blanca.
+// PROVISIONAL (no viene del documento aprobado)
+texto_se_va: La Reina se cansa de ti. Dos aletazos y ya es un punto sobre la sierra.
+// PROVISIONAL
+texto_pierde: Cuando vuelves a mirar, el alcornoque está vacío. La Reina volverá otro amanecer.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

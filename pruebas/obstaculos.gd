@@ -71,6 +71,12 @@ func _correr() -> void:
 			if o.has("si_bandera"):
 				Partida.poner_bandera(str(o["si_bandera"]))
 			# Y la hora justa, si solo está a ciertas horas («hora: crepusculo», el Viejo del Risco).
+			# Un guardián (15-12) pide además la búsqueda abierta, reputación y sus misiones (codigo/guardianes.gd).
+			if o.has("guardian"):
+				Partida.poner_bandera("guardianes_abierta")
+				Partida.datos["reputacion"] = 100
+				for b in load("res://codigo/guardianes.gd").de(str(o["guardian"])).get("necesita", []):
+					Partida.poner_bandera(str(b))
 			Datos._hora_forzada = {"crepusculo": 7, "no_crepusculo": 12, "amanecer": 7, "no_amanecer": 12}.get(str(o.get("hora", "")), -1)
 			if not M.objeto_visible(o):
 				mal.append("%s %d,%d no se puede hacer aparecer" % [id, o["x"], o["y"]])

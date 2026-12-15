@@ -92,8 +92,10 @@ static func pintar(M) -> void:
 	var w: float = UI.ancho_t(s, tam, 900) + 78.0 * k
 	var r := Rect2((v.x - w) / 2.0, 104.0 * k, w, 44.0 * k)
 	UI.caja(M, r, UI.TARJETA, 22.0 * k)
-	hoja(M, r.position + Vector2(28.0, 22.0) * k, 26.0 * k, color())
-	UI.texto_t(M, Vector2(r.position.x + 50.0 * k, r.position.y + 7.0 * k), s, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	var con_hoja: bool = (_avisos[0] as Array).size() < 3  # los avisos de los poderes van sin hojita
+	if con_hoja:
+		hoja(M, r.position + Vector2(28.0, 22.0) * k, 26.0 * k, color())
+	UI.texto_t(M, Vector2(r.position.x + (50.0 if con_hoja else 39.0) * k, r.position.y + 7.0 * k), s, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 
 ## La hojita: centro c, alto a, de su color, con su nervio.
 static func hoja(ci: CanvasItem, c: Vector2, a: float, col: Color) -> void:

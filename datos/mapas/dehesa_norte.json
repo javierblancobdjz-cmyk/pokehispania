@@ -25,7 +25,7 @@
 		"E.TTTT.....~~~~~~..jjjjj.....E",
 		"E.WPW#.E....~~~~...jjjjj..E..E",
 		"E......,,,,,,,,,,,,,,,,,,,,.jE",
-		"EE..f.,.jj.E...ZZ....E....,.jE",
+		"EE..f.,.jj.E...ZZY...E....,.jE",
 		"E.....,..........f........,..E",
 		"UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE",
 		"E.....,...................,.EE",
@@ -151,6 +151,8 @@
 			"tipo": "npc",
 			"sprite": "personas/vaquero",
 			"id": "vaquero_cipriano",
+			"avisa_guardian": "reina",
+			"texto_avisa": "Cipriano: Por ese alcornoque no pasa nadie con prisa. Ahí se posa la Reina. | Yo la llevo viendo desde chico. Y ella a mí, que es peor.",
 			"nombre": "Cipriano, el vaquero",
 			"guion": "combate",
 			"bloquea": "si",
@@ -388,6 +390,37 @@
 			"si_bandera": "campo_charca_hecha",
 			"texto": [
 				"Juncos nuevos. Entre ellos croa algo."
+			]
+		},
+		{
+			"x": 18,
+			"y": 17,
+			"tipo": "npc",
+			"sprite": "alimanas/hombrera",
+			"id": "reina",
+			"nombre": "la Reina de la dehesa",
+			"guion": "combate",
+			"entrada": "jefe",
+			"guardian": "reina",
+			"red_inutil": "si",
+			"huye_turnos": "6",
+			"si_no_bandera": "vencido_reina",
+			"hora": "amanecer",
+			"especie": "hombrera",
+			"nivel": 20,
+			"mote": "Reina",
+			"cuaderno": "visto",
+			"recuerdo": "pluma_reina",
+			"texto": [
+				"En la rama más baja del alcornoque hay un águila grande, con los hombros blancos. No se mueve. Te está midiendo."
+			],
+			"texto_turnos": "El águila imperial ibérica solo vive en la península ibérica. | Las manchas blancas de los hombros la delatan de lejos.",
+			"texto_gana": [
+				"La Reina te mira un momento más y echa a volar hacia la sierra. En el suelo queda una pluma con una mancha blanca."
+			],
+			"texto_se_va": "La Reina se cansa de ti. Dos aletazos y ya es un punto sobre la sierra.",
+			"texto_pierde": [
+				"Cuando vuelves a mirar, el alcornoque está vacío. La Reina volverá otro amanecer."
 			]
 		}
 	],

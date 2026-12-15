@@ -429,6 +429,7 @@ func diario() -> Array:
 			que2 = "Hecho lo difícil: vuelve a ver %s." % _a(sec_marcha[i]["la_da"])
 		pags.append("Secundaria en marcha (%d de %d): «%s». %s" % [i + 1, sec_marcha.size(), sec_marcha[i]["titulo"], que2])
 	pags.append_array(load("res://codigo/campo.gd").diario())  # las de naturalista
+	pags.append_array(load("res://codigo/guardianes.gd").diario())  # los cuatro guardianes
 	if not sec_hechas.is_empty():
 		pags.append_array(_en_paginas("Secundarias cumplidas (%d de %d)" % [sec_hechas.size(), secundarias().size()], sec_hechas))
 	if not hechas.is_empty():

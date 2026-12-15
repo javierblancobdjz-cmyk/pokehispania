@@ -121,6 +121,17 @@
 			"texto": [
 				"Una vitrina con una lápida escrita en árabe. Debajo, en un papel, alguien la ha traducido a mano."
 			]
+		},
+		{
+			"x": 4,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/grabado_guardianes",
+			"id": "grabado_guardianes",
+			"guion": "guardianes_grabado",
+			"texto": [
+				"Un grabado antiguo."
+			]
 		}
 	]
 }

@@ -129,6 +129,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	if CartelSitio.de_mapa(id) != "":
 		Partida.datos["sitio"] = CartelSitio.de_mapa(id)
 	_anotar()
+	load("res://codigo/guardianes.gd").al_cargar(self)  # poderes: brillan los objetos escondidos y salen huellas
 	queue_redraw()
 
 ## Al continuar una partida: si donde se guardó ya no se puede estar (el mapa ha cambiado y ahí hay ahora una casa o
@@ -201,6 +202,8 @@ func objeto_visible(o: Dictionary) -> bool:
 		return false
 	if o.has("si_no_bandera") and Partida.bandera(o["si_no_bandera"]):
 		return false
+	if o.has("guardian") and not load("res://codigo/guardianes.gd").visible(o):
+		return false  # un guardián: solo con la búsqueda abierta, la reputación y lo que pida (codigo/guardianes.gd)
 	if str(o.get("aparece", "")) == "encuentro":
 		return false  # no está en el mapa: sale como encuentro de la hierba (el Viejo del Risco, codigo/lince.gd)
 	match str(o.get("hora", "")):  # «hora: crepusculo» = solo al amanecer o al atardecer (el Viejo del Risco)
@@ -225,6 +228,8 @@ func transitable(x: int, y: int) -> bool:
 		return true  # creador en modo fantasma: pasa por todo lo que esté dentro del mapa
 	if casilla(x, y).get("solido", false):
 		return false
+	if casilla(x, y).get("vadear", false) and not Partida.bandera("poder_vadear"):
+		return false  # las pasaderas: solo con el poder «Vadear» (codigo/guardianes.gd)
 	var o = objeto_en(x, y)
 	return o == null or str(o.get("oculto", "")) == "si"  # un objeto escondido no estorba
 
@@ -243,6 +248,8 @@ func _process(delta: float) -> void:
 	if aviso_corto_t > 0.0:
 		aviso_corto_t -= delta
 		queue_redraw()
+	if load("res://codigo/guardianes.gd").activo():
+		queue_redraw()  # los poderes de los guardianes: brillos, pasos ocultos y huellas
 	_aviso_t += delta
 	if _aviso_t > 0.16:
 		_aviso_t = 0.0
@@ -482,6 +489,7 @@ func _al_entrar() -> void:
 ## Misiones que empiezan solas o que se cumplen al llegar a un sitio. Devuelve si ha pasado algo.
 func _misiones_al_pisar() -> bool:
 	await load("res://codigo/campo.gd").al_pisar(self)  # en la cueva de los murciélagos no se corre
+	await load("res://codigo/guardianes.gd").al_pisar(self)  # a la Reina y a la Abuela Zanca no se llega corriendo
 	if not Misiones.algo_al_pisar(mapa_id, jx, jy):
 		return false
 	bloqueado = true
@@ -740,6 +748,8 @@ func _guion(o: Dictionary) -> void:
 	await _guion_de_siempre(o)
 	if tenia and principal.pila.is_empty():
 		await C.al_hablar(self, o)
+	if o.has("avisa_guardian") and principal.pila.is_empty():
+		await load("res://codigo/guardianes.gd").avisa(self, o)  # Cipriano y la Reina
 
 func _guion_de_siempre(o: Dictionary) -> void:
 	var P = principal
@@ -778,6 +788,8 @@ func _guion_de_siempre(o: Dictionary) -> void:
 			await Juegos.guion_montanera(self, o)
 		"campo":  # una cosa de una misión suelta de naturalista (codigo/campo.gd)
 			await load("res://codigo/campo.gd").guion(self, o)
+		"guardianes_grabado":
+			await load("res://codigo/guardianes.gd").guion_grabado(self, o)
 		"campo_parcela":
 			await load("res://codigo/campo.gd").guion_parcela(self, o)
 		"tarea_campo":  # las tres tareas que recuperan la reputación, una al día (codigo/reputacion.gd)
@@ -1045,7 +1057,7 @@ func _guion_combate(o: Dictionary) -> void:
 		return
 	var rival := rival_de(o)
 	var captura: bool = str(o.get("captura", "")) == "si"
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"red_inutil": str(o.get("red_inutil", "")) == "si", "huye_turnos": int(o.get("huye_turnos", 0)), "texto_se_va": " ".join(_trozos(o.get("texto_se_va", ""))), "reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura, "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"red_inutil": str(o.get("red_inutil", "")) == "si", "huye_turnos": int(o.get("huye_turnos", 0)), "texto_se_va": " ".join(_trozos(o.get("texto_se_va", ""))), "reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "entre_turnos": _trozos(o.get("texto_turnos", "")), "captura": captura, "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
 	if captura:
 		# Combate para capturar, marcar y soltar: debilitarla no vale.
 		if res == "victoria":
@@ -1081,6 +1093,7 @@ func _guion_combate(o: Dictionary) -> void:
 		texto.append("Recibes %s." % Misiones._texto_recompensa({"recompensa": [{"objeto": pr[0].strip_edges(), "cuantos": int(pr[1])}]}))
 	if o.has("texto_cierre"):
 		texto.append_array(o["texto_cierre"])
+	texto.append_array(load("res://codigo/guardianes.gd").al_vencer(o))  # un guardián: lo que se dice y su poder
 	if not texto.is_empty():
 		await P.decir(texto)
 	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)
@@ -2148,6 +2161,7 @@ func _draw() -> void:
 	_pintar_seguidores(cam)
 	Vida.pintar_sueltas(self, cam)  # mundo vivo: alimañas salvajes a la vista
 	Juegos.pintar(self, cam)  # juegos de moverse: ovejas de la cañada, bellotas y jabalíes de la montanera
+	load("res://codigo/guardianes.gd").pintar(self, cam)  # poderes de los guardianes: brillos, pasos ocultos y huellas
 	# Árboles y jugador, de arriba abajo: lo de más abajo tapa a lo de más arriba.
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))

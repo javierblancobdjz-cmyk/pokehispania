@@ -1,0 +1,17 @@
+// Losa grabada: cuatro animales alrededor de un árbol
+................
+.eeeeeeeeeeeeee.
+.eaaaaaaaaaaaae.
+.eaAaaaaaaaaAae.
+.eaaaaaeeaaaaae.
+.eaaaaeeeeaaaae.
+.eaaaaeeeeaaaae.
+.eaaaaaeeaaaaae.
+.eaaaaaAAaaaaae.
+.eaaaaaAAaaaaae.
+.eaAaaaAAaaaAae.
+.eaaaaaaaaaaaae.
+.eeeeeeeeeeeeee.
+................
+................
+................

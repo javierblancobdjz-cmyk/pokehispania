@@ -14,9 +14,9 @@ MAPA
 01 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
 02 E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E
 03 E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E
-04 E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE
-05 E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE
-06 Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE
+04 E..~~~~~~~~~~~~~~~$~~~~~~~~~~~~~~~..jjjE
+05 E.....~~~~~~~~~~~~$~~~~~~~~~.....jjjjjjE
+06 Ejjj.........~~~~~$~~~~~~~~~~~E..jjjjjjE
 07 EjjjjjE...............DDDDDDDD...jjjjj.E
 08 Ejjjjj....E....jjjjjj....E.......jjj...E
 09 E.jjj.........jjjjjjjj.................E
@@ -130,6 +130,39 @@ tipo: cosa
 sprite: personas/cadena
 si_no_bandera: jaral_abierto
 texto: COTO DE LA SIBERIA. Jaral cerrado al paso. | Guarda del coto: ¿Y a qué ibas a entrar tú ahí? Sin un motivo, no se pasa.
+
+// ---- GUARDIÁN: la Abuela Zanca, una Zancanegra (cigüeña negra) vieja, en el tramo tranquilo del río. Reputación 70 y
+// haber hecho las misiones de las pinzas rojas y de la charca. Se llega sin correr. Poder «Vadear»: las pasaderas ($) de
+// 18,4 a 18,6, que llevan al islote del embalse. Textos aprobados el 14-12.
+COSA 28,5
+tipo: npc
+sprite: alimanas/zancanegra
+id: zanca
+nombre: la Abuela Zanca
+guion: combate
+entrada: jefe
+guardian: zanca
+red_inutil: si
+huye_turnos: 6
+si_no_bandera: vencido_zanca
+especie: zancanegra
+nivel: 24
+mote: Abuela Zanca
+cuaderno: visto
+recuerdo: pluma_zanca
+texto: El guarda del embalse: ¿Licencia de paseo? Hoy no te la pido: hoy se habla bajito. | Esa cigüeña negra es la más vieja del río. Aquí la llamamos la Abuela Zanca.
+texto_turnos: La cigüeña negra es tímida: quiere ríos limpios y sitios donde nadie la moleste. | En invierno se va a África y en primavera vuelve.
+texto_gana: La Abuela Zanca da tres pasos largos por el agua, sin prisa, y se va río arriba. En la orilla queda una pluma negra con brillo verde.
+// PROVISIONAL (no viene del documento aprobado)
+texto_se_va: La Abuela Zanca se cansa de ti. Abre las alas y se va río arriba, rozando el agua.
+// PROVISIONAL
+texto_pierde: Cuando vuelves a mirar, en el río solo queda el reflejo de los juncos. La Abuela Zanca volverá.
+
+// El islote del embalse: solo se llega por las pasaderas, con el poder «Vadear».
+COSA 18,2
+tipo: objeto
+objeto: red_fina
+cantidad: 3
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

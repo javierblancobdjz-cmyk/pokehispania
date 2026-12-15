@@ -17,6 +17,8 @@ var aviso_red := ""  ## lo que se dice al intentar capturar en un combate que no
 var red_inutil := false       ## la red se lanza y se gasta, pero la alimaña siempre se zafa (el Viejo del Risco, 15-12)
 var huye_turnos := 0          ## si no es 0: pasados esos turnos sin ganarle, se va; el combate acaba en «se_va»
 var texto_se_va := ""         ## lo que se dice cuando se va
+var entre_turnos: Array = []  ## datos que se van diciendo entre turno y turno (los guardianes, 15-12)
+var _dicho_turno := 0
 var turnos := 0               ## turnos gastados (cada ronda de ataques, red, ungüento, cambio o huida fallida)
 var activo := 0
 var rival_en_red := false
@@ -207,6 +209,9 @@ func _bucle() -> void:
 			await P.decir(texto_se_va if texto_se_va != "" else "%s se va." % Alimana.nombre(rival))
 			_fin("se_va")
 			return
+		if not entre_turnos.is_empty() and turnos > _dicho_turno:
+			_dicho_turno = turnos
+			await P.decir(str(entre_turnos.pop_front()))
 		var op: int = await P.elegir("¿Qué hará %s?" % Alimana.nombre(mia()), [
 			"Luchar",
 			"Lanzar red (%d)" % (Partida.cuantos("red") + Partida.cuantos("red_fina")),

@@ -27,6 +27,21 @@
 		"clase": "recuerdo",
 		"descripcion": "Un mechón negro de la oreja del Viejo del Risco, enganchado en una jara. Al lince no se le tiene: se le deja vivir."
 	},
+	"pluma_umbraal": {
+		"nombre": "Pluma negra de Umbraal",
+		"clase": "recuerdo",
+		"descripcion": "Una pluma negra, larga como tu brazo. La dejó Umbraal en el mirador antes de volver a la peña."
+	},
+	"pluma_reina": {
+		"nombre": "Pluma de la Reina",
+		"clase": "recuerdo",
+		"descripcion": "Una pluma parda con una mancha blanca: de los hombros de la Reina de la dehesa."
+	},
+	"pluma_zanca": {
+		"nombre": "Pluma de la Abuela Zanca",
+		"clase": "recuerdo",
+		"descripcion": "Una pluma negra con brillo verde, de la cigüeña más vieja del río."
+	},
 	"pluma_vieja_cerezo": {
 		"nombre": "Pluma de la Vieja del Cerezo",
 		"clase": "recuerdo",

@@ -416,6 +416,33 @@ si_bandera: campo_alarma_dada
 si_no_bandera: campo_alarma_hecha
 texto: Al pie de la peña hay un trozo de carne con algo encima. Al lado, un buitre caído, que apenas se mueve.
 
+// ---- GUARDIÁN: Umbraal, un Capuchón (buitre negro) viejo. Baja al mirador al amanecer a quien hizo «La señal de alarma»
+// y tiene reputación 55. No se captura y se va a los 6 turnos. Deja el poder «Desde arriba». Textos aprobados el 14-12.
+COSA 29,14
+tipo: npc
+sprite: alimanas/capuchon
+id: umbraal
+nombre: Umbraal
+guion: combate
+entrada: jefe
+guardian: umbraal
+red_inutil: si
+huye_turnos: 6
+si_no_bandera: vencido_umbraal
+hora: amanecer
+especie: capuchon
+nivel: 18
+mote: Umbraal
+cuaderno: visto
+recuerdo: pluma_umbraal
+texto: Una sombra enorme pasa por encima del mirador y se posa en la baranda. | El guarda del parque: Ese es Umbraal. Lleva aquí desde antes que el parque. | Desde que quitaste aquel cebo, baja al mirador a mirar quién eres.
+texto_turnos: El buitre negro es la rapaz más grande de Europa. | Hace el nido en lo alto de los árboles, no en las peñas.
+texto_gana: Umbraal te mira, abre las alas y se va hacia la peña. En el suelo deja una pluma negra.
+// PROVISIONAL (no viene del documento aprobado)
+texto_se_va: Umbraal se cansa de mirarte. Abre las alas y se deja caer hacia la peña.
+// PROVISIONAL
+texto_pierde: Cuando vuelves a mirar, la baranda está vacía. Umbraal volverá otro amanecer.
+
 MIRAR
 23,0-35,9 Z: La Peña Falcón. En sus repisas crían buitres leonados, alimoches y cigüeñas negras.
 0,10-35,12 ~: El Tajo, encajonado. Cuentan que un gitano saltó de lado a lado huyendo de los guardias.
