@@ -15,6 +15,14 @@ const SEMITONO := {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 ## Efectos: tramos seguidos. dur en segundos; f0 -> f1 en Hz; onda: cuadrada, triangular, ruido o silencio;
 ## vol 0-1; ciclo de la cuadrada; cae: cuánto se apaga a lo largo del tramo (0 nada, 1 del todo).
 const EFECTOS := {
+	"ascensor_timbre": [  # el «din-don» del ascensor al llamarlo y al llegar
+		{"dur": 0.14, "f0": 1320, "f1": 1320, "onda": "triangular", "vol": 0.42, "cae": 0.9},
+		{"dur": 0.24, "f0": 990, "f1": 990, "onda": "triangular", "vol": 0.42, "cae": 0.95},
+	],
+	"ascensor_puertas": [  # las puertas que se cierran: un roce y un golpe sordo
+		{"dur": 0.22, "f0": 2600, "f1": 900, "onda": "ruido", "vol": 0.16, "cae": 0.4},
+		{"dur": 0.07, "f0": 150, "f1": 90, "onda": "triangular", "vol": 0.45, "cae": 0.9},
+	],
 	"timbre": [  # el timbre de la bici al montar: dos toques agudos
 		{"dur": 0.07, "f0": 2350, "f1": 2350, "onda": "triangular", "vol": 0.5, "cae": 0.8},
 		{"dur": 0.04, "f0": 2350, "f1": 2350, "onda": "triangular", "vol": 0.0, "cae": 0.0},

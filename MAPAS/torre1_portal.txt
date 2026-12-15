@@ -47,4 +47,4 @@ texto: La mesa de la portera: un transistor, un bolígrafo atado con cuerda y un
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-10,1 H: El ascensor. Sube al primero.
+10,1 H: El ascensor. Entra y elige piso.

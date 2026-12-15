@@ -46,5 +46,5 @@ texto: Una cama sin hacer. Debajo asoma un cubo.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-10,1 H: El ascensor, para subir al segundo.
-1,1 H: El ascensor, para bajar al portal.
+10,1 H: El ascensor. Entra y elige piso.
+1,1 H: El ascensor. Entra y elige piso.

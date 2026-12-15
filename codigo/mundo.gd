@@ -36,6 +36,7 @@ var bloqueado := false
 var rotulo_t := 0.0
 var aviso_corto := ""       ## aviso de un momento abajo del mapa («Zapatillas quitadas: despacio»)
 var aviso_corto_t := 0.0
+var viajes_ascensor := 0     ## cuántas veces se ha viajado en ascensor (lo miran las pruebas)
 var banda := {}            ## cartel del sitio cuyo nombre se enseña en una banda (al volver a un sitio ya presentado)
 var banda_t := 0.0
 var _beta := ""  # letrero de la versión beta; "-" si no toca
@@ -411,6 +412,8 @@ func _letra_de(id: String, x: int, y: int) -> String:
 func _al_llegar() -> void:
 	Partida.datos["pasos"] += 1
 	_anotar()
+	if await load("res://codigo/ascensor.gd").al_pisar(self):
+		return  # un ascensor: se elige la planta (15-12)
 	for s in mapa.get("salidas", []):
 		if s["x"] == jx and s["y"] == jy:
 			# De un sitio a otro (no al entrar o salir de una casa, un jaral o una cueva del mismo): fundido y cartel.

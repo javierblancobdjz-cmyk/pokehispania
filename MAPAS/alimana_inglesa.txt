@@ -47,7 +47,7 @@ adorno: si
 COSA 3,2
 tipo: cosa
 sprite: casillas/ascensor
-texto: El ascensor.
+texto: El ascensor. Entra y elige planta: va a las cinco.
 ancla: esquina
 adorno: si
 
@@ -83,5 +83,5 @@ texto: Abuelo: Antes esto eran huertas. Ahora son cinco plantas. Yo vengo por el
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 1,5: Por aquí se sube en la escalera mecánica.
-3,3-4,3: El ascensor. Sube directo a la cafetería de la cuarta planta.
+3,3-4,3: El ascensor. Entra y elige planta.
 0,0-19,11 Ǣ: Estantes de objetos: redes, cuerdas y cebos. Los precios, en cartelitos escritos a mano.

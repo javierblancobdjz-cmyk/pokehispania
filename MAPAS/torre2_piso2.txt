@@ -45,4 +45,4 @@ texto: Regaderas de tres tamaños. La pequeña es para el cactus.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-1,1 H: El ascensor, para bajar al primero.
+1,1 H: El ascensor. Entra y elige piso.

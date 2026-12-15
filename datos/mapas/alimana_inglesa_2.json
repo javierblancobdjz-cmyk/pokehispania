@@ -69,7 +69,7 @@
 			"tipo": "cosa",
 			"sprite": "casillas/ascensor",
 			"texto": [
-				"El ascensor."
+				"El ascensor. Entra y elige planta: va a las cinco."
 			],
 			"ancla": "esquina",
 			"adorno": "si"
@@ -134,7 +134,7 @@
 			"x2": 4,
 			"y2": 3,
 			"texto": [
-				"El ascensor. Baja directo a la planta de la calle."
+				"El ascensor. Entra y elige planta."
 			]
 		},
 		{

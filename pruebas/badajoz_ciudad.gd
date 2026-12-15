@@ -146,6 +146,20 @@ func libre(x: int, y: int) -> Vector2i:
 					return Vector2i(x + dx, y + dy)
 	return Vector2i(-1, -1)
 
+## En el cuadro del ascensor (15-12), elige la planta cuyo rótulo empieza así.
+func planta_ascensor(empieza: String) -> void:
+	for i in 60:
+		var d = P.pila.back() if not P.pila.is_empty() else null
+		if d is Dialogo and not d.opciones.is_empty() and d._ultima():
+			for k in d.opciones.size():
+				if str(d.opciones[k]).begins_with(empieza):
+					d.sel = k
+					await cuadros(2)
+					P.pulsar("aceptar")
+					await cuadros(3)
+					return
+		await cuadros(1)
+
 func _correr() -> void:
 	await cuadros(6)
 	P.pulsar("aceptar")
@@ -512,22 +526,24 @@ func _correr() -> void:
 	rb = await ir_a(3, 4)
 	await cuadros(20)
 	M.paso("arriba")
+	await planta_ascensor("Planta baja")
 	for i in 40:
 		await cuadros(1)
 		if M.mapa_id == plantas[0]:
 			break
 	await cuadros(6)
 	await pasar_textos()
-	ok(aqui(plantas[0], 3, 4), "el ascensor baja directo a la calle (%s)" % donde())
+	ok(aqui(plantas[0], 3, 4), "el ascensor baja a la calle si se elige la planta baja (%s)" % donde())
 	await cuadros(20)
 	M.paso("arriba")
+	await planta_ascensor("4.ª")
 	for i in 40:
 		await cuadros(1)
 		if M.mapa_id == plantas[4]:
 			break
 	await cuadros(6)
 	await pasar_textos()
-	ok(aqui(plantas[4]), "y desde la calle sube directo a la cafetería (%s)" % donde())
+	ok(aqui(plantas[4]), "y desde la calle sube a la cafetería eligiendo la cuarta (%s)" % donde())
 	M.cargar_mapa(plantas[0], 9, 10, "abajo")
 	await cuadros(3)
 	rb = await ir_a(9, 11)

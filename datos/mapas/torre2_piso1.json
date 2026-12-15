@@ -70,7 +70,7 @@
 			"y2": 1,
 			"solo": "H",
 			"texto": [
-				"El ascensor, para subir al segundo."
+				"El ascensor. Entra y elige piso."
 			]
 		},
 		{
@@ -80,7 +80,7 @@
 			"y2": 1,
 			"solo": "H",
 			"texto": [
-				"El ascensor, para bajar al portal."
+				"El ascensor. Entra y elige piso."
 			]
 		}
 	]

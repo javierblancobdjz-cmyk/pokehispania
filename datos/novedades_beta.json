@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.31": [
+		{"que": "Ascensor: se elige la planta", "donde": "Badajoz, La Alimaña Inglesa: entra en el ascensor (arriba a la izquierda).", "mirar": "Sale «¿A qué planta?» con las cinco y lo que hay en cada una. Vas a la que elijas, con timbre.", "mapa": "alimana_inglesa 3,4"},
+		{"que": "Quedarse en la planta", "donde": "En el cuadro del ascensor: «Quedarme aquí», «Volver» o tu propia planta.", "mirar": "No viajas: te quedas delante de la puerta."},
+		{"que": "Ascensor de las torres", "donde": "Badajoz, torres de Santa Marina: el ascensor del portal.", "mirar": "También se elige piso: del portal al segundo de una vez.", "mapa": "torre1_portal 10,2"}
+	],
 	"0.6.30": [
 		{"que": "Bici", "donde": "Vegas del Guadiana: habla con el mozo que está junto al camino.", "mirar": "Te regala la bici. Se monta y se baja con el botón de las zapatillas (tecla C).", "mapa": "vegas 10,7"},
 		{"que": "La bici no rueda en todas partes", "donde": "En bici, entra en la hierba alta, en una casa o en una cueva.", "mirar": "Te bajas sola y lo dice. Por camino y hierba corta va más rápido que al trote."},

@@ -1,0 +1,208 @@
+{
+	"_leeme": "Ascensores (15-12, D-POKEHISPANIA-ASCENSOR). Cada uno: nombre y plantas de abajo arriba. Por planta: mapa, rotulo (lo que sale en el cuadro «¿A qué planta?»), felpudos (casillas [columna, fila] que al pisarlas abren el cuadro) y llega ([columna, fila] donde se sale; si la puerta cambia según se suba o se baje: llega_subiendo y llega_bajando). El código: codigo/ascensor.gd.",
+	"almacenes": {
+		"nombre": "La Alimaña Inglesa",
+		"plantas": [
+			{
+				"mapa": "alimana_inglesa",
+				"rotulo": "Planta baja · Objetos",
+				"felpudos": [
+					[
+						3,
+						3
+					],
+					[
+						4,
+						3
+					]
+				],
+				"llega": [
+					3,
+					4
+				]
+			},
+			{
+				"mapa": "alimana_inglesa_1",
+				"rotulo": "1.ª · Bayas y plantas",
+				"felpudos": [
+					[
+						3,
+						3
+					],
+					[
+						4,
+						3
+					]
+				],
+				"llega": [
+					3,
+					4
+				]
+			},
+			{
+				"mapa": "alimana_inglesa_2",
+				"rotulo": "2.ª · Ataques",
+				"felpudos": [
+					[
+						3,
+						3
+					],
+					[
+						4,
+						3
+					]
+				],
+				"llega": [
+					3,
+					4
+				]
+			},
+			{
+				"mapa": "alimana_inglesa_3",
+				"rotulo": "3.ª · Cosas de Extremadura",
+				"felpudos": [
+					[
+						3,
+						3
+					],
+					[
+						4,
+						3
+					]
+				],
+				"llega": [
+					3,
+					4
+				]
+			},
+			{
+				"mapa": "alimana_inglesa_4",
+				"rotulo": "4.ª · Caldos y cafetería",
+				"felpudos": [
+					[
+						3,
+						3
+					],
+					[
+						4,
+						3
+					]
+				],
+				"llega": [
+					3,
+					4
+				]
+			}
+		]
+	},
+	"torre1": {
+		"nombre": "Torre 1 de Santa Marina",
+		"plantas": [
+			{
+				"mapa": "torre1_portal",
+				"rotulo": "Portal",
+				"felpudos": [
+					[
+						10,
+						1
+					]
+				],
+				"llega": [
+					10,
+					2
+				]
+			},
+			{
+				"mapa": "torre1_piso1",
+				"rotulo": "Primero",
+				"felpudos": [
+					[
+						10,
+						1
+					],
+					[
+						1,
+						1
+					]
+				],
+				"llega_subiendo": [
+					1,
+					2
+				],
+				"llega_bajando": [
+					10,
+					2
+				]
+			},
+			{
+				"mapa": "torre1_piso2",
+				"rotulo": "Segundo",
+				"felpudos": [
+					[
+						1,
+						1
+					]
+				],
+				"llega": [
+					1,
+					2
+				]
+			}
+		]
+	},
+	"torre2": {
+		"nombre": "Torre 2 de Santa Marina",
+		"plantas": [
+			{
+				"mapa": "torre2_portal",
+				"rotulo": "Portal",
+				"felpudos": [
+					[
+						10,
+						1
+					]
+				],
+				"llega": [
+					10,
+					2
+				]
+			},
+			{
+				"mapa": "torre2_piso1",
+				"rotulo": "Primero",
+				"felpudos": [
+					[
+						10,
+						1
+					],
+					[
+						1,
+						1
+					]
+				],
+				"llega_subiendo": [
+					1,
+					2
+				],
+				"llega_bajando": [
+					10,
+					2
+				]
+			},
+			{
+				"mapa": "torre2_piso2",
+				"rotulo": "Segundo",
+				"felpudos": [
+					[
+						1,
+						1
+					]
+				],
+				"llega": [
+					1,
+					2
+				]
+			}
+		]
+	}
+}
