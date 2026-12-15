@@ -200,6 +200,10 @@
 		"monfrague",
 		"jerte"
 	],
+	"de_ciudad": [
+		"alcazaba",
+		"murallas"
+	],
 	"sitios": {
 		"badajoz": {
 			"nombre": "Badajoz",
@@ -212,6 +216,12 @@
 				"laboratorio",
 				"tienda",
 				"museo",
+				"alcazaba",
+				"galera",
+				"espantaperros_bajo",
+				"espantaperros_alto",
+				"murallas",
+				"teatro",
 				"catedral",
 				"ayuntamiento",
 				"hospital",

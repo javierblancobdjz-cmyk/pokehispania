@@ -3199,6 +3199,30 @@
 			"x": 31,
 			"y": 5
 		},
+		"acomodador_teatro": {
+			"nombre": "el acomodador",
+			"mapa": "teatro",
+			"x": 9,
+			"y": 9
+		},
+		"letrista_murga": {
+			"nombre": "el letrista",
+			"mapa": "teatro",
+			"x": 6,
+			"y": 2
+		},
+		"costurera_murga": {
+			"nombre": "la costurera",
+			"mapa": "teatro",
+			"x": 3,
+			"y": 5
+		},
+		"nino_teatro": {
+			"nombre": "un niño",
+			"mapa": "teatro",
+			"x": 11,
+			"y": 7
+		},
 		"tia_paca": {
 			"nombre": "la tía Paca",
 			"mapa": "tienda",

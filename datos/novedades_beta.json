@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.17": [
+		{"que": "Teatro López de Ayala", "donde": "Badajoz, plaza de San Francisco, junto al quiosco de la música. Te llevo delante de la fachada.", "mirar": "Edificio nuevo con dibujo mío: ¿te vale la fachada y el sitio? Míralo y lee su texto.", "mapa": "badajoz 61,36"},
+		{"que": "La murga ensaya dentro", "donde": "Dentro del teatro. Te llevo al patio, delante del escenario.", "mirar": "Letrista, costurera, acomodador y una cesta con un ungüento. Textos míos. Nadie pelea.", "mapa": "teatro 6,4"},
+		{"que": "Alcazaba y murallas son ciudad", "donde": "Jardines de la Alcazaba. Te llevo a la hierba alta.", "mirar": "Arreglo: aquí ya no se ofrece la cuerda de huida, aunque haya alimañas en la hierba.", "mapa": "alcazaba 9,22"}
+	],
 	"0.6.16": [
 		{"que": "Paseo de murallas", "donde": "Badajoz, muralla del sur, junto al museo redondo. Te llevo al pie de la escalera: sube.", "mirar": "Mapa nuevo: camino de ronda con dos baluartes en punta, hierba con alimañas y dos cestas.", "mapa": "badajoz 52,62"},
 		{"que": "Baluartes en punta", "donde": "Arriba, en el paseo de murallas. Te llevo dentro del primer baluarte.", "mirar": "¿Se entiende la forma de punta? En la hierba salen gazapines, pinchurros y crotoras.", "mapa": "murallas 11,5"}

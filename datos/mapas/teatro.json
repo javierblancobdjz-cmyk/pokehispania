@@ -1,0 +1,135 @@
+{
+	"nombre": "Teatro López de Ayala",
+	"rotulo": "TEATRO LÓPEZ DE AYALA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxxxx",
+		"xeeeeeeeeeeeex",
+		"xeeeeeeeeeeeex",
+		"xssssssssssssx",
+		"xs==s==ss==s=x",
+		"xssssssssssssx",
+		"xs==s==ss==s=x",
+		"xssssssssssssx",
+		"xs==s==ss==s=x",
+		"xssssssssssssx",
+		"xxxxxxaaxxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 6,
+			"y": 10,
+			"a": "badajoz",
+			"ax": 61,
+			"ay": 35,
+			"dir": "abajo"
+		},
+		{
+			"x": 7,
+			"y": 10,
+			"a": "badajoz",
+			"ax": 61,
+			"ay": 35,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 9,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/vigilante",
+			"id": "acomodador_teatro",
+			"nombre": "el acomodador",
+			"texto": [
+				"Acomodador: Hoy hay ensayo y se puede mirar. En Carnaval aquí no cabe un alfiler: es el concurso de murgas."
+			]
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "letrista_murga",
+			"nombre": "el letrista",
+			"texto": [
+				"Letrista: Una murga son cuatro cosas: letra con guasa, bombo, caja y pito.",
+				"Letrista: La letra la pongo yo. Este año va de las obras del puente. Otra vez."
+			]
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/bombo",
+			"texto": [
+				"Un bombo de murga, con la piel remendada. Cuando suena, se callan hasta las cigüeñas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "costurera_murga",
+			"nombre": "la costurera",
+			"texto": [
+				"Costurera: Treinta disfraces iguales y ninguno de la misma talla. Así es una murga, criatura."
+			]
+		},
+		{
+			"x": 11,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_teatro",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: Yo de mayor quiero tocar el pito. El de la murga, digo."
+			]
+		},
+		{
+			"x": 12,
+			"y": 3,
+			"tipo": "objeto",
+			"sprite": "casillas/cesta",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Una cesta de pelucas y narices de cartón. Debajo hay algo que no es del disfraz."
+			],
+			"bandera": "cogido_teatro_12_3"
+		},
+		{
+			"x": 2,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"El escenario. Las tablas crujen justo donde pisa el del bombo."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 1,
+			"y1": 4,
+			"x2": 12,
+			"y2": 8,
+			"solo": "=",
+			"texto": [
+				"Los bancos del patio. El tuyo está libre: hoy solo hay ensayo."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 12,
+			"y2": 2,
+			"solo": "e",
+			"texto": [
+				"El escenario, con el telón recogido arriba. El telón pesa más que la murga entera."
+			]
+		}
+	]
+}

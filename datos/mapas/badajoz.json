@@ -41,10 +41,10 @@
 		"0^~~~~~~~ǧǧǧǧǧǧǒǒǒƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǹāāāǹ~ǎ«ªªI1W3ª«I",
 		"00~~~~~~~ķǧǧǧǧǧűǒǒƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKKAAAAAAAA,AAAAAAAAKKKǒǎāīāǎňǎRRRRRRRRRR",
 		"0E~~~~~~~ǧǧǧǧǧǧǒǒǒR7TTTTTTTTTTTTTTTTT7.8TTTTTTT7TǒǒR7T7TǒǒR.......KKK.ǎāāāǎ~ǎ,,,,,,,,,,",
-		"^0~~~~~~~ĺǧǧǧǧǧǒǒAR2ŜŝŜŝºªººªºªŴŵŴŴŵŴŵ.2251255522ǒǒR2252ǒǒRǐǐǐǐǐ,ǐǐǐǐǐǹāīāǹ~ǎTTTT888888",
-		"iE~~~~~~~ǧǧǧǧǧǧűǒKR6IIIIIIIIIIIIIIIIII.66W4162W32űǔRP226ǔǔRǐǒǒǒǒ,ǒǒǒǒǐǎāāāǎ~ǎºªºª222525",
-		"^^~~~~~~~ķǧǧǧǧǧǒKKRRǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧRRRĥRRRRĥRRRRRRRRRRRǐǒǒǒ,,,ǒǒǒǐǎāīāǎ~ǎ«IªIP21216",
-		"iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧŀǧŀǧǧǧĺǧǧǧŀǧŀǧǧǧ¡TTT87878878RT7TTTTRǐǒþ,ǒǒǒ,þǒǐǹāāāǹ~ǎRRRRRRRRRR",
+		"^0~~~~~~~ĺǧǧǧǧǧǒǒAR2ŜŝŜŝºªººªºªŴŵŴŴŵŴŵ.2251255522ǒǒR2252ǒǒRǐȅȅȅǐ,ǐǐǐǐǐǹāīāǹ~ǎTTTT888888",
+		"iE~~~~~~~ǧǧǧǧǧǧűǒKR6IIIIIIIIIIIIIIIIII.66W4162W32űǔRP226ǔǔRǐȅȅȅǒ,ǒǒǒǒǐǎāāāǎ~ǎºªºª222525",
+		"^^~~~~~~~ķǧǧǧǧǧǒKKRRǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧRRRĥRRRRĥRRRRRRRRRRRǐȅǒȅ,,,ǒǒǒǐǎāīāǎ~ǎ«IªIP21216",
+		"iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧŀǧŀǧǧǧĺǧǧǧŀǧŀǧǧǧ¡TTT87878878RT7TTTTRǐǒ,,ǒǒǒ,þǒǐǹāāāǹ~ǎRRRRRRRRRR",
 		"EE~~~~~~~ĺǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧǧƒǧǧǧǧǧǧǧǧªºªº15525221RºªººªºRǐǒǒ,ǒǒǒ,ǒǒǐǎāīāǎňǎ,,,,,,,,,,",
 		"^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧŀǧǧǧŀǧǧǧǧǧŀǧǧǧŀª«ªª4116PW26RªI««ªªRǐǒ,,ȅȅȅ,,ǒǐǎāāāǎ~ǎ7888TTTTǒ^",
 		"EE~~~~~~~ķǧǧǧǧǧçççǧǧǧǧǧļǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRRRRĥĥRRR,,,ǒȅȅȅǒ,ǒǐǹāīāǎBBRRRRRRRRRR",
@@ -280,6 +280,14 @@
 			"ax": 22,
 			"ay": 2,
 			"dir": "abajo"
+		},
+		{
+			"x": 61,
+			"y": 34,
+			"a": "teatro",
+			"ax": 6,
+			"ay": 9,
+			"dir": "arriba"
 		},
 		{
 			"x": 32,
@@ -4905,6 +4913,16 @@
 			"texto": [
 				"Un puesto de pesca: redes finas, corchos y, sobre hielo, lo que ha dado el río esta mañana."
 			]
+		},
+		{
+			"x": 60,
+			"y": 34,
+			"tipo": "cosa",
+			"sprite": "casillas/teatro",
+			"texto": [
+				"Teatro López de Ayala. Aquí se celebra el concurso de murgas del Carnaval de Badajoz, fiesta de interés turístico internacional."
+			],
+			"ancla": "esquina"
 		}
 	],
 	"mirar": [

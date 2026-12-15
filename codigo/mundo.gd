@@ -83,6 +83,9 @@ func es_salvaje(id: String) -> bool:
 	var m: Dictionary = Datos.mapa(id)
 	if not m.has("encuentros") and not bool(m.get("oscuro", false)):
 		return false
+	# Trozos de ciudad con mapa propio y hierba (la Alcazaba y las murallas de Badajoz): «de_ciudad» en datos/region.json.
+	if (Datos.region.get("de_ciudad", []) as Array).has(id):
+		return false
 	var sitios = Datos.region.get("sitios", {})
 	for s in sitios:
 		if typeof(sitios[s]) == TYPE_DICTIONARY and str(sitios[s].get("mapa", s)) == id and str(sitios[s].get("tipo", "")) == "ciudad":
