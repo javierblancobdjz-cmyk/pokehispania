@@ -646,6 +646,86 @@ planta: orquidea
 id: orquidea_claro
 
 
+// ---- Misión suelta 5, «El cervatillo solo» (15-12, codigo/campo.gd): Remedios, la pastora, y el cervatillo bajo la jara.
+COSA 8,22
+tipo: npc
+sprite: personas/pastora
+id: remedios_pastora
+nombre: Remedios, la pastora
+si_bandera: cuaderno
+texto: Remedios: En el monte, lo que parece solo casi nunca lo está.
+
+COSA 11,22
+tipo: cosa
+sprite: alimanas/gabatin
+guion: campo
+mision: cervatillo
+clave: cria
+si_bandera: campo_cervatillo_dada
+si_no_bandera: campo_cervatillo_hecha
+texto: Debajo de la jara, hecho un ovillo, hay un cervatillo moteado. No se mueve ni un pelo.
+
+// ---- Misiones sueltas 8 y 9 (15-12, codigo/campo.gd): la Profesora Encina junto al claro de la orquídea y las tres
+// marcas donde la Dra. Blanco quiere las cámaras.
+COSA 24,6
+tipo: npc
+sprite: personas/profesora
+id: encina_sierra
+nombre: la Profesora Encina
+si_bandera: cuaderno
+texto: Profesora Encina: En esta sierra hay más flores de las que se ven desde el camino.
+
+COSA 30,22
+tipo: cosa
+sprite: casillas/hueco_rayas
+guion: campo
+mision: camaras
+clave: c1
+si_bandera: campo_camaras_dada
+si_no_bandera: campo_camaras_c_c1
+texto_hecho: Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.
+texto: Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla.
+
+COSA 30,22
+tipo: cosa
+sprite: casillas/camara_trampa
+si_bandera: campo_camaras_c_c1
+texto: Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante.
+
+COSA 30,24
+tipo: cosa
+sprite: casillas/hueco_rayas
+guion: campo
+mision: camaras
+clave: c2
+si_bandera: campo_camaras_dada
+si_no_bandera: campo_camaras_c_c2
+texto_hecho: Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.
+texto: Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla.
+
+COSA 30,24
+tipo: cosa
+sprite: casillas/camara_trampa
+si_bandera: campo_camaras_c_c2
+texto: Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante.
+
+COSA 34,24
+tipo: cosa
+sprite: casillas/hueco_rayas
+guion: campo
+mision: camaras
+clave: c3
+si_bandera: campo_camaras_dada
+si_no_bandera: campo_camaras_c_c3
+texto_hecho: Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.
+texto: Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla.
+
+COSA 34,24
+tipo: cosa
+sprite: casillas/camara_trampa
+si_bandera: campo_camaras_c_c3
+texto: Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,10-17,12 ~: Una charca de sierra. En la orilla hay huellas: de ciervo, de jabalí y unas redondas, de gato grande.

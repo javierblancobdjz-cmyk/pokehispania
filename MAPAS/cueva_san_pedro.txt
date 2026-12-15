@@ -39,3 +39,41 @@ COSAS
 COSA 12,11
 tipo: objeto
 objeto: caldo
+
+// ---- Misión suelta 6, «La noche de los murciélagos» (15-12, codigo/campo.gd): cuatro grietas. Si se entra corriendo,
+// se espantan y se vuelve a la entrada.
+COSA 3,2
+tipo: cosa
+sprite: casillas/grieta_cueva
+guion: campo
+mision: murcielagos
+clave: g1
+si_bandera: campo_murcielagos_dada
+texto: Tapas la linterna con la mano y miras en la grieta: cinco murciélagos colgados, muy juntos.
+
+COSA 9,4
+tipo: cosa
+sprite: casillas/grieta_cueva
+guion: campo
+mision: murcielagos
+clave: g2
+si_bandera: campo_murcielagos_dada
+texto: En esta grieta hay tres, envueltos en sus alas como en una capa.
+
+COSA 15,6
+tipo: cosa
+sprite: casillas/grieta_cueva
+guion: campo
+mision: murcielagos
+clave: g3
+si_bandera: campo_murcielagos_dada
+texto: Aquí cuentas siete. Uno bosteza y enseña unos dientes diminutos.
+
+COSA 18,9
+tipo: cosa
+sprite: casillas/grieta_cueva
+guion: campo
+mision: murcielagos
+clave: g4
+si_bandera: campo_murcielagos_dada
+texto: Dos más, al fondo. Uno mueve una oreja; te ha oído respirar.

@@ -90,7 +90,8 @@ static func guion_planta(M, o: Dictionary) -> void:
 		Partida.guardar_solo()
 		return
 	var ops: Array = []
-	if Partida.bandera("camara") and not en_foto(id):
+	# Con la misión «La orquídea» en marcha, la Profesora presta la cámara para esa foto.
+	if (Partida.bandera("camara") or Partida.bandera("campo_orquidea_dada")) and not en_foto(id):
 		ops.append("Hacerle una foto")
 	ops.append("Arrancarla")
 	ops.append("Dejarla estar")
@@ -105,6 +106,7 @@ static func guion_planta(M, o: Dictionary) -> void:
 		Estudio.reputacion(-20, "Has querido arrancar una planta protegida")
 		print("HERBARIO arrancar ", id)
 		await P.decir(["Alargas la mano… y alguien carraspea detrás.", "Profesora Encina: Espera, espera. Esa no. | Es de las protegidas: quedan pocas y, arrancada, se muere en dos días. | Mírala cuanto quieras y, si tienes cámara, hazle una foto. Así te la llevas sin llevártela.", "La orquídea se queda en su sitio."])
+		await load("res://codigo/campo.gd").al_arrancar(P)  # la tarea de las bellotas, que devuelve +10
 	Partida.guardar_solo()
 
 # ---------------------------------------------------------------- el jardín

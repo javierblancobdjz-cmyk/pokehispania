@@ -315,6 +315,17 @@ guion: tarea_campo
 tarea: aves
 id: puesto_aves
 
+// ---- Misión suelta 7, «Las grullas» (15-12, codigo/campo.gd): el puesto desde el que se cuentan. Solo en invierno.
+COSA 27,9
+tipo: cosa
+sprite: casillas/puesto_aves
+guion: campo
+mision: grullas
+clave: puesto
+si_bandera: campo_grullas_dada
+si_no_bandera: campo_grullas_hecha
+texto: Un puesto de observación hecho con ramas de retama. Dentro cabe una persona agachada.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 19,4-24,7 ~: La charca del Revolcadero. En el barro de la orilla hay huellas de pezuña. Muchas.

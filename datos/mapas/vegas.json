@@ -270,6 +270,60 @@
 			"texto_despues": [
 				"Mozo: Dale aire a las ruedas de vez en cuando, chacho."
 			]
+		},
+		{
+			"x": 5,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cangrejo_rojo",
+			"guion": "campo",
+			"mision": "pinzas",
+			"clave": "c1",
+			"si_bandera": "campo_pinzas_dada",
+			"si_no_bandera": "campo_pinzas_hecha",
+			"texto": [
+				"Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto."
+			]
+		},
+		{
+			"x": 14,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cangrejo_rojo",
+			"guion": "campo",
+			"mision": "pinzas",
+			"clave": "c2",
+			"si_bandera": "campo_pinzas_dada",
+			"si_no_bandera": "campo_pinzas_hecha",
+			"texto": [
+				"Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto."
+			]
+		},
+		{
+			"x": 21,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/cangrejo_rojo",
+			"guion": "campo",
+			"mision": "pinzas",
+			"clave": "c3",
+			"si_bandera": "campo_pinzas_dada",
+			"si_no_bandera": "campo_pinzas_hecha",
+			"texto": [
+				"Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto."
+			]
+		},
+		{
+			"x": 10,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_vegas",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "dra_en_caceres",
+			"texto": [
+				"Dra. Blanco: Vengo de vez en cuando a mirar la orilla. Las charcas cambian de un mes para otro."
+			]
 		}
 	],
 	"mirar": [

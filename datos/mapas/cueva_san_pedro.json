@@ -49,6 +49,58 @@
 			"tipo": "objeto",
 			"objeto": "caldo",
 			"bandera": "cogido_cueva_san_pedro_12_11"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/grieta_cueva",
+			"guion": "campo",
+			"mision": "murcielagos",
+			"clave": "g1",
+			"si_bandera": "campo_murcielagos_dada",
+			"texto": [
+				"Tapas la linterna con la mano y miras en la grieta: cinco murciélagos colgados, muy juntos."
+			]
+		},
+		{
+			"x": 9,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/grieta_cueva",
+			"guion": "campo",
+			"mision": "murcielagos",
+			"clave": "g2",
+			"si_bandera": "campo_murcielagos_dada",
+			"texto": [
+				"En esta grieta hay tres, envueltos en sus alas como en una capa."
+			]
+		},
+		{
+			"x": 15,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/grieta_cueva",
+			"guion": "campo",
+			"mision": "murcielagos",
+			"clave": "g3",
+			"si_bandera": "campo_murcielagos_dada",
+			"texto": [
+				"Aquí cuentas siete. Uno bosteza y enseña unos dientes diminutos."
+			]
+		},
+		{
+			"x": 18,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/grieta_cueva",
+			"guion": "campo",
+			"mision": "murcielagos",
+			"clave": "g4",
+			"si_bandera": "campo_murcielagos_dada",
+			"texto": [
+				"Dos más, al fondo. Uno mueve una oreja; te ha oído respirar."
+			]
 		}
 	]
 }

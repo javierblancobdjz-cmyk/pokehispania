@@ -372,6 +372,8 @@ func marca(o: Dictionary) -> String:
 			return "!"
 		if m.get("la_da", "") == quien and (e == "vuelta" or (e == "activa" and cumplida(m)) or disponible(m)):
 			return "!"
+	if load("res://codigo/campo.gd").marca(quien):  # las misiones sueltas de naturalista
+		return "!"
 	return ""
 
 ## Lo que se lleva encima por encargo (misiones de llevar en marcha).
@@ -426,6 +428,7 @@ func diario() -> Array:
 		if estado(sec_marcha[i]["id"]) == "vuelta":
 			que2 = "Hecho lo difícil: vuelve a ver %s." % _a(sec_marcha[i]["la_da"])
 		pags.append("Secundaria en marcha (%d de %d): «%s». %s" % [i + 1, sec_marcha.size(), sec_marcha[i]["titulo"], que2])
+	pags.append_array(load("res://codigo/campo.gd").diario())  # las de naturalista
 	if not sec_hechas.is_empty():
 		pags.append_array(_en_paginas("Secundarias cumplidas (%d de %d)" % [sec_hechas.size(), secundarias().size()], sec_hechas))
 	if not hechas.is_empty():

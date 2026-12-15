@@ -171,6 +171,46 @@ texto: Mozo: ¿Vas a ir andando hasta Mérida? Criatura, con lo que hay de aquí
 texto_como: Con la bici vas mucho más rápido por caminos y hierba corta. | Se monta y se baja con el botón de las zapatillas (o la tecla C). Por la hierba alta, en las cuevas y dentro de las casas no rueda: te bajas sola.
 texto_despues: Mozo: Dale aire a las ruedas de vez en cuando, chacho.
 
+// ---- Misión suelta 3, «El visitante de las pinzas rojas» (15-12, codigo/campo.gd): tres cangrejos rojos. Se cuentan.
+COSA 5,3
+tipo: cosa
+sprite: casillas/cangrejo_rojo
+guion: campo
+mision: pinzas
+clave: c1
+si_bandera: campo_pinzas_dada
+si_no_bandera: campo_pinzas_hecha
+texto: Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto.
+
+COSA 14,3
+tipo: cosa
+sprite: casillas/cangrejo_rojo
+guion: campo
+mision: pinzas
+clave: c2
+si_bandera: campo_pinzas_dada
+si_no_bandera: campo_pinzas_hecha
+texto: Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto.
+
+COSA 21,3
+tipo: cosa
+sprite: casillas/cangrejo_rojo
+guion: campo
+mision: pinzas
+clave: c3
+si_bandera: campo_pinzas_dada
+si_no_bandera: campo_pinzas_hecha
+texto: Algo rojo se mueve entre el barro: un cangrejo rojo americano, con las pinzas en alto.
+
+// La Dra. Blanco vuelve a la orilla cuando ya vive en Cáceres, para la misión suelta de los cangrejos (codigo/campo.gd).
+COSA 10,5
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_vegas
+nombre: la Dra. Blanco
+si_bandera: dra_en_caceres
+texto: Dra. Blanco: Vengo de vez en cuando a mirar la orilla. Las charcas cambian de un mes para otro.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 1,1-24,2 ~: El Guadiana a su paso por las Vegas. De aquí sale el agua que riega las huertas.

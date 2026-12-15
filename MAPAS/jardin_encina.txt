@@ -196,3 +196,11 @@ sprite: casillas/hueco_rayas
 si_no_bandera: planta_dedalera
 texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
 
+// La parcela de las bellotas (misión suelta 8): aparece si alguna vez se quiso arrancar la orquídea. Devuelve +10.
+COSA 3,6
+tipo: cosa
+sprite: casillas/parcela_bellotas
+guion: campo_parcela
+id: parcela_bellotas
+si_bandera: parcela_bellotas
+texto: La parcela de las bellotas.

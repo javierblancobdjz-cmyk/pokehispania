@@ -304,6 +304,18 @@
 			"texto": [
 				"Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado."
 			]
+		},
+		{
+			"x": 3,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/parcela_bellotas",
+			"guion": "campo_parcela",
+			"id": "parcela_bellotas",
+			"si_bandera": "parcela_bellotas",
+			"texto": [
+				"La parcela de las bellotas."
+			]
 		}
 	]
 }

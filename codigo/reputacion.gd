@@ -81,7 +81,7 @@ static func pintar(M) -> void:
 	var UI = load("res://codigo/ui.gd")
 	var ahora := Time.get_ticks_msec()
 	if int(_avisos[0][1]) == 0:
-		_avisos[0][1] = ahora + 3500
+		_avisos[0][1] = ahora + (2000 if _avisos.size() > 1 else 3500)  # con varios en cola, más deprisa
 	if ahora > int(_avisos[0][1]):
 		_avisos.pop_front()
 		return

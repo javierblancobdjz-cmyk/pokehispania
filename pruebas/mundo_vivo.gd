@@ -310,7 +310,9 @@ func _correr() -> void:
 	M.jx = 11
 	ok(is_same(M.quien_me_ve(), fur), "y sí te ve a su izquierda: la vista va con la mirada")
 	ok(bool(Vida.pinta(M, numero(fur), fur)["espejo"]), "su dibujo se pinta en espejo: se ve hacia dónde mira")
-	ok(Vida.mira_de(M, gra) == "abajo" and not bool(Vida.pinta(M, numero(gra), gra).get("espejo", false)), "el guarda que mira abajo sigue mirando abajo")
+	# 15-12: ya no se mira su «espejo». Este guarda no tiene «vista» (reta hablando), así que de vez en cuando se da la vuelta
+	# como cualquier persona parada (al azar): con más cosas en el mapa el azar cae distinto y la comprobación fallaba a ratos.
+	ok(Vida.mira_de(M, gra) == "abajo" and Vida.direcciones(gra).is_empty(), "el guarda que mira abajo sigue mirando abajo")
 	await foto("mundo_vivo_2_guarda_girado")
 
 	# ---------------- 4. Los buitres: aletean, alzan el vuelo y vuelven

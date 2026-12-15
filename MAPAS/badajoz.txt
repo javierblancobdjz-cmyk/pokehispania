@@ -2801,6 +2801,45 @@ guion: tarea_campo
 tarea: basura
 id: basura_orilla
 
+// ---- Misión suelta 1, «Los de Florida» (15-12, codigo/campo.gd): Vicente, ya escarmentado, y tres galápagos al sol.
+COSA 12,76
+tipo: npc
+sprite: personas/mozo
+id: vicente_orilla
+nombre: Vicente, el del cubo
+si_bandera: riada_palmas
+texto: Vicente: Ya no suelto ninguno, ¡eh!
+
+COSA 9,75
+tipo: cosa
+sprite: alimanas/galapozo
+guion: campo
+mision: florida
+clave: g1
+si_bandera: campo_florida_dada
+si_no_bandera: campo_florida_hecha
+texto: Un galápago al sol. No tiene manchas rojas detrás del ojo: es un galápago leproso, de aquí.
+
+COSA 9,80
+tipo: cosa
+sprite: alimanas/orejarroja
+guion: campo
+mision: florida
+clave: g2
+si_bandera: campo_florida_dada
+si_no_bandera: campo_florida_hecha
+texto: Un galápago al sol. Tiene una mancha roja detrás de cada ojo: es de Florida.
+
+COSA 15,80
+tipo: cosa
+sprite: alimanas/galapozo
+guion: campo
+mision: florida
+clave: g3
+si_bandera: campo_florida_dada
+si_no_bandera: campo_florida_hecha
+texto: Otro galápago al sol. Sin manchas rojas: un galápago leproso.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.

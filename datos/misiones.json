@@ -2812,6 +2812,12 @@
 			"x": 10,
 			"y": 76
 		},
+		"vicente_orilla": {
+			"nombre": "Vicente, el del cubo",
+			"mapa": "badajoz",
+			"x": 12,
+			"y": 76
+		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
 			"mapa": "bar_ribera",
@@ -3256,6 +3262,12 @@
 			"x": 6,
 			"y": 15
 		},
+		"encina_charca": {
+			"nombre": "la Profesora Encina",
+			"mapa": "dehesa_norte",
+			"x": 10,
+			"y": 12
+		},
 		"pinchadiscos": {
 			"nombre": "el Dani",
 			"mapa": "discoteca",
@@ -3471,6 +3483,12 @@
 			"mapa": "jardin_encina",
 			"x": 11,
 			"y": 1
+		},
+		"parcela_bellotas": {
+			"nombre": "parcela_bellotas",
+			"mapa": "jardin_encina",
+			"x": 3,
+			"y": 6
 		},
 		"cuadrillero_flor": {
 			"nombre": "el cuadrillero escondido",
@@ -4102,6 +4120,18 @@
 			"x": 29,
 			"y": 2
 		},
+		"remedios_pastora": {
+			"nombre": "Remedios, la pastora",
+			"mapa": "sierra_san_pedro",
+			"x": 8,
+			"y": 22
+		},
+		"encina_sierra": {
+			"nombre": "la Profesora Encina",
+			"mapa": "sierra_san_pedro",
+			"x": 24,
+			"y": 6
+		},
 		"acomodador_teatro": {
 			"nombre": "el acomodador",
 			"mapa": "teatro",
@@ -4599,6 +4629,12 @@
 			"mapa": "vegas",
 			"x": 10,
 			"y": 6
+		},
+		"dra_blanco_vegas": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "vegas",
+			"x": 10,
+			"y": 5
 		},
 		"ventero": {
 			"nombre": "el ventero",

@@ -481,6 +481,7 @@ func _al_entrar() -> void:
 
 ## Misiones que empiezan solas o que se cumplen al llegar a un sitio. Devuelve si ha pasado algo.
 func _misiones_al_pisar() -> bool:
+	await load("res://codigo/campo.gd").al_pisar(self)  # en la cueva de los murciélagos no se corre
 	if not Misiones.algo_al_pisar(mapa_id, jx, jy):
 		return false
 	bloqueado = true
@@ -726,7 +727,21 @@ func texto_mirar(x: int, y: int) -> Array:
 
 # ---------------------------------------------------------------- guiones
 
+## Las misiones sueltas de naturalista (codigo/campo.gd): quien solo está para darlas habla de ellas lo primero; quien ya
+## tenía su oficio (el arca, la cámara, un combate) hace primero lo suyo y después, en la misma charla, la ofrece.
 func _guion(o: Dictionary) -> void:
+	var C = load("res://codigo/campo.gd")
+	if C.propio(o):
+		if await C.al_hablar(self, o):
+			return
+		await _guion_de_siempre(o)
+		return
+	var tenia: bool = C.marca(str(o.get("id", "")))
+	await _guion_de_siempre(o)
+	if tenia and principal.pila.is_empty():
+		await C.al_hablar(self, o)
+
+func _guion_de_siempre(o: Dictionary) -> void:
 	var P = principal
 	await load("res://codigo/estudio.gd").al_hablar(self, o)  # la guía: quien sabe de la que llevas la mira antes de decir lo suyo
 	if await Misiones.al_hablar(P, o):
@@ -761,6 +776,10 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"campo":  # una cosa de una misión suelta de naturalista (codigo/campo.gd)
+			await load("res://codigo/campo.gd").guion(self, o)
+		"campo_parcela":
+			await load("res://codigo/campo.gd").guion_parcela(self, o)
 		"tarea_campo":  # las tres tareas que recuperan la reputación, una al día (codigo/reputacion.gd)
 			await load("res://codigo/reputacion.gd").guion_tarea(self, o)
 		"planta":  # una planta del herbario puesta como cosa: la orquídea protegida, la dedalera (codigo/herbario.gd)

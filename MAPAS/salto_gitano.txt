@@ -405,6 +405,17 @@ hora: no_amanecer
 si_no_bandera: vencido_hombrera_castillo
 texto: En la almena hay plumas pardas y alguna blanca. Dicen que al amanecer se posa aquí un águila imperial.
 
+// ---- Misión suelta 2, «La señal de alarma» (15-12, codigo/campo.gd): el cebo al pie de la Peña Falcón. No se toca.
+COSA 21,8
+tipo: cosa
+sprite: casillas/cebo_buitre
+guion: campo
+mision: alarma
+clave: cebo
+si_bandera: campo_alarma_dada
+si_no_bandera: campo_alarma_hecha
+texto: Al pie de la peña hay un trozo de carne con algo encima. Al lado, un buitre caído, que apenas se mueve.
+
 MIRAR
 23,0-35,9 Z: La Peña Falcón. En sus repisas crían buitres leonados, alimoches y cigüeñas negras.
 0,10-35,12 ~: El Tajo, encajonado. Cuentan que un gitano saltó de lado a lado huyendo de los guardias.

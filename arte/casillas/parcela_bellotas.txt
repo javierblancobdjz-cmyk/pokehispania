@@ -1,0 +1,17 @@
+// La parcela de las bellotas del jardín de la Profesora Encina: tierra con brotes
+................
+................
+..BBBBBBBBBBBB..
+.BttttttttttttB.
+.BtgtttgtttgttB.
+.BtGtttGtttGttB.
+.BttttttttttttB.
+.BtttgtttgttttB.
+.BtttGtttGttttB.
+.BttttttttttttB.
+.BtgtttttttgttB.
+.BtGtttttttGttB.
+.BttttttttttttB.
+..BBBBBBBBBBBB..
+................
+................

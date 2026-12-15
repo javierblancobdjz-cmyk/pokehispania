@@ -920,6 +920,119 @@
 			"guion": "planta",
 			"planta": "orquidea",
 			"id": "orquidea_claro"
+		},
+		{
+			"x": 8,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "remedios_pastora",
+			"nombre": "Remedios, la pastora",
+			"si_bandera": "cuaderno",
+			"texto": [
+				"Remedios: En el monte, lo que parece solo casi nunca lo está."
+			]
+		},
+		{
+			"x": 11,
+			"y": 22,
+			"tipo": "cosa",
+			"sprite": "alimanas/gabatin",
+			"guion": "campo",
+			"mision": "cervatillo",
+			"clave": "cria",
+			"si_bandera": "campo_cervatillo_dada",
+			"si_no_bandera": "campo_cervatillo_hecha",
+			"texto": [
+				"Debajo de la jara, hecho un ovillo, hay un cervatillo moteado. No se mueve ni un pelo."
+			]
+		},
+		{
+			"x": 24,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "encina_sierra",
+			"nombre": "la Profesora Encina",
+			"si_bandera": "cuaderno",
+			"texto": [
+				"Profesora Encina: En esta sierra hay más flores de las que se ven desde el camino."
+			]
+		},
+		{
+			"x": 30,
+			"y": 22,
+			"tipo": "cosa",
+			"sprite": "casillas/hueco_rayas",
+			"guion": "campo",
+			"mision": "camaras",
+			"clave": "c1",
+			"si_bandera": "campo_camaras_dada",
+			"si_no_bandera": "campo_camaras_c_c1",
+			"texto_hecho": "Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.",
+			"texto": [
+				"Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla."
+			]
+		},
+		{
+			"x": 30,
+			"y": 22,
+			"tipo": "cosa",
+			"sprite": "casillas/camara_trampa",
+			"si_bandera": "campo_camaras_c_c1",
+			"texto": [
+				"Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante."
+			]
+		},
+		{
+			"x": 30,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/hueco_rayas",
+			"guion": "campo",
+			"mision": "camaras",
+			"clave": "c2",
+			"si_bandera": "campo_camaras_dada",
+			"si_no_bandera": "campo_camaras_c_c2",
+			"texto_hecho": "Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.",
+			"texto": [
+				"Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla."
+			]
+		},
+		{
+			"x": 30,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/camara_trampa",
+			"si_bandera": "campo_camaras_c_c2",
+			"texto": [
+				"Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante."
+			]
+		},
+		{
+			"x": 34,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/hueco_rayas",
+			"guion": "campo",
+			"mision": "camaras",
+			"clave": "c3",
+			"si_bandera": "campo_camaras_dada",
+			"si_no_bandera": "campo_camaras_c_c3",
+			"texto_hecho": "Atas la cámara al tronco y compruebas que mira al paso. Luego te apartas sin pisar nada.",
+			"texto": [
+				"Una marca de la Dra. Blanco en un tronco, a la altura de la rodilla."
+			]
+		},
+		{
+			"x": 34,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/camara_trampa",
+			"si_bandera": "campo_camaras_c_c3",
+			"texto": [
+				"Una cámara de la Dra. Blanco. Hace la foto sola cuando algo pasa por delante."
+			]
 		}
 	],
 	"mirar": [

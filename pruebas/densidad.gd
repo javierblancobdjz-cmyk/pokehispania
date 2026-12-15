@@ -248,7 +248,8 @@ func _correr() -> void:
 					hierba_sin.append(Vector2i(x, y))
 		# En la sierra hay 11 cosas detrás de pasos que abre la historia (el furtivo del paso, la jara alta): ya era así con 10;
 		# la 11.ª es la percha de «La anilla viajera» (23,6; 15-12), un recado de después de Herminia.
-		ok(sin.size() <= (11 if id == "sierra_san_pedro" else 0), "%s: se llega a todo lo que se llegaba (sin paso: %s)" % [id, str(sin)])
+		# La 12.ª (15-12) es la Profesora Encina junto al claro de la orquídea (misión suelta «La orquídea»), detrás del furtivo.
+		ok(sin.size() <= (12 if id == "sierra_san_pedro" else 0), "%s: se llega a todo lo que se llegaba (sin paso: %s)" % [id, str(sin)])
 		ok(hierba_sin.size() <= (47 if id == "sierra_san_pedro" else (40 if id == "dehesa_norte" else 0)), "%s: la hierba alta no queda encerrada (%d casillas solo saltando)" % [id, hierba_sin.size()])
 		for q in fotos[id]:
 			if M.transitable(q.x, q.y):

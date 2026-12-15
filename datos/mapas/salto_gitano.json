@@ -593,6 +593,20 @@
 			"texto": [
 				"En la almena hay plumas pardas y alguna blanca. Dicen que al amanecer se posa aquí un águila imperial."
 			]
+		},
+		{
+			"x": 21,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "casillas/cebo_buitre",
+			"guion": "campo",
+			"mision": "alarma",
+			"clave": "cebo",
+			"si_bandera": "campo_alarma_dada",
+			"si_no_bandera": "campo_alarma_hecha",
+			"texto": [
+				"Al pie de la peña hay un trozo de carne con algo encima. Al lado, un buitre caído, que apenas se mueve."
+			]
 		}
 	],
 	"mirar": [

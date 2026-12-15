@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.53": [
+		{"que": "Diez misiones de naturalista", "donde": "Menú → Misiones las lista aparte. Quien tiene una lleva aviso amarillo. Hace falta el Cuaderno.", "mirar": "Se mira, se avisa y se arregla; nunca se toca. Equivocarse se explica y se repite, sin castigo."},
+		{"que": "Badajoz, Salto y Vegas", "donde": "Vicente en la orilla del Guadiana (tras la riada); el guarda del Salto (ya vencido); la Dra. Blanco.", "mirar": "Tres galápagos, el cebo al pie de la peña y tres cangrejos rojos. Prueba a elegir «Cogerlo».", "mapa": "badajoz 12,77"},
+		{"que": "La charca y el cervatillo", "donde": "Profesora Encina en la charca de la Dehesa del norte; Remedios, la pastora, en San Pedro.", "mirar": "La charca cambia al volver tras andar un rato. El cervatillo: hay que volver al anochecer.", "mapa": "dehesa_norte 10,13"},
+		{"que": "Murciélagos, grullas y cámaras", "donde": "Tomasa y la Dra. Blanco en San Pedro; Ulpiano en los Llanos, solo de diciembre a febrero.", "mirar": "En la cueva, si corres vuelves a la entrada. En el puesto, si te asomas, las grullas se van."},
+		{"que": "La orquídea y los polinizadores", "donde": "Profesora Encina junto al claro de San Pedro; la capataza del Jerte, después de ganarle.", "mirar": "Si la arrancas (−20), siembra bellotas en el jardín de Encina (+10). En el Jerte, tres parejas.", "mapa": "sierra_san_pedro 24,7"}
+	],
 	"0.6.52": [
 		{"que": "Reputación ambiental", "donde": "Menú: junto al título, una hojita con un número de 0 a 100. Todas las partidas empiezan en 40.", "mirar": "La hoja se pone más verde al subir (cinco tonos). Nunca cierra ninguna puerta."},
 		{"que": "Qué la sube y qué la baja", "donde": "Apunta una planta o estudia una alimaña (+2). Fotografía la orquídea (+5). Intenta arrancarla (−20).", "mirar": "Sale un aviso pequeño arriba con la cuenta. La primera vez, una nota de la Profesora Encina."},

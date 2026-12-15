@@ -1,0 +1,255 @@
+{
+	"_leeme": "Misiones sueltas de naturalista (codigo/campo.gd). Textos aprobados por Javier el 14-12-2026 (Drive POKEHISPANIA/naturalista_2026-12-14/textos_misiones_guardianes_2026-12-14.md). Las frases de apoyo que no están en ese documento (pendiente, lista, de día, lo que se ve en cada cosa) son PROVISIONALES. tipo: contar (mirar «cuantas» cosas y volver) o elegir (dos botones; el primero es el bueno; el otro se explica y se repite).",
+	"propios": [
+		"vicente_orilla",
+		"encina_charca",
+		"remedios_pastora",
+		"encina_sierra",
+		"dra_blanco_vegas"
+	],
+	"misiones": [
+		{
+			"id": "florida",
+			"titulo": "Los de Florida",
+			"da": "vicente_orilla",
+			"tipo": "contar",
+			"cuantas": 3,
+			"cuenta": "Galápagos mirados",
+			"necesita": [
+				"cuaderno"
+			],
+			"texto_inicio": "Vicente: Ya no suelto ninguno, ¡eh! Pero alguno quedó de antes. | Ahí abajo hay galápagos tomando el sol. ¿Sabes cuáles son de aquí y cuáles de Florida?",
+			"texto_pendiente": "Vicente: Ahí abajo, tomando el sol. Mira los tres y me dices cuál es de Florida.",
+			"texto_lista": "Ya has mirado los tres. Uno tiene manchas rojas detrás del ojo.",
+			"texto_fin": "Vicente: O sea, que el de las orejas rojas es el mío. Bueno, el que yo solté. | Vale: aviso al centro de recuperación y que vengan ellos. Yo no lo toco, que bastante lío armé.",
+			"reputacion": 10,
+			"motivo": "Has avisado de un galápago de Florida",
+			"ve": [
+				"galapozo",
+				"orejarroja"
+			],
+			"resumen": "Mira los tres galápagos de la orilla del Guadiana, en Badajoz, y dile a Vicente cuál es de Florida."
+		},
+		{
+			"id": "alarma",
+			"titulo": "La señal de alarma",
+			"da": "guarda_salto",
+			"tipo": "elegir",
+			"necesita": [
+				"cuaderno",
+				"vencido_guarda_salto"
+			],
+			"botones": [
+				"Avisar al guarda",
+				"Cogerlo"
+			],
+			"texto_inicio": "Guarda: Hoy no se ven buitres donde siempre. Mal asunto. | Si ves algo raro por la peña, no lo toques: vienes y me lo dices.",
+			"texto_pendiente": "Guarda: Mira al pie de la peña. Y si ves algo raro, no lo toques: vienes y me lo dices.",
+			"texto_bien": "No tocas nada. Te fijas bien en dónde está y vuelves a buscar al guarda.",
+			"texto_mal": "Guarda: ¡Quieto! Eso no se coge nunca: ni el cebo ni el animal. | Suéltalo despacio y vamos a avisar. La próxima vez, primero me buscas.",
+			"texto_fin": "Guarda: Bien hecho. Eso es un cebo, y no se toca: puede llevar veneno. | Ya llamo a los agentes. El buitre va al centro de recuperación, a ver si sale adelante.",
+			"reputacion": 10,
+			"motivo": "Has avisado al guarda",
+			"resumen": "Mira al pie de la Peña Falcón, en el Salto del Gitano. Si hay algo raro, no lo toques: avisa al guarda."
+		},
+		{
+			"id": "pinzas",
+			"titulo": "El visitante de las pinzas rojas",
+			"da": [
+				"dra_blanco",
+				"dra_blanco_vegas"
+			],
+			"tipo": "contar",
+			"cuantas": 3,
+			"cuenta": "Cangrejos contados",
+			"necesita": [
+				"cuaderno"
+			],
+			"botones": [
+				"Contarlo",
+				"Cogerlo"
+			],
+			"texto_inicio": "Dra. Blanco: ¡Quieto! Mira esa charca. ¿Ves algo rojo? | Es cangrejo rojo americano. Se come los huevos de las ranas y no deja nada. Busca cuántos hay, pero no te lleves ni uno.",
+			"texto_pendiente": "Dra. Blanco: Cuenta cuántos cangrejos rojos hay por la orilla. Y no te lleves ni uno.",
+			"texto_mal": "Mejor no: si lo llevas a otra charca, la estropeas también.",
+			"texto_lista": "Tres cangrejos rojos. Toca decírselo a la Dra. Blanco.",
+			"texto_fin": "Dra. Blanco: Tres. Lo apunto y aviso a quien toca. | Tú tienes buena mano, pero hoy la mano buena es la que no coge nada.",
+			"reputacion": 10,
+			"motivo": "Has contado los cangrejos rojos",
+			"resumen": "Cuenta los cangrejos rojos de la orilla, en las Vegas del Guadiana, y díselo a la Dra. Blanco. No te lleves ninguno."
+		},
+		{
+			"id": "charca",
+			"titulo": "Una charca con vida",
+			"da": "encina_charca",
+			"tipo": "contar",
+			"cuantas": 5,
+			"cuenta": "Hecho",
+			"necesita": [
+				"cuaderno"
+			],
+			"espera_pasos": 150,
+			"texto_inicio": "Profesora Encina: Esta charca está sola, y no debería. | Saca la basura del agua y pon dos piedras en la orilla, para que las ranas tengan donde esconderse. Despacio.",
+			"texto_pendiente": "Profesora Encina: La basura fuera del agua, y dos piedras en los huecos marcados de la orilla. Despacio.",
+			"texto_lista": "La charca está limpia y las dos piedras, en su sitio.",
+			"texto_espera": "Profesora Encina: Ahora vuelve dentro de un rato. Las charcas no se arreglan en un día.",
+			"texto_fin": "Profesora Encina: ¿Lo oyes? Eso es una charca con vida. Apúntalo.",
+			"reputacion": 15,
+			"motivo": "Has arreglado la charca",
+			"resumen": "Saca la basura de la charca de la dehesa y pon dos piedras en la orilla. Luego vuelve con la Profesora Encina."
+		},
+		{
+			"id": "cervatillo",
+			"titulo": "El cervatillo solo",
+			"da": "remedios_pastora",
+			"tipo": "elegir",
+			"necesita": [
+				"cuaderno"
+			],
+			"de_noche": true,
+			"botones": [
+				"Mirarlo de lejos",
+				"Cogerlo"
+			],
+			"texto_inicio": "Remedios: ¡Chacho, no corras! Mira debajo de esa jara. | Un cervatillo solo. Parece abandonado, pero no lo está. Su madre lo deja escondido y vuelve a darle de comer.",
+			"texto_pendiente": "Remedios: Debajo de esa jara. Míralo, pero de lejos.",
+			"texto_mal": "Remedios: Si lo tocas, la madre lo puede dejar. Déjalo estar.",
+			"texto_bien": "Remedios: Vuelve al anochecer y verás.",
+			"texto_de_dia": "Sigue ahí, quieto, con las orejas gachas. Remedios dijo que volvieras al anochecer.",
+			"texto_fin": "Ya anochece. Entre las jaras hay dos sombras: la cierva ha vuelto y el cervatillo mama de pie, moviendo el rabo. | Te vas sin hacer ruido.",
+			"reputacion": 10,
+			"motivo": "Has dejado estar al cervatillo",
+			"resumen": "Mira de lejos al cervatillo de la Sierra de San Pedro y vuelve a verlo al anochecer."
+		},
+		{
+			"id": "murcielagos",
+			"titulo": "La noche de los murciélagos",
+			"da": "tomasa",
+			"tipo": "contar",
+			"cuantas": 4,
+			"cuenta": "Grietas miradas",
+			"necesita": [
+				"cuaderno"
+			],
+			"sin_correr": "cueva_san_pedro",
+			"resumen": "Entra despacio en la cueva de San Pedro, mira en las cuatro grietas y cuéntale a Tomasa cuántos murciélagos hay.",
+			"texto_inicio": "Tomasa: De noche, en esta cueva duermen murciélagos. Bueno, duermen de día; de noche salen a cenar. | Si entras, linterna tapada y sin ruido. Cuéntalos y sal despacio.",
+			"texto_pendiente": "Tomasa: Cuatro grietas, linterna tapada y sin correr. Cuéntalos y sal despacio.",
+			"texto_espanto": "¡Has entrado corriendo! Un revuelo de alas llena la cueva y los murciélagos se esconden más adentro. | Sales a la entrada. Toca empezar otra vez, despacio.",
+			"texto_lista": "Ya has mirado en las cuatro grietas. Sal despacio y cuéntaselo a Tomasa.",
+			"texto_fin": "Tomasa: ¿Cuántos? Ajá. Cada uno se come cientos de mosquitos en una noche. | Ya ves: los guardas de verdad te enseñamos el camino, y a veces el camino es de puntillas.",
+			"reputacion": 10,
+			"motivo": "Has contado los murciélagos sin molestar"
+		},
+		{
+			"id": "grullas",
+			"titulo": "Las grullas",
+			"da": "ulpiano",
+			"tipo": "puesto",
+			"necesita": [
+				"cuaderno"
+			],
+			"meses": [
+				12,
+				1,
+				2
+			],
+			"botones": [
+				"Seguir quieto",
+				"Asomarte"
+			],
+			"resumen": "Cuenta los tres bandos de grullas desde el puesto de los Llanos de Cáceres, sin asomarte, y díselo a Ulpiano.",
+			"texto_inicio": "Ulpiano: ¡Chsss! Agáchate. ¿Oyes eso? Parece una trompeta resfriada. | Son grullas. Vienen del norte de Europa a pasar el invierno aquí, con la bellota y el grano. Cuéntalas desde el puesto, sin asomar.",
+			"texto_pendiente": "Ulpiano: Desde el puesto, y sin asomar. Tres bandos tienen que pasar.",
+			"bandos": [
+				"Te agachas en el puesto. Al rato pasa un bando en uve, trompeteando: cuentas doce grullas.",
+				"Otro bando, más bajo. Se posan a comer entre las encinas: nueve.",
+				"El tercero llega con las últimas luces: quince grullas, estirando el cuello."
+			],
+			"texto_mal": "Te asomas para verlas mejor… y el bando entero levanta el vuelo. | Habrá que volver al puesto y empezar a contar otra vez.",
+			"texto_lista": "Tres bandos contados. Ulpiano querrá saberlo.",
+			"texto_fin": "Ulpiano: Muy bien. Que te vea alguien con prismáticos, que pareces un ornitólogo. | Y si oyes una pedorreta, no he sido yo.",
+			"reputacion": 5,
+			"motivo": "Has contado las grullas"
+		},
+		{
+			"id": "orquidea",
+			"titulo": "La orquídea",
+			"da": "encina_sierra",
+			"tipo": "bandera",
+			"bandera": "planta_orquidea_foto",
+			"necesita": [
+				"cuaderno"
+			],
+			"resumen": "Encuentra la orquídea en un claro de la Sierra de San Pedro y hazle una foto. Nada más.",
+			"texto_inicio": "Profesora Encina: En un claro de esta sierra crece una orquídea. Es protegida. | Encuéntrala y hazle una foto. Nada más.",
+			"texto_pendiente": "Profesora Encina: La orquídea, en un claro de esta sierra. Una foto, y nada más.",
+			"texto_fin": "Profesora Encina: Perfecta. Al herbario. Ahí no se marchita.",
+			"texto_arrancar": "Profesora Encina: Así ya no vuelve a florecer aquí. | Vamos a arreglarlo: siembra cinco bellotas en la parcela del laboratorio.",
+			"reputacion": 0
+		},
+		{
+			"id": "camaras",
+			"titulo": "La cámara invisible",
+			"da": [
+				"dra_blanco_sierra",
+				"dra_blanco_arroyo",
+				"dra_blanco_lince"
+			],
+			"tipo": "contar",
+			"cuantas": 3,
+			"cuenta": "Cámaras puestas",
+			"necesita": [
+				"cuaderno"
+			],
+			"espera_mision": true,
+			"bandera_fin": "pista_viejo_risco",
+			"resumen": "Pon las tres cámaras en los sitios marcados de la Sierra de San Pedro, vete a hacer otra cosa y vuelve con la Dra. Blanco.",
+			"texto_inicio": "Dra. Blanco: Paso uno: tres cámaras en los sitios marcados. Paso dos: te vas a hacer otra cosa. Paso tres: volvemos y miramos. | No preguntes por qué no me quedo yo esperando. Porque no.",
+			"texto_pendiente": "Dra. Blanco: Paso uno: tres cámaras en los sitios marcados. Aún faltan.",
+			"texto_lista": "Las tres cámaras están puestas. Ahora, a hacer otra cosa.",
+			"texto_espera": "Dra. Blanco: Paso dos: te vas a hacer otra cosa. Las cámaras trabajan solas.",
+			"texto_fin": "Dra. Blanco: A ver… un zorro, un tejón… ¡y esto! Unas orejas con pinceles, al fondo. | Hombre, el de las huellas pisadas: esta vez no has pisado ninguna.",
+			"reputacion": 10,
+			"motivo": "Has puesto las cámaras sin molestar"
+		},
+		{
+			"id": "polinizadores",
+			"titulo": "Los polinizadores del Jerte",
+			"da": "capataza",
+			"tipo": "emparejar",
+			"necesita": [
+				"cuaderno",
+				"vencido_capataza"
+			],
+			"resumen": "Ayuda a la capataza del Valle del Jerte: a cada flor, su visitante.",
+			"texto_inicio": "La capataza: Sin bichos no hay cerezas, criatura. | Ayúdame: a cada flor, su visitante. Que no se nos líe la cosa.",
+			"texto_pendiente": "La capataza: A cada flor, su visitante. Venga, otra vez.",
+			"opciones": [
+				"La abeja",
+				"La mariposa",
+				"El abejorro"
+			],
+			"pares": [
+				[
+					"¿Quién visita la flor del cerezo?",
+					0,
+					"La capataza: Esa no. Piensa en quien hace la miel: en abril no da abasto con tanto cerezo."
+				],
+				[
+					"¿Y el cantueso?",
+					1,
+					"La capataza: Que no. Al cantueso va la de las alas pintadas, que mete la trompa hasta el fondo."
+				],
+				[
+					"¿Y la flor del castaño?",
+					2,
+					"La capataza: Tampoco. Es el gordo y peludo, el que zumba fuerte."
+				]
+			],
+			"texto_fin": "La capataza: Eso es. La abeja trabaja más que mi cuadrilla, y cobra menos.",
+			"reputacion": 5,
+			"motivo": "Has emparejado flores y polinizadores"
+		}
+	]
+}

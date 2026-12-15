@@ -262,6 +262,133 @@
 			"objeto": "unguento",
 			"oculto": "si",
 			"bandera": "cogido_dehesa_norte_22_1"
+		},
+		{
+			"x": 10,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "encina_charca",
+			"nombre": "la Profesora Encina",
+			"si_bandera": "cuaderno",
+			"texto": [
+				"Profesora Encina: Una charca es un pueblo entero, solo que con ranas."
+			]
+		},
+		{
+			"x": 11,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/basura_orilla",
+			"guion": "campo",
+			"mision": "charca",
+			"clave": "lata",
+			"si_bandera": "campo_charca_dada",
+			"si_no_bandera": "campo_charca_c_lata",
+			"texto_hecho": "La sacas y la guardas en la bolsa.",
+			"texto": [
+				"Una lata oxidada en el agua de la orilla."
+			]
+		},
+		{
+			"x": 17,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/bolsa",
+			"guion": "campo",
+			"mision": "charca",
+			"clave": "bolsa",
+			"si_bandera": "campo_charca_dada",
+			"si_no_bandera": "campo_charca_c_bolsa",
+			"texto_hecho": "La desenganchas y te la llevas.",
+			"texto": [
+				"Una bolsa enganchada en el barro."
+			]
+		},
+		{
+			"x": 16,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/rueda_vieja",
+			"guion": "campo",
+			"mision": "charca",
+			"clave": "rueda",
+			"si_bandera": "campo_charca_dada",
+			"si_no_bandera": "campo_charca_c_rueda",
+			"texto_hecho": "Tiras de ella hasta sacarla del agua. Pesa lo suyo.",
+			"texto": [
+				"Una rueda vieja, medio hundida."
+			]
+		},
+		{
+			"x": 17,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/hueco_rayas",
+			"guion": "campo",
+			"mision": "charca",
+			"clave": "p1",
+			"si_bandera": "campo_charca_dada",
+			"si_no_bandera": "campo_charca_c_p1",
+			"texto_hecho": "Colocas una piedra, despacio. Debajo queda un escondite.",
+			"texto": [
+				"Un hueco marcado en la orilla."
+			]
+		},
+		{
+			"x": 11,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/hueco_rayas",
+			"guion": "campo",
+			"mision": "charca",
+			"clave": "p2",
+			"si_bandera": "campo_charca_dada",
+			"si_no_bandera": "campo_charca_c_p2",
+			"texto_hecho": "Colocas la segunda piedra. Ya hay dónde esconderse.",
+			"texto": [
+				"Otro hueco marcado en la orilla."
+			]
+		},
+		{
+			"x": 17,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/piedras",
+			"si_bandera": "campo_charca_c_p1",
+			"texto": [
+				"Una piedra en la orilla. Debajo, sombra y humedad: un buen escondite."
+			]
+		},
+		{
+			"x": 11,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/piedras",
+			"si_bandera": "campo_charca_c_p2",
+			"texto": [
+				"Una piedra en la orilla. Debajo, sombra y humedad: un buen escondite."
+			]
+		},
+		{
+			"x": 10,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/junco",
+			"si_bandera": "campo_charca_hecha",
+			"texto": [
+				"Juncos nuevos. Entre ellos croa algo."
+			]
+		},
+		{
+			"x": 17,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/junco",
+			"si_bandera": "campo_charca_hecha",
+			"texto": [
+				"Juncos nuevos. Entre ellos croa algo."
+			]
 		}
 	],
 	"mirar": [
