@@ -128,7 +128,7 @@ func _correr() -> void:
 		Partida.poner_bandera(b)
 	M.cargar_mapa("sierra_san_pedro", 2, 11, "arriba")
 	await cuadros(3)
-	var dra := cosa("dra_blanco_arroyo")
+	var dra := cosa("dra_blanco_lince")  # ganado el barquero, la del arroyo es la que presta la segunda cámara (15-12)
 	var viejo: Dictionary = {}
 	for o in M.mapa["objetos"]:
 		if str(o.get("id", "")) == "viejo_risco":
@@ -199,6 +199,7 @@ func _correr() -> void:
 	v = await leer(Misiones.paginas(str(m27["texto_fin"])), {}, {0: "4_tomasa_llega"})
 	ok(v.size() == 2 and v[0]["quien"] == "Tomasa" and v[0]["escondida"] and v[0]["junto"].has("Tomasa, la guarda"), "sierra: Tomasa llega andando antes de «Tomasa: Quieto ahí…»")
 	ok([int(tomasa["x"]), int(tomasa["y"])] == [31, 7] and sobras() == 0 and not tomasa.has("_x0") and M.mapa["objetos"].size() == n_antes, "y se queda en su sitio (31,7)")
+	Partida.datos["banderas"].erase("vencido_barquero_lucio")  # la misión 27 es anterior al barquero: en el arroyo está la Dra. de entonces
 	M.cargar_mapa("sierra_san_pedro", 32, 22, "arriba")
 	await cuadros(3)
 	dra = cosa("dra_blanco_arroyo")

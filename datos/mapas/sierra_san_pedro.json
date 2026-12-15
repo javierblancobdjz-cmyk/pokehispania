@@ -5,14 +5,15 @@
 	"region": "sierra_san_pedro",
 	"al_perder": "alburquerque 4,4 arriba",
 	"encuentros": {
-		"j": "sierra_san_pedro"
+		"j": "sierra_san_pedro",
+		"y": "claro_conejos"
 	},
 	"filas": [
 		"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y",
 		"YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y",
-		"YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y",
-		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY",
-		"YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY",
+		"YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y",
+		"YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY",
+		"YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY",
 		"YY......YYYYYY...YYYY....ZZ.ZZY.vvYY",
 		"YYYYY...YYYYYY...........jjjjj....vY",
 		"YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY",
@@ -518,20 +519,22 @@
 			"nombre": "el Viejo del Risco",
 			"guion": "combate",
 			"entrada": "jefe",
-			"hora": "crepusculo",
-			"si_bandera": "vencido_barquero_lucio",
+			"aparece": "encuentro",
+			"red_inutil": "si",
+			"huye_turnos": "6",
 			"si_no_bandera": "vencido_viejo_risco",
 			"especie": "lincandela",
 			"nivel": 22,
 			"mote": "Viejo del Risco",
 			"ataques": "mirada_ambar | marca_territorio | pincel_fuego | salto_candela",
-			"aviso_red": "Al lince no se le captura: se le deja vivir.",
 			"cuaderno": "visto",
 			"recuerdo": "pincel_lince",
 			"texto": [
-				"En lo alto del risco, un lince viejo te mira sin moverse. Es el Viejo del Risco, el macho que manda en esta sierra.",
-				"Tiene canos los pinceles de las orejas y una cicatriz en el hocico. No huye: te está midiendo."
+				"La hierba del claro se abre sin ruido. Un lince viejo, con un conejo a medio cazar, levanta la cabeza y te mira.",
+				"Es el Viejo del Risco, el macho que manda en esta sierra. Tiene canos los pinceles de las orejas y una cicatriz en el hocico.",
+				"No huye todavía: te está midiendo."
 			],
+			"texto_se_va": "El Viejo del Risco se cansa de ti. Da un salto y se pierde entre las jaras.",
 			"texto_gana": [
 				"El Viejo del Risco se sienta en lo alto del bolo y te mira un largo rato con sus ojos ámbar.",
 				"Luego se da la vuelta, salta entre las jaras y se va al monte, sin prisa.",
@@ -543,18 +546,28 @@
 				"Dra. Blanco: Al lince no se le tiene: se le deja vivir. Que siga siendo el amo de su risco."
 			],
 			"texto_pierde": [
-				"Cuando vuelves a mirar hacia la sierra, el risco está vacío. El Viejo del Risco volverá otra tarde, cuando caiga el sol."
+				"Cuando vuelves a mirar hacia la sierra, el claro está vacío. El Viejo del Risco se ha ido al monte, y tardará en fiarse otra vez."
 			]
 		},
 		{
 			"x": 2,
 			"y": 10,
 			"tipo": "invisible",
-			"hora": "no_crepusculo",
 			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "pista_lince",
+			"texto": [
+				"En lo alto del bolo de granito hay pelos pardos y unas huellas redondas, sin uñas. Alguien subía aquí a otear, pero hace días que no viene.",
+				"Habría que contárselo a la Dra. Blanco, que anda por el arroyo, al otro lado de la cueva."
+			]
+		},
+		{
+			"x": 2,
+			"y": 10,
+			"tipo": "invisible",
+			"si_bandera": "pista_lince",
 			"si_no_bandera": "vencido_viejo_risco",
 			"texto": [
-				"En lo alto del bolo de granito hay pelos pardos y unas huellas redondas, sin uñas. Alguien sube aquí a otear al amanecer y al atardecer."
+				"En lo alto del bolo quedan pelos pardos viejos. El Viejo ya no otea desde aquí: caza en el claro de los conejos, subiendo por la vereda, al amanecer y al atardecer."
 			]
 		},
 		{
@@ -564,6 +577,99 @@
 			"si_bandera": "vencido_viejo_risco",
 			"texto": [
 				"El risco está vacío. El Viejo se fue al monte, y allí sigue."
+			]
+		},
+		{
+			"x": 17,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/huella_unas",
+			"id": "lince_paso_zorro",
+			"nombre": "una huella",
+			"guion": "lince_senal",
+			"paso": "zorro",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"Una huella alargada, de cuatro dedos. Delante de cada dedo se ve la marca de una uña."
+			],
+			"foto": "En la foto, de noche, cruza un zorro con el rabo tieso. Mira a la cámara un momento y sigue su camino.",
+			"explica": "Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: Un zorro. Las huellas de ese paso marcaban las uñas, como las de un perro. El lince las esconde al andar, como los gatos. | Dra. Blanco: Recoge la cámara y prueba en otro paso."
+		},
+		{
+			"x": 20,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "casillas/alambrada_pelos",
+			"nombre": "unos pelos",
+			"guion": "lince_senal",
+			"paso": "zorro",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"Pelos rojizos y largos, enganchados en la alambrada. Huele fuerte."
+			]
+		},
+		{
+			"x": 18,
+			"y": 10,
+			"tipo": "cosa",
+			"sprite": "casillas/huella_pezuna",
+			"id": "lince_paso_jabali",
+			"nombre": "una huella",
+			"guion": "lince_senal",
+			"paso": "jabali",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"Una huella de pezuña partida en dos, con dos marcas pequeñas detrás."
+			],
+			"foto": "En la foto, de noche, pasa una jabalina con cuatro rayones en fila, camino de la charca.",
+			"explica": "Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: Jabalíes. Esa huella era de pezuña, y la tierra levantada es de hozar buscando raíces. El lince ni tiene pezuñas ni escarba. | Dra. Blanco: Recoge la cámara y prueba en otro paso."
+		},
+		{
+			"x": 23,
+			"y": 12,
+			"tipo": "cosa",
+			"sprite": "casillas/hozadura",
+			"nombre": "tierra levantada",
+			"guion": "lince_senal",
+			"paso": "jabali",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"La tierra está levantada, como arada a trozos. Alguien ha estado hozando."
+			]
+		},
+		{
+			"x": 27,
+			"y": 17,
+			"tipo": "cosa",
+			"sprite": "casillas/huella",
+			"id": "lince_paso_lince",
+			"nombre": "una huella",
+			"guion": "lince_senal",
+			"paso": "lince",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"Una huella redonda, de cuatro dedos y sin marca de uñas."
+			],
+			"foto": "En la foto, con la última luz de la tarde, hay un lince viejo con una cicatriz en el hocico. Lleva un conejo en la boca. | Detrás se ve hierba alta y la vereda que sube desde el risco: es el claro de los conejos.",
+			"explica": "Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: ¡Es él! El Viejo del Risco. Huella redonda y sin uñas, y el excremento bien a la vista en el cruce: así marca su territorio. | Dra. Blanco: Caza en el claro de los conejos, al amanecer y al atardecer. Ven a verme al arroyo y te cuento cómo va esto."
+		},
+		{
+			"x": 21,
+			"y": 16,
+			"tipo": "cosa",
+			"sprite": "casillas/excremento",
+			"nombre": "un excremento",
+			"guion": "lince_senal",
+			"paso": "lince",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "vencido_viejo_risco",
+			"texto": [
+				"Un excremento encima de una piedra, justo en el cruce de caminos. Quien lo dejó quería que se viera."
 			]
 		},
 		{
@@ -586,9 +692,29 @@
 			"id": "dra_blanco_arroyo",
 			"nombre": "la Dra. Blanco",
 			"si_bandera": "foto_vista",
+			"si_no_bandera": "vencido_barquero_lucio",
 			"texto": [
 				"Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo."
 			]
+		},
+		{
+			"x": 33,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"id": "dra_blanco_lince",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "vencido_barquero_lucio",
+			"guion": "lince_dra",
+			"texto": [
+				"Dra. Blanco: ¿Pelos pardos y huellas redondas en el risco? Ese es el macho viejo de esta sierra: el Viejo del Risco.",
+				"Dra. Blanco: Me gustaría saber por dónde anda ahora. Toma, la otra cámara.",
+				"Dra. Blanco: En la sierra hay tres pasos con señales. Míralas bien y ata la cámara solo donde todas sean de lince.",
+				"Dra. Blanco: Las del lince son la huella redonda y sin uñas, y el excremento a la vista, en un cruce."
+			],
+			"texto_busca": "Dra. Blanco: Tres pasos, y solo uno es del lince. Su huella es redonda y sin uñas; la del zorro es alargada y marca las uñas, y el jabalí pisa con pezuña.",
+			"texto_pista": "Dra. Blanco: Caza en el claro de los conejos, el de la hierba alta, subiendo por la vereda del risco. Solo al amanecer y al atardecer. | Dra. Blanco: Pero es viejo y desconfiado: no saldrá hasta que la sierra se acostumbre a ti, y aun así hay que tener mucha suerte para cruzárselo. | Dra. Blanco: Si lo ves, no pierdas redes: se zafa de todas. Y no tardes, que a la primera se va al monte y hay que empezar de nuevo.",
+			"texto_final": "Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo."
 		},
 		{
 			"x": 26,

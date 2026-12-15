@@ -17,6 +17,12 @@
 		"amanecer": [6, 9],
 		"atardecer": [18, 21]
 	},
+	"lince": {
+		"_leeme": "El Viejo del Risco (codigo/lince.gd): cuántos combates hay que ganar en la sierra desde la foto para que pueda salir, una de cada cuántas veces que salta algo en la hierba de su claro sale él, y a los cuántos turnos se va si no se le ha ganado.",
+		"combates": 30,
+		"uno_de": 50,
+		"turnos": 6
+	},
 	"nivel_etapa_2": 14,
 	"nivel_etapa_3": 28,
 	"guardado_automatico": true,

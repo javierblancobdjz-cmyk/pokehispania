@@ -64,8 +64,8 @@ func _correr() -> void:
 	for id in mapas:
 		M.cargar_mapa(id, 0, 0, "abajo")
 		for o in M.mapa.get("objetos", []):
-			if str(o.get("oculto", "")) == "si":
-				continue  # escondido a propósito: no se ve ni estorba
+			if str(o.get("oculto", "")) == "si" or str(o.get("aparece", "")) == "encuentro":
+				continue  # escondido a propósito (o sale solo como encuentro de la hierba: el Viejo del Risco): no se ve ni estorba
 			# Las banderas justas para que esta cosa esté: así se prueban también las que salen más adelante.
 			Partida.datos["banderas"] = {}
 			if o.has("si_bandera"):

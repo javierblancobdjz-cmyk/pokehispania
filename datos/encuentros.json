@@ -1008,5 +1008,56 @@
 			"nivel_max": 19,
 			"solo_noche": true
 		}
+	],
+	"claro_conejos": [
+		{
+			"id": "gazapin",
+			"peso": 46,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "juncalina",
+			"peso": 14,
+			"nivel_min": 9,
+			"nivel_max": 10
+		},
+		{
+			"id": "gabatin",
+			"peso": 12,
+			"nivel_min": 9,
+			"nivel_max": 9
+		},
+		{
+			"id": "vareton",
+			"peso": 8,
+			"nivel_min": 10,
+			"nivel_max": 11
+		},
+		{
+			"id": "rabonegro",
+			"peso": 10,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "hozon",
+			"peso": 6,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
+			"id": "procesiona",
+			"peso": 4,
+			"nivel_min": 9,
+			"nivel_max": 10
+		},
+		{
+			"id": "granduque",
+			"peso": 8,
+			"nivel_min": 10,
+			"nivel_max": 12,
+			"solo_noche": true
+		}
 	]
 }

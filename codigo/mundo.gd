@@ -201,6 +201,8 @@ func objeto_visible(o: Dictionary) -> bool:
 		return false
 	if o.has("si_no_bandera") and Partida.bandera(o["si_no_bandera"]):
 		return false
+	if str(o.get("aparece", "")) == "encuentro":
+		return false  # no está en el mapa: sale como encuentro de la hierba (el Viejo del Risco, codigo/lince.gd)
 	match str(o.get("hora", "")):  # «hora: crepusculo» = solo al amanecer o al atardecer (el Viejo del Risco)
 		"crepusculo":
 			return Datos.es_crepusculo()
@@ -462,7 +464,8 @@ func _al_llegar() -> void:
 		if zona != "" and Partida.rng.randf() < float(Datos.cfg("prob_encuentro", 0.14)):
 			sin_encuentros = 3
 			bloqueado = true
-			await principal.iniciar_encuentro(zona)
+			if not await load("res://codigo/lince.gd").al_encuentro(self, zona):  # una de cada muchas veces, en su claro, el Viejo del Risco
+				await principal.iniciar_encuentro(zona)
 			bloqueado = false
 
 ## Texto que sale una sola vez al entrar en un mapa (campo "al_entrar" del mapa: {texto, bandera}).
@@ -754,6 +757,8 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"lince_dra", "lince_senal":  # la segunda cámara trampa y las señales de los tres pasos (codigo/lince.gd)
+			await load("res://codigo/lince.gd").guion(self, o)
 		"minijuego":  # un minijuego a pantalla completa (codigo/minijuegos.gd): la línea «juego: tajo» dice cuál
 			await load("res://codigo/minijuegos.gd").guion(self, o)
 		_:
@@ -1004,7 +1009,7 @@ func _guion_combate(o: Dictionary) -> void:
 		return
 	var rival := rival_de(o)
 	var captura: bool = str(o.get("captura", "")) == "si"
-	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura, "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
+	var res: String = await P.combatir(rival, false, str(o.get("aviso_red", "")), str(o.get("al_perder", al_perder_del_mapa())), {"red_inutil": str(o.get("red_inutil", "")) == "si", "huye_turnos": int(o.get("huye_turnos", 0)), "texto_se_va": " ".join(_trozos(o.get("texto_se_va", ""))), "reserva": _reserva_de(o), "frases": _trozos(o.get("texto_entre", "")), "captura": captura, "retador": {"nombre": str(o.get("nombre", "")), "sprite": str(o.get("sprite", ""))}})
 	if captura:
 		# Combate para capturar, marcar y soltar: debilitarla no vale.
 		if res == "victoria":

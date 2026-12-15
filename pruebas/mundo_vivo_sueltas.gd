@@ -223,7 +223,7 @@ func _correr() -> void:
 			if str(s["especie"]) in ["anillona", "granduque"]:
 				de_noche_de_dia += 1
 			var c := Vector2i(int(s["x"]), int(s["y"]))
-			if not M.transitable(c.x, c.y) or M._en_salida.has(c) or HierbaViva.zona_en(M, c.x, c.y) != "sierra_san_pedro":
+			if not M.transitable(c.x, c.y) or M._en_salida.has(c) or not (HierbaViva.zona_en(M, c.x, c.y) in ["sierra_san_pedro", "claro_conejos"]):  # el claro de los conejos (15-12) también es hierba de la sierra
 				mal_sitio += 1
 			if lejos_de(s) < 6:
 				cerca_del_jugador += 1

@@ -3982,6 +3982,24 @@
 			"x": 2,
 			"y": 10
 		},
+		"lince_paso_zorro": {
+			"nombre": "una huella",
+			"mapa": "sierra_san_pedro",
+			"x": 17,
+			"y": 24
+		},
+		"lince_paso_jabali": {
+			"nombre": "una huella",
+			"mapa": "sierra_san_pedro",
+			"x": 18,
+			"y": 10
+		},
+		"lince_paso_lince": {
+			"nombre": "una huella",
+			"mapa": "sierra_san_pedro",
+			"x": 27,
+			"y": 17
+		},
 		"camara_trampa": {
 			"nombre": "la cámara trampa",
 			"mapa": "sierra_san_pedro",
@@ -3989,6 +4007,12 @@
 			"y": 21
 		},
 		"dra_blanco_arroyo": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "sierra_san_pedro",
+			"x": 33,
+			"y": 22
+		},
+		"dra_blanco_lince": {
 			"nombre": "la Dra. Blanco",
 			"mapa": "sierra_san_pedro",
 			"x": 33,

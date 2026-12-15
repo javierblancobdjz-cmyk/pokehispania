@@ -14,6 +14,10 @@ var reserva: Array = []       ## combate fijo con varias alimañas: las que qued
 var frases_entre: Array = []  ## lo que dice su dueño al caer cada una
 var captura_fija := false     ## combate fijo en el que la red sí funciona (capturar para marcar y soltar)
 var aviso_red := ""  ## lo que se dice al intentar capturar en un combate que no es salvaje
+var red_inutil := false       ## la red se lanza y se gasta, pero la alimaña siempre se zafa (el Viejo del Risco, 15-12)
+var huye_turnos := 0          ## si no es 0: pasados esos turnos sin ganarle, se va; el combate acaba en «se_va»
+var texto_se_va := ""         ## lo que se dice cuando se va
+var turnos := 0               ## turnos gastados (cada ronda de ataques, red, ungüento, cambio o huida fallida)
 var activo := 0
 var rival_en_red := false
 var golpe_a := ""  # "rival" o "mia": parpadea al recibir daño
@@ -199,6 +203,10 @@ func _bucle() -> void:
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	while true:
 		queue_redraw()
+		if huye_turnos > 0 and turnos >= huye_turnos:
+			await P.decir(texto_se_va if texto_se_va != "" else "%s se va." % Alimana.nombre(rival))
+			_fin("se_va")
+			return
 		var op: int = await P.elegir("¿Qué hará %s?" % Alimana.nombre(mia()), [
 			"Luchar",
 			"Lanzar red (%d)" % (Partida.cuantos("red") + Partida.cuantos("red_fina")),
@@ -219,7 +227,7 @@ func _bucle() -> void:
 			if await _ronda(atqs[e]):
 				return
 		elif op == 1:
-			if not salvaje and not captura_fija:
+			if not salvaje and not captura_fija and not red_inutil:
 				await P.decir(aviso_red if aviso_red != "" else "No se captura la alimaña de otra persona.")
 				continue
 			var redes: Array = []
@@ -240,7 +248,9 @@ func _bucle() -> void:
 					continue
 				cual = redes[kr]
 			Partida.sumar(cual, -1)
-			if await _intento_captura(float(Datos.articulo(cual).get("captura", 1.0))):
+			if red_inutil:
+				await _red_inutil()
+			elif await _intento_captura(float(Datos.articulo(cual).get("captura", 1.0))):
 				return
 			if await _ataque_rival():
 				return
@@ -280,6 +290,7 @@ func _bucle() -> void:
 ## Una ronda completa: las dos atacan, primero la más rápida (o la que usa un ataque que «golpea antes»).
 ## Devuelve true si el combate ha terminado.
 func _ronda(id_mio: String) -> bool:
+	turnos += 1
 	var id_rival: String = _elige_rival()
 	var yo_antes: bool = Alimana.valor(mia(), "velocidad") >= Alimana.valor(rival, "velocidad")
 	var ad := Alimana.adelanta(id_mio, id_rival)
@@ -303,6 +314,7 @@ func _ronda(id_mio: String) -> bool:
 	return false
 
 func _ataque_rival() -> bool:
+	turnos += 1
 	var id_rival: String = _elige_rival()
 	await _atacar(rival, mia(), id_rival, false)
 	if mia()["vida"] <= 0:
@@ -457,6 +469,21 @@ func _mia_cae() -> bool:
 	queue_redraw()
 	await P.decir("¡Adelante, %s!" % Alimana.nombre(mia()))
 	return false
+
+## La red que no sirve (el Viejo del Risco): cae, la alimaña forcejea un momento y se suelta siempre. La red se gasta.
+func _red_inutil() -> void:
+	var P = principal
+	var aviso = P.mostrar("Lanzas la red de captura...")
+	await P.pausa(0.6)
+	rival_en_red = true
+	queue_redraw()
+	await P.pausa(0.5)
+	tiembla_t = 0.4
+	await P.pausa(0.85)
+	P.cerrar(aviso)
+	rival_en_red = false
+	queue_redraw()
+	await P.decir("Se zafa de la red como si no estuviera.")
 
 func _intento_captura(factor: float = 1.0) -> bool:
 	var P = principal

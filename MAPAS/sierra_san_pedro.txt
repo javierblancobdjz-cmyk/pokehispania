@@ -8,15 +8,17 @@ interior: no
 region: sierra_san_pedro
 al_perder: alburquerque 4,4 arriba
 hierba j: sierra_san_pedro
+// El claro de los conejos (15-12): la hierba alta de arriba, donde caza el Viejo del Risco (codigo/lince.gd).
+hierba y: claro_conejos
 
 MAPA
    0         1         2         3     
    012345678901234567890123456789012345
 00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y
 01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y
-02 YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y
-03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY
-04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
+02 YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y
+03 YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY
+04 YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY
 05 YY......YYYYYY...YYYY....ZZ.ZZY.vvYY
 06 YYYYY...YYYYYY...........jjjjj....vY
 07 YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY
@@ -337,8 +339,10 @@ texto_abre: Las huellas acaban en una mata de jara. La apartas: detrás hay una 
 
 // ---- 6 bis. el Viejo del Risco (D-POKEHISPANIA-ZORRO-INICIAL, 14-12): el lince legendario, un Lincandela macho viejo.
 // En lo alto del bolo de granito de 2,10, junto al paso escondido (la jara de 3,12). Sale tras ganar al barquero
-// (misión 29) y solo al amanecer o al atardecer (hora: crepusculo; las horas en datos/config.json, «crepusculo»).
-// Uno contra uno, sin red. Si pierdes, vuelve otra tarde; si ganas se va para siempre y deja el «pincel del lince».
+// (misión 29) y solo al amanecer o al atardecer (las horas en datos/config.json, «crepusculo»).
+// Desde el 15-12 NO está en el risco: sale como encuentro raro de la hierba del claro de los conejos (aparece: encuentro;
+// las condiciones, en codigo/lince.gd). La red se lanza y se gasta pero nunca lo agarra, y a los 6 turnos se va.
+// Uno contra uno. Si pierdes, vuelve otra tarde; si ganas se va para siempre y deja el «pincel del lince».
 // Los textos son PROVISIONALES (no vienen de ningún guion: los ha escrito la máquina con el diseño de Javier).
 COSA 2,10
 tipo: npc
@@ -347,33 +351,112 @@ id: viejo_risco
 nombre: el Viejo del Risco
 guion: combate
 entrada: jefe
-hora: crepusculo
-si_bandera: vencido_barquero_lucio
+aparece: encuentro
+red_inutil: si
+huye_turnos: 6
 si_no_bandera: vencido_viejo_risco
 especie: lincandela
 nivel: 22
 mote: Viejo del Risco
 ataques: mirada_ambar | marca_territorio | pincel_fuego | salto_candela
-aviso_red: Al lince no se le captura: se le deja vivir.
 cuaderno: visto
 recuerdo: pincel_lince
-texto: En lo alto del risco, un lince viejo te mira sin moverse. Es el Viejo del Risco, el macho que manda en esta sierra. | Tiene canos los pinceles de las orejas y una cicatriz en el hocico. No huye: te está midiendo.
+texto: La hierba del claro se abre sin ruido. Un lince viejo, con un conejo a medio cazar, levanta la cabeza y te mira. | Es el Viejo del Risco, el macho que manda en esta sierra. Tiene canos los pinceles de las orejas y una cicatriz en el hocico. | No huye todavía: te está midiendo.
+texto_se_va: El Viejo del Risco se cansa de ti. Da un salto y se pierde entre las jaras.
 texto_gana: El Viejo del Risco se sienta en lo alto del bolo y te mira un largo rato con sus ojos ámbar. | Luego se da la vuelta, salta entre las jaras y se va al monte, sin prisa. | Donde estaba, enganchado en una jara, queda un mechón negro: el pincel de su oreja.
 texto_cierre: {entra=Dra. Blanco} Al rato sube la Dra. Blanco por el sendero, con los prismáticos al cuello: lo ha visto todo desde el arroyo. | Dra. Blanco: ¿Lo has visto irse? Así tiene que ser. | Dra. Blanco: Al lince no se le tiene: se le deja vivir. Que siga siendo el amo de su risco.
-texto_pierde: Cuando vuelves a mirar hacia la sierra, el risco está vacío. El Viejo del Risco volverá otra tarde, cuando caiga el sol.
+texto_pierde: Cuando vuelves a mirar hacia la sierra, el claro está vacío. El Viejo del Risco se ha ido al monte, y tardará en fiarse otra vez.
 
-// El mismo bolo a otras horas (y después de ganarle): solo se mira.
+// El bolo del risco: solo se mira. Antes de la foto, manda a la Dra. Blanco; después, al claro; ganado, vacío.
 COSA 2,10
 tipo: invisible
-hora: no_crepusculo
 si_bandera: vencido_barquero_lucio
+si_no_bandera: pista_lince
+texto: En lo alto del bolo de granito hay pelos pardos y unas huellas redondas, sin uñas. Alguien subía aquí a otear, pero hace días que no viene. | Habría que contárselo a la Dra. Blanco, que anda por el arroyo, al otro lado de la cueva.
+
+COSA 2,10
+tipo: invisible
+si_bandera: pista_lince
 si_no_bandera: vencido_viejo_risco
-texto: En lo alto del bolo de granito hay pelos pardos y unas huellas redondas, sin uñas. Alguien sube aquí a otear al amanecer y al atardecer.
+texto: En lo alto del bolo quedan pelos pardos viejos. El Viejo ya no otea desde aquí: caza en el claro de los conejos, subiendo por la vereda, al amanecer y al atardecer.
 
 COSA 2,10
 tipo: invisible
 si_bandera: vencido_viejo_risco
 texto: El risco está vacío. El Viejo se fue al monte, y allí sigue.
+
+// ---- 6 bis. el puzzle de la segunda cámara trampa (15-12, D-POKEHISPANIA-LINCE-DIFICIL; codigo/lince.gd). Tres pasos con dos
+// señales cada uno, que se miran; con la cámara de la Dra. Blanco encima, al mirar una señal se puede atar allí. Solo el paso
+// del cruce de caminos es del lince. «foto» y «explica» van en la primera señal de cada paso (lince_paso_<cuál>).
+// Textos PROVISIONALES (no vienen de ningún guion).
+COSA 17,24
+tipo: cosa
+sprite: casillas/huella_unas
+id: lince_paso_zorro
+nombre: una huella
+guion: lince_senal
+paso: zorro
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: Una huella alargada, de cuatro dedos. Delante de cada dedo se ve la marca de una uña.
+foto: En la foto, de noche, cruza un zorro con el rabo tieso. Mira a la cámara un momento y sigue su camino.
+explica: Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: Un zorro. Las huellas de ese paso marcaban las uñas, como las de un perro. El lince las esconde al andar, como los gatos. | Dra. Blanco: Recoge la cámara y prueba en otro paso.
+
+COSA 20,24
+tipo: cosa
+sprite: casillas/alambrada_pelos
+nombre: unos pelos
+guion: lince_senal
+paso: zorro
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: Pelos rojizos y largos, enganchados en la alambrada. Huele fuerte.
+
+COSA 18,10
+tipo: cosa
+sprite: casillas/huella_pezuna
+id: lince_paso_jabali
+nombre: una huella
+guion: lince_senal
+paso: jabali
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: Una huella de pezuña partida en dos, con dos marcas pequeñas detrás.
+foto: En la foto, de noche, pasa una jabalina con cuatro rayones en fila, camino de la charca.
+explica: Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: Jabalíes. Esa huella era de pezuña, y la tierra levantada es de hozar buscando raíces. El lince ni tiene pezuñas ni escarba. | Dra. Blanco: Recoge la cámara y prueba en otro paso.
+
+COSA 23,12
+tipo: cosa
+sprite: casillas/hozadura
+nombre: tierra levantada
+guion: lince_senal
+paso: jabali
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: La tierra está levantada, como arada a trozos. Alguien ha estado hozando.
+
+COSA 27,17
+tipo: cosa
+sprite: casillas/huella
+id: lince_paso_lince
+nombre: una huella
+guion: lince_senal
+paso: lince
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: Una huella redonda, de cuatro dedos y sin marca de uñas.
+foto: En la foto, con la última luz de la tarde, hay un lince viejo con una cicatriz en el hocico. Lleva un conejo en la boca. | Detrás se ve hierba alta y la vereda que sube desde el risco: es el claro de los conejos.
+explica: Al rato sube la Dra. Blanco a ver la tarjeta. | Dra. Blanco: ¡Es él! El Viejo del Risco. Huella redonda y sin uñas, y el excremento bien a la vista en el cruce: así marca su territorio. | Dra. Blanco: Caza en el claro de los conejos, al amanecer y al atardecer. Ven a verme al arroyo y te cuento cómo va esto.
+
+COSA 21,16
+tipo: cosa
+sprite: casillas/excremento
+nombre: un excremento
+guion: lince_senal
+paso: lince
+si_bandera: vencido_barquero_lucio
+si_no_bandera: vencido_viejo_risco
+texto: Un excremento encima de una piedra, justo en el cruce de caminos. Quien lo dejó quería que se viera.
 
 // ---- 7. el bolsillo del arroyo, al otro lado de la cueva: la cámara trampa (misiones 26 y 27) y la Dra. Blanco al día siguiente
 COSA 32,21
@@ -391,7 +474,22 @@ sprite: personas/dra
 id: dra_blanco_arroyo
 nombre: la Dra. Blanco
 si_bandera: foto_vista
+si_no_bandera: vencido_barquero_lucio
 texto: Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo.
+
+// Ganado el barquero (misión 29), la Dra. Blanco presta la segunda cámara y lleva la cuenta del Viejo (codigo/lince.gd).
+// Textos PROVISIONALES.
+COSA 33,22
+tipo: npc
+sprite: personas/dra
+id: dra_blanco_lince
+nombre: la Dra. Blanco
+si_bandera: vencido_barquero_lucio
+guion: lince_dra
+texto: Dra. Blanco: ¿Pelos pardos y huellas redondas en el risco? Ese es el macho viejo de esta sierra: el Viejo del Risco. | Dra. Blanco: Me gustaría saber por dónde anda ahora. Toma, la otra cámara. | Dra. Blanco: En la sierra hay tres pasos con señales. Míralas bien y ata la cámara solo donde todas sean de lince. | Dra. Blanco: Las del lince son la huella redonda y sin uñas, y el excremento a la vista, en un cruce.
+texto_busca: Dra. Blanco: Tres pasos, y solo uno es del lince. Su huella es redonda y sin uñas; la del zorro es alargada y marca las uñas, y el jabalí pisa con pezuña.
+texto_pista: Dra. Blanco: Caza en el claro de los conejos, el de la hierba alta, subiendo por la vereda del risco. Solo al amanecer y al atardecer. | Dra. Blanco: Pero es viejo y desconfiado: no saldrá hasta que la sierra se acostumbre a ti, y aun así hay que tener mucha suerte para cruzárselo. | Dra. Blanco: Si lo ves, no pierdas redes: se zafa de todas. Y no tardes, que a la primera se va al monte y hay que empezar de nuevo.
+texto_final: Dra. Blanco: Esto no se cuenta por ahí, ¿eh? Ni el sitio ni la hora. Al lince lo cuidamos no molestándolo.
 
 // ---- 8. el risco de los buitres (paisaje)
 COSA 26,1

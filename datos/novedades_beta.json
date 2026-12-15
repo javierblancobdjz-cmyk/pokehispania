@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.47": [
+		{"que": "El lince ya no se pasea", "donde": "Sierra de San Pedro: en el risco ya no está el Viejo. Mira el bolo y habla con la Dra. Blanco.", "mirar": "La Dra. Blanco, en el arroyo tras la cueva, te presta una segunda cámara (ganado el barquero).", "mapa": "sierra_san_pedro 1,10"},
+		{"que": "Puzzle de la cámara trampa", "donde": "Sierra de San Pedro: tres pasos con dos señales cada uno. Míralas y ata la cámara en uno.", "mirar": "Solo uno es del lince. Si fallas sale zorro o jabalí y la Dra. Blanco dice en qué te equivocaste.", "mapa": "sierra_san_pedro 21,17"},
+		{"que": "Aparición muy rara", "donde": "El claro de los conejos: la hierba alta de arriba, subiendo desde el risco. Amanecer o atardecer.", "mirar": "Pide 30 combates ganados en la sierra tras la foto, y sale 1 de cada 50. La Dra. lleva la cuenta.", "mapa": "sierra_san_pedro 7,3"},
+		{"que": "Inatrapable y se va", "donde": "En el combate con el Viejo del Risco: prueba a lanzarle redes y a tardar más de 6 turnos.", "mirar": "La red se gasta y siempre se zafa. A los 6 turnos se pierde en las jaras y hay que volver a empezar."}
+	],
 	"0.6.46": [
 		{"que": "La prueba de planta de Ramiro", "donde": "Sierra de San Pedro, Ramiro el corchero, cuando ya le has bajado las tres panas de corcho.", "mirar": "Tres alimañas de planta seguidas, sin curarse. Al ganar: una red fina y el consejo del fuego.", "mapa": "sierra_san_pedro 27,20"},
 		{"que": "Los jefes dicen su tipo", "donde": "La cetrera de Cáceres, la matriarca del parque y el barquero del Tajo, antes de su combate.", "mirar": "Una frase más al final: Aire, Tierra y Agua. No cambian sus niveles ni sus equipos."}

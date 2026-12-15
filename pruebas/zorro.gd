@@ -308,50 +308,41 @@ func _correr() -> void:
 	ok(o == null, "antes de ganar al barquero (misión 29) no hay nada en el risco, ni al amanecer")
 	Partida.datos["banderas"]["vencido_barquero_lucio"] = true
 	Partida.datos["misiones"]["barquero_del_tajo"] = "hecha"
+	# Desde el 15-12 (D-POKEHISPANIA-LINCE-DIFICIL) el Viejo no está en el risco: sale, muy de tarde en tarde, en la hierba
+	# del claro de los conejos (pruebas/lince.gd lo prueba entero). Aquí se mira el risco y que ganarle sigue dando lo mismo.
+	var Lince = load("res://codigo/lince.gd")
+	for b in ["camara_lince", "pista_lince"]:
+		Partida.datos["banderas"].erase(b)
 	Datos._hora_forzada = 13
 	o = M.objeto_en(2, 10)
-	ok(o != null and str(o.get("tipo", "")) == "invisible" and str(o.get("guion", "")) != "combate", "tras la 29, a mediodía el risco está vacío: solo huellas y pelos")
+	ok(o != null and str(o.get("tipo", "")) == "invisible" and str(o.get("guion", "")) != "combate", "tras la 29, a mediodía en el risco solo hay huellas y pelos")
 	marca = vistos.size()
 	await hablar("derecha")
-	ok(dicho("Alguien sube aquí a otear al amanecer y al atardecer.", marca) and el_combate() == null, "y al mirarlo se dice que sube alguien al amanecer y al atardecer, sin combate")
+	ok(dicho("Alguien subía aquí a otear, pero hace días que no viene.", marca) and dicho("Habría que contárselo a la Dra. Blanco", marca) and el_combate() == null, "al mirarlo se dice que alguien subía a otear y que hay que contárselo a la Dra. Blanco, sin combate")
 	Datos._hora_forzada = 19
 	o = M.objeto_en(2, 10)
-	ok(o != null and str(o.get("id", "")) == "viejo_risco" and str(o.get("guion", "")) == "combate", "al atardecer está el Viejo del Risco en el risco junto al paso escondido (2,10; la jara del paso en 3,12)")
-	ok(not Revanchas.candidata(o), "el Viejo del Risco no da revancha")
-	M.queue_redraw()
-	await foto("5_risco_lince")
-	# Perder: vuelve otra tarde
+	var viejo: Dictionary = Lince._cosa(M, "viejo_risco")
+	ok(o != null and str(o.get("tipo", "")) == "invisible" and not viejo.is_empty() and not M.objeto_visible(viejo), "al atardecer tampoco está el Viejo en el risco: ya no se le encuentra paseando")
+	ok(not Revanchas.candidata(viejo), "el Viejo del Risco no da revancha")
 	var niveles: Array = []
 	for ind in Partida.datos["equipo"]:
 		niveles.append(int(ind["nivel"]))
-		ind["vida"] = 1
-	var redes0: int = Partida.cuantos("red") + Partida.cuantos("red_fina")
-	if redes0 == 0:
-		Partida.datos["objetos"]["red"] = 3
-		redes0 = 3
-	marca = vistos.size()
-	M.dir = "derecha"
-	P.pulsar("aceptar")
-	await pasar_textos()
-	var c = el_combate()
-	ok(c != null and not c.salvaje and c.rival["especie"] == "lincandela" and c.rival["mote"] == "Viejo del Risco" and c.rival["ataques"] == ["mirada_ambar", "marca_territorio", "pincel_fuego", "salto_candela"] and c.reserva.is_empty() and str(c.rival.get("entrada", "")) == "jefe", "combate uno contra uno con el Viejo del Risco: Lincandela con Mirada ámbar, Marca de territorio, Pinceles de fuego y Salto candela (%s)" % (str(c.rival) if c != null else "sin combate"))
-	var nivel_lince: int = int(c.rival["nivel"]) if c != null else 0
-	var res: String = await combatir([1, 4], {"Al lince no se le captura": "6_aviso_red"})
-	ok(dicho("Al lince no se le captura: se le deja vivir.", marca) and Partida.cuantos("red") + Partida.cuantos("red_fina") == redes0, "la red no se lanza: «Al lince no se le captura: se le deja vivir.» (no se gasta ninguna red)")
-	ok(dicho("No puedes dejar este combate a medias.", marca), "y tampoco se puede huir")
-	ok(res == "derrota" and not Partida.bandera("vencido_viejo_risco") and dicho("volverá otra tarde", marca) and M.mapa_id == "alburquerque", "si pierdes despiertas en Alburquerque y el Viejo volverá otra tarde (%s, %s)" % [res, M.mapa_id])
-	ok(str(Partida.datos["cuaderno"].get("lincandela", "")) == "vista", "aunque pierdas, queda «visto» en el Cuaderno")
-	M.cargar_mapa("sierra_san_pedro", 1, 10, "derecha")
-	o = M.objeto_en(2, 10)
-	ok(o != null and str(o.get("id", "")) == "viejo_risco", "otra tarde vuelve a estar en el risco")
-	# Ganar: se va al monte para siempre
-	for ind in Partida.datos["equipo"]:
 		ind["nivel"] = 50
 		Alimana.curar(ind)
+	# Con la pista y los combates hechos, sale en su claro: ganarle da lo de siempre y no vuelve.
+	Partida.poner_bandera("pista_lince")
+	Partida.datos["lince_combates"] = int(Datos.config["lince"]["combates"])
+	var uno_de: int = int(Datos.config["lince"]["uno_de"])
+	Datos.config["lince"]["uno_de"] = 1
 	marca = vistos.size()
-	P.pulsar("aceptar")
+	Lince.al_encuentro(M, "claro_conejos")
+	Datos.config["lince"]["uno_de"] = uno_de
 	await pasar_textos()
-	res = await combatir([], {"Al lince no se le tiene": "7_cierre_dra_blanco", "se va al monte": "7a_se_va"})
+	var c = el_combate()
+	ok(c != null and not c.salvaje and c.rival["especie"] == "lincandela" and c.rival["mote"] == "Viejo del Risco" and c.rival["ataques"] == ["mirada_ambar", "marca_territorio", "pincel_fuego", "salto_candela"] and c.reserva.is_empty() and str(c.rival.get("entrada", "")) == "jefe", "combate uno contra uno con el Viejo del Risco: Lincandela con Mirada ámbar, Marca de territorio, Pinceles de fuego y Salto candela (%s)" % ("sin combate" if c == null else "bien"))
+	var nivel_lince: int = int(c.rival["nivel"]) if c != null else 0
+	var res: String = await combatir([4], {"Al lince no se le tiene": "7_cierre_dra_blanco", "se va al monte": "7a_se_va"})
+	ok(dicho("No puedes dejar este combate a medias.", marca), "no se puede huir de él")
 	ok(res == "victoria" and Partida.bandera("vencido_viejo_risco"), "ganando, queda «vencido_viejo_risco» (%s)" % res)
 	ok(dicho("te mira un largo rato con sus ojos ámbar", marca) and dicho("se da la vuelta, salta entre las jaras y se va al monte", marca), "al ganar te mira, se da la vuelta y se va al monte")
 	ok(Partida.cuantos("pincel_lince") == 1 and dicho("Te llevas un recuerdo: pincel del lince.", marca), "te llevas el recuerdo: el pincel del lince")
@@ -362,16 +353,11 @@ func _correr() -> void:
 		if ind["especie"] == "lincandela" and str(ind.get("mote", "")) == "Viejo del Risco":
 			cap_eq = true
 	ok(not cap_eq, "el Viejo del Risco no entra en el equipo ni en el arca")
-	for h in [7, 13, 19]:
-		Datos._hora_forzada = h
-		o = M.objeto_en(2, 10)
-		if o == null or str(o.get("guion", "")) == "combate":
-			ok(false, "a las %d, tras ganarle, el risco sigue con el combate" % h)
 	marca = vistos.size()
 	Datos._hora_forzada = 19
 	M.cargar_mapa("sierra_san_pedro", 1, 10, "derecha")
 	await hablar("derecha")
-	ok(el_combate() == null and dicho("El Viejo se fue al monte", marca), "ganado, no vuelve: al amanecer y al atardecer el risco está vacío")
+	ok(el_combate() == null and dicho("El Viejo se fue al monte", marca), "ganado, no vuelve: el risco está vacío")
 	# La mochila enseña el recuerdo
 	marca = vistos.size()
 	var fm := func(): await P.ver_mochila()

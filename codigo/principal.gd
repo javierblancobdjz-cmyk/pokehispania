@@ -733,10 +733,14 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	c.reserva = (extra.get("reserva", []) as Array).duplicate()
 	c.frases_entre = (extra.get("frases", []) as Array).duplicate()
 	c.captura_fija = bool(extra.get("captura", false))
+	c.red_inutil = bool(extra.get("red_inutil", false))
+	c.huye_turnos = int(extra.get("huye_turnos", 0))
+	c.texto_se_va = str(extra.get("texto_se_va", ""))
 	c.retador = (extra.get("retador", {}) as Dictionary).duplicate()
 	abrir(c)
 	var res: String = await c.terminado
 	cerrar(c)
+	load("res://codigo/lince.gd").tras_combate(mundo, res)  # el Viejo del Risco no sale hasta que se ganan combates en su sierra
 	if res == "derrota":
 		await Tiempo.desmayo(self, al_perder)  # transición suave: se despierta en el sitio de descanso más cercano
 	mundo.bloqueado = antes
