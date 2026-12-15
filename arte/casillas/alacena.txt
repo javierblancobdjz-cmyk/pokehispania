@@ -1,0 +1,17 @@
+// Alacena con platos, tazas y tarros (no se pisa)
+kkkkkkkkkkkkkkkk
+kBBBBBBBBBBBBBBk
+kbkkkkkkkkkkkkbk
+kbkwwkCCkwwkCkbk
+kbkwwkCCkwwkCkbk
+kbkkkkkkkkkkkkbk
+kbkoYkkwkkoYkkbk
+kbkookwwwkookkbk
+kbkkkkkkkkkkkkbk
+kBBBBBBBBBBBBBBk
+kbbbbbbkkbbbbbbk
+kbBBBbbYkbBBBbbk
+kbbbbbbkkbbbbbbk
+kbbbbbbYkbbbbbbk
+kBBBBBBkkBBBBBBk
+kkkkkkkkkkkkkkkk

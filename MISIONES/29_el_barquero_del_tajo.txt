@@ -1,5 +1,5 @@
-# Misión 29. Tipo VENCER «de frente»: el jefe del tramo. Quien la da es el propio combate (el tío Lucio, el barquero, en la cabecera
-# del puente romano, MAPAS/alcantara.txt). Empieza al topárselo, después de las ovejas, y se cumple sola al ganarle.
+# Misión 29. Tipo VENCER «de frente»: el jefe del tramo. Quien la da es el propio combate (el tío Lucio, el barquero; desde el 15-12
+# al otro lado del puente romano, en MAPAS/riberos_tajo.txt: en el pueblo no se pelea). Empieza al topárselo, después de las ovejas, y se cumple sola al ganarle.
 # Rival barquero_lucio: Chapotín de nivel 11, Zancanegra (cigüeña negra) de nivel 11 y «el Abuelo», un Barbillo de nivel 12.
 # Lo que dice entre uno y otro está en el mapa. Al cumplirla queda vencido_barquero_lucio: el puente queda libre (camino de Monfragüe).
 

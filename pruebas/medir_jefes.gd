@@ -26,7 +26,7 @@ const CASOS := [
 	["furtivo_paso", "sierra_san_pedro", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "furtivo paso 9-9-10"],
 	["furtivo_charca", "sierra_san_pedro", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "furtivo charca 9-10"],
 	["cabecilla_furtivos", "sierra_san_pedro", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "cabecilla 10-10-10"],
-	["barquero_lucio", "alcantara", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "barquero 11-11-12"],
+	["barquero_lucio", "riberos_tajo", [["INI", 13], ["hozon", 9], ["patirroja", 8], ["rayon", 12]], 3, 0, "barquero 11-11-12"],
 	# El Viejo del Risco (14-12): tras el barquero, con un equipo de cuatro a nivel 14 (la inicial ya crecida a su segunda forma).
 	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["patirroja", 14], ["granduque", 14]], 3, 0, "Viejo del Risco (lince)"],
 	["viejo_risco", "sierra_san_pedro", [["INI", 14], ["hozon", 14], ["granduque", 14], ["berreon", 14]], 3, 0, "Viejo del Risco (equipo con un solo tierra)"],

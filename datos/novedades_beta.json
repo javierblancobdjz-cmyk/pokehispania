@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.25": [
+		{"que": "Alcántara, rehecha entera", "donde": "Alcántara. Te llevo a la entrada del sur, mirando a la plaza.", "mirar": "Plaza con soportales, terraza, fuente, mercadillo e iglesia. Crece 4 filas; el borde ya no es recto.", "mapa": "alcantara 13,19"},
+		{"que": "Puente romano con el Arco", "donde": "Alcántara, en mitad del puente. Te llevo debajo del arco.", "mirar": "Tres casillas de ancho, pretil, el Arco de Trajano en medio y el templete en la cabecera.", "mapa": "alcantara 14,5"},
+		{"que": "El guardia civil y el camionero", "donde": "Alcántara, en la cabecera del puente. Te llevo allí.", "mirar": "Habla con el guardia, con el camionero y otra vez con el guardia. El camión cruza al ganar a Lucio.", "mapa": "alcantara 14,8"},
+		{"que": "Vallas finas e iglesia por dentro", "donde": "Alcántara, junto a la huerta. La iglesia está a la izquierda, en la plaza.", "mirar": "La valla se une sola y tiene cancela. Entra por la portada de granito: dentro está la sacristana.", "mapa": "alcantara 22,19"},
+		{"que": "El barquero, al otro lado", "donde": "Riberos del Tajo, nada más cruzar el puente de Alcántara. Te llevo delante de él.", "mirar": "El tío Lucio tapa el camino con la barca y el cesto. Mismo combate; en el pueblo ya nadie pelea.", "mapa": "riberos_tajo 4,22"}
+	],
 	"0.6.24": [
 		{"que": "En pueblos y casas ya no se pelea", "donde": "Cáceres, Garrovillas, Plasencia, Cabezuela, Villarreal y sus casas. Te llevo a Garrovillas.", "mirar": "Pasea por la plaza: nadie te reta al verte. La vecina ya no pelea: pide un recado (tres cestas).", "mapa": "garrovillas 24,12"},
 		{"que": "Aldonza pelea en los Llanos", "donde": "Llanos de Cáceres, nada más salir por la puerta del sur. Te llevo allí.", "mirar": "A la derecha, sus aves (si llevas la misión 12). A la izquierda, el niño del tirachinas.", "mapa": "llanos 14,1"},

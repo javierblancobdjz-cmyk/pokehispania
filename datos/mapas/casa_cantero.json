@@ -18,16 +18,16 @@
 			"x": 4,
 			"y": 7,
 			"a": "alcantara",
-			"ax": 7,
-			"ay": 9,
+			"ax": 6,
+			"ay": 11,
 			"dir": "abajo"
 		},
 		{
 			"x": 5,
 			"y": 7,
 			"a": "alcantara",
-			"ax": 7,
-			"ay": 9,
+			"ax": 6,
+			"ay": 11,
 			"dir": "abajo"
 		}
 	],

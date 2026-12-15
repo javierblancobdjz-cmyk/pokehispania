@@ -172,7 +172,7 @@ func donde() -> String:
 	return "%s %d,%d" % [M.mapa_id, M.jx, M.jy]
 
 
-const PENDIENTES := ["barquero_lucio"]  ## se muda a los Riberos con MAPAS-MEJORES-ALCANTARA
+const PENDIENTES := []  ## el barquero se mudó a los Riberos el 15-12, con los mapas nuevos de Alcántara
 const PUEBLOS_SIN_TIPO := ["cabezuela", "villarreal"]
 ## [id, mapa donde está ahora, columna, fila, mapa donde estaba, primera alimaña, nivel]
 const MOVIDOS := [
@@ -191,6 +191,7 @@ const MOVIDOS := [
 	["cetrera_aldonza", "llanos", 17, 1, "caceres", "uniblanca", 7],
 	["revancha_aldonza", "llanos", 17, 1, "halconera", "uniblanca", 10],
 	["campeon_del_barrio", "llanos", 10, 8, "posada", "gazapin", 9],
+	["barquero_lucio", "riberos_tajo", 4, 21, "alcantara", "chapotin", 11],
 ]
 
 func de(mapa: String, id: String, con_combate: bool = true) -> Dictionary:
@@ -237,9 +238,9 @@ func _correr() -> void:
 			if o.has("vista") and str(o.get("guion", "")) == "combate":
 				retan.append("%s:%s" % [id, str(o.get("id", "?"))])
 	ok(mapas.size() >= 165 and n_pueblos >= 60, "se miran %d mapas; %d son pueblo, ciudad o interior" % [mapas.size(), n_pueblos])
-	ok(quedan.is_empty(), "en pueblos, ciudades y casas no queda ningún combate (salvo el barquero, pendiente) %s" % str(quedan))
+	ok(quedan.is_empty(), "en pueblos, ciudades y casas no queda ningún combate %s" % str(quedan))
 	ok(retan.is_empty(), "y nadie te reta al verte %s" % str(retan))
-	ok(not de("alcantara", "barquero_lucio").is_empty(), "el barquero sigue en Alcántara: se muda con el encargo de sus mapas (dicho en la cola)")
+	ok(de("alcantara", "barquero_lucio", false).is_empty() and not de("riberos_tajo", "barquero_lucio").is_empty(), "el barquero ya no está en Alcántara: espera nada más cruzar el puente, en los Riberos")
 	# 2. Cada entrenador movido está en su zona salvaje, con su equipo de siempre, y se le puede llegar.
 	for c in MOVIDOS:
 		var o: Dictionary = de(str(c[1]), str(c[0]))

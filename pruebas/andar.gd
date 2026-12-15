@@ -405,10 +405,10 @@ func _correr() -> void:
 	ok(not M.mover("derecha") and M.jx == 4, "y desde la izquierda es un muro")
 	await quieto()
 	# Saltar con la flecha apretada sigue andando al caer, sin quedarse a medias.
-	M.cargar_mapa("alcantara", 14, 12, "abajo")
+	M.cargar_mapa("alcantara", 3, 10, "abajo")
 	await cuadros(2)
 	var ra: Dictionary = await andar_seguido("abajo", 4)
-	ok(ra["parados"] == 0 and Vector2i(M.jx, M.jy) == Vector2i(14, 16) and not M._saltando and not M.moviendo and M.pos_visual == Vector2(14, 16) * M.T, "con la flecha apretada: anda, salta el bancal nuevo de Alcántara (14,13 → 14,15) y sigue andando hasta 14,16 (%s)" % str(Vector2i(M.jx, M.jy)))
+	ok(ra["parados"] == 0 and Vector2i(M.jx, M.jy) == Vector2i(3, 14) and not M._saltando and not M.moviendo and M.pos_visual == Vector2(3, 14) * M.T, "con la flecha apretada: anda, salta el bancal de Alcántara (3,11 → 3,13) y sigue andando hasta 3,14 (%s)" % str(Vector2i(M.jx, M.jy)))
 
 	# ---- fotos de cada sitio
 	if fotos != "":

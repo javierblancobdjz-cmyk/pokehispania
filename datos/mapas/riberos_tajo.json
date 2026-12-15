@@ -4,7 +4,7 @@
 	"interior": false,
 	"region": "garrovillas",
 	"pesca": "tajo_pesca",
-	"al_perder": "alcantara 16,13 arriba",
+	"al_perder": "alcantara 18,16 abajo",
 	"encuentros": {
 		"j": "riberos_tajo"
 	},
@@ -37,7 +37,7 @@
 		"EE..........jjjjj...b...........EEEE",
 		"EE.,,,,,,,,,jjjjj,,,,,,,,,,,,,,.EEEE",
 		"EE.,,,..f...jjjjj........b.f....EEEE",
-		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EE0,,,0EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
 		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
 		"EEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
@@ -292,6 +292,100 @@
 			"texto_despues": [
 				"Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo."
 			]
+		},
+		{
+			"x": 4,
+			"y": 21,
+			"tipo": "npc",
+			"sprite": "personas/barquero",
+			"id": "barquero_lucio",
+			"nombre": "el tío Lucio, el barquero",
+			"guion": "combate",
+			"bloquea": "si",
+			"se_aparta": "2,20",
+			"entrada": "jefe",
+			"especie": "chapotin",
+			"nivel": 11,
+			"equipo": "zancanegra:11 | barbillo:12:El Abuelo",
+			"ataques": "embestida | picotazo",
+			"texto_entre": "Tío Lucio: La cigüeña negra no es como la de los campanarios: es tímida, anida en los cortados del río y hay pocas parejas. | Tío Lucio: A este barbo lo llamo el Abuelo. Los barbos suben el río a frezar, y los pantanos les cortan el camino.",
+			"texto_despues": [
+				"Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres."
+			]
+		},
+		{
+			"x": 3,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_no_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"La barca del barquero, varada en mitad del paso."
+			]
+		},
+		{
+			"x": 5,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"Un cesto de mimbre con las redes del barquero, plantado en mitad del paso."
+			]
+		},
+		{
+			"x": 7,
+			"y": 18,
+			"tipo": "cosa",
+			"sprite": "casillas/camion",
+			"ancla": "esquina",
+			"si_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"El camión, ya de este lado del río. El motor aún está caliente."
+			]
+		},
+		{
+			"x": 8,
+			"y": 18,
+			"tipo": "invisible",
+			"si_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"El camión, ya de este lado del río. El motor aún está caliente."
+			]
+		},
+		{
+			"x": 9,
+			"y": 18,
+			"tipo": "invisible",
+			"si_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"La cabina del camión. En el salpicadero, un mapa de carreteras muy doblado."
+			]
+		},
+		{
+			"x": 10,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/camionero",
+			"id": "camionero_riberos",
+			"nombre": "el camionero, al otro lado",
+			"si_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"Camionero: Cinco minutos por el puente. Tres años esperando para ahorrarme cuarenta.",
+				"Camionero: Con el jaleo que armasteis el barquero y tú, el guardia se fue antes al café. El termo de ahí es para ti."
+			]
+		},
+		{
+			"x": 6,
+			"y": 18,
+			"tipo": "objeto",
+			"objeto": "caldo",
+			"cantidad": 1,
+			"si_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"Junto a la rueda del camión hay un termo de caldo con una nota: «Por las molestias». Te lo guardas."
+			],
+			"bandera": "cogido_riberos_tajo_6_18"
 		}
 	],
 	"mirar": [

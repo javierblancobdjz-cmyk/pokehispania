@@ -200,7 +200,7 @@ func cuantos(id: String) -> int:
 
 const NUEVAS := [
 	["casa_corchero", "alburquerque", 15, 3], ["casa_cuesta", "alburquerque", 12, 7], ["casa_sabina", "alburquerque", 22, 10], ["casa_pastores", "alburquerque", 2, 11],
-	["casa_cantero", "alcantara", 7, 8], ["casa_benita", "alcantara", 21, 7], ["casa_nicasio", "alcantara", 24, 12], ["casa_lucrecia", "alcantara", 7, 15],
+	["casa_cantero", "alcantara", 6, 10], ["casa_benita", "alcantara", 22, 10], ["casa_nicasio", "alcantara", 25, 15], ["casa_lucrecia", "alcantara", 4, 17],
 	["casa_marcial", "merida", 9, 15], ["casa_maestra", "merida", 21, 15], ["cortijo", "dehesa_norte", 3, 14]]
 ## Castúo ligero (fichas de personajes, 14-12): nada de las formas fuertes que Javier quitó. Giros sueltos sí valen
 ## («sentao», «chacho», «cucha», «chiquinino», «criatura», «poquino»).
@@ -303,7 +303,7 @@ func _correr() -> void:
 		M.cargar_mapa(fuera, px, py + 1, "abajo")
 		await cuadros(3)
 		await pasar_textos()
-		var puerta: bool = M.letra(px, py) == "P" and aqui(fuera, px, py + 1)
+		var puerta: bool = "P34".contains(M.letra(px, py)) and aqui(fuera, px, py + 1)
 		await tocar("arriba")
 		var reg := PantallaRegion.new()
 		P.abrir(reg)
@@ -381,11 +381,11 @@ func _correr() -> void:
 	await pasar_textos()
 	ok(dicho("está abierto", marca4) and not dicho("cerrado", marca4), "la cortijera dice que el cortijo está abierto")
 
-	# ---- 4. Una partida guardada donde ahora hay una casa (Alcántara 21,5) no se queda atrapada al continuar
+	# ---- 4. Una partida guardada donde ahora hay una casa (Alcántara 21,9, con el mapa rehecho el 15-12) no se queda atrapada al continuar
 	var antes_mis: String = JSON.stringify(Partida.datos["misiones"])
-	M.cargar_mapa("alcantara", 21, 5, "abajo")
+	M.cargar_mapa("alcantara", 21, 9, "abajo")
 	var movido: bool = M.desatascar()
-	ok(movido and M.mapa_id == "alcantara" and M.transitable(M.jx, M.jy) and camino(21, 8) != null and JSON.stringify(Partida.datos["misiones"]) == antes_mis, "partida guardada en Alcántara 21,5 (ahora tejado): al continuar aparece al lado, en %s, y puede andar; las misiones, intactas" % donde())
+	ok(movido and M.mapa_id == "alcantara" and M.transitable(M.jx, M.jy) and camino(22, 11) != null and JSON.stringify(Partida.datos["misiones"]) == antes_mis, "partida guardada en Alcántara 21,9 (ahora pared): al continuar aparece al lado, en %s, y puede andar; las misiones, intactas" % donde())
 	M.cargar_mapa("alcantara", 5, 12, "abajo")
 	ok(not M.desatascar() and aqui("alcantara", 5, 12), "una partida guardada en un sitio normal se queda donde estaba")
 

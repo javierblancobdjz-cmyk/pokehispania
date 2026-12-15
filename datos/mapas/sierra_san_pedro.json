@@ -85,7 +85,7 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 12,
-			"ay": 16,
+			"ay": 20,
 			"dir": "arriba"
 		},
 		{
@@ -93,7 +93,7 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 13,
-			"ay": 16,
+			"ay": 20,
 			"dir": "arriba"
 		},
 		{
@@ -101,7 +101,7 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 14,
-			"ay": 16,
+			"ay": 20,
 			"dir": "arriba"
 		},
 		{

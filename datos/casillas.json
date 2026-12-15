@@ -1240,5 +1240,59 @@
 		"color": "58ad4e",
 		"encuentro": true,
 		"nombre": "hierba alta con pétalos"
+	},
+	"Ĉ": {
+		"sprite": "casillas/tinaja",
+		"base": ",",
+		"color": "8e5927",
+		"solido": true,
+		"nombre": "tinaja (sobre camino)",
+		"mirar": [
+			"Una tinaja de barro, de las de guardar aceite. Ahora guarda agua de lluvia y un mosquito."
+		]
+	},
+	"ĉ": {
+		"sprite": "casillas/parra",
+		"base": ",",
+		"color": "405739",
+		"nombre": "parra (sobre camino)"
+	},
+	"Ċ": {
+		"sprite": "casillas/valla_fina_poste",
+		"base": ".",
+		"color": "9a6a3c",
+		"solido": true,
+		"valla_fina": true,
+		"nombre": "valla fina (se une sola con las de al lado)",
+		"mirar": [
+			"Una valla de palos, de las que se hacen en una tarde y duran veinte años."
+		]
+	},
+	"ċ": {
+		"sprite": "casillas/valla_fina_cancela",
+		"base": ",",
+		"color": "9a6a3c",
+		"solido": true,
+		"valla_fina": true,
+		"nombre": "cancela de valla fina (cerrada)",
+		"mirar": [
+			"La cancela de la huerta, atrancada con un alambre. El hortelano no quiere visitas entre las tomateras."
+		]
+	},
+	"Đ": {
+		"sprite": "casillas/puesto",
+		"base": "R",
+		"color": "b8432f",
+		"solido": true,
+		"nombre": "puesto del mercadillo (sobre calzada)",
+		"mirar": [
+			"Un puesto del mercadillo: fruta, verdura y un peso de los de antes.",
+			"Tomates, pimientos y un cartón escrito a mano: «No se toca, se pide»."
+		]
+	},
+	"đ": {
+		"sprite": "casillas/portada",
+		"color": "8c9896",
+		"nombre": "portada de granito (puerta de iglesia)"
 	}
 }

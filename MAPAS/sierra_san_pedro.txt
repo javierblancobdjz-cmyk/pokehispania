@@ -51,9 +51,9 @@ SALIDAS
 1,29 -> alburquerque 20,1 abajo
 2,29 -> alburquerque 21,1 abajo
 3,29 -> alburquerque 22,1 abajo
-32,0 -> alcantara 12,16 arriba
-33,0 -> alcantara 13,16 arriba
-34,0 -> alcantara 14,16 arriba
+32,0 -> alcantara 12,20 arriba
+33,0 -> alcantara 13,20 arriba
+34,0 -> alcantara 14,20 arriba
 // La cañada real (15-12): juego de cruzar entre ovejas; no lleva a ningún otro sitio.
 35,15 -> canada_real 1,13 derecha
 35,16 -> canada_real 1,14 derecha

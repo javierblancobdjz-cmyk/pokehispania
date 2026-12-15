@@ -1,0 +1,82 @@
+{
+	"nombre": "Santa María de Almocóvar",
+	"rotulo": "IGLESIA",
+	"interior": true,
+	"region": "alcantara",
+	"filas": [
+		"xxxxxxxxxx",
+		"xsssaasssx",
+		"xsnsaasnsx",
+		"xsnsaasnsx",
+		"xcssaasscx",
+		"xsnsaasnsx",
+		"xsnsaasnsx",
+		"xsssaasssx",
+		"xxxxaaxxxx"
+	],
+	"salidas": [
+		{
+			"x": 4,
+			"y": 8,
+			"a": "alcantara",
+			"ax": 19,
+			"ay": 16,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 8,
+			"a": "alcantara",
+			"ax": 19,
+			"ay": 16,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 4,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "sacristana_almocovar",
+			"nombre": "la sacristana de Santa María",
+			"texto": [
+				"Sacristana: Santa María de Almocóvar, del siglo XIII. Se levantó donde antes estuvo la mezquita.",
+				"Sacristana: Guardamos unas tablas de Luis de Morales, el Divino. Se miran con los ojos, no con las manos."
+			]
+		},
+		{
+			"x": 3,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/abuela_petra",
+			"id": "vecina_almocovar",
+			"nombre": "la vecina del último banco",
+			"texto": [
+				"Vecina: Yo me siento atrás, que se oye igual y corre el fresco de la puerta."
+			]
+		},
+		{
+			"x": 8,
+			"y": 1,
+			"tipo": "objeto",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Detrás de la columna, en un poyete, hay un tarro de ungüento olvidado. Te lo guardas."
+			],
+			"bandera": "cogido_santa_maria_almocovar_8_1"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 1,
+			"y1": 0,
+			"x2": 8,
+			"y2": 0,
+			"texto": [
+				"Tablas pintadas, oscuras de siglos. La sacristana dice que son de Luis de Morales."
+			]
+		}
+	]
+}

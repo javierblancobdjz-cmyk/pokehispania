@@ -1,61 +1,73 @@
 // Mapa «alcantara». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
+// Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29.
+// 15-12: REHECHO con la maqueta v3 de Javier (mapas mejores): crece 4 filas (30x22), bordes que no son un rectángulo,
+// plaza con soportales, terraza, fuente, rollo, mercadillo e iglesia en la que se entra (Santa María de Almocóvar),
+// huerta con valla fina y cancela, y el puente romano de 3 casillas de ancho con el Arco de Trajano en medio y el
+// templete en la cabecera. El guardia civil y el camionero (historia de Javier). El barquero, el tío Lucio, ya no está
+// aquí: en el pueblo no se pelea; espera al otro lado del puente, en MAPAS/riberos_tajo.txt.
+// Los textos marcados «PROVISIONAL» no vienen de ningún guion: son cortos, de relleno.
 
 nombre: Alcántara
 rotulo: ALCÁNTARA
 interior: no
 region: alcantara
 pesca: tajo_pesca
-al_perder: alcantara 16,13 arriba
+al_perder: alcantara 18,16 abajo
 
 MAPA
    0         1         2         
    012345678901234567890123456789
-00 EEEEEEEEEEEEv,,,vvEEEEEEEEEEEE
-01 EEEEEEEEEEEE......EEEEEEEEEEEE
-02 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
-03 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
-04 ~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~
-05 E..bb......mm.,,.mm.TTTT.bb..E
-06 E.....TTTT....,,....TTTT.....E
-07 E.....TTTT....,,....WP#W.....E
-08 E.b...WP#W..,,,,..........b..E
-09 E...........,mmmmmmmmmmmmmmmmE
-10 E..,,,,,,,,,,.....f....TTTT..E
-11 E..,......n....n.......TTTT..E
-12 E..,........f..........WP#W..E
-13 E..,..TTTT...................E
-14 E..,..TTTT.bbUUUbbbbbbbbbbbbbE
-15 E..,..WP#W...........b.......E
-16 E..,,,,,,,,,,,,..............E
-17 EEEEEEEEEEEE,,,EEEEEEEEEEEEEEE
+00 0^E0^E^E0^E^Ċ,,,Ċ^E0^E^E0^E^0E
+01 E0^§§^E§0§^E.,,,..E^§0§§E^§0^E
+02 %%%%%%%%%%%%%!!!%%%%%%%%%%%%%%
+03 ~~~&&~~~~~~~~!!!~~~~~~~~&~~~~~
+04 ~~~~~~~~~~~~~!!!~~~~~~~~~~~~~~
+05 &&~~~~~~~~~~~!!!~~~~~~~~~~~&&&
+06 0%%%%%%%%%%%%!!!%%%%%%%%%%%%%0
+07 ^0..f........,,,.§§§§§§§§§§§^0
+08 ^0.887888.....,,,..7888888§§^0
+09 0^.625152.....,,...621521688§^
+10 ^..612312+...,,,...621312612+0
+11 0^f..,,..Ĉ..,,,..*...,,,..f.^^
+12 ^0UUUSSUUUKmmSSSmmKUUUSSUUU.0^
+13 0.f..,,,TTTTRRRRRRTTTN,,8878^0
+14 ^0.....,IIII¡ççç¡RTTTK,.88880^
+15 0^88788,µRµRñçFçñR6đ6K,*2316+0
+16 ^088888,RR¿RRçççRRRRR.,.,,.b^^
+17 0^61412,bRĐĐRRRRĐĐRkb.,.,.f0^0
+18 ^9Ĉ,ĉ,,,,UU.,,,.UĊĊċĊĊ,,,..^0^
+19 099hh*9..,,,,,..fĊhhhĊ.,,.^0^0
+20 ^0^999......,,,..ĊĊĊĊĊ.,.^0^0^
+21 0^0^E0^E^E0^,,,^E0^0^E^0^E0^0E
 FIN
 
 SALIDAS
-12,17 -> sierra_san_pedro 32,1 abajo
-13,17 -> sierra_san_pedro 33,1 abajo
-14,17 -> sierra_san_pedro 34,1 abajo
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+12,21 -> sierra_san_pedro 32,1 abajo
+13,21 -> sierra_san_pedro 33,1 abajo
+14,21 -> sierra_san_pedro 34,1 abajo
 // Tramo 5 (Tajo arriba): al norte del puente, los Riberos del Tajo
 13,0 -> riberos_tajo 3,22 arriba
 14,0 -> riberos_tajo 4,22 arriba
 15,0 -> riberos_tajo 5,22 arriba
-// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
-7,8 -> casa_cantero 4,6 arriba
-21,7 -> casa_benita 4,6 arriba
-24,12 -> casa_nicasio 4,6 arriba
-7,15 -> casa_lucrecia 4,6 arriba
+6,10 -> casa_cantero 4,6 arriba
+22,10 -> casa_benita 4,6 arriba
+25,15 -> casa_nicasio 4,6 arriba
+4,17 -> casa_lucrecia 4,6 arriba
+// La iglesia de la plaza
+19,15 -> santa_maria_almocovar 4,7 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-COSA 15,16
+COSA 15,20
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Sierra de San Pedro
 texto: Al sur, la Sierra de San Pedro.
 
-COSA 16,7
+COSA 16,9
 rotulo: Puente romano
 tipo: cartel
 texto: Puente de Alcántara, año 104, en tiempos del emperador Trajano. | Casi dos mil años sobre el Tajo.
@@ -66,34 +78,76 @@ sprite: casillas/cartel_arriba
 rotulo: Riberos del Tajo
 texto: Al norte, los Riberos del Tajo. Río arriba, Monfragüe.
 
-// ---- el jefe del tramo (misión 29): el tío Lucio, el barquero, en la cabecera del puente. Su barca tapa la otra mitad hasta que pierde.
-// Lo que dice antes y al perder está en su misión (MISIONES/29_el_barquero_del_tajo.txt); paga la misión. «El Abuelo» es un Barbillo.
-// La línea «ataques» es la que ya tenía el barquero provisional (la puso quien midió el combate): no viene del guion.
-COSA 14,5
-tipo: npc
-sprite: personas/barquero
-id: barquero_lucio
-nombre: el tío Lucio, el barquero
-guion: combate
-bloquea: si
-se_aparta: 16,6
-entrada: jefe
-especie: chapotin
-nivel: 11
-equipo: zancanegra:11 | barbillo:12:El Abuelo
-ataques: embestida | picotazo
-texto_entre: Tío Lucio: La cigüeña negra no es como la de los campanarios: es tímida, anida en los cortados del río y hay pocas parejas. | Tío Lucio: A este barbo lo llamo el Abuelo. Los barbos suben el río a frezar, y los pantanos les cortan el camino.
-texto_despues: Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.
-
-COSA 15,5
+// ---- el puente: el Arco de Trajano en medio (48x48: sus dos pies tapan las casillas de los lados; se pasa por la del centro)
+COSA 13,4
 tipo: cosa
-sprite: casillas/barca
+sprite: casillas/arco_trajano
+ancla: esquina
+texto: El Arco de Trajano, en medio del puente. Arriba, la lápida con el nombre del emperador.
+
+COSA 15,4
+tipo: invisible
+texto: El Arco de Trajano, en medio del puente. Arriba, la lápida con el nombre del emperador.
+
+// ---- la cabecera: el templete romano, la señal, el guardia civil y el camión que espera (historia que contó Javier)
+COSA 17,7
+tipo: cosa
+sprite: casillas/templete
+ancla: esquina
+texto: Un templete romano. Cuentan que aquí está enterrado Cayo Julio Lácer, el que hizo el puente. | En la piedra dice: «Hice un puente que durará por los siglos del mundo».
+
+COSA 12,7
+tipo: cosa
+sprite: casillas/senal_camiones
+// PROVISIONAL
+texto: Una señal redonda: prohibido el paso de camiones por el puente.
+
+COSA 15,7
+tipo: npc
+sprite: personas/guardia_civil
+id: guardia_puente
+nombre: el guardia civil del puente
+si_no_bandera: vencido_barquero_lucio
+texto: Guardia: Por el puente no pasan camiones. Tiene casi dos mil años y no está para cargas. | Guardia: El que vaya para Portugal, que dé la vuelta por la carretera.
+texto_despues: Guardia: ¿El del camión? Ya sé que espera. Yo me tomo el café a las once en punto, y él lo sabe. | Guardia: Llevamos así tres años: él esperando y yo aquí. A ver quién se cansa antes.
+
+COSA 9,9
+tipo: cosa
+sprite: casillas/camion
+ancla: esquina
 si_no_bandera: vencido_barquero_lucio
 // PROVISIONAL
-texto: La barca del barquero, varada en mitad del paso.
+texto: Un camión aparcado con el motor apagado. En el parabrisas, un cartón: «Vuelvo cuando se vaya el guardia».
+
+COSA 10,9
+tipo: invisible
+si_no_bandera: vencido_barquero_lucio
+texto: Un camión aparcado con el motor apagado. En el parabrisas, un cartón: «Vuelvo cuando se vaya el guardia».
+
+COSA 11,9
+tipo: invisible
+si_no_bandera: vencido_barquero_lucio
+texto: La cabina del camión. En el salpicadero, un termo y un mapa de carreteras muy doblado.
+
+COSA 12,9
+tipo: npc
+sprite: personas/camionero
+id: camionero_alcantara
+nombre: el camionero
+si_no_bandera: vencido_barquero_lucio
+texto: Camionero: Por la carretera son cuarenta minutos más hasta Portugal. Por el puente, cinco. | Camionero: Yo espero. El guardia se va a las once a tomar café a la plaza. | Camionero: Y el puente no se ha caído en dos mil años: no se va a caer por mí.
+
+// ---- «El café de las once»: ganado el barquero (al otro lado del puente), el guardia está en la terraza y el camión ya ha cruzado
+COSA 9,15
+tipo: npc
+sprite: personas/guardia_civil
+id: guardia_terraza
+nombre: el guardia civil, en la terraza
+si_bandera: vencido_barquero_lucio
+texto: Guardia: ¿Que ha pasado el camión? Pues yo no lo he visto. Y si no lo he visto, no ha pasao.
 
 // ---- la plaza: punto de curación (y donde se despierta quien pierde con el barquero)
-COSA 16,12
+COSA 18,17
 tipo: npc
 sprite: personas/madre
 id: hospedera_alcantara
@@ -102,7 +156,7 @@ guion: curar
 // PROVISIONAL
 texto: Hospedera: Sentaos en el banco, que del puente se vuelve cansado.
 
-COSA 8,11
+COSA 17,8
 tipo: npc
 sprite: personas/turista
 id: turista_alcantara
@@ -110,7 +164,40 @@ nombre: el turista del puente
 // PROVISIONAL
 texto: Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra.
 
+COSA 17,14
+tipo: npc
+sprite: personas/campanero
+id: campanero_alcantara
+nombre: el campanero de Alcántara
+// PROVISIONAL
+texto: Campanero: Las cigüeñas de la torre crían cada año en el mismo nido. | Campanero: Cuando toco a misa ni se inmutan. Están más hechas a la campana que yo.
+
+COSA 20,16
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_plaza_alcantara
+nombre: el abuelo de la plaza
+// PROVISIONAL
+texto: Abuelo: Santa María de Almocóvar. Aquí me bautizaron, aquí me casé y aquí vengo a la fresca. | Abuelo: La puerta está abierta, criatura. Entra, que dentro no hace calor.
+
+COSA 11,18
+tipo: npc
+sprite: personas/frutera
+id: frutera_alcantara
+nombre: la frutera del mercadillo
+// PROVISIONAL
+texto: Frutera: ¡Cerezas del Jerte, higos y tomates de la huerta de aquí al lado! | Frutera: Hoy no despacho, que estoy colocando. Pero mirar es gratis.
+
+COSA 11,11
+tipo: npc
+sprite: personas/nino
+id: nino_alcantara
+nombre: el niño de Alcántara
+// PROVISIONAL
+texto: Niño: El guardia y el del camión llevan así desde que yo era chiquinino. | Niño: Yo voy con el del camión.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-14,2-15,4: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.
-0,2-29,4 ~: El Tajo. Viene de muy lejos y aquí pasa encajado entre riscos, camino de Portugal.
+13,2-15,6: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.
+0,3-29,5 ~: El Tajo. Viene de muy lejos y aquí pasa encajado entre riscos, camino de Portugal.
+18,13-20,14: Santa María de Almocóvar. La portada es de granito y la puerta está abierta.

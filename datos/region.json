@@ -570,11 +570,12 @@
 				"casa_cantero",
 				"casa_benita",
 				"casa_nicasio",
-				"casa_lucrecia"
+				"casa_lucrecia",
+				"santa_maria_almocovar"
 			],
 			"entrada": {
-				"x": 14,
-				"y": 15,
+				"x": 13,
+				"y": 19,
 				"dir": "arriba"
 			},
 			"nota": "El puente romano sobre el Tajo.",

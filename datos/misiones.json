@@ -1410,22 +1410,58 @@
 			"x": 20,
 			"y": 12
 		},
-		"barquero_lucio": {
-			"nombre": "el tío Lucio, el barquero",
+		"guardia_puente": {
+			"nombre": "el guardia civil del puente",
 			"mapa": "alcantara",
-			"x": 14,
-			"y": 5
+			"x": 15,
+			"y": 7
+		},
+		"camionero_alcantara": {
+			"nombre": "el camionero",
+			"mapa": "alcantara",
+			"x": 12,
+			"y": 9
+		},
+		"guardia_terraza": {
+			"nombre": "el guardia civil, en la terraza",
+			"mapa": "alcantara",
+			"x": 9,
+			"y": 15
 		},
 		"hospedera_alcantara": {
 			"nombre": "la hospedera de Alcántara",
 			"mapa": "alcantara",
-			"x": 16,
-			"y": 12
+			"x": 18,
+			"y": 17
 		},
 		"turista_alcantara": {
 			"nombre": "el turista del puente",
 			"mapa": "alcantara",
-			"x": 8,
+			"x": 17,
+			"y": 8
+		},
+		"campanero_alcantara": {
+			"nombre": "el campanero de Alcántara",
+			"mapa": "alcantara",
+			"x": 17,
+			"y": 14
+		},
+		"abuelo_plaza_alcantara": {
+			"nombre": "el abuelo de la plaza",
+			"mapa": "alcantara",
+			"x": 20,
+			"y": 16
+		},
+		"frutera_alcantara": {
+			"nombre": "la frutera del mercadillo",
+			"mapa": "alcantara",
+			"x": 11,
+			"y": 18
+		},
+		"nino_alcantara": {
+			"nombre": "el niño de Alcántara",
+			"mapa": "alcantara",
+			"x": 11,
 			"y": 11
 		},
 		"a11_turista_33": {
@@ -3252,6 +3288,18 @@
 			"x": 13,
 			"y": 15
 		},
+		"barquero_lucio": {
+			"nombre": "el tío Lucio, el barquero",
+			"mapa": "riberos_tajo",
+			"x": 4,
+			"y": 21
+		},
+		"camionero_riberos": {
+			"nombre": "el camionero, al otro lado",
+			"mapa": "riberos_tajo",
+			"x": 10,
+			"y": 18
+		},
 		"guarda_salto": {
 			"nombre": "el guarda del parque",
 			"mapa": "salto_gitano",
@@ -3305,6 +3353,18 @@
 			"mapa": "salto_gitano",
 			"x": 5,
 			"y": 2
+		},
+		"sacristana_almocovar": {
+			"nombre": "la sacristana de Santa María",
+			"mapa": "santa_maria_almocovar",
+			"x": 4,
+			"y": 1
+		},
+		"vecina_almocovar": {
+			"nombre": "la vecina del último banco",
+			"mapa": "santa_maria_almocovar",
+			"x": 3,
+			"y": 7
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",

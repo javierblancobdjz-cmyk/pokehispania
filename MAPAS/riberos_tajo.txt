@@ -4,7 +4,7 @@ rotulo: RIBEROS DEL TAJO
 interior: no
 region: garrovillas
 pesca: tajo_pesca
-al_perder: alcantara 16,13 arriba
+al_perder: alcantara 18,16 abajo
 hierba j: riberos_tajo
 al_entrar: Riberos del Tajo. El río va encajado entre cortados de pizarra. | Aquí arriba anidan aves que no soportan que las molesten.
 al_entrar_bandera: visto_riberos
@@ -33,7 +33,7 @@ MAPA
 18 EE..........jjjjj...b...........EEEE
 19 EE.,,,,,,,,,jjjjj,,,,,,,,,,,,,,.EEEE
 20 EE.,,,..f...jjjjj........b.f....EEEE
-21 EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+21 EE0,,,0EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 22 EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 23 EEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
@@ -183,6 +183,76 @@ texto: Porquerillo: ¡A ver si sabes de bichos, forastero!
 texto_gana: Porquerillo: ¡Jopo! Mi padre no se lo va a creer.
 texto_despues: Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo.
 
+// ---- 15-12: el jefe del tramo (misión 29), el tío Lucio, el barquero. Estaba en la cabecera del puente, en Alcántara; en
+// el pueblo no se pelea (decisión de Javier del 14-12), así que espera aquí, nada más cruzar el puente, y sigue tapando el
+// camino: él en medio, la barca a un lado y el cesto de las redes al otro, entre dos berrocales. Mismo combate de siempre.
+// Lo que dice antes y al perder está en su misión (MISIONES/29_el_barquero_del_tajo.txt); paga la misión. «El Abuelo» es un Barbillo.
+// La línea «ataques» es la que ya tenía el barquero provisional (la puso quien midió el combate): no viene del guion.
+COSA 4,21
+tipo: npc
+sprite: personas/barquero
+id: barquero_lucio
+nombre: el tío Lucio, el barquero
+guion: combate
+bloquea: si
+se_aparta: 2,20
+entrada: jefe
+especie: chapotin
+nivel: 11
+equipo: zancanegra:11 | barbillo:12:El Abuelo
+ataques: embestida | picotazo
+texto_entre: Tío Lucio: La cigüeña negra no es como la de los campanarios: es tímida, anida en los cortados del río y hay pocas parejas. | Tío Lucio: A este barbo lo llamo el Abuelo. Los barbos suben el río a frezar, y los pantanos les cortan el camino.
+texto_despues: Tío Lucio: Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.
+
+COSA 3,21
+tipo: cosa
+sprite: casillas/barca
+si_no_bandera: vencido_barquero_lucio
+// PROVISIONAL
+texto: La barca del barquero, varada en mitad del paso.
+
+COSA 5,21
+tipo: cosa
+sprite: casillas/cesta
+si_no_bandera: vencido_barquero_lucio
+// PROVISIONAL
+texto: Un cesto de mimbre con las redes del barquero, plantado en mitad del paso.
+
+// ---- «El café de las once»: ganado el barquero, el camión que esperaba en Alcántara ya ha cruzado el puente
+COSA 7,18
+tipo: cosa
+sprite: casillas/camion
+ancla: esquina
+si_bandera: vencido_barquero_lucio
+// PROVISIONAL
+texto: El camión, ya de este lado del río. El motor aún está caliente.
+
+COSA 8,18
+tipo: invisible
+si_bandera: vencido_barquero_lucio
+texto: El camión, ya de este lado del río. El motor aún está caliente.
+
+COSA 9,18
+tipo: invisible
+si_bandera: vencido_barquero_lucio
+texto: La cabina del camión. En el salpicadero, un mapa de carreteras muy doblado.
+
+COSA 10,18
+tipo: npc
+sprite: personas/camionero
+id: camionero_riberos
+nombre: el camionero, al otro lado
+si_bandera: vencido_barquero_lucio
+// PROVISIONAL
+texto: Camionero: Cinco minutos por el puente. Tres años esperando para ahorrarme cuarenta. | Camionero: Con el jaleo que armasteis el barquero y tú, el guardia se fue antes al café. El termo de ahí es para ti.
+
+COSA 6,18
+tipo: objeto
+objeto: caldo
+cantidad: 1
+si_bandera: vencido_barquero_lucio
+// PROVISIONAL
+texto: Junto a la rueda del camión hay un termo de caldo con una nota: «Por las molestias». Te lo guardas.
 
 MIRAR
 0,0-35,3 ~: El Tajo, embalsado. Bajo el agua quedaron caminos y huertas.

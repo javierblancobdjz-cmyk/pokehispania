@@ -1,0 +1,58 @@
+// Mapa «santa_maria_almocovar». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La iglesia de Santa María de Almocóvar, en la plaza de Alcántara, por dentro (15-12, maqueta v3 de Javier: la iglesia
+// se entra). Una nave con bancos y columnas, la sacristana y un tarro olvidado. Textos PROVISIONALES (sin guion):
+// los datos (siglo XIII, sobre la mezquita, tablas de Luis de Morales) están por pasar por la revisión.
+
+nombre: Santa María de Almocóvar
+rotulo: IGLESIA
+interior: si
+region: alcantara
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xsssaasssx
+02 xsnsaasnsx
+03 xsnsaasnsx
+04 xcssaasscx
+05 xsnsaasnsx
+06 xsnsaasnsx
+07 xsssaasssx
+08 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,8 -> alcantara 19,16 abajo
+5,8 -> alcantara 19,16 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,1
+tipo: npc
+sprite: personas/guia
+id: sacristana_almocovar
+nombre: la sacristana de Santa María
+// PROVISIONAL
+texto: Sacristana: Santa María de Almocóvar, del siglo XIII. Se levantó donde antes estuvo la mezquita. | Sacristana: Guardamos unas tablas de Luis de Morales, el Divino. Se miran con los ojos, no con las manos.
+
+COSA 3,7
+tipo: npc
+sprite: personas/abuela_petra
+id: vecina_almocovar
+nombre: la vecina del último banco
+// PROVISIONAL
+texto: Vecina: Yo me siento atrás, que se oye igual y corre el fresco de la puerta.
+
+COSA 8,1
+tipo: objeto
+objeto: unguento
+cantidad: 1
+// PROVISIONAL
+texto: Detrás de la columna, en un poyete, hay un tarro de ungüento olvidado. Te lo guardas.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+1,0-8,0: Tablas pintadas, oscuras de siglos. La sacristana dice que son de Luis de Morales.

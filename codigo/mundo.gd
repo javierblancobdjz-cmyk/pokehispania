@@ -1701,6 +1701,13 @@ func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 				draw_rect(Rect2(px0, p.y, 3.0 * gr, T), Color("8c9896"))
 				draw_rect(Rect2(px0 + (2.0 * gr if lado < 0 else 0.0), p.y, gr, T), Color("2a2e33"))
 				draw_rect(Rect2(px0 + (0.0 if lado < 0 else 2.0 * gr), p.y, gr, T), Color("2a2e33"))
+	# Valla fina (15-12): el poste es la casilla; los travesaños hacia cada vecina que también sea valla fina se añaden solos.
+	if c.get("valla_fina", false):
+		for u in [["izq", -1, 0], ["der", 1, 0], ["arriba", 0, -1], ["abajo", 0, 1]]:
+			if Datos.casillas.get(letra(x + int(u[1]), y + int(u[2])), {}).get("valla_fina", false):
+				var tv := Arte.textura("casillas/valla_fina_" + str(u[0]))
+				if tv != null:
+					draw_texture_rect(tv, Rect2(p, Vector2(T, T)), false)
 	var adornos: Array = c.get("adornos", [])
 	if not adornos.is_empty():
 		var tirada := _azar(x, y)
