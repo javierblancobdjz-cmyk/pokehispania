@@ -5,6 +5,7 @@ extends Node
 ## Uso: godot --audio-driver Dummy --path . --resolution 540x1170 -- --prueba=res://pruebas/tema.gd --tactil=1 --guardado=<copia> --cap=<carpeta> [--pref=<prefijo>]
 ##      (o --resolution 960x720 sin --tactil, para el ordenador). Sin --cap solo comprueba que cada panel se abre y se cierra.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const PB = preload("res://pruebas/panel_beta.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
@@ -47,7 +48,7 @@ func pulsar(a: String) -> void:
 func pasar_textos() -> void:
 	for i in 100:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or (not t.opciones.is_empty() and t._ultima()):
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or (not t.opciones.is_empty() and t._ultima()):
 			return
 		await pulsar("aceptar")
 
@@ -56,13 +57,13 @@ func cerrar_todo() -> void:
 		if arriba() == null:
 			break
 		var t = arriba()
-		await pulsar("aceptar" if t is Dialogo and t.opciones.is_empty() else "cancelar")
+		await pulsar("aceptar" if (t is Dialogo or t is MenuPausa) and t.opciones.is_empty() else "cancelar")
 	await cuadros(3)
 
 ## Elige en el menú de arriba la opción que empieza por «texto».
 func elige(texto: String) -> bool:
 	var d = arriba()
-	if not (d is Dialogo):
+	if not ((d is Dialogo or d is MenuPausa)):
 		return false
 	for k in d.opciones.size():
 		if str(d.opciones[k]).begins_with(texto):
@@ -86,9 +87,9 @@ func _correr() -> void:
 	P.abrir_menu()
 	await cuadros(4)
 	var d = arriba()
-	comprobar(d is Dialogo and d.opciones.has("Equipo") and d.opciones.has("Mochila"), "el menú se abre con sus opciones de siempre")
+	comprobar((d is Dialogo or d is MenuPausa) and d.opciones.has("Equipo") and d.opciones.has("Mochila"), "el menú se abre con sus opciones de siempre")
 	await foto("menu")
-	if d is Dialogo:
+	if (d is Dialogo or d is MenuPausa):
 		for k in d.opciones.size():
 			if str(d.opciones[k]).begins_with("Sonido") or str(d.opciones[k]).begins_with("Aviso de misión"):
 				d.sel = k
@@ -101,7 +102,7 @@ func _correr() -> void:
 	# Mochila
 	P.ver_mochila()
 	await cuadros(4)
-	comprobar(arriba() is Dialogo and str(arriba().paginas[0]).begins_with("Mochila:"), "la mochila enseña lo que se lleva")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and str(arriba().paginas[0]).begins_with("Mochila:"), "la mochila enseña lo que se lleva")
 	await foto("mochila")
 	await cerrar_todo()
 
@@ -130,7 +131,7 @@ func _correr() -> void:
 	# Elegir (pregunta y respuestas)
 	P.elegir("Dra. Blanco: ¿Me acompañas a seguirlas?", ["Sí, vamos", "Ahora no"], true)
 	await cuadros(4)
-	comprobar(arriba() is Dialogo and arriba().opciones.size() == 2, "la pregunta enseña sus dos respuestas")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and arriba().opciones.size() == 2, "la pregunta enseña sus dos respuestas")
 	await foto("elegir")
 	await cerrar_todo()
 
@@ -138,7 +139,7 @@ func _correr() -> void:
 	P.mundo._guion_tienda()
 	await cuadros(4)
 	await pasar_textos()
-	comprobar(arriba() is Dialogo and arriba().opciones.size() >= 2, "la tienda enseña sus artículos")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and arriba().opciones.size() >= 2, "la tienda enseña sus artículos")
 	await foto("tienda")
 	await cerrar_todo()
 

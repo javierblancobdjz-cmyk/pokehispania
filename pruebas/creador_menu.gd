@@ -5,6 +5,7 @@ extends Node
 ## Uso: godot --audio-driver Dummy --path . --resolution 540x1170 -- --prueba=res://pruebas/creador_menu.gd --tactil=1 --guardado=<copia> [--cap=<carpeta> --pref=<prefijo>]
 ##      (o --resolution 960x720 sin --tactil, para el ordenador).
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Creador = preload("res://codigo/creador.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 
@@ -40,7 +41,7 @@ func pulsar(a: String) -> void:
 
 func en_creador() -> bool:
 	var t = arriba()
-	return t is Dialogo and t.extra.has("creador") and not t.opciones.is_empty()
+	return (t is Dialogo or t is MenuPausa) and t.extra.has("creador") and not t.opciones.is_empty()
 
 func filas() -> Array:
 	return arriba().extra["creador"]["filas"] if en_creador() else []
@@ -155,12 +156,12 @@ func _correr() -> void:
 	comprobar(Creador.rapido(), "(y A otra vez lo devuelve)")
 	# Las que abren otra pantalla.
 	await tocar("mapa")
-	comprobar(arriba() is Dialogo and not arriba().paginas.is_empty() and str(arriba().paginas[0]).begins_with("¿A qué mapa?"), "«Ir a un mapa» abre la lista de mapas")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and not arriba().paginas.is_empty() and str(arriba().paginas[0]).begins_with("¿A qué mapa?"), "«Ir a un mapa» abre la lista de mapas")
 	await pulsar("cancelar")
 	await cuadros(3)
 	comprobar(en_creador(), "y al volver se sigue en el modo creador")
 	await tocar("laboratorio")
-	comprobar(arriba() is Dialogo and not arriba().paginas.is_empty() and str(arriba().paginas[0]).begins_with("Laboratorio de combates"), "«Laboratorio de combates» abre el laboratorio")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and not arriba().paginas.is_empty() and str(arriba().paginas[0]).begins_with("Laboratorio de combates"), "«Laboratorio de combates» abre el laboratorio")
 	await pulsar("cancelar")
 	await cuadros(3)
 	# Con una sala de amigos abierta, el editor en gris.
@@ -180,7 +181,7 @@ func _correr() -> void:
 		arriba().sel = arriba().opciones.size() - 1
 		await pulsar("aceptar")
 	await cuadros(4)
-	comprobar(not en_creador() and arriba() is Dialogo and arriba().opciones.has("Creador"), "«Cerrar» vuelve al menú")
+	comprobar(not en_creador() and (arriba() is Dialogo or arriba() is MenuPausa) and arriba().opciones.has("Creador"), "«Cerrar» vuelve al menú")
 	await pulsar("cancelar")
 	await cuadros(4)
 	comprobar(P.pila.is_empty() and not P.mundo.bloqueado, "y el menú se cierra y se puede andar")

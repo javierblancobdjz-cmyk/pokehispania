@@ -10,6 +10,7 @@ extends Node
 ## Lo que la prueba FUERZA A MANO: enciende y apaga la marca de creador (Nube.creador; sin servidor), pone a mano las
 ## alimañas y los sitios visitados de cada caso, y coloca al jugador en cada mapa con cargar_mapa.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Alimana = preload("res://codigo/alimana.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
@@ -48,7 +49,7 @@ func arriba():
 
 func _apuntar() -> void:
 	var t = arriba()
-	if t is Dialogo and not t.paginas.is_empty():
+	if (t is Dialogo or t is MenuPausa) and not t.paginas.is_empty():
 		var clave := "%d:%d" % [t.get_instance_id(), t.i]
 		if not _apuntadas.has(clave):
 			_apuntadas[clave] = true
@@ -69,7 +70,7 @@ func esperar(que: String, tope: int = 600) -> bool:
 		var t = arriba()
 		match que:
 			"opciones":
-				if t is Dialogo and not t.opciones.is_empty() and t._ultima():
+				if (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima():
 					return true
 				if t != null and t.has_method("botones") and t.get("acciones") != null:
 					return true  # la ficha de la alimaña, con sus botones (desde el 15-12)
@@ -82,7 +83,7 @@ func esperar(que: String, tope: int = 600) -> bool:
 			"nada":
 				if t == null and not M.bloqueado:
 					return true
-		if t is Dialogo and (t.opciones.is_empty() or not t._ultima()) and not t.auto:
+		if (t is Dialogo or t is MenuPausa) and (t.opciones.is_empty() or not t._ultima()) and not t.auto:
 			P.pulsar("aceptar")
 	return false
 
@@ -93,7 +94,7 @@ func opciones() -> Array:
 		for b in t.acciones:
 			l.append(str(b["txt"]))
 		return l
-	return t.opciones if t is Dialogo else []
+	return t.opciones if (t is Dialogo or t is MenuPausa) else []
 
 func elegir(texto: String) -> bool:
 	var ficha = arriba()
@@ -120,12 +121,12 @@ func cerrar_todo() -> void:
 		var t = arriba()
 		if t == null and not M.bloqueado:
 			return
-		if t is Dialogo and not t.opciones.is_empty() and t._ultima():
+		if (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima():
 			if t.cancelable:
 				t.cerrado.emit(-1)
 			else:
 				t.cerrado.emit(t.opciones.size() - 1)
-		elif t is Dialogo:
+		elif (t is Dialogo or t is MenuPausa):
 			P.pulsar("aceptar")
 		elif t != null:
 			P.pulsar("cancelar")
@@ -180,7 +181,7 @@ func volar(especie: String, sitio: String, foto_menu: String = "", foto_llegada:
 		_apuntar()
 		if arriba() is PantallaRegion:
 			break
-		if arriba() is Dialogo and arriba().opciones.is_empty():
+		if (arriba() is Dialogo or arriba() is MenuPausa) and arriba().opciones.is_empty():
 			# aviso: no se puede volar desde aquí
 			await cerrar_todo()
 			return "no_deja"
@@ -219,7 +220,7 @@ func volar(especie: String, sitio: String, foto_menu: String = "", foto_llegada:
 				vio_cielo = true
 			if not M.bloqueado:
 				vio_suelto = true
-		if arriba() is Dialogo and str(arriba().paginas.back()).contains("te deja en"):
+		if (arriba() is Dialogo or arriba() is MenuPausa) and str(arriba().paginas.back()).contains("te deja en"):
 			if foto_llegada != "":
 				await foto(foto_llegada)
 			break
