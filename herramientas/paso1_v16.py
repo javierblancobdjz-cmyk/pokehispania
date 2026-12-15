@@ -156,13 +156,15 @@ for o in obj:
     if o.get('sprite') in ('casillas/catedral', 'casillas/cartel_catedral'): o['y'] += BAJA; o['x'] += DER
 for s_ in sal:
     if s_['a'] == 'catedral': s_['y'] += BAJA; s_['x'] += DER
-# el Ayuntamiento vuelve, al lado de la Catedral (mismo dibujo grande, 4 columnas y 4 filas más allá)
-for y in range(43, 47):
-    for x in range(27, 31):
-        if O[y][x] in '§ǥ' and (x, y) != (30, 46): F[y + 4][x + 4] = O[y][x]
+# el Ayuntamiento vuelve, al lado de la Catedral, más grande (dibujo nuevo de 7 x 6 casillas)
+for y in range(46, 51):
+    for x in range(29, 36): F[y][x] = 'ǥ'
 for o in A0['objetos']:
-    if o.get('sprite') == 'casillas/ayuntamiento': t = dict(o); t['x'], t['y'] = 31, 50; obj.append(t)
-sal.append({'x': 34, 'y': 50, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
+    if o.get('sprite') == 'casillas/ayuntamiento':
+        t = dict(o); t['x'], t['y'] = 29, 50; t['sprite'] = 'casillas/ayuntamiento_grande'
+        t['texto'] = ['El Ayuntamiento de Badajoz, en la Plaza de España, con su torre del reloj y sus balcones.', 'Dentro está la ventanilla de las instancias.']
+        obj.append(t)
+sal.append({'x': 32, 'y': 50, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
 F[53][28] = 'ŧ'
 PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 42)}            # Plaza Alta, más grande
 PLAZA |= {(x, y) for x in range(14, 20) for y in range(34, 38)}            # entrada desde la Puerta de Palmas
@@ -171,7 +173,7 @@ PLAZA |= {(x, y) for x in range(31, 42) for y in range(42, 46)}            # baj
 PLAZA |= chaflan(26, 45, 46, 55)                                           # Plaza de España y la de abajo, juntas
 for (x, y) in PLAZA:
     if F[y][x] not in '§ǥŧ~': F[y][x] = 'ǧ'
-F[50][34] = 'ǧ'
+F[50][32] = 'ǧ'
 F[37][33] = 'ƒ'; F[54][42] = 'ƒ'
 PASEO_OK = PLAZA | CALLE
 MANZANAS = [
@@ -260,6 +262,16 @@ for o in obj:
     elif (o['x'], o['y']) == (8, 18): o['y'] = 21
     elif (o['x'], o['y']) == (9, 19): o['y'] = 22
     elif o.get('id') == 'obrero_puente': o['x'], o['y'] = 16, 21
+# plaza de la Puerta de Palmas, centrada con la puerta, y un paseo ancho hasta la Plaza Alta
+for y in range(20, 26):
+    for x in range(5, 18): F[y][x] = 'ǧ'
+for (x, y) in [(5, 25), (17, 25)]: F[y][x] = 'ǒ'
+for y in range(26, 34):
+    for x in range(9, 18): F[y][x] = 'ǧ'
+for y in range(26, 34): F[y][18] = 'ǒ' if F[y][18] in 'ǎǒ' else F[y][18]
+for y in range(31, 45):
+    for x in range(14, 20):
+        if F[y][x] in 'ǎR': F[y][x] = 'ǧ'
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
