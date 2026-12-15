@@ -20,6 +20,22 @@ var escena = null         ## Escena (codigo/escena.gd): quien habla sin estar en
 var en_escena := false    ## alguien está entrando o saliendo: la caja se esconde y no se atiende a nada
 var origen := {}          ## de dónde sale el texto (opcional; lo usa la chapa «Cambiar frase», codigo/cambiar_frase.gd)
 
+# ---- Texto que se escribe poco a poco (D-POKEHISPANIA-TEXTO-POCO-A-POCO, Javier 15-12: «que se vaya escribiendo poco
+# a poco según se lee y no te aparezca el cartel de golpe»). La caja entra con un fundido corto desde abajo; luego las
+# letras salen una a una, con un respiro en las comas, más en los puntos y más aún en los «...». Tocar mientras se
+# escribe pone la página entera (no pasa de página). Con respuestas, la lista sale enseguida y se puede elegir ya.
+# Velocidad en Menú → Ajustes → «Velocidad del texto» (lenta, normal, rápida), guardada con la partida.
+# En las pruebas sale de golpe, como antes, salvo con --letras=1.
+const VELOCIDADES := {"lenta": [18.0, 1.3], "normal": [30.0, 1.0], "rapida": [60.0, 0.5]}  ## letras/s, multiplica las pausas
+const NOMBRE_VEL := {"lenta": "lenta", "normal": "normal", "rapida": "rápida"}
+const APARECE_SEG := 0.16     ## lo que tarda la caja en entrar
+const RESPIRO := 0.06         ## antes de la primera letra de cada página
+var de_golpe := false     ## true: esta caja no se escribe poco a poco
+var _letras := 0.0        ## letras ya a la vista de la página i
+var _espera := 0.0        ## segundos hasta la siguiente letra
+var _llena := true        ## la página i ya se ve entera
+var _aparece := 1.0       ## 0 → 1: la caja entrando
+
 # Tema común (ui.gd, D-POKEHISPANIA-TEMA-PANELES). La caja y el texto no se mueven de sitio: la chapa
 # «Cambiar frase» (codigo/cambiar_frase.gd) copia estas medidas en sus constantes.
 const CAJA := Rect2(20, 548, 920, 152)
@@ -39,10 +55,13 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	CambiarFrase.enganchar(self)  # solo con la marca de creador; si no, no hace nada
+	_aparece = 0.0 if not paginas.is_empty() and _anima() else 1.0
+	modulate.a = _aparece
 	_pagina_nueva()
 
 ## Antes de enseñar la página i: si quien habla no está, entra en escena (la caja se esconde mientras anda).
 func _pagina_nueva() -> void:
+	_empezar_pagina()
 	if escena == null or opciones.size() > 0 or not escena.necesita(i):
 		return
 	en_escena = true
@@ -50,7 +69,135 @@ func _pagina_nueva() -> void:
 	await escena.antes(i)
 	visible = true
 	en_escena = false
+	_aparece = 0.0 if _anima() else 1.0
+	modulate.a = _aparece  # la caja vuelve a entrar y la página se escribe desde el principio
+	_empezar_pagina()
 	queue_redraw()
+
+# ---------------------------------------------------------------- letras poco a poco
+
+## Velocidad elegida en Ajustes: "lenta", "normal" o "rapida".
+static func velocidad() -> String:
+	var v := str(Partida.datos.get("texto_vel", "normal")) if Partida.datos is Dictionary else "normal"
+	return v if VELOCIDADES.has(v) else "normal"
+
+## La siguiente velocidad (para el botón de Ajustes) y cómo se dice.
+static func siguiente_velocidad() -> String:
+	return {"lenta": "normal", "normal": "rapida", "rapida": "lenta"}[velocidad()]
+
+static func texto_ajuste() -> String:
+	return "Velocidad del texto: " + str(NOMBRE_VEL[velocidad()])
+
+## ¿Se escribe y entra con fundido? No en las hojas (mochila, misiones), ni en el modo creador, ni en las pruebas.
+func _anima() -> bool:
+	if de_golpe or extra.has("hoja") or extra.has("creador"):
+		return false
+	return not Partida.args.has("prueba") or Partida.args.has("letras")
+
+func _empezar_pagina() -> void:
+	_letras = 0.0
+	_espera = RESPIRO
+	_llena = paginas.is_empty() or not _anima()
+	if _llena:
+		_letras = float(cuerpo().length())
+
+## Cuántas letras de cuerpo() se ven ya.
+func mostradas() -> int:
+	return cuerpo().length() if _llena else int(_letras)
+
+## ¿Se ve ya entera la página?
+func llena() -> bool:
+	return _llena
+
+## Pone la página entera de una vez (al tocar mientras se escribe).
+func completar() -> void:
+	_llena = true
+	_letras = float(cuerpo().length())
+	queue_redraw()
+
+## Respiro después de la letra k de t, en segundos a velocidad normal. Al final de la página, ninguno.
+static func pausa_tras(t: String, k: int) -> float:
+	if k + 1 >= t.length():
+		return 0.0
+	var c := t[k]
+	var sig := t[k + 1]
+	var corte := sig in [" ", "\n", "»", ")", "\"", "”", "|"]
+	match c:
+		"…":
+			return 0.55
+		".":
+			if k >= 2 and t[k - 1] == "." and t[k - 2] == ".":
+				return 0.5    # el último de «...»
+			if sig == ".":
+				return 0.2    # los puntos suspensivos van saliendo despacio
+			if not corte:
+				return 0.0    # 3.5, www.algo
+			var w := k - 1
+			while w >= 0 and t[w] != " " and t[w] != "\n":
+				w -= 1
+			var palabra := t.substr(w + 1, k - w - 1)
+			if palabra.length() <= 3 and palabra != "" and palabra[0] == palabra[0].to_upper() and palabra[0] != palabra[0].to_lower():
+				return 0.05   # Dra., Sr., Sta.
+			return 0.38
+		"!", "?":
+			return 0.36 if corte else 0.0
+		",":
+			return 0.14 if corte else 0.0
+		";", ":":
+			return 0.22 if corte else 0.0
+		"—":
+			return 0.18
+	return 0.0
+
+func _process(dt: float) -> void:
+	if not visible or en_escena:
+		return
+	var redibuja := false
+	if _aparece < 1.0:
+		_aparece = minf(1.0, _aparece + dt / APARECE_SEG)
+		modulate.a = _aparece
+		redibuja = true
+	elif modulate.a != 1.0:
+		modulate.a = 1.0
+	if not _llena and _aparece >= 1.0:
+		var t := cuerpo()
+		var v: Array = VELOCIDADES[velocidad()]
+		var lps: float = v[0] * (2.0 if auto else 1.0)
+		var mult: float = v[1] * (0.3 if auto else 1.0)
+		_espera -= dt
+		while _espera <= 0.0 and not _llena:
+			var k := int(_letras)
+			if k >= t.length():
+				_llena = true
+				break
+			_letras += 1.0
+			if t[k] != " " and t[k] != "\n":
+				_espera += 1.0 / lps
+			_espera += pausa_tras(t, k) * mult
+		if int(_letras) >= t.length():
+			_llena = true
+		redibuja = true
+	if redibuja or (_llena and not auto and _anima() and not paginas.is_empty()):
+		queue_redraw()  # también el saltito del triángulo de «seguir»
+
+## Párrafo con solo las n primeras letras a la vista, cada una ya en su sitio (las palabras no saltan de línea al
+## completarse). Mismo corte de líneas y misma altura que draw_multiline_string (UI.parrafo_t). n < 0: entero.
+static func pinta_parcial(ci: CanvasItem, f: Font, pos: Vector2, s: String, ancho: float, tam: int, color: Color, n: int = -1) -> void:
+	if n < 0 or n >= s.length():
+		ci.draw_multiline_string(f, pos + Vector2(0, tam), s, HORIZONTAL_ALIGNMENT_LEFT, ancho, tam, -1, color)
+		return
+	var p := TextParagraph.new()
+	p.add_string(s, f, tam)
+	p.width = ancho
+	p.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND
+	var y := pos.y + tam - p.get_line_ascent(0) if p.get_line_count() > 0 else pos.y
+	for l in p.get_line_count():
+		var r := p.get_line_range(l)
+		if r.x >= n:
+			break
+		var trozo := s.substr(r.x, mini(r.y, n) - r.x)
+		ci.draw_string(f, Vector2(pos.x, y + p.get_line_ascent(l)), trozo.replace("\n", ""), HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+		y += p.get_line_size(l).y
 
 ## Última página leída: los que entraron se van por donde vinieron y entonces se cierra.
 func _cerrar_con_escena() -> void:
@@ -65,6 +212,9 @@ func _ultima() -> bool:
 
 func entrada(a: String) -> void:
 	if auto or en_escena:
+		return
+	if not _llena and (a == "aceptar" or a == "cancelar") and not (not opciones.is_empty() and _ultima()):
+		completar()  # tocar mientras se escribe: la página entera, sin pasar
 		return
 	if not opciones.is_empty() and _ultima():
 		var n := opciones.size()
@@ -188,7 +338,13 @@ func _hoja_en_panel() -> bool:
 func _en_rejilla() -> bool:
 	return evita.has_area() and not lista_fuera and opciones.size() <= FILAS_REJILLA * 2 and _rect_lista().intersects(evita)
 
+## Saltito del triángulo de «seguir» cuando la página ya se ve entera.
+func _bote() -> float:
+	return -3.0 * absf(sin(Time.get_ticks_msec() / 1000.0 * 3.2))
+
 func _draw() -> void:
+	if _aparece < 1.0:
+		draw_set_transform(Vector2(0, (1.0 - _aparece) * 18.0))  # la caja sube un poco al entrar
 	if _viejo() and UI.movil():
 		return  # combate en el móvil en vertical: el texto y las opciones los pinta el panel táctil (maqueta v4)
 	if _viejo() or _en_rejilla():
@@ -211,14 +367,14 @@ func _draw() -> void:
 		UI.caja(self, CAJA)
 		var t := str(paginas[i])
 		var n := quien(t)
-		UI.parrafo_t(self, TEXTO_POS, cuerpo(), TEXTO_ANCHO, TEXTO_TAM, UI.T_TINTA, PESO_TEXTO)
+		pinta_parcial(self, UI.letra(PESO_TEXTO), TEXTO_POS, cuerpo(), TEXTO_ANCHO, TEXTO_TAM, UI.T_TINTA, mostradas())
 		if n != "":
 			var voz: bool = escena != null and escena.es_voz(i)   # una llamada: el nombre lleva un teléfono delante
 			var rn := UI.pestana_nombre(self, CAJA.position.x + 22.0 * k, CAJA.position.y, ("      " + n) if voz else n, 28 if UI.movil() else 24)
 			if voz:
 				UI.telefono(self, Vector2(rn.position.x + rn.size.y * 0.62, rn.get_center().y), rn.size.y * 0.3)
-		if (not _ultima() or opciones.is_empty()) and not auto:
-			UI.seguir(self, TRIANGULO)
+		if (not _ultima() or opciones.is_empty()) and not auto and _llena:
+			UI.seguir(self, TRIANGULO + Vector2(0, _bote()))
 	if con_lista:
 		_pinta_lista()
 
@@ -297,8 +453,8 @@ func _draw_viejo() -> void:
 		return
 	if hay_texto:
 		UI.panel(self, Rect2(20, 548, 920, 152))
-		UI.parrafo(self, Vector2(48, 562), str(paginas[i]), 864, 30)
-		if (not _ultima() or opciones.is_empty()) and not auto:
+		pinta_parcial(self, UI.fuente(), Vector2(48, 562), str(paginas[i]), 864, 30, UI.TINTA, mostradas())
+		if (not _ultima() or opciones.is_empty()) and not auto and _llena:
 			draw_colored_polygon(PackedVector2Array([Vector2(894, 668), Vector2(918, 668), Vector2(906, 684)]), UI.TINTA)
 	if not opciones.is_empty() and _ultima() and not lista_fuera:
 		var w := 0.0

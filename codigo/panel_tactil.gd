@@ -121,7 +121,7 @@ func _calcular_huella() -> String:
 		return "mundo:%s:%s:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, str(Partida.datos.get("corriendo", false)) + str(Partida.en_bici()) + str(Partida.cuantos("bici")), Partida.datos.get("atajo", ""), colocando, Partida.datos.get("mandos", "")]
 	var h := str(t.get_instance_id())
 	if t is Dialogo:
-		h += ":%d:%d:%s:%s:%s" % [t.i, t.sel, t.en_escena, t.extra.get("_mochila", ""), t.extra.get("_ayuda", "")]
+		h += ":%d:%d:%s:%s:%s:%d" % [t.i, t.sel, t.en_escena, t.extra.get("_mochila", ""), t.extra.get("_ayuda", ""), t.mostradas()]
 	elif t is PantallaEquipo:
 		h += ":%d" % t.sel
 		for ind in Partida.datos["equipo"]:
@@ -538,7 +538,7 @@ func _pinta_combate(t) -> void:
 	var espera: bool = not con_ops and not t.auto
 	var y := zona.position.y
 	if texto != "":
-		y = _texto_c(texto, zona, k, espera) + 14.0 * k
+		y = _texto_c(texto, zona, k, espera, t.mostradas() if not t.extra.get("_mochila", false) else -1) + 14.0 * k
 	var resto := Rect2(zona.position.x, y, zona.size.x, zona.end.y - y)
 	if espera:
 		# Un mensaje: «Seguir» debajo y, además, vale tocar en cualquier parte del panel.
@@ -619,7 +619,8 @@ func _ayuda(t, cual: int) -> void:
 	queue_redraw()
 
 ## Caja de texto del combate: una línea si cabe; si el mensaje es largo, las que hagan falta. Devuelve dónde acaba.
-func _texto_c(texto: String, zona: Rect2, k: float, espera: bool) -> float:
+## mostradas: letras a la vista (el texto se escribe poco a poco, codigo/dialogo.gd); -1 = entero.
+func _texto_c(texto: String, zona: Rect2, k: float, espera: bool, mostradas: int = -1) -> float:
 	var tam := int(round(17.0 * k))
 	var ancho := zona.size.x - 28.0 * k - (20.0 * k if espera else 0.0)
 	var alto_t := UI.alto_parrafo_t(texto, ancho, tam, 800)
@@ -628,8 +629,8 @@ func _texto_c(texto: String, zona: Rect2, k: float, espera: bool) -> float:
 		alto_t = UI.alto_parrafo_t(texto, ancho, tam, 800)
 	var r := Rect2(zona.position, Vector2(zona.size.x, maxf(tam * 1.36, alto_t) + 18.0 * k))
 	UI.caja(self, r, HUESO, 14.0 * k, SOMBRA_PX * k, BORDE_PX * k)
-	UI.parrafo_t(self, r.position + Vector2(14.0 * k, 7.0 * k), texto, ancho, tam, TINTA, 800)
-	if espera:
+	Dialogo.pinta_parcial(self, UI.letra(800), r.position + Vector2(14.0 * k, 7.0 * k), texto, ancho, tam, TINTA, mostradas)
+	if espera and (mostradas < 0 or mostradas >= texto.length()):
 		UI.seguir(self, Vector2(r.end.x - 16.0 * k, r.end.y - 10.0 * k), 10.0 * k)
 	return r.end.y + SOMBRA_PX * k
 
