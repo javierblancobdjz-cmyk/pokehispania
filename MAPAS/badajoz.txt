@@ -6,6 +6,9 @@
 // casco (el mismo de la maqueta v6, corrido), Castelar, San Roque tras el Rivillas, la ronda (fila 65-67, salida a las
 // Vegas por el este), la Plaza de los Vecinos, Santa Marina con sus torres, La Alimaña Inglesa y su plaza, el bulevar
 // (salida a la carretera de Olivenza por el sur), el Parque de la Legión y las huertas. En la ciudad no pelea nadie.
+// Desde el 15-12 la Alcazaba se recorre en su mapa propio (MAPAS/alcazaba.txt): aquí queda vista por fuera, arbolada tras
+// la muralla. Se entra por la Puerta del Capitel (escalera de la Plaza Alta, 38,27) y por la del Alpéndiz (31,18), a la
+// que se llega por la ladera (fila 16) desde el paseo del río.
 
 nombre: Badajoz
 rotulo: BADAJOZ
@@ -34,18 +37,18 @@ MAPA
 13 ^^~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
 14 90~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~ň~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
 15 i^~~~~~~~~ŕŕŕŕŕ~~~~~~~~&&&&&&&&&&&&&&&&&~~~~~~~~&&&&&&&&.&&&&&&.&~~~~~~āāārň~&&.&&.&&&&
-16 ^E~~øøøøøøǧǧǧǧǧøøø&&&&ưưưưưưưưưưưưưưưưưưưưưư..KKK.................KKK.ǎāīāǎňǎTT7TTT7TT0
-17 0^~~øǧĺǧǧǧǧǧǧǧǧǧĺǒưưưưưưưưưưưưưưưưưưưưưưưưưưǒǒKKKAAAAAAAAKAAAAAAAAKKKǒǹāāāǹ~ǎºªº§§§ºªºE
-18 ^0~ňøǧǧǧǧǧǧǧǧǧǧǧǧǒƮKAAAAKAAAAKAAAAKAAAAKAKƯƯǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǎāīāǎ~ǎ«II§§§II«ǔ
-19 iE~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮAY...TTTTTTTTTT.......AƯƯǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒőǒǒAǒǒǎāāāǎ~ǎǎǎǎ§§§ǎǎǎǎ
-20 Ei~~øǧǧ§§§§ǧǧǧǧ§§ǒƮA....WIIIIIIW#W...0..iAƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǹāīāǹňǎǧǧǧǧǧǧǧǧǧǧ
-21 E^~~øǧǧ§§§§ǧǧǧǧ§§ǒƮAY...2IIIIII1P1.i.....AƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎűǧŀǧǧƒǧǧŀǧ
-22 EE~~øǧǧ§§§§ǧǧǧǧ§§ǒƮK...,,,,,,,,,,,,......KƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāīāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
-23 E9~~øǧǧ§§§§ǧǧǧǧ§§ǒƮA.YYǔY..i,i...........AƯƯSS,,,,,,,,,ççFçç,,,,,,,Aǒǒǹāāāǹ~ǎǧǧǧǧǧǧǧǧǧǧ
-24 EE~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮA...Y..YY,.....~~...0.AƯƯǒǒǒA,,,,,,,ççççç,,,,,,,Aǒǒǎāīāǎ~ǎǧĺǧǧķǧǧĺǧű
-25 ^^~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮA,,,,,,,,,i...........AƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
-26 00~~øøøøøǧǧǧǧǧǧǧǧǒƮK........,.iǔǔ......øYKƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǹāīāǹ~ǎǧǧǧǧǧǧǧǧǧǧ
-27 EE~~~~~~~ǧǧǧǧǧǧűǒǒƮA.N.....i,ii.......,§§AƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǎāāāǎ~ǎT7TT878TTT
+16 ^E~~øøøøøøǧǧǧǧǧ,,,,,,,,,,,,,,,,,ưưưưưưưưưưưư..KKK.................KKK.ǎāīāǎňǎTT7TTT7TT0
+17 0^~~øǧĺǧǧǧǧǧǧǧǧǧĺǒưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒKKKAAAAAAAAKAAAAAAAAKKKǒǹāāāǹ~ǎºªº§§§ºªºE
+18 ^0~ňøǧǧǧǧǧǧǧǧǧǧǧǧǒƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǎāīāǎ~ǎ«II§§§II«ǔ
+19 iE~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮA§iY§Y§§§§YYiiYY§iiYYYAƯƯǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒőǒǒAǒǒǎāāāǎ~ǎǎǎǎ§§§ǎǎǎǎ
+20 Ei~~øǧǧ§§§§ǧǧǧǧ§§ǒƮAYiiY§§Yi§§§Y§§§§i§Y§§AƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǹāīāǹňǎǧǧǧǧǧǧǧǧǧǧ
+21 E^~~øǧǧ§§§§ǧǧǧǧ§§ǒƮA§ii§§§§§§§i§iiY§Yi§§YAƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎűǧŀǧǧƒǧǧŀǧ
+22 EE~~øǧǧ§§§§ǧǧǧǧ§§ǒƮKY§§§iY§Y§iY§§§YYYYY§YKƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāīāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
+23 E9~~øǧǧ§§§§ǧǧǧǧ§§ǒƮAYYY§YYii§§Y§§Y§iYYY§YAƯƯSS,,,,,,,,,ççFçç,,,,,,,Aǒǒǹāāāǹ~ǎǧǧǧǧǧǧǧǧǧǧ
+24 EE~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYY§§§Y§§§§§§Y§i§§iii§AƯƯǒǒǒA,,,,,,,ççççç,,,,,,,Aǒǒǎāīāǎ~ǎǧĺǧǧķǧǧĺǧű
+25 ^^~~øǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYYY§iY§YY§§i§iYiYYi§iAƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
+26 00~~øøøøøǧǧǧǧǧǧǧǧǒƮK§§YY§Y§iYYi§§Y§iY§iY§KƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǹāīāǹ~ǎǧǧǧǧǧǧǧǧǧǧ
+27 EE~~~~~~~ǧǧǧǧǧǧűǒǒƮAiii§iYY§ii§§YY§Y§YH§§AƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǎāāāǎ~ǎT7TT878TTT
 28 E^~~~~~~~ĺǧǧǧǧǧǒǒǒƮKAAAAKAAAAKAAAAKAAAH§§KƯƯǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒőǒǒAǒǒǎāīāǎ~ǎºªºª512ºªº
 29 0^~~~~~~~ǧǧǧǧǧǧǒǒǒƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǹāāāǹ~ǎ«ªªI1W3ª«I
 30 00~~~~~~~ķǧǧǧǧǧűǒǒƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKKAAAAAAAA,AAAAAAAAKKKǒǎāīāǎňǎRRRRRRRRRR
@@ -163,7 +166,8 @@ SALIDAS
 29,80 -> v6_c72 5,7 arriba
 30,53 -> laboratorio 5,7 arriba
 31,57 -> v6_c52 5,7 arriba
-32,21 -> museo 4,6 arriba
+38,27 -> alcazaba 19,27 arriba
+31,18 -> alcazaba 19,2 abajo
 32,61 -> v6_c62 5,7 arriba
 33,71 -> valdepasillas_bloque 5,7 arriba
 34,53 -> v6_c44 5,7 arriba
@@ -557,16 +561,6 @@ sprite: casillas/iglesia_barrio
 texto: Una iglesia de barrio, encalada, con su espadaña y su nido de cigüeña.
 ancla: esquina
 
-COSA 31,21
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 33,21
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
 COSA 79,22
 tipo: npc
 sprite: personas/senora_migas
@@ -608,13 +602,6 @@ nombre: Remigio, el barquero
 si_bandera: riada_palmas
 texto: Remigio: El río ya va por su sitio. Cuando quieras pescar, ya sabes dónde está la barca.
 
-COSA 30,24
-tipo: npc
-sprite: personas/turista
-id: a11_turista_33
-nombre: un turista
-texto: Turista: La Alcazaba. Cuentan que la fundó Ibn Marwán hace más de mil años, y que escogió el cerro por lo mismo que nosotros: por las vistas.
-
 COSA 61,24
 tipo: npc
 sprite: personas/nino
@@ -636,11 +623,6 @@ id: remigio
 nombre: Remigio, el barquero
 si_no_bandera: riada_palmas
 texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
-
-COSA 23,25
-tipo: cosa
-sprite: personas/pavo_real
-texto: Un pavo real. Abre la cola como si te hiciera un favor.
 
 COSA 70,25
 tipo: cosa
@@ -2568,34 +2550,6 @@ id: murguista_chano
 nombre: el Chano, el del bombo
 texto: Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas.
 
-COSA 33,24
-tipo: npc
-sprite: personas/profesora
-id: arqueologa_alcazaba
-nombre: la arqueóloga
-texto: Arqueóloga: Aquí debajo hay mil años de Badajoz, uno encima de otro. Pisa con cuidado.
-
-COSA 23,26
-tipo: recoger
-objeto_mision: hallazgo_alcazaba
-sprite: casillas/hallazgo
-si_bandera: excavacion_alcazaba
-texto: Entre la tierra removida asoma un trozo de cerámica vidriada, verde y melada. Lo guardas con cuidado.
-
-COSA 35,26
-tipo: recoger
-objeto_mision: hallazgo_alcazaba
-sprite: casillas/hallazgo
-si_bandera: excavacion_alcazaba
-texto: Una moneda pequeña, negra de tierra. Tiene letras que no sabes leer. La guardas.
-
-COSA 38,22
-tipo: recoger
-objeto_mision: hallazgo_alcazaba
-sprite: casillas/hallazgo
-si_bandera: excavacion_alcazaba
-texto: Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo.
-
 // ---- S11 «Los pavos de Castelar» (Badajoz grande, 15-12; MISIONES/S11_los_pavos_de_castelar.txt). Como las ovejas de
 // Anselmo: el jardinero es la prueba (no tapa el paso); al empezar salen tres pavos por el casco antiguo (pavos_buscados),
 // al tocarlos te siguen y al llevarle los tres quedan en el parque (pavos_castelar). Textos PROVISIONALES.
@@ -2663,8 +2617,8 @@ MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.
 38,30: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
-24,19-33,21: El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta.
-16,16-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla.
+31,17-31,18 H: Puerta del Alpéndiz, la del norte. Baja por la ladera del cerro de la Muela hacia el río.
+18,17-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla.
 18,30-37,32: Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros. | Fíjate en las fachadas coloradas y en los soportales.
 0,2-86,14 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.
 31,45: Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad. | La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento. | ¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente.

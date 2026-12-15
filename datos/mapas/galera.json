@@ -1,0 +1,101 @@
+{
+	"nombre": "La Galera",
+	"rotulo": "LA GALERA",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxxxxxx",
+		"xLssssssssLx",
+		"xssMMssMMssx",
+		"xssssssssssx",
+		"xssMMssMMssx",
+		"xssssssssssx",
+		"xssssssssssx",
+		"xxxxxaaxxxxx"
+	],
+	"salidas": [
+		{
+			"x": 5,
+			"y": 7,
+			"a": "alcazaba",
+			"ax": 7,
+			"ay": 7,
+			"dir": "abajo"
+		},
+		{
+			"x": 6,
+			"y": 7,
+			"a": "alcazaba",
+			"ax": 7,
+			"ay": 7,
+			"dir": "abajo"
+		}
+	],
+	"objetos": [
+		{
+			"x": 8,
+			"y": 5,
+			"tipo": "npc",
+			"sprite": "personas/tia_paca",
+			"id": "conserje_galera",
+			"nombre": "la conserje",
+			"texto": [
+				"Conserje: La Galera. Cuatro cosas ha sido: cárcel de mujeres, ayuntamiento, almacén y escuela.",
+				"Conserje: Mi abuela decía que aquí aprendió las cuatro reglas. Los pupitres son esos mismos."
+			]
+		},
+		{
+			"x": 5,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/reja",
+			"texto": [
+				"Una reja de cuando esto era cárcel de mujeres, en el siglo XVI. El hierro está frío hasta en agosto."
+			]
+		},
+		{
+			"x": 10,
+			"y": 6,
+			"tipo": "objeto",
+			"sprite": "casillas/arcon",
+			"objeto": "caldo",
+			"cantidad": 1,
+			"texto": [
+				"Un arcón de cuando esto fue almacén. Entre sacos vacíos queda algo."
+			],
+			"bandera": "cogido_galera_10_6"
+		},
+		{
+			"x": 3,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Un pupitre con el tintero seco. Alguien grabó una barca con la punta del compás."
+			]
+		},
+		{
+			"x": 7,
+			"y": 4,
+			"tipo": "invisible",
+			"texto": [
+				"Otro pupitre. Debajo de la tapa, una tabla de multiplicar a medio borrar."
+			]
+		},
+		{
+			"x": 1,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Legajos del ayuntamiento viejo, atados con cinta. Cuentas de trigo, de aceite y de multas."
+			]
+		},
+		{
+			"x": 10,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Mapas enrollados y una pizarra. En la pizarra pone, con tiza: «Mañana, el Guadiana»."
+			]
+		}
+	]
+}

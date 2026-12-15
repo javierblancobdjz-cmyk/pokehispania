@@ -1,0 +1,367 @@
+{
+	"nombre": "Alcazaba de Badajoz",
+	"rotulo": "ALCAZABA",
+	"interior": false,
+	"region": "badajoz",
+	"encuentros": {
+		"y": "alcazaba_jardines"
+	},
+	"filas": [
+		"KAAAAAKAAAAAKAAAAKAAAKAAAAAKAAAAAKAAAAAK",
+		"Ai................KHK.................NA",
+		"A.Y............i..,,,..................A",
+		"A...8888888888....,,,.^..TTTTTTTTTT.Y..A",
+		"A...8888888888....,,,....WIIIIIIW#W....A",
+		"A...1212112121....,,,....2IIIIII1P1f...A",
+		"K...121P112121....,,,............,.....K",
+		"A......,..........,,,n...........,..mmmA",
+		"A......,..........,,,..Y.........,..mççA",
+		"A.^....,.......Y..,,,............,..mççA",
+		"A......,..^.....ççççççç..........,..mççA",
+		"A..f...,........ççççççç,,,,,,,,,,,,,HççA",
+		"K......,........çççFççç,,,,,,,,,,,,,HççK",
+		"V......,,,,,,,,,ççççççç.............mççA",
+		"V,,,,,,,,,,,,,,,ççççççç.............mççA",
+		"V,,,,,,,,.......çççççççmmmçççmmm....mççA",
+		"K..yyyyyyyyyyyyf..,,,..mçççççççm..i.mççA",
+		"A..yyYyyyyyyyyyy..,,,..mçcçççcçç....mççA",
+		"A..yyyyyyþyyyyyy..,,,..ççççççççç....mççK",
+		"A..yfyyyyyyyYyyyn.,,,..mçcçççcçç....mççA",
+		"A..yyyyyyyyyyyyy..,,,..mçççççççm....mççA",
+		"A..fyyyyyyyyyyfy..,,,..mmmççmmmm....mççA",
+		"K................n,,,.f.............mççA",
+		"A.....GGGGGGGGG...,,,............Y..mççA",
+		"A.....GGGGGGGGG...,,,.....^.........mççK",
+		"A.§§..GGGGGGGGG...,,,.........i.....mççA",
+		"A.§§..GGGGGGGGG...,,,.Y.............mççA",
+		"A.HH..............,,,...ff.......^..mççA",
+		"A...........^.....KHK...............mmmA",
+		"KAAAAAKAAAAAKAAAAKAAAKAAAAAKAAAAAKAAAAAK"
+	],
+	"salidas": [
+		{
+			"x": 19,
+			"y": 28,
+			"a": "badajoz",
+			"ax": 38,
+			"ay": 28,
+			"dir": "abajo"
+		},
+		{
+			"x": 19,
+			"y": 1,
+			"a": "badajoz",
+			"ax": 31,
+			"ay": 17,
+			"dir": "arriba"
+		},
+		{
+			"x": 7,
+			"y": 6,
+			"a": "galera",
+			"ax": 5,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 33,
+			"y": 5,
+			"a": "museo",
+			"ax": 4,
+			"ay": 6,
+			"dir": "arriba"
+		},
+		{
+			"x": 2,
+			"y": 27,
+			"a": "espantaperros_bajo",
+			"ax": 3,
+			"ay": 5,
+			"dir": "arriba"
+		},
+		{
+			"x": 3,
+			"y": 27,
+			"a": "espantaperros_bajo",
+			"ax": 4,
+			"ay": 5,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 2,
+			"y": 26,
+			"tipo": "cosa",
+			"sprite": "casillas/torre_espantaperros",
+			"texto": [
+				"Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade.",
+				"Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece.",
+				"El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad."
+			],
+			"ancla": "esquina"
+		},
+		{
+			"x": 16,
+			"y": 11,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "a11_turista_33",
+			"nombre": "un turista",
+			"texto": [
+				"Turista: La Alcazaba. Cuentan que la fundó Ibn Marwán hace más de mil años, y que escogió el cerro por lo mismo que nosotros: por las vistas."
+			]
+		},
+		{
+			"x": 21,
+			"y": 8,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_alcazaba",
+			"nombre": "un abuelo",
+			"texto": [
+				"Abuelo: Aquí arriba corre el aire hasta en agosto. Por eso subo, chacho: abajo es el horno."
+			]
+		},
+		{
+			"x": 24,
+			"y": 24,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"texto": [
+				"Un pavo real. Abre la cola como si te hiciera un favor."
+			]
+		},
+		{
+			"x": 32,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/tinaja",
+			"texto": [
+				"Una tinaja de barro, más vieja que la casa. Huele a bodega."
+			]
+		},
+		{
+			"x": 34,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/maceta",
+			"texto": [
+				"Una maceta de geranios. Regada hace nada."
+			]
+		},
+		{
+			"x": 10,
+			"y": 22,
+			"tipo": "npc",
+			"sprite": "personas/profesora",
+			"id": "arqueologa_alcazaba",
+			"nombre": "la arqueóloga",
+			"texto": [
+				"Arqueóloga: Aquí debajo hay mil años de Badajoz, uno encima de otro. Pisa con cuidado."
+			]
+		},
+		{
+			"x": 7,
+			"y": 25,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Entre la tierra removida asoma un trozo de cerámica vidriada, verde y melada. Lo guardas con cuidado."
+			],
+			"bandera": "cogido_alcazaba_7_25"
+		},
+		{
+			"x": 13,
+			"y": 24,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Una moneda pequeña, negra de tierra. Tiene letras que no sabes leer. La guardas."
+			],
+			"bandera": "cogido_alcazaba_13_24"
+		},
+		{
+			"x": 27,
+			"y": 18,
+			"tipo": "recoger",
+			"objeto_mision": "hallazgo_alcazaba",
+			"sprite": "casillas/hallazgo",
+			"si_bandera": "excavacion_alcazaba",
+			"texto": [
+				"Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo."
+			],
+			"bandera": "cogido_alcazaba_27_18"
+		},
+		{
+			"x": 38,
+			"y": 10,
+			"tipo": "prueba",
+			"sprite": "personas/guarda",
+			"id": "guarda_adarve",
+			"nombre": "el guarda de la Alcazaba",
+			"si_no_bandera": "hecha_guarda_adarve",
+			"pide": "torre_adarve x3",
+			"premio": "perras:30",
+			"texto": [
+				"Guarda: ¡Alto ahí! Esto es el adarve: el camino de ronda de la muralla.",
+				"Guarda: Te reto: toca las tres torres de este lienzo y vuelve. A ver si no te da vértigo."
+			],
+			"texto_cumple": [
+				"Guarda: ¡Las tres! Pues ya has hecho la ronda que hago yo cada mañana, criatura.",
+				"Guarda: Toma, por el paseo."
+			],
+			"bandera": "hecha_guarda_adarve"
+		},
+		{
+			"x": 38,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/guarda",
+			"id": "guarda_adarve_despues",
+			"nombre": "el guarda de la Alcazaba",
+			"si_bandera": "hecha_guarda_adarve",
+			"texto": [
+				"Guarda: Desde aquí arriba se ve quién entra, quién sale y quién pisa el yacimiento."
+			]
+		},
+		{
+			"x": 39,
+			"y": 12,
+			"tipo": "recoger",
+			"objeto_mision": "torre_adarve",
+			"sprite": "casillas/torre",
+			"texto": [
+				"Tocas la piedra de la torre. No es piedra: es tapial, tierra y cal apisonadas. Así levantaron la muralla los almohades."
+			],
+			"bandera": "cogido_alcazaba_39_12"
+		},
+		{
+			"x": 39,
+			"y": 18,
+			"tipo": "recoger",
+			"objeto_mision": "torre_adarve",
+			"sprite": "casillas/torre",
+			"texto": [
+				"Tocas la segunda torre. Desde aquí se ve Espantaperros: es una torre albarrana, apartada de la muralla y unida a ella por un paso."
+			],
+			"bandera": "cogido_alcazaba_39_18"
+		},
+		{
+			"x": 39,
+			"y": 24,
+			"tipo": "recoger",
+			"objeto_mision": "torre_adarve",
+			"sprite": "casillas/torre",
+			"texto": [
+				"Tocas la tercera torre. Abajo queda el Rivillas y, a lo lejos, hacia poniente, la raya de Portugal."
+			],
+			"bandera": "cogido_alcazaba_39_24"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 19,
+			"y1": 28,
+			"x2": 19,
+			"y2": 28,
+			"solo": "H",
+			"texto": [
+				"Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano."
+			]
+		},
+		{
+			"x1": 19,
+			"y1": 1,
+			"x2": 19,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"Puerta del Alpéndiz, la del norte. Baja por la ladera del cerro de la Muela hacia el río."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 13,
+			"x2": 0,
+			"y2": 15,
+			"solo": "V",
+			"texto": [
+				"Puerta de Yelves. Su nombre viene de Elvas, la ciudad portuguesa de enfrente.",
+				"Está cerrada con reja. Entre los hierros se ve la vega."
+			]
+		},
+		{
+			"x1": 4,
+			"y1": 3,
+			"x2": 13,
+			"y2": 6,
+			"texto": [
+				"La Galera, del siglo XVI. Fue cárcel de mujeres, y después ayuntamiento, almacén y escuela."
+			]
+		},
+		{
+			"x1": 25,
+			"y1": 3,
+			"x2": 34,
+			"y2": 5,
+			"texto": [
+				"El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta."
+			]
+		},
+		{
+			"x1": 23,
+			"y1": 15,
+			"x2": 31,
+			"y2": 21,
+			"solo": "mc",
+			"texto": [
+				"Ruinas de Santa María del Castillo, la primera catedral de Badajoz. Se levantó sobre una mezquita tras la conquista cristiana de 1230."
+			]
+		},
+		{
+			"x1": 38,
+			"y1": 1,
+			"x2": 38,
+			"y2": 1,
+			"solo": "N",
+			"texto": [
+				"La torre de la esquina. Arriba cría una cigüeña: el nido lleva ahí más años que el guarda."
+			]
+		},
+		{
+			"x1": 39,
+			"y1": 7,
+			"x2": 39,
+			"y2": 28,
+			"solo": "K",
+			"texto": [
+				"Una torre del adarve, de tapial almohade."
+			]
+		},
+		{
+			"x1": 36,
+			"y1": 7,
+			"x2": 38,
+			"y2": 28,
+			"solo": "m",
+			"texto": [
+				"El pretil del adarve. Al otro lado, la caída."
+			]
+		},
+		{
+			"x1": 19,
+			"y1": 12,
+			"x2": 19,
+			"y2": 12,
+			"solo": "F",
+			"texto": [
+				"Una fuente. El agua sale fresca hasta en verano."
+			]
+		}
+	]
+}

@@ -1,0 +1,155 @@
+{
+	"nombre": "Torre de Espantaperros · arriba",
+	"rotulo": "LO ALTO DE LA TORRE",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"AAAAAAAAA",
+		"AçççççççA",
+		"AçççççççA",
+		"AççççççHA",
+		"AçççççççA",
+		"AçççççççA",
+		"AAAAAAAAA"
+	],
+	"salidas": [
+		{
+			"x": 7,
+			"y": 3,
+			"a": "espantaperros_bajo",
+			"ax": 4,
+			"ay": 1,
+			"dir": "izquierda"
+		}
+	],
+	"objetos": [
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/campanero",
+			"id": "campanero_espantaperros",
+			"nombre": "el campanero",
+			"texto": [
+				"Campanero: Desde aquí se avisaba a toda la ciudad. Ahora aviso yo, cuando me dejan."
+			]
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/campana",
+			"si_no_bandera": "campana_tocada",
+			"texto": [
+				"La campana nueva, de 2021. La cuerda está atada: aquí manda el campanero."
+			]
+		},
+		{
+			"x": 4,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/campana",
+			"si_bandera": "campana_tocada",
+			"sonido": "campana",
+			"texto": [
+				"Tiras de la cuerda. ¡TALÁN! El toque baja por la ladera, cruza el río y vuelve."
+			]
+		},
+		{
+			"x": 4,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_no_bandera": "oteando_espantaperros",
+			"texto": [
+				"Un catalejo, mirando al norte. Se ve hasta la raya."
+			]
+		},
+		{
+			"x": 4,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "ave_espantaperros",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "oteando_espantaperros",
+			"texto": [
+				"Miras al norte, a la ladera. Un cernícalo se cierne sobre la hierba, quieto en el aire, buscando saltamontes. Lo apuntas."
+			],
+			"bandera": "cogido_espantaperros_alto_4_0"
+		},
+		{
+			"x": 4,
+			"y": 0,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_espantaperros_alto_4_0",
+			"texto": [
+				"El catalejo del norte. El cernícalo sigue ahí, clavado en el aire."
+			]
+		},
+		{
+			"x": 0,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_no_bandera": "oteando_espantaperros",
+			"texto": [
+				"Un catalejo, mirando al poniente. Se ve hasta la raya."
+			]
+		},
+		{
+			"x": 0,
+			"y": 3,
+			"tipo": "recoger",
+			"objeto_mision": "ave_espantaperros",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "oteando_espantaperros",
+			"texto": [
+				"Miras a poniente. En la torre de la esquina, una cigüeña en su nido: crotorea echando la cabeza atrás. La apuntas."
+			],
+			"bandera": "cogido_espantaperros_alto_0_3"
+		},
+		{
+			"x": 0,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_espantaperros_alto_0_3",
+			"texto": [
+				"El catalejo de poniente. La cigüeña no se ha movido del nido."
+			]
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_no_bandera": "oteando_espantaperros",
+			"texto": [
+				"Un catalejo, mirando al sur. Se ve hasta la raya."
+			]
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "ave_espantaperros",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "oteando_espantaperros",
+			"texto": [
+				"Miras al sur, a los tejados. Otra cigüeña vuelve del río, despacio, con un palo en el pico para el nido. La apuntas."
+			],
+			"bandera": "cogido_espantaperros_alto_4_6"
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_espantaperros_alto_4_6",
+			"texto": [
+				"El catalejo del sur. Tejados, antenas y, de cuando en cuando, una cigüeña."
+			]
+		}
+	]
+}

@@ -365,8 +365,13 @@ func _correr() -> void:
 	ok(visible_en(7, 23, "casillas/puerta_palmas_grande2") and visible_en(39, 28, "casillas/torre_espantaperros") and visible_en(34, 45, "casillas/catedral"), "están la Puerta de Palmas, la torre de Espantaperros y la Catedral")
 	var con_puerta := {}
 	for s in mb["salidas"]:
-		if str(s["a"]) in ["casa", "laboratorio", "tienda", "museo", "catedral", "ayuntamiento", "hospital", "alimana_inglesa"]:
+		if str(s["a"]) in ["casa", "laboratorio", "tienda", "catedral", "ayuntamiento", "hospital", "alimana_inglesa", "alcazaba"]:
 			con_puerta[str(s["a"])] = true
+	# El museo está dentro de la Alcazaba, que desde el 15-12 tiene su mapa: su puerta se busca allí.
+	if con_puerta.erase("alcazaba"):
+		for s in Datos.mapa("alcazaba")["salidas"]:
+			if str(s["a"]) == "museo":
+				con_puerta["museo"] = true
 	var con_salida := con_puerta.size()
 	ok(con_salida == 8, "tienen puerta tu casa, el laboratorio, la espartería, el museo, la Catedral, el Ayuntamiento, el hospital y La Alimaña Inglesa (%d)" % con_salida)
 	var etiquetas := 0
@@ -387,10 +392,14 @@ func _correr() -> void:
 	ok(r == "mapa" and aqui("casa", 4, 6), "se entra andando en tu casa (%s, %s)" % [r, donde()])
 	r = await ir_a(4, 7)
 	ok(r == "mapa" and aqui("badajoz", 21, 42), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
-	r = await ir_a(32, 21, sin_vista)
-	ok(r == "mapa" and aqui("museo", 4, 6), "por la Puerta del Capitel se sube a la Alcazaba y, andando, se entra en el museo (%s, %s)" % [r, donde()])
+	r = await ir_a(38, 27, sin_vista)
+	ok(r == "mapa" and aqui("alcazaba", 19, 27), "por la Puerta del Capitel se sube a la Alcazaba (%s, %s)" % [r, donde()])
+	r = await ir_a(33, 5)
+	ok(r == "mapa" and aqui("museo", 4, 6), "y, andando, se entra en el museo (%s, %s)" % [r, donde()])
 	r = await ir_a(4, 7)
-	ok(r == "mapa" and aqui("badajoz", 32, 22), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	ok(r == "mapa" and aqui("alcazaba", 33, 6), "y se sale delante de su puerta (%s, %s)" % [r, donde()])
+	r = await ir_a(19, 28)
+	ok(r == "mapa" and aqui("badajoz", 38, 28), "y por la Puerta del Capitel se vuelve a la ciudad (%s, %s)" % [r, donde()])
 	r = await ir_a(86, 66, sin_vista)
 	ok(r == "mapa" and aqui("vegas", 1, 8), "por la salida ancha del este se llega andando a las Vegas (%s, %s)" % [r, donde()])
 	r = await ir_a(0, 8)
@@ -527,7 +536,8 @@ func _correr() -> void:
 	ok(r == "llega" and dicho("Remigio: El río ya va por su sitio.", marca), "Remigio, ya en el paseo, dice que el río va por su sitio")
 
 	# ---- 8. S9 «La campana de Espantaperros»
-	r = await ir_a(32, 21)
+	r = await ir_a(38, 27)
+	r = await ir_a(33, 5)
 	ung = cuantos("unguento")
 	marca = vistos.size()
 	var rg: String = await ir_y_hablar(6, 6, "arriba")

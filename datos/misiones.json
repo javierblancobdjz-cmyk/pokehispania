@@ -1090,6 +1090,33 @@
 			"apunte": "En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa."
 		},
 		{
+			"id": "la_campana_nueva",
+			"titulo": "La campana nueva",
+			"tipo": "recoger",
+			"la_da": "campanero_espantaperros",
+			"despues_de": "",
+			"resumen": "Asómate a los tres catalejos de la torre de Espantaperros, apunta las aves que veas y vuelve con el campanero.",
+			"texto_inicio": "Campanero: ¡Has subido sin echar el bofe! Ocho lados tiene la torre y yo, dos rodillas. | Campanero: La campana vieja está en el museo. Esta es nueva, de 2021, y la toco yo. | Campanero: Si quieres tocarla, gánatelo: asómate a los tres catalejos y apunta qué pájaros ves.",
+			"texto_pendiente": "Campanero: Tres catalejos, criatura. Mira y apunta.",
+			"texto_persona": "",
+			"texto_fin": "Campanero: Cigüeñas y cernícalos: los vecinos más viejos de la Alcazaba. | Campanero: Hala, dale a la cuerda. Un toque solo, que si no se asusta media ciudad.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				}
+			],
+			"bandera": "campana_tocada",
+			"vuelve": false,
+			"bandera_inicio": "oteando_espantaperros",
+			"pide": [],
+			"cosa": "ave_espantaperros",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "inicial_elegido",
+			"apunte": "En lo alto de Espantaperros hay campana nueva desde 2021; la vieja está en el Museo Arqueológico. Desde la torre se ven cigüeñas y cernícalos."
+		},
+		{
 			"id": "el_balon_del_vivero",
 			"titulo": "El balón del Nuevo Vivero",
 			"tipo": "recoger",
@@ -1191,6 +1218,36 @@
 			"mapa": "alcantara",
 			"x": 8,
 			"y": 11
+		},
+		"a11_turista_33": {
+			"nombre": "un turista",
+			"mapa": "alcazaba",
+			"x": 16,
+			"y": 11
+		},
+		"abuelo_alcazaba": {
+			"nombre": "un abuelo",
+			"mapa": "alcazaba",
+			"x": 21,
+			"y": 8
+		},
+		"arqueologa_alcazaba": {
+			"nombre": "la arqueóloga",
+			"mapa": "alcazaba",
+			"x": 10,
+			"y": 22
+		},
+		"guarda_adarve": {
+			"nombre": "el guarda de la Alcazaba",
+			"mapa": "alcazaba",
+			"x": 38,
+			"y": 10
+		},
+		"guarda_adarve_despues": {
+			"nombre": "el guarda de la Alcazaba",
+			"mapa": "alcazaba",
+			"x": 38,
+			"y": 10
 		},
 		"dependiente_redes": {
 			"nombre": "el dependiente de los objetos",
@@ -1353,12 +1410,6 @@
 			"mapa": "badajoz",
 			"x": 15,
 			"y": 25
-		},
-		"a11_turista_33": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 30,
-			"y": 24
 		},
 		"a11_nino_34": {
 			"nombre": "un niño",
@@ -2026,12 +2077,6 @@
 			"x": 40,
 			"y": 48
 		},
-		"arqueologa_alcazaba": {
-			"nombre": "la arqueóloga",
-			"mapa": "badajoz",
-			"x": 33,
-			"y": 24
-		},
 		"jardinero_castelar": {
 			"nombre": "el jardinero de Castelar",
 			"mapa": "badajoz",
@@ -2464,11 +2509,23 @@
 			"x": 5,
 			"y": 2
 		},
+		"campanero_espantaperros": {
+			"nombre": "el campanero",
+			"mapa": "espantaperros_alto",
+			"x": 5,
+			"y": 2
+		},
 		"frutera": {
 			"nombre": "la frutera",
 			"mapa": "fruteria",
 			"x": 5,
 			"y": 3
+		},
+		"conserje_galera": {
+			"nombre": "la conserje",
+			"mapa": "galera",
+			"x": 8,
+			"y": 5
 		},
 		"guarda_garganta_aviso": {
 			"nombre": "la guarda del espacio natural",

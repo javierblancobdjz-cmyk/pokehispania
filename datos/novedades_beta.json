@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.14": [
+		{"que": "La Alcazaba por dentro", "donde": "Badajoz: sube por la escalera de la Plaza Alta. Te llevo a la Puerta del Capitel, ya dentro.", "mirar": "Mapa nuevo: La Galera y el museo (se entra), ruinas, jardines con alimañas y yacimiento.", "mapa": "alcazaba 19,27"},
+		{"que": "La campana nueva (S14)", "donde": "Torre de Espantaperros, en la esquina de la Alcazaba. Te llevo arriba, con el campanero.", "mirar": "Recado: mirar por los tres catalejos y, al acabar, tocar la campana. Textos míos; suena.", "mapa": "espantaperros_alto 5,4"},
+		{"que": "El reto del guarda", "donde": "Adarve de la Alcazaba, subiendo la escalera del este. Te llevo junto al guarda.", "mirar": "Reta a tocar las tres torres, sin combate, y da 30 perras. ¿Vale así o prefieres otro reto?", "mapa": "alcazaba 37,10"},
+		{"que": "Puerta del Alpéndiz y ladera", "donde": "Paseo del río, bajo la Alcazaba. Te llevo al pie de la escalera de la ladera.", "mirar": "Camino nuevo por la ladera hasta la puerta norte. La de Yelves, con reja, solo se mira.", "mapa": "badajoz 30,16"},
+		{"que": "La Alcazaba, vista desde fuera", "donde": "Plaza Alta de Badajoz. Te llevo al pie de la escalera.", "mirar": "En el plano de la ciudad ahora se ve arbolada tras la muralla; el museo se mudó adentro.", "mapa": "badajoz 38,31"}
+	],
 	"0.6.13": [
 		{"que": "Los pavos de Castelar", "donde": "Parque de Castelar, en Badajoz. Te llevo junto al jardinero: háblale.", "mirar": "Recado nuevo: se le han escapado tres pavos reales al casco antiguo. Los textos son míos.", "mapa": "badajoz 61,45"},
 		{"que": "Pavos que te siguen", "donde": "Plaza Alta, Plaza de España y camino del río. Te llevo al de la Plaza Alta.", "mirar": "Que al tocarlos vayan detrás de ti por las calles, como las ovejas de Anselmo.", "mapa": "badajoz 26,35"},

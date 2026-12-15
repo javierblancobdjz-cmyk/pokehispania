@@ -208,15 +208,20 @@ func _correr() -> void:
 		var q := libre(int(s[1]), int(s[2]))
 		ok(q.x >= 0 and camino(q.x, q.y) != null, "se llega andando a: %s" % str(s[0]))
 	ok(M.letra(38, 30) == "H" and M.transitable(38, 30), "a la Alcazaba se sube por una escalera que se pisa, desde la Plaza Alta")
-	var qa := libre(32, 23)
-	M.cargar_mapa("badajoz", qa.x, qa.y, "arriba")
+	M.cargar_mapa("badajoz", 38, 30, "arriba")
 	await cuadros(2)
-	var rm := await ir_a(32, 21)
+	var rm := await ir_a(38, 27)
+	await cuadros(6)
+	ok(aqui("alcazaba", 19, 27), "por la Puerta del Capitel se entra en la Alcazaba, que desde el 15-12 tiene su mapa (%s, %s)" % [rm, donde()])
+	rm = await ir_a(33, 5)
 	await cuadros(6)
 	ok(aqui("museo", 4, 6), "el palacio de la Alcazaba se entra: es el museo (%s, %s)" % [rm, donde()])
 	rm = await ir_a(4, 7)
 	await cuadros(6)
-	ok(aqui("badajoz", 32, 22), "y se sale a la Alcazaba (%s)" % donde())
+	ok(aqui("alcazaba", 33, 6), "y se sale a la Alcazaba (%s)" % donde())
+	rm = await ir_a(19, 28)
+	await cuadros(6)
+	ok(aqui("badajoz", 38, 28), "y por la Puerta del Capitel se vuelve a la ciudad (%s)" % donde())
 
 	# 4. La gente, las puertas y los toros.
 	var retan := 0
@@ -323,6 +328,9 @@ func _correr() -> void:
 	await cuadros(3)
 	var historia := {"casa": false, "laboratorio": false, "tienda": false, "ayuntamiento": false, "catedral": false, "museo": false, "hospital": false, "alimana_inglesa": false, "torre1_portal": false, "torre2_portal": false, "bar_ribera": false, "discoteca": false, "churreria": false, "vivero_casa": false, "valdepasillas_bloque": false, "pena_blanquinegra": false, "cerro_casa": false}
 	var lejos: Array = []
+	for s in Datos.mapa("alcazaba").get("salidas", []):  # el museo cuelga ahora del mapa de la Alcazaba
+		if str(s["a"]) == "museo":
+			historia["museo"] = true
 	for s in M.mapa.get("salidas", []):
 		var a2 := str(s["a"])
 		if historia.has(a2):

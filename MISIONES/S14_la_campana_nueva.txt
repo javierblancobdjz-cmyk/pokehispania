@@ -1,0 +1,26 @@
+# Secundaria S14. Tipo RECOGER: asomarse a los tres catalejos de lo alto de Espantaperros (MAPAS/espantaperros_alto.txt) y
+# apuntar las cigüeñas y los cernícalos. La da el campanero, arriba. Al empezar queda oteando_espantaperros (los catalejos
+# cuentan) y al acabar, campana_tocada: desde entonces la campana se puede tocar. Diseño aprobado por Javier el 14-12;
+# textos MÍOS, provisionales. El único dato: la campana nueva es de 2021 y la vieja está en el museo.
+
+id: la_campana_nueva
+titulo: La campana nueva
+secundaria: si
+
+tipo: recoger
+la_da: campanero_espantaperros
+despues_de: 
+necesita_bandera: inicial_elegido
+
+cosa: ave_espantaperros
+cuantas: 3
+bandera_inicio: oteando_espantaperros
+bandera: campana_tocada
+
+resumen: Asómate a los tres catalejos de la torre de Espantaperros, apunta las aves que veas y vuelve con el campanero.
+texto_inicio: Campanero: ¡Has subido sin echar el bofe! Ocho lados tiene la torre y yo, dos rodillas. | Campanero: La campana vieja está en el museo. Esta es nueva, de 2021, y la toco yo. | Campanero: Si quieres tocarla, gánatelo: asómate a los tres catalejos y apunta qué pájaros ves.
+texto_pendiente: Campanero: Tres catalejos, criatura. Mira y apunta.
+texto_fin: Campanero: Cigüeñas y cernícalos: los vecinos más viejos de la Alcazaba. | Campanero: Hala, dale a la cuerda. Un toque solo, que si no se asusta media ciudad.
+
+recompensa: perras:30
+apunte: En lo alto de Espantaperros hay campana nueva desde 2021; la vieja está en el Museo Arqueológico. Desde la torre se ven cigüeñas y cernícalos.

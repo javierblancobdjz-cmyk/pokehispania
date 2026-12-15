@@ -75,6 +75,12 @@ const EFECTOS := {
 		{"dur": 0.02, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
 		{"dur": 0.18, "f0": 784, "f1": 932, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.3, "cae": 0.7},
 	],
+	# La campana nueva de Espantaperros (15-12, sonido propio): el golpe del badajo y dos notas largas que se apagan.
+	"campana": [
+		{"dur": 0.02, "f0": 2600, "f1": 1400, "onda": "ruido", "vol": 0.3, "cae": 0.6},
+		{"dur": 0.5, "f0": 784, "f1": 780, "onda": "triangular", "vol": 0.5, "cae": 1.0, "vib": 6, "hondo": 0.02},
+		{"dur": 0.7, "f0": 523, "f1": 520, "onda": "triangular", "vol": 0.4, "cae": 1.0, "vib": 5, "hondo": 0.03},
+	],
 	"perras": [
 		{"dur": 0.05, "f0": 1319, "f1": 1319, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.26, "cae": 0.2},
 		{"dur": 0.2, "f0": 1760, "f1": 1760, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.26, "cae": 1.0},

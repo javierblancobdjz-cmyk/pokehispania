@@ -1,0 +1,73 @@
+{
+	"nombre": "Torre de Espantaperros",
+	"rotulo": "ESPANTAPERROS",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"xxxxxxxx",
+		"xxsssHxx",
+		"xssssssx",
+		"xssssssx",
+		"xssssssx",
+		"xxssssxx",
+		"xxxaaxxx"
+	],
+	"salidas": [
+		{
+			"x": 3,
+			"y": 6,
+			"a": "alcazaba",
+			"ax": 2,
+			"ay": 28,
+			"dir": "abajo"
+		},
+		{
+			"x": 4,
+			"y": 6,
+			"a": "alcazaba",
+			"ax": 3,
+			"ay": 28,
+			"dir": "abajo"
+		},
+		{
+			"x": 5,
+			"y": 1,
+			"a": "espantaperros_alto",
+			"ax": 6,
+			"ay": 3,
+			"dir": "izquierda"
+		}
+	],
+	"objetos": [
+		{
+			"x": 1,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"El muro tiene más de dos pasos de grueso. Dentro, la torre es más chica de lo que parece por fuera."
+			]
+		}
+	],
+	"mirar": [
+		{
+			"x1": 5,
+			"y1": 1,
+			"x2": 5,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera sube pegada al muro, dando vueltas. Huele a piedra fría."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 7,
+			"y2": 6,
+			"solo": "x",
+			"texto": [
+				"Ocho lados tiene la torre. Cuéntalos si no te fías."
+			]
+		}
+	]
+}

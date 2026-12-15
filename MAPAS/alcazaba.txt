@@ -1,0 +1,179 @@
+// Mapa «alcazaba». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La Alcazaba de Badajoz por dentro (Badajoz grande, 15-12, esquema plano_alcazaba_2026-12-14.png): tres puertas (la del
+// Capitel al sur, a la Plaza Alta; la del Alpéndiz al norte, a la ladera; la de Yelves al oeste, con reja), La Galera y el
+// Museo Arqueológico (se entra en los dos), las ruinas de Santa María del Castillo, los jardines con hierba alta, el
+// yacimiento con la arqueóloga (S13), la torre de Espantaperros (se sube: S14) y el adarve con el guarda, que reta a tocar
+// las tres torres (sin combate: en la ciudad no pelea nadie). Textos de monumentos: los aprobados por Javier el 14-12.
+// Las puertas del Capitel y del Alpéndiz son de una casilla, como sus escaleras en el plano de la ciudad, y van una fila
+// hacia dentro, en el grosor de la muralla (pruebas/salidas.gd pide que de cada salida se vuelva a la misma casilla y que
+// las salidas del borde del mapa sean anchas).
+
+nombre: Alcazaba de Badajoz
+rotulo: ALCAZABA
+interior: no
+region: badajoz
+hierba y: alcazaba_jardines
+MAPA
+   0         1         2         3 
+   0123456789012345678901234567890123456789
+00 KAAAAAKAAAAAKAAAAKAAAKAAAAAKAAAAAKAAAAAK
+01 Ai................KHK.................NA
+02 A.Y............i..,,,..................A
+03 A...8888888888....,,,.^..TTTTTTTTTT.Y..A
+04 A...8888888888....,,,....WIIIIIIW#W....A
+05 A...1212112121....,,,....2IIIIII1P1f...A
+06 K...121P112121....,,,............,.....K
+07 A......,..........,,,n...........,..mmmA
+08 A......,..........,,,..Y.........,..mççA
+09 A.^....,.......Y..,,,............,..mççA
+10 A......,..^.....ççççççç..........,..mççA
+11 A..f...,........ççççççç,,,,,,,,,,,,,HççA
+12 K......,........çççFççç,,,,,,,,,,,,,HççK
+13 V......,,,,,,,,,ççççççç.............mççA
+14 V,,,,,,,,,,,,,,,ççççççç.............mççA
+15 V,,,,,,,,.......çççççççmmmçççmmm....mççA
+16 K..yyyyyyyyyyyyf..,,,..mçççççççm..i.mççA
+17 A..yyYyyyyyyyyyy..,,,..mçcçççcçç....mççA
+18 A..yyyyyyþyyyyyy..,,,..ççççççççç....mççK
+19 A..yfyyyyyyyYyyyn.,,,..mçcçççcçç....mççA
+20 A..yyyyyyyyyyyyy..,,,..mçççççççm....mççA
+21 A..fyyyyyyyyyyfy..,,,..mmmççmmmm....mççA
+22 K................n,,,.f.............mççA
+23 A.....GGGGGGGGG...,,,............Y..mççA
+24 A.....GGGGGGGGG...,,,.....^.........mççK
+25 A.§§..GGGGGGGGG...,,,.........i.....mççA
+26 A.§§..GGGGGGGGG...,,,.Y.............mççA
+27 A.HH..............,,,...ff.......^..mççA
+28 A...........^.....KHK...............mmmA
+29 KAAAAAKAAAAAKAAAAKAAAKAAAAAKAAAAAKAAAAAK
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+19,28 -> badajoz 38,28 abajo
+19,1 -> badajoz 31,17 arriba
+7,6 -> galera 5,6 arriba
+33,5 -> museo 4,6 arriba
+2,27 -> espantaperros_bajo 3,5 arriba
+3,27 -> espantaperros_bajo 4,5 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 2,26
+tipo: cosa
+sprite: casillas/torre_espantaperros
+texto: Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade. | Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece. | El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad.
+ancla: esquina
+
+COSA 16,11
+tipo: npc
+sprite: personas/turista
+id: a11_turista_33
+nombre: un turista
+texto: Turista: La Alcazaba. Cuentan que la fundó Ibn Marwán hace más de mil años, y que escogió el cerro por lo mismo que nosotros: por las vistas.
+
+COSA 21,8
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_alcazaba
+nombre: un abuelo
+texto: Abuelo: Aquí arriba corre el aire hasta en agosto. Por eso subo, chacho: abajo es el horno.
+
+COSA 24,24
+tipo: cosa
+sprite: personas/pavo_real
+texto: Un pavo real. Abre la cola como si te hiciera un favor.
+
+COSA 32,6
+tipo: cosa
+sprite: casillas/tinaja
+texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
+
+COSA 34,6
+tipo: cosa
+sprite: casillas/maceta
+texto: Una maceta de geranios. Regada hace nada.
+
+// S13 «Lo que guarda la tierra»: la arqueóloga, junto al yacimiento, y los tres hallazgos (dos en la tierra removida y el
+// azulejo entre las ruinas). Salen al empezar el recado (excavacion_alcazaba).
+COSA 10,22
+tipo: npc
+sprite: personas/profesora
+id: arqueologa_alcazaba
+nombre: la arqueóloga
+texto: Arqueóloga: Aquí debajo hay mil años de Badajoz, uno encima de otro. Pisa con cuidado.
+
+COSA 7,25
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Entre la tierra removida asoma un trozo de cerámica vidriada, verde y melada. Lo guardas con cuidado.
+
+COSA 13,24
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Una moneda pequeña, negra de tierra. Tiene letras que no sabes leer. La guardas.
+
+COSA 27,18
+tipo: recoger
+objeto_mision: hallazgo_alcazaba
+sprite: casillas/hallazgo
+si_bandera: excavacion_alcazaba
+texto: Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo.
+
+// El guarda del adarve «te reta», pero sin combate (en la ciudad no pelea nadie): tocar las tres torres del lienzo este y
+// volver. Las torres se tocan cuando se quiera; él da 30 perras. Textos MÍOS, provisionales.
+COSA 38,10
+tipo: prueba
+sprite: personas/guarda
+id: guarda_adarve
+nombre: el guarda de la Alcazaba
+si_no_bandera: hecha_guarda_adarve
+pide: torre_adarve x3
+premio: perras:30
+texto: Guarda: ¡Alto ahí! Esto es el adarve: el camino de ronda de la muralla. | Guarda: Te reto: toca las tres torres de este lienzo y vuelve. A ver si no te da vértigo.
+texto_cumple: Guarda: ¡Las tres! Pues ya has hecho la ronda que hago yo cada mañana, criatura. | Guarda: Toma, por el paseo.
+
+COSA 38,10
+tipo: npc
+sprite: personas/guarda
+id: guarda_adarve_despues
+nombre: el guarda de la Alcazaba
+si_bandera: hecha_guarda_adarve
+texto: Guarda: Desde aquí arriba se ve quién entra, quién sale y quién pisa el yacimiento.
+
+COSA 39,12
+tipo: recoger
+objeto_mision: torre_adarve
+sprite: casillas/torre
+texto: Tocas la piedra de la torre. No es piedra: es tapial, tierra y cal apisonadas. Así levantaron la muralla los almohades.
+
+COSA 39,18
+tipo: recoger
+objeto_mision: torre_adarve
+sprite: casillas/torre
+texto: Tocas la segunda torre. Desde aquí se ve Espantaperros: es una torre albarrana, apartada de la muralla y unida a ella por un paso.
+
+COSA 39,24
+tipo: recoger
+objeto_mision: torre_adarve
+sprite: casillas/torre
+texto: Tocas la tercera torre. Abajo queda el Rivillas y, a lo lejos, hacia poniente, la raya de Portugal.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
+19,28 H: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
+19,1 H: Puerta del Alpéndiz, la del norte. Baja por la ladera del cerro de la Muela hacia el río.
+0,13-0,15 V: Puerta de Yelves. Su nombre viene de Elvas, la ciudad portuguesa de enfrente. | Está cerrada con reja. Entre los hierros se ve la vega.
+4,3-13,6: La Galera, del siglo XVI. Fue cárcel de mujeres, y después ayuntamiento, almacén y escuela.
+25,3-34,5: El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta.
+23,15-31,21 mc: Ruinas de Santa María del Castillo, la primera catedral de Badajoz. Se levantó sobre una mezquita tras la conquista cristiana de 1230.
+38,1 N: La torre de la esquina. Arriba cría una cigüeña: el nido lleva ahí más años que el guarda.
+39,7-39,28 K: Una torre del adarve, de tapial almohade.
+36,7-38,28 m: El pretil del adarve. Al otro lado, la caída.
+19,12 F: Una fuente. El agua sale fresca hasta en verano.

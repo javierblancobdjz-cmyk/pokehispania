@@ -74,7 +74,7 @@ func _correr() -> void:
 	ok(v.is_empty() and P.pila.is_empty(), "Mérida: mirando a la hierba de esa misma zona no sale nada")
 	v = await delante("badajoz", 38, 28, "derecha", "2_espantaperros")
 	ok(v.size() == 2 and str(v[0]).begins_with("Torre de Espantaperros, de 1169.") and M.objeto_en(39, 28) != null, "Badajoz: la torre ochavada es la de Espantaperros (su línea va antes que la de la Alcazaba)")
-	v = await delante("badajoz", 17, 17, "arriba")
+	v = await delante("badajoz", 30, 16, "abajo")
 	ok(v.size() == 2 and str(v[0]).begins_with("Alcazaba de Badajoz."), "Badajoz: el resto de la muralla, «Alcazaba de Badajoz…»")
 	v = await delante("caceres", 10, 28, "abajo", "3_bujaco")
 	ok(v.size() == 1 and str(v[0]).contains("Bujaco"), "Cáceres: la torre de Bujaco")

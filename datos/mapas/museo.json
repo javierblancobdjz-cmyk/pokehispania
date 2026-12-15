@@ -17,17 +17,17 @@
 		{
 			"x": 4,
 			"y": 7,
-			"a": "badajoz",
-			"ax": 32,
-			"ay": 22,
+			"a": "alcazaba",
+			"ax": 33,
+			"ay": 6,
 			"dir": "abajo"
 		},
 		{
 			"x": 5,
 			"y": 7,
-			"a": "badajoz",
-			"ax": 32,
-			"ay": 22,
+			"a": "alcazaba",
+			"ax": 33,
+			"ay": 6,
 			"dir": "abajo"
 		}
 	],

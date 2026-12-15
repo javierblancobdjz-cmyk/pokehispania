@@ -353,3 +353,12 @@ MIRAR
 
 Al pisar una salida que lleva de la calle a un mapa `interior: si`, o al revés, la pantalla se va a negro y vuelve (`PUERTA_FUNDE` = 0,17 s cada mitad, en `codigo/mundo.gd`, `_al_llegar`) y suena `puerta_abre` al entrar o `puerta_cierra` al salir (recetas propias en `codigo/sonido.gd`, `EFECTOS`). Si la casilla de fuera es una boca de cueva (`o`), funde sin sonido. De un interior a otro (plantas, escaleras) no cambia nada. Si además se cambia de sitio (cartel de presentación), manda el fundido del cartel. No hay que escribir nada en los mapas. Prueba: `pruebas/puertas_suaves.gd` (con `--ritmo=1` mide el tiempo de verdad).
 
+## La Alcazaba de Badajoz por dentro (15-12, Badajoz grande)
+
+- **Mapas:** `alcazaba` (40×30), `galera`, `espantaperros_bajo` y `espantaperros_alto`. El museo (`museo`) sale ahora a la Alcazaba. En `badajoz` la Alcazaba se ve por fuera (arbolada tras la muralla, no se pisa); se entra por la escalera de la Plaza Alta (38,27, Puerta del Capitel) y por la ladera (fila 16) hasta la Puerta del Alpéndiz (31,18).
+- **Recado S14 «La campana nueva»:** `MISIONES/S14_la_campana_nueva.txt`. Cada catalejo va tres veces en su casilla (antes, durante y después del recado). Al acabar queda `campana_tocada` y la campana suena.
+- **Clave nueva `sonido: <efecto>`:** una cosa o persona que suena al hablarle o tocarla (efectos de `codigo/sonido.gd`).
+- **El guarda del adarve** reta sin combate: es una `prueba` que pide `torre_adarve x3` (las tres torres del lienzo este). En la ciudad no pelea nadie.
+- **Jardines:** hierba `y` con la zona `alcazaba_jardines` (gazapín, pinchurro y crotora, niveles 3 a 5).
+- **Textos:** los de monumentos son los aprobados por Javier el 14-12; los del campanero, el guarda, la conserje, las torres y los catalejos son provisionales.
+- **Sin hacer de Badajoz grande:** mercadillo de la Plaza Alta, paseo de murallas, teatro López de Ayala por dentro, y el partido de los domingos (pide tres combates en la grada: choca con «en ciudades y casas no se pelea»).

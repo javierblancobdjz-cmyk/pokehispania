@@ -1,0 +1,65 @@
+// Mapa «galera». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// La Galera, dentro de la Alcazaba de Badajoz (puerta 7,6). Fue cárcel de mujeres en el XVI y después ayuntamiento,
+// almacén y escuela: dentro quedan los pupitres, los legajos y una reja. En el arcón hay un caldo olvidado.
+
+nombre: La Galera
+rotulo: LA GALERA
+interior: si
+region: badajoz
+
+MAPA
+   0         1 
+   012345678901
+00 xxxxxxxxxxxx
+01 xLssssssssLx
+02 xssMMssMMssx
+03 xssssssssssx
+04 xssMMssMMssx
+05 xssssssssssx
+06 xssssssssssx
+07 xxxxxaaxxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+5,7 -> alcazaba 7,7 abajo
+6,7 -> alcazaba 7,7 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 8,5
+tipo: npc
+sprite: personas/tia_paca
+id: conserje_galera
+nombre: la conserje
+texto: Conserje: La Galera. Cuatro cosas ha sido: cárcel de mujeres, ayuntamiento, almacén y escuela. | Conserje: Mi abuela decía que aquí aprendió las cuatro reglas. Los pupitres son esos mismos.
+
+COSA 5,0
+tipo: cosa
+sprite: casillas/reja
+texto: Una reja de cuando esto era cárcel de mujeres, en el siglo XVI. El hierro está frío hasta en agosto.
+
+COSA 10,6
+tipo: objeto
+sprite: casillas/arcon
+objeto: caldo
+cantidad: 1
+texto: Un arcón de cuando esto fue almacén. Entre sacos vacíos queda algo.
+
+COSA 3,2
+tipo: invisible
+texto: Un pupitre con el tintero seco. Alguien grabó una barca con la punta del compás.
+
+COSA 7,4
+tipo: invisible
+texto: Otro pupitre. Debajo de la tapa, una tabla de multiplicar a medio borrar.
+
+COSA 1,1
+tipo: invisible
+texto: Legajos del ayuntamiento viejo, atados con cinta. Cuentas de trigo, de aceite y de multas.
+
+COSA 10,1
+tipo: invisible
+texto: Mapas enrollados y una pizarra. En la pizarra pone, con tiza: «Mañana, el Guadiana».

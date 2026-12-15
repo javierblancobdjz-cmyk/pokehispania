@@ -754,6 +754,26 @@
 			"nivel_max": 18
 		}
 	],
+	"alcazaba_jardines": [
+		{
+			"id": "gazapin",
+			"peso": 36,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "pinchurro",
+			"peso": 32,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotora",
+			"peso": 32,
+			"nivel_min": 3,
+			"nivel_max": 5
+		}
+	],
 	"valdepasillas_parque": [
 		{
 			"id": "gazapin",

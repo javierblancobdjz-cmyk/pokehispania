@@ -655,6 +655,8 @@ func _guion(o: Dictionary) -> void:
 		_:
 			# Quien lleva «texto_despues» (y un id) dice «texto» la primera vez y lo otro desde entonces (el tío Ceferino).
 			var idh := str(o.get("id", ""))
+			if o.has("sonido"):  # una cosa que suena al tocarla (la campana de Espantaperros)
+				Sonido.efecto(str(o["sonido"]))
 			if o.has("texto_despues") and idh != "" and Partida.bandera("hablado_" + idh):
 				await P.decir(o["texto_despues"])
 			else:

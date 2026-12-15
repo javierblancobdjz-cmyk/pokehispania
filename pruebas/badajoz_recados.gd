@@ -428,7 +428,7 @@ func _correr() -> void:
 
 	# 3 a 5. Los tres recados.
 	await recado("de_espaldas_al_ayuntamiento", "ayuntamiento", 8, 5, "cagada_paloma", [["badajoz", 31, 44, 33, 46], ["badajoz", 32, 45, 33, 46], ["badajoz", 33, 44, 33, 46]], {"perras": 30}, "S10")
-	await recado("lo_que_guarda_la_tierra", "badajoz", 33, 24, "hallazgo_alcazaba", [["badajoz", 23, 26, 30, 23], ["badajoz", 35, 26, 30, 23], ["badajoz", 38, 22, 30, 23]], {"red_fina": 1, "perras": 30}, "S13")
+	await recado("lo_que_guarda_la_tierra", "alcazaba", 10, 22, "hallazgo_alcazaba", [["alcazaba", 7, 25, 7, 27], ["alcazaba", 13, 24, 13, 27], ["alcazaba", 27, 18, 27, 23]], {"red_fina": 1, "perras": 30}, "S13")
 	ok(Misiones.apuntes().has("En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa."), "S13: queda su apunte en el Cuaderno")
 	await recado("la_murga_sin_bombo", "badajoz", 40, 48, "instrumento_murga", [["v6_c44", 9, 7, 5, 6], ["v6_c45", 8, 7, 5, 6], ["v6_c46", 2, 7, 5, 6]], {"perras": 40, "unguento": 1}, "S12")
 	ok(dicho("Badajoz tiene un río que no cabe en un puente"), "S12: la murga canta su copla")
