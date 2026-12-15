@@ -10,12 +10,16 @@ extends Control
 ##   pkh_charla_moderar(p_nombre, p_pin, p_id, p_accion)   (solo creador)
 ## Se refresca cada REFRESCO segundos y solo mientras está abierta. El botón que la abre, el globito con los
 ## mensajes nuevos y la tira del aviso están en codigo/acceso.gd.
+## En el móvil se escribe con el teclado del juego (codigo/teclado.gd), que sale al tocar el campo y ocupa la franja
+## de los botones; en ordenador, con el teclado de verdad (D-POKEHISPANIA-TECLADO-CHARLA, 15-12).
 
 signal cerrado(valor)
 signal asentado         ## ha terminado lo que estaba haciendo (para las pruebas)
 
 const UI = preload("res://codigo/ui.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
+const Teclado = preload("res://codigo/teclado.gd")
+const Emojis = preload("res://codigo/emojis.gd")
 
 const TEXTO_MAX := 200
 const REFRESCO := 10.0        ## segundos entre lectura y lectura, con la charla abierta
@@ -29,11 +33,12 @@ const TEXTOS := {
 	"modo_aviso": "Aviso fijado",
 	"aviso_de": "%s · aviso",
 	"tu": "%s (tú)",
-	"normas": "Hasta 200 letras · 1 mensaje cada 10 s · 60 al día · sin teléfonos ni direcciones",
+	"normas": "Hasta 200 letras · 1 mensaje cada 3 s · 200 al día · sin teléfonos ni direcciones",
 	"normas_aviso": "Aviso fijado: sale arriba, en amarillo, a todos los del acceso.",
 	"hueco": "Escribe a los del acceso…",
 	"hueco_aviso": "Escribe el aviso…",
-	"pregunta": "Escribe a los del acceso (hasta 200 letras):",
+	"queda": "QUEDA %d · 1 cada 3 s",
+	"queda_aviso": "QUEDA %d · aviso fijado: sale arriba, en amarillo, a todos los del acceso",
 	"enviar": "Enviar",
 	"cargando": "Abriendo la charla…",
 	"vacio": "Todavía no ha escrito nadie. Estrena tú la charla.",
@@ -51,7 +56,7 @@ const TEXTOS := {
 const FRASES := {
 	"corto": "Escribe algo antes de enviar.",
 	"largo": "Es demasiado largo: caben 200 letras.",
-	"espera": "Espera diez segundos entre un mensaje y otro.",
+	"espera": "Espera tres segundos entre un mensaje y otro.",
 	"cupo": "Por hoy ya has escrito bastante. Mañana más.",
 	"callado": "Javier te ha quitado la palabra hasta el %s. Puedes seguir leyendo.",
 	"callado_sin_fecha": "Javier te ha quitado la palabra un rato. Puedes seguir leyendo.",
@@ -99,6 +104,10 @@ var sobre_el_mapa := true     ## Principal: no es pantalla completa; el mapa (pa
 var panel_quieto := true      ## panel táctil: sin botones mientras está abierta
 
 var _editor: TextEdit
+var teclado: Control           ## el teclado del juego (solo con pantalla táctil); visible = escribiendo
+var escribiendo := false
+var cursor := 0                ## detrás de qué letra va el cursor (con el teclado del juego)
+var _desde := 0                ## primera letra que se ve en el campo
 var _lienzo: Control          ## la lista, recortada a su hueco
 var _velo: Control            ## el menú del creador, por encima de todo
 var _toque := {"activo": false}
@@ -128,12 +137,42 @@ func _ready() -> void:
 	_velo.z_index = 1
 	_velo.draw.connect(func(): _pintar_menu(_velo))
 	add_child(_velo)
+	Emojis.instalar()
+	if _tactil():
+		teclado = Teclado.new()
+		teclado.P = P
+		teclado.visible = false
+		teclado.rotulo_enviar = TEXTOS["enviar"]
+		teclado.frases = frases_rapidas()
+		teclado.escribe.connect(meter)
+		teclado.cambia.connect(func(s: String):
+			quitar()
+			meter(s))
+		teclado.borra.connect(quitar)
+		teclado.envia.connect(func(): _accion("enviar"))
+		P.tactil.add_child(teclado)
 	leer.call_deferred()
+
+func _exit_tree() -> void:
+	if teclado != null and is_instance_valid(teclado):
+		teclado.queue_free()
+	teclado = null
+
+## Las frases de la fila de arriba del teclado. «Aquí estoy» pone el sitio donde se está.
+func frases_rapidas() -> Array:
+	return [
+		{"rotulo": "📍 Aquí estoy", "texto": "📍 Estoy en %s" % sitio if sitio != "" else "📍 Aquí estoy"},
+		{"rotulo": "¿Dónde está…?", "texto": "¿Dónde está "},
+		{"rotulo": "¡Vamos!", "texto": "¡Vamos!"},
+		{"rotulo": "Me he atascado", "texto": "Me he atascado"},
+		{"rotulo": "¡Gracias!", "texto": "¡Gracias!"},
+	]
 
 func _soy_la_de_arriba() -> bool:
 	return P != null and not P.pila.is_empty() and P.pila.back() == self and not is_queued_for_deletion()
 
 func _process(d: float) -> void:
+	_llevar_teclado()
 	if fase in ["charla", "menu"] and not ocupado:
 		_reloj += d
 		if _reloj >= REFRESCO and fase == "charla":
@@ -167,7 +206,7 @@ static func _mensaje_limpio(m: Variant) -> Dictionary:
 	return {
 		"id": int(m["id"]),
 		"autor": PanelBeta._linea(m.get("autor", "") if m.get("autor") != null else "").substr(0, 24),
-		"texto": PanelBeta._linea(m.get("texto", "") if m.get("texto") != null else "").substr(0, TEXTO_MAX),
+		"texto": Emojis.sin_cuadrados(PanelBeta._linea(m.get("texto", "") if m.get("texto") != null else "").substr(0, TEXTO_MAX)),
 		"mapa": PanelBeta._linea(m.get("mapa", "") if m.get("mapa") != null else "").substr(0, 60),
 		"sitio": PanelBeta._linea(m.get("sitio", "") if m.get("sitio") != null else "").substr(0, 60),
 		"aviso": m.get("aviso") == true,
@@ -205,7 +244,7 @@ func leer() -> void:
 		_visto()
 		if fase == "cargando":
 			fase = "charla"
-			if not _con_cuadro_del_navegador():
+			if not _tactil():
 				_poner_editor.call_deferred()
 		if fase == "menu" and (elegido < 0 or elegido >= mensajes.size()):
 			fase = "charla"
@@ -285,7 +324,7 @@ func _accion(id: String) -> void:
 			if soy_creador and fase == "charla" and p.size() > 1:
 				como_aviso = p[1] == "aviso"
 		"escribir":
-			await _escribir()
+			_abrir_teclado(true)
 		"enviar":
 			await enviar()
 		"mantener":
@@ -322,19 +361,85 @@ func es_mio(m: Dictionary) -> bool:
 
 # ---------------------------------------------------------------- el texto
 
-func _con_cuadro_del_navegador() -> bool:
-	return OS.has_feature("web") and P != null and P.get("tactil") != null
+## ¿Se juega con el dedo? Entonces se escribe con el teclado del juego; si no, con el de verdad.
+func _tactil() -> bool:
+	return P != null and P.get("tactil") != null and P.get("panel") != null
 
-func _escribir() -> void:
-	if fase != "charla" or not _con_cuadro_del_navegador():
+func _abrir_teclado(si: bool) -> void:
+	if teclado == null or fase != "charla":
 		return
-	var t: String = await P.pedir_texto(TEXTOS["pregunta"], texto, TEXTO_MAX)
-	if t != "":
-		poner_texto(t)
+	escribiendo = si
+	if si:
+		desplazo = 0.0   # a la vista, el último mensaje
+	_llevar_teclado()
+	_repintar()
 
-## Deja escrito ese texto (lo usan el cuadro del navegador y las pruebas).
+## Móvil en vertical: en la franja de los botones. En horizontal: en la parte de abajo del juego.
+func _llevar_teclado() -> void:
+	if teclado == null:
+		return
+	var ver := escribiendo and fase == "charla" and _soy_la_de_arriba()
+	var r := Rect2(P.panel.position, P.panel.size) if P.panel.visible else Rect2(P.marco.position + Vector2(0, P.marco.size.y * 0.5), Vector2(P.marco.size.x, P.marco.size.y * 0.5))
+	var cambia: bool = teclado.visible != ver or teclado.position != r.position or teclado.size != r.size or teclado.apagado != ocupado
+	if cambia:
+		teclado.position = r.position
+		teclado.size = r.size
+		teclado.apagado = ocupado
+		teclado.visible = ver
+		teclado.queue_redraw()
+		_repintar()
+
+## Mete letras donde está el cursor, hasta el tope.
+func meter(s: String) -> void:
+	if s.length() > 1 and cursor > 0 and texto[cursor - 1] != " ":
+		s = " " + s   # una frase rápida detrás de algo ya escrito
+	s = s.substr(0, TEXTO_MAX - texto.length())
+	texto = texto.substr(0, cursor) + s + texto.substr(cursor)
+	cursor += s.length()
+	_escrito()
+
+## Borra la letra de antes del cursor.
+func quitar() -> void:
+	if cursor > 0:
+		texto = texto.substr(0, cursor - 1) + texto.substr(cursor)
+		cursor -= 1
+	_escrito()
+
+func _escrito() -> void:
+	nota_error = ""
+	nota_bien = ""
+	_repintar()
+
+## Lo que se ve del campo: desde qué letra y cuántas, para que el cursor siempre quede dentro.
+func _ventana(ancho: float, tam: int) -> String:
+	_desde = clampi(_desde, 0, cursor)
+	while _desde < cursor and UI.ancho_texto(texto.substr(_desde, cursor - _desde), tam) > ancho:
+		_desde += 1
+	while _desde > 0 and UI.ancho_texto(texto.substr(_desde - 1), tam) <= ancho:
+		_desde -= 1
+	var n := texto.length() - _desde
+	while n > 0 and UI.ancho_texto(texto.substr(_desde, n), tam) > ancho:
+		n -= 1
+	return texto.substr(_desde, n)
+
+## Tocar lo escrito lleva allí el cursor.
+func _cursor_en(x: float) -> void:
+	var pl := plan()
+	var tam := PanelBeta._l("texto", float(pl["k"]))
+	var x0: float = (pl["campo"] as Rect2).position.x + roundf(12 * float(pl["k"]))
+	var visto := _ventana((pl["campo"] as Rect2).size.x - 24 * float(pl["k"]), tam)
+	var mejor := 0
+	for i in visto.length() + 1:
+		if absf(x0 + UI.ancho_texto(visto.substr(0, i), tam) - x) < absf(x0 + UI.ancho_texto(visto.substr(0, mejor), tam) - x):
+			mejor = i
+	cursor = _desde + mejor
+	_repintar()
+
+## Deja escrito ese texto, con el cursor al final.
 func poner_texto(t: String) -> void:
 	texto = t.replace("\n", " ").substr(0, TEXTO_MAX)
+	cursor = texto.length()
+	_desde = 0
 	nota_error = ""
 	if _editor != null:
 		_editor.text = texto
@@ -459,7 +564,12 @@ func _input(ev: InputEvent) -> void:
 		var z := str(_toque["zona"])
 		if z != "" and not _toque["arrastra"] and not z.begins_with("msg:") and zona_en(pos) == z:
 			get_viewport().set_input_as_handled()
-			_accion(z)
+			if z == "escribir" and escribiendo:
+				_cursor_en(pos.x)
+			else:
+				_accion(z)
+		elif escribiendo and not P.panel.visible and _toque["en_lista"] and not _toque["arrastra"]:
+			_abrir_teclado(false)   # móvil en horizontal: tocar la charla recoge el teclado, que tapa media pantalla
 
 ## Qué se puede tocar ahora: [{"id", "r"}] en coordenadas de esta pantalla.
 func zonas() -> Array:
@@ -477,7 +587,8 @@ func zonas() -> Array:
 		res.append({"id": "modo:aviso", "r": pl["modo_aviso"]})
 	if _editor == null:
 		res.append({"id": "escribir", "r": pl["campo"]})
-	res.append({"id": "enviar", "r": pl["enviar"]})
+	if not escribiendo:   # con el teclado del juego, «Enviar» es una de sus teclas
+		res.append({"id": "enviar", "r": pl["enviar"]})
 	var lista: Rect2 = pl["lista"]
 	var fichas: Array = pl["fichas"]
 	for i in fichas.size():
@@ -519,6 +630,8 @@ func zona() -> Rect2:
 	var alto := 720.0
 	if P != null and P.get("marco") != null:
 		alto = P.marco.size.y - P.solape
+		if escribiendo and fase in ["charla", "menu"] and P.get("panel") != null and not P.panel.visible:
+			alto = P.marco.size.y * 0.5   # móvil en horizontal: el teclado se lleva la mitad de abajo
 	return Rect2(0, arriba, 960, alto)
 
 ## Lo que mide una ficha de mensaje a ese ancho: {"r" (en la lista), "mio", piezas…}.
@@ -585,7 +698,7 @@ func plan() -> Dictionary:
 	var fondo := caja.end.y - roundf(12 * k)
 	var alto_campo := roundf(46 * k)
 	var w_enviar := roundf(104 * k)
-	p["campo"] = Rect2(xi, fondo - alto_campo, wi - w_enviar - roundf(8 * k), alto_campo)
+	p["campo"] = Rect2(xi, fondo - alto_campo, wi if escribiendo else wi - w_enviar - roundf(8 * k), alto_campo)
 	p["enviar"] = Rect2(xi + wi - w_enviar, fondo - alto_campo, w_enviar, alto_campo)
 	var nota := nota_texto()
 	var alto_nota := PanelBeta._alto(nota, wi, t_cab)
@@ -632,6 +745,8 @@ func nota_texto() -> String:
 		return nota_error
 	if nota_bien != "":
 		return nota_bien
+	if escribiendo:
+		return str(TEXTOS["queda_aviso"] if como_aviso and soy_creador else TEXTOS["queda"]) % (TEXTO_MAX - texto.length())
 	return str(TEXTOS["normas_aviso"]) if como_aviso and soy_creador else str(TEXTOS["normas"])
 
 func _colocar() -> void:
@@ -701,8 +816,17 @@ func _draw() -> void:
 		var cara := Rect2(cr.position, cr.size - Vector2(0, PanelBeta._m("sombra_boton", k)))
 		PanelBeta._redonda(self, cara, T["blanco"], PanelBeta._m("radio_campo", k), PanelBeta._m("borde", k), T["tinta"])
 		var s := texto if texto != "" else str(TEXTOS["hueco_aviso"] if como_aviso and soy_creador else TEXTOS["hueco"])
-		PanelBeta._parrafo(self, Vector2(cara.position.x + roundf(12 * k), cara.position.y + (cara.size.y - UI.fuente().get_height(t_txt)) / 2.0), PanelBeta._linea_corta(s, cara.size.x - 24 * k, t_txt), -1, t_txt, T["tinta"] if texto != "" else T["gris"])
-	PanelBeta._boton(self, pl["enviar"], T["boton_apagado"] if ocupado else T["boton_principal"], TEXTOS["enviar"], k, false, false, T["tinta"])
+		var y_c: float = cara.position.y + (cara.size.y - UI.fuente().get_height(t_txt)) / 2.0
+		var x_c: float = cara.position.x + roundf(12 * k)
+		if escribiendo:
+			var visto := _ventana((pl["campo"] as Rect2).size.x - 24 * k, t_txt)
+			PanelBeta._parrafo(self, Vector2(x_c, y_c), visto if texto != "" else PanelBeta._linea_corta(s, cara.size.x - 24 * k, t_txt), -1, t_txt, T["tinta"] if texto != "" else T["gris"])
+			var x_cur: float = x_c + UI.ancho_texto(texto.substr(_desde, cursor - _desde), t_txt)
+			draw_rect(Rect2(x_cur, y_c + 2 * k, roundf(2 * k), UI.fuente().get_height(t_txt) - 4 * k), T["tinta"])
+		else:
+			PanelBeta._parrafo(self, Vector2(x_c, y_c), PanelBeta._linea_corta(s, cara.size.x - 24 * k, t_txt), -1, t_txt, T["tinta"] if texto != "" else T["gris"])
+	if not escribiendo:
+		PanelBeta._boton(self, pl["enviar"], T["boton_apagado"] if ocupado else T["boton_principal"], TEXTOS["enviar"], k, false, false, T["tinta"])
 	if mensajes.is_empty():
 		PanelBeta._parrafo(self, (pl["lista"] as Rect2).position + Vector2(0, roundf(10 * k)), TEXTOS["vacio"], wi, PanelBeta._l("cuerpo", k), T["gris"])
 

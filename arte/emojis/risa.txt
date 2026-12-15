@@ -1,0 +1,17 @@
+// Emoji de la charla: risa (dibujo propio; codigo/emojis.gd)
+......kkkk......
+....kkyyyykk....
+..kkyyyyyyyykk..
+..kyyyyyyyyyyk..
+.kyyyyyyyyyyyyk.
+.kyyykyyyykyyYk.
+kyyykykyykykyYYk
+kyCyyyyyyyyyyCYk
+kCCykkkkkkkkyCCk
+kCCykwwwwwwkyCCk
+.kyykrrrrrrkyYk.
+.kyyykrrrrkyYYk.
+..kyyykkkkyYYk..
+..kkyYYyyYYYkk..
+....kkYYYYkk....
+......kkkk......

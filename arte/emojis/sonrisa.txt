@@ -1,0 +1,17 @@
+// Emoji de la charla: sonrisa (dibujo propio; codigo/emojis.gd)
+......kkkk......
+....kkyyyykk....
+..kkyyyyyyyykk..
+..kyyyyyyyyyyk..
+.kyyyyyyyyyyyyk.
+.kyyykyyyykyyYk.
+kyyyykyyyykyyYYk
+kyyyyyyyyyyyyyYk
+kyyyyyyyyyyyyyYk
+kyyykkkkkkkkyYYk
+.kyykwwwwwwkyYk.
+.kyyykrrrrkyYYk.
+..kyyykkkkyYYk..
+..kkyYYyyYYYkk..
+....kkYYYYkk....
+......kkkk......

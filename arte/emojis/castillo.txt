@@ -1,0 +1,17 @@
+// Emoji de la charla: castillo (dibujo propio; codigo/emojis.gd)
+.......kkkk.....
+.......krrrk....
+.......kkkk.....
+.......k........
+kkk.kkkkkkk.kkk.
+kSk.kSkSkSk.kSk.
+kSkkkSSSSSkkkSk.
+kSSSkSSkSSkSSSk.
+kkkkkSSkSSkkkkk.
+kSSSkSSSSSkSSSk.
+kSkSkSSSSSkSkSk.
+kSkSSSkkkSSSkSk.
+kSSSSkBBBkSSSSk.
+kaSaSkBBBkaSaSk.
+kSaSakBBBkSaSak.
+kkkkkkkkkkkkkkk.

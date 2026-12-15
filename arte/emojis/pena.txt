@@ -1,0 +1,17 @@
+// Emoji de la charla: pena (dibujo propio; codigo/emojis.gd)
+......kkkk......
+....kkyyyykk....
+..kkyyyyyyyykk..
+..kyykyyyykyyk..
+.kyykyyyyyykyyk.
+.kyyykyyyykyyYk.
+kyyyykyyyykyyYYk
+kyyyCyyyyyyyyyYk
+kyyyCcyyyyyyyyYk
+kyyCCyyyyyyyyYYk
+.kyCCykkkkyyyYk.
+.kyyCkyyyykyYYk.
+..kyyyyyyyyYYk..
+..kkyYYyyYYYkk..
+....kkYYYYkk....
+......kkkk......

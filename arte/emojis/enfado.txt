@@ -1,0 +1,17 @@
+// Emoji de la charla: enfado (dibujo propio; codigo/emojis.gd)
+......kkkk......
+....kkjjjjkk....
+..kkjjjjjjjjkk..
+..kkjjjjjjjjkk..
+.kjjkkjjjjkkjjk.
+.kjjjkkjjkkjjJk.
+kjjjjkjjjjkjjJJk
+kjjjjjjjjjjjjjJk
+kjjjjjjjjjjjjjJk
+kjjjjjjjjjjjjJJk
+.kjjjjkkkkjjjJk.
+.kjjjkjjjjkjJJk.
+..kjjjjjjjjJJk..
+..kkjJJjjJJJkk..
+....kkJJJJkk....
+......kkkk......

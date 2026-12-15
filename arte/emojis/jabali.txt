@@ -1,0 +1,17 @@
+// Emoji de la charla: jabali (dibujo propio; codigo/emojis.gd)
+................
+..kk........kk..
+.kBBk.kkkk.kBBk.
+.kBbBkBBBBkBbBk.
+..kBBBBBBBBBBk..
+..kBBBBBBBBBBk..
+.kBBkwBBBBwkBBk.
+.kBBkkBBBBkkBBk.
+.kBBBBBBBBBBBBk.
+.kBBBbbbbbbBBBk.
+.kwBbskbbksbBwk.
+.kwkbskbbksbkwk.
+..kkbbbbbbbbkk..
+....kbbbbbbk....
+.....kkkkkk.....
+................

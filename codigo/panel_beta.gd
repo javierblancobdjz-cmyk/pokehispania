@@ -43,6 +43,7 @@ signal cerrado(valor)   ## la pantalla pide cerrarse (lo emite «Volver»)
 signal asentado         ## ha terminado lo que estaba haciendo (para las pruebas)
 
 const UI = preload("res://codigo/ui.gd")
+const Emojis = preload("res://codigo/emojis.gd")
 
 # =====================================================================================================
 # 1. LO QUE CAMBIA DE UNA APP A OTRA
@@ -1793,6 +1794,7 @@ static func _parrafo(ci: CanvasItem, pos: Vector2, s: String, ancho: float, tam:
 	ci.draw_multiline_string(UI.fuente(), base, s, alin, ancho, tam, -1, color, CORTE)
 	if gorda:  # la letra del juego no trae negrita: se repasa un punto más allá
 		ci.draw_multiline_string(UI.fuente(), base + Vector2(maxf(1.0, tam * 0.04), 0), s, alin, ancho, tam, -1, color, CORTE)
+	Emojis.pintar_en(ci, pos, s, ancho, tam, alin, CORTE)  # los emojis de la charla, encima de su hueco
 
 ## Una línea, recortada con puntos suspensivos si no cabe.
 static func _linea_corta(s: String, ancho: float, tam: int) -> String:

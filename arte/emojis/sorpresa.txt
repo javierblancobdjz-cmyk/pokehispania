@@ -1,0 +1,17 @@
+// Emoji de la charla: sorpresa (dibujo propio; codigo/emojis.gd)
+......kkkk......
+....kkyyyykk....
+..kkyyyyyyyykk..
+..kykkyyyykkyk..
+.kyyyyyyyyyyyyk.
+.kyyykyyyykyyYk.
+kyyyykyyyykyyYYk
+kyyyyyyyyyyyyyYk
+kyyyyyyyyyyyyyYk
+kyyyyyykkyyyyYYk
+.kyyyykRRkyyyYk.
+.kyyyykRRkyyYYk.
+..kyyyykkyyYYk..
+..kkyYYyyYYYkk..
+....kkYYYYkk....
+......kkkk......
