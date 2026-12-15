@@ -46,7 +46,7 @@ obj.append({'x': 60, 'y': 27, 'tipo': 'cosa', 'sprite': 'casillas/laboratorio_en
 for y in range(28, 32): F[y][64] = ','
 for (x, y) in [(60, 29), (61, 29), (62, 29), (66, 29), (67, 29), (68, 29), (60, 30), (68, 30)]: F[y][x] = 'f'
 for (x, y) in [(66, 18), (67, 18), (66, 19), (67, 19), (45, 25), (45, 26), (54, 25), (54, 26)]: F[y][x] = 'f'
-PUERTA = {'casa': (51, 20), 'casa_tono': (63, 20), 'laboratorio': (64, 27)}
+PUERTA = {'casa': (51, 20), 'tienda': (63, 20), 'laboratorio': (64, 27)}   # la casa amarilla de al lado es la tienda (Javier 21:46)
 
 # ---------- 2. Castelar vuelve a ser parque ----------
 PARQUE = set()
@@ -289,9 +289,8 @@ for y in range(31, 45):
 # ---------- v17: Ibn Marwán en medio del paseo y Castelar salvaje ----------
 obj.append({'x': 17, 'y': 37, 'tipo': 'cosa', 'sprite': 'casillas/estatua_marwan',
             'texto': ['Ibn Marwán, al que llamaban «el hijo del Gallego». Fundó Badajoz en el año 875, en este cerro junto al Guadiana.', 'La estatua es del escultor Estanislao García.']})
-sal[:] = [s_ for s_ in sal if s_['a'] != 'tienda']
 for o in obj:
-    if o.get('rotulo') == 'Espartería': o['borrar'] = 1
+    if o.get('rotulo') == 'Espartería': o['x'], o['y'] = 62, 21
 import random
 rnd = random.Random(17)
 for y in range(33, 61):
@@ -385,7 +384,7 @@ F[20][51] = ','
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
-    if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Espartería'): o['x'], o['y'] = 52, 28
+    if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Espartería'): o['x'], o['y'] = 62, 21
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Laboratorio de la Profesora Encina. Estudio'): o['borrar'] = 1
 obj[:] = [o for o in obj if not o.get('borrar')]
 for s in sal:
@@ -398,7 +397,7 @@ for o in obj:
         for r in range(1, 8):
             hueco = [(o['x']+dx, o['y']+dy) for dx in range(-r, r+1) for dy in range(-r, r+1) if 0 <= o['x']+dx < W and 0 <= o['y']+dy < H and LIBRE(o['x']+dx, o['y']+dy)]
             if hueco: o['x'], o['y'] = hueco[0]; break
-obj.append({'x': 62, 'y': 21, 'tipo': 'cartel', 'texto': ['Casa de Tono, el vecino.']})
+sal[:] = [s_ for s_ in sal if s_['a'] != 'casa_tono']
 M['filas'] = [''.join(r) for r in F]
 M['mirar'] = [a for a in M['mirar'] if 'Ayuntamiento' not in a['texto'][0]]
 json.dump(M, open(sys.argv[3], 'w'), ensure_ascii=False, indent='\t')
