@@ -38,7 +38,7 @@
 			"y": 3,
 			"tipo": "npc",
 			"sprite": "personas/senora_migas",
-			"id": "tia_remedios",
+			"id": "tia_remedios_vecina",
 			"nombre": "la tía Remedios",
 			"texto": [
 				"Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas.",

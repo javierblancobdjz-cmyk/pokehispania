@@ -321,6 +321,7 @@ func algo_al_pisar(mapa: String, x: int, y: int) -> bool:
 	for m in lista():
 		if _empieza_aqui(m, mapa, x, y):
 			return true
+	for m in todas():  # las de llegar a un sitio, también las secundarias («A volar»)
 		if m["tipo"] == "llegar" and estado(m["id"]) == "activa" and _en_lugar(m, mapa, x, y):
 			return true
 	return false
@@ -329,7 +330,7 @@ func al_pisar(P, mapa: String, x: int, y: int) -> void:
 	for m in lista():
 		if _empieza_aqui(m, mapa, x, y):
 			await _empezar(P, m)
-	for m in lista():
+	for m in todas():
 		if m["tipo"] == "llegar" and estado(m["id"]) == "activa" and _en_lugar(m, mapa, x, y):
 			await completar(P, m)
 

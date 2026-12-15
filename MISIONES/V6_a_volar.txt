@@ -1,0 +1,15 @@
+# Misión corta de la Plaza de los Vecinos (15-12). Casa de Rocío: soltar el vencejo desde la punta de un baluarte del
+# paseo de murallas (MAPAS/murallas.txt 11,6). Se cumple sola al llegar. Enseña: cómo se suelta un vencejo. Textos PROVISIONALES.
+
+id: a_volar
+titulo: A volar
+secundaria: si
+tipo: llegar
+la_da: rocio_amiga
+despues_de: 
+lugar: murallas 11,6
+resumen: Sube el vencejo de Rocío al paseo de murallas y suéltalo desde la punta del baluarte.
+texto_inicio: Rocío: El vencejo ya está fuerte. Hay que soltarlo desde un sitio alto y despejado. | Súbelo a las murallas, a la punta de un baluarte. Lo levantas en la mano y esperas.
+texto_pendiente: Rocío: A las murallas, por la escalera del sur. Y arriba, a la punta del baluarte.
+texto_fin: Abres la mano en la punta del baluarte. El vencejo tiembla, se asoma y se echa al aire. | Da una vuelta sobre la muralla y se pierde chillando. | Un vencejo pasa meses sin posarse: come y duerme volando.
+recompensa: perras:30 | caldo:1

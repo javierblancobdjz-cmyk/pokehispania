@@ -61,6 +61,16 @@
 			"texto": [
 				"Un cojín lleno de pelos pardos. Nadie se ha atrevido a sacudirlo."
 			]
+		},
+		{
+			"x": 3,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "personas/gato",
+			"si_bandera": "garbanzo_en_casa",
+			"texto": [
+				"Garbanzo, en mitad del salón. Duerme con un ojo abierto, por si acaso."
+			]
 		}
 	]
 }

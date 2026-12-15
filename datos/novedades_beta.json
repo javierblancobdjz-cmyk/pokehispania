@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.18": [
+		{"que": "Garbanzo, el gato de los Gómez", "donde": "Plaza de los Vecinos, casa de la familia Gómez. Te llevo dentro; habla con la señora.", "mirar": "Misión corta: el gato sale en la orilla del río, te sigue y se queda en casa. Dibujo mío.", "mapa": "casa_gomez 6,5"},
+		{"que": "Toño, Anselmo y la tía Remedios", "donde": "Plaza de los Vecinos. Te llevo a casa de Toño; Anselmo vive al lado y Remedios en el bloque.", "mirar": "Tres misiones de recoger: banderines por la plaza, corchos en la arena, poleo en la ribera.", "mapa": "casa_tono 6,5"},
+		{"que": "Pilar, Matilde, Rocío y el bar", "donde": "Plaza de los Vecinos. Te llevo a casa de Rocío; las demás están en la misma plaza.", "mirar": "Capturar una crotorín, llevar un traje al teatro, soltar un vencejo y una porfía con Ceferino.", "mapa": "casa_rocio 6,5"}
+	],
 	"0.6.17": [
 		{"que": "Teatro López de Ayala", "donde": "Badajoz, plaza de San Francisco, junto al quiosco de la música. Te llevo delante de la fachada.", "mirar": "Edificio nuevo con dibujo mío: ¿te vale la fachada y el sitio? Míralo y lee su texto.", "mapa": "badajoz 61,36"},
 		{"que": "La murga ensaya dentro", "donde": "Dentro del teatro. Te llevo al patio, delante del escenario.", "mirar": "Letrista, costurera, acomodador y una cesta con un ungüento. Textos míos. Nadie pelea.", "mapa": "teatro 6,4"},

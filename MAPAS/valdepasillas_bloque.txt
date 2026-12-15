@@ -32,7 +32,7 @@ COSAS
 COSA 6,3
 tipo: npc
 sprite: personas/senora_migas
-id: tia_remedios
+id: tia_remedios_vecina
 nombre: la tía Remedios
 texto: Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas. | El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come. | Y si te da el catarro en el campo: tomillo y poleo en infusión, bien caliente. Remedios de la tía Remedios.
 

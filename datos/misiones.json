@@ -1168,6 +1168,215 @@
 			"cuantas": 1,
 			"secundaria": true,
 			"necesita_bandera": "inicial_elegido"
+		},
+		{
+			"id": "garbanzo",
+			"titulo": "Garbanzo",
+			"tipo": "recoger",
+			"la_da": "senora_gomez",
+			"despues_de": "",
+			"resumen": "Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río y llévalo a su casa de la Plaza de los Vecinos.",
+			"texto_inicio": "Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira la orilla del río, ahí al lado, cruzando la avenida. No lo corras: arrímate despacio y te sigue él.",
+			"texto_pendiente": "Señora Gómez: ¿Nada? Mira por la orilla del río, donde la arena. Y despacito, que es muy suyo.",
+			"texto_persona": "",
+			"texto_fin": "Señora Gómez: ¡Garbanzo! ¡Sinvergüenza, dos días por ahí! | Un gato de casa no se va lejos: casi siempre anda a pocas calles, escondido y callado. | Toma, por las molestias. Y gracias, chiquinino.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 1
+				}
+			],
+			"bandera": "garbanzo_en_casa",
+			"vuelve": false,
+			"bandera_inicio": "garbanzo_buscado",
+			"pide": [],
+			"cosa": "gato_garbanzo",
+			"cuantas": 1,
+			"secundaria": true
+		},
+		{
+			"id": "la_vuelta_de_tono",
+			"titulo": "La vuelta de Toño",
+			"tipo": "recoger",
+			"la_da": "tono_amigo",
+			"despues_de": "",
+			"resumen": "Toca los tres banderines que Toño ha clavado por la Plaza de los Vecinos y vuelve a su casa.",
+			"texto_inicio": "Toño: ¡Chacho! Te he clavado tres banderines por la plaza. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.",
+			"texto_pendiente": "Toño: Tres banderines, que te los he contado. Todos en la plaza: no te me vayas a Portugal.",
+			"texto_persona": "",
+			"texto_fin": "Toño: ¡Los tres! Yo tardo menos, pero yo llevo entrenando desde chico. | Lo dicho: zapatillas para lo llano, y al paso donde haya gente o macetas. Toma, te lo has ganao.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "banderines_tono",
+			"pide": [],
+			"cosa": "banderin_tono",
+			"cuantas": 3,
+			"secundaria": true
+		},
+		{
+			"id": "deberes_de_campo",
+			"titulo": "Deberes de campo",
+			"tipo": "capturar",
+			"la_da": "maestra_pilar",
+			"despues_de": "",
+			"resumen": "Captura una crotorín en la hierba de las murallas de Badajoz y enséñasela a la maestra Pilar.",
+			"texto_inicio": "Maestra Pilar: Te pongo deberes. En la hierba de las murallas vive la crotorín. Cógeme una. | Antes mira el Cuaderno: te dice si ya la tienes vista o cogida. Así sabes qué buscas.",
+			"texto_pendiente": "Maestra Pilar: La crotorín, en la hierba de las murallas. Y el Cuaderno abierto, que para eso está.",
+			"texto_persona": "",
+			"texto_fin": "Maestra Pilar: Muy bien. ¿Ves? En el Cuaderno ya sale con su ficha entera. | Lo que se apunta no se olvida. Toma: una red fina, para la siguiente.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"alimana": "crotorin",
+			"secundaria": true
+		},
+		{
+			"id": "los_corchos_de_anselmo",
+			"titulo": "Los corchos del señor Anselmo",
+			"tipo": "recoger",
+			"la_da": "anselmo_pescador",
+			"despues_de": "",
+			"resumen": "Recoge en la arena de la orilla del Guadiana los tres corchos de pesca del señor Anselmo y llévaselos.",
+			"texto_inicio": "Señor Anselmo: Ayer se me soltaron tres corchos de las cañas y la corriente los arrimó a la orilla. | Si bajas al río, mira por la arena. Son de corcho de alcornoque, de los de antes.",
+			"texto_pendiente": "Señor Anselmo: Tres corchos, por la orilla, donde la arena. El río devuelve lo que no es suyo.",
+			"texto_persona": "",
+			"texto_fin": "Señor Anselmo: ¡Los tres! El corcho flota porque está lleno de aire: por eso avisa cuando pica el barbo. | Y se saca del alcornoque sin cortarlo: a los nueve años ha echado corcho nuevo. Toma.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				},
+				{
+					"objeto": "red",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "corchos_buscados",
+			"pide": [],
+			"cosa": "corcho_anselmo",
+			"cuantas": 3,
+			"secundaria": true
+		},
+		{
+			"id": "el_traje_de_la_murga",
+			"titulo": "El traje de la murga",
+			"tipo": "llevar",
+			"la_da": "matilde_costurera",
+			"despues_de": "",
+			"resumen": "Lleva el traje que ha cosido doña Matilde al letrista de la murga, en el Teatro López de Ayala.",
+			"texto_inicio": "Doña Matilde: Mira, criatura: el traje del letrista de la murga, con las lentejuelas cosidas una a una. | Llévaselo al teatro López de Ayala, que ensayan hoy. Y que no lo arrastre.",
+			"texto_pendiente": "Doña Matilde: Al teatro, junto al quiosco de San Francisco. Y sin correr, que se arruga.",
+			"texto_persona": "",
+			"texto_fin": "Letrista: ¡El traje! Doña Matilde cose mejor que yo escribo. | En Carnaval cada murga sale con su disfraz, y media ciudad se viste también. Toma, por el paseo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 40
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"persona": "letrista_murga",
+			"objeto": "el traje de la murga",
+			"secundaria": true
+		},
+		{
+			"id": "a_volar",
+			"titulo": "A volar",
+			"tipo": "llegar",
+			"la_da": "rocio_amiga",
+			"despues_de": "",
+			"resumen": "Sube el vencejo de Rocío al paseo de murallas y suéltalo desde la punta del baluarte.",
+			"texto_inicio": "Rocío: El vencejo ya está fuerte. Hay que soltarlo desde un sitio alto y despejado. | Súbelo a las murallas, a la punta de un baluarte. Lo levantas en la mano y esperas.",
+			"texto_pendiente": "Rocío: A las murallas, por la escalera del sur. Y arriba, a la punta del baluarte.",
+			"texto_persona": "",
+			"texto_fin": "Abres la mano en la punta del baluarte. El vencejo tiembla, se asoma y se echa al aire. | Da una vuelta sobre la muralla y se pierde chillando. | Un vencejo pasa meses sin posarse: come y duerme volando.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 30
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"lugar": {
+				"mapa": "murallas",
+				"x": 11,
+				"y": 6
+			},
+			"secundaria": true
+		},
+		{
+			"id": "poleo_para_la_tia",
+			"titulo": "Poleo para la tía",
+			"tipo": "recoger",
+			"la_da": "tia_remedios_vecina",
+			"despues_de": "",
+			"resumen": "Coge tres matas de poleo en la hierba de la orilla del Guadiana y llévaselas a la tía Remedios.",
+			"texto_inicio": "Tía Remedios: Se me ha acabado el poleo, criatura. Crece a la vera del río, donde la tierra está mojada. | Tráeme tres matas. Huele a menta: no tiene pérdida.",
+			"texto_pendiente": "Tía Remedios: Tres matas de poleo, por la hierba de la orilla. Arrima la nariz: a menta.",
+			"texto_persona": "",
+			"texto_fin": "Tía Remedios: ¡Qué olor! El poleo es una menta: en infusión, después de comer, asienta el estómago. | Poquino, eso sí, que todo en su medida. Toma dos ungüentos de los míos.",
+			"recompensa": [
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"bandera_inicio": "poleo_buscado",
+			"pide": [],
+			"cosa": "mata_poleo",
+			"cuantas": 3,
+			"secundaria": true
+		},
+		{
+			"id": "la_porfia_del_bar",
+			"titulo": "La porfía del bar",
+			"tipo": "hablar",
+			"la_da": "camarera_ribera",
+			"despues_de": "",
+			"resumen": "Pregúntale al tío Ceferino, en la Plaza de España, por qué a Morales lo llaman el Divino, y cuéntaselo a la Mari Carmen.",
+			"texto_inicio": "Mari Carmen: Aquí hay liada una porfía: que por qué a Morales, el pintor, lo llaman el Divino. | El que lo sabe es el tío Ceferino, que para en un banco de la Plaza de España. Pregúntale tú.",
+			"texto_pendiente": "Mari Carmen: El tío Ceferino, en su banco de la Plaza de España. De ahí no se menea.",
+			"texto_persona": "Tío Ceferino: ¿Lo de Divino? Cuentan que es porque casi no pintó más que vírgenes y cristos, y con mucha finura. | Luis de Morales, del siglo dieciséis. Vivió y trabajó aquí, en Badajoz. Díselo a la Mari Carmen.",
+			"texto_fin": "Mari Carmen: ¡Por pintar cosas santas! Pues el Sebas decía que era por lo bien que comía. | Una porfía menos. Toma: invita la casa.",
+			"recompensa": [
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				},
+				{
+					"objeto": "perras",
+					"cuantos": 20
+				}
+			],
+			"bandera": "",
+			"vuelve": true,
+			"persona": "tio_ceferino",
+			"secundaria": true
 		}
 	],
 	"personas": {
@@ -2750,10 +2959,10 @@
 			"y": 17
 		},
 		"tia_remedios": {
-			"nombre": "la tía Remedios",
-			"mapa": "valdepasillas_bloque",
-			"x": 6,
-			"y": 3
+			"nombre": "la tía Remedios, la colmenera",
+			"mapa": "laberinto_cerezos",
+			"x": 28,
+			"y": 14
 		},
 		"vieja_cerezo": {
 			"nombre": "la Vieja del Cerezo",
@@ -3610,6 +3819,12 @@
 		"v6_c72_vecino": {
 			"nombre": "la Conchi",
 			"mapa": "v6_c72",
+			"x": 6,
+			"y": 3
+		},
+		"tia_remedios_vecina": {
+			"nombre": "la tía Remedios",
+			"mapa": "valdepasillas_bloque",
 			"x": 6,
 			"y": 3
 		},

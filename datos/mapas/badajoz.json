@@ -4762,6 +4762,128 @@
 			]
 		},
 		{
+			"x": 12,
+			"y": 75,
+			"tipo": "recoger",
+			"sprite": "personas/gato",
+			"objeto_mision": "gato_garbanzo",
+			"sigue": "si",
+			"sigue_hasta": "garbanzo_en_casa",
+			"si_bandera": "garbanzo_buscado",
+			"texto": [
+				"Un gato pardo con una oreja mellada, agazapado en la orilla. Te mira un rato largo. Luego se levanta y te sigue."
+			],
+			"bandera": "cogido_badajoz_12_75"
+		},
+		{
+			"x": 33,
+			"y": 75,
+			"tipo": "recoger",
+			"sprite": "casillas/banderin",
+			"objeto_mision": "banderin_tono",
+			"si_bandera": "banderines_tono",
+			"texto": [
+				"Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente."
+			],
+			"bandera": "cogido_badajoz_33_75"
+		},
+		{
+			"x": 58,
+			"y": 76,
+			"tipo": "recoger",
+			"sprite": "casillas/banderin",
+			"objeto_mision": "banderin_tono",
+			"si_bandera": "banderines_tono",
+			"texto": [
+				"Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente."
+			],
+			"bandera": "cogido_badajoz_58_76"
+		},
+		{
+			"x": 45,
+			"y": 82,
+			"tipo": "recoger",
+			"sprite": "casillas/banderin",
+			"objeto_mision": "banderin_tono",
+			"si_bandera": "banderines_tono",
+			"texto": [
+				"Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente."
+			],
+			"bandera": "cogido_badajoz_45_82"
+		},
+		{
+			"x": 10,
+			"y": 72,
+			"tipo": "recoger",
+			"sprite": "casillas/corcho_pesca",
+			"objeto_mision": "corcho_anselmo",
+			"si_bandera": "corchos_buscados",
+			"texto": [
+				"Un corcho de pesca, varado en la arena. Te lo guardas."
+			],
+			"bandera": "cogido_badajoz_10_72"
+		},
+		{
+			"x": 15,
+			"y": 76,
+			"tipo": "recoger",
+			"sprite": "casillas/corcho_pesca",
+			"objeto_mision": "corcho_anselmo",
+			"si_bandera": "corchos_buscados",
+			"texto": [
+				"Un corcho de pesca, varado en la arena. Te lo guardas."
+			],
+			"bandera": "cogido_badajoz_15_76"
+		},
+		{
+			"x": 13,
+			"y": 80,
+			"tipo": "recoger",
+			"sprite": "casillas/corcho_pesca",
+			"objeto_mision": "corcho_anselmo",
+			"si_bandera": "corchos_buscados",
+			"texto": [
+				"Un corcho de pesca, varado en la arena. Te lo guardas."
+			],
+			"bandera": "cogido_badajoz_13_80"
+		},
+		{
+			"x": 11,
+			"y": 78,
+			"tipo": "recoger",
+			"sprite": "casillas/mata_poleo",
+			"objeto_mision": "mata_poleo",
+			"si_bandera": "poleo_buscado",
+			"texto": [
+				"Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo."
+			],
+			"bandera": "cogido_badajoz_11_78"
+		},
+		{
+			"x": 16,
+			"y": 81,
+			"tipo": "recoger",
+			"sprite": "casillas/mata_poleo",
+			"objeto_mision": "mata_poleo",
+			"si_bandera": "poleo_buscado",
+			"texto": [
+				"Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo."
+			],
+			"bandera": "cogido_badajoz_16_81"
+		},
+		{
+			"x": 14,
+			"y": 83,
+			"tipo": "recoger",
+			"sprite": "casillas/mata_poleo",
+			"objeto_mision": "mata_poleo",
+			"si_bandera": "poleo_buscado",
+			"texto": [
+				"Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo."
+			],
+			"bandera": "cogido_badajoz_14_83"
+		},
+		{
 			"x": 61,
 			"y": 44,
 			"tipo": "prueba",

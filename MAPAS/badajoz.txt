@@ -2552,6 +2552,81 @@ id: murguista_chano
 nombre: el Chano, el del bombo
 texto: Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas.
 
+// ---- Misiones cortas de la Plaza de los Vecinos (15-12; MISIONES/V1 a V8). Cada cosa sale al empezar su misión (si_bandera).
+// Garbanzo, el gato de los Gómez (te sigue hasta su casa), los tres banderines de Toño por la plaza, los tres corchos del
+// señor Anselmo en la arena de la orilla y las tres matas de poleo de la tía Remedios en la hierba de la ribera. Textos PROVISIONALES.
+COSA 12,75
+tipo: recoger
+sprite: personas/gato
+objeto_mision: gato_garbanzo
+sigue: si
+sigue_hasta: garbanzo_en_casa
+si_bandera: garbanzo_buscado
+texto: Un gato pardo con una oreja mellada, agazapado en la orilla. Te mira un rato largo. Luego se levanta y te sigue.
+
+COSA 33,75
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+
+COSA 58,76
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+
+COSA 45,82
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+
+COSA 10,72
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+
+COSA 15,76
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+
+COSA 13,80
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+
+COSA 11,78
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+
+COSA 16,81
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+
+COSA 14,83
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+
 // ---- S11 «Los pavos de Castelar» (Badajoz grande, 15-12; MISIONES/S11_los_pavos_de_castelar.txt). Como las ovejas de
 // Anselmo: el jardinero es la prueba (no tapa el paso); al empezar salen tres pavos por el casco antiguo (pavos_buscados),
 // al tocarlos te siguen y al llevarle los tres quedan en el parque (pavos_castelar). Textos PROVISIONALES.

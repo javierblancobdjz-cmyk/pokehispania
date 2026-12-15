@@ -1,0 +1,15 @@
+# Misión corta de la Plaza de los Vecinos (15-12). Casa de la maestra Pilar: capturar una crotorín (sale en la hierba del
+# paseo de murallas y de la Alcazaba). Enseña: mirar el Cuaderno de campo antes de buscar. Textos PROVISIONALES.
+
+id: deberes_de_campo
+titulo: Deberes de campo
+secundaria: si
+tipo: capturar
+la_da: maestra_pilar
+despues_de: 
+alimana: crotorin
+resumen: Captura una crotorín en la hierba de las murallas de Badajoz y enséñasela a la maestra Pilar.
+texto_inicio: Maestra Pilar: Te pongo deberes. En la hierba de las murallas vive la crotorín. Cógeme una. | Antes mira el Cuaderno: te dice si ya la tienes vista o cogida. Así sabes qué buscas.
+texto_pendiente: Maestra Pilar: La crotorín, en la hierba de las murallas. Y el Cuaderno abierto, que para eso está.
+texto_fin: Maestra Pilar: Muy bien. ¿Ves? En el Cuaderno ya sale con su ficha entera. | Lo que se apunta no se olvida. Toma: una red fina, para la siguiente.
+recompensa: red_fina:1

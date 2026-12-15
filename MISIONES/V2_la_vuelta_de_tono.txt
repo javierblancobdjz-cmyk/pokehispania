@@ -1,0 +1,17 @@
+# Misión corta de la Plaza de los Vecinos (15-12). Casa de Toño: la vuelta a la plaza tocando tres banderines
+# (MAPAS/badajoz.txt 33,75 · 58,76 · 45,82). Sin reloj: el juego no cronometra. Enseña: las zapatillas. Textos PROVISIONALES.
+
+id: la_vuelta_de_tono
+titulo: La vuelta de Toño
+secundaria: si
+tipo: recoger
+la_da: tono_amigo
+despues_de: 
+cosa: banderin_tono
+cuantas: 3
+resumen: Toca los tres banderines que Toño ha clavado por la Plaza de los Vecinos y vuelve a su casa.
+texto_inicio: Toño: ¡Chacho! Te he clavado tres banderines por la plaza. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.
+texto_pendiente: Toño: Tres banderines, que te los he contado. Todos en la plaza: no te me vayas a Portugal.
+texto_fin: Toño: ¡Los tres! Yo tardo menos, pero yo llevo entrenando desde chico. | Lo dicho: zapatillas para lo llano, y al paso donde haya gente o macetas. Toma, te lo has ganao.
+recompensa: perras:30
+bandera_inicio: banderines_tono

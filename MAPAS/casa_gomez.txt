@@ -43,3 +43,10 @@ texto: Un platito de leche en el suelo, sin tocar.
 COSA 9,5
 tipo: invisible
 texto: Un cojín lleno de pelos pardos. Nadie se ha atrevido a sacudirlo.
+
+// Garbanzo, ya en casa (misión V1).
+COSA 3,6
+tipo: cosa
+sprite: personas/gato
+si_bandera: garbanzo_en_casa
+texto: Garbanzo, en mitad del salón. Duerme con un ojo abierto, por si acaso.
