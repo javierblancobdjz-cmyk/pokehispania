@@ -201,7 +201,7 @@ for y in range(16, 64):
     for x in range(14, 71):
         if F[y][x] == 'ç': F[y][x] = 'R'
 # ---------- 7. Alcazaba: muralla con adarve por el que se pasea; baja hasta la Plaza Alta ----------
-X0, X1, Y0, Y1 = 19, 41, 18, 30
+X0, X1, Y0, Y1 = 19, 41, 18, 28
 for y in range(Y0, Y1 + 1):
     for x in range(X0, X1 + 1):
         borde = min(x - X0, X1 - x, y - Y0, Y1 - y)
@@ -212,14 +212,18 @@ for y in range(Y0, Y1 + 1):
         elif borde == 2: F[y][x] = 'm'           # muro de dentro
         elif F[y][x] in 'ƬHƯƮ': F[y][x] = 'ǒ'
 F[Y0][31] = 'H'; F[Y1][38] = 'H'                                   # puertas: al río y a la Plaza Alta
-for (x, y) in [(31, 20), (21, 24), (39, 24), (38, 28), (26, 28)]: F[y][x] = 'H'   # escaleras para subir al adarve
-for y in range(25, 28): F[y][38] = ','
+for (x, y) in [(31, 20), (21, 23), (39, 23), (38, 26), (26, 26)]: F[y][x] = 'H'
+for y in (29, 30):                                                  # la Alcazaba vuelve a estar en su cerro
+    for x in range(18, 44):
+        if F[y][x] not in '§': F[y][x] = O[y][x] if O[y][x] in 'ƬƮƯH' else 'Ƭ'
+F[29][38] = 'H'; F[30][38] = 'H'   # escaleras para subir al adarve
+F[25][38] = ','
 for (x, y) in [(42, 28), (43, 28), (42, 29), (43, 29), (42, 30), (43, 30)]: F[y][x] = '§'   # Espantaperros, albarrana, por fuera
 for o in obj:
     if o.get('sprite') == 'casillas/torre_espantaperros': o['x'], o['y'] = 42, 30
-M['mirar'] = [a for a in M['mirar'] if not (a['x1'] == 38 and a['y1'] == 30)]
-M['mirar'].append({'x1': 38, 'y1': 30, 'x2': 38, 'y2': 30, 'texto': ['Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.']})
-M['mirar'].append({'x1': 20, 'y1': 19, 'x2': 40, 'y2': 29, 'texto': ['El adarve: el camino de ronda por lo alto de la muralla.', 'Desde aquí arriba se ve el Guadiana entero, el Puente de Palmas y medio Portugal.']})
+M['mirar'] = [a for a in M['mirar'] if not (a['x1'] == 38 and a['y1'] in (28, 30))]
+M['mirar'].append({'x1': 38, 'y1': 28, 'x2': 38, 'y2': 28, 'texto': ['Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.']})
+M['mirar'].append({'x1': 20, 'y1': 19, 'x2': 40, 'y2': 27, 'texto': ['El adarve: el camino de ronda por lo alto de la muralla.', 'Desde aquí arriba se ve el Guadiana entero, el Puente de Palmas y medio Portugal.']})
 # sin la muralla del centro histórico (la de la Alcazaba se queda)
 for y in range(31, 65):
     for x in range(14, 20):
