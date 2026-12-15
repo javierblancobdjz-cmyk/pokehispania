@@ -690,6 +690,8 @@ func interactuar() -> void:
 	await load("res://codigo/palabras.gd").al_hablar(self, o)  # y quien enseña una palabra de aquí: se apunta en el cuaderno
 	await load("res://codigo/cambios.gd").al_hablar(self, o)  # y quien cambia alimañas: «si me traes tal, te la cambio»
 	await load("res://codigo/barca.gd").al_hablar(self, o)  # y la barca del tío Lucio: un atajo por el río
+	await load("res://codigo/reputacion.gd").pista(self, o)  # con buena reputación, guardas y agentes dan una pista más
+	await load("res://codigo/reputacion.gd").presentar(principal)  # la primera vez que cambia, la presenta la Profesora Encina
 	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()
@@ -759,6 +761,8 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"tarea_campo":  # las tres tareas que recuperan la reputación, una al día (codigo/reputacion.gd)
+			await load("res://codigo/reputacion.gd").guion_tarea(self, o)
 		"planta":  # una planta del herbario puesta como cosa: la orquídea protegida, la dedalera (codigo/herbario.gd)
 			await load("res://codigo/herbario.gd").guion_planta(self, o)
 		"jardin_encina":
@@ -930,12 +934,15 @@ func _guion_tienda(puesto: String = "") -> void:
 		# Lo que es «solo_surtido» (la cuerda de huida) no se vende en las tiendas de siempre.
 		arts = arts.filter(func(a): return not bool(a.get("solo_surtido", false)))
 	await P.decir(str(txt.get("entrar", "¿Qué va a ser?")))
+	var Rep = load("res://codigo/reputacion.gd")
+	if Rep.valor() >= Rep.AMIGO:
+		await P.decir("Te miran la hojita del Cuaderno. «A los amigos del campo, un diez por ciento menos».")
 	var sel := 0
 	var comprados := {}
 	while true:
 		var ops: Array = []
 		for a in arts:
-			ops.append("%s · %d" % [a["nombre"], int(a["precio"])])
+			ops.append("%s · %d" % [a["nombre"], Rep.precio(int(a["precio"]))])
 		ops.append("Nada más")
 		var k: int = await P.elegir("¿Qué te llevas? Tienes %d %s." % [Partida.cuantos("perras"), moneda], ops, true, sel)
 		if k < 0 or k >= arts.size():
@@ -946,10 +953,10 @@ func _guion_tienda(puesto: String = "") -> void:
 		if str(a.get("necesita_bandera", "")) != "" and not Partida.bandera(str(a["necesita_bandera"])):
 			await P.decir(str(txt.get("sin_bandera", "Eso todavía no te lo puedo vender.")))
 			continue
-		if Partida.cuantos("perras") < int(a["precio"]):
+		if Partida.cuantos("perras") < Rep.precio(int(a["precio"])):
 			await P.decir(str(txt.get("sin_dinero", "No te llega.")))
 			continue
-		Partida.sumar("perras", -int(a["precio"]))
+		Partida.sumar("perras", -Rep.precio(int(a["precio"])))
 		Partida.sumar(id, 1)
 		print("TIENDA compra ", id, " quedan ", Partida.cuantos("perras"))
 		var frase := str(txt.get("otra", "Otra."))
@@ -2198,6 +2205,7 @@ func _draw() -> void:
 		UI.texto(self, Vector2(10, (pantalla.y - tapa) * scale.y - 30), letrero, 20, UI.PAPEL)
 	_pintar_guia(cam, 112.0 if fijo or rotulo_t > 0.0 else 44.0)
 	Revanchas.pintar(self, cam)  # bocadillo de los vencidos que piden la revancha
+	load("res://codigo/reputacion.gd").pintar(self)  # el aviso pequeño de la reputación («+5 · Has contado aves»)
 	if rot != "" and (rotulo_t > 0.0 or fijo):
 		# Rótulo del sitio con el tema común (ui.gd): tarjeta clara, borde de tinta y sombra plana.
 		var tam := 34

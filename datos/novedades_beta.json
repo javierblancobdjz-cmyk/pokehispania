@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.52": [
+		{"que": "Reputación ambiental", "donde": "Menú: junto al título, una hojita con un número de 0 a 100. Todas las partidas empiezan en 40.", "mirar": "La hoja se pone más verde al subir (cinco tonos). Nunca cierra ninguna puerta."},
+		{"que": "Qué la sube y qué la baja", "donde": "Apunta una planta o estudia una alimaña (+2). Fotografía la orquídea (+5). Intenta arrancarla (−20).", "mirar": "Sale un aviso pequeño arriba con la cuenta. La primera vez, una nota de la Profesora Encina."},
+		{"que": "Tres tareas para recuperarla", "donde": "Basura en la orilla del Guadiana (Badajoz); caja nido y puesto de aves (Llanos, junto a Ulpiano).", "mirar": "Cada una da +5, pero solo vale una al día. Los puntos se ajustarán tras probar.", "mapa": "badajoz 11,76"},
+		{"que": "Pista y descuento", "donde": "Con 60 o más, habla con el guarda del Salto del Gitano. Con 80 o más, entra en una tienda.", "mirar": "El guarda dice una línea más; la tienda rebaja un 10 % («amigo del campo»)."}
+	],
 	"0.6.51": [
 		{"que": "Herbario en el Cuaderno", "donde": "Menú, Cuaderno: sube hasta la fila «Herbario» y pulsa Aceptar. Volver sale del herbario.", "mirar": "Doce plantas: SE COGE, APUNTADA, PROTEGIDA · FOTO o VENENOSA. Las no vistas salen como «???»."},
 		{"que": "Mirar una planta la apunta", "donde": "Ponte delante de una encina, un alcornoque, una jara en flor, un cerezo o un pino y pulsa Hablar.", "mirar": "Sale «Apuntas en el herbario». Las que se cogen (romero, poleo…) se apuntan al cogerlas."},

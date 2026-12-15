@@ -1,0 +1,17 @@
+// Puesto de observación de aves: tablas con una rendija
+................
+.BBBBBBBBBBBBBB.
+.BttttttttttttB.
+.BtTtTtTtTtTttB.
+.BkkkkkkkkkkkkB.
+.BkkkkkkkkkkkkB.
+.BttttttttttttB.
+.BtTtTtTtTtTttB.
+.BttttttttttttB.
+.BtTtTtTtTtTttB.
+.BttttttttttttB.
+.BtTtTtTtTtTttB.
+.BttttttttttttB.
+.BBBBBBBBBBBBBB.
+..dd........dd..
+................

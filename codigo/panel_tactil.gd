@@ -842,6 +842,12 @@ func _pinta_lista_t(d, zona: Rect2) -> void:
 		var dentro := _hoja_desde(minf(0.0, size.y - necesita))
 		if titulo != "":
 			UI.cabecera(self, dentro, titulo, str(d.extra.get("dato", "")))
+			if d.extra.has("hoja_campo"):  # la reputación ambiental: hojita y número, junto al título
+				var Rep = load("res://codigo/reputacion.gd")
+				var tt := int(round(22 * UI.u()))
+				var xh: float = dentro.position.x + UI.ancho_t(titulo, tt, 900) + tt * 0.8
+				Rep.hoja(self, Vector2(xh, dentro.position.y + tt * 0.72), tt * 0.9, Rep.color())
+				UI.texto_t(self, Vector2(xh + tt * 0.55, dentro.position.y + tt * 0.18), str(int(d.extra["hoja_campo"])), int(round(tt * 0.72)), UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 		var y0 := dentro.position.y + cab
 		var ancho := (dentro.size.x - hueco * (cols - 1)) / cols
 		var iconos: bool = d.extra.get("iconos", false)

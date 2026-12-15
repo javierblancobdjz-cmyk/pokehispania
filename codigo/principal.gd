@@ -479,7 +479,9 @@ func cabecera_menu() -> Dictionary:
 	var sitio := str(mundo.mapa.get("nombre", "")) if mundo.visible else ""
 	var t := Time.get_datetime_dict_from_system()
 	var hora := "%d:%02d" % [t["hour"], t["minute"]]
-	return {"titulo": "Menú", "dato": (sitio + " · " + hora) if sitio != "" else hora, "iconos": true}
+	# «hoja_campo»: la reputación ambiental (codigo/reputacion.gd), una hojita con su número junto al título; y las perras, en el dato.
+	# El sitio ya no va aquí (lo dice el rótulo del mapa): no cabía con la hojita.
+	return {"titulo": "Menú", "dato": "%d perras · %s" % [Partida.cuantos("perras"), hora], "iconos": true, "hoja_campo": load("res://codigo/reputacion.gd").valor()}
 
 ## La mochila como hoja de filas (tema común): las mismas páginas de siempre; cada página marca su fila.
 ## La primera página (el resumen) no marca ninguna; las siguientes, la de su objeto o encargo, en el mismo orden.
@@ -744,6 +746,7 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	load("res://codigo/estudio.gd").tras_combate(c, res)  # la guía: victorias con ella, y las que no se capturan
 	if res != "derrota":
 		await load("res://codigo/estudio.gd").avisar(self)
+		await load("res://codigo/reputacion.gd").presentar(self)
 	if res == "derrota":
 		await Tiempo.desmayo(self, al_perder)  # transición suave: se despierta en el sitio de descanso más cercano
 	mundo.bloqueado = antes

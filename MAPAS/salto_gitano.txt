@@ -160,6 +160,8 @@ perras: 120
 texto: Guarda: Alto. Antes de asomarte, demuéstrame que sabes mirar sin molestar.
 texto_gana: Guarda: Bien. Desde el mirador se ve todo y no se molesta a nadie.
 texto_despues: Guarda: Uniforme verde y placa, ¿ves? Así somos los de verdad.
+// Con reputación de 60 o más dice una línea más (codigo/reputacion.gd). PROVISIONAL.
+pista_campo: Guarda: A ti sí te lo digo, que se te ve que cuidas el campo: al amanecer, arriba del castillo, a veces se posa la imperial.
 
 // Ulpiano (misión 37): primero la prueba de la anilla; después te reta
 COSA 23,16

@@ -448,6 +448,24 @@
 			"texto_despues": [
 				"Vaquero: Por el camino empedrado se va más ligero que por la hierba."
 			]
+		},
+		{
+			"x": 11,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/caja_nido",
+			"guion": "tarea_campo",
+			"tarea": "caja_nido",
+			"id": "caja_nido_ulpiano"
+		},
+		{
+			"x": 26,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/puesto_aves",
+			"guion": "tarea_campo",
+			"tarea": "aves",
+			"id": "puesto_aves"
 		}
 	],
 	"mirar": [

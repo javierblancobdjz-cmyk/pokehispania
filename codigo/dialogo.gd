@@ -232,6 +232,11 @@ func _pinta_lista() -> void:
 	if titulo != "":
 		UI.texto_t(self, Vector2(r.position.x + 24, y + 4), titulo, 34, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 		UI.texto_t(self, Vector2(r.position.x, y + 16), str(extra.get("dato", "")), 20, UI.T_GRIS, r.size.x - 24, HORIZONTAL_ALIGNMENT_RIGHT)
+		if extra.has("hoja_campo"):  # la reputación ambiental: hojita y número, junto al título
+			var Rep = load("res://codigo/reputacion.gd")
+			var xh := r.position.x + 24 + UI.ancho_t(titulo, 34, 900) + 26.0
+			Rep.hoja(self, Vector2(xh, y + 26), 28.0, Rep.color())
+			UI.texto_t(self, Vector2(xh + 18, y + 10), str(int(extra["hoja_campo"])), 24, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 		y += 56.0
 	for o in opciones.size():
 		var fr := Rect2(r.position.x + 8.0 * k, y + o * FILA, r.size.x - 16.0 * k, FILA)

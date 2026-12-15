@@ -147,7 +147,7 @@ func aplicar(d: Variant) -> bool:
 	for k in ["nombre", "mapa", "dir", "ultima_sala"]:
 		if typeof(d.get(k)) == TYPE_STRING:
 			datos[k] = d[k]
-	for k in ["x", "y", "pasos", "charla_visto"]:
+	for k in ["x", "y", "pasos", "charla_visto", "reputacion"]:  # «reputacion»: 0 a 100 (codigo/reputacion.gd); si falta, vale 40
 		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
 			datos[k] = int(d[k])
 	for k in ["cuaderno", "banderas", "estudio"]:  # «estudio»: la guía de la Dra. Blanco (codigo/estudio.gd)

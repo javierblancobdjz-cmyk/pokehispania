@@ -2806,6 +2806,12 @@
 			"x": 34,
 			"y": 34
 		},
+		"basura_orilla": {
+			"nombre": "basura_orilla",
+			"mapa": "badajoz",
+			"x": 10,
+			"y": 76
+		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
 			"mapa": "bar_ribera",
@@ -3597,6 +3603,18 @@
 			"mapa": "llanos",
 			"x": 22,
 			"y": 15
+		},
+		"caja_nido_ulpiano": {
+			"nombre": "caja_nido_ulpiano",
+			"mapa": "llanos",
+			"x": 11,
+			"y": 3
+		},
+		"puesto_aves": {
+			"nombre": "puesto_aves",
+			"mapa": "llanos",
+			"x": 26,
+			"y": 3
 		},
 		"tio_anselmo": {
 			"nombre": "el tío Anselmo",

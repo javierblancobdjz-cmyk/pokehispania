@@ -300,6 +300,21 @@ texto_gana: Vaquero: Vale, vale. Pasa, pero sin correr.
 // PROVISIONAL
 texto_despues: Vaquero: Por el camino empedrado se va más ligero que por la hierba.
 
+// ---- Reputación (15-12): la caja nido de Ulpiano y el puesto de contar aves. +5, una tarea al día (codigo/reputacion.gd).
+COSA 11,3
+tipo: cosa
+sprite: casillas/caja_nido
+guion: tarea_campo
+tarea: caja_nido
+id: caja_nido_ulpiano
+
+COSA 26,3
+tipo: cosa
+sprite: casillas/puesto_aves
+guion: tarea_campo
+tarea: aves
+id: puesto_aves
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 19,4-24,7 ~: La charca del Revolcadero. En el barro de la orilla hay huellas de pezuña. Muchas.

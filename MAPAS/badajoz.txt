@@ -2793,6 +2793,14 @@ sprite: casillas/cartel_catedral
 texto: Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994. | Entrada libre. Se ruega silencio y llevar las alimañas en la mochila.
 
 
+// ---- Reputación (15-12): basura en la arena de la orilla del Guadiana. Recogerla da +5, una tarea al día (codigo/reputacion.gd).
+COSA 10,76
+tipo: cosa
+sprite: casillas/basura_orilla
+guion: tarea_campo
+tarea: basura
+id: basura_orilla
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.

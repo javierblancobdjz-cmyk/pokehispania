@@ -5137,6 +5137,15 @@
 				"Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994.",
 				"Entrada libre. Se ruega silencio y llevar las alimañas en la mochila."
 			]
+		},
+		{
+			"x": 10,
+			"y": 76,
+			"tipo": "cosa",
+			"sprite": "casillas/basura_orilla",
+			"guion": "tarea_campo",
+			"tarea": "basura",
+			"id": "basura_orilla"
 		}
 	],
 	"mirar": [
