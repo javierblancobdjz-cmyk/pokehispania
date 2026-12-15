@@ -46,6 +46,7 @@
 			"sprite": "personas/perro",
 			"objeto_mision": "canelo",
 			"sigue": "si",
+			"sigue_hasta": "hecha_eusebio",
 			"texto": [
 				"¡Canelo! Tiene el collar enganchado en un lazo, pero está bien. Lo sueltas y te lame la mano."
 			],

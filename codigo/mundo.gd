@@ -101,6 +101,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	for s in mapa.get("salidas", []):
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
 	_recolocar_cosas()
+	_buscar_acompanantes()
 	_rastro_k = -1
 	_rastro_en = false
 	_rastro_avisado = false
@@ -1147,6 +1148,7 @@ func _guion_de_ruta(o: Dictionary) -> bool:
 					abiertos_antes.append(q)
 			Partida.poner_bandera(str(o.get("bandera", "")))
 			Partida.datos["banderas"]["cuenta_" + clase] = cuenta(clase) + 1
+			_buscar_acompanantes()
 			print("RECOGIDO ", clase, " ", cuenta(clase))
 			queue_redraw()
 			await P.decir(o.get("texto", ["Lo recoges."]))
@@ -1319,16 +1321,38 @@ func fundido(texto: String) -> void:
 
 ## Las cosas recogidas que siguen al jugador («sigue: si» en una cosa de tipo «recoger»: las ovejas), hasta que se
 ## cumple la prueba de este mapa que las pide.
+## Si la cosa trae además «sigue_hasta: <bandera>» (Canelo, que se recoge en un mapa y se entrega en otro), sigue al
+## jugador DE MAPA EN MAPA hasta que se pone esa bandera: ver _buscar_acompanantes().
 func _seguidores() -> Array:
 	var r: Array = []
+	for o in _acompanan:
+		if not Partida.bandera(str(o["sigue_hasta"])):
+			r.append(o)
 	var entregadas := {}
 	for o in mapa.get("objetos", []):
 		if str(o.get("tipo", "")) == "prueba" and Partida.bandera(str(o.get("bandera", ""))):
 			entregadas[_pide(o)[0]] = true
 	for o in mapa.get("objetos", []):
-		if str(o.get("tipo", "")) == "recoger" and str(o.get("sigue", "")) == "si" and Partida.bandera(str(o.get("bandera", ""))) and not entregadas.has(str(o.get("objeto_mision", ""))):
+		if str(o.get("tipo", "")) == "recoger" and str(o.get("sigue", "")) == "si" and str(o.get("sigue_hasta", "")) == "" and Partida.bandera(str(o.get("bandera", ""))) and not entregadas.has(str(o.get("objeto_mision", ""))):
 			r.append(o)
 	return r
+
+## Los acompañantes que se llevan de un mapa a otro: cosas «recoger» ya recogidas (bandera «cogido_<mapa>_<x>_<y>»,
+## que dice de qué mapa son) con «sigue: si» y «sigue_hasta». Se buscan al cargar un mapa y al recoger algo.
+var _acompanan: Array = []
+
+func _buscar_acompanantes() -> void:
+	_acompanan = []
+	for b in Partida.datos["banderas"]:
+		var s := str(b)
+		if not s.begins_with("cogido_") or not Partida.bandera(s):
+			continue
+		var p := s.substr(7).rsplit("_", true, 2)
+		if p.size() != 3 or not FileAccess.file_exists(Datos.ruta("mapas/%s.json" % p[0])):
+			continue
+		for o in Datos.mapa(p[0]).get("objetos", []):
+			if str(o.get("bandera", "")) == s and str(o.get("tipo", "")) == "recoger" and str(o.get("sigue", "")) == "si" and str(o.get("sigue_hasta", "")) != "":
+				_acompanan.append(o)
 
 ## Cueva oscura («oscuro: si» en el mapa): solo se ve un círculo alrededor del jugador.
 func _pintar_oscuridad(pj: Vector2) -> void:
