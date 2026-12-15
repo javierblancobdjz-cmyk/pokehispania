@@ -61,8 +61,8 @@
 		"^^~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǧǥǥǥǧǥǥǥǧǧǧ§§ǧ§§§ǥǧǧǧŷWƥŷR12ƥ21RRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~ǎE",
 		"^i~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTTT7TǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRǧǒ,ň~~~~,ǒǐǎāīāǎ~ǎE",
 		"^ǻ~ň~~~~~ǧǧǧǧǧǧǒǒǎTTTTTTTTǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧT7TTTRT7TTRRǧǒ,~~~~~,ǒǐǎāāāǎ~ǎE",
-		"i^~~~~~~~ǧǧǧǧǧǧǒǒǎ15155151ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧTTTTTRTTTTRRǧ,,~~~~ň,ǒǐǎāīāǎ~ǎE",
-		"iE~~~~~~~ǧǧǧǧǧǧǒǒǎ1212ƈ121ǧǧŧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ15151R1551RRǧǒ,~~~~~,ǒǐǎāāāǎňǎE",
+		"i^~~~~~~~ǧǧǧǧǧǧǒǒǎ15155151ǧǧǧǧŧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧTTTTTRTTTTRRǧ,,~~~~ň,ǒǐǎāīāǎ~ǎE",
+		"iE~~~~~~~ǧǧǧǧǧǧǒǒǎ1212ƈ121ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ15151R1551RRǧǒ,~~~~~,ǒǐǎāāāǎňǎE",
 		"^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧƒǧǧǧǎ12ƥ21R12ƈ1RRǧǒ,ǒ~~~ǒ,ǒǐǎāīāǎ~ǎE",
 		"^^~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTR888ǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎRRRRRRRRRRRRǧǒ,,ǒǒǒ,,ǒǐǎāāāǎ~ǎE",
 		"EE~~~~~~~ǧǧǧǧǧǧǒǒǎTTTTR8888888RT7TTTRT7TT7TRTTT888888R888RRǧǒǒ,ǒǒǒ,ǒǒǐǎāīāǎ~ǎE",
@@ -1226,14 +1226,13 @@
 			]
 		},
 		{
-			"x1": 31,
-			"y1": 45,
-			"x2": 31,
-			"y2": 45,
+			"x1": 30,
+			"y1": 52,
+			"x2": 30,
+			"y2": 52,
 			"texto": [
 				"Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad.",
-				"La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento.",
-				"¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente."
+				"La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento."
 			]
 		},
 		{

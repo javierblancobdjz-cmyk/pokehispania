@@ -18,7 +18,7 @@ for y in range(16, 32):
 for x in range(44, 70): F[21][x] = ','; F[28][x] = ','      # calles de la zona
 for y in range(16, 32): F[y][57] = ','                        # calle que baja
 CASA = ["T7TTT7T", "TTTTTTT", "1515151", "1213121"]           # tu casa: blanca, puerta verde, chimeneas
-for y in range(16, 21):                                       # tu casa: dibujo propio (arte/casillas/tu_casa.txt), distinta a todas
+for y in range(16, 21):                                       # tu casa: dibujo propio de 7 x 6 (arte/casillas/tu_casa.txt), distinta a todas
     for x in range(48, 55): F[y][x] = '§'
 F[20][51] = ','
 obj.append({'x': 48, 'y': 20, 'tipo': 'cosa', 'sprite': 'casillas/tu_casa', 'ancla': 'esquina',
@@ -173,7 +173,9 @@ for o in A0['objetos']:
         t['texto'] = ['El Ayuntamiento de Badajoz, en la Plaza de España, con su torre del reloj y sus balcones.', 'Dentro está la ventanilla de las instancias.']
         obj.append(t)
 sal.append({'x': 30, 'y': 49, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
-F[53][28] = 'ŧ'
+F[52][30] = 'ŧ'                                                             # el pintor Luis de Morales, justo delante del Ayuntamiento
+for a in M['mirar']:
+    if 'Luis de Morales' in a['texto'][0]: a.update(x1=30, y1=52, x2=30, y2=52); a['texto'] = a['texto'][:2]
 PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 40)}            # Plaza Alta, más grande
 PLAZA |= {(x, y) for x in range(14, 20) for y in range(34, 38)}            # entrada desde la Puerta de Palmas
 PLAZA |= {(x, y) for x in range(37, 40) for y in range(31, 34)}            # subida a la Alcazaba
