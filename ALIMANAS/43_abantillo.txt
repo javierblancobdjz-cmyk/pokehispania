@@ -1,0 +1,36 @@
+# Abantillo · Alimoche común
+# Dibujo: dibujos/abantillo.png (se pinta en arte/alimanas/abantillo.txt)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: abantillo
+nombre: Abantillo
+nombre_comun: Alimoche común
+nombre_latin: Neophron percnopterus
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 54
+ataque: 54
+defensa: 46
+velocidad: 60
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:5 | siseo:10 | cernido:17 | termica:20 | vuelo:24 | ventolera:28
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Cortados de roca con cuevas y repisas, junto a dehesas y campo abierto
+comportamiento: El más pequeño de los buitres de aquí: llega en primavera, cría en una cueva del cortado y se va antes del otoño
+dato: Pasa el invierno en África, al sur del Sáhara: entre julio y octubre cruza el estrecho de Gibraltar y vuelve en primavera. En muchos pueblos lo llaman abanto
+fuente: Ministerio para la Transición Ecológica (miteco.gob.es), ficha del alimoche común, abierta el 15-12-2026. El nombre «abanto»: sin contrastar

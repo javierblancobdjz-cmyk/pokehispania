@@ -587,6 +587,25 @@
 			"peso": 20,
 			"nivel_min": 13,
 			"nivel_max": 14
+		},
+		{
+			"id": "calvorote",
+			"peso": 16,
+			"nivel_min": 13,
+			"nivel_max": 15
+		},
+		{
+			"id": "abantillo",
+			"peso": 10,
+			"nivel_min": 13,
+			"nivel_max": 14,
+			"solo_verano": true
+		},
+		{
+			"id": "capuchon",
+			"peso": 5,
+			"nivel_min": 14,
+			"nivel_max": 15
 		}
 	],
 	"via_plata": [

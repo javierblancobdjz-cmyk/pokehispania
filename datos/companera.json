@@ -123,6 +123,22 @@
 			"gesto": "sacudida",
 			"frase": "{n} se lame una pata y enrosca el rabo de anillos. De día preferiría estar durmiendo."
 		},
+		"calvorote": {
+			"gesto": "ladeo",
+			"frase": "{n} abre las alas al sol y se queda así un rato. Los buitres se calientan antes de echar a volar."
+		},
+		"abantillo": {
+			"gesto": "ladeo",
+			"frase": "{n} picotea una piedrecilla y te mira de lado, con su cara amarilla."
+		},
+		"capuchon": {
+			"gesto": "ladeo",
+			"frase": "{n} encoge el cuello dentro de la gola y te mira despacio, como un monje con capucha."
+		},
+		"hombrera": {
+			"gesto": "ladeo",
+			"frase": "{n} otea el campo desde tu hombro. Si ve un conejo, se le nota."
+		},
 		"zancanegra": {
 			"gesto": "ladeo",
 			"frase": "{n} se aparta un paso y te mira de lejos. Es arisca: cría en riscos, lejos de la gente."

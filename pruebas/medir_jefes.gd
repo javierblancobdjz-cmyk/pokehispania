@@ -33,8 +33,8 @@ const CASOS := [
 	# Tramo 5 «Tajo arriba» (14-12): quien llega del barquero, con lo ganado por el camino.
 	["pescador_alconetar", "jaraltajo_1", [["INI", 14], ["hozon", 11], ["patirroja", 10], ["rayon", 13]], 3, 0, "pescador del puente 13-13"],
 	["ayudante_herminia", "salto_gitano", [["INI", 15], ["hozon", 12], ["patirroja", 11], ["rayon", 14]], 3, 0, "ayudante de Herminia 15"],
-	["herminia_buitrera", "salto_gitano", [["INI", 15], ["hozon", 12], ["patirroja", 11], ["rayon", 14]], 3, 0, "Herminia 15-16-16"],
-	["herminia_buitrera", "salto_gitano", [["INI", 16], ["hozon", 14], ["patirroja", 13], ["rayon", 15]], 5, 0, "Herminia 15-16-16 (equipo mejor)"],
+	["herminia_buitrera", "salto_gitano", [["INI", 15], ["hozon", 12], ["patirroja", 11], ["rayon", 14]], 3, 0, "Herminia 14-14-14-15"],
+	["herminia_buitrera", "salto_gitano", [["INI", 16], ["hozon", 14], ["patirroja", 13], ["rayon", 15]], 5, 0, "Herminia 14-14-14-15 (equipo mejor)"],
 	# La Vieja del Cerezo (15-12): al fondo del Laberinto de los cerezos, tras seis entrenadores de 17 a 19.
 	["vieja_cerezo", "laberinto_cerezos", [["INI", 19], ["hozon", 17], ["patirroja", 17], ["rayon", 18]], 3, 0, "Vieja del Cerezo (equipo justo)"],
 	["vieja_cerezo", "laberinto_cerezos", [["INI", 21], ["hozon", 19], ["patirroja", 18], ["rayon", 20]], 5, 0, "Vieja del Cerezo (equipo mejor)"],

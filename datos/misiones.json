@@ -3645,6 +3645,12 @@
 			"x": 5,
 			"y": 2
 		},
+		"hombrera_castillo": {
+			"nombre": "una Hombrera",
+			"mapa": "salto_gitano",
+			"x": 9,
+			"y": 24
+		},
 		"sacristana_almocovar": {
 			"nombre": "la sacristana de Santa María",
 			"mapa": "santa_maria_almocovar",

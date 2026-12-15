@@ -206,6 +206,10 @@ func objeto_visible(o: Dictionary) -> bool:
 			return Datos.es_crepusculo()
 		"no_crepusculo":
 			return not Datos.es_crepusculo()
+		"amanecer":  # solo al amanecer (la Hombrera del castillo de Monfragüe)
+			return Datos.es_amanecer()
+		"no_amanecer":
+			return not Datos.es_amanecer()
 	return true
 
 func objeto_en(x: int, y: int) -> Variant:

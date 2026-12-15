@@ -84,7 +84,7 @@ func candidatas(zona: String) -> Array:
 	var r: Array = []
 	var pesos: Dictionary = cfg.get("pesos", {})
 	for e in Datos.encuentros.get(zona, []):
-		if not e is Dictionary or (e.get("solo_noche", false) and not Datos.es_de_noche()):
+		if not e is Dictionary or not Datos.encuentro_ahora(e):
 			continue
 		var id := str(e.get("id", ""))
 		if not Datos.alimanas.has(id):

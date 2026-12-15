@@ -430,7 +430,7 @@ func _correr() -> void:
 	var n_esp := 0
 	for f in fams:
 		n_esp += (f as Array).size()
-	ok(fams.size() == 24 and n_esp == total and fams[0] == ["raposin", "rabascua", "rabolumbre"] and fams[1][0] == "chapotin" and fams[2][0] == "ocelin" and (fams[3] as Array).size() == 3 and (fams.back() as Array).size() == 1, "24 familias: primero las tres iniciales, luego las que evolucionan y al final las sueltas")
+	ok(fams.size() == 28 and n_esp == total and fams[0] == ["raposin", "rabascua", "rabolumbre"] and fams[1][0] == "chapotin" and fams[2][0] == "ocelin" and (fams[3] as Array).size() == 3 and (fams.back() as Array).size() == 1, "28 familias: primero las tres iniciales, luego las que evolucionan y al final las sueltas")
 	var cs: Array = a.celdas()
 	var pr2: Rect2 = a.plan()["prado"]
 	var bien := cs.size() == total

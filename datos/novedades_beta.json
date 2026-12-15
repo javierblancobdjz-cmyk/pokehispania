@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.35": [
+		{"que": "Cuatro aves nuevas", "donde": "Menú > Cuaderno de campo, al verlas: Calvorote, Abantillo, Capuchón y Hombrera.", "mirar": "Cada una con su dibujo, su ficha, un dato contrastado y sus ataques de aire."},
+		{"que": "Buitres en el Salto del Gitano", "donde": "Salto del Gitano: la hierba alta junto al río y bajo el mirador.", "mirar": "Salen Calvorotes y, muy de tarde en tarde, un Capuchón. El Abantillo solo de junio a septiembre.", "mapa": "salto_gitano 5,8"},
+		{"que": "La Hombrera del castillo", "donde": "Castillo de Monfragüe, dentro del patio: mira la almena de la derecha entre las 6 y las 9.", "mirar": "Solo al amanecer hay un águila imperial posada. Se captura con red; a otras horas, solo plumas.", "mapa": "salto_gitano 8,24"},
+		{"que": "Herminia lleva sus buitres", "donde": "Salto del Gitano: el ayudante de la escalera y Herminia en el mirador.", "mirar": "Él, Calvorote y Abantillo. Ella, Calvorote, Abantillo, Capuchón y Zancanegra."}
+	],
 	"0.6.34": [
 		{"que": "Cuaderno de palabras", "donde": "De los Riberos a Monfragüe: habla con los vecinos. Diez enseñan una palabra de aquí.", "mirar": "Sale «Palabra nueva: …», con lo que quiere decir y cuántas llevas de diez."},
 		{"que": "Palabras de aquí, en el menú", "donde": "Menú > Palabras de aquí. Aparece al apuntar la primera palabra.", "mirar": "Lista las apuntadas con su significado y dice cuántas faltan."},

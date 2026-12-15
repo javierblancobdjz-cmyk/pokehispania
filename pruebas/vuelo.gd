@@ -242,7 +242,7 @@ func _correr() -> void:
 		for a in Datos.alimanas[id]["aprende"]:
 			if a["id"] == "vuelo":
 				aprenden[id] = int(a["nivel"])
-	ok(aprenden.get("zancanegra", 0) == 24 and aprenden.get("crotora", 0) == 21 and aprenden.get("crotorin", 0) == 21 and aprenden.get("granduque", 0) == 20 and aprenden.get("ululin", 0) == 20 and aprenden.size() == 5, "lo aprenden Zancanegra (24), Crotora y su pollo (21) y Granduque y su pollo (20): %s" % str(aprenden))
+	ok(aprenden.get("zancanegra", 0) == 24 and aprenden.get("crotora", 0) == 21 and aprenden.get("crotorin", 0) == 21 and aprenden.get("granduque", 0) == 20 and aprenden.get("ululin", 0) == 20 and aprenden.get("calvorote", 0) == 27 and aprenden.get("abantillo", 0) == 24 and aprenden.get("capuchon", 0) == 29 and aprenden.get("hombrera", 0) == 25 and aprenden.size() == 9, "lo aprenden Zancanegra (24), Crotora y su pollo (21) y Granduque y su pollo (20): %s" % str(aprenden))
 	var crot := Alimana.crear("crotora", 20)
 	var ev := Alimana.ganar_exp(crot, Alimana.exp_para_subir(20))
 	ok(crot["ataques"].has("vuelo") and ev.any(func(e): return e["tipo"] == "ataque" and e["ataque"] == "vuelo"), "una Crotora que sube al 21 aprende Vuelo: %s" % str(crot["ataques"]))

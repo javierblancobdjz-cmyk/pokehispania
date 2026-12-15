@@ -687,8 +687,8 @@ func sortear_encuentro(zona: String) -> Dictionary:
 	var lista: Array = []
 	var total := 0.0
 	for e in Datos.encuentros.get(zona, []):
-		if e.get("solo_noche", false) and not Datos.es_de_noche():
-			continue
+		if not Datos.encuentro_ahora(e):
+			continue  # «solo_noche», «solo_verano»
 		if not Datos.alimanas.has(e.get("id", "")):
 			continue
 		lista.append(e)

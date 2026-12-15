@@ -582,8 +582,8 @@ def comprobar(carpeta):
                     errores.append('%s: «equipo» va como «especie:nivel:Mote | especie:nivel:Mote» (pone «%s»)' % (L, t))
             if o.get('captura') and o['captura'] not in ('si', 'no'):
                 errores.append('%s: «captura» tiene que ser si o no' % L)
-            if o.get('hora') and o['hora'] not in ('crepusculo', 'no_crepusculo'):
-                errores.append('%s: «hora» tiene que ser crepusculo o no_crepusculo (pone «%s»)' % (L, o['hora']))
+            if o.get('hora') and o['hora'] not in ('crepusculo', 'no_crepusculo', 'amanecer', 'no_amanecer'):
+                errores.append('%s: «hora» tiene que ser crepusculo, no_crepusculo, amanecer o no_amanecer (pone «%s»)' % (L, o['hora']))
             if o.get('recuerdo'):
                 objs = json.load(open(os.path.join(RAIZ, 'datos', 'objetos.json'), encoding='utf-8'))
                 if o['recuerdo'] not in objs or o['recuerdo'].startswith('_'):

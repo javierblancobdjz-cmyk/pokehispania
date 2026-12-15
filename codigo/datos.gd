@@ -182,3 +182,27 @@ func es_crepusculo() -> bool:
 	return false
 
 var _hora_forzada := -1  # -1 reloj real; 0..23 la hora que se quiera (para pruebas)
+
+## ¿Es ahora el amanecer? (config.json, «crepusculo» > «amanecer»). Lo usan «hora: amanecer» (la Hombrera del castillo).
+func es_amanecer() -> bool:
+	var h: int = Time.get_datetime_dict_from_system()["hour"] if _hora_forzada < 0 else _hora_forzada
+	var c = cfg("crepusculo", {})
+	var r = c.get("amanecer", [6, 9]) if c is Dictionary else [6, 9]
+	return r is Array and r.size() == 2 and h >= int(r[0]) and h < int(r[1])
+
+## ¿Es verano? (config.json, «verano»: [primer mes, último mes] del calendario del aparato; de junio a septiembre).
+## Lo usa «solo_verano» en datos/encuentros.json: el Abantillo (alimoche), que pasa el invierno en África.
+func es_verano() -> bool:
+	var m: int = Time.get_datetime_dict_from_system()["month"] if _mes_forzado < 0 else _mes_forzado
+	var r = cfg("verano", [6, 9])
+	return r is Array and r.size() == 2 and m >= int(r[0]) and m <= int(r[1])
+
+var _mes_forzado := -1  # -1 calendario real; 1..12 el mes que se quiera (para pruebas)
+
+## ¿Puede salir ahora ese encuentro de datos/encuentros.json? («solo_noche», «solo_verano»)
+func encuentro_ahora(e: Dictionary) -> bool:
+	if e.get("solo_noche", false) and not es_de_noche():
+		return false
+	if e.get("solo_verano", false) and not es_verano():
+		return false
+	return true

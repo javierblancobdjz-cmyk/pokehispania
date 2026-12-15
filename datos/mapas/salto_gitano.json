@@ -307,10 +307,10 @@
 			"guion": "combate",
 			"bloquea": "si",
 			"se_aparta": "26,13",
-			"especie": "granduque",
+			"especie": "calvorote",
 			"nivel": 15,
-			"mote": "Ojazos",
-			"equipo": "zancanegra:15:Zancas",
+			"mote": "Pelón",
+			"equipo": "abantillo:15:Abanto",
 			"perras": 150,
 			"texto": [
 				"Ayudante: Para ver a Herminia hay que ganarme a mí. Es la norma del mirador."
@@ -329,10 +329,10 @@
 			"si_no_bandera": "hecha_correo_herminia",
 			"guion": "combate",
 			"entrada": "jefe",
-			"especie": "granduque",
-			"nivel": 15,
-			"mote": "Calvorote",
-			"equipo": "zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra",
+			"especie": "calvorote",
+			"nivel": 14,
+			"mote": "Peña",
+			"equipo": "abantillo:14:Abanto | capuchon:14:Monje | zancanegra:15:La Negra",
 			"texto_entre": "Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.",
 			"texto_despues": [
 				"Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas."
@@ -348,10 +348,10 @@
 			"si_bandera": "hecha_correo_herminia",
 			"guion": "combate",
 			"entrada": "jefe",
-			"especie": "granduque",
-			"nivel": 15,
-			"mote": "Calvorote",
-			"equipo": "zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra",
+			"especie": "calvorote",
+			"nivel": 14,
+			"mote": "Peña",
+			"equipo": "abantillo:14:Abanto | capuchon:14:Monje | zancanegra:15:La Negra",
 			"texto_entre": "Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.",
 			"texto_despues": [
 				"Herminia: El camino a Plasencia es tuyo. Y si bajas a Alcántara, dile a mi hermano que la barca la quiero limpia."
@@ -474,6 +474,38 @@
 				"Eusebio: Ya decía yo que tenías buena mano con los bichos."
 			],
 			"si_no_bandera": "vencido_eusebio_reto"
+		},
+		{
+			"x": 9,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "alimanas/hombrera",
+			"id": "hombrera_castillo",
+			"nombre": "una Hombrera",
+			"guion": "combate",
+			"hora": "amanecer",
+			"si_no_bandera": "vencido_hombrera_castillo",
+			"especie": "hombrera",
+			"nivel": 16,
+			"captura": "si",
+			"texto": [
+				"En lo alto de la almena, un águila grande y oscura, con los hombros blancos. Es una Hombrera.",
+				"Te mira de lado, y no se va."
+			],
+			"texto_debilitado": "La Hombrera se sacude y vuelve a la almena. Para llevártela hace falta la red.",
+			"texto_gana": [
+				"La almena se queda vacía. La Hombrera ya va contigo."
+			]
+		},
+		{
+			"x": 9,
+			"y": 24,
+			"tipo": "invisible",
+			"hora": "no_amanecer",
+			"si_no_bandera": "vencido_hombrera_castillo",
+			"texto": [
+				"En la almena hay plumas pardas y alguna blanca. Dicen que al amanecer se posa aquí un águila imperial."
+			]
 		}
 	],
 	"mirar": [

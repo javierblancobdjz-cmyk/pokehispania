@@ -1,0 +1,36 @@
+# Capuchón · Buitre negro
+# Dibujo: dibujos/capuchon.png (se pinta en arte/alimanas/capuchon.txt)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: capuchon
+nombre: Capuchón
+nombre_comun: Buitre negro
+nombre_latin: Aegypius monachus
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 76
+ataque: 62
+defensa: 60
+velocidad: 40
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:7 | siseo:13 | rueda:18 | arranque:21 | picado:24 | termica:27 | vuelo:29 | ventolera:32
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Sierras con monte cerrado de encina y alcornoque
+comportamiento: Hace el nido en lo alto de la copa de un árbol grande y lo usa año tras año
+dato: Es el buitre más grande de aquí, con casi tres metros de punta a punta de las alas, y cría en árboles, no en la roca. En Monfragüe está una de las colonias más importantes de España
+fuente: Ministerio para la Transición Ecológica (miteco.gob.es), manual y ficha del buitre negro y páginas de Monfragüe, abiertas el 15-12-2026

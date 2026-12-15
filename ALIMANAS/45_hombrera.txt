@@ -1,0 +1,36 @@
+# Hombrera · Águila imperial ibérica
+# Dibujo: dibujos/hombrera.png (se pinta en arte/alimanas/hombrera.txt)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: hombrera
+nombre: Hombrera
+nombre_comun: Águila imperial ibérica
+nombre_latin: Aquila adalberti
+
+# tipo: uno de datos/tipos.json
+tipo: aire
+# rareza: comun, muy_rara, rara
+rareza: muy_rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 66
+ataque: 74
+defensa: 56
+velocidad: 70
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picotazo:1 | aleteo:5 | siseo:9 | cernido:13 | picado:17 | arranque:21 | vuelo:25 | ventolera:29
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Dehesas y monte mediterráneo tranquilo, con árboles grandes y conejos
+comportamiento: Otea desde lo alto de un árbol o de una peña y caza sobre todo conejos
+dato: Solo vive en la península ibérica. De adulta tiene los hombros blancos, y de ahí su nombre aquí
+fuente: Material educativo de la Junta de Castilla-La Mancha (aves del monte mediterráneo), abierto el 15-12-2026. Que caza sobre todo conejos: sin contrastar por el Mac

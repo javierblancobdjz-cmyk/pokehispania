@@ -209,7 +209,7 @@ func _datos() -> void:
 		if int(Datos.ataques[id]["potencia"]) == 0 and not Alimana.CAMBIOS.has(e):
 			raros.append(id)
 	ok(raros.is_empty() and por_efecto.size() == 8, "los ocho efectos están en uso y no hay ninguno desconocido: %s %s" % [str(por_efecto), str(raros)])
-	ok(Datos.orden_alimanas.size() == 41 and not Datos.alimanas.has("barbazon"), "hay 41 alimañas (las 38 más las tres del zorro) y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
+	ok(Datos.orden_alimanas.size() == 45 and not Datos.alimanas.has("barbazon"), "hay 45 alimañas (las 38, las tres del zorro y las cuatro aves de Tajo arriba) y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
 	var sin_dibujo: Array = []
 	for id in ["navajero", "gabatin", "vareton", "crotorin", "perdigon", "rastrojin", "cuchareta", "ululin"]:
 		var txt := FileAccess.get_file_as_string("res://arte/alimanas/%s.txt" % id)

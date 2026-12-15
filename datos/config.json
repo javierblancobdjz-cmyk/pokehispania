@@ -11,6 +11,7 @@
 	"prob_encuentro": 0.14,
 	"hora_noche": 20,
 	"hora_dia": 7,
+	"verano": [6, 9],
 	"crepusculo": {
 		"_leeme": "Amanecer y atardecer (horas del aparato, [desde, hasta) en horas enteras): cuando caza el lince. Lo usan las cosas de los mapas con «hora: crepusculo» (el Viejo del Risco) o «hora: no_crepusculo».",
 		"amanecer": [6, 9],
