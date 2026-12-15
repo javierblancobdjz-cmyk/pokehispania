@@ -163,6 +163,11 @@
 			"texto_despues": [
 				"Fulgencio: Ha pasao un perro rubio corriendo para el puente. Con más prisa que un cartero."
 			],
+			"pide_una": "perrunilla",
+			"pide_una_si": "hecha_fulgencio",
+			"texto_pide_una": "Fulgencio: Oye, ¿y esa lata? ¿No llevarás alguna perrunilla?",
+			"texto_da_una": "Fulgencio: ¡Esto sí que es montanera!",
+			"texto_no_da_una": "Fulgencio: Bien hecho. Lo que es de otro se entrega entero.",
 			"bandera": "hecha_fulgencio"
 		},
 		{
@@ -287,6 +292,11 @@
 			"texto_cumple": [
 				"Vecina: ¡Las tres! Pues sí que tienes buenas piernas. Toma, para unas perrunillas."
 			],
+			"pide_una": "perrunilla",
+			"pide_una_si": "hecha_vecina_soportales",
+			"texto_pide_una": "Vecina: Cucha, esa lata huele a perrunillas. Dame una, anda, que con las cestas se me ha abierto el apetito.",
+			"texto_da_una": "Vecina: ¡Qué buenas! Estas llevan manteca de la buena.",
+			"texto_no_da_una": "Vecina: Bueno, bueno. Guárdalas, que serán para alguien.",
 			"bandera": "hecha_vecina_soportales"
 		},
 		{
@@ -299,7 +309,12 @@
 			"si_bandera": "hecha_vecina_soportales",
 			"texto": [
 				"Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día."
-			]
+			],
+			"pide_una": "perrunilla",
+			"pide_una_si": "hecha_vecina_soportales",
+			"texto_pide_una": "Vecina: Cucha, esa lata huele a perrunillas. Dame una, anda, que con las cestas se me ha abierto el apetito.",
+			"texto_da_una": "Vecina: ¡Qué buenas! Estas llevan manteca de la buena.",
+			"texto_no_da_una": "Vecina: Bueno, bueno. Guárdalas, que serán para alguien."
 		},
 		{
 			"x": 23,

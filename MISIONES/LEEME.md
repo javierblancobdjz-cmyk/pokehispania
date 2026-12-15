@@ -61,6 +61,7 @@ python3 herramientas/misiones.py lista
 | `secundaria` | `si` = misión secundaria (ver abajo). |
 | `necesita_bandera` | La misión no se ofrece hasta que esa marca esté puesta (por ejemplo `vencido_cetrera_aldonza`: haber ganado ya ese combate). |
 | `caduca_bandera` | Al revés que `necesita_bandera`: la misión ya no se ofrece si esa marca está puesta (la lata de Lucio no se da a quien ya ganó a Herminia). |
+| `segun`, `tramos` | Lo que se dice y se paga al cumplirla depende de cuántos de un objeto se llevan (la lata de perrunillas): `segun: perrunilla` y `tramos: 12 > texto > caldo:3 \|\| 8 > texto > caldo:2 \|\| 0 > texto > unguento:1`. En el texto, `[n]` es el número en letra y `[N]` con mayúscula. Quien recibe se queda con todos. |
 | `cosa`, `cuantas` | Solo en `recoger`: qué clase de cosa y cuántas. Cuentan también las recogidas antes de tener la misión. |
 | `apunte` | Una línea que queda escrita en el Cuaderno de campo (fila «Apuntes», encima de la primera alimaña) al cumplirla. |
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |

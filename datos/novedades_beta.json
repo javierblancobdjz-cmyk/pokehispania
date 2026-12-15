@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.33": [
+		{"que": "La lata cuenta sus perrunillas", "donde": "Riberos del Tajo: Lucio te da doce. En Menú > Mochila sale la lata con las que quedan.", "mirar": "Empieza en doce y baja una cada vez que das una.", "mapa": "riberos_tajo 6,20"},
+		{"que": "Vecinos que piden una perrunilla", "donde": "Fulgencio y la vecina de los soportales (Garrovillas) y la tía Felisa (Villarreal).", "mirar": "Después de lo suyo piden una: «Darle una» o «No, son de Herminia». Piden una sola vez."},
+		{"que": "Herminia cuenta las que llegan", "donde": "Villarreal de San Carlos: habla con Herminia llevando la lata.", "mirar": "Con doce, de ocho a once o menos dice una cosa distinta y da distinto premio."}
+	],
 	"0.6.32": [
 		{"que": "Tajo arriba ya tiene misiones", "donde": "Menú > Misiones, y de Alcántara a Monfragüe: de la 30 a la 38, con su título y su resumen.", "mirar": "Cada una empieza con quien toca, dice lo del guion, deja su marca y paga al cumplirla."},
 		{"que": "La lata de Lucio", "donde": "Riberos del Tajo, pasado el puente: habla con el tío Lucio después de ganarle.", "mirar": "Da la lata de perrunillas para Herminia. Si ya ganaste a Herminia, no la da.", "mapa": "riberos_tajo 6,20"},

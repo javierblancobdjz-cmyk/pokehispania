@@ -10,7 +10,7 @@ extends Node
 ## empieza al topárselo y se cumple sola al ganarle o al cumplir la prueba. Con «sola: si» también se cumple sola.
 ## El progreso va en la partida: Partida.datos["misiones"] = {id: "activa" | "vuelta" | "hecha"}.
 
-const NOMBRES := {"red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "cuerda_huida": ["cuerda de huida", "cuerdas de huida"], "perras": ["perra", "perras"]}
+const NOMBRES := {"perrunilla": ["perrunilla", "perrunillas"], "red": ["red de esparto", "redes de esparto"], "red_fina": ["red fina", "redes finas"], "unguento": ["ungüento", "ungüentos"], "caldo": ["caldo de la abuela", "caldos de la abuela"], "cuerda_huida": ["cuerda de huida", "cuerdas de huida"], "perras": ["perra", "perras"]}
 
 var _historia: Array = []
 var _historia_de: Array = []
@@ -243,6 +243,22 @@ func completar(P, m: Dictionary) -> void:
 			Partida.poner_marca(str(m.get("alimana", "")), str(m["marca"]))
 	print("MISION hecha ", m["id"])
 	var texto: Array = paginas(str(m.get("texto_fin", ""))) if str(m.get("texto_fin", "")) != "" else []
+	if m.has("tramos"):
+		# «segun» y «tramos» (15-12): lo que se dice y se paga depende de cuántos de ese objeto llegan (la lata de
+		# perrunillas). Quien recibe se los queda todos.
+		var Lata = load("res://codigo/lata.gd")
+		Lata.poner_al_dia()
+		var n: int = Partida.cuantos(str(m["segun"]))
+		for tr in m["tramos"]:
+			if n >= int(tr["desde"]):
+				texto = paginas(str(tr["texto"]).replace("[n]", Lata.palabra(n)).replace("[N]", Lata.palabra(n).capitalize())) + texto
+				for r in tr["premio"]:
+					Partida.sumar(str(r["objeto"]), int(r["cuantos"]))
+				m = m.duplicate()
+				m["recompensa"] = (m.get("recompensa", []) as Array) + (tr["premio"] as Array)
+				break
+		Partida.datos["objetos"][str(m["segun"])] = 0
+		print("MISION tramo ", m["id"], " con ", n)
 	var premio := _texto_recompensa(m)
 	texto.append("Misión cumplida: «%s».%s" % [m["titulo"], (" Recibes %s." % premio) if premio != "" else ""])
 	await P.decir(texto)

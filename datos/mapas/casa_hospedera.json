@@ -40,9 +40,12 @@
 			"id": "tia_felisa",
 			"nombre": "la tía Felisa",
 			"texto": [
-				"Tía Felisa: ¿Eso que huele son perrunillas? Dame una, hijo, que no se lo digo a nadie.",
 				"Tía Felisa: Esmorecerse es llorar tanto que te quedas sin aire. Así me puse yo cuando cerraron la panadería."
-			]
+			],
+			"pide_una": "perrunilla",
+			"texto_pide_una": "Tía Felisa: ¿Eso que huele son perrunillas? Dame una, anda, que no se lo digo a nadie.",
+			"texto_da_una": "Tía Felisa: ¡Ay, qué rica! Como las de antes. Tú no has visto nada.",
+			"texto_no_da_una": "Tía Felisa: Haces bien, que no son tuyas. Pero qué pena más grande."
 		}
 	]
 }

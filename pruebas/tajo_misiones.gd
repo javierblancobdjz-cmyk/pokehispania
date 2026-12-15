@@ -239,13 +239,14 @@ func _correr() -> void:
 	# ---------------- 2. La 30: Lucio, ya vencido, da la lata
 	for id in ids + ["el_buho_de_aldonza", "la_zancanegra_sana"]:
 		Partida.datos["misiones"].erase(id)
-	for b in ["lata_lucio", "nido_a_salvo", "montanera", "canelo_encontrado", "lata_entregada", "anilla_leida", "buho_devuelto", "vencido_selfi_iker", "hecha_fulgencio", "vencido_pescador_alconetar", "hecha_ulpiano", "vencido_herminia_buitrera", "hecha_aldonza_buho", "hecha_correo_herminia"]:
+	for b in ["lata_lucio", "nido_a_salvo", "montanera", "canelo_encontrado", "lata_entregada", "anilla_leida", "buho_devuelto", "vencido_selfi_iker", "hecha_fulgencio", "vencido_pescador_alconetar", "hecha_ulpiano", "vencido_herminia_buitrera", "hecha_aldonza_buho", "hecha_correo_herminia", "lata_abierta"]:
 		Partida.datos["banderas"].erase(b)
+	Partida.datos["objetos"].erase("perrunilla")
 	Partida.poner_bandera("vencido_barquero_lucio")
 	await en("riberos_tajo", 6, 20, "abajo")
 	var marca := vistos.size()
 	await habla_con("riberos_tajo", "barquero_lucio")
-	ok(Misiones.estado("lata_de_lucio") == "hecha" and Partida.bandera("lata_lucio") and dicho("Tío Lucio: Son doce. Las he contado.", marca) and dicho("Misión cumplida: «La lata de Lucio».", marca), "30: Lucio, ya vencido, da la lata de perrunillas para Herminia y queda la marca")
+	ok(Misiones.estado("lata_de_lucio") == "hecha" and Partida.bandera("lata_lucio") and dicho("Tío Lucio: Son doce. Las he contado.", marca) and dicho("Misión cumplida: «La lata de Lucio». Recibes 12 perrunillas.", marca) and Partida.cuantos("perrunilla") == 12, "30: Lucio, ya vencido, da la lata con doce perrunillas para Herminia y queda la marca")
 	marca = vistos.size()
 	await habla_con("riberos_tajo", "barquero_lucio")
 	ok(not dicho("Son doce", marca), "y no la da dos veces")
@@ -301,7 +302,7 @@ func _correr() -> void:
 	var caldo0: int = Partida.cuantos("caldo")
 	marca = vistos.size()
 	await habla_con("villarreal", "herminia_villarreal")
-	ok(Misiones.estado("la_guia_herminia") == "hecha" and Partida.bandera("lata_entregada") and dicho("Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.", marca) and dicho("el rey Carlos III", marca) and Partida.cuantos("caldo") == caldo0 + 2, "35: Herminia cuenta las perrunillas, habla de Carlos III y cita en el mirador")
+	ok(Misiones.estado("la_guia_herminia") == "hecha" and Partida.bandera("lata_entregada") and dicho("Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.", marca) and dicho("el rey Carlos III", marca) and Partida.cuantos("caldo") == caldo0 + 3 and Partida.cuantos("perrunilla") == 0, "35: Herminia cuenta las doce perrunillas, se queda la lata, habla de Carlos III y cita en el mirador")
 
 	# ---------------- 8. La 37 y la del búho
 	perras0 = Partida.cuantos("perras")

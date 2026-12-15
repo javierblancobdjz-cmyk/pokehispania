@@ -22,7 +22,7 @@ TIPOS = {
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
           'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
-          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'caduca_bandera', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
+          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'caduca_bandera', 'segun', 'tramos', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
                 'prueba': ['prueba'], 'recoger': []}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'],
@@ -283,6 +283,27 @@ def comprobar(carpeta):
                 e('recompensa: a «%s» le falta la cantidad, de 1 a 999 (se escribe «%s:3»)' % (obj, obj))
             else:
                 recompensa.append({'objeto': obj, 'cuantos': int(n)})
+        # «segun: objeto» y «tramos: 12 > texto > premio || 8 > texto > premio || 0 > ...»: al cumplirse, lo que se dice y
+        # lo que se paga depende de cuántos de ese objeto se llevan (la lata de perrunillas). Se queda con todos.
+        tramos = []
+        if f.get('tramos') or f.get('segun'):
+            if f.get('segun', '') not in objetos:
+                e('segun: «%s» no es ningún objeto' % f.get('segun', ''))
+            for tr in [t.strip() for t in f.get('tramos', '').split('||') if t.strip()]:
+                p = [x.strip() for x in tr.split('>')]
+                if len(p) != 3 or not p[0].isdigit() or not p[1]:
+                    e('tramos: cada tramo se escribe «desde > lo que dice > premio» (pone «%s»)' % tr[:60]); continue
+                premio = []
+                for trozo in [t.strip() for t in p[2].split('|') if t.strip()]:
+                    obj, _, n = trozo.partition(':')
+                    if obj.strip() not in objetos or not n.strip().isdigit():
+                        e('tramos: el premio «%s» no vale (se escribe «caldo:2»)' % trozo)
+                    else:
+                        premio.append({'objeto': obj.strip(), 'cuantos': int(n)})
+                tramos.append({'desde': int(p[0]), 'texto': p[1], 'premio': premio})
+            tramos.sort(key=lambda t: -t['desde'])
+            if not tramos or tramos[-1]['desde'] != 0:
+                e('tramos: hace falta un tramo que empiece en 0, para que siempre haya algo que decir')
         antes = f.get('despues_de', '')
         if antes and antes not in ids:
             e('despues_de: no hay ninguna misión «%s»' % antes)
@@ -340,6 +361,9 @@ def comprobar(carpeta):
             m['necesita_bandera'] = f['necesita_bandera']
         if f.get('caduca_bandera'):
             m['caduca_bandera'] = f['caduca_bandera']
+        if tramos:
+            m['segun'] = f['segun']
+            m['tramos'] = tramos
         if f.get('apunte'):
             m['apunte'] = f['apunte']
         misiones.append((nombre, m))

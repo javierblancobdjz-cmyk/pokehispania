@@ -531,7 +531,7 @@ func ver_mochila() -> void:
 		lineas[0] = str(lineas[0]) + " Y %d de cuerda de huida." % Partida.cuantos("cuerda_huida")
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Partida.cuantos(id) > 0:
-			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], Datos.objetos[id].get("descripcion", "")])
+			lineas.append("%s. %s" % [Datos.objetos[id]["nombre"], str(Datos.objetos[id].get("descripcion", "")).replace("{n}", str(Partida.cuantos(id)))])  # «{n}»: cuántas quedan (la lata de perrunillas)
 	for e in Misiones.encargos():
 		lineas.append("Encargo: %s." % e)
 	await decir(lineas, {}, {"hoja": hoja_mochila(lineas.size())})

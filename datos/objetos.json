@@ -32,5 +32,6 @@
 		"clase": "recuerdo",
 		"descripcion": "Una pluma parda con rayas negras, suave como la flor del cerezo. La soltó la Vieja del Cerezo, el búho real que vive en el hueco del Cerezo Abuelo."
 	},
+	"perrunilla": {"nombre": "Lata de perrunillas", "clase": "recuerdo", "descripcion": "Las hace la mujer del tío Lucio y son para su hermana Herminia, la guía de Monfragüe. Salieron doce: quedan {n}."},
 	"bici": {"nombre": "Bici", "clase": "montura", "icono": "iconos/bici", "descripcion": "Para ir rápido por caminos y hierba corta. En la hierba alta, las cuevas y dentro de las casas no rueda."}
 }

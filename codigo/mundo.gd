@@ -678,6 +678,7 @@ func interactuar() -> void:
 	bloqueado = true
 	var antes := CambiarFrase.hablar_con(self, o)
 	await _guion(o)
+	await load("res://codigo/lata.gd").pedir(self, o)  # después de lo suyo, hay vecinos que piden una perrunilla de la lata
 	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()

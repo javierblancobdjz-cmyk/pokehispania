@@ -733,8 +733,13 @@
 			"texto_inicio": "Tío Lucio: Ya que vas río arriba, hazme un favor. | Tío Lucio: Mi hermana Herminia es guía en Monfragüe. Llévale esta lata de perrunillas, que las hace mi mujer. | Tío Lucio: Son doce. Las he contado. Y Herminia las va a contar también, que en mi familia nos fiamos poco.",
 			"texto_pendiente": "",
 			"texto_persona": "",
-			"texto_fin": "Te guardas la lata de perrunillas. Doce, contadas.",
-			"recompensa": [],
+			"texto_fin": "Te guardas la lata de perrunillas en la mochila. Doce, contadas.",
+			"recompensa": [
+				{
+					"objeto": "perrunilla",
+					"cuantos": 12
+				}
+			],
 			"bandera": "lata_lucio",
 			"vuelve": false,
 			"persona": "barquero_lucio",
@@ -845,21 +850,49 @@
 			"la_da": "herminia_villarreal",
 			"despues_de": "",
 			"resumen": "Dale a Herminia, la guía de Villarreal de San Carlos, la lata de perrunillas de su hermano Lucio.",
-			"texto_inicio": "Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver... | Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.",
+			"texto_inicio": "Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver...",
 			"texto_pendiente": "",
 			"texto_persona": "",
 			"texto_fin": "Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.",
-			"recompensa": [
-				{
-					"objeto": "caldo",
-					"cuantos": 2
-				}
-			],
+			"recompensa": [],
 			"bandera": "lata_entregada",
 			"vuelve": false,
 			"persona": "herminia_villarreal",
 			"necesita_bandera": "lata_lucio",
-			"caduca_bandera": "vencido_herminia_buitrera"
+			"caduca_bandera": "vencido_herminia_buitrera",
+			"segun": "perrunilla",
+			"tramos": [
+				{
+					"desde": 12,
+					"texto": "Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.",
+					"premio": [
+						{
+							"objeto": "caldo",
+							"cuantos": 3
+						}
+					]
+				},
+				{
+					"desde": 8,
+					"texto": "Herminia: Mi hermano siempre manda doce. Aquí hay [n]. ¿Te las has comido tú o el porquero?",
+					"premio": [
+						{
+							"objeto": "caldo",
+							"cuantos": 2
+						}
+					]
+				},
+				{
+					"desde": 0,
+					"texto": "Herminia: ¿[N]? Esto no es una lata, es un rumor de lata.",
+					"premio": [
+						{
+							"objeto": "unguento",
+							"cuantos": 1
+						}
+					]
+				}
+			]
 		},
 		{
 			"id": "la_anilla_del_buitre",

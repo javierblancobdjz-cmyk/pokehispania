@@ -1,6 +1,7 @@
 # 35. Tipo HABLAR con quien la da: Herminia, la guía, en Villarreal de San Carlos, recibe la lata de su hermano.
 # Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
-# Lo que dice según las perrunillas que queden (12, de 8 a 11, menos de 8) y sus tres premios llegan con la lata que cuenta (pieza 2): hoy, las doce y dos caldos (la miel llega con las plantas, pieza 7).
+# Cuenta las perrunillas que llegan («segun» y «tramos»): doce, de ocho a once, o menos de ocho; dice y paga según el tramo, y se queda la lata.
+# Los premios son caldos y ungüentos hasta que haya miel (las plantas, pieza 7).
 # Dato contrastado: Villarreal de San Carlos lo fundó Carlos III para proteger a los viajeros de los bandoleros, entre el puerto de la Serrana y el Puente del Cardenal (Ministerio para la Transición Ecológica, historia de Monfragüe).
 
 id: la_guia_herminia
@@ -15,8 +16,10 @@ caduca_bandera: vencido_herminia_buitrera
 persona: herminia_villarreal
 
 resumen: Dale a Herminia, la guía de Villarreal de San Carlos, la lata de perrunillas de su hermano Lucio.
-texto_inicio: Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver... | Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.
+texto_inicio: Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver...
+segun: perrunilla
+tramos: 12 > Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas. > caldo:3 || 8 > Herminia: Mi hermano siempre manda doce. Aquí hay [n]. ¿Te las has comido tú o el porquero? > caldo:2 || 0 > Herminia: ¿[N]? Esto no es una lata, es un rumor de lata. > unguento:1
 texto_fin: Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.
 
-recompensa: caldo:2
+recompensa:
 bandera: lata_entregada
