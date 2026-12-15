@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 40,
+			"ay": 59,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 40,
+			"ay": 59,
 			"dir": "abajo"
 		}
 	],
@@ -44,7 +44,8 @@
 			"puesto": "menacho_farmacia",
 			"texto": [
 				"Maite: Farmacia. Por la mañana despacho aquí y por la noche hago guardia de enfermera en el hospital.",
-				"Si me ves bostezar no es por ti."
+				"Si me ves bostezar no es por ti.",
+				"En la calle Menacho nos conocemos todos: la Conchi me guarda el periódico y yo le guardo las tiritas."
 			]
 		},
 		{

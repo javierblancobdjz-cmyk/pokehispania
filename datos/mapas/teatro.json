@@ -21,16 +21,16 @@
 			"x": 6,
 			"y": 10,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 33,
+			"ay": 59,
 			"dir": "abajo"
 		},
 		{
 			"x": 7,
 			"y": 10,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 33,
+			"ay": 59,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"id": "acomodador_teatro",
 			"nombre": "el acomodador",
 			"texto": [
-				"Acomodador: Hoy hay ensayo y se puede mirar. En Carnaval aquí no cabe un alfiler: es el concurso de murgas."
+				"Acomodador: Hoy hay ensayo y se puede mirar. En Carnaval aquí no cabe un alfiler: es el concurso de murgas.",
+				"Este teatro se inauguró el 30 de octubre de 1886. Se quemó en 1936, lo levantaron otra vez y volvió a abrir en 1993 después de una reforma muy grande."
 			]
 		},
 		{

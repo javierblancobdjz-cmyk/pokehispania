@@ -1364,5 +1364,14 @@
 			"Agua clara. En el fondo se ven piedras y algo que se mueve."
 		],
 		"nombre": "agua lisa (sin nenúfares ni piedras sueltas)"
+	},
+	"ǽ": {
+		"sprite": "casillas/capilla",
+		"solido": true,
+		"color": "e0a030",
+		"nombre": "capilla lateral (catedral)",
+		"mirar": [
+			"Una capilla lateral, con su retablito y su reja. Huele a cera y a siglos."
+		]
 	}
 }

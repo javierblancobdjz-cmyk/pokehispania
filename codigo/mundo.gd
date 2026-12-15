@@ -232,7 +232,7 @@ func transitable(x: int, y: int) -> bool:
 	if casilla(x, y).get("vadear", false) and not Partida.bandera("poder_vadear"):
 		return false  # las pasaderas: solo con el poder «Vadear» (codigo/guardianes.gd)
 	var o = objeto_en(x, y)
-	return o == null or str(o.get("oculto", "")) == "si"  # un objeto escondido no estorba
+	return o == null or str(o.get("oculto", "")) == "si" or str(o.get("pisable", "")) == "si"  # un objeto escondido no estorba; lo que cuelga del techo («pisable: si», la lámpara de la Catedral), tampoco
 
 func activo() -> bool:
 	return visible and not bloqueado and not moviendo and principal.pila.is_empty()

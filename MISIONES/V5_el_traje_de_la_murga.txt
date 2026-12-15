@@ -11,6 +11,6 @@ persona: letrista_murga
 objeto: el traje de la murga
 resumen: Lleva el traje que ha cosido doña Matilde al letrista de la murga, en el Teatro López de Ayala.
 texto_inicio: Doña Matilde: Mira, criatura: el traje del letrista de la murga, con las lentejuelas cosidas una a una. | Llévaselo al teatro López de Ayala, que ensayan hoy. Y que no lo arrastre.
-texto_pendiente: Doña Matilde: Al teatro, junto al quiosco de San Francisco. Y sin correr, que se arruga.
+texto_pendiente: Doña Matilde: Al teatro, en la calle Menacho, el del rótulo grande. Y sin correr, que se arruga.
 texto_fin: Letrista: ¡El traje! Doña Matilde cose mejor que yo escribo. | En Carnaval cada murga sale con su disfraz, y media ciudad se viste también. Toma, por el paseo.
 recompensa: perras:40

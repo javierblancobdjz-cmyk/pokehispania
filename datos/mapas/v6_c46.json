@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 62,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 62,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "la Petronila",
 			"texto": [
 				"Petronila: Aquí se ha cocido el pan de esta calle desde antes de mi abuela.",
-				"Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo."
+				"Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo.",
+				"Y el pito de caña que hay en el saco es de la murga. Se lo dejaron aquí «para que no se perdiera». Pues ahí sigue."
 			]
 		},
 		{
