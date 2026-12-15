@@ -3520,6 +3520,12 @@
 			"x": 9,
 			"y": 5
 		},
+		"dra_blanco_guia": {
+			"nombre": "la Dra. Blanco",
+			"mapa": "laboratorio",
+			"x": 9,
+			"y": 2
+		},
 		"guarda_campo": {
 			"nombre": "el guarda de campo",
 			"mapa": "llanos",

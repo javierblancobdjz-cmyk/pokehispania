@@ -150,7 +150,7 @@ func aplicar(d: Variant) -> bool:
 	for k in ["x", "y", "pasos", "charla_visto"]:
 		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
 			datos[k] = int(d[k])
-	for k in ["cuaderno", "banderas"]:
+	for k in ["cuaderno", "banderas", "estudio"]:  # «estudio»: la guía de la Dra. Blanco (codigo/estudio.gd)
 		if typeof(d.get(k)) == TYPE_DICTIONARY:
 			datos[k] = d[k]
 	if typeof(d.get("marcas")) == TYPE_DICTIONARY:
@@ -287,12 +287,14 @@ func tiene_cuaderno() -> bool:
 	return bandera("cuaderno")
 
 func marcar_vista(especie: String) -> void:
+	load("res://codigo/estudio.gd").al_ver(especie)  # la guía: verla de día y de noche
 	if tiene_cuaderno() and not datos["cuaderno"].has(especie):
 		datos["cuaderno"][especie] = "vista"
 
 func marcar_capturada(especie: String) -> void:
 	if tiene_cuaderno():
 		datos["cuaderno"][especie] = "capturada"
+		load("res://codigo/estudio.gd").comprobar(especie)  # la guía: quizá ya tenía hecha su tarea
 
 ## Añade una alimaña: al equipo si hay hueco (6), si no a la caja del laboratorio. Devuelve dónde ha ido.
 ## Marca de campo de una especie en el Cuaderno («anillado», «con collar»).

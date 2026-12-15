@@ -1,0 +1,29 @@
+{
+	"_leeme": "Guía de la Dra. Blanco (15-12, solo beta). Una alimaña está ESTUDIADA cuando se ha capturado alguna forma de su familia y se ha hecho su tarea. «tareas»: familia (su primera forma) -> tipo de tarea: dia_noche (verla de día y de noche), combates (ganar 3 combates con ella), ensenar (hablar con «quien» llevándola en el equipo), dra (llevársela a la Dra. Blanco del laboratorio), vencer (las que no se capturan: cuenta al vencerla). La familia que no esté aquí no entra en la cuenta (hoy, el Alacranzo, que aún no sale). «fichas»: lo que añade la ficha ampliada (come, sirve); si falta, se deja en blanco: no se inventa.",
+	"combates": 3,
+	"premios": [25, 50, 75, 100],
+	"expertos": {
+		"ulpiano": "Ulpiano, el anillador",
+		"barquero_lucio": "Lucio, el barquero del Tajo",
+		"tia_remedios": "la tía Remedios"
+	},
+	"tareas": {
+		"raposin": {"tipo": "dra"}, "chapotin": {"tipo": "dra"}, "ocelin": {"tipo": "dra"}, "orejarroja": {"tipo": "dra"},
+		"pincelin": {"tipo": "vencer"}, "hombrera": {"tipo": "vencer"},
+		"pinchurro": {"tipo": "dia_noche"}, "rayon": {"tipo": "dia_noche"}, "anillona": {"tipo": "dia_noche"}, "ululin": {"tipo": "dia_noche"}, "branquilla": {"tipo": "dia_noche"},
+		"pedorrin": {"tipo": "ensenar", "quien": "ulpiano"}, "uniblanca": {"tipo": "ensenar", "quien": "ulpiano"}, "zancanegra": {"tipo": "ensenar", "quien": "ulpiano"}, "rastrojin": {"tipo": "ensenar", "quien": "ulpiano"}, "calvorote": {"tipo": "ensenar", "quien": "ulpiano"}, "abantillo": {"tipo": "ensenar", "quien": "ulpiano"}, "capuchon": {"tipo": "ensenar", "quien": "ulpiano"},
+		"barbillo": {"tipo": "ensenar", "quien": "barquero_lucio"}, "pescadin": {"tipo": "ensenar", "quien": "barquero_lucio"}, "galapozo": {"tipo": "ensenar", "quien": "barquero_lucio"},
+		"santateresa": {"tipo": "ensenar", "quien": "tia_remedios"}, "chicharrona": {"tipo": "ensenar", "quien": "tia_remedios"}, "bolotero": {"tipo": "ensenar", "quien": "tia_remedios"},
+		"bueyerita": {"tipo": "combates"}, "garzona": {"tipo": "combates"}, "crotorin": {"tipo": "combates"}, "chispero": {"tipo": "combates"}, "gazapin": {"tipo": "combates"}, "rabonegro": {"tipo": "combates"}, "gabatin": {"tipo": "combates"}, "perdigon": {"tipo": "combates"}, "cuchareta": {"tipo": "combates"}, "juncalina": {"tipo": "combates"}, "procesiona": {"tipo": "combates"}, "corcinin": {"tipo": "combates"}, "gusarron": {"tipo": "combates"}
+	},
+	"frases_experto": {
+		"ulpiano": "Ulpiano: ¡Anda, un {n}! Déjame que le mire el ala… Así, sin apretar. Apunta: está sano y bien emplumado.",
+		"barquero_lucio": "Lucio: Un {n}. De esos sé yo algo, que llevo media vida en el río. Mira cómo busca el agua.",
+		"tia_remedios": "Tía Remedios: ¡Un {n}! Bichos de estos los he visto yo toda la vida en el campo. Míralo bien, que tiene su oficio."
+	},
+	"fichas": {
+		"gusarron": {"come": "Madera muerta y podrida de roble y otros árboles de hoja ancha."},
+		"cornucapa": {"come": "Nada: mientras es pupa no come."},
+		"capullona": {"come": "Nada: mientras es pupa no come."}
+	}
+}

@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.50": [
+		{"que": "Alimañas «estudiadas»", "donde": "Menú, Cuaderno: círculo gris (vista), azul (capturada) u oliva (estudiada) y barra de la guía.", "mirar": "Capturar ya no basta: cada familia tiene una tarea corta. Las partidas de antes empiezan en cero."},
+		{"que": "La tarea de cada alimaña", "donde": "Cuaderno: elige una alimaña vista y pulsa Aceptar para ver su estudio.", "mirar": "Verla de día y de noche, ganar 3 combates, enseñársela a quien sabe o llevársela a la Dra. Blanco."},
+		{"que": "La Dra. Blanco, en el laboratorio", "donde": "Laboratorio de Badajoz, a la derecha: háblale con el Cuaderno.", "mirar": "Premios al 25, 50, 75 y 100 %: prismáticos, cámara, redes finas y el título Gran Naturalista.", "mapa": "laboratorio 9,3"},
+		{"que": "Quien sabe, la mira", "donde": "Lleva un ave rara a Ulpiano (Llanos), un pez al barquero del Tajo o un bicho a la tía Remedios.", "mirar": "La mira antes de decir lo suyo y queda estudiada. Textos provisionales."},
+		{"que": "Prismáticos buenos", "donde": "Premio del 25 %. Después, en cualquier camino con un entrenador que reta al verte.", "mirar": "Las casillas que vigila salen con una banda rojiza: se ve por dónde pasar sin que te pare."}
+	],
 	"0.6.49": [
 		{"que": "Nueve formas nuevas", "donde": "En el Cuaderno, de la 56 a la 64: rana, corzo, salamandra, procesionaria y ciervo volante.", "mirar": "Cada familia tiene ya tres formas. Nombres y dibujos provisionales: di cuáles cambias."},
 		{"que": "La rana crece en tres pasos", "donde": "Río de Badajoz y Vegas: captura una Cuchareta y súbela al nivel 5, y luego al 10.", "mirar": "Renacuajo, Saltacola (con patas y cola) y Charquera. El Lengüetazo lo aprende al ser Saltacola."},

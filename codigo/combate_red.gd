@@ -49,7 +49,8 @@ func _bucle() -> void:
 	queue_redraw()
 	retador = {"nombre": str(Red.nombre_rival), "sprite": "personas/jugador_abajo"}
 	await _presentacion()
-	await P.decir("¡Combate amistoso contra %s!" % Red.nombre_rival)
+	Red.enviar_titulo()  # quien tiene la guía entera lo dice
+	await P.decir("¡Combate amistoso contra %s!" % Red.rival_con_titulo())
 	var fin := ""
 	while fin == "":
 		var e := await _mi_eleccion()
@@ -134,7 +135,7 @@ func _foto(texto: String) -> Dictionary:
 
 func _resolver(ea: Dictionary, eb: Dictionary) -> Dictionary:
 	var ev: Array = []
-	var nombres := {"a": _mi_nombre(), "b": Red.nombre_rival}
+	var nombres := {"a": _mi_nombre(), "b": Red.rival_con_titulo()}
 	var equipos := {"a": mi_equipo, "b": su_equipo}
 	var elec := {"a": ea, "b": eb}
 	if str(ea.get("tipo", "")) == "rendirse":

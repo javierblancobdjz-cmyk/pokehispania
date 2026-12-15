@@ -76,6 +76,16 @@
 			"nombre": "el ayudante"
 		},
 		{
+			"x": 9,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/dra",
+			"guion": "estudio_dra",
+			"id": "dra_blanco_guia",
+			"nombre": "la Dra. Blanco",
+			"si_bandera": "cuaderno"
+		},
+		{
 			"x": 2,
 			"y": 1,
 			"tipo": "invisible",

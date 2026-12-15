@@ -227,3 +227,16 @@ func direcciones() -> Array:
 		if d.contains(".") and not d.begins_with("127.") and not d.begins_with("169.254."):
 			lista.append(d)
 	return lista
+
+## El título de la guía («Gran Naturalista», codigo/estudio.gd) viaja como un mensaje más de la sala: no toca el servidor.
+func enviar_titulo() -> void:
+	var ti: String = load("res://codigo/estudio.gd").titulo()
+	if ti != "":
+		enviar("titulo", {"t": ti})
+
+## El nombre del rival, con su título detrás si lo ha mandado.
+func rival_con_titulo() -> String:
+	var l: Array = buzon.get("titulo", [])
+	if l.is_empty():
+		return nombre_rival
+	return "%s · %s" % [nombre_rival, str((l.back() as Dictionary).get("t", "")).substr(0, 24)]

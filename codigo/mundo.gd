@@ -725,6 +725,7 @@ func texto_mirar(x: int, y: int) -> Array:
 
 func _guion(o: Dictionary) -> void:
 	var P = principal
+	await load("res://codigo/estudio.gd").al_hablar(self, o)  # la guía: quien sabe de la que llevas la mira antes de decir lo suyo
 	if await Misiones.al_hablar(P, o):
 		return
 	if await _guion_de_ruta(o):
@@ -757,6 +758,8 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"estudio_dra":  # la Dra. Blanco del laboratorio: tareas de estudio y premios de la guía (codigo/estudio.gd)
+			await load("res://codigo/estudio.gd").guion_dra(self, o)
 		"lince_dra", "lince_senal":  # la segunda cámara trampa y las señales de los tres pasos (codigo/lince.gd)
 			await load("res://codigo/lince.gd").guion(self, o)
 		"minijuego":  # un minijuego a pantalla completa (codigo/minijuegos.gd): la línea «juego: tajo» dice cuál

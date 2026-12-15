@@ -5,6 +5,7 @@ signal cerrado(valor)
 
 const UI = preload("res://codigo/ui.gd")
 const Leyendas = preload("res://codigo/leyendas.gd")
+const Estudio = preload("res://codigo/estudio.gd")  ## la guía de la Dra. Blanco: estado «estudiada» y tareas
 
 const VISIBLES := 13
 
@@ -12,6 +13,7 @@ var sel := 0
 var desde := 0
 var apuntes: Array = []   ## líneas que han dejado las misiones cumplidas («apunte:» en la ficha); si hay, van en la primera fila
 
+var pag_ficha := 0        ## 0: la ficha de siempre; 1: el estudio de esa alimaña (tarea y ficha ampliada). Se cambia con Aceptar
 var pag_leyenda := 0      ## qué leyenda se está mirando (fila «Leyendas»; se pasa con izquierda y derecha)
 
 ## La fila «Leyendas» va la primera, siempre que el juego traiga alguna (aunque no se haya conseguido ninguna).
@@ -44,6 +46,8 @@ func _ready() -> void:
 
 func entrada(a: String) -> void:
 	var n: int = Datos.orden_alimanas.size() + _extra()
+	if a in ["arriba", "abajo"]:
+		pag_ficha = 0
 	match a:
 		"arriba":
 			sel = max(0, sel - 1)
@@ -59,6 +63,8 @@ func entrada(a: String) -> void:
 			# En el móvil el cuaderno solo tiene arriba, abajo, Volver y Aceptar: Aceptar pasa a la leyenda siguiente (y da la vuelta).
 			if _en_leyendas() and Leyendas.todas().size() > 1:
 				pag_leyenda = (pag_leyenda + 1) % Leyendas.todas().size()
+			elif sel >= _extra() and _estado(Datos.orden_alimanas[sel - _extra()]) != "":
+				pag_ficha = 1 - pag_ficha  # la ficha y su estudio
 		"cancelar", "menu":
 			cerrado.emit(-1)
 	if sel < desde:
@@ -82,13 +88,23 @@ func _draw() -> void:
 		if _estado(id) == "capturada":
 			capturadas += 1
 	UI.texto_t(self, Vector2(24, 16), "Cuaderno de campo", 36, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
-	# Contadores: «Vistas n · Capturadas n · de n», con los números en pastilla negra.
+	# Contadores: «Vistas n · Capturadas n · Estudiadas n · de n», con los números en pastilla negra.
+	var cu: Dictionary = Estudio.cuenta()
 	var x := 940.0
-	for par in [["de", str(Datos.orden_alimanas.size())], ["Capturadas", str(capturadas)], ["Vistas", str(vistas)]]:
-		x -= UI.contador(self, x, 40, par[1], 20) + 8
-		var w := UI.ancho_t(par[0], 20)
-		UI.texto_t(self, Vector2(x - w, 26), par[0], 20, UI.T_GRIS)
-		x -= w + 22
+	for par in [["de", str(Datos.orden_alimanas.size())], ["Estudiadas", str(int(cu["estudiadas"]))], ["Capturadas", str(capturadas)], ["Vistas", str(vistas)]]:
+		x -= UI.contador(self, x, 32, par[1], 17) + 6
+		var w := UI.ancho_t(par[0], 17)
+		UI.texto_t(self, Vector2(x - w, 20), par[0], 17, UI.T_GRIS)
+		x -= w + 14
+	# La barra de estudiadas, con los hitos del 25, 50, 75 y 100 % (los premios de la Dra. Blanco).
+	var rb := Rect2(500, 56, 420, 12)
+	var pc: float = Estudio.porcentaje()
+	draw_style_box(UI._estilo(Color("deded6"), 6.0, 2.0, UI.T_TINTA), rb)
+	if pc > 0.0:
+		draw_style_box(UI._estilo(UI.OLIVA, 4.0, 0, UI.OLIVA), Rect2(rb.position + Vector2(2, 2), Vector2(maxf(8.0, (rb.size.x - 4.0) * pc / 100.0), 8)))
+	for h in [25, 50, 75]:
+		draw_line(Vector2(rb.position.x + rb.size.x * h / 100.0, rb.position.y - 3), Vector2(rb.position.x + rb.size.x * h / 100.0, rb.end.y + 3), UI.T_TINTA, 2.0)
+	UI.texto_t(self, Vector2(400, 50), "Guía %d %%" % int(floor(pc + 0.001)), 16, UI.OLIVA.darkened(0.25), 92, HORIZONTAL_ALIGNMENT_RIGHT, 900)
 	# Lista
 	UI.caja_p(self, Rect2(16, 80, 300, 622))
 	for k in VISIBLES:
@@ -107,12 +123,17 @@ func _draw() -> void:
 				UI.texto_t(self, Vector2(34, y + 2), "Apuntes (%d)" % apuntes.size(), 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			continue
 		var id: String = Datos.orden_alimanas[i]
-		var est := _estado(id)
+		var est: String = Estudio.estado(id)
 		var nombre := str(Datos.alimanas[id]["nombre"]) if est != "" else "— — —"
 		UI.texto_t(self, Vector2(34, y + 6), "%02d" % (i + 1), 20, UI.T_GRIS)
 		UI.texto_t(self, Vector2(74, y + 2), nombre, 25, UI.T_TINTA if est != "" else UI.T_GRIS)
-		if est == "capturada":
-			draw_circle(Vector2(290, y + 20), 8, UI.OLIVA, true, -1.0, true)
+		# Círculo de estado: gris, vista; pizarra, capturada; oliva, estudiada.
+		if est == "estudiada":
+			draw_circle(Vector2(290, y + 20), 9, UI.T_TINTA, true, -1.0, true)
+			draw_circle(Vector2(290, y + 20), 7, UI.OLIVA, true, -1.0, true)
+		elif est == "capturada":
+			draw_circle(Vector2(290, y + 20), 9, UI.T_TINTA, true, -1.0, true)
+			draw_circle(Vector2(290, y + 20), 7, UI.PIZARRA, true, -1.0, true)
 		elif est == "vista":
 			draw_arc(Vector2(290, y + 20), 7, 0, TAU, 20, UI.T_GRIS, 3, true)
 	# Ficha
@@ -138,6 +159,10 @@ func _draw() -> void:
 	if _estado(ids) == "":
 		UI.texto_t(self, Vector2(324, 360), "Todavía no la has visto.", 28, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
 		return
+	if pag_ficha == 1:
+		_pintar_estudio(ids)
+		return
+	UI.texto_t(self, Vector2(324, 256), "Aceptar: su estudio", 16, UI.T_GRIS, 600, HORIZONTAL_ALIGNMENT_RIGHT)
 	UI.fila(self, Rect2(344, 100, 176, 176), Color("e4ecd6"), 16.0)
 	UI.alimana(self, Arte.alimana(ids), Vector2(352, 108), 5.0)
 	UI.texto_t(self, Vector2(540, 96), f["nombre"], 36, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
@@ -147,7 +172,7 @@ func _draw() -> void:
 	var wt := UI.ancho_t(tipo, 20) + 28
 	UI.pastilla(self, Rect2(540, 214, wt, 32), tipo, 20, false, Datos.color_tipo(f["tipo"]), UI.BLANCO, false)
 	UI.texto_t(self, Vector2(540 + wt + 14, 218), Datos.nombre_rareza(f["rareza"]), 22)
-	UI.texto_t(self, Vector2(540, 252), ("Capturada" + ((" · " + Partida.marca_de(ids)) if Partida.marca_de(ids) != "" else "")) if _estado(ids) == "capturada" else "Vista, sin capturar", 20, UI.OLIVA.darkened(0.25) if _estado(ids) == "capturada" else UI.T_GRIS)
+	UI.texto_t(self, Vector2(540, 252), (("Estudiada" if Estudio.estudiada(ids) else "Capturada") + ((" · " + Partida.marca_de(ids)) if Partida.marca_de(ids) != "" else "")) if _estado(ids) == "capturada" else ("Vista y estudiada" if Estudio.estudiada(ids) else "Vista, sin capturar"), 20, UI.OLIVA.darkened(0.25) if _estado(ids) == "capturada" else UI.T_GRIS)
 	var y := 296.0
 	var etapa := "Etapa: %s" % f["etapa"]
 	var destino := str(f.get("evoluciona_a", ""))
@@ -165,7 +190,44 @@ func _draw() -> void:
 		y += UI.alto_parrafo_t(cuerpo, 576, 22) + 10
 	var fuente := str(f.get("fuente", ""))
 	if fuente != "":
-		UI.parrafo_t(self, Vector2(346, max(y - 4, 656.0)), "Datos: " + fuente, 576, 16, UI.T_GRIS)
+		UI.parrafo_t(self, Vector2(346, max(y - 4, 640.0) if fuente.length() > 110 else max(y - 4, 656.0)), "Datos: " + fuente, 420 if fuente.length() <= 60 else 576, 16, UI.T_GRIS, 700, 2 if y > 600.0 else -1)
+
+## El estudio de una alimaña (segunda página de su ficha): la tarea de la Dra. Blanco con sus pasos y, si ya está
+## estudiada, la ficha ampliada (dónde vive, qué come, para qué sirve en el campo y cómo crece). Lo que no se sabe no sale.
+func _pintar_estudio(ids: String) -> void:
+	var f: Dictionary = Datos.alimanas[ids]
+	UI.fila(self, Rect2(344, 100, 104, 104), Color("e4ecd6"), 14.0)
+	UI.alimana(self, Arte.alimana(ids), Vector2(348, 104), 3.0)
+	UI.texto_t(self, Vector2(466, 100), str(f["nombre"]), 32, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	var est: String = Estudio.estado(ids)
+	var rot: String = {"estudiada": "Estudiada", "capturada": "Capturada", "vista": "Vista"}.get(est, "")
+	var col: Color = {"estudiada": UI.OLIVA, "capturada": UI.PIZARRA}.get(est, UI.T_GRIS)
+	UI.pastilla(self, Rect2(466, 150, UI.ancho_t(rot, 20) + 28, 32), rot, 20, false, col, UI.BLANCO, false)
+	var y := 224.0
+	UI.texto_t(self, Vector2(346, y), "TAREA DE ESTUDIO · DRA. BLANCO", 18, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	y += 32
+	var pasos: Array = Estudio.pasos(ids)
+	if pasos.is_empty():
+		UI.parrafo_t(self, Vector2(346, y), "La Dra. Blanco todavía no pide nada de esta: no sale por la región.", 576, 20, UI.T_GRIS)
+		y += 34
+	for p in pasos:
+		var r := Rect2(346, y + 2, 24, 24)
+		draw_style_box(UI._estilo(UI.OLIVA if bool(p[1]) else UI.TARJETA, 6.0, 2.5, UI.T_TINTA), r)
+		if bool(p[1]):
+			draw_polyline(PackedVector2Array([r.position + Vector2(5, 12), r.position + Vector2(10, 18), r.position + Vector2(19, 6)]), UI.BLANCO, 3.0, true)
+		UI.texto_t(self, Vector2(382, y), str(p[0]), 21, UI.T_TINTA if bool(p[1]) else UI.T_GRIS)
+		y += 34
+	if est == "estudiada":
+		UI.texto_t(self, Vector2(346, y), "¡Estudiada!", 20, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+		y += 40
+		for par in Estudio.ficha(ids):
+			UI.texto_t(self, Vector2(346, y), str(par[0]).to_upper(), 17, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			y += 24
+			UI.parrafo_t(self, Vector2(346, y), str(par[1]), 576, 20)
+			y += UI.alto_parrafo_t(str(par[1]), 576, 20) + 10
+	else:
+		UI.parrafo_t(self, Vector2(346, y + 8), "Cuando esté estudiada, aquí saldrá su ficha entera: dónde vive, qué come y cómo crece.", 576, 18, UI.T_GRIS)
+	UI.texto_t(self, Vector2(324, 664), "Aceptar: volver a su ficha", 16, UI.T_GRIS, 600, HORIZONTAL_ALIGNMENT_RIGHT)
 
 ## Los nombres de los tipos a los que «tipo» pega mucho (mas = true) o poco (mas = false), en el orden de la tabla.
 static func tipos_que(tipo: String, mas: bool) -> Array:

@@ -191,6 +191,8 @@ func pintar(M, cam: Vector2) -> void:
 	var z: float = M.scale.x
 	var vista: Vector2 = M.pantalla * z
 	var px := T * z / 16.0
+	if Partida.bandera("prismaticos_buenos") and not tapado:
+		_pinta_miradas(M, cam, z)
 	for o in M.mapa.get("objetos", []):
 		if (tapado and not is_same(o, _llama)) or Misiones.marca(o) != "":
 			continue
@@ -204,3 +206,17 @@ func pintar(M, cam: Vector2) -> void:
 			continue
 		var vaiven := roundf(sin(Time.get_ticks_msec() / 320.0)) * px
 		M._pintar_icono(tex, Vector2(arriba.x + T * z / 2.0, arriba.y - 4.0 * px + vaiven), tex.get_width() * px)
+
+## Con los prismáticos buenos (premio del 25 % de la guía, codigo/estudio.gd) se ve hasta dónde mira cada entrenador
+## que reta al verte: una banda clara sobre las casillas que vigila. Mismas cuentas que mundo.quien_me_ve().
+func _pinta_miradas(M, cam: Vector2, z: float) -> void:
+	for o in M.mapa.get("objetos", []):
+		var n := int(o.get("vista", 0))
+		if n <= 0 or not M.objeto_visible(o) or str(o.get("guion", "")) != "combate" or Partida.bandera("vencido_" + str(o.get("id", ""))):
+			continue
+		var v: Vector2i = M.VEC.get(Vida.mira_de(M, o), Vector2i(0, 1))
+		for k in range(1, n + 1):
+			var ca := Vector2i(int(o["x"]), int(o["y"])) + v * k
+			if not M.transitable(ca.x, ca.y):
+				break
+			M.draw_rect(Rect2((Vector2(ca) * T - cam) * z + Vector2(3, 3) * z / 3.0, Vector2(T, T) * z - Vector2(6, 6) * z / 3.0), Color(0.77, 0.34, 0.23, 0.26))

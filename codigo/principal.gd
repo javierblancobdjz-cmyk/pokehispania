@@ -741,6 +741,9 @@ func combatir(rival: Dictionary, salvaje: bool, aviso_red: String = "", al_perde
 	var res: String = await c.terminado
 	cerrar(c)
 	load("res://codigo/lince.gd").tras_combate(mundo, res)  # el Viejo del Risco no sale hasta que se ganan combates en su sierra
+	load("res://codigo/estudio.gd").tras_combate(c, res)  # la guía: victorias con ella, y las que no se capturan
+	if res != "derrota":
+		await load("res://codigo/estudio.gd").avisar(self)
 	if res == "derrota":
 		await Tiempo.desmayo(self, al_perder)  # transición suave: se despierta en el sitio de descanso más cercano
 	mundo.bloqueado = antes
