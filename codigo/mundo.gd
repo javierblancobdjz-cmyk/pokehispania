@@ -579,6 +579,13 @@ func elegir_atajo() -> void:
 func interactuar() -> void:
 	var v: Vector2i = VEC[dir]
 	var o = objeto_en(jx + v.x, jy + v.y)
+	if o == null and Companera.casilla(self) == Vector2i(jx + v.x, jy + v.y):
+		# Mirando a la alimaña que te sigue: hace su gesto, suena y se cuenta lo que hace.
+		bloqueado = true
+		await Companera.reaccionar(self)
+		bloqueado = false
+		queue_redraw()
+		return
 	if o == null:
 		# No hay nadie ni nada puesto: se mira la casilla (un árbol, una fuente, la muralla, un monumento).
 		var visto: Array = texto_mirar(jx + v.x, jy + v.y)
@@ -1632,7 +1639,10 @@ func _pintar_jugador(pj: Vector2, tinte: Color = Color.WHITE) -> void:
 func _pintar_seguidores(cam: Vector2) -> void:
 	var detras := _seguidores()
 	if detras.is_empty():
-		return
+		var comp = Companera.cosa(self)  # sin acompañante de misión, va detrás la primera alimaña del equipo
+		if comp == null:
+			return
+		detras = [comp]
 	var px := T / 16.0
 	var avance := 1.0
 	if moviendo:
@@ -1671,7 +1681,11 @@ func _pintar_seguidores(cam: Vector2) -> void:
 			tex = Arte.textura(ruta)
 		if tex != null:
 			# Solo se vuelven los que tienen dibujo de lado propio (miran a la izquierda, como las alimañas).
-			UI.sprite(self, tex, p, float(T) / tex.get_width(), bool(o.get("_der", false)) and Arte.textura(ruta + "_paso1") != null)
+			var vuelta: bool = bool(o.get("_der", false)) and (Arte.textura(ruta + "_paso1") != null or o.has("_companera"))
+			if o.has("_companera"):  # la alimaña que te sigue: su gesto al mirarla
+				p += Companera.desplazo()
+				vuelta = vuelta != Companera.vuelta()
+			UI.sprite(self, tex, p, float(T) / tex.get_width(), vuelta)
 
 ## Adornos que no están en el mapa: matas, flores y piedras en la hierba; orilla de arena, juncos,
 ## nenúfares y rocas en el agua. Salen de la posición de la casilla, no hay que colocarlos a mano.

@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.23": [
+		{"que": "Tu primera alimaña te sigue", "donde": "En cualquier mapa de fuera: da un paso y va detrás. En las casas pequeñas se queda en la puerta.", "mirar": "Gírate hacia ella y pulsa Hablar·Ver: hace su gesto, suena su grito y sale una frase suya."},
+		{"que": "Quitar la alimaña de detrás", "donde": "Menú: «Alimaña detrás: sí / no». Queda guardado con la partida.", "mirar": "Ponla en «no» y anda: ya no te sigue. Con un acompañante de misión (Canelo) tampoco sale."}
+	],
 	"0.6.22": [
 		{"que": "Juego: cruzar la cañada", "donde": "Cañada real, al este de la Sierra de San Pedro (salida nueva). Te llevo ante la valla.", "mirar": "Cruza las seis filas de ovejas. Si una te toca: balido y a la valla. Arriba, el pastor da premio.", "mapa": "canada_real 6,13"},
 		{"que": "Juego: la montanera", "donde": "Encinar nuevo al este de la Dehesa del norte. Te llevo junto al porquero: habla con él.", "mirar": "30 s de bellotas. El jabalí que te ve de frente suelta «!» y embiste: pierdes la mitad. Con 8 pasas.", "mapa": "montanera 2,6"}

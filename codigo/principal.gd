@@ -383,6 +383,7 @@ func abrir_menu() -> void:
 		return
 	mundo.bloqueado = true
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
+	opciones.insert(9, "Alimaña detrás")  # la primera del equipo te sigue (codigo/companera.gd): se puede quitar
 	if tactil != null:
 		opciones.insert(9, "Vibración")  # solo con botones en pantalla
 		opciones.insert(10, "Colocar mandos")
@@ -395,6 +396,9 @@ func abrir_menu() -> void:
 	while true:
 		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
 		Sonido.poner_en_menu(opciones)
+		for i in opciones.size():
+			if str(opciones[i]).begins_with("Alimaña detrás"):
+				opciones[i] = "Alimaña detrás: sí" if Companera.puesta() else "Alimaña detrás: no"
 		if tactil != null:
 			for i in opciones.size():
 				if str(opciones[i]).begins_with("Vibración"):
@@ -437,6 +441,11 @@ func abrir_menu() -> void:
 		elif que.begins_with("Aviso de misión"):
 			# Se enciende o se apaga la flecha que señala el siguiente paso; queda guardado con la partida.
 			Partida.datos["guia"] = not Partida.guia_activa()
+			Partida.guardar_solo()
+			mundo.queue_redraw()
+		elif que.begins_with("Alimaña detrás"):
+			# La primera alimaña del equipo va detrás o no; queda guardado con la partida.
+			Partida.datos["companera"] = not Companera.puesta()
 			Partida.guardar_solo()
 			mundo.queue_redraw()
 		elif que.begins_with("Vibración"):

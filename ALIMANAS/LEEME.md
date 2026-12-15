@@ -178,3 +178,10 @@ Hay ocho, siempre los mismos: `baja_ataque`, `baja_defensa`, `baja_precision` (a
 ## Ojo con las partidas guardadas
 
 Cambiar números, textos o ataques no rompe ninguna partida. Cambiar un `id` o borrar una ficha sí: las alimañas que los jugadores ya tienen se guardan por su `id`.
+
+## La alimaña que te sigue (15-12-2026)
+
+La primera del equipo va detrás del jugador. Al mirarla con Hablar·Ver hace un gesto, suena su grito y sale una frase
+de lo que hace. El gesto (`salto`, `sacudida` o `ladeo`) y la frase de cada especie están en `datos/companera.json`
+(`{n}` es su nombre o su mote). **Al añadir una alimaña nueva hay que ponerle ahí su gesto y su frase**: lo comprueba
+`pruebas/companera.gd`. Las frases de hoy son provisionales (escritas por Claude), por revisar con la revisión biológica.

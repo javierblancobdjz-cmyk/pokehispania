@@ -157,6 +157,7 @@ func _tocado(M) -> void:
 	M.dir = ini.split(" ")[1] if ini.split(" ").size() > 1 else "arriba"
 	M.pos_visual = Vector2(a.x, a.y) * T
 	M.moviendo = false
+	M._estela.clear()  # quien venga detrás (la alimaña que te sigue) reaparece al dar un paso
 	_abajo = true
 	M.queue_redraw()
 	await M.funde(0.0, 0.16)

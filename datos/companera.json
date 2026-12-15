@@ -1,0 +1,175 @@
+{
+	"_leeme": "La primera alimaña del equipo va detrás del jugador (codigo/companera.gd). Al girarse hacia ella y pulsar Hablar·Ver hace su «gesto» (salto, sacudida o ladeo), suena su grito y sale su «frase» ({n} = su nombre o su mote). «casa_pequena_lado»: en un interior cuyo lado corto mide eso o menos no entra (se queda en la puerta). Textos provisionales, por revisar con el encargo de revisión biológica.",
+	"casa_pequena_lado": 9,
+	"gesto_s": 0.8,
+	"por_defecto": {
+		"gesto": "salto",
+		"frase": "{n} te mira y espera a ver por dónde tiras."
+	},
+	"especies": {
+		"pincelin": {
+			"gesto": "salto",
+			"frase": "{n} menea el rabino corto y ronronea. Sí, criatura: los linces también ronronean."
+		},
+		"pardillama": {
+			"gesto": "ladeo",
+			"frase": "{n} mueve los pinceles de las orejas. Está oyendo a un conejo que tú ni hueles."
+		},
+		"lincandela": {
+			"gesto": "sacudida",
+			"frase": "{n} se sienta y se relame una pata, despacino. Las patillas le cuelgan como barbas."
+		},
+		"chapotin": {
+			"gesto": "salto",
+			"frase": "{n} pía bajino, como un pájaro. Así llaman las crías de nutria a su madre."
+		},
+		"nutrio": {
+			"gesto": "sacudida",
+			"frase": "{n} se revuelca en el suelo para secarse el pelo. Mojado no abriga."
+		},
+		"lutragua": {
+			"gesto": "ladeo",
+			"frase": "{n} se pone de pie sobre las patas de atrás y otea, tiesa como un poste."
+		},
+		"ocelin": {
+			"gesto": "ladeo",
+			"frase": "{n} saca la lengua una y otra vez. Así huele el aire un lagarto."
+		},
+		"jaralagarto": {
+			"gesto": "sacudida",
+			"frase": "{n} se aplasta contra el suelo para coger sol. Sin calor, no corre."
+		},
+		"dragojara": {
+			"gesto": "sacudida",
+			"frase": "{n} abre la boca de par en par y bufa. No muerde... si no lo arrinconas."
+		},
+		"crotora": {
+			"gesto": "ladeo",
+			"frase": "{n} echa la cabeza atrás hasta tocarse el lomo. Clac-clac-clac: crotora."
+		},
+		"bueyerita": {
+			"gesto": "salto",
+			"frase": "{n} se te arrima a los pies. Busca los saltamontes que levantas al andar."
+		},
+		"galapozo": {
+			"gesto": "ladeo",
+			"frase": "{n} esconde la cabeza en la concha... y la saca despacino, a ver si sigues ahí."
+		},
+		"hozon": {
+			"gesto": "sacudida",
+			"frase": "{n} hoza la tierra con la jeta y gruñe, contento. Busca raíces y bellotas."
+		},
+		"berreon": {
+			"gesto": "ladeo",
+			"frase": "{n} levanta la cabeza y berrea. En septiembre, la berrea se oye en toda la sierra."
+		},
+		"patirroja": {
+			"gesto": "ladeo",
+			"frase": "{n} estira el cuello: chac, chac, chacará. Así canta la perdiz."
+		},
+		"granduque": {
+			"gesto": "ladeo",
+			"frase": "{n} gira la cabeza casi del todo y te mira fijo. Uuu-ju."
+		},
+		"barbona": {
+			"gesto": "sacudida",
+			"frase": "{n} ahueca las plumas hasta parecer una bola blanca. Es la rueda de la avutarda."
+		},
+		"gazapin": {
+			"gesto": "salto",
+			"frase": "{n} da una patada en el suelo con las de atrás. Es el aviso de peligro de los conejos."
+		},
+		"charquera": {
+			"gesto": "salto",
+			"frase": "{n} hincha los dos sacos de la boca. Croac, croac."
+		},
+		"pinchurro": {
+			"gesto": "sacudida",
+			"frase": "{n} se hace una bola de púas. Al rato asoma el hocico, resoplando."
+		},
+		"garzona": {
+			"gesto": "ladeo",
+			"frase": "{n} se queda tiesa, con el cuello encogido. Así espera a un pez la hora que haga falta."
+		},
+		"pescadin": {
+			"gesto": "salto",
+			"frase": "{n} menea la cabeza arriba y abajo, calculando. Luego, ¡chiii!, y al agua."
+		},
+		"barbillo": {
+			"gesto": "sacudida",
+			"frase": "{n} abre y cierra la boca y mueve los cuatro barbillones. Con ellos tienta el fondo."
+		},
+		"orejarroja": {
+			"gesto": "ladeo",
+			"frase": "{n} estira el cuello al sol. Vino de las tiendas y le quita el sitio al galápago de aquí."
+		},
+		"pedorrin": {
+			"gesto": "salto",
+			"frase": "{n} da un saltino y suelta su «prrt». Es el canto del sisón: no te rías."
+		},
+		"uniblanca": {
+			"gesto": "sacudida",
+			"frase": "{n} se cierne en el sitio, batiendo las alas sin avanzar. Así busca saltamontes."
+		},
+		"rayon": {
+			"gesto": "sacudida",
+			"frase": "{n} se sacude y enseña las rayas del lomo. Se le borran al crecer."
+		},
+		"rabonegro": {
+			"gesto": "ladeo",
+			"frase": "{n} se alza sobre las patas de atrás y olfatea. La punta del rabo, negra como un pincel."
+		},
+		"anillona": {
+			"gesto": "sacudida",
+			"frase": "{n} se lame una pata y enrosca el rabo de anillos. De día preferiría estar durmiendo."
+		},
+		"zancanegra": {
+			"gesto": "ladeo",
+			"frase": "{n} se aparta un paso y te mira de lejos. Es arisca: cría en riscos, lejos de la gente."
+		},
+		"navajero": {
+			"gesto": "sacudida",
+			"frase": "{n} castañetea los colmillos: clac, clac. Así avisa un jabalí viejo."
+		},
+		"gabatin": {
+			"gesto": "sacudida",
+			"frase": "{n} se echa y se queda quieto, quieto. Con sus motas, en el pasto ni se le ve."
+		},
+		"vareton": {
+			"gesto": "ladeo",
+			"frase": "{n} se rasca las varas contra una rama. Son sus primeras cuernas, sin puntas."
+		},
+		"crotorin": {
+			"gesto": "ladeo",
+			"frase": "{n} abre el pico y lo cierra: clac... clac. Todavía está aprendiendo a crotorar."
+		},
+		"perdigon": {
+			"gesto": "salto",
+			"frase": "{n} pía y se te mete entre los pies. Los pollos de perdiz andan nada más nacer."
+		},
+		"rastrojin": {
+			"gesto": "sacudida",
+			"frase": "{n} se aplasta contra el suelo y no se mueve. Así no lo ve nadie en el rastrojo."
+		},
+		"cuchareta": {
+			"gesto": "sacudida",
+			"frase": "{n} colea en el sitio. Primero le saldrán las patas de atrás."
+		},
+		"ululin": {
+			"gesto": "sacudida",
+			"frase": "{n} chasquea el pico y se bambolea. Bufa, pero todavía no asusta a nadie."
+		},
+		"raposin": {
+			"gesto": "salto",
+			"frase": "{n} da un brinco y cae con las dos manos juntas. Juega a cazar ratones."
+		},
+		"rabascua": {
+			"gesto": "ladeo",
+			"frase": "{n} ladea la cabeza y escucha. Oye a un ratón debajo de la hierba."
+		},
+		"rabolumbre": {
+			"gesto": "ladeo",
+			"frase": "{n} suelta un ladrido ronco y corto. Sí: los zorros ladran."
+		}
+	}
+}
