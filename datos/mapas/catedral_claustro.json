@@ -1,0 +1,104 @@
+{
+	"nombre": "Claustro de la Catedral",
+	"rotulo": "CLAUSTRO DE LA CATEDRAL",
+	"interior": true,
+	"region": "badajoz",
+	"filas": [
+		"mmmmmmmmmmmmmmmm",
+		"mǧǧǧǧǧǥǥǥǧǥǥǧǧǧm",
+		"mǧcǧcǧcǧcǧcǧccǧm",
+		"mǧǧȋ........ȋǧǧm",
+		"mǧc..........cǧm",
+		"mǧǧ..........ǧǧm",
+		"aǧc....ỹ.....cǧm",
+		"mǧǧ..........ǧǧm",
+		"mǧc..........cǧm",
+		"mǧǧ..........ǧǧm",
+		"mǧcȋ........ȋcǧm",
+		"mǧcǧcǧcǧcǧcǧccǧm",
+		"mǧǧǧǧǧǧǧǧǧǧǧǧǧǧm",
+		"mmmmmmmmmmmmmmmm"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 6,
+			"a": "catedral",
+			"ax": 20,
+			"ay": 7,
+			"dir": "izquierda"
+		}
+	],
+	"objetos": [
+		{
+			"x": 6,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/sepulcro_menacho",
+			"ancla": "esquina",
+			"adorno": "si",
+			"texto": [
+				"x"
+			]
+		},
+		{
+			"x": 7,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"El mausoleo del general Rafael Menacho. Defendió Badajoz en el sitio de los franceses y murió en la muralla en marzo de 1811.",
+				"Está aquí, en el claustro, desde 1911. La calle de las tiendas lleva su nombre."
+			]
+		},
+		{
+			"x": 10,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/lapida_figueroa",
+			"ancla": "esquina",
+			"adorno": "si",
+			"texto": [
+				"x"
+			]
+		},
+		{
+			"x": 10,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"La lápida de bronce de Lorenzo Suárez de Figueroa. La hicieron en Venecia hacia 1503."
+			]
+		},
+		{
+			"x": 5,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_claustro",
+			"nombre": "un abuelo",
+			"texto": [
+				"Abuelo: El claustro lo hicieron entre 1509 y 1520, con bóvedas góticas. Aquí se está fresco hasta en agosto.",
+				"Cuentan que los naranjos los plantó un obispo con prisa. Por eso dan naranjas amargas."
+			]
+		},
+		{
+			"x": 12,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_claustro",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: He contado las columnas tres veces y me salen tres números distintos."
+			]
+		},
+		{
+			"x": 7,
+			"y": 6,
+			"tipo": "invisible",
+			"texto": [
+				"Un pozo en medio del claustro. Echas una moneda imaginaria."
+			]
+		}
+	]
+}

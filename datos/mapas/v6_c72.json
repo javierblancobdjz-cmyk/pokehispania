@@ -1,17 +1,17 @@
 {
-	"nombre": "Casa de la Conchi",
-	"rotulo": "CASA DE LA CONCHI",
+	"nombre": "Librería Conchi",
+	"rotulo": "LIBRERÍA CONCHI",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
 		"xxxxxxxxxxxx",
-		"xLLLsssssCCx",
-		"xssssssssssx",
-		"xssMMssssssx",
-		"xssssssssssx",
-		"xsssssss=Msx",
-		"xsssssssssCx",
-		"xssssssssssx",
+		"xLLLLLLLLLLx",
+		"x__________x",
+		"x_MM____ǨǨ_x",
+		"x__________x",
+		"xLL__MM__LLx",
+		"x__________x",
+		"x__________x",
 		"xxxxxaaxxxxx"
 	],
 	"salidas": [
@@ -34,15 +34,16 @@
 	],
 	"objetos": [
 		{
-			"x": 6,
-			"y": 3,
+			"x": 9,
+			"y": 2,
 			"tipo": "npc",
 			"sprite": "personas/tia_paca",
 			"id": "v6_c72_vecino",
 			"nombre": "la Conchi",
 			"texto": [
-				"Conchi: Antes de salir al campo pásate por La Alimaña Inglesa, que tienen de todo.",
-				"Yo voy solo a mirar. Mirar es gratis y se echa la tarde."
+				"Conchi: Librería y papelería Conchi, la primera de la calle Menacho. Antes me pasaba la tarde mirando escaparates; ahora me miran a mí.",
+				"Libros de Extremadura, cuadernos de campo y lápices que no se rompen al primer jabalí.",
+				"Leer aquí es gratis. Llevárselo, ya veremos."
 			]
 		},
 		{
@@ -50,15 +51,31 @@
 			"y": 1,
 			"tipo": "invisible",
 			"texto": [
-				"Bolsas de la tienda dobladas y guardadas dentro de otra bolsa."
+				"Estante de Extremadura: «Aves de Monfragüe», «El Guadiana de punta a punta» y «Leyendas de la Raya». Este último tiene las esquinas dobladas."
 			]
 		},
 		{
-			"x": 9,
+			"x": 7,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Estante de historia de Badajoz: la Alcazaba, la Catedral y los sitios de la ciudad. Uno se titula «Menacho: el general de la calle»."
+			]
+		},
+		{
+			"x": 2,
+			"y": 3,
+			"tipo": "invisible",
+			"texto": [
+				"Una mesa de novedades. Encima, un cuaderno de campo igual que el tuyo, pero sin manchas de barro."
+			]
+		},
+		{
+			"x": 5,
 			"y": 5,
 			"tipo": "invisible",
 			"texto": [
-				"Un catálogo con las esquinas dobladas. Hay muchas esquinas dobladas."
+				"Lápices, gomas y una caja de postales de la Puerta de Palmas. Dos perras cada una."
 			]
 		}
 	]

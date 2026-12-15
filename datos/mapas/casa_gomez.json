@@ -1,17 +1,17 @@
 {
-	"nombre": "Casa de la familia Gómez",
-	"rotulo": "CASA DE LOS GÓMEZ",
+	"nombre": "Ferretería Gómez",
+	"rotulo": "FERRETERÍA GÓMEZ",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
-		"xxxxxxxxxxxx",
-		"xLLLsssssCCx",
-		"xssssssssssx",
-		"xssMMssssssx",
-		"xssssssssssx",
-		"xsssssss=Msx",
-		"xsssssssssCx",
-		"xssssssssssx",
+		"xǟǟǟǟǟǟǟǟǟǟx",
+		"xǤǤǤǡǡǡǡǢǢǢx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǡǡǡǨǨǨǡǡǡǡx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǢǡǡǡǡǡǡǡǡǤx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
 		"xxxxxaaxxxxx"
 	],
 	"salidas": [
@@ -34,32 +34,45 @@
 	],
 	"objetos": [
 		{
-			"x": 6,
-			"y": 3,
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "senor_gomez",
+			"nombre": "el señor Gómez",
+			"guion": "tienda",
+			"puesto": "menacho_ferreteria",
+			"texto": [
+				"Señor Gómez: Ferretería Gómez. Cuerdas, redes, clavos y paciencia, que es lo que más se vende."
+			]
+		},
+		{
+			"x": 8,
+			"y": 4,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "senora_gomez",
 			"nombre": "la señora Gómez",
 			"texto": [
-				"Señora Gómez: ¡Ay! ¿No habrás visto un gato pardo con una oreja mellada? Se llama Garbanzo.",
+				"Señora Gómez: ¡Ay! ¿No habrás visto un gato pardo con una oreja mellada? Se llama Garbanzo. Se nos escapó de la tienda.",
 				"Lleva dos días sin venir. Le tira el carrizal del río y las tapias de las huertas.",
-				"Un gato asustado no se persigue: te sientas, esperas y viene él. Eso lo sabe cualquiera que haya tenido uno."
+				"Un gato asustado no se persigue: te sientas, esperas y viene él."
 			]
 		},
 		{
-			"x": 3,
+			"x": 2,
 			"y": 1,
 			"tipo": "invisible",
 			"texto": [
-				"Un platito de leche en el suelo, sin tocar."
+				"Rollos de cuerda de todos los gordos. La de huida está aparte, con un cartel: «Para cuevas. No para tender»."
 			]
 		},
 		{
-			"x": 9,
+			"x": 10,
 			"y": 5,
 			"tipo": "invisible",
 			"texto": [
-				"Un cojín lleno de pelos pardos. Nadie se ha atrevido a sacudirlo."
+				"Un cojín lleno de pelos pardos junto a la caja. Nadie se ha atrevido a sacudirlo."
 			]
 		},
 		{
@@ -69,7 +82,7 @@
 			"sprite": "personas/gato",
 			"si_bandera": "garbanzo_en_casa",
 			"texto": [
-				"Garbanzo, en mitad del salón. Duerme con un ojo abierto, por si acaso."
+				"Garbanzo, de vuelta en la ferretería. Duerme en un saco de clavos con un ojo abierto, por si acaso."
 			]
 		}
 	]

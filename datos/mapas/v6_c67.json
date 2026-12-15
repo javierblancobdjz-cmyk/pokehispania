@@ -1,16 +1,16 @@
 {
-	"nombre": "Casa del taxista",
-	"rotulo": "CASA DEL TAXISTA",
+	"nombre": "Taxis Faustino",
+	"rotulo": "TAXIS FAUSTINO",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
 		"xxxxxxxxxxxx",
-		"xCsssLLLsssx",
+		"xLLssMMssLLx",
+		"xssssssssssx",
+		"xss==ss==ssx",
+		"xssssssssssx",
 		"xssssssssssx",
 		"xsssssssMMsx",
-		"xssssssssssx",
-		"xs=ssssssssx",
-		"xsMssssssssx",
 		"xssssssssssx",
 		"xxxxxaaxxxxx"
 	],
@@ -35,14 +35,15 @@
 	"objetos": [
 		{
 			"x": 6,
-			"y": 3,
+			"y": 2,
 			"tipo": "npc",
 			"sprite": "personas/vecino",
 			"id": "v6_c67_vecino",
 			"nombre": "el Faustino",
 			"texto": [
-				"Faustino: Soy taxista. Me conozco todas las rotondas de Badajoz. Hay más rotondas que calles.",
-				"Mi récord son siete vueltas a la misma con un cliente que no se decidía."
+				"Faustino: Taxis Faustino. Me conozco todas las rotondas de Badajoz. Hay más rotondas que calles.",
+				"Cuando tengas prisa, aquí estoy: te llevo a la estación, al puente o a la Alimaña.",
+				"Mi récord son siete vueltas a la misma rotonda con un cliente que no se decidía."
 			]
 		},
 		{
@@ -54,7 +55,7 @@
 			]
 		},
 		{
-			"x": 2,
+			"x": 9,
 			"y": 6,
 			"tipo": "invisible",
 			"texto": [

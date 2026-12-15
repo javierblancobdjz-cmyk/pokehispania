@@ -2914,8 +2914,8 @@
 			"x": 16,
 			"y": 30
 		},
-		"mama": {
-			"nombre": "Mamá",
+		"casera_campeon": {
+			"nombre": "la abuela Engracia",
 			"mapa": "casa",
 			"x": 6,
 			"y": 4
@@ -2944,11 +2944,11 @@
 			"x": 7,
 			"y": 5
 		},
-		"casera_campeon": {
-			"nombre": "la Engracia",
+		"mama": {
+			"nombre": "Mamá",
 			"mapa": "casa_campeon",
-			"x": 6,
-			"y": 3
+			"x": 4,
+			"y": 4
 		},
 		"tio_quico": {
 			"nombre": "el tío Quico, el cantero",
@@ -2998,11 +2998,17 @@
 			"x": 6,
 			"y": 3
 		},
+		"senor_gomez": {
+			"nombre": "el señor Gómez",
+			"mapa": "casa_gomez",
+			"x": 5,
+			"y": 2
+		},
 		"senora_gomez": {
 			"nombre": "la señora Gómez",
 			"mapa": "casa_gomez",
-			"x": 6,
-			"y": 3
+			"x": 8,
+			"y": 4
 		},
 		"tia_felisa": {
 			"nombre": "la tía Felisa",
@@ -3094,11 +3100,17 @@
 			"x": 6,
 			"y": 3
 		},
+		"pura_herbolario": {
+			"nombre": "la señá Pura",
+			"mapa": "casa_rocio",
+			"x": 2,
+			"y": 2
+		},
 		"rocio_amiga": {
 			"nombre": "Rocío",
 			"mapa": "casa_rocio",
-			"x": 6,
-			"y": 3
+			"x": 8,
+			"y": 4
 		},
 		"tia_sabina": {
 			"nombre": "la tía Sabina",
@@ -3112,17 +3124,47 @@
 			"x": 6,
 			"y": 3
 		},
+		"organista_catedral": {
+			"nombre": "don Eusebio, el organista",
+			"mapa": "catedral",
+			"x": 15,
+			"y": 12
+		},
 		"sacristan_catedral": {
 			"nombre": "el sacristán",
 			"mapa": "catedral",
-			"x": 6,
-			"y": 1
+			"x": 4,
+			"y": 3
+		},
+		"turista_catedral": {
+			"nombre": "un turista",
+			"mapa": "catedral",
+			"x": 17,
+			"y": 3
+		},
+		"guia_catedral": {
+			"nombre": "Rosario, la guía",
+			"mapa": "catedral",
+			"x": 12,
+			"y": 7
 		},
 		"vecina_catedral": {
 			"nombre": "la vecina del banco",
 			"mapa": "catedral",
-			"x": 2,
-			"y": 5
+			"x": 8,
+			"y": 21
+		},
+		"abuelo_claustro": {
+			"nombre": "un abuelo",
+			"mapa": "catedral_claustro",
+			"x": 5,
+			"y": 12
+		},
+		"nino_claustro": {
+			"nombre": "un niño",
+			"mapa": "catedral_claustro",
+			"x": 12,
+			"y": 12
 		},
 		"sacristan_plasencia": {
 			"nombre": "el sacristán",
@@ -4357,20 +4399,20 @@
 		"v6_c66_vecino": {
 			"nombre": "la tía Montaña",
 			"mapa": "v6_c66",
-			"x": 2,
-			"y": 3
+			"x": 4,
+			"y": 2
 		},
 		"v6_c67_vecino": {
 			"nombre": "el Faustino",
 			"mapa": "v6_c67",
 			"x": 6,
-			"y": 3
+			"y": 2
 		},
 		"v6_c69_vecino": {
 			"nombre": "la Maite",
 			"mapa": "v6_c69",
-			"x": 8,
-			"y": 3
+			"x": 6,
+			"y": 2
 		},
 		"v6_c70_vecino": {
 			"nombre": "el Saúl",
@@ -4387,8 +4429,8 @@
 		"v6_c72_vecino": {
 			"nombre": "la Conchi",
 			"mapa": "v6_c72",
-			"x": 6,
-			"y": 3
+			"x": 9,
+			"y": 2
 		},
 		"tia_remedios_vecina": {
 			"nombre": "la tía Remedios",

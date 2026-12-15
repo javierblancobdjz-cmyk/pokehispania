@@ -1,16 +1,16 @@
 {
-	"nombre": "Casa del campeón",
-	"rotulo": "CASA DEL CAMPEÓN",
+	"nombre": "Tu casa",
+	"rotulo": "TU CASA",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
 		"xxxxxxxxxxxx",
-		"xLLLsssssCCx",
-		"xssssssssssx",
-		"xssMMssssssx",
-		"xssssssssssx",
-		"xsssssss=Msx",
+		"xLLssMMsȉȉCx",
 		"xsssssssssCx",
+		"xssMMssssssx",
+		"xssssssss=sx",
+		"x;sssssssssx",
+		"xssssssssssx",
 		"xssssssssssx",
 		"xxxxxaaxxxxx"
 	],
@@ -34,35 +34,80 @@
 	],
 	"objetos": [
 		{
-			"x": 6,
-			"y": 3,
+			"x": 4,
+			"y": 4,
 			"tipo": "npc",
-			"sprite": "personas/posadera",
-			"id": "casera_campeon",
-			"nombre": "la Engracia",
+			"sprite": "personas/madre",
+			"id": "mama",
+			"nombre": "Mamá",
 			"guion": "curar",
-			"texto_despues": [
-				"La Engracia: Como nuevas. Y tú, come algo antes de salir, que estás en los huesos."
-			],
 			"texto": [
-				"La Engracia: Esta es la casa del campeón. O sea, la tuya, cada vez que vuelvas del campo.",
-				"Siéntate, que yo me ocupo de las alimañas."
+				"Mamá: ¿Qué te parece la casa nueva? Desde que nos mudamos a la Plaza de los Vecinos tienes el campo a un paso y el casco enfrente.",
+				"Siéntate, que descansáis tú y tus alimañas."
+			],
+			"texto_despues": [
+				"Mamá: Como nuevas. Y tú, come algo antes de salir, que estás en los huesos."
 			]
 		},
 		{
-			"x": 3,
+			"x": 8,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/vitrina_copas",
+			"ancla": "esquina",
+			"adorno": "si",
+			"texto": [
+				"x"
+			]
+		},
+		{
+			"x": 8,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"Tu vitrina de copas. Hay sitio para una por cada gran combate de Extremadura. De momento solo está la del torneo del colegio."
+			]
+		},
+		{
+			"x": 7,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "casillas/consola",
+			"texto": [
+				"Tu consola. La partida de anoche sigue a medias. Primero, el campo."
+			]
+		},
+		{
+			"x": 10,
+			"y": 3,
+			"tipo": "invisible",
+			"guion": "curar",
+			"texto": [
+				"Tu cama, con la colcha de ganchillo de la abuela Engracia. Te echas una cabezada."
+			]
+		},
+		{
+			"x": 2,
 			"y": 1,
 			"tipo": "invisible",
 			"texto": [
-				"Una cama hecha con la colcha de ganchillo. Da gusto verla."
+				"Tu estantería: guías de campo, mapas del Guadiana y un cuaderno en blanco con tu nombre."
 			]
 		},
 		{
-			"x": 9,
+			"x": 6,
+			"y": 1,
+			"tipo": "invisible",
+			"texto": [
+				"Tu corcho: la foto de clase con la profesora Encina, una postal de la Puerta de Palmas y un papel que dice «¡Hablar con la Dra. Blanco!»."
+			]
+		},
+		{
+			"x": 1,
 			"y": 5,
 			"tipo": "invisible",
 			"texto": [
-				"Una estantería con copas. Están todas por ganar: tienen el hueco del nombre en blanco."
+				"Cajas de la mudanza sin abrir. En una pone «COSAS DEL CAMPO – NO TIRAR»."
 			]
 		}
 	]

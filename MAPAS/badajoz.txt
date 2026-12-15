@@ -68,7 +68,7 @@ MAPA
 44 9^~~~~~~~ĺǧǧǧǧǧǒǒAR552525ǒR§§§§ǧļǧ§§§§§§ǥļǧ122522ǒǒR115522Rǐ,ǒǒǒþǒǒǒ,ǐǹāīāǹňǎ632Wª«ªª«ª
 45 ^ǻ~~~~~~~ǧǧǧǧǧǧűǒARP22226ǔR§§§§ŧǧǧ§§ǧ§§§ǥǧǧ2W32P2ǔűR6224W2Rǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ǎRRRRRRRRRR
 46 99~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRR§§§ǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRĥRRRRRRRRRRRǐ,ǒǘǒǒǒǒǒ,ǐǎāīāǎ~ǎ,,,,,,,,,,
-47 ^E~~~~~~~ǧǧǧǧǧǧǒǒARTTT7TTǒRT7TTǧķǧĺǧļǧǧǧļǧĺRk7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~ǎTT7TTűTT77
+47 ^E~~~~~~~ǧǧǧǧǧǧǒǒARTTT7TTǒRT7TTǧķǧĺǧļǧǧǧǧǧĺRk7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~ǎTT7TTűTT77
 48 ^ǻ~~~~~~~ĺǧǧǧǧǧűǒKR225521ǒRºªºªǧǧǧǧǧǧǧǧǧǧǧǧRR25211§§§121ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǎāīāǎ~ǎ51252,5151
 49 ^^~~~~~~~ǧǧǧǧǧǧǒǒAR61W3W2ǔR«ªªIǧļǧǧǧǧǧǧǧǧļǧRñ3W122§§§224ǔǔRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~ǎ41126,61WP
 50 ^i~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRRRRRRRRRRRRRRRRRRRRǧǧǧǧǧǧǧǧǧǧǧǧǧRǐǒ,ň~~~~,ǒǐǹāīāǹ~ǎRRRRRRRRRR
@@ -229,7 +229,7 @@ SALIDAS
 85,29 -> v6_c04 5,7 arriba
 85,44 -> v6_c27 5,7 arriba
 86,49 -> v6_c37 5,7 arriba
-36,45 -> catedral 4,7 arriba
+36,45 -> catedral 10,27 arriba
 57,93 -> alimana_inglesa 9,10 arriba
 58,93 -> alimana_inglesa 9,10 arriba
 39,101 -> torre1_portal 5,7 arriba
@@ -889,7 +889,7 @@ tipo: npc
 sprite: personas/turista
 id: a11_turista_82
 nombre: un turista
-texto: Turista: La calle Menacho es para andar: ni un coche. Se sube mirando escaparates y se baja con bolsas.
+texto: Turista: ¿Las tiendas? En la calle Menacho, pasada la ronda, frente a Santa Marina. Se va mirando escaparates y se vuelve con bolsas.
 
 COSA 56,40
 tipo: npc
@@ -1012,7 +1012,7 @@ texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
 COSA 34,45
 tipo: cosa
 sprite: casillas/catedral
-texto: Catedral de San Juan Bautista, empezada en el siglo XIII. Parece una fortaleza: muros gruesos y torre maciza. | Las cigüeñas lo saben y anidan arriba.
+texto: La Catedral de Badajoz, de San Juan Bautista. La empezaron en el siglo XIII y parece una fortaleza: almenas, muros gruesos y una torre maciza de 41 metros. | Las cigüeñas lo saben y anidan arriba.
 ancla: esquina
 
 COSA 48,45
@@ -2008,14 +2008,14 @@ tipo: npc
 sprite: personas/turista
 id: a11_turista_265
 nombre: un turista
-texto: Turista: La casa del jardín vallado es para que descanse quien viene del campo. Entra sin apuro.
+texto: Turista: ¿Esta es la calle Menacho? Me habían dicho que era peatonal. Aquí el único que corre es el taxi del Faustino.
 
 COSA 45,81
 tipo: npc
 sprite: personas/madre
 id: a11_madre_266
 nombre: una vecina
-texto: Vecina: En el bar de la plaza se entera una de todo. De lo que pasa y de lo que no ha pasado todavía.
+texto: Vecina: Vengo de la ferretería. Los Gómez han perdido otra vez al gato; si lo ves, avisa, que la señora no duerme.
 
 COSA 79,81
 tipo: npc
@@ -2047,7 +2047,7 @@ tipo: npc
 sprite: personas/posadera
 id: a11_posadera_271
 nombre: una vecina
-texto: Vecina: Los chiquininos juegan aquí hasta que se hace de noche. Luego hay que ir llamándolos uno por uno.
+texto: Vecina: Para los disfraces de Carnaval, doña Matilde. Para el caldo, la tía Montaña. Para todo lo demás, el bar.
 
 COSA 53,82
 tipo: npc
@@ -2061,14 +2061,14 @@ tipo: npc
 sprite: personas/posadera
 id: a11_posadera_273
 nombre: una vecina
-texto: Vecina: Enfrente tienes la muralla y, cruzando la ronda, el casco. Nosotros vivimos fuera, pero a un paso.
+texto: Vecina: En la librería de la Conchi venden postales de la Puerta de Palmas. Yo mando una a mi hermana de Mérida cada año.
 
 COSA 66,82
 tipo: npc
 sprite: personas/frutera
 id: a11_frutera_274
 nombre: una frutera
-texto: Frutera: Si se te rompe la ropa en el campo, la costurera de la plaza te la deja como nueva.
+texto: Frutera: El herbolario huele a romero, la farmacia a alcohol y el bar a café. Con los ojos cerrados sabes en qué puerta estás.
 
 COSA 20,83
 tipo: npc
@@ -2723,6 +2723,75 @@ tipo: cosa
 sprite: casillas/teatro
 texto: Teatro López de Ayala. Aquí se celebra el concurso de murgas del Carnaval de Badajoz, fiesta de interés turístico internacional.
 ancla: esquina
+
+COSA 29,79
+tipo: cosa
+sprite: casillas/rotulo_libreria
+texto: Librería y papelería Conchi.
+adorno: si
+
+COSA 36,79
+tipo: cosa
+sprite: casillas/rotulo_costurera
+texto: Arreglos y disfraces de doña Matilde.
+adorno: si
+
+COSA 41,79
+tipo: cosa
+sprite: casillas/rotulo_bar
+texto: Bar La Plaza. Dentro huele a café y a migas.
+adorno: si
+
+COSA 46,79
+tipo: cosa
+sprite: casillas/rotulo_ultramarinos
+texto: Ultramarinos La Montaña: caldo, ungüento y pimentón.
+adorno: si
+
+COSA 52,79
+tipo: cosa
+sprite: casillas/rotulo_ferreteria
+texto: Ferretería Gómez. En el escaparate, una cuerda de huida enrollada como una serpiente.
+adorno: si
+
+COSA 56,79
+tipo: cosa
+sprite: casillas/rotulo_taxi
+texto: Taxis Faustino. Hay un taxi blanco aparcado en doble fila. Siempre.
+adorno: si
+
+COSA 62,79
+tipo: cosa
+sprite: casillas/rotulo_herbolario
+texto: Herbolario La Jara. Huele a romero desde la acera.
+adorno: si
+
+COSA 66,79
+tipo: cosa
+sprite: casillas/rotulo_farmacia
+texto: Farmacia. La cruz verde parpadea.
+adorno: si
+
+COSA 30,83
+tipo: cosa
+sprite: casillas/placa_calle_menacho
+texto: CALLE MENACHO. La calle de las tiendas: libros, costura, ultramarinos, ferretería, taxis, herbolario, farmacia y el bar.
+
+COSA 70,83
+tipo: cosa
+sprite: casillas/placa_calle_menacho
+texto: CALLE MENACHO. Por aquí se sigue hacia Santa Marina y la Plaza de la Alimaña.
+
+COSA 46,83
+tipo: cosa
+sprite: casillas/placa_historia
+texto: Placa: «Rafael Menacho, nacido en Cádiz, gobernador de Badajoz. Defendió la ciudad en el sitio de los franceses y murió en la muralla en marzo de 1811». | Sus restos descansan en el claustro de la Catedral desde 1911.
+
+COSA 39,46
+tipo: cosa
+sprite: casillas/cartel_catedral
+texto: Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994. | Entrada libre. Se ruega silencio y llevar las alimañas en la mochila.
+
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.

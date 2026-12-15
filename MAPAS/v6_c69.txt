@@ -1,23 +1,23 @@
 // Mapa «v6_c69». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Badajoz de la maqueta v6: Casa de la enfermera. Se entra desde badajoz_v6 68,112.
+// Calle Menacho: farmacia de la Maite (ungüento y caldo). Puerta en badajoz 66,80.
 
-nombre: Casa de la enfermera
-rotulo: CASA DE LA ENFERMERA
+nombre: Farmacia de la calle Menacho
+rotulo: FARMACIA
 interior: si
 region: badajoz
 
 MAPA
    0         1 
    012345678901
-00 xxxxxxxxxxxx
-01 xCsxLLLsssCx
-02 xssxsssssssx
-03 xssxsMMssssx
-04 xssssssssssx
-05 xxxxsssss=sx
-06 xsMssssssssx
-07 xssssssssssx
+00 xǟǟǟǟǟǟǟǟǟǟx
+01 xǢǢǢǢǡǡǢǢǢǢx
+02 xǡǡǡǡǡǡǡǡǡǡx
+03 xǡǡǡǡǨǨǨǡǡǡx
+04 xǡǡǡǡǡǡǡǡǡǡx
+05 xǮǡǡǡǡǡǡǡǡǮx
+06 xǡǡǡǡǡǡǡǡǡǡx
+07 xǡǡǡǡǡǡǡǡǡǡx
 08 xxxxxaaxxxxx
 FIN
 
@@ -29,12 +29,14 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-COSA 8,3
+COSA 6,2
 tipo: npc
 sprite: personas/madre
 id: v6_c69_vecino
 nombre: la Maite
-texto: Maite: Soy enfermera en el hospital, al otro lado del río. Turno de noche. | Si me ves bostezar no es por ti.
+guion: tienda
+puesto: menacho_farmacia
+texto: Maite: Farmacia. Por la mañana despacho aquí y por la noche hago guardia de enfermera en el hospital. | Si me ves bostezar no es por ti.
 
 COSA 1,6
 tipo: objeto
@@ -43,10 +45,6 @@ cantidad: 1
 bandera: v6_c69_cogido
 texto: Maite te alcanza un tarro: «Ungüento. Para las alimañas, que para ti no vale. Bueno, para los rozones, sí».
 
-COSA 6,1
+COSA 2,1
 tipo: invisible
-texto: Un uniforme blanco planchado, listo para esta noche.
-
-COSA 2,6
-tipo: invisible
-texto: Un despertador enorme. Y otro al lado, por si el primero falla.
+texto: Cajoncitos con nombres en latín. Uno dice «Árnica». Otro, «No tocar».

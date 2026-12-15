@@ -1,17 +1,17 @@
 {
-	"nombre": "Casa de la enfermera",
-	"rotulo": "CASA DE LA ENFERMERA",
+	"nombre": "Farmacia de la calle Menacho",
+	"rotulo": "FARMACIA",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
-		"xxxxxxxxxxxx",
-		"xCsxLLLsssCx",
-		"xssxsssssssx",
-		"xssxsMMssssx",
-		"xssssssssssx",
-		"xxxxsssss=sx",
-		"xsMssssssssx",
-		"xssssssssssx",
+		"xǟǟǟǟǟǟǟǟǟǟx",
+		"xǢǢǢǢǡǡǢǢǢǢx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǡǡǡǡǨǨǨǡǡǡx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǮǡǡǡǡǡǡǡǡǮx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
+		"xǡǡǡǡǡǡǡǡǡǡx",
 		"xxxxxaaxxxxx"
 	],
 	"salidas": [
@@ -34,14 +34,16 @@
 	],
 	"objetos": [
 		{
-			"x": 8,
-			"y": 3,
+			"x": 6,
+			"y": 2,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "v6_c69_vecino",
 			"nombre": "la Maite",
+			"guion": "tienda",
+			"puesto": "menacho_farmacia",
 			"texto": [
-				"Maite: Soy enfermera en el hospital, al otro lado del río. Turno de noche.",
+				"Maite: Farmacia. Por la mañana despacho aquí y por la noche hago guardia de enfermera en el hospital.",
 				"Si me ves bostezar no es por ti."
 			]
 		},
@@ -57,19 +59,11 @@
 			]
 		},
 		{
-			"x": 6,
+			"x": 2,
 			"y": 1,
 			"tipo": "invisible",
 			"texto": [
-				"Un uniforme blanco planchado, listo para esta noche."
-			]
-		},
-		{
-			"x": 2,
-			"y": 6,
-			"tipo": "invisible",
-			"texto": [
-				"Un despertador enorme. Y otro al lado, por si el primero falla."
+				"Cajoncitos con nombres en latín. Uno dice «Árnica». Otro, «No tocar»."
 			]
 		}
 	]

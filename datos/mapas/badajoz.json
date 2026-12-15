@@ -56,7 +56,7 @@
 		"9^~~~~~~~ĺǧǧǧǧǧǒǒAR552525ǒR§§§§ǧļǧ§§§§§§ǥļǧ122522ǒǒR115522Rǐ,ǒǒǒþǒǒǒ,ǐǹāīāǹňǎ632Wª«ªª«ª",
 		"^ǻ~~~~~~~ǧǧǧǧǧǧűǒARP22226ǔR§§§§ŧǧǧ§§ǧ§§§ǥǧǧ2W32P2ǔűR6224W2Rǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ǎRRRRRRRRRR",
 		"99~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRR§§§ǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRĥRRRRRRRRRRRǐ,ǒǘǒǒǒǒǒ,ǐǎāīāǎ~ǎ,,,,,,,,,,",
-		"^E~~~~~~~ǧǧǧǧǧǧǒǒARTTT7TTǒRT7TTǧķǧĺǧļǧǧǧļǧĺRk7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~ǎTT7TTűTT77",
+		"^E~~~~~~~ǧǧǧǧǧǧǒǒARTTT7TTǒRT7TTǧķǧĺǧļǧǧǧǧǧĺRk7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~ǎTT7TTűTT77",
 		"^ǻ~~~~~~~ĺǧǧǧǧǧűǒKR225521ǒRºªºªǧǧǧǧǧǧǧǧǧǧǧǧRR25211§§§121ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǎāīāǎ~ǎ51252,5151",
 		"^^~~~~~~~ǧǧǧǧǧǧǒǒAR61W3W2ǔR«ªªIǧļǧǧǧǧǧǧǧǧļǧRñ3W122§§§224ǔǔRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~ǎ41126,61WP",
 		"^i~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRRRRRRRRRRRRRRRRRRRRǧǧǧǧǧǧǧǧǧǧǧǧǧRǐǒ,ň~~~~,ǒǐǹāīāǹ~ǎRRRRRRRRRR",
@@ -765,8 +765,8 @@
 			"x": 36,
 			"y": 45,
 			"a": "catedral",
-			"ax": 4,
-			"ay": 7,
+			"ax": 10,
+			"ay": 27,
 			"dir": "arriba"
 		},
 		{
@@ -1960,7 +1960,7 @@
 			"id": "a11_turista_82",
 			"nombre": "un turista",
 			"texto": [
-				"Turista: La calle Menacho es para andar: ni un coche. Se sube mirando escaparates y se baja con bolsas."
+				"Turista: ¿Las tiendas? En la calle Menacho, pasada la ronda, frente a Santa Marina. Se va mirando escaparates y se vuelve con bolsas."
 			]
 		},
 		{
@@ -2167,7 +2167,7 @@
 			"tipo": "cosa",
 			"sprite": "casillas/catedral",
 			"texto": [
-				"Catedral de San Juan Bautista, empezada en el siglo XIII. Parece una fortaleza: muros gruesos y torre maciza.",
+				"La Catedral de Badajoz, de San Juan Bautista. La empezaron en el siglo XIII y parece una fortaleza: almenas, muros gruesos y una torre maciza de 41 metros.",
 				"Las cigüeñas lo saben y anidan arriba."
 			],
 			"ancla": "esquina"
@@ -3861,7 +3861,7 @@
 			"id": "a11_turista_265",
 			"nombre": "un turista",
 			"texto": [
-				"Turista: La casa del jardín vallado es para que descanse quien viene del campo. Entra sin apuro."
+				"Turista: ¿Esta es la calle Menacho? Me habían dicho que era peatonal. Aquí el único que corre es el taxi del Faustino."
 			]
 		},
 		{
@@ -3872,7 +3872,7 @@
 			"id": "a11_madre_266",
 			"nombre": "una vecina",
 			"texto": [
-				"Vecina: En el bar de la plaza se entera una de todo. De lo que pasa y de lo que no ha pasado todavía."
+				"Vecina: Vengo de la ferretería. Los Gómez han perdido otra vez al gato; si lo ves, avisa, que la señora no duerme."
 			]
 		},
 		{
@@ -3924,7 +3924,7 @@
 			"id": "a11_posadera_271",
 			"nombre": "una vecina",
 			"texto": [
-				"Vecina: Los chiquininos juegan aquí hasta que se hace de noche. Luego hay que ir llamándolos uno por uno."
+				"Vecina: Para los disfraces de Carnaval, doña Matilde. Para el caldo, la tía Montaña. Para todo lo demás, el bar."
 			]
 		},
 		{
@@ -3946,7 +3946,7 @@
 			"id": "a11_posadera_273",
 			"nombre": "una vecina",
 			"texto": [
-				"Vecina: Enfrente tienes la muralla y, cruzando la ronda, el casco. Nosotros vivimos fuera, pero a un paso."
+				"Vecina: En la librería de la Conchi venden postales de la Puerta de Palmas. Yo mando una a mi hermana de Mérida cada año."
 			]
 		},
 		{
@@ -3957,7 +3957,7 @@
 			"id": "a11_frutera_274",
 			"nombre": "una frutera",
 			"texto": [
-				"Frutera: Si se te rompe la ropa en el campo, la costurera de la plaza te la deja como nueva."
+				"Frutera: El herbolario huele a romero, la farmacia a alcohol y el bar a café. Con los ojos cerrados sabes en qué puerta estás."
 			]
 		},
 		{
@@ -5019,6 +5019,124 @@
 				"Teatro López de Ayala. Aquí se celebra el concurso de murgas del Carnaval de Badajoz, fiesta de interés turístico internacional."
 			],
 			"ancla": "esquina"
+		},
+		{
+			"x": 29,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_libreria",
+			"texto": [
+				"Librería y papelería Conchi."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 36,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_costurera",
+			"texto": [
+				"Arreglos y disfraces de doña Matilde."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 41,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_bar",
+			"texto": [
+				"Bar La Plaza. Dentro huele a café y a migas."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 46,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_ultramarinos",
+			"texto": [
+				"Ultramarinos La Montaña: caldo, ungüento y pimentón."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 52,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_ferreteria",
+			"texto": [
+				"Ferretería Gómez. En el escaparate, una cuerda de huida enrollada como una serpiente."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 56,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_taxi",
+			"texto": [
+				"Taxis Faustino. Hay un taxi blanco aparcado en doble fila. Siempre."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 62,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_herbolario",
+			"texto": [
+				"Herbolario La Jara. Huele a romero desde la acera."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 66,
+			"y": 79,
+			"tipo": "cosa",
+			"sprite": "casillas/rotulo_farmacia",
+			"texto": [
+				"Farmacia. La cruz verde parpadea."
+			],
+			"adorno": "si"
+		},
+		{
+			"x": 30,
+			"y": 83,
+			"tipo": "cosa",
+			"sprite": "casillas/placa_calle_menacho",
+			"texto": [
+				"CALLE MENACHO. La calle de las tiendas: libros, costura, ultramarinos, ferretería, taxis, herbolario, farmacia y el bar."
+			]
+		},
+		{
+			"x": 70,
+			"y": 83,
+			"tipo": "cosa",
+			"sprite": "casillas/placa_calle_menacho",
+			"texto": [
+				"CALLE MENACHO. Por aquí se sigue hacia Santa Marina y la Plaza de la Alimaña."
+			]
+		},
+		{
+			"x": 46,
+			"y": 83,
+			"tipo": "cosa",
+			"sprite": "casillas/placa_historia",
+			"texto": [
+				"Placa: «Rafael Menacho, nacido en Cádiz, gobernador de Badajoz. Defendió la ciudad en el sitio de los franceses y murió en la muralla en marzo de 1811».",
+				"Sus restos descansan en el claustro de la Catedral desde 1911."
+			]
+		},
+		{
+			"x": 39,
+			"y": 46,
+			"tipo": "cosa",
+			"sprite": "casillas/cartel_catedral",
+			"texto": [
+				"Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994.",
+				"Entrada libre. Se ruega silencio y llevar las alimañas en la mochila."
+			]
 		}
 	],
 	"mirar": [

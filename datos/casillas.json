@@ -1310,5 +1310,31 @@
 		"sprite": "casillas/portada",
 		"color": "8c9896",
 		"nombre": "portada de granito (puerta de iglesia)"
+	},
+	"ȉ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "s",
+		"color": "e6cfa3",
+		"nombre": "hueco de un mueble grande (no se pisa) (sobre suelo)"
+	},
+	"ȋ": {
+		"sprite": "casillas/naranjo",
+		"base": ".",
+		"solido": true,
+		"color": "2f7d3d",
+		"nombre": "naranjo (sobre hierba)"
+	},
+	"ȓ": {
+		"sprite": "casillas/alfombra_roja",
+		"color": "b8432f",
+		"nombre": "alfombra roja (catedral)"
+	},
+	"ȍ": {
+		"sprite": "casillas/nada",
+		"solido": true,
+		"base": "_",
+		"color": "a5896e",
+		"nombre": "hueco de un mueble grande (no se pisa) (sobre suelo_madera)"
 	}
 }

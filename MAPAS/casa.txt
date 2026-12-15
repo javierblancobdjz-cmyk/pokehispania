@@ -1,8 +1,8 @@
 // Mapa «casa». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
 
-nombre: Tu casa
-rotulo: 
+nombre: Casa de la abuela Engracia
+rotulo: CASA DE LA ABUELA
 interior: si
 region: badajoz
 
@@ -28,17 +28,18 @@ COSAS
 
 COSA 6,4
 tipo: npc
-sprite: personas/madre
+sprite: personas/posadera
 guion: curar
-texto: Mamá: ¿Ya te vas al campo? Anda, descansad un poco antes tú y tus alimañas.
-id: mama
-nombre: Mamá
+texto: Abuela Engracia: ¡Mi niño! Tu madre se ha llevado hasta las cortinas a la casa nueva de la Plaza de los Vecinos. | Yo de aquí no me muevo: me he criado mirando la Alcazaba. Siéntate, que te curo esos bichos.
+texto_despues: Abuela Engracia: Como nuevas. Y llévate un trozo de bizcocho.
+id: casera_campeon
+nombre: la abuela Engracia
 
 COSA 8,2
 tipo: invisible
 guion: curar
-texto: Tu cama. Te echas una cabezada.
+texto: La cama de cuando te quedas a dormir en casa de la abuela. Te echas una cabezada.
 
 COSA 2,1
 tipo: invisible
-texto: Guías de campo, mapas del Guadiana y un cuaderno en blanco con tu nombre.
+texto: Fotos de la familia. En una sales tú, de chico, con una lagartija en la mano y cara de haber ganado la lotería.

@@ -1,0 +1,17 @@
+// Alfombra roja del pasillo central de la Catedral (se une arriba y abajo).
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrroorrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrroorrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY
+YYRrrrrrrrrrrRYY

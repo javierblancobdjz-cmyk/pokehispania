@@ -1,9 +1,9 @@
 // Mapa «casa_campeon». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Plaza de los Vecinos (plano A11): La casa del jardín vallado: aquí se descansa y se curan las alimañas.
+// Tu casa, en la Plaza de los Vecinos (antes «Casa del campeón»). Aquí empieza la partida.
 
-nombre: Casa del campeón
-rotulo: CASA DEL CAMPEÓN
+nombre: Tu casa
+rotulo: TU CASA
 interior: si
 region: badajoz
 
@@ -11,12 +11,12 @@ MAPA
    0         1 
    012345678901
 00 xxxxxxxxxxxx
-01 xLLLsssssCCx
-02 xssssssssssx
+01 xLLssMMsȉȉCx
+02 xsssssssssCx
 03 xssMMssssssx
-04 xssssssssssx
-05 xsssssss=Msx
-06 xsssssssssCx
+04 xssssssss=sx
+05 x;sssssssssx
+06 xssssssssssx
 07 xssssssssssx
 08 xxxxxaaxxxxx
 FIN
@@ -29,19 +29,44 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-COSA 6,3
+COSA 4,4
 tipo: npc
-sprite: personas/posadera
-id: casera_campeon
-nombre: la Engracia
+sprite: personas/madre
+id: mama
+nombre: Mamá
 guion: curar
-texto_despues: La Engracia: Como nuevas. Y tú, come algo antes de salir, que estás en los huesos.
-texto: La Engracia: Esta es la casa del campeón. O sea, la tuya, cada vez que vuelvas del campo. | Siéntate, que yo me ocupo de las alimañas.
+texto: Mamá: ¿Qué te parece la casa nueva? Desde que nos mudamos a la Plaza de los Vecinos tienes el campo a un paso y el casco enfrente. | Siéntate, que descansáis tú y tus alimañas.
+texto_despues: Mamá: Como nuevas. Y tú, come algo antes de salir, que estás en los huesos.
 
-COSA 3,1
-tipo: invisible
-texto: Una cama hecha con la colcha de ganchillo. Da gusto verla.
+COSA 8,1
+tipo: cosa
+sprite: casillas/vitrina_copas
+ancla: esquina
+adorno: si
+texto: x
 
-COSA 9,5
+COSA 8,2
 tipo: invisible
-texto: Una estantería con copas. Están todas por ganar: tienen el hueco del nombre en blanco.
+texto: Tu vitrina de copas. Hay sitio para una por cada gran combate de Extremadura. De momento solo está la del torneo del colegio.
+
+COSA 7,1
+tipo: cosa
+sprite: casillas/consola
+texto: Tu consola. La partida de anoche sigue a medias. Primero, el campo.
+
+COSA 10,3
+tipo: invisible
+guion: curar
+texto: Tu cama, con la colcha de ganchillo de la abuela Engracia. Te echas una cabezada.
+
+COSA 2,1
+tipo: invisible
+texto: Tu estantería: guías de campo, mapas del Guadiana y un cuaderno en blanco con tu nombre.
+
+COSA 6,1
+tipo: invisible
+texto: Tu corcho: la foto de clase con la profesora Encina, una postal de la Puerta de Palmas y un papel que dice «¡Hablar con la Dra. Blanco!».
+
+COSA 1,5
+tipo: invisible
+texto: Cajas de la mudanza sin abrir. En una pone «COSAS DEL CAMPO – NO TIRAR».

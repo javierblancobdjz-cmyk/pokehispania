@@ -1,16 +1,16 @@
 {
-	"nombre": "Casa de doña Matilde",
-	"rotulo": "CASA DE DOÑA MATILDE, COSTURERA",
+	"nombre": "Arreglos y disfraces Matilde",
+	"rotulo": "ARREGLOS Y DISFRACES",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
 		"xxxxxxxxxxxx",
-		"xLLLsssssCCx",
+		"xLLsMMssLLLx",
 		"xssssssssssx",
-		"xssMMssssssx",
+		"xsssssssMMsx",
 		"xssssssssssx",
-		"xsssssss=Msx",
-		"xsssssssssCx",
+		"xsMssssssssx",
+		"xssssssssssx",
 		"xssssssssssx",
 		"xxxxxaaxxxxx"
 	],
@@ -43,11 +43,11 @@
 			"texto": [
 				"Doña Matilde: Trae acá esa manga, criatura, que vienes del campo hecho un cristo.",
 				"Puntada corta y nudo doble. Lo que yo coso no lo descose ni un jabalí.",
-				"Ya está. Y la próxima vez, por la vereda, no por las zarzas."
+				"Y en febrero, disfraces. Medio Badajoz sale en Carnaval con algo que ha pasado por esta mesa."
 			]
 		},
 		{
-			"x": 3,
+			"x": 4,
 			"y": 1,
 			"tipo": "invisible",
 			"texto": [
@@ -55,8 +55,16 @@
 			]
 		},
 		{
-			"x": 9,
+			"x": 2,
 			"y": 5,
+			"tipo": "invisible",
+			"texto": [
+				"Un maniquí con medio disfraz de cigüeña. Le faltan las patas y la vergüenza."
+			]
+		},
+		{
+			"x": 9,
+			"y": 1,
 			"tipo": "invisible",
 			"texto": [
 				"Carretes de hilo ordenados por colores. Falta el verde: se gasta el primero."

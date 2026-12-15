@@ -1,23 +1,23 @@
 // Mapa «casa_rocio». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Plaza de los Vecinos (plano A11): Rocío, tu amiga: cuida pájaros heridos.
+// Calle Menacho: herbolario de la señá Pura, madre de Rocío (ungüento). Puerta en badajoz 62,80.
 
-nombre: Casa de Rocío
-rotulo: CASA DE ROCÍO
+nombre: Herbolario La Jara
+rotulo: HERBOLARIO LA JARA
 interior: si
 region: badajoz
 
 MAPA
    0         1 
    012345678901
-00 xxxxxxxxxxxx
-01 xLLLsssssCCx
-02 xssssssssssx
-03 xssMMssssssx
-04 xssssssssssx
-05 xsssssss=Msx
-06 xsssssssssCx
-07 xssssssssssx
+00 xǟǟǟǟǟǟǟǟǟǟx
+01 xǣǣǣǡǡǡǡǣǣǣx
+02 xǡǡǡǡǡǡǡǡǡǡx
+03 xǡǨǨǨǡǡǡǡǡǡx
+04 xǡǡǡǡǡǡǡǡǮǡx
+05 xǮǡǡǡǡǡǡǡǡǡx
+06 xǡǡǡǡǡǡǡǡǡǡx
+07 xǡǡǡǡǡǡǡǡǡǡx
 08 xxxxxaaxxxxx
 FIN
 
@@ -29,17 +29,26 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
-COSA 6,3
+COSA 2,2
+tipo: npc
+sprite: personas/botanica
+id: pura_herbolario
+nombre: la señá Pura
+guion: tienda
+puesto: menacho_herbolario
+texto: Señá Pura: Herbolario La Jara. Romero, tomillo, árnica… y el ungüento que hacemos con ellos.
+
+COSA 8,4
 tipo: npc
 sprite: personas/guia
 id: rocio_amiga
 nombre: Rocío
-texto: Rocío: Chist, despacito, que tengo un vencejo en la caja. | Un vencejo caído no sabe levantar el vuelo desde el suelo: hay que subirlo en la mano bien alto y dejar que se eche él. | Y ni pan ni leche, que les sienta fatal. Si encuentras un pájaro herido: caja con agujeros, oscuro, tranquilo, y a avisar a quien sabe.
+texto: Rocío: Chist, despacito, que tengo un vencejo en la caja, en la trastienda. | Un vencejo caído no sabe levantar el vuelo desde el suelo: hay que subirlo en la mano bien alto y dejar que se eche él. | Y ni pan ni leche, que les sienta fatal. Caja con agujeros, oscuro, tranquilo, y a avisar a quien sabe.
 
-COSA 3,1
+COSA 10,1
 tipo: invisible
 texto: Una caja de zapatos con agujeros. Dentro, algo pequeño respira deprisa.
 
-COSA 9,5
+COSA 5,1
 tipo: invisible
 texto: Una lista en la pared: «Vencejo: suelto el martes. Gorrión: suelto el jueves. Cigüeño: ese no cabe».

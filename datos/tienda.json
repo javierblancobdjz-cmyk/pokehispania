@@ -156,5 +156,52 @@
 		"otra": "Pescador: Otra.",
 		"sin_dinero": "Pescador: No te llega. Vuelve cuando piquen.",
 		"salir": "Pescador: Suerte en el río. Y devuelve los chicos al agua."
+	},
+	"surtido_menacho_ultramarinos": [
+		"caldo",
+		"unguento"
+	],
+	"textos_menacho_ultramarinos": {
+		"entrar": "Tía Montaña: Caldo de la casa y ungüento del de siempre. ¿Qué te pongo?",
+		"compra": "Tía Montaña: Ahí lo llevas. Con sopas de ajo levanta hasta a un muerto, pero eso no lo vendo.",
+		"otra": "Tía Montaña: ¿Algo más?",
+		"sin_dinero": "Tía Montaña: No te llega. Vuelve cuando tengas más perras.",
+		"salir": "Tía Montaña: Anda con Dios. Y vuelve pronto.",
+		"sin_bandera": "Tía Montaña: Sin el Cuaderno de la doctora no te puedo vender redes."
+	},
+	"surtido_menacho_ferreteria": [
+		"cuerda_huida",
+		"red"
+	],
+	"textos_menacho_ferreteria": {
+		"entrar": "Señor Gómez: Cuerda de huida para las cuevas y redes de esparto. Lo demás son tornillos.",
+		"compra": "Señor Gómez: Aquí tienes. Garantía de por vida… de la cuerda.",
+		"otra": "Señor Gómez: ¿Algo más?",
+		"sin_dinero": "Señor Gómez: No te llega. Vuelve cuando tengas más perras.",
+		"salir": "Señor Gómez: Anda con Dios. Y vuelve pronto.",
+		"sin_bandera": "Señor Gómez: Sin el Cuaderno de la doctora no te puedo vender redes."
+	},
+	"surtido_menacho_herbolario": [
+		"unguento"
+	],
+	"textos_menacho_herbolario": {
+		"entrar": "Señá Pura: Ungüento de romero y árnica, hecho aquí mismo.",
+		"compra": "Señá Pura: Se da desde la Mochila. Y no lo pruebes tú, que amarga.",
+		"otra": "Señá Pura: ¿Algo más?",
+		"sin_dinero": "Señá Pura: No te llega. Vuelve cuando tengas más perras.",
+		"salir": "Señá Pura: Anda con Dios. Y vuelve pronto.",
+		"sin_bandera": "Señá Pura: Sin el Cuaderno de la doctora no te puedo vender redes."
+	},
+	"surtido_menacho_farmacia": [
+		"unguento",
+		"caldo"
+	],
+	"textos_menacho_farmacia": {
+		"entrar": "Maite: Ungüentos y caldos. Sin receta, que son para alimañas.",
+		"compra": "Maite: Aquí tiene. Si sigue malita, vuelva.",
+		"otra": "Maite: ¿Algo más?",
+		"sin_dinero": "Maite: No te llega. Vuelve cuando tengas más perras.",
+		"salir": "Maite: Anda con Dios. Y vuelve pronto.",
+		"sin_bandera": "Maite: Sin el Cuaderno de la doctora no te puedo vender redes."
 	}
 }
