@@ -100,7 +100,7 @@ sprite: personas/pastora
 id: pastora_dehesa
 nombre: la pastora de la dehesa
 guion: combate
-vista: 5
+reta: hablando
 mira: derecha
 especie: crotora
 nivel: 9
@@ -123,7 +123,7 @@ sprite: personas/pescador
 id: pescador_charca
 nombre: el pescador de la charca
 guion: combate
-vista: 4
+reta: hablando
 mira: izquierda
 especie: charquera
 nivel: 8
@@ -146,7 +146,7 @@ sprite: personas/furtivo
 id: furtivo_dehesa
 nombre: el guarda de la dehesa alta
 guion: combate
-vista: 3
+reta: hablando
 mira: izquierda
 especie: rabonegro
 nivel: 9

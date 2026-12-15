@@ -79,7 +79,7 @@ sprite: personas/pastora
 id: cuadrillera_ambrunes
 nombre: la cuadrillera de las ambrunesas
 guion: combate
-vista: 3
+reta: hablando
 mira: derecha
 especie: crotora
 nivel: 17
@@ -95,7 +95,7 @@ sprite: personas/mozo
 id: mozo_ramas
 nombre: el mozo de las ramas
 guion: combate
-vista: 3
+reta: hablando
 mira: izquierda
 especie: jaralagarto
 nivel: 18
@@ -127,7 +127,7 @@ sprite: personas/tomasa
 id: injertadora
 nombre: la injertadora
 guion: combate
-vista: 3
+reta: hablando
 mira: abajo
 especie: perdigon
 nivel: 18
@@ -143,7 +143,7 @@ sprite: personas/vecino
 id: capataz_flor
 nombre: el capataz del cerezal
 guion: combate
-vista: 3
+reta: hablando
 mira: derecha
 especie: hozon
 nivel: 19
@@ -201,7 +201,7 @@ sprite: personas/nino_tirachinas
 id: nieto_remedios
 nombre: el nieto de la tía Remedios
 guion: combate
-vista: 2
+reta: hablando
 mira: derecha
 especie: perdigon
 nivel: 18

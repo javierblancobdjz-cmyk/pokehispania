@@ -338,7 +338,7 @@
 			"id": "furtivo_granito",
 			"nombre": "el guarda del campo de granito",
 			"guion": "combate",
-			"vista": 4,
+			"reta": "hablando",
 			"mira": "abajo",
 			"especie": "rabonegro",
 			"nivel": 9,

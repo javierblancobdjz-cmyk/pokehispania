@@ -541,7 +541,7 @@ func _revanchas() -> void:
 	var v: Vector2i = M.VEC[str(pa.get("mira", "abajo"))]
 	var desde := Vector2i(-1, -1)
 	var hacia := ""
-	for k in range(1, int(pa["vista"]) + 1):
+	for k in range(1, int(pa.get("vista", 5)) + 1):  # la línea en la que veía (ya no reta al verte: 15-12)
 		var c: Vector2i = Vector2i(int(pa["x"]), int(pa["y"])) + v * k
 		if not M.transitable(c.x, c.y):
 			break
@@ -568,8 +568,11 @@ func _revanchas() -> void:
 	M.cargar_mapa("dehesa_norte", desde.x, desde.y, hacia)
 	M.paso(hacia)
 	await cuadros(3)
+	ok(arriba() == null and R.lista(M, pa), "desde el 15-12, al cruzar por delante ya no pregunta: solo se ve su bocadillo")
+	R.al_hablar(M, pa)
+	await cuadros(3)
 	t = arriba()
-	ok(t is Dialogo and "¿La revancha?" in str(t.paginas[0]) and int(pa["x"]) == int(pa.get("_x0", pa["x"])) and int(pa["y"]) == int(pa.get("_y0", pa["y"])), "al cruzar su vista pregunta «¿La revancha?» desde su sitio, sin acercarse")
+	ok(t is Dialogo and "¿La revancha?" in str(t.paginas[0]) and int(pa["x"]) == int(pa.get("_x0", pa["x"])) and int(pa["y"]) == int(pa.get("_y0", pa["y"])), "al hablarle pregunta «¿La revancha?» desde su sitio")
 	ok(int(Sonido.cuenta.get("revancha", 0)) >= 3, "y suena su aviso")
 	await elige("Ahora no")
 	await pasar_textos()

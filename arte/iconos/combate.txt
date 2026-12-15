@@ -1,0 +1,12 @@
+// Reto: bocadillo pequeño con dos palos cruzados sobre quien pelea solo si le hablas (15-12, MENOS-COMBATES)
+.kkkkkkkkk.
+klllllllllk
+klrlllllrlk
+kllrlllrllk
+klllrlrlllk
+kllllrllllk
+klllrlrlllk
+klrrlllrrlk
+.kkkkkkkkk.
+.....kk....
+.....k.....

@@ -431,7 +431,9 @@ func _correr() -> void:
 	await cuadros(2)
 	r = await ir_a(21, 4)
 	await tocar("izquierda")
-	ok(r == "llega" and el_combate() != null and equipo_rival() == ["barbillo:3", "galapozo:4"], "en las Vegas, al acercarte a la orilla, el pescador te ve y te reta: Barbillo 3 y Galapozo 4 (%s, %s)" % [r, str(equipo_rival())])
+	var libre_pes: bool = el_combate() == null  # desde el 15-12 (MENOS-COMBATES) no reta al verte: pelea si le hablas
+	await hablar("arriba")
+	ok(r == "llega" and libre_pes and el_combate() != null and equipo_rival() == ["barbillo:3", "galapozo:4"], "en las Vegas, el pescador de la orilla ya no te para; hablándole te reta: Barbillo 3 y Galapozo 4 (%s, %s)" % [r, str(equipo_rival())])
 	var res: String = await combatir()
 	ok(Partida.bandera("vencido_pescador_paseo") or cuantos("perras") == perras + 20, "se le gana (%s) y da sus 20 perras (+%d)" % [res, cuantos("perras") - perras])
 	perras = cuantos("perras")

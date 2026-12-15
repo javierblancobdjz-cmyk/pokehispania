@@ -609,7 +609,7 @@ def comprobar(carpeta):
                     errores.append('%s: con «vista» hace falta «mira: %s» (pone «%s»)' % (L, ' | '.join(DIRS), o.get('mira', '')))
                 if not o.get('id'):
                     errores.append('%s: un entrenador con «vista» necesita «id» (para apuntar que ya se le ha ganado)' % L)
-            elif o.get('mira'):
+            elif o.get('mira') and o.get('reta') != 'hablando':  # «reta: hablando»: tuvo vista y sigue mirando a su lado
                 errores.append('%s: «mira» solo se usa junto con «vista»' % L)
             if o.get('bloquea') and o['bloquea'] not in ('si', 'no'):
                 errores.append('%s: «bloquea» tiene que ser si o no' % L)

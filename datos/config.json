@@ -8,7 +8,7 @@
 	"nivel_inicial": 5,
 	"redes_iniciales": 0,
 	"unguentos_iniciales": 3,
-	"prob_encuentro": 0.14,
+	"prob_encuentro": 0.08,
 	"hora_noche": 20,
 	"hora_dia": 7,
 	"verano": [6, 9],

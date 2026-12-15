@@ -248,7 +248,7 @@
 			"id": "guarda_salto",
 			"nombre": "el guarda del parque",
 			"guion": "combate",
-			"vista": 3,
+			"reta": "hablando",
 			"mira": "arriba",
 			"especie": "anillona",
 			"nivel": 14,

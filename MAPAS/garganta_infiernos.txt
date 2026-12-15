@@ -85,7 +85,7 @@ sprite: personas/vecino
 id: banista
 nombre: el bañista del flotador
 guion: combate
-vista: 3
+reta: hablando
 mira: derecha
 especie: galapozo
 nivel: 18

@@ -172,25 +172,33 @@ func al_pisar(M) -> bool:
 	apuntar(M)
 	if Partida.primera_en_pie() < 0 or (Nube.creador and bool(Partida.datos.get("sin_retos", true))):
 		return false
-	var o = quien_llama(M)
-	if o == null:
-		return false
-	_ofrecidas[str(o["id"])] = true
-	await ofrecer(M, o)
-	return true
+	# Desde el 15-12 (MENOS-COMBATES, decisión de Javier): ya no preguntan al verte. Se ve su bocadillo y la revancha
+	# se ofrece solo al hablarles (al_hablar). quien_llama() se queda para saber quién te tendría a la vista.
+	return false
+
+## ¿Es alguien que pelea solo si le hablas y aún no ha peleado? («reta: hablando» en el mapa: los que antes retaban
+## al verte y desde el 15-12 no; llevan un bocadillo pequeño de combate para que se sepa que pelean.)
+func reta_hablando(M, o: Dictionary) -> bool:
+	return str(o.get("reta", "")) == "hablando" and str(o.get("guion", "")) == "combate" and M.objeto_visible(o) and not Partida.bandera("vencido_" + str(o.get("id", "")))
 
 ## Mundo lo llama al pintar (ya sin el acercamiento del mapa): el bocadillo sobre cada vencido con la revancha lista.
 func pintar(M, cam: Vector2) -> void:
-	var tex: Texture2D = Arte.textura("iconos/revancha")
-	if tex == null:
+	var tex_rev: Texture2D = Arte.textura("iconos/revancha")
+	var tex_reto: Texture2D = Arte.textura("iconos/combate")
+	if tex_rev == null:
 		return
 	var tapado: bool = M.bloqueado or M.principal == null or not M.principal.pila.is_empty()
 	var z: float = M.scale.x
 	var vista: Vector2 = M.pantalla * z
 	var px := T * z / 16.0
 	for o in M.mapa.get("objetos", []):
-		if (tapado and not is_same(o, _llama)) or not lista(M, o) or Misiones.marca(o) != "":
+		if (tapado and not is_same(o, _llama)) or Misiones.marca(o) != "":
 			continue
+		var tex: Texture2D = tex_rev
+		if not lista(M, o):
+			if not reta_hablando(M, o) or tex_reto == null:
+				continue
+			tex = tex_reto
 		var arriba := (Vector2(int(o["x"]), int(o["y"])) * T - cam) * z
 		if arriba.x < 0.0 or arriba.y < 0.0 or arriba.x + T * z > vista.x or arriba.y + T * z > vista.y:
 			continue

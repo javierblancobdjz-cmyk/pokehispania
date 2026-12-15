@@ -87,7 +87,7 @@ sprite: personas/turista
 id: selfi_jonatan
 nombre: Jonatán, el del selfi
 guion: combate
-vista: 3
+reta: hablando
 mira: izquierda
 especie: crotora
 nivel: 12
@@ -155,7 +155,7 @@ sprite: personas/pescador
 id: pescador_riberos
 nombre: el pescador de barbos
 guion: combate
-vista: 1
+reta: hablando
 mira: abajo
 especie: barbillo
 nivel: 12
@@ -192,7 +192,7 @@ sprite: personas/mozo
 id: porquerillo
 nombre: el porquerillo
 guion: combate
-vista: 4
+reta: hablando
 mira: izquierda
 especie: hozon
 nivel: 13

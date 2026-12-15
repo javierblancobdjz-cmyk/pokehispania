@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.48": [
+		{"que": "Menos retos al verte", "donde": "En todas las rutas queda uno por mapa (tres en el laberinto de cerezos). Mira la dehesa del norte.", "mirar": "Los demás no te paran: llevan un bocadillo pequeño de combate y pelean solo si les hablas.", "mapa": "dehesa_norte 18,13"},
+		{"que": "Menos encuentros en la hierba", "donde": "En cualquier hierba alta. La mata que se mueve sigue dando encuentro seguro.", "mirar": "Saltan casi la mitad de alimañas que antes al andar por la hierba."},
+		{"que": "Revanchas solo si les hablas", "donde": "Cualquier entrenador ya vencido, cuando le vuelve a salir el bocadillo de la revancha.", "mirar": "Ya no pregunta al pasar por delante: se ofrece al hablarle."}
+	],
 	"0.6.47": [
 		{"que": "El lince ya no se pasea", "donde": "Sierra de San Pedro: en el risco ya no está el Viejo. Mira el bolo y habla con la Dra. Blanco.", "mirar": "La Dra. Blanco, en el arroyo tras la cueva, te presta una segunda cámara (ganado el barquero).", "mapa": "sierra_san_pedro 1,10"},
 		{"que": "Puzzle de la cámara trampa", "donde": "Sierra de San Pedro: tres pasos con dos señales cada uno. Míralas y ata la cámara en uno.", "mirar": "Solo uno es del lince. Si fallas sale zorro o jabalí y la Dra. Blanco dice en qué te equivocaste.", "mapa": "sierra_san_pedro 21,17"},

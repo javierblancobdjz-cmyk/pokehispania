@@ -103,7 +103,7 @@ sprite: personas/mozo
 id: zagal_anselmo
 nombre: el zagal del tío Anselmo
 guion: combate
-vista: 3
+reta: hablando
 mira: abajo
 especie: berreon
 nivel: 17
@@ -121,7 +121,7 @@ sprite: personas/turista
 id: peregrino
 nombre: el peregrino
 guion: combate
-vista: 2
+reta: hablando
 mira: abajo
 especie: crotora
 nivel: 16
@@ -139,7 +139,7 @@ sprite: personas/posadera
 id: ventera
 nombre: la ventera
 guion: combate
-vista: 3
+reta: hablando
 mira: izquierda
 especie: gazapin
 nivel: 16
@@ -212,7 +212,7 @@ sprite: personas/profesora
 id: estudiante
 nombre: la estudiante
 guion: combate
-vista: 4
+reta: hablando
 mira: derecha
 especie: anillona
 nivel: 17

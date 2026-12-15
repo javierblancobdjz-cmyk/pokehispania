@@ -507,14 +507,16 @@ func _correr() -> void:
 	ok(r == "llega" and M.quien_me_ve() == null, "junto a la charca, fuera de su línea, el pescador no te ve")
 	marca = vistos.size()
 	M.sin_encuentros = 9
-	M.paso("arriba")   # entra en su línea de vista (mira a la izquierda, cuatro casillas)
-	var alerta: bool = M._alerta != null and str(M._alerta.get("id", "")) == "pescador_charca"
+	M.paso("arriba")   # entra en la que era su línea de vista (miraba a la izquierda, cuatro casillas)
 	await cuadros(1)
 	await pasar_textos()
+	# Desde el 15-12 (MENOS-COMBATES) ya no para al pasar: lleva un bocadillo de combate y pelea solo si se le habla.
+	ok(M._alerta == null and el_combate() == null and str(pes.get("reta", "")) == "hablando" and not pes.has("vista"), "al entrar en la que era su línea el pescador ya no te para: pelea solo si le hablas")
+	r = await ir_y_hablar(19, 13, "derecha")
 	var cp = el_combate()
-	ok(alerta and cp != null and cp.reserva.size() == 1 and int(pes["x"]) == 19 and int(pes["y"]) == 13 and M.dir == "derecha" and dicho("Pescador:", marca), "al entrar en su línea sale el «!», el pescador se acerca hasta ponerse al lado y hay combate sin pulsar nada")
+	ok(r == "llega" and cp != null and cp.reserva.size() == 1 and int(pes["x"]) == 20 and int(pes["y"]) == 13 and dicho("Pescador:", marca), "hablándole dice lo suyo y hay combate, sin moverse de su puesto")
 	rv = await combatir()
-	ok(rv == "victoria" and Partida.bandera("vencido_pescador_charca") and int(pes["x"]) == 20 and int(pes["y"]) == 13, "se le gana y vuelve a su puesto (%s; %d,%d)" % [rv, pes["x"], pes["y"]])
+	ok(rv == "victoria" and Partida.bandera("vencido_pescador_charca") and int(pes["x"]) == 20 and int(pes["y"]) == 13, "se le gana y sigue en su puesto (%s; %d,%d)" % [rv, pes["x"], pes["y"]])
 	await ir_a(18, 12)
 	r = await ir_a(18, 13)
 	ok(r == "llega" and el_combate() == null and M.quien_me_ve() == null, "una vez vencido, ya no llama al pasar por delante")
@@ -536,9 +538,9 @@ func _correr() -> void:
 		if M.letra(q.x, q.y) != ",":
 			pisa_linea = false
 	var pst := cosa("pastora_dehesa")
-	ok(pisa_linea and int(pst.get("vista", 0)) == 5 and str(pst.get("mira", "")) == "derecha" and int(pst["x"]) == 8 and int(pst["y"]) == 5, "el camino de tierra a Alburquerque pasa por delante de la pastora (mira a la derecha, 5 casillas)")
+	ok(pisa_linea and str(pst.get("reta", "")) == "hablando" and str(pst.get("mira", "")) == "derecha" and int(pst["x"]) == 8 and int(pst["y"]) == 5, "el camino de tierra a Alburquerque pasa por delante de la pastora (mira a la derecha, 5 casillas)")
 	var fd := cosa("furtivo_dehesa")
-	ok(M.letra(19, 6) == "," and int(fd.get("vista", 0)) == 3 and str(fd.get("mira", "")) == "izquierda" and int(fd["x"]) == 22 and int(fd["y"]) == 6, "el camino que sube a la dehesa alta pasa por delante de un guarda falso (mira a la izquierda, 3 casillas)")
+	ok(M.letra(19, 6) == "," and str(fd.get("reta", "")) == "hablando" and str(fd.get("mira", "")) == "izquierda" and int(fd["x"]) == 22 and int(fd["y"]) == 6, "el camino que sube a la dehesa alta pasa por delante de un guarda falso (mira a la izquierda, 3 casillas)")
 	marca = vistos.size()
 	r = await ir_a(22, 1, linea_pastora + linea_fd)
 	ok(r == "llega" and cuantos("unguento") == ung + 1 and M.objeto_en(22, 1) == null and dicho("Encuentras 1 ungüento.", marca) and not Partida.bandera("vencido_furtivo_dehesa"), "saliéndose del camino se esquiva al guarda falso, y al pisar el rincón aparece el ungüento escondido")
@@ -546,12 +548,13 @@ func _correr() -> void:
 	marca = vistos.size()
 	M.sin_encuentros = 9
 	M.paso("arriba")
-	var alerta_fd: bool = M._alerta != null and str(M._alerta.get("id", "")) == "furtivo_dehesa"
 	await cuadros(1)
 	await pasar_textos()
-	ok(r == "llega" and alerta_fd and el_combate() != null and equipo_rival() == ["rabonegro:9", "hozon:9"] and int(fd["x"]) == 20 and dicho("Guarda: ¡Alto! Zona cerrada.", marca), "por el camino, el guarda falso te ve, se acerca, dice «¡Alto! Zona cerrada.» y hay combate: Rabonegro y Hozón de nivel 9 (%s)" % str(equipo_rival()))
+	var libre_fd: bool = M._alerta == null and el_combate() == null
+	var r_fd: String = await ir_y_hablar(21, 6, "derecha")
+	ok(r == "llega" and libre_fd and r_fd == "llega" and el_combate() != null and equipo_rival() == ["rabonegro:9", "hozon:9"] and int(fd["x"]) == 22 and dicho("Guarda: ¡Alto! Zona cerrada.", marca), "por el camino, el guarda falso ya no te para; hablándole dice «¡Alto! Zona cerrada.» y hay combate: Rabonegro y Hozón de nivel 9 (%s)" % str(equipo_rival()))
 	rv = await combatir()
-	ok(rv == "victoria" and Partida.bandera("vencido_furtivo_dehesa") and int(fd["x"]) == 22 and int(fd["y"]) == 6, "se le gana y vuelve a su puesto (%s)" % rv)
+	ok(rv == "victoria" and Partida.bandera("vencido_furtivo_dehesa") and int(fd["x"]) == 22 and int(fd["y"]) == 6, "se le gana y sigue en su puesto (%s)" % rv)
 	r = await ir_a(9, 4, linea_pastora)
 	ok(r == "llega" and el_combate() == null and not Partida.bandera("vencido_pastora_dehesa"), "dando el rodeo por la jara se llega al otro lado sin que la pastora te vea (%s)" % r)
 	r = await ir_a(5, 0, linea_pastora)
@@ -672,7 +675,7 @@ func _correr() -> void:
 	ok(M.letra(22, 15) == "," and M.letra(21, 15) == "," and M.letra(23, 15) == "," and M.letra(22, 14) == "," and M.letra(22, 16) == ",", "el excremento está en un cruce de caminos")
 	var fg := cosa("furtivo_granito")
 	var linea_fg: Array = [Vector2i(16, 16), Vector2i(16, 17)]
-	ok(camino(8, 14, casillas_con("j") + linea_fg) == null and camino(8, 14, linea_fg) != null and int(fg.get("vista", 0)) == 4 and str(fg.get("mira", "")) == "abajo", "para llegar al paso del oeste hay que pasar por delante del guarda falso del granito o dar el rodeo por la jara (mira abajo, 4 casillas)")
+	ok(camino(8, 14, casillas_con("j") + linea_fg) == null and camino(8, 14, linea_fg) != null and str(fg.get("reta", "")) == "hablando" and str(fg.get("mira", "")) == "abajo", "para llegar al paso del oeste hay que pasar por delante del guarda falso del granito o dar el rodeo por la jara (mira abajo, 4 casillas)")
 	ok(str(fg.get("especie", "")) == "rabonegro" and int(fg.get("nivel", 0)) == 9 and str(fg.get("equipo", "")).begins_with("anillona:10") and str(fg.get("texto", [""])[0]) == "Guarda: ¡Alto! Zona cerrada.", "el guarda falso del granito lleva Rabonegro 9 y Anillona 10 y dice «¡Alto! Zona cerrada.»")
 	marca = vistos.size()
 	r = await ir_y_tocar(22, 16, "arriba")

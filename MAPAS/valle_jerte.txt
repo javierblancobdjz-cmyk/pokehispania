@@ -164,7 +164,7 @@ sprite: personas/abuelo
 id: abuelo_balcon
 nombre: el abuelo del balcón
 guion: combate
-vista: 4
+reta: hablando
 mira: arriba
 especie: granduque
 nivel: 18
@@ -181,7 +181,7 @@ sprite: personas/turista
 id: ciclista
 nombre: la ciclista
 guion: combate
-vista: 3
+reta: hablando
 mira: arriba
 especie: patirroja
 nivel: 18
@@ -198,7 +198,7 @@ sprite: personas/vecino
 id: barquillero
 nombre: el barquillero de La Isla
 guion: combate
-vista: 3
+reta: hablando
 mira: arriba
 especie: barbillo
 nivel: 17

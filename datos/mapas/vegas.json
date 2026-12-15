@@ -144,7 +144,7 @@
 			"nombre": "el pescador de la orilla",
 			"si_bandera": "inicial_elegido",
 			"guion": "combate",
-			"vista": 2,
+			"reta": "hablando",
 			"mira": "abajo",
 			"especie": "barbillo",
 			"nivel": 3,
