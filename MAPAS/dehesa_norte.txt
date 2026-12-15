@@ -22,9 +22,9 @@ MAPA
 06 E..Ef...bbbbbbbb...,...jjj.E.E
 07 EE......>.....Eb...,EE.......E
 08 EEE.jjjj>.jjj..b...,EE.EEEE..E
-09 E...jjjjb.jjj..b...,.......,,E
-10 E...jjjj..jjj......,,,,,,,,,.E
-11 EE..........~~~~.......E.....E
+09 E...jjjjb.jjj..b...,.......,,,
+10 E...jjjj..jjj......,,,,,,,,,.,
+11 EE..........~~~~.......E......
 12 E.TTTT.....~~~~~~..jjjjj..E..E
 13 E.TTTT.....~~~~~~..jjjjj.....E
 14 E.WPW#.E....~~~~...jjjjj..E..E
@@ -57,6 +57,10 @@ SALIDAS
 5,0 -> alburquerque 12,14 arriba
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
 3,14 -> cortijo 4,6 arriba
+// El encinar de la montanera (15-12): juego de bellotas y jabalíes; no lleva a ningún otro sitio.
+29,9 -> montanera 1,6 derecha
+29,10 -> montanera 1,7 derecha
+29,11 -> montanera 1,8 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

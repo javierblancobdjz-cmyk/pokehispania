@@ -23,9 +23,9 @@
 		"Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY",
 		"YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY",
 		"YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y",
-		"YZ.....>.......jjjjjj,,,,,,,Z..Z...Y",
-		"YZ.f...>..YYY..jjjjjj.,YYY,.Z......Y",
-		"YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y",
+		"YZ.....>.......jjjjjj,,,,,,,Z..Z....",
+		"YZ.f...>..YYY..jjjjjj.,YYY,.Z.......",
+		"YZ.....ZZ.YYY.........,YYY,.ZZZZ....",
 		"YZZ...........ZZZZZZZZ,...,........Y",
 		"YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY",
 		"YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY",
@@ -103,6 +103,30 @@
 			"ax": 14,
 			"ay": 16,
 			"dir": "arriba"
+		},
+		{
+			"x": 35,
+			"y": 15,
+			"a": "canada_real",
+			"ax": 1,
+			"ay": 13,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 16,
+			"a": "canada_real",
+			"ax": 1,
+			"ay": 14,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 17,
+			"a": "canada_real",
+			"ax": 1,
+			"ay": 15,
+			"dir": "derecha"
 		}
 	],
 	"objetos": [

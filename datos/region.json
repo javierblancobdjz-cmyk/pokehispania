@@ -492,7 +492,8 @@
 			"mapa": "dehesa_norte",
 			"mapas": [
 				"dehesa_norte",
-				"cortijo"
+				"cortijo",
+				"montanera"
 			],
 			"entrada": {
 				"x": 21,
@@ -541,7 +542,8 @@
 			"mapa": "sierra_san_pedro",
 			"mapas": [
 				"sierra_san_pedro",
-				"cueva_san_pedro"
+				"cueva_san_pedro",
+				"canada_real"
 			],
 			"entrada": {
 				"x": 3,

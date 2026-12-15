@@ -39,6 +39,9 @@ const EFECTOS := {
 		{"dur": 0.3, "f0": 1175, "f1": 1175, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.34, "cae": 0.9},
 	],
 	"choque": [{"dur": 0.07, "f0": 150, "f1": 70, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.26, "cae": 0.9}],  # golpecito sordo al empujar contra algo
+	"balido": [  # la oveja que te roza en la cañada: un «beee» que tiembla y cae
+		{"dur": 0.42, "f0": 470, "f1": 400, "onda": "triangular", "vol": 0.42, "cae": 0.7, "vib": 13, "hondo": 0.09},
+	],
 	"salto": [{"dur": 0.13, "f0": 280, "f1": 760, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.3, "cae": 0.6}],
 	"aleteo": [  # Volar: tres golpes de ala, cada uno un soplo de aire que sube y se apaga
 		{"dur": 0.12, "f0": 900, "f1": 2600, "onda": "ruido", "vol": 0.3, "cae": 0.8},

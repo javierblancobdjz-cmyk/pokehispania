@@ -2406,6 +2406,18 @@
 			"x": 2,
 			"y": 13
 		},
+		"pastor_canada": {
+			"nombre": "el pastor de la cañada",
+			"mapa": "canada_real",
+			"x": 9,
+			"y": 2
+		},
+		"perro_canada": {
+			"nombre": "perro_canada",
+			"mapa": "canada_real",
+			"x": 3,
+			"y": 1
+		},
 		"taquillera_vivero": {
 			"nombre": "la taquillera",
 			"mapa": "carretera_olivenza",
@@ -3023,6 +3035,12 @@
 			"mapa": "merida",
 			"x": 20,
 			"y": 8
+		},
+		"porquero_montanera": {
+			"nombre": "el porquero",
+			"mapa": "montanera",
+			"x": 2,
+			"y": 5
 		},
 		"abuelo_murallas": {
 			"nombre": "un abuelo",

@@ -106,6 +106,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
 	_recolocar_cosas()
 	Vida.al_cargar(self)  # mundo vivo: cada uno en su sitio y a empezar de cero
+	Juegos.al_cargar(self, y)  # juegos de moverse: las ovejas de la cañada a su sitio y la montanera parada
 	_buscar_acompanantes()
 	_rastro_k = -1
 	_rastro_en = false
@@ -440,7 +441,7 @@ func _al_llegar() -> void:
 		return
 	if await _pisar_escondido() or await _vigilancia() or await _seguir_rastro():
 		return
-	if await HierbaViva.al_pisar(self) or await Vida.al_pisar(self) or await Revanchas.al_pisar(self): return  # mata que se mueve; alimaña a la vista; vencido que pide la revancha
+	if await HierbaViva.al_pisar(self) or await Vida.al_pisar(self) or await Juegos.al_pisar(self) or await Revanchas.al_pisar(self): return  # mata que se mueve; alimaña a la vista; vencido que pide la revancha
 	if casilla(jx, jy).get("encuentro", false) and not (Nube.creador and bool(Partida.datos.get("amuleto", true))):
 		if sin_encuentros > 0:
 			sin_encuentros -= 1
@@ -656,6 +657,10 @@ func _guion(o: Dictionary) -> void:
 			await _arca()
 		"combate":
 			await _guion_combate(o)
+		"canada":
+			await Juegos.guion_canada(self, o)
+		"montanera":
+			await Juegos.guion_montanera(self, o)
 		_:
 			# Quien lleva «texto_despues» (y un id) dice «texto» la primera vez y lo otro desde entonces (el tío Ceferino).
 			var idh := str(o.get("id", ""))
@@ -1990,6 +1995,7 @@ func _draw() -> void:
 	# Las ovejas recogidas van detrás del jugador, por donde ha pasado.
 	_pintar_seguidores(cam)
 	Vida.pintar_sueltas(self, cam)  # mundo vivo: alimañas salvajes a la vista
+	Juegos.pintar(self, cam)  # juegos de moverse: ovejas de la cañada, bellotas y jabalíes de la montanera
 	# Árboles y jugador, de arriba abajo: lo de más abajo tapa a lo de más arriba.
 	var pj := pos_visual - cam
 	var fila_j := int(ceil(pos_visual.y / T - 0.001))
@@ -2050,6 +2056,7 @@ func _draw() -> void:
 		draw_rect(Rect2(ca + Vector2(-T * 0.05, -T * 0.21), Vector2(T * 0.1, T * 0.26)), UI.ROJO)
 		draw_rect(Rect2(ca + Vector2(-T * 0.05, T * 0.11), Vector2(T * 0.1, T * 0.1)), UI.ROJO)
 	Vida.pintar_avisos(self, cam)  # mundo vivo: el «!» de la alimaña que te acaba de ver
+	Juegos.pintar_encima(self, cam)
 	var rot := str(mapa.get("rotulo", ""))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
@@ -2069,6 +2076,7 @@ func _draw() -> void:
 		UI.caja(self, Rect2(16, 16, w, 72), UI.TARJETA, 18.0, 5.0, 4.5)
 		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 28), 4.0)
 		UI.texto_t(self, Vector2(88, 28), rot, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	Juegos.pintar_hud(self)  # juegos de moverse: «Intentos», el reloj y «Bellotas»
 	if not _vuelo.is_empty():
 		Vuelo.pintar(self, cam)
 	if _fundido > 0.0:

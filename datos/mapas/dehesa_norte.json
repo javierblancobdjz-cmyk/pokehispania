@@ -18,9 +18,9 @@
 		"E..Ef...bbbbbbbb...,...jjj.E.E",
 		"EE......>.....Eb...,EE.......E",
 		"EEE.jjjj>.jjj..b...,EE.EEEE..E",
-		"E...jjjjb.jjj..b...,.......,,E",
-		"E...jjjj..jjj......,,,,,,,,,.E",
-		"EE..........~~~~.......E.....E",
+		"E...jjjjb.jjj..b...,.......,,,",
+		"E...jjjj..jjj......,,,,,,,,,.,",
+		"EE..........~~~~.......E......",
 		"E.TTTT.....~~~~~~..jjjjj..E..E",
 		"E.TTTT.....~~~~~~..jjjjj.....E",
 		"E.WPW#.E....~~~~...jjjjj..E..E",
@@ -98,6 +98,30 @@
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
+		},
+		{
+			"x": 29,
+			"y": 9,
+			"a": "montanera",
+			"ax": 1,
+			"ay": 6,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 10,
+			"a": "montanera",
+			"ax": 1,
+			"ay": 7,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 11,
+			"a": "montanera",
+			"ax": 1,
+			"ay": 8,
+			"dir": "derecha"
 		}
 	],
 	"objetos": [

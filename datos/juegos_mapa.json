@@ -1,0 +1,133 @@
+{
+	"_leeme": "Juegos de moverse dentro del mapa (codigo/juegos.gd). Cañada: «filas» = fila del mapa, sentido (1 derecha, -1 izquierda), velocidad en casillas por segundo y columna donde sale cada oveja. Montanera: «bellotas» = casillas; «jabalies» = línea por la que va cada uno (eje x: fila «fijo», de la columna «de» a la «a»; eje y: columna «fijo»). «zona_planta»: vacío hasta que haya tipos por zona; entonces, la bandera «montanera_pasada» es la que abre esa zona.",
+	"canada": {
+		"mapa": "canada_real",
+		"nombre": "Cañada real",
+		"inicio": "6,12 arriba",
+		"abajo_y": 11,
+		"meta_y": 4,
+		"toca_a": 0.7,
+		"filas": [
+			{
+				"y": 5,
+				"sentido": 1,
+				"vel": 1.6,
+				"ovejas": [1, 6, 11]
+			},
+			{
+				"y": 6,
+				"sentido": -1,
+				"vel": 2.3,
+				"ovejas": [3, 8, 13]
+			},
+			{
+				"y": 7,
+				"sentido": 1,
+				"vel": 2.9,
+				"ovejas": [2, 9]
+			},
+			{
+				"y": 8,
+				"sentido": -1,
+				"vel": 1.4,
+				"ovejas": [0, 4, 9, 13]
+			},
+			{
+				"y": 9,
+				"sentido": 1,
+				"vel": 2.1,
+				"ovejas": [1, 6, 11]
+			},
+			{
+				"y": 10,
+				"sentido": -1,
+				"vel": 2.6,
+				"ovejas": [4, 11]
+			}
+		],
+		"bandera": "canada_cruzada",
+		"premio_perras": 40,
+		"premio_objeto": "unguento",
+		"premio_cuantos": 2,
+		"texto_premio": [
+			"Pastor: ¡Mira tú! Has cruzado la cañada sin que te lleven por delante.",
+			"Pastor: Por aquí bajan las merinas desde antes de que hubiera carreteras. Toma, por no espantármelas."
+		],
+		"texto_limpio": [
+			"Pastor: ¡Ni un roce! Tú has sido oveja en otra vida, criatura."
+		],
+		"texto_otra": [
+			"Pastor: Arriba otra vez. Ellas no se apartan: te apartas tú."
+		]
+	},
+	"montanera": {
+		"mapa": "montanera",
+		"quien": "Porquero",
+		"segundos": 30,
+		"umbral": 8,
+		"oro": 14,
+		"ve_a": 4,
+		"paso": 2.0,
+		"embiste": 5.5,
+		"aviso_s": 0.35,
+		"aturdido_s": 0.7,
+		"inmune_s": 1.0,
+		"toca_a": 0.7,
+		"bandera": "montanera_pasada",
+		"premio_perras": 40,
+		"bandera_oro": "montanera_oro",
+		"premio_oro": "red_fina",
+		"premio_oro_cuantos": 1,
+		"zona_planta": "",
+		"bellotas": [
+			[2, 1],
+			[6, 1],
+			[10, 1],
+			[12, 2],
+			[4, 3],
+			[8, 3],
+			[1, 4],
+			[10, 4],
+			[5, 5],
+			[12, 6],
+			[7, 6],
+			[3, 7],
+			[9, 8],
+			[12, 9],
+			[1, 10],
+			[5, 10],
+			[8, 10],
+			[11, 11],
+			[2, 12],
+			[7, 12],
+			[5, 13],
+			[10, 13]
+		],
+		"jabalies": [
+			{
+				"eje": "x",
+				"fijo": 3,
+				"de": 1,
+				"a": 12,
+				"sale": 11,
+				"sentido": -1
+			},
+			{
+				"eje": "x",
+				"fijo": 12,
+				"de": 1,
+				"a": 12,
+				"sale": 3,
+				"sentido": 1
+			},
+			{
+				"eje": "y",
+				"fijo": 8,
+				"de": 4,
+				"a": 9,
+				"sale": 5,
+				"sentido": 1
+			}
+		]
+	}
+}

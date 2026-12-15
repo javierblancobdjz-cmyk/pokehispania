@@ -27,9 +27,9 @@ MAPA
 12 Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY
 13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
 14 YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y
-15 YZ.....>.......jjjjjj,,,,,,,Z..Z...Y
-16 YZ.f...>..YYY..jjjjjj.,YYY,.Z......Y
-17 YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y
+15 YZ.....>.......jjjjjj,,,,,,,Z..Z....
+16 YZ.f...>..YYY..jjjjjj.,YYY,.Z.......
+17 YZ.....ZZ.YYY.........,YYY,.ZZZZ....
 18 YZZ...........ZZZZZZZZ,...,........Y
 19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY
 20 YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY
@@ -54,6 +54,10 @@ SALIDAS
 32,0 -> alcantara 12,16 arriba
 33,0 -> alcantara 13,16 arriba
 34,0 -> alcantara 14,16 arriba
+// La cañada real (15-12): juego de cruzar entre ovejas; no lleva a ningún otro sitio.
+35,15 -> canada_real 1,13 derecha
+35,16 -> canada_real 1,14 derecha
+35,17 -> canada_real 1,15 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

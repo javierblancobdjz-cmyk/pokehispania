@@ -20,6 +20,7 @@ Sonido="*res://codigo/sonido.gd"
 HierbaViva="*res://codigo/hierba_viva.gd"
 Revanchas="*res://codigo/revanchas.gd"
 Vida="*res://codigo/vida.gd"
+Juegos="*res://codigo/juegos.gd"
 
 [display]
 

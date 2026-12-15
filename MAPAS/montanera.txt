@@ -1,0 +1,51 @@
+// Mapa «montanera». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// LA MONTANERA (15-12-2026, D-POKEHISPANIA-CANADA-MONTANERA): juego de esquivar y recoger dentro del mapa. Un encinar cerrado
+// al este de la Dehesa del norte. Se habla con el porquero y empiezan 30 segundos de bellotas y jabalíes (los mueve
+// codigo/juegos.gd con datos/juegos_mapa.json: allí están las casillas de las bellotas y las líneas de los jabalíes; si
+// se cambia una encina de sitio hay que mirar que no caiga en una de esas líneas: lo comprueba pruebas/montanera.gd).
+// Pensado como prueba de entrada a la primera zona de tipo planta: cuando haya tipos por zona, se engancha con la bandera
+// «montanera_pasada». Textos MÍOS, provisionales.
+
+nombre: Encinar de la montanera
+rotulo: MONTANERA
+interior: no
+region: dehesa_norte
+MAPA
+   0         1   
+   01234567890123
+00 EEEEEEEEEEEEEE
+01 E............E
+02 E..E.....E...E
+03 E............E
+04 E.....E......E
+05 E..E.......E.E
+06 .............E
+07 .............E
+08 ....E........E
+09 E.........E..E
+10 E..E.........E
+11 E.....E..E...E
+12 E............E
+13 E...E....E...E
+14 EEEEEEEEEEEEEE
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,6 -> dehesa_norte 28,9 izquierda
+0,7 -> dehesa_norte 28,10 izquierda
+0,8 -> dehesa_norte 28,11 izquierda
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 2,5
+tipo: npc
+sprite: personas/vaquero
+id: porquero_montanera
+nombre: el porquero
+guion: montanera
+pasea: 0
+texto: Porquero: Esto es la montanera: de octubre a enero los guarros andan sueltos y engordan a bellota. | Porquero: Y los jabalíes del monte se cuelan a lo mismo. Van y vienen en línea recta; el que te ve de frente, embiste. | Porquero: Tienes medio minuto: coge todas las bellotas que puedas. Si uno te topa, se te cae la mitad. Con ocho, prueba pasada.
+texto_despues: Porquero: ¿Otra montanera? Medio minuto, y ojo con los que vienen de frente.

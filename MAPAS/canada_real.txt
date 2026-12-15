@@ -1,0 +1,62 @@
+// Mapa «canada_real». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// CRUZAR LA CAÑADA (15-12-2026, D-POKEHISPANIA-CANADA-MONTANERA): juego de esquivar dentro del mapa. Las seis filas de camino
+// (5 a 10) son la cañada: por ellas pasan las ovejas sin parar (no son cosas del mapa: las mueve codigo/juegos.gd con
+// datos/juegos_mapa.json). Se entra por abajo, desde la Sierra de San Pedro; el pastor espera arriba. No es paso obligado
+// a ningún sitio. Textos MÍOS, provisionales.
+
+nombre: Cañada real
+rotulo: CAÑADA REAL
+interior: no
+region: sierra_san_pedro
+MAPA
+   0         1   
+   01234567890123
+00 YYYYYYYYYYYYYY
+01 Y....f.....fYY
+02 Y...........fY
+03 vvvvvv,,vvvvvv
+04 Y............Y
+05 ,,,,,,,,,,,,,,
+06 ,,,,,,,,,,,,,,
+07 ,,,,,,,,,,,,,,
+08 ,,,,,,,,,,,,,,
+09 ,,,,,,,,,,,,,,
+10 ,,,,,,,,,,,,,,
+11 Y............Y
+12 vvvvvv,,vvvvvv
+13 ......,,..f..Y
+14 .............Y
+15 ...f......f.YY
+16 YYYYYYYYYYYYYY
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+0,13 -> sierra_san_pedro 34,15 izquierda
+0,14 -> sierra_san_pedro 34,16 izquierda
+0,15 -> sierra_san_pedro 34,17 izquierda
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 9,13
+tipo: cartel
+sprite: casillas/cartel_arriba
+texto: CAÑADA REAL. Paso de ganado. | Cruza sin que te roce ninguna oveja: si una te toca, vuelves a la valla. El pastor espera arriba.
+
+COSA 9,2
+tipo: npc
+sprite: personas/pastor
+id: pastor_canada
+nombre: el pastor de la cañada
+guion: canada
+pasea: 0
+texto: Pastor: ¿Cómo has subido tú sin cruzar? Anda, baja y cruza la cañada como Dios manda.
+texto_despues: Pastor: Cada fila va a su paso y en su sentido. Míralas un rato antes de meterte. | Pastor: Cruza las veces que quieras, pero el premio ya te lo llevaste.
+
+COSA 3,1
+tipo: cosa
+sprite: personas/perro
+id: perro_canada
+texto: El perro del pastor no les quita ojo a las ovejas. A ti, tampoco.
