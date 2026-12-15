@@ -174,19 +174,19 @@ for o in A0['objetos']:
         obj.append(t)
 sal.append({'x': 30, 'y': 49, 'a': 'ayuntamiento', 'ax': 5, 'ay': 7, 'dir': 'arriba'})
 F[53][28] = 'ŧ'
-PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 42)}            # Plaza Alta, más grande
+PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 40)}            # Plaza Alta, más grande
 PLAZA |= {(x, y) for x in range(14, 20) for y in range(34, 38)}            # entrada desde la Puerta de Palmas
 PLAZA |= {(x, y) for x in range(37, 40) for y in range(31, 34)}            # subida a la Alcazaba
-PLAZA |= {(x, y) for x in range(27, 44) for y in range(42, 46)}            # bajada a la Catedral
-PLAZA |= chaflan(26, 45, 46, 55)                                           # Plaza de España y la de abajo, juntas
+PLAZA |= {(x, y) for x in range(31, 42) for y in range(40, 44)}            # bajada a la Catedral
+PLAZA |= chaflan(26, 43, 46, 55)                                           # Plaza de España y la de abajo, juntas
 for (x, y) in PLAZA:
     if F[y][x] not in '§ǥŧ~': F[y][x] = 'ǧ'
 F[49][30] = 'ǧ'
-F[37][33] = 'ƒ'; F[54][42] = 'ƒ'
+F[36][33] = 'ƒ'; F[54][42] = 'ƒ'
 PASEO_OK = PLAZA | CALLE
 MANZANAS = [
     (20, 31, 36, 33, 'alta'), (40, 31, 46, 33, 'alta'),       # soportales rojos al norte de la Plaza Alta
-    (20, 42, 26, 44, 'alta'), (44, 42, 46, 44, 'alta'),       # y al sur (por el medio se baja a la Catedral)
+    (20, 40, 30, 42, 'alta'), (42, 40, 46, 42, 'alta'),       # y al sur (por el medio se baja a la Catedral)
     (47, 29, 56, 32), (47, 36, 56, 39),                       # casas del centro detrás de la Plaza Alta, a los dos lados de la calle
     (47, 41, 56, 58),                                         # al este de la plaza grande
     (18, 45, 25, 61),                                         # al oeste de la Plaza de España
@@ -240,9 +240,9 @@ for y in (29, 30):                                                  # la Alcazab
 F[29][38] = 'H'; F[30][38] = 'H'
 for y in (31, 32, 33):                                              # Arco del Peso: se pasa por debajo, de la Plaza Alta a la Alcazaba
     F[y][37] = '§'; F[y][39] = '§'; F[y][38] = 'ǧ'
-for y in range(36, 42): F[y][46] = '§'                              # la Plaza Alta se cierra al este con un arco fino
+for y in range(36, 40): F[y][46] = '§'                              # la Plaza Alta se cierra al este con un arco fino
 F[34][46] = 'ǧ'; F[35][46] = 'ǧ'
-obj.append({'x': 46, 'y': 41, 'tipo': 'cosa', 'sprite': 'casillas/arco_plaza_alta', 'ancla': 'esquina', 'adorno': 'si',
+obj.append({'x': 46, 'y': 39, 'tipo': 'cosa', 'sprite': 'casillas/arco_plaza_alta', 'ancla': 'esquina', 'adorno': 'si',
             'texto': ['Un arco colorado cierra la Plaza Alta. Por debajo se sale a la calle que va a Castelar.']})
 obj.append({'x': 37, 'y': 33, 'tipo': 'cosa', 'sprite': 'casillas/arco_peso', 'ancla': 'esquina', 'adorno': 'si',
             'texto': ['El Arco del Peso, colorado como las Casas Coloradas. Por debajo se sube de la Plaza Alta a la Alcazaba.', 'Cuentan que aquí estaba el peso de la ciudad, donde se pesaba el grano antes de venderlo.']})   # escaleras para subir al adarve
