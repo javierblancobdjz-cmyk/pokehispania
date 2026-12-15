@@ -365,13 +365,13 @@ for (x, y) in SENDA:
 # así una torre de cada una es más o menos igual (Javier 21:27-21:28: «me gustan ambos dibujos, no me los cambies demasiado»)
 for o in obj:
     if o.get('sprite') == 'casillas/torre_espantaperros': o['sprite'] = 'casillas/torre_espantaperros_grande'; o['x'], o['y'] = 42, 30
-    if o.get('sprite') == 'casillas/puerta_palmas_grande2': o['sprite'] = 'casillas/puerta_palmas_media'; o['x'], o['y'] = 8, 19
+    if o.get('sprite') == 'casillas/puerta_palmas_grande2': o['sprite'] = 'casillas/puerta_palmas_media'; o['x'], o['y'] = 8, 16
 for y in range(26, 31):
     for x in range(42, 45): F[y][x] = '§'
-for y in range(16, 20):
+for y in range(16, 20):                       # la puerta sube a la orilla y se centra con el puente (dibujo con 8 px de margen)
     for x in range(7, 18):
-        F[y][x] = '§' if x in (8, 9, 10, 13, 14, 15) else 'ǧ'
-F[16][16] = ','; F[16][17] = ','
+        F[y][x] = '§' if (y == 16 and x in (8, 9, 10, 14, 15, 16)) else 'ǧ'
+F[16][17] = ','
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
