@@ -262,6 +262,10 @@
 		"cornucapa": {
 			"gesto": "ladeo",
 			"frase": "{n} está quieta. Ya se le adivinan las mandíbulas."
+		},
+		"ruedon": {
+			"gesto": "sacudida",
+			"frase": "{n} abre la cola en rueda y la hace temblar. Cien ojos verdes te miran a la vez."
 		}
 	}
 }

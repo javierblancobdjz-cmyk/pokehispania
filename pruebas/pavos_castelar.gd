@@ -158,12 +158,12 @@ func _correr() -> void:
 	Partida.datos["visitados"]["badajoz"] = true
 
 	# ---------------- 1. Antes de la misión
-	M.cargar_mapa("badajoz", 61, 45, "arriba")
+	M.cargar_mapa("badajoz", 65, 35, "arriba")
 	await cuadros(3)
-	var jar = M.objeto_en(61, 44)
+	var jar = M.objeto_en(65, 34)
 	ok(jar != null and str(jar.get("id", "")) == "jardinero_castelar" and Misiones.marca(jar) != "", "el jardinero está en el parque de Castelar, con su aviso de recado")
-	ok(M.objeto_en(26, 34) == null and M.objeto_en(37, 47) == null and M.objeto_en(14, 24) == null and M.objeto_en(63, 45) == null, "antes de hablarle no hay pavos escapados por el casco")
-	ok(M.transitable(61, 45) and M.transitable(60, 44), "el jardinero no tapa el paso")
+	ok(M.objeto_en(26, 36) == null and M.objeto_en(36, 51) == null and M.objeto_en(14, 24) == null and M.objeto_en(63, 45) == null, "antes de hablarle no hay pavos escapados por el casco")
+	ok(M.transitable(65, 35) and M.transitable(64, 34), "el jardinero no tapa el paso")
 	await foto("pavos_1_jardinero")
 
 	# ---------------- 2. Empezar
@@ -177,7 +177,7 @@ func _correr() -> void:
 	ok(dicho("Tres, criatura, son tres", marca) and Misiones.estado("los_pavos_de_castelar") == "activa", "si vuelves sin ellos, te lo recuerda")
 
 	# ---------------- 3. Los tres pavos
-	var sitios := [[26, 34, "Plaza Alta"], [37, 47, "Plaza de España"], [14, 24, "camino del río"]]
+	var sitios := [[26, 36, "Plaza Alta"], [36, 51, "Plaza de España"], [14, 24, "camino del río"]]
 	var llevo := 0
 	for s in sitios:
 		var x: int = s[0]
@@ -205,7 +205,7 @@ func _correr() -> void:
 	# ---------------- 4. De vuelta al parque
 	var perras: int = Partida.cuantos("perras")
 	var caldo: int = Partida.cuantos("caldo")
-	M.cargar_mapa("badajoz", 61, 45, "arriba")
+	M.cargar_mapa("badajoz", 65, 35, "arriba")
 	await cuadros(3)
 	ok(pavos_detras() == 3, "los tres siguen detrás al llegar al parque")
 	marca = vistos.size()

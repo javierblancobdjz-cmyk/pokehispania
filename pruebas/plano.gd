@@ -226,7 +226,7 @@ func _correr() -> void:
 		if str(q["nombre"]) == "" or mapas_p.has(q["mapa"]) or not (sitios["badajoz"]["mapas"] as Array).has(q["mapa"]) or float(q["x"]) < 0.0 or float(q["x"]) > float(d["ancho"]) or float(q["y"]) > float(d["alto"]):
 			nombres_bien = false
 		mapas_p[q["mapa"]] = true
-	ok(pts.size() >= 8 and nombres_bien and str(pts[0]["mapa"]) == "casa_campeon" and str(pts[0]["nombre"]) == "Tu casa" and str(pts[1]["mapa"]) == "laboratorio", "un punto por interior, con su nombre y sin repetir; primero tu casa y el laboratorio (%d puntos: %s, %s, %s…)" % [pts.size(), str(pts[0]["nombre"]), str(pts[1]["nombre"]), str(pts[2]["nombre"])])
+	ok(pts.size() >= 6 and nombres_bien and str(pts[0]["mapa"]) == "casa_campeon" and str(pts[0]["nombre"]) == "Tu casa" and str(pts[1]["mapa"]) == "laboratorio", "un punto por interior, con su nombre y sin repetir; primero tu casa y el laboratorio (%d puntos: %s, %s, %s…)" % [pts.size(), str(pts[0]["nombre"]), str(pts[1]["nombre"]), str(pts[2]["nombre"])])
 	var puerta_casa := false
 	for s in Datos.mapa("badajoz")["salidas"]:
 		if str(s["a"]) == "casa_campeon" and is_equal_approx(float(s["x"]) + 0.5, float(pts[0]["x"])) and is_equal_approx(float(s["y"]) + 0.5, float(pts[0]["y"])):

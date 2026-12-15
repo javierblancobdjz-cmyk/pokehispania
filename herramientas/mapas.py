@@ -712,8 +712,23 @@ def comprobar(carpeta):
         errores.append('Falta el mapa inicial «%s.txt»' % inicial)
     return mapas, errores, avisos
 
+def en_obras(errores):
+    """Los mapas de «cerrados» (datos/config.json) siguen existiendo pero no tienen puerta en el juego de ahora: que no se
+    llegue a ellos ni a lo que tienen dentro es un aviso, no un fallo. Lo demás que tengan mal sí es un fallo."""
+    cerrados = set(cargar_json('datos/config.json').get('cerrados', []))
+    quedan, obras = [], 0
+    for e in errores:
+        if re.match(r'^([a-z0-9_]+)\.txt', e) and e.split('.txt')[0] in cerrados and re.search(r'no se puede llegar andando|a este mapa no se llega|no se puede cumplir', e):
+            obras += 1
+        else:
+            quedan.append(e)
+    return quedan, obras, cerrados
+
 def aplicar(carpeta, destino, escribir):
     mapas, errores, avisos = comprobar(carpeta)
+    errores, obras, cerrados = en_obras(errores)
+    if obras:
+        avisos.append('%d mapas sin puerta ahora mismo («cerrados» en datos/config.json)' % len(cerrados & set(mapas)))
     if errores:
         print('NO SE APLICA NADA. Hay %d cosas que arreglar:' % len(errores))
         for e in errores:

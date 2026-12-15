@@ -57,9 +57,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-22,0 -> badajoz 23,124 arriba
-23,0 -> badajoz 24,124 arriba
-24,0 -> badajoz 25,124 arriba
+22,0 -> badajoz 71,66 arriba
+23,0 -> badajoz 72,66 arriba
+24,0 -> badajoz 73,66 arriba
 12,37 -> olivenza 16,1 abajo
 13,37 -> olivenza 17,1 abajo
 14,37 -> olivenza 18,1 abajo

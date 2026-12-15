@@ -385,6 +385,11 @@ def comprobar(carpeta):
 
 def aplicar(carpeta, escribir=True):
     misiones, personas, errores = comprobar(carpeta)
+    # «misiones_cerradas» (datos/config.json): las que no se pueden hacer mientras su sitio no tenga puerta. Siguen en el
+    # juego, para no perder las partidas que las llevan, pero que les falte su gente o sus cosas no es un fallo.
+    with open(os.path.join(RAIZ, 'datos', 'config.json'), encoding='utf-8') as f:
+        paradas = json.load(f).get('misiones_cerradas', [])
+    errores = [e for e in errores if not (any(re.match(r'^[A-Z0-9]+_%s\.txt: (la_da: no hay ninguna persona|cosa: pide)' % re.escape(m), e) for m in paradas))]
     if errores:
         print('NO SE APLICA. Hay %d cosas que arreglar:' % len(errores))
         for e in errores:

@@ -153,11 +153,11 @@ func _edificio() -> void:
 		if str(s.get("mapa", s.get("a", ""))) == "ayuntamiento":
 			hay = true
 	ok(hay, "en Badajoz hay una puerta que lleva al Ayuntamiento")
-	M.cargar_mapa("badajoz", 31, 46, "izquierda")   # al Ayuntamiento nuevo se entra por su costado, desde la plaza
+	M.cargar_mapa("badajoz", 30, 50, "arriba")   # al Ayuntamiento nuevo se entra por su puerta, desde la plaza
 	await cuadros(4)
 	await pasar_textos()
 	M.sin_encuentros = 9
-	M.paso("izquierda")
+	M.paso("arriba")
 	for i in 40:
 		await cuadros(2)
 		if M.mapa_id == "ayuntamiento" and not M.bloqueado:

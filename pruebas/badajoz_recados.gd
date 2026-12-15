@@ -409,29 +409,25 @@ func _correr() -> void:
 	for o in mb["objetos"]:
 		cosas_t += str(o.get("texto", "")) + "\n"
 	ok(cosas_t.contains("«el hijo del Gallego». Fundó Badajoz en el año 875") and mirar.contains("murió en 1586") and mirar.contains("Pregúntale al tío Ceferino") and mirar.contains("capitel romano") and mirar.contains("unas 8 hectáreas y unos 1.300 metros de muralla") and mirar.contains("Parque de Castelar, de 1903"), "están los textos aprobados de Ibn Marwán, Morales, la Puerta del Capitel, la Alcazaba y Castelar")
-	ok(cosas_t.contains("Puente Real, de 1994. Es atirantado") and cosas_t.contains("Puente de la Universidad, de arcos de hormigón, de 1960."), "y los de los puentes Real y de la Universidad, en sus vallas")
-	ok(Misiones.estado("de_espaldas_al_ayuntamiento") in ["", "sin_empezar", "disponible", "pendiente"] and M.objeto_en(31, 44) == null, "antes del recado no hay manchas en la estatua")
+	ok(cosas_t.contains("Puente de la Universidad, de arcos de hormigón, de 1960."), "y el del Puente de la Universidad, en sus vallas")
+	ok(Misiones.estado("de_espaldas_al_ayuntamiento") in ["", "sin_empezar", "disponible", "pendiente"] and M.objeto_en(30, 53) == null, "antes del recado no hay manchas en la estatua")
 
 	# 2. El tío Ceferino.
-	M.cargar_mapa("badajoz", 32, 49, "arriba")
+	M.cargar_mapa("badajoz", 32, 55, "arriba")
 	await cuadros(3)
 	await pasar_textos()
 	var marca := vistos.size()
 	var ceferino: Dictionary = persona("tio_ceferino")
-	ok(not ceferino.is_empty() and int(ceferino["x"]) == 32 and int(ceferino["y"]) == 47 and M.letra(32, 47) == "ķ", "el tío Ceferino está sentado en el banco de la Plaza de España, frente a Morales")
-	await junto_y_habla(32, 47)
+	ok(not ceferino.is_empty() and int(ceferino["x"]) == 32 and int(ceferino["y"]) == 53, "el tío Ceferino está en la Plaza de España, frente a Morales")
+	await junto_y_habla(32, 53)
 	ok(dicho("Ese está enfadado desde 1925, criatura.", marca) and dicho("eso no lo ha demostrado nadie", marca) and not dicho("¿Otra vez tú?", marca), "la primera vez cuenta lo de la estatua, como cosa que se cuenta")
 	marca = vistos.size()
-	await junto_y_habla(32, 47)
+	await junto_y_habla(32, 53)
 	ok(dicho("¿Otra vez tú?", marca) and dicho("Desabróchate esas zapatillas", marca) and not dicho("enfadado desde 1925", marca), "la segunda, lo de tomárselo con calma")
-	ok(M.transitable(31, 46) and camino(31, 46) != null, "y no estorba la entrada del Ayuntamiento")
+	ok(M.transitable(30, 50) and camino(30, 50) != null, "y no estorba la entrada del Ayuntamiento")
 
 	# 3 a 5. Los tres recados.
-	await recado("de_espaldas_al_ayuntamiento", "ayuntamiento", 8, 5, "cagada_paloma", [["badajoz", 31, 44, 33, 46], ["badajoz", 32, 45, 33, 46], ["badajoz", 33, 44, 33, 46]], {"perras": 30}, "S10")
-	await recado("lo_que_guarda_la_tierra", "alcazaba", 10, 22, "hallazgo_alcazaba", [["alcazaba", 7, 25, 7, 27], ["alcazaba", 13, 24, 13, 27], ["alcazaba", 27, 18, 27, 23]], {"red_fina": 1, "perras": 30}, "S13")
-	ok(Misiones.apuntes().has("En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa."), "S13: queda su apunte en el Cuaderno")
-	await recado("la_murga_sin_bombo", "badajoz", 40, 48, "instrumento_murga", [["v6_c44", 9, 7, 5, 6], ["v6_c45", 8, 7, 5, 6], ["v6_c46", 2, 7, 5, 6]], {"perras": 40, "unguento": 1}, "S12")
-	ok(dicho("Badajoz tiene un río que no cabe en un puente"), "S12: la murga canta su copla")
+	await recado("de_espaldas_al_ayuntamiento", "ayuntamiento", 8, 5, "cagada_paloma", [["badajoz", 29, 52, 28, 54], ["badajoz", 30, 53, 28, 54], ["badajoz", 31, 52, 33, 51]], {"perras": 30}, "S10")
 	var retan := 0
 	for o in mb["objetos"]:
 		if (str(o.get("guion", "")) == "combate" or o.has("vista")) and not str(o.get("id", "")) in ["vicente_tortugas", "vecina_zapatillas"]:

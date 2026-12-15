@@ -29,9 +29,9 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-0,7 -> badajoz 85,65 izquierda
-0,8 -> badajoz 85,66 izquierda
-0,9 -> badajoz 85,67 izquierda
+0,7 -> badajoz 76,60 izquierda
+0,8 -> badajoz 76,61 izquierda
+0,9 -> badajoz 76,62 izquierda
 25,6 -> merida 1,14 derecha
 25,7 -> merida 1,15 derecha
 25,8 -> merida 1,16 derecha

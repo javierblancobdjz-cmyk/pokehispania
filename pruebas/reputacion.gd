@@ -263,8 +263,8 @@ func _correr() -> void:
 	await pasar_textos()
 	await cerrar_todo()
 	ok(caja != null and una == 45 and misma and Rep.valor() == 50, "arreglar la caja nido de Ulpiano da +5; el mismo día el puesto de aves ya no cuenta; otro día, +5 (%d)" % Rep.valor())
-	await en("badajoz", 11, 76, "izquierda")
-	var bas = M.objeto_en(10, 76)
+	await en("badajoz", 11, 43, "izquierda")
+	var bas = M.objeto_en(10, 43)
 	Partida.datos["reputacion_dia"] = "2026-01-02"
 	M.dir = "izquierda"
 	await cuadros(1)

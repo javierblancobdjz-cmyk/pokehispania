@@ -226,17 +226,17 @@ func _correr() -> void:
 
 	# ---------------- 1. Los de Florida
 	var aviso: bool = Misiones.marca({"id": "vicente_orilla"}) == "!"
-	marca = await _toca("badajoz", 12, 76)
+	marca = await _toca("badajoz", 12, 44)
 	await _fin()
 	var dada: bool = Campo.es("florida", "dada") and dicho("Ya no suelto ninguno", marca)
-	for c in [[9, 75], [9, 80], [15, 80]]:
+	for c in [[9, 42], [9, 48], [10, 46]]:
 		await _toca("badajoz", c[0], c[1])
 		await _fin()
 	var lista: bool = Campo.es("florida", "lista")
 	Partida.datos["vistas"].erase("orejarroja") if Partida.datos.has("vistas") and Partida.datos["vistas"] is Dictionary else null
-	marca = await _toca("badajoz", 12, 76)
+	marca = await _toca("badajoz", 12, 44)
 	await _fin()
-	ok(aviso and dada and lista and Campo.es("florida", "hecha") and Rep.valor() == 50 and dicho("aviso al centro de recuperación", marca) and M.objeto_en(9, 80) == null, "1 · Los de Florida: Vicente la da, se miran los tres galápagos, él avisa al centro; +10 (%d)" % Rep.valor())
+	ok(aviso and dada and lista and Campo.es("florida", "hecha") and Rep.valor() == 50 and dicho("aviso al centro de recuperación", marca) and M.objeto_en(9, 48) == null, "1 · Los de Florida: Vicente la da, se miran los tres galápagos, él avisa al centro; +10 (%d)" % Rep.valor())
 	await foto("1_florida")
 
 	# ---------------- 2. La señal de alarma: cogerlo no castiga; avisar da +10

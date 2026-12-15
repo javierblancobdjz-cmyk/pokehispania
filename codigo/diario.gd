@@ -141,6 +141,10 @@ static func _ficha(id: String, titulo: String, pest: int) -> Dictionary:
 
 static func _cierra(f: Dictionary) -> Dictionary:
 	f["donde"] = _nombres(f["mapas"])
+	# Lo que se ha quedado sin puerta («cerrados» y «misiones_cerradas» en datos/config.json) se dice, para no marear.
+	var cerrados: Array = Datos.cfg("cerrados", [])
+	if (Datos.cfg("misiones_cerradas", []) as Array).has(str(f["id"])) or (not f["mapas"].is_empty() and f["mapas"].all(func(m): return cerrados.has(str(m)))):
+		f["donde"] = "Cerrado por obras, de momento"
 	if f["pastilla"] == "" and (f["mapas"] as Array).has(str(Partida.datos["mapa"])):
 		f["pastilla"] = "Aquí"
 	return f

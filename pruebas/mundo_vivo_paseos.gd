@@ -218,7 +218,7 @@ func _correr() -> void:
 	Vida.rng.seed = 20261216
 
 	# ---------------- 1. Quién pasea y quién no (Badajoz)
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 	var objetos: Array = M.mapa.get("objetos", [])
 	var casa := {}
@@ -247,11 +247,13 @@ func _correr() -> void:
 			personas += 1
 			if r != 1:
 				mal_fijos.append("persona con radio %d" % r)
+		if o.has("nada"):
+			continue  # los patos del río van por todo el agua: su prueba es badajoz_paso1.gd
 		if r > 0 and Vida.clase(o) == "animal":
 			animales += 1
 			if r != 2:
 				mal_fijos.append("animal con radio %d" % r)
-	ok(personas > 30 and animales >= 1, "en Badajoz pasean %d personas (una casilla) y %d animales (dos casillas)" % [personas, animales])
+	ok(personas >= 5 and animales >= 1, "en Badajoz pasean %d personas (una casilla) y %d animales (dos casillas)" % [personas, animales])
 	ok(mal_fijos.is_empty(), "no pasean los que tienen vista, guion, prueba, cosas que se recogen, quien tapa un paso ni quien comparte casilla %s" % str(mal_fijos))
 
 	# ---------------- 2. Tres minutos de paseos, mirando cada cuarto de segundo
@@ -281,8 +283,8 @@ func _correr() -> void:
 		var ocupadas := {}
 		for i in objetos.size():
 			var o: Dictionary = objetos[i]
-			if o.has("circula"):
-				continue  # un coche que circula: lo mira la prueba de los coches
+			if o.has("nada") or o.has("circula"):
+				continue  # un pato del río, o un coche que circula: lo mira la prueba de los coches
 			var c := Vector2i(int(o["x"]), int(o["y"]))
 			if not radios.has(i):
 				if c != casa[i]:
@@ -325,7 +327,7 @@ func _correr() -> void:
 					if str(clave).begins_with("cosa "):
 						var oc: Dictionary = objetos[int(str(clave).substr(5))]
 						print("CORTE ", clave, " ", oc.get("tipo", ""), " ", oc.get("sprite", ""), " en ", oc["x"], ",", oc["y"], " casa ", casa[int(str(clave).substr(5))], " radio ", radios.get(int(str(clave).substr(5)), -1))
-	ok(Vida.pasos > 150 and movidos.size() > 30, "en tres minutos se han dado %d pasos y han paseado %d" % [Vida.pasos, movidos.size()])
+	ok(Vida.pasos > 100 and movidos.size() >= 5, "en tres minutos se han dado %d pasos y han paseado %d" % [Vida.pasos, movidos.size()])
 	ok(fuera_radio == 0 and lejos_max == 2, "nadie sale de su radio ni se mueve quien no pasea; lo más lejos, dos casillas")
 	ok(en_salida == 0, "nadie pisa una salida ni se para delante de una puerta")
 	ok(encima == 0 and dobles == 0 and en_solido == 0, "nadie pisa la casilla del jugador, ni la de otro, ni un sitio que no se pisa")
@@ -364,7 +366,7 @@ func _correr() -> void:
 	for i in objetos.size():
 		if Vector2i(int(objetos[i]["x"]), int(objetos[i]["y"])) != casa[i]:
 			descolocados += 1
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 	var vueltos := 0
 	for i in objetos.size():

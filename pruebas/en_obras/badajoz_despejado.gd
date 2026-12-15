@@ -36,7 +36,7 @@ func _correr() -> void:
 	await cuadros(5)
 	M = P.mundo
 	M.sin_encuentros = 99999
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 
 	# ---------------- 1. Que se vea lo que corta el paso

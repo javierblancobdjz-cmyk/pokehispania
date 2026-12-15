@@ -1,14 +1,8 @@
 // Mapa «badajoz». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// Badajoz según el plano A11 de Javier (14-12): solo esta orilla del Guadiana. Arriba el río, con el Puente de Palmas
-// (columnas 10-14, largo, con tajamares y faroles) y el de la Autonomía (71-73, salida a la dehesa). La Puerta de Palmas
-// en su explanada, el paseo fluvial, la Alcazaba en alto sobre su cerro (se sube por la escalera de la Plaza Alta), el
-// casco (el mismo de la maqueta v6, corrido), Castelar, San Roque tras el Rivillas, la ronda (fila 65-67, salida a las
-// Vegas por el este), la Plaza de los Vecinos, Santa Marina con sus torres, La Alimaña Inglesa y su plaza, el bulevar
-// (salida a la carretera de Olivenza por el sur), el Parque de la Legión y las huertas. En la ciudad no pelea nadie.
-// Desde el 15-12 la Alcazaba se recorre en su mapa propio (MAPAS/alcazaba.txt): aquí queda vista por fuera, arbolada tras
-// la muralla. Se entra por la Puerta del Capitel (escalera de la Plaza Alta, 38,27) y por la del Alpéndiz (31,18), a la
-// que se llega por la ladera (fila 16) desde el paseo del río.
+// Badajoz, paso 1 de la maqueta de Javier (15-12, D-POKEHISPANIA-BADAJOZ-PASO1): 78x70, solo en la beta. El plano A11 de
+// antes está guardado en herramientas/guardado/badajoz_a11.txt. Los sitios que aquí no tienen puerta están en
+// datos/config.json, «cerrados»: sus mapas siguen, y quien tuviera la partida dentro sale a la puerta de su casa.
 
 nombre: Badajoz
 rotulo: BADAJOZ
@@ -16,237 +10,100 @@ interior: no
 region: badajoz
 pesca: badajoz_pesca
 hierba r: badajoz_rio
-hierba y: valdepasillas_parque
+hierba y: castelar
 
 MAPA
-   0         1         2         3         4         5         6         7         8      
-   012345678901234567890123456789012345678901234567890123456789012345678901234567890123456
-00 E0^E^iE9^E,,,,,iE^iE0^0EEE00^0^^E0^9iEE0^^E^^^E^^^EEi0^EEE0E^^^E^^Ei0E^,,,EE^EE9^E0^i9^
-01 ^0ǻ0^^ǻ^^^,,,,,EE0ǻ^E^ǻ900ǻ^9Eǻ^9^ǻ^0^ǻ^^iǻ^^^ǻE^EǻiE^ǻEi9ǻ^0iǻEE0ǻi99ǻ,,,ǻi^9ǻ^09ǻE^^ǻ
-02 ^^~~~~~~~~,,,,,~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-03 0^~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-04 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-05 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-06 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-07 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-08 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-09 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-10 ^9~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-11 00~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~ááá~~~~~~&~~~~~~
-12 ^E~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~&~~~~~~~~~~~~~~&~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-13 ^^~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-14 90~~~~~~~~ŕŕŕŕŕ~~~~~~~~~~ň~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ň~~~~~~~~~~~~~~~~ááá~~~~~~~~~~~~~
-15 iǻ~~~~~~~~ŕŕŕŕŕ~~~~~~~~&&ǻ&&&&ǻ&&&&ǻ&&&&~~~~~~~~&&ǻ&&&&ǻ.&&&ǻ&&.&~~~~~~āāārň~&&.&&.&&&&
-16 ^E~~ǐǐǐøøøǧǧǧǧǧ,,,,,,,,,,,,,,,,,ưưưưưưưưưưưư..KKK.................KKK.ǎāīāǎňǎTT7TTT7TT0
-17 0^~~ǐǧĺǧǥǥǥǧǧǧǥǥǧǒưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒKKKAAAAAAAAKAAAAAAAAKKKǒǹāāāǹ~ǎºªº§§§ºªºE
-18 ^ǻ~ňǐǧǧǧǥǥǥǧǧǧǥǥǥǒƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǎāīāǎ~ǎ«II§§§II«ǔ
-19 iE~~ǐǧǧǧǧǥǥǧǧǧǥǥǥǒƮA§iY§Y§§§§YYiiYY§iiYYYAƯƯǒǒǒAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAőǒǎāāāǎ~ǎǎǎǎ§§§ǎǎǎǎ
-20 Ei~~ǐǧǧ§§§§ǧǧĺǥ§§ǒƮAYiiY§§Yi§§§Y§§§§i§Y§§AƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǎāīāǎňǎǧǧǧǧǧǧǧǧǧǧ
-21 Eǻ~~ǐǧǧ§§§§ǧǧǧǥ§§ǒƮA§ii§§§§§§§i§iiY§Yi§§YAƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎǒǧŀǧǧƒǧǧǧǧ
-22 EE~~ǐǧǧ§§§§ǧǧǧǧ§§ǒƮKY§§§iY§Y§iY§§§YYYYY§YKƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāīāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
-23 E9~~ǐǧǧ§§§§ǧǧǧǧ§§ǒƮAYYY§YYii§§Y§§Y§iYYY§YAƯƯSS,,,,,,,,,ççFçç,,,,,,,Aǒǒǹāāāǹ~ǎǧǧǧǧǧǧǧǧǧǧ
-24 Eǻ~~ǐǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYY§§§Y§§§§§§Y§i§§iii§AƯƯǒǒǒA,,,,,,,ççççç,,,,,,,Aǒǒǎāīāǎ~ǎǧĺǧǧķǧǧĺǧű
-25 ^^~~ǐǧǧǧǧǧǧǧǧǧǧǧǧǒƮAYYY§iY§YY§§i§iYiYYi§iAƯƯǒǒǒAǔǔǒǒǔǔǒçççççǔǔǒǒǔǔǒAǒǒǎāāāǎ~ǎǧǧǧǧǧǧǧǧǧǧ
-26 00~~ǐǐǐǐǐǧǧǧǧǧǧǧǧǒƮK§§YY§Y§iYYi§§Y§iY§iY§KƯƯǒǒǒAǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒAǒǒǎāīāǎ~ǎǧǧǧǧǧǧǧǧŀǧ
-27 Eǻ~~~~~~~ǧǧǧǧǧǧűǒǒƮAiii§iYY§ii§§YY§Y§YH§§AƯƯǒǒǒAǒǒǒǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAǒǒǎāāāǎ~ǎT7TT878TTT
-28 E^~~~~~~~ĺǧǧǧǧǧǒǒǒƮKAAAAKAAAAKAAAAKAAAH§§KƯƯǒǒűAǒǒőǒǒǒǒǒ,,,ǒǒǒǒǒǒǒǒAőǒǎāīāǎ~ǎºªºª512ºªº
-29 0^~~~~~~~ǧǧǧǧǧǧǒǒǒƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKǔǔǒǒǔǔǒǒ,,,ǒǔǔǒǒǔǔǒKKǒǹāāāǹ~ǎ«ªªI1W3ª«I
-30 0ǻ~~~~~~~ķǧǧǧǧǧűǒǒƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬƬƬǒǒKKKAAAAAAAA,AAAAAAAAKKKǒǎāīāǎňǎRRRRRRRRRR
-31 0E~~~~~~~ǧǧǧǧǧǧǒǒǒR7TTTTTTTTTTTTTTTTT7.8TTTTTTT7TǒǒR7T7TǒǒR.......KKKþǎāāāǎ~ǎ,,,,,,,,,,
-32 ^0~~~~~~~ĺǧǧǧǧǧǒǒAR2ŜŝŜŝºªººªºªŴŵŴŴŵŴŵ.2251255522ǒǒR2252ǒǒRǐȅȅȅǐ,ǐǐǐǐǐǎāīāǎ~ǎTTTT888888
-33 iǻ~~~~~~~ķǧǧǧǧǧǒǒKR6IIIIIIIIIIIIIIIIII.66W4162W32ǒǔRP226ǔǔRǐȅȅȅǒ,ǒǒǒǒǐǎāāāǎ~ǎºªºª222525
-34 ^^~~~~~~~ǧǧǧǧǧǧűKKRRǧǧǧǧļŀǧǧǧǧǧǧǧŀǧǧǧļǧRRRĥRRRRĥRRRRRRRRRRRǐȅǒȅ,,,ǒǒǒǐǎāīāǎ~ǎ«IªIP21216
-35 iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧŀǧǧǧĺǧǧǧǧǧǧǧǧǧRTTT87878878RT7TTTTRǐǒ,,ǒǒǒ,.ǒǐǹāāāǹ~ǎRRRRRRRRRR
-36 Eǻ~~~~~~~ĺǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧǧƒǧǧǧǧǧǧǧǧªºªº15525221RºªººªºRǐǒǒ,ǒǒǒ,ǒǒǐǎāīāǎňǎ,,,,,,,,,,
-37 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧŀǧǧǧǧǧǧǧǧǧŀǧǧǧŀª«ªª4116PW26RªI««ªªRǐǒ,,ȅȅȅ,,ǒǐǎāāāǎ~ǎ7888TTTTǒ^
-38 EE~~~~~~~ķǧǧǧǧǧçççǧǧǧǧǧǧǧǧǧǧŀǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRRRRĥĥRRR,,,ǒȅȅȅǒ,ǒǐǎāīāǎBBRRRRRRRRRR
-39 Eǻ~~~~~~~ǧǧǧǧǧǧç§çǧǧǧRRRRRRTTT7ǧǧǧǧǧǧǧǧǥǥǧǧTTTT8887R8888ǒǒRǐű,ǒȅȅȅǒ,ǒǐǎāāāǎ~ǎ62316W14ǔǔ
-40 E0~~~~~~~ĺǧǧǧǧǧçççǧǧǧ5525ǒRºªºªǧǧǧǧǧǧǧļǥǥǧǧ25121252R2222ǒǒRǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~ǎRRRRRRRRRR
-41 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧPW21ǔRªª«ªǧǧǧǧŀǥǧǧǥǥǧǧ11W36242RPWW6ǒǔRǐǒǔǒǒǒǒǒǔǒǐǹāāāǹ~ǎ,,,,,,,,,,
-42 ^ǻ~~~~~~~ķǧǧǧǧǧǧKKRRRĥRRRRRRRĥRǧǧļ§§§§§§ǥļǧRRRRRRRRRRRRRRRRǐǒ,ǒǒǒǒǒ,ǒǐǎāīāǎ~ǎTTTT777TT7
-43 ^E~~~~~~~ǧǧǧǧǧǧǧǧKRT7TTTTǒR§§§§ǧǧĺ§§§§§§ǥǧǧ7TT7TTǒǒRTTT7TTRǐ,.ǒǒǒǒǒ.,ǐǎāāāǎ~ǎ2255ºªººªº
-44 9^~~~~~~~ĺǧǧǧǧǧǒǒAR552525ǒR§§§§ǧļǧ§§§§§§ǥǧǧ122522ǒǒR115522Rǐ,ǒǒǒ.ǒǒǒ,ǐǎāīāǎňǎ632Wª«ªª«ª
-45 ^ǻ~~~~~~~ǧǧǧǧǧǧǒűARP22226ǔR§§§§ŧǧǧ§§ǧ§§§ǥǧǧ2W32P2ǔǒR6224W2Rǐ,ǒǒǒǒǒǒǒ,ǐǎāāāǎ~ǎRRRRRRRRRR
-46 99~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRR§§§ǧǧǧǧǧǧǧǧǧǧǧǧĺRRRRĥRRRRRRRRRRRǐ,ǒǘǒǒǒǒǒ,ǐǎāīāǎ~ǎ,,,,,,,,,,
-47 ^E~~~~~~~ǧǧǧǧǧǧǒǒARTTT7TTǒRT7TTǧķǧǧǧļǧǧǧǧǧǧRR7TTTT§§§878ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǹāāāǹ~ǎTT7TTǒTT77
-48 ^ǻ~~~~~~~ĺǧǧǧǧǧǒűKR225521ǒRºªºªǧǧǧǧǧǧǧǧǧǧǧǧRR25211§§§121ǒǒRǐ,ǒǒǒǒǒǒǒ,ǐǎāīāǎ~ǎ51252,5151
-49 ^^~~~~~~~ǧǧǧǧǧǧǒǒAR61W3W2ǔR«ªªIǧǧļǧļǧǧǧǧǧǧǧRR3W122§§§224ǔǔRǐ,,ǒ~ňňǒ,,ǐǎāāāǎ~ǎ41126,61WP
-50 ^i~~~~~~~ķǧǧǧǧǧǒǒARRRRRRRRRRRRRRRRRRRRRRRñRRRǧǧǧǧļǧļǧǧǧǧǧǧRǐǒ,ň~~~~,ǒǐǎāīāǎ~ǎRRRRRRRRRR
-51 ^ǻ~ň~~~~~ǧǧǧǧǧǧǒűAR88778ǒǒRTTTTTT7T7TTTTT7RRRǧǧǧǧǧǧǧǧǧǧǧǧǧµǐǒ,~~~~~,ǒǐǎāāāǎ~ǎ,,,,,,,,,,
-52 i^~~~~~~~ĺǧǧǧǧǧǒǒAR22122ǒǒR551222121122121RRRǧļǧǧǧǧǧǧǧǧǧŀǧR,,,~~~~ň,ǒǐǎāīāǎ~ǎ7TTT77TTT^
-53 iE~~~~~~~ķǧǧǧǧǧǒǒKR62W14ǔǔR62W3612P22P6WWPRRñǧǧǧǧǧǧǧƒǧǧĺǧǧñǐǒ,~~~~~,ǒǐǹāāāǹňǎºªºªººªºª^
-54 ^ǻ~~~~~~~ǧǧǧǧǧǧǒűARRRRRRRRRRRRRRRRRRRRRRRĥRRRǧǧǧǧǧĺǧǧŀǧǧǧǧRǐǒ,ǒ~~~ǒ,ǒǐǎāīāǎ~ǎªªI«ª«ªªªǒ
-55 ^^~~~~~~~ǧǧǧǧǧǧǒǒAR7TT788ǒRTTT788ű77TTTTTTñRRTTT888ǒǒǒǒǒǒǒRǐǒ,,ǒǒǘ,,ǒǐǎāāāǎ~ǎRRRRRRRRRR
-56 EE~~~~~~~ǧǧǧǧǧǧǒǒAR222222ǒR122151,ºªºªº221ñRR222112ǒǒǒǒǒǒ§§ǐǒǒ,ǒǒǒ,ǒǒǐǎāīāǎ~ǎ,,,,,,,,,*
-57 0ǻ~ň~~~~~ĺǧǧǧǧǧǒűAR22P321ǒRP22WP1,IªIª«P21RRñP22132ǒǒǒűǒǒ§§ǐǒǒ,ǒǒǒǒǒǒǐǎāāāǎ~ǎT7T,888877
-58 09~~~~~~~ķǧǧǧǧǧǒǒKRRRRRRRRRRRRRĥRRRRRRĥRRRRRRRRRRRR§§§§§§ǒRǐǒ.ǒ,,,ǒ.ǒǐǎāīāǎ~ǎ252,125115
-59 ^^~~~~~~~ǧǧǧǧǧǧǒǒART7T7888R87887T7TTTTT77ǒRRRTTT77ǒ§§§§§§ǒRǐǒǒǒǒǒǒǒǒǒǐǹāāāǹ~ǎ21P,61PW12
-60 ^ǻ~~~~~~~ĺǧǧǧǧǧǒűAR5552212R212221551ºªºªºǒRRñ12151ǒ§§§§§§ǒRǐǒǒǒǒ,ǒǒǒǒǐǎāīāǎ~ǎRRRRRRRRRR
-61 E9~~~~~~~ǧǧǧǧǧǧǒǒAR1326242R312264226ªªª«ªǒRRñ622P2ǒ§§§§§§ǒRǐǐǐǐǐ,ǐǐǐǐǐǎāāāǎ~ǎ,,,,,,,,,,
-62 ^E~~~~~~~ķǧǧǧǧǧǒǒARRĥRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRçççççççR...........ǎāīāǎ~ǎǒǒǒǒǒǒǒǒǒE
-63 ^ǻ~~~~~~~ǧǧǧǧǧǧǒűKAAAAAKAAAAAKAAAAAKAAAAAKRRRAAKAAAAHKAAAARKAAAAAKAAAAǎāāāǎ~ǎǒǒǒǒǒǒǒǒǒ^
-64 E^~~~~~~~ĺǧǧǧǧǧǒǒAǹǎǎǎAKAǎǎǎǹǎǎǎǎAKAǎǎǹǎǎǎRRRǎǎȁȁKAǎǎǹǎǎǎǎǹẽẽǎAKAǎǎǎǹǎǎāīāǎ~ǎǒǒǒǒǒǒǒǒǒ^
-65 i^ụụụụụụụǧǧǧǧǧǧǒǒāāāāāāāāāāāāāāāāāāāāāāāāāāōāāāāāāāāāāāāāāōāāāāāāāāāāāāāāāāBBāāāāāāāāāā
-66 ,,ụụụụụụụāāāāāāāāēāēāēāāǅāāēāēāēāēāēāēāēāēāōāēāēāēāēāēāēāēōēāēāēāēāēāēāāǅāāBBēāēāēāēāāā
-67 ,,ụụụụụụụāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāōāāāāāāāāāāāāāāōāāāāāāāāāāāāāāāāBBāāāāāāāāāā
-68 ,,ň~~~~~~ǎǎǎǎǎǎǎǎǎǘőǎǎāāÞāāǎǎǎǹǎǎǎǹǎǎǎǹǎǎǎǹǎǎǎǹǎǎǎǹǎǎẽǹǎǎǎǹǎǎǎǹǎǎǎǹǎǎǎǹāīāǎ~~ǎǎǎǎǎǎǎǎǎǎ
-69 ^ǻ~~~~~~~yyyyyyyyyyyǎǎāāǔāāǎǎǒǒT7TTTT7TTǒTTT7TǒǒT7TTTTTTTT7TTT888T7TTTǎǒǒǒǒ~~ǐ,ǐǐňǐ,ǐǐǐ
-70 ^^~~~~~~~yyyyyyyyyyyǎǎāāǒāāǎǎǒǒŜŝŜŝŜ5121ǒŶŷ5ŷŶǒǒ25252ºªºªŶŷŶŷŶ522ŴŵŴŵŴǎǒǒǒǒň~ṫ,ṫ,~h,hhh
-71 ^E~~~~~~~yyyyyyyyyyyǎǎāāRāāǎǎǒǒŝŝ«ŝŝ3216ǒŷ2«2ŷǒǒ2W32W«ªªIŷŷ«ŷŷ223ŵŵ«ŵŵǎǒǒǒǒ~~ṫ,ṫ,~h,hhh
-72 0ǻ~~~~~~~........yEǒǎǹāāǔāāǹǎǧĺǧǧǧǧǧǧǧǧĺǒǒǒ,ǒǒǒĺǧǧǧǧǧǧĺǧķǧǧǧĺǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~ṫ,,,B,,hhh
-73 EE~~~~~~~.........E.ǎǎāāǒāāǎǎǧǧǧǧǧǧǧǧǧǧǧǒǔǒ,ǒǔǒǧǧǧǧǧǧǧǧǧǧǧǧǧǒǒǒǒǒǒǒǒǒǧǎǒǒǒǒ~ňṫ,ȅȅ~h,hhh
-74 ^0~~~~~~~yyyyyyyy.i.ǎǎūūÞūūǎǎǧǧļǧǧǧķǧǧǧǧűǒǒ,ǒǒǒǧǧķǧǧǧļǧǧǧǧǧǧǒǚǜǚǒǒǒǒǒǧǎǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-75 Eǻ~~~~~~~........yyyǎǎāāǔāāǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧçççǧǧǧǧǧǧǧǒǒǒǒǒǘǒűǒǧǎǒǒǒǒň~....~....^
-76 ^Eň~~~~~~........yyyǎǹāāǒāāǹǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧçƒçǧǧǧǧǧǧǧǒǔǔǒǒǒǒǒǒǧǎǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐǐ
-77 9E~~~~~~~ǒǒǒǒǒǒǒǒyy.ǎǎāāRāāǎȁǥǧļǧǧǧǧǧǧǧŀǧŀǧŀǧǧǧǧǧǧçççǧļǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒň~h,hh~ḷ,ḷ,ḷ
-78 ^ǻň~~~~~&yyyyyyyyyy.ǎǎāāǔāāǎǎ8788T7TTTTTTTTTT7TTTT7TTTTTTTTTT7TTT88887ǎǒǒǒǒň~h,hh~ḷ,ḷ,ḷ
-79 ^E~~~~~~ňyyyyyyyy.yyǎǎāāǒāěǎǎ5522ºªºªºªðððððð2522252525ºªºªºŜŝŜŝŜ22522ǎǒǒǒǒ~~h,,,B,,ḷ,ḷ
-80 ^i~~~~~~~........yy.ǎǹāāÞāěǹǎ3116ªªª«ªªððPððð6PW12W13W1I«IIIŝŝ«ŝŝ6412Wǎǒǒǒǒ~~h,hh~ḷ,ḷȅȅ
-81 ^ǻ~~~~~&~yyyyyyyyy..ǎǎāāǔāěǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~,,,ỹň,,,ȅȅ
-82 ^E~~~~~~~EEEEEEEEyyiǎǎāāǒāāǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~....~....0
-83 ^E~~~~~~~yyyyyyyyyy.ǎǎāāRāāǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǒűǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǎǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐǐ
-84 9ǻ~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǹūūǔūūǹǎǐǐǐǐǐǐǐǐǐǐǐǐǐǐǐǐǐǐǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~ňḷ,ḷ,ňṫ,ṫ,ṫ
-85 iE~~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǒāāǎǎȅȅȅȅȅȅȅȅȅȅȅȅȅȅȅȅȅȅǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒň~ḷ,ḷ,~ṫ,ṫ,ṫ
-86 ^0~~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāRāāǎǎǒȅȅǒȅȅǒȅȅǒȅȅǒȅȅǒȅȅǧǧļǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧǧǎǒǒǒǒ~~ḷ,,,B,,ṫ,ṫ
-87 ^ǻ~~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǔāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~ḷ,ȅȅ~ṫ,ṫ,ṫ
-88 ^0.~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǹȩāǒāāǹǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-89 E^&~~~~~.ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāRāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~....~....i
-90 EE&~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǔāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁĺǧǧǧǧǧȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧĺǧǎǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐǐ
-91 0i&~~&~~.ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǒāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~ṫ,ṫ,~h,hhh
-92 ^E.~~~~~&ȁȁȁȁȁȁȁȁȁȁǎǎǹȩāÞāāǹǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧŀȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~ṫ,ṫ,~h,hhh
-93 i^&~~~~~.ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǔāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧŀȁȁȁȁǧǧȁȁȁȁǧǧǧǧǧǧǧǎǒǒǒǒ~~ṫ,,,B,,hhh
-94 E^&~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāǒāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁŀǧǧǧķǧǧǧǧǧǧǧǧǧǧǧǧķǧǧǧǧǧǎǒǒǒǒ~~ṫ,ȅȅ~h,hhh
-95 iE.~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎȩāRāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-96 E9.~~~~~ňȁȁȁȁȁȁȁȁȁȁǎǎǹāāǔāāǹǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧļǧǧǧǧǧççççǧǧǧǧǧǧļǧǧǧǎǒǒǒǒ~~....~....0
-97 EE&~~~~~ňȁȁȁȁȁȁȁȁȁȁǎǎǎāāǒāāǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǧǧçƒççǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐø
-98 ^9&~~~&~~ȁȁȁȁȁȁȁȁȁȁǎǎǎūūÞūūǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧĺǧǧǧççççǧǧǧĺǧǧǧǧǧǧǎǒǒǒǒ~~h,hh~h,hhh
-99 9ǻ~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎāāǔāěǎǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~h,hh~h,hhh
-100 ^^~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǹāāǒāěǹǎȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁȁǧǧļǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧļǧǧǎǒǒǒǒ~~h,,,B,,hhh
-101 9E~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎāāRāěǎǎȁȁȁȁȁȁȁȁȁȁǎȁȁǎȁȁȁȁǧǧǧǧǧǧǧǧķǧǧǧǧķǧǧǧǧǧǧǧǧǧǎǒǒǒǒň~h,ȅȅ~h,hhh
-102 E9~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎāāǔāěǎǎǎǎǎǎǹǎǎǎǎǎǎǎǎǎǎǎǹǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-103 iE~~~~~~~ȁȁȁȁȁȁȁȁȁȁǎǎǎāāǒāěǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǒǒǒǒ~~....~....^
-104 ,,ṙṙṙṙṙṙṙāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāǒǒǒǒ~ňḷ,ḷ,ňṫ,ṫ,ṫ
-105 ,,ṙṙṙṙṙṙṙāāāāāāāāēāēāāāāāāāāāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāēāǒǒǒǒň~ḷ,ḷ,~ṫ,ṫ,ṫ
-106 ,,ṙṙṙṙṙṙṙāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāāǒǒǒǒ~~ḷ,,,B,,ṫ,ṫ
-107 ^E~~~~~~rǎǎǎǎǎǎǎǎǹǎǎǎǎāāǔāāǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǒǒǒǒ~~ḷ,ȅȅ~ṫ,ṫ,ṫ
-108 ^9.~~~~~rǒǒǒǒǒǒǒǒrǎǎǎǹāāǒāāǹǎǎy..yǒiyǒ..y..yyy..yiyEyyyy..Ey..yEyyyǒi.ǒǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-109 E^&~~~~~.ǒǒǒǒǒǒǒǒrǎǎǎǎāāÞāāǎǎǎi.y.EEi...y.EEy.ǒ.yE.y.yi...y.y.ǒyy.y.y.ǒǒǒǒǒ~~....~....i
-110 ^^&~~~~~rǒǒǒǒǒǒǒǒǒǎǎǎǎāāǔāāǎǎǹ.ǒyi.ǒi.yyy.yyyǒyy..Ey.y.Eǒ.yyy.yy..iy..ǒǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐǐ
-111 ^^&~~&~~.rrrrrrrrǒǎǎǎǎāāǒāāǎǎǎ.yyiyE.yEǒ.E.yyǒyE...yEiǒyyEyǒiyǒy.yǒyiyǒǒǒǒǒ~~ṫ,ṫ,~h,hhh
-112 ^^.~~~~~rǒǒǒǒǒǒǒǒrǎǎǎǹāāRāāǹǎǎE..ǒyy..iǒ.yyEy.ǒǒyǒ~yǒ.yy.Eyy.Eyyyǒiiǒ.ǒǒǒǒǒ~~ṫ,ṫ,~h,hhh
-113 E0&~~~~~.rrrrrrrrrǎǎǎǎāāǔāāǎǎǎǒyy.yǒ.ǒ.yyiEyy~~~~~~~~~~~y.yEy.ǒ..i.y.Eǒǒǒǒǒ~~ṫ,,,B,,hhh
-114 ^E&~~~~~~ǒǒǒǒǒǒǒǒǒǎǎǎǎāāǒāāǎǎǹ...EEyiyyE...E~~~~~~~~~~~~~.EyǒiEǒyyyyyyǒǒǒǒǒ~~ṫ,ȅȅ~h,hhh
-115 ^^.~~~~~~rrrrrrrrrǎǎǎǎāāÞāāǎǎǎ.E.iyiyyǒ.yyy~~~~~~~~~~~~~~~ǒ..yyyi.yyyEǒǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-116 ^0.~~~~~ňrrrrrrrrrǎǎǎǹāāǔāāǹǎǎy...yy..E.yy~~~~~~~~~~~~~~~~~yyy..yy..E.ǒǒǒǒǒ~~....~....0
-117 E9&~~~~~ňǒǒǒǒǒǒǒǒǒǎǎǎǎāāǒāāǎǎǎiyǒE.....y.yy~~~~~~~~~~~~~~~yyǒ.y.yiyyyyǒǒǒǒǒ~~ǐ,ǐǐ~ǐ,ǐǐǐ
-118 E^&~~~&~~rrrrrrrrrǎǎǎǎūūRūūǎǎǎ.yy.Eǒyy...i.ǒ~~~~~~~~~~~~~yǒ.iyy.ǒ.y.iyǒǒǒǒǒ~~h,hh~h,hhh
-119 ^E~~~~~~~ǒǒǒǒǒǒǒǒǒǎǎǎǎāāǔāāǎǎǎ.ǒ.y...yyEEE.yi~~~~~~~~~~~y.y.iǒyyyǒyii.ǒǒǒǒǒ~~h,hh~h,hhh
-120 ^0~~~~~~~rrrrrrrrǒǎǎǎǹāāǒāāǹǎǎǒy.yyyyy.E.Eyy.Ey.Eǒ~ǒyyǒy.EEyy.yǒyyyEyyǒǒǒǒǒ~~h,,,B,,hhh
-121 EE~~~~~~~ǒǒǒǒǒǒǒǒrǎǎǎǎāāÞāāǎǎǎEyyyǒ...i...EiEǒyǒǒEiEEyyi.y..yyǒ..ǒiEy.ǒǒǒǒǒň~h,ȅȅ~h,hhh
-122 ^9~~~~~~~ǒǒǒǒǒǒǒǒrǎǎǎǎāāǔāāǎǎǹy.EyEyyEiyyyy...ǒ.....yyEy.yyyyyyyy..iyyǒǒǒǒǒ~~,,ȅȅ~,,,,ỹ
-123 ^E~~~~~~~ǒǒǒǒǒǒǒǒrǎǎǎǎāāǒāāǎǎǎ.yiyyǒyEE.iǒiEy.yy.E.y.Eyy.yEǒiiyyyi.iy.ǒǒǒǒǒ~~....~....^
-124 ^0~~~~~~~ǒǒǒǒǒǒǒǒǒǎǎǎǹūūāūūǹǎǎyǒi..yi...iEyyyǒ.iyyyǒ.yyy.E..ǒiyyE.yyy.ǒǒǒǒǒ~ňḷ,ḷ,ňṫ,ṫ,ṫ
-125 E9~~~~~~rǎǎǎǎǎǎǎǎǎǎǎǎǎāāāāāǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎ^EE0iň~ḷ0ḷ^~ṫ0ṫ^ṫ
+   0         1         2         3         4         5         6         7       
+   012345678901234567890123456789012345678901234567890123456789012345678901234567
+00 E0^E^iE9^E,,,,,iE^iE0^0EEE00^0^^E0^9iEE0^^E^^^E^^^EEi0^EEE0E^^^E^^Ei0E^,,,EE^E
+01 ^0ǻ0^^ǻ^^^,,,,,EE0ǻ^E^ǻ900ǻ^9Eǻ^9^ǻ^0^ǻ^^iǻ^^^ǻE^EǻiE^ǻEi9ǻ^0iǻEE0ǻi99ǻ,,,ǻi^9
+02 ^^ẅẅẅẅẅẅẅẅ,,,,,ẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+03 0^ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+04 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+05 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅ&&&&^..&&&&ẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+06 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅ&&&&&&&&&ẅẅẅẅẅẅẅẅẅẅ&&^...^....^.&&ẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+07 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅ&&......^..&&ẅẅẅẅẅẅẅ&&^^^^.^.^^..^.&&ẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+08 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅ&&..^.^..^^^.&&ẅẅẅẅẅẅẅ&&.^.^..^...^&&ẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+09 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅ&&.^.^.^^.^&&ẅẅẅẅẅẅẅẅẅẅ&&&&^^.&&&&ẅẅẅẅẅ&^...^&ẅẅẅẅáááẅẅẅẅ
+10 ^9ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅ&&&&&&&&&ẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅ&...^...&ẅẅẅáááẅẅẅẅ
+11 00ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅ&^.^^.&ẅẅẅẅáááẅẅẅẅ
+12 ^Eẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+13 ^^ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+14 90ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
+15 iǻẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ&&&&ǻ&&&&ẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ.&&&ǻ&&.&ẅẅẅẅẅẅ,,,rňẅ&
+16 ^E~~ǒǒǒǧ§§§ǧǧǧ§§§,,,,,,,,,,,,,,,,,,,,,,,,,,,ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒňǎE
+17 0^~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒ8TTT8ǒǒǒǒǒ,,,ǒ~ǎE
+18 ^ǻ~ňǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒTTTTTǒǒǒǒǒ,,,ǒ~ǎE
+19 iE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRAƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒŶŷŶŷŶǒǒǒǒǒ,,,ǒ~ǎE
+20 Ei~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmmmmmmmmmmHmmmmmmmmRAƯƯǒǒǒǒǒ§§,§§ǒǒǒǒǒǒǒŷŷPŷŷǒǒǒǒǒ,,,ǒňǎE
+21 Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmi§§§§..8TTTT8.Yi§mRAƯƯǒǒǒǒǒǒǒ,,ǒǒǒ,ǒ,,,,,,,,ǒǒǒ,ǒ,,,ǒ~ǎE
+22 EE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKRm§§iY§..TTTTTT.YYYmRKƯƯǒǒǒǒǒǒǒǒ,,,,,,,ǒǒǒǒǒǒǒ,,,ǒǒ,,,ǒ~ǎE
+23 E9~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARHY§YYi..ŶŷŶŷŶŷ.YYYHRAƯƯǒǒǒǒǒ~~~~~ǒǒ,,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
+24 Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARm§§§Y§..ŷ6đ6ŷŷ.§iimRAƯƯǒǒǒǒ~~~~~~~ǒǒ,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
+25 ^^~~ǒǒǧǧǧǧǧǧǧǧǧǧǧǒƮARmY§iY§....,,,,,,,,mRAƯƯǒǒǒǒ~~~~~~~ǒǒ,,ǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
+26 00~~ǒǒǒǒǒǧǧǧǧǧǧǧǧǧƮKRmmmmmHmmmmmmmmmmmHmRK§§§ǒǒǒǒ~~~~~ǒǒǒǒ,ǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
+27 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRA§§§ǒǒǒ,,ǒǒ,,ǒǒ,ǒ,,§§§§ǒ§§§ǒǒǒ,,,ǒ~ǎE
+28 E^~~~~~~~ǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAAAAKAAAHKAK§§§,,,ǒǒ,,ǒǒ,,ǒ,,,,,,,,ǒǒǒǒǒǒ,,,ǒ~ǎE
+29 0^~~~~~~~ǧǧǧǧǧǧǧǧǧƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬ§§§ǎǎ88888RT7TTRRǒfffǒ,ǒfffǒǒ,,,ǒ~ǎE
+30 0ǻ~~~~~~~ǧǧǧǧǧǧǧǧǧƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬ§§§ǎǎ88888RTTTTRRǒfǒǒǒ,ǒǒǒfǒǒ,,,ǒňǎE
+31 0E~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧT7TTTT7TT7TT7TT7T§ǧ§T7TTT7T15151R1551RRǐǐǐǐǐ,ǐǒǒǒþǒ,,,ǒ~ǎE
+32 ^0~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧªºªºªªºªªºªªºªªºª§ǧ§ªºªºªºª12ƥ21R12ƈ1RRǐȅȅȅǐ,ǐǐǐǐǐǒ,,,ǒ~ǎE
+33 iǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧªIIIªªIIIIªªIIIIª§ǧ§ªIIIIIªǎǎǎǎǎǎǎǎǎǎRRǐȅȅȅf,fyyyRǒ,,,ǒ~ǎE
+34 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǎǎRRǐȅǒȅ,,,ǒyyRǒ,,,ǒ~ǎE
+35 iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǎǎRRǐǒ,,ǒǒy,.yRǒ,,,ǒ~ǎE
+36 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§T7TTTRT7TTRRǐyy,ǒyǒ,ǒyǐǒ,,,ǒňǎE
+37 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§TTTTTRTTTTRRǐǒ,,ȅȅȅ,,ǒǐǒ,,,ǒ~ǎE
+38 EE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§15151R1551RR,,,ǒȅȅȅǒ,ǒǐǒ,,,ǒBBE
+39 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§12ƈ21R12ƥ1RRǐű,ǒȅȅȅy,ǒǐǒ,,,ǒ~ǎE
+40 E0~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧT7TTT888888ǧǧǧǧǧǧǧǧǧǧǧT7TTTǎǎǎǎǎǎǎǎǎǎRRǐǒ,yyyyǒ,ǒǐǒ,,,ǒ~ǎE
+41 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧªºªºªªºªªºªǧǧǧǧǧǧǧǧǧǧǧªºªºªT7TTRT7TTTRRǐyǔyyyyyǔyǐǒ,,,ǒ~ǎE
+42 ^ǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧªIIIªªIIIIªǧǧǧǧǧǧǧǧǧǧǧªIIIªTTTTRTTTTTRRǐǒ,yyyyǒ,ǒǐǒ,,,ǒ~ǎE
+43 ^E~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎŷŶŶŷRŝŜŝŜŝRRǐ,.yyyyy.,ǐǒ,,,ǒ~ǎE
+44 9^~~~~~~~ǧǧǧǧǧǧǒǒǧǧǧǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǥǥǥǥǥǥǥǧǧǎŷWƥŷRŝWƈWŝRRǐ,ǒyy.yyǒ,ǐǒ,,,ǒňǎE
+45 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTTT7TǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧRRRRRRRRRRRRǐ,yyyyyyǒ,ǐǒ,,,ǒ~ǎE
+46 99~~~~~~~ǧǧǧǧǧǧǒǒǎTTTTTTTTǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧT7TTRT7TTTRRǐ,ǒyyyyyǒ,ǐǒ,,,ǒ~ǎE
+47 ^E~~~~~~~ǧǧǧǧǧǧǒǒǎŵŴŵŴŴŵŴŵǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧTTTTRTTTTTRRǐ,yyyyyyǒ,ǐǒ,,,ǒ~ǎE
+48 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎŵWŵWƤŵWŵǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧŷŶŶŷR15151RRǐ,ǒyyyyyǒ,ǐǒ,,,ǒ~ǎE
+49 ^^~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǧǥǥǥǧǥǥǥǧǧǧǥǥǧǥǥǥǥǧǧǧŷWƥŷR12ƥ21RRǐ,,y~ňňǒ,,ǐǒ,,,ǒ~ǎE
+50 ^i~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTTT7TǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRǧy,ň~~~~,ǒǐǒ,,,ǒ~ǎE
+51 ^ǻ~ň~~~~~ǧǧǧǧǧǧǒǒǎTTTTTTTTǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧT7TTTRT7TTRRǧǒ,~~~~~,ǒǐǒ,,,ǒ~ǎE
+52 i^~~~~~~~ǧǧǧǧǧǧǒǒǎ15155151ǧǧǧǧŧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧTTTTTRTTTTRRǧ,,~~~~ň,ǒǐǒ,,,ǒ~ǎE
+53 iE~~~~~~~ǧǧǧǧǧǧǒǒǎ1212ƈ121ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ15151R1551RRǧǒ,~~~~~,ǒǐǒ,,,ǒňǎE
+54 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎ12ƥ21R12ƈ1RRǧy,ǒ~~~ǒ,ǒǐǒ,,,ǒ~ǎE
+55 ^^~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTR888ǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎRRRRRRRRRRRRǧǒ,,ǒyy,,ǒǐǒ,,,ǒ~ǎE
+56 EE~~~~~~~ǧǧǧǧǧǧǒǒǎTTTTR8888888RT7TTTRT7TT7TRTTT888888R888RRǧyy,ǒyǒ,ǒyǐǒ,,,ǒ~ǎE
+57 0ǻ~ň~~~~~ǧǧǧǧǧǧǒǒǎŷŶŶŷRŵŴŵŷŶŶŷRŵŴŵŴŵRŷŶŷŷŶŷR151151151RŝŜŝRRǧyy,ǒǒǒfyyǐǒ,,,ǒ~ǎE
+58 09~~~~~~~ǧǧǧǧǧǧǒǒǎŷWƥŷRŵƤŵŷWƥŷRŵWƤWŵRŷWŷƥWŷR1ƈ1121ƈ21RŝƈŝRRǐy.ǒ,,,ǒ.yǐǒ,,,ǒ~ǎE
+59 ^^~~~~~~~ǧǧǧǧǧRRRRǎRRRRRRRRRRRRRRRRRRRRRRRRRRRR88888RT7TTRRǐyyyǒyǒyyyǐǒ,,,ǒ~ǎE
+60 ^ǻ~~~~~~~ǧǧǧǧǧRRRRǎ7TTTT7TT7TTTR888888RT7TTRTTT15151RŝŜŜŝRRǐyyyǒ,ǒRRRRǎ,,,çB,,
+61 E9~~~~~~~ǧǧǧǧǧRRRRǎWŷWƥŷWŷ12ƈ21RŷWŷƥWŷR12ƥ1Rªƙª12ƈ21RŝWƈŝRRǐǐǐǐǐ,ǐRRRRǎ,,,çB,,
+62 ^E~~~~~~~ǧǧǧǧǧǧRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRǎ,,,çB,,
+63 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǒ,,,ǒ~ǎE
+64 E^~~~~~~~ǧǧǧǧǧǧǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒ~ǎE
+65 i^ụụụụụụụǧǧǧǧǧǧ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,BBā
+66 ,,ụụụụụụụ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,BBē
+67 ,,ụụụụụụụ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,BBā
+68 ,,ň~~~~~~ǎǎǎǎǎǎǎǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒ~~E
+69 EE~~~~~~~EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE~~E
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-19,45 -> tienda 4,6 arriba
-20,61 -> v6_c59 5,7 arriba
-21,41 -> casa 4,6 arriba
-21,57 -> v6_c49 5,7 arriba
-22,49 -> v6_c33 5,7 arriba
-22,57 -> v6_c50 5,7 arriba
-23,53 -> v6_c42 5,7 arriba
-24,61 -> churreria 5,7 arriba
-27,49 -> v6_c34 5,7 arriba
-27,57 -> v6_c51 5,7 arriba
-27,61 -> v6_c61 5,7 arriba
-29,41 -> v6_c17 5,7 arriba
-29,80 -> v6_c72 5,7 arriba
-30,53 -> laboratorio 5,7 arriba
-31,57 -> v6_c52 5,7 arriba
-38,27 -> alcazaba 19,27 arriba
-31,18 -> alcazaba 19,2 abajo
-52,63 -> murallas 22,2 abajo
-61,34 -> teatro 6,9 arriba
-32,61 -> v6_c62 5,7 arriba
-33,71 -> valdepasillas_bloque 5,7 arriba
-34,53 -> v6_c44 5,7 arriba
-36,71 -> vivero_casa 5,7 arriba
-36,80 -> casa_matilde 5,7 arriba
-37,53 -> v6_c45 5,7 arriba
-38,57 -> v6_c53 5,7 arriba
-39,57 -> v6_c54 5,7 arriba
-39,61 -> v6_c63 5,7 arriba
-40,37 -> v6_c09 5,7 arriba
-41,53 -> v6_c46 5,7 arriba
-41,80 -> bar_ribera 5,7 arriba
-42,33 -> v6_c05 5,7 arriba
-43,37 -> v6_c10 5,7 arriba
-43,71 -> casa_campeon 5,7 arriba
-45,45 -> v6_c30 5,7 arriba
-45,49 -> v6_c35 5,7 arriba
-45,57 -> v6_c55 5,7 arriba
-46,41 -> v6_c18 5,7 arriba
-46,80 -> v6_c66 5,7 arriba
-47,33 -> v6_c06 5,7 arriba
-47,37 -> v6_c11 5,7 arriba
-47,45 -> v6_c31 5,7 arriba
-48,61 -> v6_c64 5,7 arriba
-49,41 -> v6_c19 5,7 arriba
-49,57 -> v6_c56 5,7 arriba
-50,71 -> casa_tono 5,7 arriba
-52,33 -> v6_c07 5,7 arriba
-52,41 -> v6_c20 5,7 arriba
-52,80 -> casa_gomez 5,7 arriba
-53,71 -> pena_blanquinegra 5,7 arriba
-54,37 -> v6_c12 5,7 arriba
-55,37 -> v6_c13 5,7 arriba
-55,45 -> v6_c32 5,7 arriba
-55,49 -> v6_c36 5,7 arriba
-56,80 -> v6_c67 5,7 arriba
-59,71 -> casa_pilar 5,7 arriba
-62,80 -> casa_rocio 5,7 arriba
-64,71 -> cerro_casa 5,7 arriba
-66,80 -> v6_c69 5,7 arriba
-67,71 -> casa_anselmo 5,7 arriba
-77,18 -> hospital 5,7 arriba
-77,29 -> v6_c70 5,7 arriba
-77,34 -> v6_c71 5,7 arriba
-77,49 -> discoteca 5,7 arriba
-78,44 -> v6_c25 5,7 arriba
-79,39 -> v6_c14 5,7 arriba
-79,59 -> v6_c57 5,7 arriba
-80,54 -> v6_c47 5,7 arriba
-81,34 -> v6_c08 5,7 arriba
-82,44 -> v6_c26 5,7 arriba
-82,54 -> v6_c48 5,7 arriba
-83,29 -> v6_c03 5,7 arriba
-83,59 -> v6_c58 5,7 arriba
-84,39 -> v6_c15 5,7 arriba
-85,18 -> v6_c01 5,7 arriba
-85,29 -> v6_c04 5,7 arriba
-85,44 -> v6_c27 5,7 arriba
-86,49 -> v6_c37 5,7 arriba
-36,45 -> catedral 10,27 arriba
-57,93 -> alimana_inglesa 9,10 arriba
-58,93 -> alimana_inglesa 9,10 arriba
-39,101 -> torre1_portal 5,7 arriba
-42,101 -> torre2_portal 5,7 arriba
-30,46 -> ayuntamiento 5,7 arriba
 71,0 -> dehesa_norte 21,30 arriba
-86,65 -> vegas 1,7 derecha
 72,0 -> dehesa_norte 22,30 arriba
-86,66 -> vegas 1,8 derecha
 73,0 -> dehesa_norte 23,30 arriba
-86,67 -> vegas 1,9 derecha
-23,125 -> carretera_olivenza 22,1 abajo
-24,125 -> carretera_olivenza 23,1 abajo
-25,125 -> carretera_olivenza 24,1 abajo
+77,60 -> vegas 1,7 derecha
+77,61 -> vegas 1,8 derecha
+77,62 -> vegas 1,9 derecha
+51,20 -> casa_campeon 5,7 arriba
+64,27 -> laboratorio 5,7 arriba
+63,20 -> tienda 4,6 arriba
+31,24 -> museo 4,6 arriba
+39,49 -> catedral 4,7 arriba
+30,49 -> ayuntamiento 5,7 arriba
 
 COSAS
-// Personas, animales, coches, farolas y edificios grandes, cada uno en la casilla del plano.
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
 COSA 10,1
 tipo: cosa
@@ -315,12 +172,6 @@ sprite: casillas/tajamar_e
 texto: Un tajamar. El agua se abre en dos al llegar a él.
 adorno: si
 
-COSA 37,4
-tipo: cosa
-sprite: casillas/pato
-texto: Un pato. Te mira las manos por si llevas pan.
-adorno: si
-
 COSA 10,5
 tipo: cosa
 sprite: casillas/farol_puente
@@ -339,6 +190,7 @@ objeto_mision: camalote
 sprite: casillas/camalote
 si_bandera: camalote_en_el_puente
 texto: Una mata de camalote atascada contra el arco. Tiras de ella desde el pretil y sale chorreando.
+bandera: cogido_badajoz_9_6
 
 COSA 11,6
 tipo: cosa
@@ -353,6 +205,7 @@ objeto_mision: camalote
 sprite: casillas/camalote
 si_bandera: camalote_en_el_puente
 texto: Más camalote. Tiene las hojas gordas, como esponjas, y una flor lila muy bonita. No te fíes.
+bandera: cogido_badajoz_15_6
 
 COSA 9,7
 tipo: cosa
@@ -384,6 +237,7 @@ objeto_mision: galapago_varado
 sprite: alimanas/galapozo
 si_bandera: riada_empieza
 texto: Otro galápago, panza arriba en un charco. Lo coges. Pesa más de lo que parece.
+bandera: cogido_badajoz_13_9
 
 COSA 14,9
 tipo: cosa
@@ -416,6 +270,7 @@ objeto_mision: camalote
 sprite: casillas/camalote
 si_bandera: camalote_en_el_puente
 texto: Otra mata de camalote contra el ojo del puente. La sacas a pulso.
+bandera: cogido_badajoz_9_11
 
 COSA 15,11
 tipo: recoger
@@ -423,6 +278,7 @@ objeto_mision: camalote
 sprite: casillas/camalote
 si_bandera: camalote_en_el_puente
 texto: La última mata. Debajo, el agua vuelve a pasar por el arco con ruido de alivio.
+bandera: cogido_badajoz_15_11
 
 COSA 22,11
 tipo: cosa
@@ -468,6 +324,7 @@ objeto_mision: galapago_varado
 sprite: alimanas/galapozo
 si_bandera: riada_empieza
 texto: Un galápago varado, lejos del agua. Lo coges con cuidado: esconde la cabeza y bufa.
+bandera: cogido_badajoz_11_13
 
 COSA 14,13
 tipo: cosa
@@ -481,12 +338,6 @@ sprite: casillas/tajamar_e
 texto: Un tajamar. El agua se abre en dos al llegar a él.
 adorno: si
 
-COSA 47,13
-tipo: cosa
-sprite: casillas/pato
-texto: Un pato dormido con la cabeza bajo el ala.
-adorno: si
-
 COSA 11,14
 tipo: cosa
 sprite: casillas/charco
@@ -494,83 +345,33 @@ si_bandera: riada_empieza
 si_no_bandera: riada_palmas
 texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
 
-COSA 6,17
+COSA 8,21
 tipo: cosa
 sprite: casillas/charco
 si_bandera: riada_empieza
 si_no_bandera: riada_palmas
 texto: Un charco de la riada, hondo y pardo. Por aquí no se pasa sin mojarse hasta las rodillas.
 
-COSA 5,17
-tipo: npc
-sprite: personas/madre
-id: a11_madre_22
-nombre: una vecina
-texto: Vecina: El paseo del río. A un lado el Guadiana y al otro la muralla: no hay manera de perderse.
-
-COSA 68,20
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 74,18
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 9,25
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_25
-nombre: un mozo
-texto: Mozo: El Guadiana. Viene de lejos y no tiene prisa.
-
-COSA 5,19
+COSA 9,22
 tipo: recoger
 objeto_mision: galapago_varado
 sprite: alimanas/galapozo
 si_bandera: riada_empieza
 texto: Un galápago con manchas rojas a los lados de la cabeza. Lo coges. Este intenta morderte.
+bandera: cogido_badajoz_9_19
 
-COSA 17,19
+COSA 16,21
 tipo: npc
 sprite: personas/obrero
 texto: Estamos repasando la Puerta de Palmas: quinientos años aguantando carros. | El puente de enfrente es de la misma época. Crúzalo andando, que no se queja.
 id: obrero_puente
 nombre: el obrero del puente
 
-COSA 80,19
+COSA 8,16
 tipo: cosa
-sprite: casillas/iglesia_barrio
-texto: Una iglesia de barrio, encalada, con su espadaña y su nido de cigüeña.
-ancla: esquina
-
-COSA 79,22
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_29
-nombre: una señora
-texto: Señora: San Roque, al otro lado del Rivillas. Aquí nos conocemos todos, para lo bueno y para lo otro.
-
-COSA 7,23
-tipo: cosa
-sprite: casillas/puerta_palmas_grande2
+sprite: casillas/puerta_palmas_media
 texto: Puerta de Palmas, del siglo XVI. Fue la entrada del puente y un arco de triunfo en honor de Carlos I. | Una lápida de 1551 nombra a su hijo Felipe. Sus dos torreones redondos son hoy el símbolo de Badajoz.
 ancla: esquina
-
-COSA 54,22
-tipo: npc
-sprite: personas/madre
-id: a11_madre_31
-nombre: una vecina
-texto: Vecina: Los jardines de la Trinidad, al pie de la muralla. Aquí se viene a no hacer nada, que también hay que hacerlo.
-
-COSA 84,23
-tipo: npc
-sprite: personas/turista
-id: a11_turista_32
-nombre: un turista
-texto: Turista: El Rivillas parece poca cosa. Cuando la riada bajó como un río de los grandes. Desde entonces lo miramos de reojo.
 
 COSA 5,24
 tipo: cosa
@@ -586,112 +387,12 @@ nombre: Remigio, el barquero
 si_bandera: riada_palmas
 texto: Remigio: El río ya va por su sitio. Cuando quieras pescar, ya sabes dónde está la barca.
 
-COSA 72,115
-tipo: npc
-sprite: personas/nino
-id: a11_nino_34
-nombre: un niño
-texto: Niño: ¡Tú la llevas! … Ah, que no estabas jugando.
-
-COSA 12,26
-tipo: npc
-sprite: personas/turista
-id: a11_turista_35
-nombre: un turista
-texto: Turista: Por aquí se viene andando desde la Puerta de Palmas hasta la avenida, todo recto, con el río de compañero.
-
-COSA 15,25
-tipo: npc
-sprite: personas/barquero
-id: remigio
-nombre: Remigio, el barquero
-si_no_bandera: riada_palmas
-texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
-
-COSA 70,25
+COSA 42,30
 tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 74,25
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 79,26
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_39
-nombre: una señora
-texto: Señora: La iglesia del barrio es chica, pero en la fiesta de San Roque no cabe un alfiler.
-
-COSA 57,27
-tipo: cosa
-sprite: personas/pavo_real
-texto: Un pavo real. Te mira de arriba abajo y sigue a lo suyo.
-
-COSA 39,28
-tipo: cosa
-sprite: casillas/torre_espantaperros
+sprite: casillas/torre_espantaperros_grande
+adorno: si
 texto: Torre de Espantaperros, de 1169. Ocho lados y unos 20 metros, obra almohade. | Es medio siglo más vieja que la Torre del Oro de Sevilla, que se le parece. El templete de arriba es del siglo XVI y guardaba la campana que avisaba a toda la ciudad.
 ancla: esquina
-
-COSA 78,29
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 82,29
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 84,29
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 84,29
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 10,30
-tipo: npc
-sprite: personas/madre
-id: a11_madre_46
-nombre: una vecina
-texto: Vecina: Me siento en este banco a ver pasar el agua. No ha pasado dos veces la misma.
-
-COSA 39,33
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 41,33
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 43,33
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 45,33
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 46,33
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 57,33
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
 
 COSA 5,34
 tipo: cosa
@@ -706,13 +407,6 @@ texto: Dicen que en los carrizos del Guadiana se ven galápagos tomando el sol. 
 id: vecino_rio
 nombre: el vecino del río
 
-COSA 19,34
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_54
-nombre: una frutera
-texto: Frutera: La Plaza Alta. Las casas pintadas de colorado y blanco son las Casas Coloradas. No se ha esmerado mucho quien les puso el nombre.
-
 COSA 27,34
 tipo: npc
 sprite: personas/madre
@@ -720,432 +414,21 @@ texto: Mi abuelo contaba que el lince se dejaba ver por aquí. Ojalá vuelva.
 id: vecina_lince
 nombre: la vecina de la plaza
 
-COSA 31,37
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_55
-nombre: una vecina
-texto: Vecina: Aquí se hacía el mercado. Los martes sigue viniendo gente a vender, y los demás días a mirar los soportales.
-
-COSA 37,35
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_56
-nombre: una señora
-texto: Señora: Cuentan que en esta plaza se ha vendido de todo: telas, cacharros, pájaros… y alguna que otra mentira.
-
-COSA 32,35
-tipo: cosa
-sprite: personas/perro
-texto: Un perro. Mueve el rabo sin decidir todavía si eres amigo.
-
-COSA 74,34
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_58
-nombre: un abuelo
-texto: Abuelo: En esta plaza se juega al dominó desde que se va el sol hasta que alguien se enfada.
-
-COSA 26,39
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_59
-nombre: un abuelo
-texto: Abuelo: Bajo los soportales se está fresco hasta en agosto. Los moros sabían lo que hacían.
-
-COSA 23,37
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_60
-nombre: una señora
-texto: Señora: La torre de ahí arriba es la de Espantaperros. Cuentan que su campana sonaba tan fuerte que los perros salían corriendo.
-
 COSA 62,36
 tipo: cosa
 sprite: personas/pavo_real
 texto: Un pavo real. Suelta un grito que se oye en Portugal.
 
-COSA 16,35
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_62
-nombre: un mozo
-texto: Mozo: Sube a la Alcazaba por el arco, que desde arriba se ve hasta Portugal.
-
-COSA 35,37
+COSA 37,49
 tipo: cosa
-sprite: personas/perro
-texto: Un perro tumbado a la sombra. Abre un ojo, te ve y lo cierra.
-
-COSA 39,37
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-adorno: si
-
-COSA 41,37
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja con una grieta arreglada con lañas.
-adorno: si
-
-COSA 44,37
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 45,37
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 13,38
-tipo: npc
-sprite: personas/madre
-id: a11_madre_68
-nombre: una vecina
-texto: Vecina: El Puente de Palmas lo ha tumbado el río más de una vez, y más de una vez lo han vuelto a levantar.
-
-COSA 20,38
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_69
-nombre: una señora
-texto: Señora: Yo me siento aquí a ver pasar gente. Hoy has pasado tú: ya tengo el día hecho.
-
-COSA 44,27
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_70
-nombre: un mozo
-texto: Mozo: La Plaza Alta. Las casas pintadas de colorado y blanco son las Casas Coloradas. No se ha esmerado mucho quien les puso el nombre.
-
-COSA 36,40
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 44,24
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_72
-nombre: una vecina
-texto: Vecina: En el casco antiguo las calles son estrechas para que quepa la sombra.
-
-COSA 61,38
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_73
-nombre: un mozo
-texto: Mozo: La Catedral parece un castillo porque cuando la hicieron estaba la frontera a un paso. Primero las murallas y luego los adornos.
-
-COSA 57,38
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 16,39
-tipo: cosa
-sprite: casillas/estatua_marwan
-texto: Ibn Marwán, al que llamaban «el hijo del Gallego». Fundó Badajoz en el año 875, en este cerro junto al Guadiana. | La estatua es del escultor Estanislao García.
-
-COSA 16,38
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_76
-nombre: una señora
-texto: Señora: Aquí se hacía el mercado. Los martes sigue viniendo gente a vender, y los demás días a mirar los soportales.
-
-COSA 56,29
-tipo: npc
-sprite: personas/madre
-id: a11_madre_77
-nombre: una vecina
-texto: Vecina: La Plaza de España es la de la Catedral y el Ayuntamiento. Si has quedado con alguien en Badajoz, has quedado ahí.
-
-COSA 63,39
-tipo: cosa
-sprite: casillas/quiosco
-texto: El quiosco de la música. Los domingos toca la banda.
-ancla: esquina
-
-COSA 70,39
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 74,39
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 80,39
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 36,39
-tipo: npc
-sprite: personas/turista
-id: a11_turista_82
-nombre: un turista
-texto: Turista: ¿Las tiendas? En la calle Menacho, pasada la ronda, frente a Santa Marina. Se va mirando escaparates y se vuelve con bolsas.
-
-COSA 56,40
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_83
-nombre: una vecina
-texto: Vecina: En la plaza de San Francisco está el quiosco de la música. Los domingos toca la banda, si no llueve y si se acuerdan.
-
-COSA 15,41
-tipo: npc
-sprite: personas/madre
-id: a11_madre_84
-nombre: una vecina
-texto: Vecina: El museo redondo es de arte de ahora. Antes fue cárcel. Los cuadros están más a gusto que los presos.
-
-COSA 16,44
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_85
-nombre: una vecina
-texto: Vecina: Cuentan que debajo de estas casas hay pasadizos que van de la Alcazaba al río. Yo en mi sótano solo he encontrado tinajas.
-
-COSA 18,41
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_86
-nombre: una señora
-texto: Señora: En Carnaval esto se llena de murgas y de gente disfrazada. El resto del año vamos disfrazados de personas serias.
-
-COSA 27,41
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 28,41
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 30,41
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 45,41
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 48,41
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 57,41
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 65,42
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_93
-nombre: una vecina
-texto: Vecina: El parque de Castelar. Los pavos reales andan sueltos y se creen los dueños. No les lleves la contraria.
-
-COSA 32,42
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_94
-nombre: una vecina
-texto: Vecina: Las macetas las riego yo, las mías y las de la vecina, que está en el pueblo. Luego dice que las suyas están más lucidas.
-
-COSA 54,26
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_95
-nombre: una frutera
-texto: Frutera: Aquí todo el mundo te da los buenos días. Si no contestas, se enteran en tu casa antes de que llegues.
-
-COSA 51,42
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 62,41
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_97
-nombre: una señora
-texto: Señora: A la hora de la siesta no se llama a ninguna puerta, chacho. Ni aunque traigas un jamón.
-
-COSA 68,24
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_98
-nombre: una señora
-texto: Señora: Mi abuela decía que en Badajoz hay dos estaciones: el verano y la del tren.
-
-COSA 79,44
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 81,44
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 84,44
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 21,45
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 34,45
-tipo: cosa
-sprite: casillas/catedral
+sprite: casillas/catedral_grande
 texto: La Catedral de Badajoz, de San Juan Bautista. La empezaron en el siglo XIII y parece una fortaleza: almenas, muros gruesos y una torre maciza de 41 metros. | Las cigüeñas lo saben y anidan arriba.
 ancla: esquina
-
-COSA 48,45
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja con una grieta arreglada con lañas.
-
-COSA 27,46
-tipo: cosa
-sprite: casillas/ayuntamiento
-texto: El Ayuntamiento, con su reloj y sus balcones. Dentro está la ventanilla de las instancias.
-ancla: esquina
-
-COSA 32,46
-tipo: npc
-sprite: personas/frutera
-id: juani_san_juan
-nombre: la Juani
-si_no_bandera: zapatillas_regaladas
-texto: La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura? | Baja por la calle San Juan, ahí mismo, hasta Santa Marina. En la plaza de La Alimaña Inglesa anda la Fermina con unas zapatillas que le quedan chicas.
-
-COSA 32,46
-tipo: npc
-sprite: personas/frutera
-id: juani_san_juan
-nombre: la Juani
-si_bandera: zapatillas_regaladas
-texto: La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas.
-
-COSA 51,44
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_106
-nombre: una vecina
-texto: Vecina: Las murallas tienen forma de estrella, con sus baluartes en las puntas. Desde el suelo no se nota; hay que ser cigüeña.
-
-COSA 51,46
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 57,46
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 70,46
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 74,46
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 12,47
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_111
-nombre: un abuelo
-texto: Abuelo: Cuentan que por la Puerta de Palmas entraban los reyes. Ahora entramos nosotros, que también tiene mérito.
-
-COSA 45,47
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
 
 COSA 66,47
 tipo: cosa
 sprite: personas/pavo_real
 texto: Una pava. Más discreta que el pavo, y por eso vive más tranquila.
-
-COSA 12,119
-tipo: npc
-sprite: personas/nino
-id: a11_nino_114
-nombre: un niño
-texto: Niño: De mayor quiero una red como la tuya. Mi madre dice que primero los deberes.
-
-COSA 41,64
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_115
-nombre: una señora
-texto: Señora: Los vencejos crían bajo los aleros. Llegan en primavera chillando y se van sin despedirse.
-
-COSA 63,48
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_116
-nombre: una señora
-texto: Señora: Si buscas alimañas, en la ciudad pocas: algún gorrión y las salamanquesas de las farolas. Lo bueno está fuera.
-
-COSA 21,49
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 28,49
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 43,49
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_119
-nombre: una señora
-texto: Señora: Las naranjas de estos naranjos son amargas. Todo forastero prueba una. Una.
-
-COSA 46,49
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 50,49
-tipo: cosa
-sprite: casillas/iglesia_barrio
-texto: Una iglesia de barrio, encalada, con su espadaña y su nido de cigüeña.
-ancla: esquina
-
-COSA 60,49
-tipo: npc
-sprite: personas/madre
-id: a11_madre_122
-nombre: una vecina
-texto: Vecina: En el estanque hay patos y algún galápago tomando el sol. Los patos piden pan; el galápago no pide nada, es más señor.
-
-COSA 78,49
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
 
 COSA 3,50
 tipo: cosa
@@ -1159,73 +442,11 @@ sprite: casillas/barca
 texto: Una barca de pescador. Huele a río.
 adorno: si
 
-COSA 33,50
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 32,64
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_127
-nombre: un mozo
-texto: Mozo: Cuando la riada, el agua llegó hasta aquí. Mi madre lo contaba señalando la pared, cada año un palmo más arriba.
-
-COSA 29,64
-tipo: npc
-sprite: personas/nino
-id: a11_nino_128
-nombre: un niño
-texto: Niño: He visto una salamanquesa en la farola. Le he puesto nombre. No te lo digo.
-
-COSA 37,50
-tipo: npc
-sprite: personas/turista
-id: a11_turista_129
-nombre: un turista
-texto: Turista: Esta calle baja a la Puerta de Palmas, la de los dos torreones. Por ahí se sale al puente viejo.
-
-COSA 39,50
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
 COSA 63,50
 tipo: cosa
 sprite: casillas/pato
 texto: Un pato muy digno. Luego mete la cabeza en el agua y pierde toda la dignidad.
 adorno: si
-
-COSA 82,51
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_132
-nombre: una señora
-texto: Señora: Para ir al centro cruzamos el puentecillo. Decimos «voy a Badajoz», como si esto no lo fuera.
-
-COSA 16,50
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_133
-nombre: una vecina
-texto: Vecina: Voy a la plaza a por pan. Salí hace una hora: es que me paro con todo el mundo.
-
-COSA 26,51
-tipo: cosa
-sprite: personas/perro
-texto: Un perro. Te huele los zapatos con mucho interés: has pisado campo.
-
-COSA 27,51
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 51,51
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_136
-nombre: una frutera
-texto: Frutera: El alcalde dice que va a arreglar esta calle. Lo dijo también el anterior, y era su padre.
 
 COSA 4,52
 tipo: cosa
@@ -1233,74 +454,11 @@ sprite: casillas/barca
 texto: Una barca amarrada. Se mece con la corriente.
 adorno: si
 
-COSA 16,53
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_138
-nombre: una señora
-texto: Señora: En verano sacamos las sillas a la puerta cuando se va el sol. Es la tertulia más barata que hay.
-
-COSA 43,68
-tipo: npc
-sprite: personas/nino
-id: a11_nino_139
-nombre: un niño
-texto: Niño: ¿Cuántas alimañas tienes? Yo tengo un perro. Bueno, es de mi tío.
-
-COSA 44,52
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_140
-nombre: una señora
-texto: Señora: Las tinajas eran para el aceite y el vino. Ahora son para que tropiecen los turistas.
-
 COSA 5,53
 tipo: cosa
 sprite: casillas/barca
 texto: Una barca de pescador. Huele a río.
 adorno: si
-
-COSA 21,53
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 22,53
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 27,53
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 29,53
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 33,53
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 35,53
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 39,53
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 48,50
-tipo: npc
-sprite: personas/nino
-id: a11_nino_149
-nombre: un niño
-texto: Niño: Me han dicho que no me mueva de aquí. Llevo sin moverme lo menos un minuto.
 
 COSA 65,53
 tipo: cosa
@@ -1308,323 +466,23 @@ sprite: casillas/pato
 texto: Un pato. Te mira las manos por si llevas pan.
 adorno: si
 
-COSA 55,64
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_151
-nombre: una vecina
-texto: Vecina: Desde la torre de la Catedral se ven todos los tejados. Y a mi vecino, que tiende en la azotea en pijama.
-
-COSA 48,54
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_152
-nombre: una frutera
-texto: Frutera: Aquí se come temprano para lo que es Badajoz: a las tres.
-
-COSA 55,54
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_153
-nombre: un mozo
-texto: Mozo: En esta casa nació mi abuelo, mi padre y yo. Mi hijo nació en el hospital, que ya era otra cosa.
-
-COSA 81,54
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 81,54
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja con una grieta arreglada con lañas.
-
-COSA 83,54
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 10,53
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_157
-nombre: un abuelo
-texto: Abuelo: Al caer la tarde el río se pone de color de cobre. Es la hora buena para pasear.
-
-COSA 16,56
-tipo: npc
-sprite: personas/nino
-id: a11_nino_158
-nombre: un niño
-texto: Niño: Si pisas las rayas de la acera, pierdes. Yo no he perdido nunca.
-
-COSA 51,55
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_160
-nombre: un abuelo
-texto: Abuelo: Los soportales, las rejas, los balcones… Aquí las casas se hacían para durar y para mirar a la calle.
-
 COSA 61,55
 tipo: cosa
 sprite: personas/pavo_real
 texto: Un pavo real subido donde no debe. Nadie se atreve a decírselo.
-
-COSA 16,59
-tipo: npc
-sprite: personas/turista
-id: a11_turista_162
-nombre: un turista
-texto: Turista: Si oyes una campana es la de la Catedral. Si oyes dos, es que el campanero de San Andrés va con retraso.
-
-COSA 20,57
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 23,57
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 28,57
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja con una grieta arreglada con lañas.
-
-COSA 30,57
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 32,57
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 37,57
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 40,57
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 48,57
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 50,57
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 57,57
-tipo: cosa
-sprite: casillas/escultura
-texto: Una escultura moderna. Has dado dos vueltas alrededor y aún no sabes qué es. Te gusta.
-ancla: esquina
-
-COSA 33,58
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 60,58
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_174
-nombre: una vecina
-texto: Vecina: Vengo de la botica. Me han dado un jarabe para la tos y conversación para una semana.
-
-COSA 21,59
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 27,59
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 39,59
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 45,59
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 65,58
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_179
-nombre: una frutera
-texto: Frutera: Las palmeras del parque son más viejas que mi abuelo, y mi abuelo ya era viejo cuando yo nací.
-
-COSA 78,59
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 82,59
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja con una grieta arreglada con lañas.
-
-COSA 84,59
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 42,58
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_183
-nombre: un mozo
-texto: Mozo: En esta esquina da el sol en invierno y la sombra en verano. No es casualidad: es que los antiguos pensaban.
-
-COSA 70,60
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 74,60
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 78,62
-tipo: npc
-sprite: personas/madre
-id: a11_madre_186
-nombre: una vecina
-texto: Vecina: Cuentan que el arroyo se llevó una vez un puente entero, y que apareció en una huerta, de pie. Yo no lo vi.
-
-COSA 21,61
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 23,61
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 25,61
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja de barro, más vieja que la casa. Huele a bodega.
-
-COSA 33,61
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 38,61
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 40,61
-tipo: cosa
-sprite: casillas/tinaja
-texto: Una tinaja. Dentro solo hay eco.
-
-COSA 45,61
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 47,61
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 49,61
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 51,61
-tipo: cosa
-sprite: casillas/meiac
-texto: El museo de arte de ahora, redondo porque antes fue cárcel. Los cuadros no tienen prisa por salir.
-ancla: esquina
-
-COSA 12,62
-tipo: npc
-sprite: personas/madre
-id: a11_madre_197
-nombre: una vecina
-texto: Vecina: El paseo del río. A un lado el Guadiana y al otro la muralla: no hay manera de perderse.
-
-COSA 43,61
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_198
-nombre: una señora
-texto: Señora: La fuente de la plaza es de agua buena. Bebe, chacho, que de aquí al campo hay un trecho.
-
-COSA 19,64
-tipo: npc
-sprite: personas/senora_migas
-id: a11_senora_migas_199
-nombre: una señora
-texto: Señora: Cuentan que un tal Godoy, que nació aquí, llegó a mandar en toda España. Para que luego digan de los de Badajoz.
-
-COSA 25,64
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_200
-nombre: un abuelo
-texto: Abuelo: Cuentan que el pintor Morales, al que decían «el Divino», pintaba aquí mismo. Tiene su estatua en la plaza.
-
-COSA 46,64
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_201
-nombre: un abuelo
-texto: Abuelo: A las cigüeñas de la torre las conocemos por el nombre. Vuelven cada febrero, antes que los turistas.
-
-COSA 47,64
-tipo: cosa
-sprite: casillas/marquesina
-texto: Una parada de autobús. El horario está borrado por el sol.
-ancla: esquina
-ocupa: 2
-
-COSA 51,68
-tipo: npc
-sprite: personas/turista
-id: a11_turista_203
-nombre: un turista
-texto: Turista: Mi gato se sube al tejado y no baja hasta que huele la cena. Es el más listo de la casa.
-
-COSA 83,63
-tipo: npc
-sprite: personas/obrero
-id: a11_obrero_204
-nombre: un obrero
-texto: Obrero: Cortado por obras. ¿A Portugal? Vuelve cuando acabemos. | Calculo que pronto. O no.
 
 COSA 2,65
 tipo: cosa
 sprite: casillas/valla_obras
 texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
-COSA 85,65
+COSA 76,60
 tipo: cosa
 sprite: casillas/valla
 si_no_bandera: inicial_elegido
 texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
 
-COSA 86,68
+COSA 76,62
 tipo: cosa
 sprite: casillas/valla
 si_no_bandera: inicial_elegido
@@ -1635,7 +493,7 @@ tipo: cosa
 sprite: casillas/valla_obras
 texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
-COSA 85,66
+COSA 76,61
 tipo: npc
 sprite: personas/vecino
 si_no_bandera: inicial_elegido
@@ -1648,64 +506,7 @@ tipo: cosa
 sprite: casillas/valla_obras
 texto: Puente de la Universidad, de arcos de hormigón, de 1960. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
 
-COSA 23,67
-tipo: cosa
-sprite: casillas/rotonda
-texto: Una rotonda con su farola en medio. Los coches la rodean; tú, mejor por el paso de cebra.
-ancla: esquina
-plano: si
-adorno: si
-
-COSA 71,67
-tipo: cosa
-sprite: casillas/rotonda
-texto: Una rotonda con su farola en medio. Los coches la rodean; tú, mejor por el paso de cebra.
-ancla: esquina
-plano: si
-adorno: si
-
-COSA 85,67
-tipo: cosa
-sprite: casillas/valla
-si_no_bandera: inicial_elegido
-texto: Una valla de obra cierra el camino del este. | «Sin una alimaña a tu lado no se sale al campo», dice el vecino.
-
-COSA 19,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 28,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 36,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 44,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 52,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 60,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 68,68
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 82,68
+COSA 76,57
 tipo: npc
 sprite: personas/vecino
 id: vecino_este
@@ -1713,894 +514,10 @@ nombre: el vecino del camino del este
 si_bandera: inicial_elegido
 texto: ¿A la Siberia? Todo recto hasta Mérida y sigues. Si ves ovejas en la calzada, no pites, que es peor.
 
-COSA 83,68
+COSA 76,64
 tipo: cosa
 sprite: casillas/cartel_derecha
-texto: A Madrid. CORTADO POR OBRAS.
-
-COSA 2,70
-tipo: cosa
-sprite: casillas/frente_universidad
-texto: El Puente de la Universidad. Por él se va al otro lado del río.
-ancla: esquina
-adorno: si
-
-COSA 20,71
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_222
-nombre: un abuelo
-texto: Abuelo: El bulevar de Sinforiano Madroñero. Viene del Puente Real y parte Valdepasillas de Santa Marina.
-
-COSA 32,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 34,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 42,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 42,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 44,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 44,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 49,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 51,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 58,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 60,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 66,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 68,71
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 77,71
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros con sombrero de paja. Tiene un gorrión en el hombro.
-
-COSA 82,71
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros. La chaqueta es mejor que la tuya.
-
-COSA 28,73
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 45,73
-tipo: cosa
-sprite: personas/perro
-texto: Un perro sin collar pero con dueño: todo el barrio.
-
-COSA 47,73
-tipo: npc
-sprite: personas/madre
-id: a11_madre_240
-nombre: una vecina
-texto: Vecina: La Plaza de los Vecinos. Aquí todas las puertas están abiertas: llama, que siempre hay alguien que te enseña algo.
-
-COSA 53,73
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_241
-nombre: una frutera
-texto: Frutera: En esta plaza nos conocemos todos. El que no sabe de plantas sabe de peces, y el que no, de pájaros.
-
-COSA 59,74
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_242
-nombre: una frutera
-texto: Frutera: La casa del jardín vallado es para que descanse quien viene del campo. Entra sin apuro.
-
-COSA 28,74
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_243
-nombre: una vecina
-texto: Vecina: En el bar de la plaza se entera una de todo. De lo que pasa y de lo que no ha pasado todavía.
-
-COSA 79,74
-tipo: cosa
-sprite: casillas/caseta_huerta
-texto: Una caseta de aperos. Por la rendija se ven una azada y una silla de enea.
-ancla: esquina
-
-COSA 32,75
-tipo: npc
-sprite: personas/turista
-id: a11_turista_245
-nombre: un turista
-texto: Turista: Los chiquininos juegan aquí hasta que se hace de noche. Luego hay que ir llamándolos uno por uno.
-
-COSA 34,75
-tipo: cosa
-sprite: personas/perro
-texto: Un perro. Ladra una vez, por cumplir.
-
-COSA 42,75
-tipo: npc
-sprite: personas/madre
-id: a11_madre_247
-nombre: una vecina
-texto: Vecina: Enfrente tienes la muralla y, cruzando la ronda, el casco. Nosotros vivimos fuera, pero a un paso.
-
-COSA 20,76
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 38,75
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_249
-nombre: una señora
-texto: Señora: Si se te rompe la ropa en el campo, la costurera de la plaza te la deja como nueva.
-
-COSA 47,77
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_250
-nombre: una frutera
-texto: Frutera: A la fresca sacamos las sillas a la puerta. Es la mejor tertulia de Badajoz y no cobra entrada.
-
-COSA 54,76
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_251
-nombre: un mozo
-texto: Mozo: La Plaza de los Vecinos. Aquí todas las puertas están abiertas: llama, que siempre hay alguien que te enseña algo.
-
-COSA 65,74
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_252
-nombre: una vecina
-texto: Vecina: En esta plaza nos conocemos todos. El que no sabe de plantas sabe de peces, y el que no, de pájaros.
-
-COSA 20,77
-tipo: npc
-sprite: personas/mozo
-id: a11_mozo_253
-nombre: un mozo
-texto: Mozo: En las rotondas el que está dentro tiene preferencia. Eso dice la norma. La costumbre dice otra cosa.
-
-COSA 56,68
-tipo: cosa
-sprite: casillas/marquesina
-texto: Una parada de autobús. El horario está borrado por el sol.
-ancla: esquina
-ocupa: 2
-
-COSA 6,78
-tipo: cosa
-sprite: casillas/pato
-texto: Un pato dormido con la cabeza bajo el ala.
-adorno: si
-
-COSA 82,78
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros con sombrero de paja. Tiene un gorrión en el hombro.
-
-COSA 28,79
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 35,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 37,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 51,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de claveles. No se tocan.
-
-COSA 53,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta. Entre las hojas duerme un caracol.
-
-COSA 61,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta de geranios. Regada hace nada.
-
-COSA 63,80
-tipo: cosa
-sprite: casillas/maceta
-texto: Una maceta con albahaca: dicen que espanta a los mosquitos.
-
-COSA 32,81
-tipo: npc
-sprite: personas/turista
-id: a11_turista_265
-nombre: un turista
-texto: Turista: ¿Esta es la calle Menacho? Me habían dicho que era peatonal. Aquí el único que corre es el taxi del Faustino.
-
-COSA 45,83
-tipo: npc
-sprite: personas/madre
-id: a11_madre_266
-nombre: una vecina
-texto: Vecina: Vengo de la ferretería. Los Gómez han perdido otra vez al gato; si lo ves, avisa, que la señora no duerme.
-
-COSA 74,81
-tipo: npc
-sprite: personas/hortelano
-id: a11_hortelano_267
-nombre: un hortelano
-texto: Hortelano: Estas huertas se riegan con el agua del Rivillas. Tomates, lechugas y lo que se tercie.
-
-COSA 74,78
-tipo: npc
-sprite: personas/hortelano
-id: a11_hortelano_268
-nombre: un hortelano
-texto: Hortelano: El espantapájaros lo hizo mi nieto. A los pájaros no los espanta, pero a mí de noche me da un susto cada vez.
-
-COSA 85,81
-tipo: cosa
-sprite: casillas/caseta_huerta
-texto: Una caseta de aperos. Por la rendija se ven una azada y una silla de enea.
-ancla: esquina
-
-COSA 19,82
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 35,83
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_271
-nombre: una vecina
-texto: Vecina: Para los disfraces de Carnaval, doña Matilde. Para el caldo, la tía Montaña. Para todo lo demás, el bar.
-
-COSA 74,96
-tipo: npc
-sprite: personas/nino
-id: a11_nino_272
-nombre: un niño
-texto: Niño: ¡Mira lo que salto! … Espera, que no me ha salido. Otra vez.
-
-COSA 57,83
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_273
-nombre: una vecina
-texto: Vecina: En la librería de la Conchi venden postales de la Puerta de Palmas. Yo mando una a mi hermana de Mérida cada año.
-
-COSA 66,82
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_274
-nombre: una frutera
-texto: Frutera: El herbolario huele a romero, la farmacia a alcohol y el bar a café. Con los ojos cerrados sabes en qué puerta estás.
-
-COSA 20,83
-tipo: npc
-sprite: personas/nino
-id: a11_nino_275
-nombre: un niño
-texto: Niño: Mi abuelo dice que antes cabía todo Badajoz dentro de la muralla. No me lo creo.
-
-COSA 29,83
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 77,85
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros. La chaqueta es mejor que la tuya.
-
-COSA 82,85
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros con sombrero de paja. Tiene un gorrión en el hombro.
-
-COSA 9,87
-tipo: cosa
-sprite: casillas/torre_64_1
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 19,87
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 75,88
-tipo: cosa
-sprite: casillas/pato
-texto: Un pato muy digno. Luego mete la cabeza en el agua y pierde toda la dignidad.
-adorno: si
-
-COSA 79,88
-tipo: cosa
-sprite: casillas/caseta_huerta
-texto: Una caseta de aperos. Por la rendija se ven una azada y una silla de enea.
-ancla: esquina
-
-COSA 74,87
-tipo: npc
-sprite: personas/hortelano
-id: a11_hortelano_284
-nombre: un hortelano
-texto: Hortelano: Las lechugas no se pisan. Las tomateras, tampoco. Por el caballón, que para eso está.
-
-COSA 21,90
-tipo: npc
-sprite: personas/nino
-id: a11_nino_285
-nombre: un niño
-texto: Niño: En el recreo jugamos a naturalistas. Yo siempre me pido ser la alimaña.
-
-COSA 9,91
-tipo: cosa
-sprite: casillas/torre_80_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 28,90
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 48,90
-tipo: npc
-sprite: personas/posadera
-id: a11_posadera_288
-nombre: una vecina
-texto: Vecina: La Alimaña Inglesa. Cinco plantas de tiendas, con su escalera mecánica y su ascensor.
-
-COSA 65,92
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_289
-nombre: una señora
-texto: Señora: Vine a por una red y llevo aquí desde por la mañana. Es que en la cuarta planta hay cafetería.
-
-COSA 77,92
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros. La chaqueta es mejor que la tuya.
-
-COSA 53,93
-tipo: cosa
-sprite: casillas/alimana_tienda
-texto: LA ALIMAÑA INGLESA. Cinco plantas: objetos, bayas y plantas, ataques, cosas de Extremadura, y caldos con cafetería.
-ancla: esquina
-
-COSA 19,93
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 29,94
-tipo: cosa
-sprite: casillas/torre_64_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 32,94
-tipo: cosa
-sprite: casillas/torre_80_0
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 35,94
-tipo: cosa
-sprite: casillas/torre_96_1
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 38,94
-tipo: cosa
-sprite: casillas/torre_96_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 41,94
-tipo: cosa
-sprite: casillas/torre_112_0
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 44,94
-tipo: cosa
-sprite: casillas/torre_128_1
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 64,95
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_299
-nombre: una vecina
-texto: Vecina: Desde la cafetería de arriba se ve la Alcazaba. El café cuesta lo mismo que abajo, pero sabe a más.
-
-COSA 60,94
-tipo: npc
-sprite: personas/vecino
-id: vecina_zapatillas
-nombre: la Fermina
-guion: regalo
-objeto: zapatillas
-bandera: zapatillas_regaladas
-vista: 3
-mira: izquierda
-texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
-texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
-texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
-
-COSA 9,95
-tipo: cosa
-sprite: casillas/torre_96_0
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 21,94
-tipo: npc
-sprite: personas/nino
-id: a11_nino_301
-nombre: un niño
-texto: Niño: Tengo una moneda. Estoy pensando en qué me la gasto. Llevo así desde ayer.
-
-COSA 52,95
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_302
-nombre: un abuelo
-texto: Abuelo: He quedado con mi marido en la puerta. En qué planta no lo dijimos, y llevamos así media hora.
-
-COSA 79,95
-tipo: cosa
-sprite: casillas/caseta_huerta
-texto: Una caseta de aperos. Por la rendija se ven una azada y una silla de enea.
-ancla: esquina
-
-COSA 85,89
-tipo: npc
-sprite: personas/hortelano
-id: a11_hortelano_304
-nombre: un hortelano
-texto: Hortelano: Este año los tomates han venido buenos. El que diga que los del mercado saben igual es que no ha probado estos.
-
-COSA 61,97
-tipo: npc
-sprite: personas/turista
-id: a11_turista_305
-nombre: un turista
-texto: Turista: En rebajas hay que venir con el desayuno hecho y las ideas claras.
-
-COSA 28,98
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 4,98
-tipo: cosa
-sprite: casillas/barca
-texto: Una barca amarrada. Se mece con la corriente.
-adorno: si
-
-COSA 9,99
-tipo: cosa
-sprite: casillas/torre_128_1
-texto: Una torre de pisos. En un balcón alguien riega y abajo alguien se queja.
-ancla: esquina
-adorno: si
-
-COSA 77,99
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros con sombrero de paja. Tiene un gorrión en el hombro.
-
-COSA 82,99
-tipo: cosa
-sprite: casillas/espantapajaros
-texto: Un espantapájaros. La chaqueta es mejor que la tuya.
-
-COSA 19,99
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 57,100
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_312
-nombre: una frutera
-texto: Frutera: En esta plaza corre el aire entre las torres. En agosto se agradece.
-
-COSA 20,103
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_313
-nombre: una vecina
-texto: Vecina: Cruzando el Puente Real se llega al otro lado del río: el parque, el estadio y, más allá, las dehesas.
-
-COSA 29,101
-tipo: cosa
-sprite: casillas/torre_96_0
-texto: Una torre de pisos. En un balcón alguien riega y abajo alguien se queja.
-ancla: esquina
-
-COSA 32,101
-tipo: cosa
-sprite: casillas/torre_112_1
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-adorno: si
-
-COSA 35,101
-tipo: cosa
-sprite: casillas/torre_128_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 38,101
-tipo: cosa
-sprite: casillas/torre_144_0
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 41,101
-tipo: cosa
-sprite: casillas/torre_160_1
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 44,101
-tipo: cosa
-sprite: casillas/torre_160_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 32,102
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_321
-nombre: una frutera
-texto: Frutera: Las torres de Santa Marina. Cuanto más al sur, más altas: parece que se ponen de puntillas para ver la tienda.
-
-COSA 46,102
-tipo: npc
-sprite: personas/frutera
-id: a11_frutera_322
-nombre: una frutera
-texto: Frutera: En mi torre somos cuarenta vecinos y un ascensor. El ascensor es el que menos trabaja.
-
-COSA 51,102
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_323
-nombre: un abuelo
-texto: Abuelo: La fuente de la plaza es el punto de encuentro. «En la fuente a las siete», y allí estamos todos.
-
-COSA 67,102
-tipo: npc
-sprite: personas/turista
-id: a11_turista_324
-nombre: un turista
-texto: Turista: La Alimaña Inglesa. Cinco plantas de tiendas, con su escalera mecánica y su ascensor.
-
-COSA 79,102
-tipo: cosa
-sprite: casillas/caseta_huerta
-texto: Una caseta de aperos. Por la rendija se ven una azada y una silla de enea.
-ancla: esquina
-
-COSA 85,109
-tipo: npc
-sprite: personas/hortelano
-id: a11_hortelano_326
-nombre: un hortelano
-texto: Hortelano: Entre los surcos andan las alimañas chicas: algún sapo, algún erizo. Yo los dejo, que se comen los caracoles.
-
-COSA 9,103
-tipo: cosa
-sprite: casillas/torre_144_2
-texto: Una torre de pisos. Hay que echar la cabeza atrás para verle el final.
-ancla: esquina
-
-COSA 28,103
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.
-
-COSA 31,102
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.
-
-COSA 37,107
-tipo: npc
-sprite: personas/profesora
-id: a11_profesora_330
-nombre: una señora
-texto: Señora: Por aquí se pasea al caer la tarde, bulevar arriba y bulevar abajo, hasta que se hace la hora de cenar.
-
-COSA 39,103
-tipo: cosa
-sprite: casillas/farola
-texto: Una farola. Todavía está apagada.
-
-COSA 2,104
-tipo: cosa
-sprite: casillas/valla_obras
-texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
-
-COSA 2,105
-tipo: cosa
-sprite: casillas/valla_obras
-texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
-
-COSA 4,105
-tipo: cosa
-sprite: casillas/mastil_real
-texto: El mástil del Puente Real. Los tirantes zumban cuando sopla el viento.
-ancla: esquina
-adorno: si
-
-COSA 2,106
-tipo: cosa
-sprite: casillas/valla_obras
-texto: Puente Real, de 1994. Es atirantado: el tablero cuelga de cables. Mide 452 metros. | CORTADO POR OBRAS. Al otro lado del río están arreglando el camino. De momento no se pasa.
-
-COSA 2,108
-tipo: cosa
-sprite: casillas/frente_real
-texto: El Puente Real, el de los tirantes. Cruza el Guadiana de un solo salto.
-ancla: esquina
-adorno: si
-
-COSA 49,110
-tipo: recoger
-objeto_mision: balon_vivero
-sprite: casillas/balon
-texto: Un balón blanco y negro entre la hierba alta. Alguien le ha puesto «NUEVO VIVERO» con rotulador. | Te lo llevas.
-
-COSA 47,116
-tipo: cosa
-sprite: casillas/barca
-texto: Una barca de pescador. Huele a río.
-adorno: si
-
-COSA 38,120
-tipo: npc
-sprite: personas/tia_paca
-id: a11_tia_paca_335
-nombre: una vecina
-texto: Vecina: El parque de la Legión, con su estanque. Los patos de aquí están más gordos que los de Castelar: hay más abuelos con pan.
-
-COSA 51,125
-tipo: npc
-sprite: personas/abuelo
-id: a11_abuelo_336
-nombre: un abuelo
-texto: Abuelo: En el parque de la Legión la hierba está alta. Algo se mueve ahí dentro: tú verás si entras.
-
-COSA 57,125
-tipo: cosa
-sprite: casillas/marquesina
-texto: Una parada de autobús. El horario está borrado por el sol.
-
-COSA 32,47
-tipo: npc
-sprite: personas/abuelo
-id: tio_ceferino
-nombre: el tío Ceferino
-texto: Tío Ceferino: ¿El Divino? Ese está enfadado desde 1925, criatura. | Cuentan, y yo lo cuento como me lo contaron, que la estatua la pagaron los vecinos de su bolsillo, a perra chica, y que el Ayuntamiento no puso ni para el pincel. | Así que, dicen, la pusieron mirando a la Catedral y con el trasero para el Ayuntamiento. Y ahí sigue, cien años sin perdonar. | ¿Que si es verdad? Mira, eso no lo ha demostrado nadie. Pero que no se ha dado la vuelta, eso lo ves tú mismo.
-texto_despues: Tío Ceferino: ¿Otra vez tú? Mira a Morales: cien años ahí sentao y ni se menea. Yo igual: de este banco no me levanta nadie. | Así que tómatelo con calma, chiquinino, que para algo estás en Badajoz. Desabróchate esas zapatillas y date un paseo tranquilo, que esto es muy bonito para ir corriendo.
-
-COSA 31,44
-tipo: recoger
-objeto_mision: cagada_paloma
-sprite: casillas/cagada_paloma
-si_bandera: palomas_morales
-texto: Una cagada de paloma en el pedestal de Morales. La limpias con el trapo de la conserje.
-
-COSA 32,45
-tipo: recoger
-objeto_mision: cagada_paloma
-sprite: casillas/cagada_paloma
-si_bandera: palomas_morales
-texto: Otra, en la losa, al pie de la estatua. Frotas hasta que sale.
-
-COSA 33,44
-tipo: recoger
-objeto_mision: cagada_paloma
-sprite: casillas/cagada_paloma
-si_bandera: palomas_morales
-texto: Y otra más, debajo del naranjo. Las palomas de la plaza no perdonan.
-
-COSA 40,48
-tipo: npc
-sprite: personas/mozo
-id: murguista_chano
-nombre: el Chano, el del bombo
-texto: Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas.
-
-// ---- Misiones cortas de la Plaza de los Vecinos (15-12; MISIONES/V1 a V8). Cada cosa sale al empezar su misión (si_bandera).
-// Garbanzo, el gato de los Gómez (te sigue hasta su casa), los tres banderines de Toño por la plaza, los tres corchos del
-// señor Anselmo en la arena de la orilla y las tres matas de poleo de la tía Remedios en la hierba de la ribera. Textos PROVISIONALES.
-
-COSA 12,75
-tipo: recoger
-sprite: personas/gato
-objeto_mision: gato_garbanzo
-sigue: si
-sigue_hasta: garbanzo_en_casa
-si_bandera: garbanzo_buscado
-texto: Un gato pardo con una oreja mellada, agazapado en la orilla. Te mira un rato largo. Luego se levanta y te sigue.
-
-COSA 33,75
-tipo: recoger
-sprite: casillas/banderin
-objeto_mision: banderin_tono
-si_bandera: banderines_tono
-texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
-
-COSA 58,76
-tipo: recoger
-sprite: casillas/banderin
-objeto_mision: banderin_tono
-si_bandera: banderines_tono
-texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
-
-COSA 45,82
-tipo: recoger
-sprite: casillas/banderin
-objeto_mision: banderin_tono
-si_bandera: banderines_tono
-texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
-
-COSA 10,72
-tipo: recoger
-sprite: casillas/corcho_pesca
-objeto_mision: corcho_anselmo
-si_bandera: corchos_buscados
-texto: Un corcho de pesca, varado en la arena. Te lo guardas.
-
-COSA 15,76
-tipo: recoger
-sprite: casillas/corcho_pesca
-objeto_mision: corcho_anselmo
-si_bandera: corchos_buscados
-texto: Un corcho de pesca, varado en la arena. Te lo guardas.
-
-COSA 13,80
-tipo: recoger
-sprite: casillas/corcho_pesca
-objeto_mision: corcho_anselmo
-si_bandera: corchos_buscados
-texto: Un corcho de pesca, varado en la arena. Te lo guardas.
-
-COSA 11,78
-tipo: recoger
-sprite: casillas/mata_poleo
-objeto_mision: mata_poleo
-si_bandera: poleo_buscado
-texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
-
-COSA 16,81
-tipo: recoger
-sprite: casillas/mata_poleo
-objeto_mision: mata_poleo
-si_bandera: poleo_buscado
-texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
-
-COSA 14,83
-tipo: recoger
-sprite: casillas/mata_poleo
-objeto_mision: mata_poleo
-si_bandera: poleo_buscado
-texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
-
-// ---- S11 «Los pavos de Castelar» (Badajoz grande, 15-12; MISIONES/S11_los_pavos_de_castelar.txt). Como las ovejas de
-// Anselmo: el jardinero es la prueba (no tapa el paso); al empezar salen tres pavos por el casco antiguo (pavos_buscados),
-// al tocarlos te siguen y al llevarle los tres quedan en el parque (pavos_castelar). Textos PROVISIONALES.
-
-COSA 61,44
-tipo: prueba
-sprite: personas/hortelano
-id: jardinero_castelar
-nombre: el jardinero de Castelar
-si_no_bandera: hecha_jardinero_castelar
-pide: pavo_castelar x3
-texto: Jardinero: Tres, criatura, son tres. Y no les grites, que gritan ellos más.
-
-COSA 61,44
-tipo: npc
-sprite: personas/hortelano
-id: jardinero_castelar_despues
-nombre: el jardinero de Castelar
-si_bandera: hecha_jardinero_castelar
-texto: Jardinero: Ahí los tienes, tan anchos. Y la cancela, cerrada. Hoy, por lo menos.
-
-COSA 26,34
-tipo: recoger
-sprite: personas/pavo_real
-objeto_mision: pavo_castelar
-sigue: si
-si_bandera: pavos_buscados
-texto: Un pavo real de Castelar, paseando por la Plaza Alta como un marqués. Te mira, lo piensa y te sigue.
-
-COSA 37,47
-tipo: recoger
-sprite: personas/pavo_real
-objeto_mision: pavo_castelar
-sigue: si
-si_bandera: pavos_buscados
-texto: Un pavo real en mitad de la Plaza de España, con la cola abierta delante de la Catedral. Te sigue sin cerrarla.
-
-COSA 14,24
-tipo: recoger
-sprite: personas/pavo_real
-objeto_mision: pavo_castelar
-sigue: si
-si_bandera: pavos_buscados
-texto: Un pavo real camino del río. Iba para Portugal, pero se lo piensa mejor y te sigue.
-
-// Los tres pavos, ya de vuelta en el parque.
+texto: Autovía de Madrid. CORTADA POR OBRAS.
 
 COSA 63,45
 tipo: cosa
@@ -2620,53 +537,58 @@ sprite: personas/pavo_real
 si_bandera: pavos_castelar
 texto: El que iba para Portugal. Mira hacia el río de vez en cuando.
 
-// Mercadillo de la Plaza Alta (Badajoz grande, 15-12): tres puestos bajo los soportales, cada uno con su tendero al lado.
-// Es una tienda más, inventada para el juego: plantas (ungüento y caldo), cacharros (red de esparto y cuerda de huida) y
-// pesca (red fina; en el juego no hay otros aparejos: la caña la da la doctora). Textos MÍOS, provisionales. El puesto de
-// pesca es «adorno»: delante tiene una mesa de terraza y no se llega a mirarlo; a su tendero sí.
+COSA 50,21
+rotulo: Tu casa
+tipo: cartel
+texto: Tu casa.
 
-COSA 22,34
-tipo: npc
-sprite: personas/pastora
-id: mercadillo_hierbera
-nombre: la hierbera
-guion: tienda
-puesto: mercadillo_plantas
+COSA 62,21
+rotulo: Espartería
+tipo: cartel
+texto: Espartería de la tía Paca. Redes trenzadas a mano, ungüentos y lo que se tercie.
 
-COSA 23,34
+COSA 77,65
 tipo: cosa
-sprite: casillas/puesto_plantas
-texto: Un puesto de plantas: macetas de romero, manojos de tomillo y tarros de ungüento.
+sprite: casillas/valla_obras
+texto: La autovía de Madrid a Lisboa, la que pasa por Badajoz. | CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas.
 
-COSA 29,34
-tipo: npc
-sprite: personas/posadera
-id: mercadillo_cacharrera
-nombre: la cacharrera
-guion: tienda
-puesto: mercadillo_cacharros
-
-COSA 30,34
+COSA 77,66
 tipo: cosa
-sprite: casillas/puesto_cacharros
-texto: Un puesto de cacharros: redes de esparto colgadas, rollos de cuerda y pucheros de barro.
+sprite: casillas/valla_obras
+texto: La autovía de Madrid a Lisboa, la que pasa por Badajoz. | CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas.
 
-COSA 34,34
-tipo: npc
-sprite: personas/pescador
-id: mercadillo_pescador
-nombre: el pescador
-guion: tienda
-puesto: mercadillo_pesca
-
-COSA 35,34
+COSA 77,67
 tipo: cosa
-sprite: casillas/puesto_pesca
-adorno: si
-texto: Un puesto de pesca: redes finas, corchos y, sobre hielo, lo que ha dado el río esta mañana.
+sprite: casillas/valla_obras
+texto: La autovía de Madrid a Lisboa, la que pasa por Badajoz. | CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas.
 
-// Teatro López de Ayala (Badajoz grande, 15-12): fachada de dibujo propio, de tres casillas por tres, en la plaza de San
-// Francisco, junto al quiosco. Se entra por 61,34 (MAPAS/teatro.txt). El texto es el aprobado por Javier el 14-12.
+COSA 9,68
+tipo: cartel
+sprite: casillas/cartel_arriba
+texto: Autovía de Lisboa. CORTADA POR OBRAS.
+
+COSA 74,59
+tipo: cartel
+sprite: casillas/cartel_derecha
+texto: Camino de las Vegas. A Mérida.
+
+COSA 49,20
+tipo: cosa
+sprite: casillas/tu_casa
+ancla: esquina
+texto: Tu casa. Huele a guiso desde la parra. | En el buzón pone tu nombre, escrito por mamá.
+
+COSA 60,27
+tipo: cosa
+sprite: casillas/laboratorio_encina
+ancla: esquina
+texto: El laboratorio de la Profesora Encina. Bajo la cúpula de cristal crecen plantas de toda Extremadura.
+
+COSA 63,39
+tipo: cosa
+sprite: casillas/quiosco
+texto: El quiosco de la música. Los domingos toca la banda.
+ancla: esquina
 
 COSA 60,34
 tipo: cosa
@@ -2674,87 +596,203 @@ sprite: casillas/teatro
 texto: Teatro López de Ayala. Aquí se celebra el concurso de murgas del Carnaval de Badajoz, fiesta de interés turístico internacional.
 ancla: esquina
 
-COSA 29,79
+COSA 63,31
+tipo: cartel
+texto: Parque de Castelar. Césped sin segar: los pavos reales mandan aquí, no les tires de la cola.
+
+COSA 63,28
+tipo: cartel
+texto: Laboratorio de la Profesora Encina. La puerta da al parque de Castelar.
+
+COSA 27,49
 tipo: cosa
-sprite: casillas/rotulo_libreria
-texto: Librería y papelería Conchi.
+sprite: casillas/ayuntamiento_grande
+texto: El Ayuntamiento de Badajoz, en la Plaza de España, con su torre del reloj y sus balcones. | Dentro está la ventanilla de las instancias.
+ancla: esquina
+
+COSA 46,39
+tipo: cosa
+sprite: casillas/arco_plaza_alta
+ancla: esquina
 adorno: si
+texto: Un arco colorado cierra la Plaza Alta. Por debajo se sale a la calle que va a Castelar.
 
-COSA 36,79
+COSA 37,33
 tipo: cosa
-sprite: casillas/rotulo_costurera
-texto: Arreglos y disfraces de doña Matilde.
+sprite: casillas/arco_peso
+ancla: esquina
 adorno: si
+texto: El Arco del Peso, colorado como las Casas Coloradas. Por debajo se sube de la Plaza Alta a la Alcazaba. | Cuentan que aquí estaba el peso de la ciudad, donde se pesaba el grano antes de venderlo.
 
-COSA 41,79
+COSA 17,37
 tipo: cosa
-sprite: casillas/rotulo_bar
-texto: Bar La Plaza. Dentro huele a café y a migas.
+sprite: casillas/estatua_marwan
+texto: Ibn Marwán, al que llamaban «el hijo del Gallego». Fundó Badajoz en el año 875, en este cerro junto al Guadiana. | La estatua es del escultor Estanislao García.
+
+COSA 6,4
+tipo: cosa
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 46,79
+COSA 19,12
 tipo: cosa
-sprite: casillas/rotulo_ultramarinos
-texto: Ultramarinos La Montaña: caldo, ungüento y pimentón.
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 52,79
+COSA 36,3
 tipo: cosa
-sprite: casillas/rotulo_ferreteria
-texto: Ferretería Gómez. En el escaparate, una cuerda de huida enrollada como una serpiente.
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 56,79
+COSA 40,13
 tipo: cosa
-sprite: casillas/rotulo_taxi
-texto: Taxis Faustino. Hay un taxi blanco aparcado en doble fila. Siempre.
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 62,79
+COSA 58,3
 tipo: cosa
-sprite: casillas/rotulo_herbolario
-texto: Herbolario La Jara. Huele a romero desde la acera.
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 66,79
+COSA 66,6
 tipo: cosa
-sprite: casillas/rotulo_farmacia
-texto: Farmacia. La cruz verde parpadea.
+sprite: casillas/pato
+nada: si
 adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 30,83
+COSA 76,12
 tipo: cosa
-sprite: casillas/placa_calle_menacho
-texto: CALLE MENACHO. La calle de las tiendas: libros, costura, ultramarinos, ferretería, taxis, herbolario, farmacia y el bar.
+sprite: casillas/pato
+nada: si
+adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 70,83
+COSA 33,12
 tipo: cosa
-sprite: casillas/placa_calle_menacho
-texto: CALLE MENACHO. Por aquí se sigue hacia Santa Marina y la Plaza de la Alimaña.
+sprite: casillas/pato
+nada: si
+adorno: si
+texto: Un pato azulón río abajo. Va a lo suyo.
 
-COSA 46,83
-tipo: cosa
-sprite: casillas/placa_historia
-texto: Placa: «Rafael Menacho, nacido en Cádiz, gobernador de Badajoz. Defendió la ciudad en el sitio de los franceses y murió en la muralla en marzo de 1811». | Sus restos descansan en el claustro de la Catedral desde 1911.
+COSA 34,51
+tipo: npc
+sprite: personas/frutera
+id: juani_san_juan
+nombre: la Juani
+si_no_bandera: zapatillas_regaladas
+texto: La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura? | Baja por la Plaza de España hasta la calle de abajo, la ancha. Por allí anda la Fermina con unas zapatillas que le quedan chicas.
 
-COSA 39,46
-tipo: cosa
-sprite: casillas/cartel_catedral
-texto: Catedral de Badajoz, la de San Juan Bautista. Monumento desde 1931 y catedral metropolitana desde 1994. | Entrada libre. Se ruega silencio y llevar las alimañas en la mochila.
+COSA 34,51
+tipo: npc
+sprite: personas/frutera
+id: juani_san_juan
+nombre: la Juani
+si_bandera: zapatillas_regaladas
+texto: La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas.
 
+COSA 36,63
+tipo: npc
+sprite: personas/vecino
+id: vecina_zapatillas
+nombre: la Fermina
+guion: regalo
+objeto: zapatillas
+bandera: zapatillas_regaladas
+vista: 3
+mira: izquierda
+texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
+texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
+texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
 
-// ---- Reputación (15-12): basura en la arena de la orilla del Guadiana. Recogerla da +5, una tarea al día (codigo/reputacion.gd).
+COSA 32,53
+tipo: npc
+sprite: personas/abuelo
+id: tio_ceferino
+nombre: el tío Ceferino
+texto: Tío Ceferino: ¿El Divino? Ese está enfadado desde 1925, criatura. | Cuentan, y yo lo cuento como me lo contaron, que la estatua la pagaron los vecinos de su bolsillo, a perra chica, y que el Ayuntamiento no puso ni para el pincel. | Así que, dicen, la pusieron mirando a la Catedral y con el trasero para el Ayuntamiento. Y ahí sigue, cien años sin perdonar. | ¿Que si es verdad? Mira, eso no lo ha demostrado nadie. Pero que no se ha dado la vuelta, eso lo ves tú mismo.
+texto_despues: Tío Ceferino: ¿Otra vez tú? Mira a Morales: cien años ahí sentao y ni se menea. Yo igual: de este banco no me levanta nadie. | Así que tómatelo con calma, chiquinino, que para algo estás en Badajoz. Desabróchate esas zapatillas y date un paseo tranquilo, que esto es muy bonito para ir corriendo.
 
-COSA 10,76
-tipo: cosa
-sprite: casillas/basura_orilla
-guion: tarea_campo
-tarea: basura
-id: basura_orilla
+COSA 29,52
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Una cagada de paloma en el pedestal de Morales. La limpias con el trapo de la conserje.
+bandera: cogido_badajoz_31_44
 
-// ---- Misión suelta 1, «Los de Florida» (15-12, codigo/campo.gd): Vicente, ya escarmentado, y tres galápagos al sol.
+COSA 30,53
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Otra, en la losa, al pie de la estatua. Frotas hasta que sale.
+bandera: cogido_badajoz_32_45
 
-COSA 12,76
+COSA 31,52
+tipo: recoger
+objeto_mision: cagada_paloma
+sprite: casillas/cagada_paloma
+si_bandera: palomas_morales
+texto: Y otra más, debajo del naranjo. Las palomas de la plaza no perdonan.
+bandera: cogido_badajoz_33_44
+
+COSA 65,34
+tipo: prueba
+sprite: personas/hortelano
+id: jardinero_castelar
+nombre: el jardinero de Castelar
+si_no_bandera: hecha_jardinero_castelar
+pide: pavo_castelar x3
+texto: Jardinero: Tres, criatura, son tres. Y no les grites, que gritan ellos más.
+bandera: hecha_jardinero_castelar
+
+COSA 65,34
+tipo: npc
+sprite: personas/hortelano
+id: jardinero_castelar_despues
+nombre: el jardinero de Castelar
+si_bandera: hecha_jardinero_castelar
+texto: Jardinero: Ahí los tienes, tan anchos. Y la cancela, cerrada. Hoy, por lo menos.
+
+COSA 26,36
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real de Castelar, paseando por la Plaza Alta como un marqués. Te mira, lo piensa y te sigue.
+bandera: cogido_badajoz_26_34
+
+COSA 36,51
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real en mitad de la Plaza de España, con la cola abierta delante de la Catedral. Te sigue sin cerrarla.
+bandera: cogido_badajoz_37_47
+
+COSA 14,24
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real camino del río. Iba para Portugal, pero se lo piensa mejor y te sigue.
+bandera: cogido_badajoz_14_24
+
+COSA 12,44
 tipo: npc
 sprite: personas/mozo
 id: vicente_orilla
@@ -2762,7 +800,14 @@ nombre: Vicente, el del cubo
 si_bandera: riada_palmas
 texto: Vicente: Ya no suelto ninguno, ¡eh!
 
-COSA 9,75
+COSA 10,43
+tipo: cosa
+sprite: casillas/basura_orilla
+guion: tarea_campo
+tarea: basura
+id: basura_orilla
+
+COSA 9,42
 tipo: cosa
 sprite: alimanas/galapozo
 guion: campo
@@ -2772,7 +817,7 @@ si_bandera: campo_florida_dada
 si_no_bandera: campo_florida_hecha
 texto: Un galápago al sol. No tiene manchas rojas detrás del ojo: es un galápago leproso, de aquí.
 
-COSA 9,80
+COSA 9,48
 tipo: cosa
 sprite: alimanas/orejarroja
 guion: campo
@@ -2782,7 +827,7 @@ si_bandera: campo_florida_dada
 si_no_bandera: campo_florida_hecha
 texto: Un galápago al sol. Tiene una mancha roja detrás de cada ojo: es de Florida.
 
-COSA 15,80
+COSA 10,46
 tipo: cosa
 sprite: alimanas/galapozo
 guion: campo
@@ -2792,111 +837,23 @@ si_bandera: campo_florida_dada
 si_no_bandera: campo_florida_hecha
 texto: Otro galápago al sol. Sin manchas rojas: un galápago leproso.
 
-COSA 70,65
-tipo: cosa
-sprite: casillas/coche_lado_azul
-circula: izquierda
-tramo: 2-86
-texto: Un coche azul con una caña de pescar asomando por la ventanilla. Va al río, seguro.
-
-COSA 52,65
-tipo: cosa
-sprite: casillas/autobus
-circula: izquierda
-tramo: 2-85
-para: 47
-ocupa: 2
-ancla: esquina
-texto: Un autobús urbano. Para en la marquesina, abre las puertas y sigue: «¡Al centro!».
-
-COSA 15,67
-tipo: cosa
-sprite: casillas/coche_lado_blanco
-circula: derecha
-tramo: 2-86
-texto: Un coche que pasa. Por la calzada, mejor no: cruza por el paso de cebra.
-
-COSA 40,67
-tipo: cosa
-sprite: casillas/coche_lado_rojo
-circula: derecha
-tramo: 2-86
-texto: Un coche rojo. Dentro hay un perro de peluche que mueve la cabeza a cada bache.
-
-COSA 30,67
-tipo: cosa
-sprite: casillas/autobus
-circula: derecha
-tramo: 2-85
-para: 56
-ocupa: 2
-ancla: esquina
-texto: Otro autobús urbano. El conductor saluda a todo el mundo: aquí se conocen todos.
-
-COSA 23,75
-tipo: cosa
-sprite: casillas/coche_rojo
-circula: abajo
-tramo: 68-125
-texto: Un coche que pasa. Por la calzada, mejor no: cruza por el paso de cebra.
-
-COSA 25,110
-tipo: cosa
-sprite: casillas/coche_blanco
-circula: arriba
-tramo: 68-125
-texto: Un coche blanco que sube el bulevar sin prisa, mirando si hay sitio para aparcar.
-
-COSA 72,30
-tipo: cosa
-sprite: casillas/coche_azul
-circula: abajo
-tramo: 2-64
-texto: Un coche que viene del Puente de la Autonomía. Trae barro de las dehesas en las ruedas.
-
-COSA 22,86
-tipo: cosa
-sprite: casillas/coche_blanco
-texto: Un coche blanco bien aparcado. Dentro, una sillita de niño y un paquete de pañuelos.
-
-COSA 22,89
-tipo: cosa
-sprite: casillas/coche_azul
-texto: Un coche azul aparcado. En el salpicadero, un mapa de Extremadura doblado al revés.
-
-COSA 22,93
-tipo: cosa
-sprite: casillas/coche_rojo
-texto: Un coche rojo aparcado. En el cristal, un papel: «Vuelvo en cinco minutos».
-
-COSA 26,80
-tipo: cosa
-sprite: casillas/taxi
-texto: El taxi de Faustino, esperando cliente en su parada, junto a la calle Menacho. Por la ventanilla suena la radio.
-
-COSA 26,100
-tipo: cosa
-sprite: casillas/coche_blanco
-texto: Un coche blanco aparcado frente a la Alimaña Inglesa. El maletero va lleno de bolsas.
-
-COSA 26,103
-tipo: cosa
-sprite: casillas/coche_azul
-texto: Un coche azul aparcado. Por una vez, bien aparcado.
-
-COSA 52,64
-tipo: cosa
-sprite: casillas/valla
-texto: Una barandilla. La escalera de la muralla no baja a la ronda: se vuelve por arriba.
+COSA 15,25
+tipo: npc
+sprite: personas/barquero
+id: remigio
+nombre: Remigio, el barquero
+si_no_bandera: riada_palmas
+texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
 
 MIRAR
-// Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.
-38,30: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
-52,63 H: Una escalera sube a lo alto de la muralla: el paseo de murallas.
-31,17-31,18 H: Puerta del Alpéndiz, la del norte. Baja por la ladera del cerro de la Muela hacia el río.
 18,17-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla.
 18,30-37,32: Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros. | Fíjate en las fachadas coloradas y en los soportales.
-0,2-86,14 ~: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.
-31,45: Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad. | La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento. | ¿Por qué le da la espalda? Pregúntale al tío Ceferino, el del banco de enfrente.
+0,2-77,14 ~ẅ: El Guadiana, ancho como una plaza. En la orilla, carrizos; entre los carrizos, de todo.
+30,52: Luis de Morales, «el Divino», pintor de Badajoz, murió en 1586. En la Catedral se guarda su Piedad. | La estatua es de Gabino Amaya y está aquí desde 1925. Fíjate: mira a la Catedral y le da la espalda al Ayuntamiento. | ¿Por qué le da la espalda? Pregúntale al tío Ceferino, que anda por aquí al lado.
 58,40-70,52 ~ň: Parque de Castelar, de 1903. Palmeras altas, un estanque con patos y pavos reales que se pasean como si fuera suyo.
+9,65-77,67: La autovía de Madrid a Lisboa, la que pasa por Badajoz. | CORTADA POR OBRAS en los dos sentidos. A Mérida, por el camino de las Vegas, junto al Rivillas.
+29,21-34,24: El Museo Arqueológico, dentro de la Alcazaba. La puerta está abierta.
+38,28: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
+20,19-40,27: El adarve: el camino de ronda por lo alto de la muralla. | Desde aquí arriba se ve el Guadiana entero, el Puente de Palmas y medio Portugal.

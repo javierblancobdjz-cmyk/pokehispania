@@ -51,8 +51,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-19,28 -> badajoz 38,28 abajo
-19,1 -> badajoz 31,17 arriba
+19,28 -> badajoz 38,31 abajo
+19,1 -> badajoz 38,31 abajo
 7,6 -> galera 5,6 arriba
 33,5 -> museo 4,6 arriba
 2,27 -> espantaperros_bajo 3,5 arriba

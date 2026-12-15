@@ -197,18 +197,18 @@ func _correr() -> void:
 	ok(Misiones.disponible(s8), "y a los 150 pasos S8 se ofrece")
 
 	# 4. Derrota con transición suave.
-	Partida.datos["visitados"] = {"badajoz": true, "casa": true, "vegas": true}
+	Partida.datos["visitados"] = {"badajoz": true, "casa_campeon": true, "vegas": true}
 	M.cargar_mapa("vegas", 19, 6, "abajo")
 	M.desatascar()
 	await cuadros(4)
 	var s := Tiempo.descanso_cercano("vegas")
-	ok(str(s.get("mapa", "")) == "casa", "desde las Vegas, con solo Badajoz y tu casa visitados, el descanso más cercano es tu casa (%s)" % str(s.get("mapa", "")))
+	ok(str(s.get("mapa", "")) == "casa_campeon", "desde las Vegas, con solo Badajoz y tu casa visitados, el descanso más cercano es tu casa (%s)" % str(s.get("mapa", "")))
 	Partida.datos["visitados"]["hospital"] = true
 	var s_b := Tiempo.descanso_cercano("badajoz")
-	ok(str(s_b.get("mapa", "")) in ["casa", "hospital"], "desde Badajoz, uno de los suyos (%s)" % str(s_b.get("mapa", "")))
+	ok(str(s_b.get("mapa", "")) in ["casa_campeon", "hospital"], "desde Badajoz, uno de los suyos (%s)" % str(s_b.get("mapa", "")))
 	Partida.datos["visitados"] = {"vegas": true}
 	ok(Tiempo.descanso_cercano("vegas").is_empty(), "un sitio sin visitar no vale: perder no sirve para saltarse caminos")
-	Partida.datos["visitados"] = {"badajoz": true, "casa": true, "vegas": true}
+	Partida.datos["visitados"] = {"badajoz": true, "casa_campeon": true, "vegas": true}
 	for ind in Partida.datos["equipo"]:
 		ind["vida"] = 0
 	var perras1 := int(Partida.datos["objetos"].get("perras", 0))
@@ -230,17 +230,17 @@ func _correr() -> void:
 				if not dicho.has(str(p)):
 					dicho.append(str(p))
 			P.pulsar("aceptar")
-		elif M.mapa_id == "casa" and M._fundido <= 0.0 and dicho.size() >= 2 and arriba() == null:
+		elif M.mapa_id == "casa_campeon" and M._fundido <= 0.0 and dicho.size() >= 2 and arriba() == null:
 			break
 	M.bloqueado = false
 	ok(se_dijo("Tus alimañas no pueden más…"), "primero el texto: «Tus alimañas no pueden más…»")
 	ok(negro >= 0.99 and letrero == "Un rato después…", "la pantalla se va a negro con «%s»" % letrero)
-	ok(M.mapa_id == "casa", "despierta en el sitio de descanso más cercano (%s)" % M.mapa_id)
-	ok(M.transitable(M.jx, M.jy) and absi(M.jx - 6) + absi(M.jy - 4) == 1, "al lado de quien lo cuida (%d,%d; la abuela Engracia está en 6,4)" % [M.jx, M.jy])
+	ok(M.mapa_id == "casa_campeon", "despierta en el sitio de descanso más cercano (%s)" % M.mapa_id)
+	ok(M.transitable(M.jx, M.jy) and absi(M.jx - 4) + absi(M.jy - 4) == 1, "al lado de quien lo cuida (%d,%d; quien lo cuida está en 4,4)" % [M.jx, M.jy])
 	var frases: Array = Tiempo.cfg.get("frases_despertar", [])
 	var una := false
 	for f in frases:
-		if se_dijo("Abuela Engracia: " + str(f).split("|")[0].strip_edges()):
+		if se_dijo("Mamá: " + str(f).split("|")[0].strip_edges()):
 			una = true
 	ok(frases.size() >= 3 and una, "y le dice una de las %d frases de despertar: %s" % [frases.size(), str(dicho[1]).substr(0, 60) if dicho.size() > 1 else "nada"])
 	var curado := true

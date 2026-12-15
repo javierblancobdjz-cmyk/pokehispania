@@ -406,7 +406,7 @@ func _correr() -> void:
 	# ---- Badajoz: la salida del norte y su cancela
 	# Desde la mudanza (14-12) Badajoz es el mapa de la maqueta: por el norte se sale por el Puente de la Autonomía
 	# (columnas 84 a 86), y la cancela está en el propio puente. El laboratorio tiene la puerta en 41,37.
-	M.cargar_mapa("badajoz", 30, 54, "arriba")
+	M.cargar_mapa("badajoz", 64, 28, "arriba")
 	await cuadros(2)
 	ok(M.transitable(72, 2) and M.objeto_en(72, 1) != null and str(M.objeto_en(72, 1).get("sprite", "")) == "casillas/cancela", "Badajoz: la salida del norte es el Puente de la Autonomía, con su cancela")
 	ok(camino(72, 0) == null and camino(71, 0) == null and camino(73, 0) == null, "aun con «muralla_ganada», sin la misión 20 la cancela cierra el camino del norte")
@@ -415,11 +415,11 @@ func _correr() -> void:
 	P.pulsar("aceptar")   # la cancela es una cosa corriente: se mira pulsando
 	await pasar_textos()
 	ok(aqui("badajoz", 72, 2) and dicho("Una cancela con candado.", marca), "se llega andando desde el laboratorio hasta la cancela y no se pasa (%s)" % donde())
-	M.cargar_mapa("badajoz", 30, 54, "arriba")
+	M.cargar_mapa("badajoz", 64, 28, "arriba")
 	await cuadros(2)
 
 	# ---- misión 20: la cancela del norte (la Profesora Encina, en el laboratorio)
-	var r: String = await ir_a(30, 53)
+	var r: String = await ir_a(64, 27)
 	ok(r == "mapa" and aqui("laboratorio", 5, 7), "se entra andando en el laboratorio (%s, %s)" % [r, donde()])
 	await ir_y_hablar(5, 2, "izquierda")
 	if con_opciones():
@@ -440,8 +440,8 @@ func _correr() -> void:
 			dra_parque = o
 	ok(not dra_parque.is_empty() and not M.objeto_visible(dra_parque), "con la cancela abierta, la Dra. Blanco ya no está en el parque de Cáceres (se ha ido a Alburquerque)")
 	r = await ir_a(5, 8)
-	ok(r == "mapa" and aqui("badajoz", 30, 54), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
-	var g1: Dictionary = Misiones.guia("badajoz", 30, 54)
+	ok(r == "mapa" and aqui("badajoz", 64, 28), "se sale andando del laboratorio (%s, %s)" % [r, donde()])
+	var g1: Dictionary = Misiones.guia("badajoz", 64, 28)
 	ok(str(g1.get("clase", "")) == "salida" and int(g1.get("y", -1)) == 0, "la flecha de la misión señala ahora la salida del norte de Badajoz (%s)" % str(g1))
 	r = await ir_a(72, 0)
 	ok(r == "mapa" and aqui("dehesa_norte", 22, 30), "con «cancela_norte» la cancela se abre y por el Puente de la Autonomía se sale andando a la dehesa (%s, %s)" % [r, donde()])

@@ -232,7 +232,7 @@ func _correr() -> void:
 					largos.append(str(pag).left(30))
 	ok(estan, "las ocho misiones de los vecinos están y son secundarias")
 	ok(largos.is_empty() and pantallas >= 30, "sus %d pantallas de texto caben en tres líneas %s" % [pantallas, str(largos)])
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 	var nada := true
 	var pisables := true

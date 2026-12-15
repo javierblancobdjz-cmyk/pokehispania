@@ -387,7 +387,7 @@ func _correr() -> void:
 		B[b] = true
 	B["cuenta_pavo_castelar"] = 2
 	B["cuenta_canelo"] = 1
-	M.cargar_mapa("badajoz", 61, 45, "abajo")
+	M.cargar_mapa("badajoz", 65, 35, "abajo")
 	ok(M._seguidores().size() == 3, "en Badajoz, con dos pavos y Canelo detrás")
 	marca = vistos.size()
 	r = await volar("crotora", "alburquerque")
@@ -398,8 +398,8 @@ func _correr() -> void:
 	ok(con.size() == 1 and str(con[0].get("objeto_mision", "")) == "canelo" and M.cuenta("canelo") == 1, "Canelo ha volado contigo y su misión sigue igual")
 	ok(absi(sitio.x - M.jx) + absi(sitio.y - M.jy) == 1 and M.transitable(sitio.x, sitio.y), "y aparece a tu lado nada más aterrizar")
 	await foto("13_canelo_al_aterrizar")
-	M.cargar_mapa("badajoz", 61, 45, "abajo")
-	ok(M.objeto_en(26, 34) != null and M.objeto_en(37, 47) != null and M.objeto_en(14, 24) != null and M._seguidores().size() == 1, "en Badajoz los tres pavos están otra vez en su sitio")
+	M.cargar_mapa("badajoz", 65, 35, "abajo")
+	ok(M.objeto_en(26, 36) != null and M.objeto_en(36, 51) != null and M.objeto_en(14, 24) != null and M._seguidores().size() == 1, "en Badajoz los tres pavos están otra vez en su sitio")
 	for b in guardadas:
 		if guardadas[b] == null:
 			B.erase(b)

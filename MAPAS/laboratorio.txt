@@ -22,8 +22,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 30,54 abajo
-6,8 -> badajoz 30,54 abajo
+5,8 -> badajoz 64,28 abajo
+6,8 -> badajoz 64,28 abajo
 // El jardín de Encina (15-12, herbario): la puerta de la derecha.
 11,5 -> jardin_encina 1,5 derecha
 

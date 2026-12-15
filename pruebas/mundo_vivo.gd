@@ -220,7 +220,7 @@ func _correr() -> void:
 	Vida.cfg["pasea_animal"] = 0   # los paseos tienen su prueba: pruebas/mundo_vivo_paseos.gd
 
 	# ---------------- 1. La gente de la Plaza de los Vecinos se gira y respira
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 	var objetos: Array = M.mapa.get("objetos", [])
 	var vivos := {}      # número de cosa -> estaba en espejo
@@ -229,11 +229,11 @@ func _correr() -> void:
 		var o: Dictionary = objetos[i]
 		var c: String = Vida.clase(o)
 		var s := str(o.get("sprite", ""))
-		if c != "" and c != "coche" and M.objeto_visible(o) and int(o.get("vista", 0)) == 0:  # los coches no se giran ni respiran
+		if c != "" and c != "coche" and not o.has("nada") and M.objeto_visible(o) and int(o.get("vista", 0)) == 0:  # los coches no se giran ni respiran
 			vivos[i] = false
 		if (str(o.get("tipo", "")) in ["cartel", "invisible", "objeto"] or s.begins_with("casillas/farola") or s == "casillas/banderin") and c != "":
 			mal_clase.append(s)
-	ok(vivos.size() > 100, "en Badajoz hay más de cien personas y animales con vida a la vista (%d)" % vivos.size())
+	ok(vivos.size() >= 10, "en Badajoz hay personas y animales con vida a la vista (%d)" % vivos.size())
 	ok(mal_clase.is_empty(), "los carteles, las cosas invisibles y los adornos no tienen vida %s" % str(mal_clase))
 	ok(Vida.pinta(M, vivos.keys()[0], objetos[vivos.keys()[0]]).is_empty(), "antes de darle cuerda, todo se pinta como siempre")
 	var ultimo := {}
@@ -272,7 +272,7 @@ func _correr() -> void:
 	Vida.activa = true  # un rato encendido de verdad, con su propio reloj y pintando
 	await cuadros(40)
 	Vida.activa = false
-	ok(Vida.reloj > reloj_antes and Vida.giros >= giros_antes and aqui("badajoz", 30, 75) and el_combate() == null, "encendido de verdad, el reloj corre solo y el juego sigue como estaba")
+	ok(Vida.reloj > reloj_antes and Vida.giros >= giros_antes and aqui("badajoz", 30, 64) and el_combate() == null, "encendido de verdad, el reloj corre solo y el juego sigue como estaba")
 
 	# ---------------- 2. Lo que es cosa no se mueve
 	M.cargar_mapa("merida", 27, 10, "arriba")

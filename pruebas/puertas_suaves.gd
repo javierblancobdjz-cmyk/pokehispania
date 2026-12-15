@@ -177,7 +177,7 @@ func _correr() -> void:
 	ok(is_equal_approx(M.PUERTA_FUNDE * 2.0, 0.34), "el fundido dura 0,34 s entre ir y volver (entre 0,3 y 0,4)")
 
 	# ---------------- 2. Entrar en la tienda de Badajoz
-	M.cargar_mapa("badajoz", 19, 46, "arriba")
+	M.cargar_mapa("badajoz", 63, 21, "arriba")
 	await cuadros(3)
 	var antes: Array = sonidos()
 	var r: Dictionary = await cruzar("arriba")
@@ -195,12 +195,12 @@ func _correr() -> void:
 	await cuadros(2)
 	antes = sonidos()
 	r = await cruzar("abajo")
-	ok(M.mapa_id == "badajoz" and M.jx == 19 and M.jy == 46, "por el felpudo se sale a la calle (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "badajoz" and M.jx == 63 and M.jy == 21, "por el felpudo se sale a la calle (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 	ok(int(r["fundidos"]) == 1 and (not de_verdad or float(r["negro"]) >= 0.99) and sonidos() == [antes[0], antes[1] + 1], "al salir también funde, y suena la puerta que se cierra")
 	if de_verdad:
 		ok(int(r["ms"]) >= 280 and int(r["ms"]) <= 520, "a ritmo de verdad, salir tarda entre 0,3 y 0,5 s (%d ms)" % int(r["ms"]))
-	await M.paso("izquierda")
-	ok(not M.bloqueado and M.mapa_id == "badajoz" and M.jx == 18, "y se sigue andando por la calle (%s %d,%d, bloqueado %s)" % [M.mapa_id, M.jx, M.jy, str(M.bloqueado)])
+	await M.paso("derecha")
+	ok(not M.bloqueado and M.mapa_id == "badajoz" and M.jx == 64, "y se sigue andando por la calle (%s %d,%d, bloqueado %s)" % [M.mapa_id, M.jx, M.jy, str(M.bloqueado)])
 
 	# ---------------- 4. Una cueva funde, pero no tiene puerta
 	Partida.poner_bandera("seguido_lince")   # la boca está tapada hasta seguir el rastro del lince

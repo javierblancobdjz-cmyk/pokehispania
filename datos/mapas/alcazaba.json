@@ -44,16 +44,16 @@
 			"y": 28,
 			"a": "badajoz",
 			"ax": 38,
-			"ay": 28,
+			"ay": 31,
 			"dir": "abajo"
 		},
 		{
 			"x": 19,
 			"y": 1,
 			"a": "badajoz",
-			"ax": 31,
-			"ay": 17,
-			"dir": "arriba"
+			"ax": 38,
+			"ay": 31,
+			"dir": "abajo"
 		},
 		{
 			"x": 7,

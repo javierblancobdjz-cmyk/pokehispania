@@ -27,8 +27,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-6,10 -> badajoz 61,35 abajo
-7,10 -> badajoz 61,35 abajo
+6,10 -> badajoz 51,21 abajo
+7,10 -> badajoz 51,21 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

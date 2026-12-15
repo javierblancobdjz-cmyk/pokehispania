@@ -1035,5 +1035,38 @@
 			"nivel_max": 12,
 			"solo_noche": true
 		}
+	],
+	"castelar": [
+		{
+			"id": "ruedon",
+			"peso": 55,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotora",
+			"peso": 15,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "gazapin",
+			"peso": 15,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "pinchurro",
+			"peso": 10,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "rayon",
+			"peso": 5,
+			"nivel_min": 4,
+			"nivel_max": 6,
+			"solo_noche": true
+		}
 	]
 }

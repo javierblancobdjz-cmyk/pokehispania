@@ -176,7 +176,7 @@ func _correr() -> void:
 	await cuadros(3)
 	var r := await ir_a(4, 7)
 	await cuadros(6)
-	ok(aqui("badajoz", 21, 42), "de tu casa se sale al Badajoz nuevo, junto a la Puerta de Palmas (%s, %s)" % [r, donde()])
+	ok(aqui("badajoz", 51, 21), "de tu casa se sale al Badajoz nuevo, junto a la Puerta de Palmas (%s, %s)" % [r, donde()])
 	ok(not FileAccess.file_exists("res://datos/mapas/badajoz_" + "v6.json") and not FileAccess.file_exists("res://datos/mapas/vivero.json") and not FileAccess.file_exists("res://datos/mapas/santa_marina.json"), "ya no existen el mapa provisional ni los barrios del plano anterior")
 
 	# 2. El mapa.
@@ -338,7 +338,7 @@ func _correr() -> void:
 
 	# Entrar de verdad en tres casas: una en la que curan, una con algo que llevarse y una tienda.
 	# 4 bis. La historia vive aquí: sus puertas, su gente y sus salidas.
-	M.cargar_mapa("badajoz", 21, 42, "abajo")
+	M.cargar_mapa("badajoz", 51, 21, "abajo")
 	await cuadros(3)
 	var historia := {"casa": false, "laboratorio": false, "tienda": false, "ayuntamiento": false, "catedral": false, "museo": false, "hospital": false, "alimana_inglesa": false, "torre1_portal": false, "torre2_portal": false, "bar_ribera": false, "discoteca": false, "churreria": false, "vivero_casa": false, "valdepasillas_bloque": false, "pena_blanquinegra": false, "cerro_casa": false}
 	var lejos: Array = []
@@ -366,11 +366,11 @@ func _correr() -> void:
 	ok(balon != null and str(balon.get("objeto_mision", "")) == "balon_vivero" and (camino(49, 109) != null or camino(49, 111) != null or camino(48, 110) != null or camino(50, 110) != null), "el balón del recado está en el Parque de la Legión y se llega a él")
 	# Sin alimaña todavía, el vecino y las vallas no dejan salir a las Vegas.
 	Partida.datos["banderas"].erase("inicial_elegido")
-	M.cargar_mapa("badajoz", 21, 42, "abajo")
+	M.cargar_mapa("badajoz", 51, 21, "abajo")
 	await cuadros(3)
 	ok(camino(86, 65) == null and camino(86, 66) == null and camino(86, 67) == null, "sin alimaña no se sale a las Vegas: el vecino y las vallas cierran el paso")
 	Partida.datos["banderas"]["inicial_elegido"] = true
-	M.cargar_mapa("badajoz", 21, 42, "abajo")
+	M.cargar_mapa("badajoz", 51, 21, "abajo")
 	await cuadros(3)
 
 	var visto_curar := false
@@ -444,7 +444,7 @@ func _correr() -> void:
 		P.pulsar("cancelar")
 		await cuadros(4)
 		await pasar_textos()
-	M.cargar_mapa("badajoz", 21, 42, "abajo")
+	M.cargar_mapa("badajoz", 51, 21, "abajo")
 	await cuadros(4)
 	await pasar_textos()
 	var vecinos := {"casa_campeon": "mama", "casa_tono": "tono_amigo", "casa_pilar": "maestra_pilar", "casa_anselmo": "anselmo_pescador", "casa_matilde": "matilde_costurera",

@@ -321,7 +321,7 @@ func _correr() -> void:
 			if not de_dehesa.has(str(s["especie"])):
 				bien_dehesa = false
 	ok(bien_dehesa and hubo >= 20, "en la Dehesa del norte también salen, de una a tres, y son de las de la dehesa")
-	M.cargar_mapa("badajoz", 30, 75, "abajo")
+	M.cargar_mapa("badajoz", 30, 64, "abajo")
 	await cuadros(3)
 	Vida.soltar(M)
 	ok(Vida.sueltas.is_empty(), "en Badajoz (mapa sin apuntar) no sale ninguna")

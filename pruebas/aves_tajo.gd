@@ -216,7 +216,7 @@ func _correr() -> void:
 				mal.append(id + ":" + str(at))
 	ok(mal.is_empty(), "las cuatro tienen ficha de tipo aire, dato con fuente, dibujo y ataques que existen %s" % str(mal))
 	ok(str(Datos.alimanas["capuchon"]["rareza"]) == "muy_rara" and str(Datos.alimanas["hombrera"]["rareza"]) == "muy_rara" and str(Datos.alimanas["abantillo"]["dato"]).contains("África") and str(Datos.alimanas["capuchon"]["dato"]).contains("árboles"), "Capuchón y Hombrera son muy raras; el dato del Abantillo habla de África y el del Capuchón, de los árboles")
-	ok(Datos.orden_alimanas.size() == 64, "con ellas, las diez del 15-12 y las nueve formas de la revisión biológica son 64 alimañas fichadas (%d)" % Datos.orden_alimanas.size())
+	ok(Datos.orden_alimanas.size() == 65, "con ellas, las diez del 15-12 y las nueve formas de la revisión biológica y el Ruedón son 65 alimañas fichadas (%d)" % Datos.orden_alimanas.size())
 
 	# ---------------- 2. En la hierba del Salto del Gitano: el Abantillo, solo en verano
 	Datos._mes_forzado = 12

@@ -43,8 +43,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-10,28 -> badajoz 36,46 abajo
-11,28 -> badajoz 36,46 abajo
+10,28 -> badajoz 39,50 abajo
+11,28 -> badajoz 39,50 abajo
 21,7 -> catedral_claustro 1,6 derecha
 
 COSAS

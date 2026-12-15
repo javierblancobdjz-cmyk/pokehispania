@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.7.2": [
+		{"que": "El Badajoz nuevo, primer paso", "donde": "Sal de tu casa, al norte de la ciudad, y date una vuelta entera.", "mirar": "¿Te orientas? ¿Hay algo que no se pueda pisar y lo parezca, o al revés?"},
+		{"que": "La espartería, junto a tu casa", "donde": "La casa amarilla de al lado de la tuya.", "mirar": "Entra, compra algo y sal."},
+		{"que": "Ruedón, el pavo real", "donde": "El césped alto del parque de Castelar, al este.", "mirar": "Es una alimaña nueva: captúrala y mira su ficha."},
+		{"que": "Sitios cerrados por obras", "donde": "Menú, Misiones.", "mirar": "Lo que aún no tiene puerta sale como «Cerrado por obras, de momento»."}
+	],
 	"0.7.1": [
 		{"que": "Misiones que se entienden", "donde": "Menú, Misiones. Mira Historia, Recados y Cumplidas.", "mirar": "Cada una dice qué hacer, dónde y cuántas llevas. ¿Hay alguna que siga sin entenderse?"},
 		{"que": "Los recados se apuntan solos", "donde": "Plasencia: habla con la quincallera.", "mirar": "Sale la ficha de misión nueva. Coge una cosa que brille: arriba te dice cuántas llevas."},

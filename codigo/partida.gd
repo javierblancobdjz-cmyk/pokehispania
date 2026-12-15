@@ -45,7 +45,7 @@ func nueva() -> void:
 		"cuaderno": {},
 		# Partida nueva: ya nace en el Badajoz de ahora. En la versión de todos, mientras siga con el Badajoz viejo
 		# («badajoz_viejo» en datos/config.json), sin marcar: se mudará cuando le llegue el nuevo.
-		"banderas": {} if bool(Datos.cfg("badajoz_viejo", false)) else {"badajoz_mudado": true, "badajoz_a11": true},
+		"banderas": {} if bool(Datos.cfg("badajoz_viejo", false)) else {"badajoz_mudado": true, "badajoz_a11": true, "badajoz_paso1": true},
 		"misiones": {},
 		"visitados": {},
 		"objetos": {"red": 0, "unguento": 0},
@@ -123,9 +123,19 @@ const MAPAS_IDOS := ["badajoz_v6", "vivero", "paseo_oeste", "santa_marina", "val
 	"v6_c02", "v6_c22", "v6_c23", "v6_c24", "v6_c38", "v6_c40", "v6_c74", "v6_c75", "v6_c76", "v6_c77", "v6_c78", "alimana_inglesa_azotea"]
 ## Interiores que siguen pero han cambiado de forma: quien estuviera dentro también amanece delante de su casa.
 const MAPAS_REHECHOS := ["alimana_inglesa", "alimana_inglesa_1", "alimana_inglesa_2", "alimana_inglesa_3"]
-const DELANTE_DE_CASA := [21, 42]
+const DELANTE_DE_CASA := [51, 21]
 
+## Tercera mudanza (15-12, D-POKEHISPANIA-BADAJOZ-PASO1): otro mapa, de 78x70. Quien estuviera en la calle de Badajoz
+## amanece delante de su casa. Quien estuviera dentro de una casa que se ha quedado sin puerta, al salir llega ahí también.
 func _mudar_badajoz() -> void:
+	if not bandera("badajoz_paso1") and not bool(Datos.cfg("badajoz_viejo", false)):
+		datos["banderas"]["badajoz_paso1"] = true
+		if datos["visitados"].has("casa"):  # la de la abuela se queda sin puerta: el descanso de Badajoz es tu casa
+			datos["visitados"]["casa_campeon"] = true
+		if str(datos["mapa"]) == "badajoz":
+			datos["x"] = DELANTE_DE_CASA[0]
+			datos["y"] = DELANTE_DE_CASA[1]
+			datos["dir"] = "abajo"
 	if bandera("badajoz_a11") or bool(Datos.cfg("badajoz_viejo", false)):
 		return
 	datos["banderas"]["badajoz_a11"] = true

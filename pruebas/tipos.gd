@@ -238,7 +238,7 @@ func _correr() -> void:
 			var niv: int = int(par["nivel"])
 			if atq.is_empty() or (int(atq["potencia"]) >= 70 and niv < 16):
 				mal.append("%s (%s al nivel %d)" % [id, str(par), niv])
-	ok(mal.is_empty() and Datos.orden_alimanas.size() == 64, "las diez alimañas nuevas tienen tipo, dibujo, ficha con fuente y ataques, y ninguno de fuerza 70 o más antes del nivel 16 %s" % str(mal))
+	ok(mal.is_empty() and Datos.orden_alimanas.size() == 65, "las diez alimañas nuevas tienen tipo, dibujo, ficha con fuente y ataques, y ninguno de fuerza 70 o más antes del nivel 16 %s" % str(mal))
 	var at_bien := true
 	for par in [["picadura", "bicho", 45, ""], ["chirrido", "bicho", 0, "baja_precision"], ["bola_estiercol", "bicho", 60, ""], ["rezo_mantis", "bicho", 0, "sube_ataque"], ["pelos_urticantes", "bicho", 55, "baja_defensa"], ["pinzas", "bicho", 75, ""], ["aguijon_alacran", "bicho", 80, "aturde"], ["plumas_fuego", "fuego", 60, "primero"], ["piel_salamandra", "fuego", 0, "sube_defensa"]]:
 		var q: Dictionary = Datos.ataques.get(par[0], {})
@@ -277,7 +277,7 @@ func _correr() -> void:
 	await foto("tipos_2_rotulo_sierra")
 	await en("llanos", 26, 28, "arriba")
 	var t_llanos: String = M.tipo_de_zona()
-	await en("badajoz", 30, 54, "arriba")
+	await en("badajoz", 64, 28, "arriba")
 	ok(t_sierra == "planta" and t_llanos == "aire" and M.tipo_de_zona() == "" and Datos.tipos["zonas"].size() == 8, "la Sierra de San Pedro es zona de planta y los Llanos de aire; Badajoz, que es ciudad, no lleva tipo (%s, %s, %s)" % [t_sierra, t_llanos, M.tipo_de_zona()])
 
 	# ---------------- 3 quater. La prueba de planta de Ramiro y el tipo de los jefes

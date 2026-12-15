@@ -197,7 +197,7 @@ func _correr() -> void:
 		var suma := func(id): return int(A[id]["vida"]) + int(A[id]["ataque"]) + int(A[id]["defensa"]) + int(A[id]["velocidad"])
 		if suma.call(f[0]) >= suma.call(f[1]) or suma.call(f[1]) >= suma.call(f[3]):
 			mal.append("fuerza " + str(f[0]))
-	ok(mal.is_empty() and Datos.orden_alimanas.size() == 64, "cinco familias de tres formas (rana, corzo, salamandra, procesionaria y ciervo volante): cadena, etapas, tipo y ataques compartidos; 64 alimañas %s" % str(mal))
+	ok(mal.is_empty() and Datos.orden_alimanas.size() == 65, "cinco familias de tres formas (rana, corzo, salamandra, procesionaria y ciervo volante): cadena, etapas, tipo y ataques compartidos; 65 alimañas %s" % str(mal))
 	var nuevas := ["saltacola", "corcinin", "ladracorzo", "branquilla", "salamandrin", "capullona", "pinomota", "gusarron", "cornucapa"]
 	mal = []
 	var comp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://datos/companera.json"))["especies"]

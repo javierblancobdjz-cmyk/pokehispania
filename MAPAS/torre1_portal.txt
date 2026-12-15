@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 39,102 abajo
-6,8 -> badajoz 39,102 abajo
+5,8 -> badajoz 51,21 abajo
+6,8 -> badajoz 51,21 abajo
 10,1 -> torre1_piso1 1,2 abajo
 
 COSAS

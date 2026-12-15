@@ -246,7 +246,7 @@ func _correr() -> void:
 	var antes: Dictionary = (Partida.datos["cuaderno"] as Dictionary).duplicate()
 	Partida.datos.erase("estudio")
 	var c0: Dictionary = Estudio.cuenta()
-	ok(int(c0["estudiadas"]) == 0 and int(c0["total"]) == 64 and int(c0["de"]) == 63 and Partida.datos["cuaderno"] == antes and Estudio.porcentaje() == 0.0, "partida de antes: nada estudiado, lo visto y capturado igual (%d vistas, %d capturadas); la guía cuenta 63 formas de 64" % [int(c0["vistas"]), int(c0["capturadas"])])
+	ok(int(c0["estudiadas"]) == 0 and int(c0["total"]) == 65 and int(c0["de"]) == 64 and Partida.datos["cuaderno"] == antes and Estudio.porcentaje() == 0.0, "partida de antes: nada estudiado, lo visto y capturado igual (%d vistas, %d capturadas); la guía cuenta 63 formas de 64" % [int(c0["vistas"]), int(c0["capturadas"])])
 
 	# ---------------- 3. Ganar tres combates con ella
 	var ga: Dictionary = _lleva("gazapin")

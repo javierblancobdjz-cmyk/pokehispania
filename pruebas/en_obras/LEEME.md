@@ -1,0 +1,1 @@
+Pruebas de la ciudad anterior (plano A11, herramientas/guardado/badajoz_a11.txt) y de los sitios que en el Badajoz nuevo no tienen puerta (datos/config.json, «cerrados»). No valen mientras estén cerrados; si se les abre puerta, vuelven a pruebas/ con las casillas al día.

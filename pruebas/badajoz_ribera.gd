@@ -183,7 +183,7 @@ func _correr() -> void:
 	M.sin_encuentros = 99999
 	await en("badajoz", 12, 9, "arriba")
 
-	ok(M.ancho == 87 and M.alto == 126, "Badajoz no cambia de tamaño (%dx%d)" % [M.ancho, M.alto])
+	ok(M.ancho == 78 and M.alto == 70, "Badajoz no cambia de tamaño (%dx%d)" % [M.ancho, M.alto])
 	var puente := true
 	for y in range(3, 16):
 		for x in range(10, 15):
@@ -206,7 +206,7 @@ func _correr() -> void:
 				for v in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 					agua = agua or bool(M.casilla(x + v.x, y + v.y).get("agua", false)) or M.letra(x + v.x, y + v.y) in ["~", "ň"]
 				en_orilla = en_orilla and agua
-	ok(alamos == 51 and solidos and en_orilla, "51 álamos, todos pegados al agua del Guadiana y ninguno se atraviesa (%d)" % alamos)
+	ok(alamos == 40 and solidos and en_orilla, "40 álamos, todos pegados al agua del Guadiana y ninguno se atraviesa (%d)" % alamos)
 	ok(M.letra(25, 15) == "ǻ" and mirar_en(25, 15).begins_with("Un álamo") and M.letra(24, 15) == "&", "en la orilla de la Alcazaba los álamos salen entre el carrizal, y al mirarlos se cuenta lo suyo")
 	ok(Arte.textura("casillas/alamo") != null, "el álamo tiene su dibujo")
 

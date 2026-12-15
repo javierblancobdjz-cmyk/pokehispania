@@ -24,9 +24,9 @@
 			"x": 22,
 			"y": 1,
 			"a": "badajoz",
-			"ax": 52,
-			"ay": 62,
-			"dir": "arriba"
+			"ax": 51,
+			"ay": 21,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

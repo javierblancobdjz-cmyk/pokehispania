@@ -26,10 +26,10 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-8,11 -> badajoz 57,94 abajo
-9,11 -> badajoz 57,94 abajo
-10,11 -> badajoz 58,94 abajo
-11,11 -> badajoz 58,94 abajo
+8,11 -> badajoz 51,21 abajo
+9,11 -> badajoz 51,21 abajo
+10,11 -> badajoz 51,21 abajo
+11,11 -> badajoz 51,21 abajo
 1,5 -> alimana_inglesa_1 1,6 abajo
 3,3 -> alimana_inglesa_4 3,4 abajo
 4,3 -> alimana_inglesa_4 3,4 abajo

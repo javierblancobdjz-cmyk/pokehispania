@@ -116,7 +116,7 @@ func _correr() -> void:
 
 	# 3. Qué es zona salvaje y dónde queda la entrada.
 	ok(not M.es_salvaje("badajoz") and not M.es_salvaje("casa") and not M.es_salvaje("alimana_inglesa") and M.es_salvaje("vegas") and M.es_salvaje("siberia") and M.es_salvaje("cueva_san_pedro"), "Badajoz y las casas no son zona salvaje; las Vegas, la Siberia y la cueva, sí")
-	M.cargar_mapa("badajoz", 84, 66, "derecha")
+	M.cargar_mapa("badajoz", 75, 61, "derecha")
 	await cuadros(3)
 	P.ver_mochila()
 	t = await hasta_opciones()
