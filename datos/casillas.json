@@ -6,19 +6,19 @@
 		"adornos": [
 			{
 				"sprite": "casillas/mata",
-				"de_cada_100": 16
+				"de_cada_100": 8
 			},
 			{
 				"sprite": "casillas/flor_blanca",
-				"de_cada_100": 4
+				"de_cada_100": 2
 			},
 			{
 				"sprite": "casillas/flor_rosa",
-				"de_cada_100": 4
+				"de_cada_100": 1
 			},
 			{
 				"sprite": "casillas/flor_amarilla",
-				"de_cada_100": 2
+				"de_cada_100": 1
 			}
 		]
 	},

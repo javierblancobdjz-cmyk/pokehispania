@@ -102,6 +102,8 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	filas = mapa.get("filas", [])
 	alto = filas.size()
 	ancho = str(filas[0]).length() if alto > 0 else 0
+	if Partida.en_bici() and no_bici(x, y) != "":
+		bajar_bici(no_bici(x, y))  # al entrar en una casa o en una cueva
 	_en_salida.clear()
 	for s in mapa.get("salidas", []):
 		_en_salida[Vector2i(int(s["x"]), int(s["y"]))] = true
@@ -357,6 +359,8 @@ func mover(d: String) -> bool:
 		_chocar()
 		_tropezar(jx + v.x, jy + v.y)
 		return false
+	if Partida.en_bici() and no_bici(q.x, q.y) != "":
+		bajar_bici(no_bici(q.x, q.y))  # se baja sola y sigue a pie
 	_estela.append(Vector2i(jx, jy))
 	if _estela.size() > 6:
 		_estela.pop_front()
@@ -483,28 +487,98 @@ func entrada(a: String) -> void:
 	elif a == "menu" or a == "cancelar":
 		principal.abrir_menu()
 
-## Se pone o se quita las zapatillas (ir al trote).
-func alternar_calzado() -> void:
-	if not activo() or not Partida.tiene_calzado():
-		return
-	Partida.datos["corriendo"] = not bool(Partida.datos.get("corriendo", false))
+## CÓMO SE VA: despacio, al trote (zapatillas) o en bici (15-12, D-POKEHISPANIA-DENSIDAD-Y-BICI). Un solo botón
+## (el del calzado, tecla C) pasa de uno a otro entre los que se tienen.
+func modos_de_ir() -> Array:
+	var l: Array = ["despacio", "trote"] if Partida.tiene_calzado() else ["despacio"]
+	if Partida.cuantos("bici") > 0:
+		l.append("bici")
+	return l
+
+func modo_de_ir() -> String:
+	if Partida.en_bici():
+		return "bici"
+	return "trote" if Partida.tiene_calzado() and bool(Partida.datos.get("corriendo", false)) else "despacio"
+
+## Por qué no se puede ir en bici en esa casilla de ese mapa ("" si se puede): ni dentro de las casas, ni en
+## cuevas, ni por la hierba alta (el agua no se pisa de ninguna forma).
+func no_bici(x: int, y: int) -> String:
+	var c: Dictionary = casilla(x, y)
+	if str(c.get("nombre", "")).contains("cueva") or mapa_id.contains("cueva"):
+		return "Por la cueva la bici no rueda."
+	if bool(mapa.get("interior", false)):
+		return "Aquí dentro no se va en bici."
+	if bool(c.get("encuentro", false)):
+		return "Por la hierba alta la bici no rueda."
+	return ""
+
+func poner_modo(m: String) -> void:
+	if m == "bici":
+		var no := no_bici(jx, jy)
+		if no != "" or Partida.cuantos("bici") <= 0:
+			aviso_corto = no if no != "" else "No llevas bici."
+			aviso_corto_t = 1.8
+			Partida.datos["en_bici"] = false
+			queue_redraw()
+			return
+		Partida.datos["en_bici"] = true
+		if has_node("/root/Sonido"):
+			get_node("/root/Sonido").call("efecto", "timbre")
+	else:
+		Partida.datos["en_bici"] = false
+		if Partida.tiene_calzado():
+			Partida.datos["corriendo"] = m == "trote"
 	_avisa_calzado()
+
+## Se baja de la bici sola (hierba alta, cueva, una casa) y lo dice.
+func bajar_bici(por_que: String) -> void:
+	if not Partida.en_bici():
+		return
+	Partida.datos["en_bici"] = false
+	aviso_corto = "Te bajas de la bici. " + por_que
+	aviso_corto_t = 2.0
+	queue_redraw()
+
+## El botón del calzado: pasa al siguiente modo de ir (si la bici no puede aquí, lo dice y sigue a pie).
+func alternar_calzado() -> void:
+	var modos := modos_de_ir()
+	if not activo() or modos.size() < 2:
+		return
+	var sig: String = modos[(modos.find(modo_de_ir()) + 1) % modos.size()]
+	if sig == "bici" and no_bici(jx, jy) != "":
+		aviso_corto = no_bici(jx, jy)
+		aviso_corto_t = 1.8
+		if modo_de_ir() != "despacio":
+			Partida.datos["corriendo"] = false  # la vuelta sigue: del trote se pasa a despacio
+		queue_redraw()
+		return
+	poner_modo(sig)
 
 ## Aviso corto de cómo se va ahora (se ve un momento abajo del mapa).
 func _avisa_calzado() -> void:
-	aviso_corto = "Zapatillas puestas: al trote" if Partida.datos.get("corriendo", false) else "Zapatillas quitadas: despacio"
+	match modo_de_ir():
+		"bici":
+			aviso_corto = "En bici"
+		"trote":
+			aviso_corto = "Zapatillas puestas: al trote"
+		_:
+			aviso_corto = "Zapatillas quitadas: despacio" if Partida.tiene_calzado() else "A pie"
 	aviso_corto_t = 1.6
 	queue_redraw()
 
-## Desplegable del calzado: puesto o quitado.
+## Desplegable del calzado: cómo se va.
 func elegir_calzado() -> void:
-	if not activo() or not Partida.tiene_calzado():
+	var modos := modos_de_ir()
+	if not activo() or modos.size() < 2:
 		return
 	bloqueado = true
-	var k: int = await principal.elegir("¿Cómo vas calzado?", ["Zapatillas puestas (al trote)", "Zapatillas quitadas (despacio)"], true, 0 if Partida.datos.get("corriendo", false) else 1)
+	var rotulos := {"despacio": "Zapatillas quitadas (despacio)" if Partida.tiene_calzado() else "A pie", "trote": "Zapatillas puestas (al trote)", "bici": "En bici"}
+	var ops: Array = []
+	for m in modos:
+		ops.append(rotulos[m])
+	var k: int = await principal.elegir("¿Cómo vas?", ops, true, maxi(0, modos.find(modo_de_ir())))
 	if k >= 0:
-		Partida.datos["corriendo"] = k == 0
-		_avisa_calzado()
+		poner_modo(modos[k])
 	bloqueado = false
 
 ## Usa el objeto especial del atajo rápido.
@@ -790,6 +864,8 @@ func _guion_regalo(o: Dictionary) -> void:
 	if str(Datos.objetos[id].get("clase", "")) == "calzado":
 		Partida.datos["corriendo"] = true  # se las pone en el momento
 		_avisa_calzado()
+	elif str(Datos.objetos[id].get("clase", "")) == "montura":
+		poner_modo("bici")  # se monta en el momento (si ahí se puede)
 	Partida.guardar_solo()
 	queue_redraw()
 
@@ -1562,6 +1638,12 @@ func _fase(falta: float, n: int) -> int:
 
 ## El dibujo del jugador que toca ahora: el quieto de su dirección o uno de sus dos pasos (arte/personas/jugador_*_paso1 y 2).
 func dibujo_jugador() -> String:
+	if Partida.en_bici():
+		# en bici: las ruedas dan media vuelta en cada media casilla (dos pasos); parado, el primero
+		var rueda := 1
+		if moviendo and not _saltando:
+			rueda = 1 if pos_visual.distance_to(Vector2(jx, jy) * T) / T > 0.5 else 2
+		return "personas/jugador_bici_%s_paso%d" % ["lado" if dir in ["izquierda", "derecha"] else dir, rueda]
 	var base := "personas/jugador_lado" if dir in ["izquierda", "derecha"] else "personas/jugador_" + dir
 	var n := fase_paso()
 	return base if n == 0 or Arte.textura("%s_paso%d" % [base, n]) == null else "%s_paso%d" % [base, n]

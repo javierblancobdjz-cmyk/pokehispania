@@ -310,7 +310,10 @@ func _correr() -> void:
 	# desde el 15-12 (PLANO-CIUDADES) elegir el sitio abre su plano, y se viaja con «Viajar aquí»
 	var su_plano = P.pila.back() if not P.pila.is_empty() else null
 	if su_plano != null and su_plano.has_method("rect_mapa"):
+		var era_creador: bool = Nube.creador
+		Nube.creador = true  # viajar por el mapa es solo del creador (DENSIDAD-Y-BICI, 15-12)
 		su_plano.pulsa("viajar")
+		Nube.creador = era_creador
 	await cuadros(4)
 	var e: Dictionary = sitios["alcantara"]["entrada"]
 	ok(M.mapa_id == "alcantara" and M.jx == int(e["x"]) and M.jy == int(e["y"]) and P.pila.is_empty(), "viajar desde el mapa deja al jugador en la entrada del sitio (%s %d,%d); de Cáceres a la izquierda, sin ruta, el cursor fue a %s" % [M.mapa_id, M.jx, M.jy, al_oeste])

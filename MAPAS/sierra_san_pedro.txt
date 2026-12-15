@@ -28,19 +28,19 @@ MAPA
 13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
 14 YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y
 15 YZ.....>.......jjjjjj,,,,,,,Z..Z....
-16 YZ.f...>..YYY..jjjjjj.,YYY,.Z.......
-17 YZ.....ZZ.YYY.........,YYY,.ZZZZ....
+16 YZ.f...>..YYY..jjjjjj.,YYY,.Z.jjj...
+17 YZ.....ZZ.YYY.........,YYY,.ZZZZjj..
 18 YZZ...........ZZZZZZZZ,...,........Y
 19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY
 20 YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY
-21 Y.........jjjjZZZ..ZZZjjjj.ZYY~~~~~Y
-22 YZjjjZ.............f........YY.....Y
+21 Y..Z......jjjjZZZ..ZZZjjjj.ZYY~~~~~Y
+22 YZjjjZ......jjj....f........YY.....Y
 23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y
 24 YZjjjZYYYYYYYYY.............YY.jjj.Y
 25 YZjjj<.........jjjjjjjjjjj..YY..o..Y
 26 YZjjj<.YY......jjjjjjjjjjj..YYY...YY
 27 YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY
-28 Y,,,.Z.YY..ZZ.....................YY
+28 Y,,,.Z.YY..ZZ.....jjj.............YY
 29 Y,,,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 FIN
 

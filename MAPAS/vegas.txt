@@ -16,14 +16,14 @@ MAPA
 02 E~~~~~~~~~~~~~~~~~~~~~~~~E
 03 Errrr..rrrrr....rrrr..rrrE
 04 E.rrr...rrr......rrr...r.E
-05 E........................E
+05 E..........Z....b........E
 06 E.......................,,
 07 ,,,,,,,,,,,,,,,,,,,,,,,,,,
 08 ,,,hhhh..b..hhhhh...hhhh,,
 09 ,,rhhhh.....hhhhh...hhhh.E
-10 E........f...........f...E
-11 E..rrr.......rrrr........E
-12 E..rrr....E..rrrr....E...E
+10 E...Z....f.......bb..f...E
+11 E..rrr.......rrrr.....rrrE
+12 E..rrr....E..rrrr....ErrrE
 13 EEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
@@ -158,6 +158,18 @@ texto_entre: Vicente: ¡Eh, que me queda otro en el cubo!
 texto_gana: Vicente: Vale, vale. Los llevo al centro de recuperación y no suelto ni uno más.
 texto_despues: Vicente: Que sí, que ya voy. Al centro de recuperación.
 
+// ---- la bici (15-12, D-POKEHISPANIA-DENSIDAD-Y-BICI): la regala un mozo junto al camino. Textos PROVISIONALES.
+COSA 10,6
+tipo: npc
+sprite: personas/mozo
+id: mozo_bici
+nombre: el mozo de la bici
+guion: regalo
+objeto: bici
+bandera: bici_regalada
+texto: Mozo: ¿Vas a ir andando hasta Mérida? Criatura, con lo que hay de aquí allá. | Mozo: Toma, llévate esta bici. Era de mi hermano y ya no la quiere.
+texto_como: Con la bici vas mucho más rápido por caminos y hierba corta. | Se monta y se baja con el botón de las zapatillas (o la tecla C). Por la hierba alta, en las cuevas y dentro de las casas no rueda: te bajas sola.
+texto_despues: Mozo: Dale aire a las ruedas de vez en cuando, chacho.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

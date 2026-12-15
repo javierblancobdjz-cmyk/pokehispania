@@ -1,5 +1,5 @@
 {
-	"_leeme": "Objetos especiales: no se gastan. clase calzado = se llevan puestos o quitados (velocidad multiplica el paso). clase especial = se pueden poner en el atajo rápido; uso dice qué hacen (pescar, otear). Propuesta de la máquina: Javier no la ha confirmado. icono: dibujo de arte/ que sale en el botón. clase recuerdo = no se usa ni se reparte al empezar: solo se gana (recuerdo: id en un combate del mapa) y sale en la Mochila.",
+	"_leeme": "Objetos especiales: no se gastan. clase calzado = se llevan puestos o quitados (velocidad multiplica el paso). clase especial = se pueden poner en el atajo rápido; uso dice qué hacen (pescar, otear). Propuesta de la máquina: Javier no la ha confirmado. icono: dibujo de arte/ que sale en el botón. clase montura = la bici: se monta y se baja con el botón del calzado (codigo/mundo.gd, alternar_calzado). clase recuerdo = no se usa ni se reparte al empezar: solo se gana (recuerdo: id en un combate del mapa) y sale en la Mochila.",
 	"zapatillas": {
 		"nombre": "Zapatillas",
 		"clase": "calzado",
@@ -31,5 +31,6 @@
 		"nombre": "Pluma de la Vieja del Cerezo",
 		"clase": "recuerdo",
 		"descripcion": "Una pluma parda con rayas negras, suave como la flor del cerezo. La soltó la Vieja del Cerezo, el búho real que vive en el hueco del Cerezo Abuelo."
-	}
+	},
+	"bici": {"nombre": "Bici", "clase": "montura", "icono": "iconos/bici", "descripcion": "Para ir rápido por caminos y hierba corta. En la hierba alta, las cuevas y dentro de las casas no rueda."}
 }

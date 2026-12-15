@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.30": [
+		{"que": "Bici", "donde": "Vegas del Guadiana: habla con el mozo que está junto al camino.", "mirar": "Te regala la bici. Se monta y se baja con el botón de las zapatillas (tecla C).", "mapa": "vegas 10,7"},
+		{"que": "La bici no rueda en todas partes", "donde": "En bici, entra en la hierba alta, en una casa o en una cueva.", "mirar": "Te bajas sola y lo dice. Por camino y hierba corta va más rápido que al trote."},
+		{"que": "Mapas más llenos", "donde": "Los Llanos, la dehesa, las Vegas y la sierra de San Pedro.", "mirar": "Más hierba alta, piedras, cercas y un bancal (los Llanos, sobre todo); menos flores sueltas.", "mapa": "llanos 14,12"},
+		{"que": "Un vaquero que te ve", "donde": "Los Llanos, a la derecha: cruza la hierba alta que hay encima del vaquero.", "mirar": "Te para y combate (2 alimañas, nivel 9). Se le puede rodear.", "mapa": "llanos 24,15"},
+		{"que": "Viajar por el mapa, solo creador", "donde": "Menú > Mapa > plano de un sitio visitado.", "mirar": "En partida normal ya no sale «Viajar aquí»: se va andando, en bici o volando."}
+	],
 	"0.6.29": [
 		{"que": "Plano de cada sitio", "donde": "Menú > Mapa: toca un sitio que ya conozcas y vuelve a tocarlo.", "mirar": "Se abre su plano: río, puentes, puertas numeradas con su lista, salidas y «Estás aquí»."},
 		{"que": "Viajar, ahora desde el plano", "donde": "Menú > Mapa > plano de un sitio visitado: botón «Viajar aquí».", "mirar": "Antes se viajaba al elegir el sitio en el mapa; ahora primero se ve su plano."},

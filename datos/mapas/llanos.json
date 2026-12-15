@@ -11,23 +11,23 @@
 		"vvvvvvvvvvvvvRRRvvvvvvvvvvvvvv",
 		"v......f.....RRR........f....v",
 		"vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv",
-		"v.............R....,,,,,,....v",
-		"v..jjjj.......R...,,~~~~,,rr.v",
+		"v..Z....b.....R....,,,,,,..Z.v",
+		"v..jjjj..ZZ...R...,,~~~~,,rr.v",
 		"v.jjjjjj......R...,~~~~~~,rrrv",
-		"v.jjjjjj...E..R...,~~~~~~,rrrv",
-		"v..jjjj.......R...,,~~~~,,rr.v",
+		"v.jjjjjj...Eb.R...,~~~~~~,rrrv",
+		"v..jjjj..Z....R...,,~~~~,,rr.v",
 		"v.............R....,,,,,,E...v",
-		"v......f......R..............v",
-		"v...E.........R......jjjj....v",
-		"v.............R.....jjjjjj...v",
-		"v.............R.....jjjjjj...v",
+		"v......f.jjjj.R.ZZ...........v",
+		"v...E..9.jjjj.R......jjjj....v",
+		"v......9.jjj..R.....jjjjjj...v",
+		"v99...99......R.....jjjjjj...v",
 		"v....jjjjj....R......jjjj....v",
-		"v...jjjjjjj...R..............v",
-		"v...jjjjjjj...R.........f....v",
-		"v....jjjjj....R..E...........v",
-		"v.............R..............v",
-		"v..f..........R..............v",
-		"v.............RRR............v",
+		"v...jjjjjjj.Z.R.ĊĊĊĊĊĊ.......v",
+		"v...jjjjjjj...R.........f.b..v",
+		"v....jjjjj....R..E.bb........v",
+		"vUUUUUUUUUU...R..............v",
+		"v..f.jjjj.....R.....jjjj.Z...v",
+		"v....jjjj.....RRR............v",
 		"vvvvvvvvvvvvvvRRRvvvvvvvvvvvvv"
 	],
 	"salidas": [
@@ -402,6 +402,31 @@
 				"Orejas, Púas y Sombra descansan a la sombra. Te miran con respeto."
 			],
 			"si_bandera": "campeon_retado"
+		},
+		{
+			"x": 22,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/vaquero",
+			"id": "vaquero_llanos",
+			"nombre": "el vaquero de los llanos",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "arriba",
+			"especie": "patirroja",
+			"nivel": 9,
+			"equipo": "pedorrin:9",
+			"perras": 60,
+			"texto": [
+				"Vaquero: ¡Quieto ahí! Me espantas el ganado. Esto se arregla combatiendo."
+			],
+			"texto_entre": "Vaquero: Aún me queda otra.",
+			"texto_gana": [
+				"Vaquero: Vale, vale. Pasa, pero sin correr."
+			],
+			"texto_despues": [
+				"Vaquero: Por el camino empedrado se va más ligero que por la hierba."
+			]
 		}
 	],
 	"mirar": [

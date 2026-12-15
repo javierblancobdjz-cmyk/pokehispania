@@ -15,6 +15,11 @@ const SEMITONO := {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 ## Efectos: tramos seguidos. dur en segundos; f0 -> f1 en Hz; onda: cuadrada, triangular, ruido o silencio;
 ## vol 0-1; ciclo de la cuadrada; cae: cuánto se apaga a lo largo del tramo (0 nada, 1 del todo).
 const EFECTOS := {
+	"timbre": [  # el timbre de la bici al montar: dos toques agudos
+		{"dur": 0.07, "f0": 2350, "f1": 2350, "onda": "triangular", "vol": 0.5, "cae": 0.8},
+		{"dur": 0.04, "f0": 2350, "f1": 2350, "onda": "triangular", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.16, "f0": 2350, "f1": 2300, "onda": "triangular", "vol": 0.5, "cae": 0.95},
+	],
 	"menu": [{"dur": 0.035, "f0": 990, "f1": 990, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.22, "cae": 0.8}],
 	"clic": [
 		{"dur": 0.012, "f0": 6000, "f1": 3000, "onda": "ruido", "vol": 0.22, "cae": 0.6},

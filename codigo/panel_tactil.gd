@@ -118,7 +118,7 @@ func _arriba():
 func _calcular_huella() -> String:
 	var t = _arriba()
 	if t == null:
-		return "mundo:%s:%s:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, Partida.datos.get("corriendo", false), Partida.datos.get("atajo", ""), colocando, Partida.datos.get("mandos", "")]
+		return "mundo:%s:%s:%s:%s:%s:%s" % [P.mundo.visible, P.mundo.bloqueado, str(Partida.datos.get("corriendo", false)) + str(Partida.en_bici()) + str(Partida.cuantos("bici")), Partida.datos.get("atajo", ""), colocando, Partida.datos.get("mandos", "")]
 	var h := str(t.get_instance_id())
 	if t is Dialogo:
 		h += ":%d:%d:%s:%s:%s" % [t.i, t.sel, t.en_escena, t.extra.get("_mochila", ""), t.extra.get("_ayuda", "")]
@@ -1142,9 +1142,13 @@ func _pinta_mundo() -> void:
 	for id in Datos.objetos:
 		if not str(id).begins_with("_") and Datos.objetos[id].get("clase", "") == "calzado" and Partida.cuantos(id) > 0:
 			calzado = id
-	if calzado != "":
-		var puestas: bool = bool(Partida.datos.get("corriendo", false))
-		_herramienta("herr1", m["herr1"], m["d_herr"], TEJA if puestas else ACEITUNA, "Al trote" if puestas else "Despacio", str(Datos.objetos[calzado].get("icono", "")), puestas, func(): P.mundo.alternar_calzado(), func(): P.mundo.elegir_calzado())
+	if P.mundo.modos_de_ir().size() >= 2:
+		# Un botón para cómo se va: despacio, al trote (zapatillas) o en bici (15-12).
+		var modo: String = P.mundo.modo_de_ir()
+		var puestas: bool = modo != "despacio"
+		var rotulo: String = {"bici": "En bici", "trote": "Al trote"}.get(modo, "Despacio" if calzado != "" else "A pie")
+		var icono_h := "iconos/bici" if modo == "bici" or calzado == "" else str(Datos.objetos[calzado].get("icono", ""))
+		_herramienta("herr1", m["herr1"], m["d_herr"], MIEL if modo == "bici" else (TEJA if puestas else ACEITUNA), rotulo, icono_h, puestas, func(): P.mundo.alternar_calzado(), func(): P.mundo.elegir_calzado())
 	else:
 		_hueco_redondo(m["herr1"], m["d_herr"])
 	var atajo := str(Partida.datos.get("atajo", ""))

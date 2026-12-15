@@ -17,23 +17,23 @@ MAPA
 00 vvvvvvvvvvvvvRRRvvvvvvvvvvvvvv
 01 v......f.....RRR........f....v
 02 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
-03 v.............R....,,,,,,....v
-04 v..jjjj.......R...,,~~~~,,rr.v
+03 v..Z....b.....R....,,,,,,..Z.v
+04 v..jjjj..ZZ...R...,,~~~~,,rr.v
 05 v.jjjjjj......R...,~~~~~~,rrrv
-06 v.jjjjjj...E..R...,~~~~~~,rrrv
-07 v..jjjj.......R...,,~~~~,,rr.v
+06 v.jjjjjj...Eb.R...,~~~~~~,rrrv
+07 v..jjjj..Z....R...,,~~~~,,rr.v
 08 v.............R....,,,,,,E...v
-09 v......f......R..............v
-10 v...E.........R......jjjj....v
-11 v.............R.....jjjjjj...v
-12 v.............R.....jjjjjj...v
+09 v......f.jjjj.R.ZZ...........v
+10 v...E..9.jjjj.R......jjjj....v
+11 v......9.jjj..R.....jjjjjj...v
+12 v99...99......R.....jjjjjj...v
 13 v....jjjjj....R......jjjj....v
-14 v...jjjjjjj...R..............v
-15 v...jjjjjjj...R.........f....v
-16 v....jjjjj....R..E...........v
-17 v.............R..............v
-18 v..f..........R..............v
-19 v.............RRR............v
+14 v...jjjjjjj.Z.R.ĊĊĊĊĊĊ.......v
+15 v...jjjjjjj...R.........f.b..v
+16 v....jjjjj....R..E.bb........v
+17 vUUUUUUUUUU...R..............v
+18 v..f.jjjj.....R.....jjjj.Z...v
+19 v....jjjj.....RRR............v
 20 vvvvvvvvvvvvvvRRRvvvvvvvvvvvvv
 FIN
 
@@ -264,9 +264,27 @@ texto_gana: Campeón: ... | Campeón: Hoy me dolía un poco la muñeca.
 texto_despues: Orejas, Púas y Sombra descansan a la sombra. Te miran con respeto.
 si_bandera: campeon_retado
 
-
-
-
+// ---- un vaquero que te ve si cruzas la hierba alta que tiene encima (15-12, D-POKEHISPANIA-DENSIDAD-Y-BICI). Se le esquiva rodeando.
+COSA 22,15
+tipo: npc
+sprite: personas/vaquero
+id: vaquero_llanos
+nombre: el vaquero de los llanos
+guion: combate
+vista: 3
+mira: arriba
+especie: patirroja
+nivel: 9
+equipo: pedorrin:9
+perras: 60
+// PROVISIONAL
+texto: Vaquero: ¡Quieto ahí! Me espantas el ganado. Esto se arregla combatiendo.
+// PROVISIONAL
+texto_entre: Vaquero: Aún me queda otra.
+// PROVISIONAL
+texto_gana: Vaquero: Vale, vale. Pasa, pero sin correr.
+// PROVISIONAL
+texto_despues: Vaquero: Por el camino empedrado se va más ligero que por la hierba.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

@@ -29,20 +29,20 @@ MAPA
 13 E.TTTT.....~~~~~~..jjjjj.....E
 14 E.WPW#.E....~~~~...jjjjj..E..E
 15 E......,,,,,,,,,,,,,,,,,,,,.jE
-16 EE..f.,....E.........E....,.jE
+16 EE..f.,.jj.E...ZZ....E....,.jE
 17 E.....,..........f........,..E
 18 UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE
 19 E.....,...................,.EE
 20 E.jjj.,,,,,,,,,,,,,,,,,,,,,..E
-21 E.jjj....E.......E.......E...E
+21 E.jjj....E..Z....E..b....E...E
 22 E.jjj..EEEEEEbbbbbbbEEEEEE..EE
 23 EEjjjbEE..jjjjjjjjjj....EE...E
-24 EEjjjbEE..jjjjjjjjjj.........E
+24 EEjjjbEE..jjjjjjjjjj......ZZ.E
 25 EE.j.bEE..jjjjjjjjjj..E..f...E
-26 EEjjjbEE..jjjj.......EEE.....E
+26 EEjjjbEE..jjjjjjjjj..EEE.....E
 27 EEjjjbEE..bbbbbbbbbbbbbbbbbbbE
-28 E.jjj....................,...E
-29 EE.f......E....E.....,,,,,...E
+28 E.jjj.......Z..jjj.......,...E
+29 EE.f......E....E.jj..,,,,,...E
 30 EEEEE.....EEEEEE.....,,,ZEEEEE
 31 EEEEEEEEEEEEEEEEEEEEZ,,,EEEEEE
 FIN

@@ -276,6 +276,16 @@ func _correr() -> void:
 	ok(con_mapa >= 8 and malos.is_empty(), "sale el plano de los %d sitios que tienen mapa, con todo dentro (%s)" % [con_mapa, str(malos)])
 
 	# ---------------- 3. Menú > Mapa: elegir un sitio visitado abre su plano
+	Nube.creador = false
+	var sin_creador: Control = Plano.abrir(P, "alcantara")
+	await cuadros(2)
+	ok(ids(sin_creador) == ["region", "volver"], "en una partida normal el plano no tiene «Viajar aquí»: se va andando, en bici o volando")
+	sin_creador.pulsa("viajar")
+	await cuadros(2)
+	ok(arriba() == sin_creador, "y pedirlo a la fuerza no hace nada")
+	sin_creador.salir()
+	await cuadros(3)
+	Nube.creador = true  # lo que sigue (viajar desde el plano) es de la partida de creador
 	var viajo := [null]
 	var ver := func():
 		viajo[0] = await P.ver_region()
@@ -302,7 +312,7 @@ func _correr() -> void:
 	ok(str(reg.orden[reg.sel]) == "alcantara" and arriba() == reg, "tocar otro sitio lo marca")
 	reg.tocar("alcantara")
 	pl = await espera("rect_mapa")
-	ok(pl != null and pl.sitio == "alcantara" and ids(pl) == ["region", "viajar", "volver"], "tocarlo otra vez abre su plano, con «Viajar aquí»")
+	ok(pl != null and pl.sitio == "alcantara" and ids(pl) == ["region", "viajar", "volver"], "tocarlo otra vez abre su plano, con «Viajar aquí» (partida de creador)")
 	var etq_a: Array = []
 	for e in pl.d["etiquetas"]:
 		etq_a.append(str(e["nombre"]))
@@ -354,6 +364,7 @@ func _correr() -> void:
 	P.cerrar(rv)
 	await cuadros(3)
 	Partida.datos["visitados"] = visitados0
+	Nube.creador = false
 	M.sin_encuentros = 0
 	Datos._noche_forzada = -1
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])

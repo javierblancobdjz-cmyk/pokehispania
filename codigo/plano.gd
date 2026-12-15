@@ -186,8 +186,10 @@ static func datos_plano(sitio_: String, mapa_jugador: String, jx: int, jy: int) 
 	return res
 
 ## ¿Se puede viajar a este sitio desde donde se está? (lo mismo que decide el mapa de la región)
+## Solo en la partida de creador (decisión de Javier, 14-12: el teletransporte es poco real; los demás van andando,
+## en bici o volando con una alimaña que sepa Vuelo).
 func viajable() -> bool:
-	return str(d.get("mapa", "")) != "" and str(P.mundo.mapa_id) != str(d["mapa"])
+	return Nube.creador and str(d.get("mapa", "")) != "" and str(P.mundo.mapa_id) != str(d["mapa"])
 
 # ---------------------------------------------------------------- dónde va cada cosa (en puntos)
 
@@ -222,6 +224,8 @@ func botones() -> Array:
 	return l
 
 func pulsa(id: String) -> void:
+	if id == "viajar" and not viajable():
+		return
 	salir("viajar" if id == "viajar" else "volver")
 
 # ---------------------------------------------------------------- vida, dedo y teclas

@@ -3048,6 +3048,12 @@
 			"x": 10,
 			"y": 8
 		},
+		"vaquero_llanos": {
+			"nombre": "el vaquero de los llanos",
+			"mapa": "llanos",
+			"x": 22,
+			"y": 15
+		},
 		"tio_anselmo": {
 			"nombre": "el tío Anselmo",
 			"mapa": "merida",
@@ -3971,6 +3977,12 @@
 			"mapa": "vegas",
 			"x": 13,
 			"y": 3
+		},
+		"mozo_bici": {
+			"nombre": "el mozo de la bici",
+			"mapa": "vegas",
+			"x": 10,
+			"y": 6
 		},
 		"ventero": {
 			"nombre": "el ventero",
