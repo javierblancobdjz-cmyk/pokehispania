@@ -375,6 +375,13 @@ F[16][17] = ','
 # v17i: paseo junto al río por todo el norte de la Alcazaba, de la Puerta de Palmas a tu casa (Javier 21:31)
 for x in range(17, 44):
     if F[16][x] in 'ưǒ': F[16][x] = ','
+# v17j: tu casa un pelín más chica (dibujo de 5 x 4 casillas, puerta en 51,20)
+for o in obj:
+    if o.get('sprite') == 'casillas/tu_casa': o['x'], o['y'] = 49, 20
+for y in range(16, 21):
+    for x in range(48, 55):
+        if F[y][x] == '§': F[y][x] = '§' if (49 <= x <= 53 and y >= 17) else 'ǒ'
+F[20][51] = ','
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
