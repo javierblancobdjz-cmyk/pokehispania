@@ -220,6 +220,12 @@ for o in obj:
 M['mirar'] = [a for a in M['mirar'] if not (a['x1'] == 38 and a['y1'] == 30)]
 M['mirar'].append({'x1': 38, 'y1': 30, 'x2': 38, 'y2': 30, 'texto': ['Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.']})
 M['mirar'].append({'x1': 20, 'y1': 19, 'x2': 40, 'y2': 29, 'texto': ['El adarve: el camino de ronda por lo alto de la muralla.', 'Desde aquí arriba se ve el Guadiana entero, el Puente de Palmas y medio Portugal.']})
+# sin la muralla del centro histórico (la de la Alcazaba se queda)
+for y in range(31, 65):
+    for x in range(14, 20):
+        if F[y][x] in 'AKm' or (38 <= y <= 40 and 15 <= x <= 17): F[y][x] = 'ǎ'
+for x in range(14, 71):
+    if F[63][x] in 'AKHmR': F[63][x] = 'ǎ'
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
