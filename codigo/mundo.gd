@@ -679,6 +679,7 @@ func interactuar() -> void:
 		bloqueado = true
 		print("MIRAR %s %d,%d «%s»" % [mapa_id, jx + v.x, jy + v.y, str(visto[0]).left(40)])
 		await principal.decir(visto)
+		await load("res://codigo/herbario.gd").al_mirar(self, jx + v.x, jy + v.y)  # el herbario: mirar una planta la apunta
 		bloqueado = false
 		queue_redraw()
 		return
@@ -758,6 +759,12 @@ func _guion(o: Dictionary) -> void:
 			await Juegos.guion_canada(self, o)
 		"montanera":
 			await Juegos.guion_montanera(self, o)
+		"planta":  # una planta del herbario puesta como cosa: la orquídea protegida, la dedalera (codigo/herbario.gd)
+			await load("res://codigo/herbario.gd").guion_planta(self, o)
+		"jardin_encina":
+			await load("res://codigo/herbario.gd").guion_jardin(self, o)
+		"maceta_poleo":
+			await load("res://codigo/herbario.gd").guion_maceta(self, o)
 		"estudio_dra":  # la Dra. Blanco del laboratorio: tareas de estudio y premios de la guía (codigo/estudio.gd)
 			await load("res://codigo/estudio.gd").guion_dra(self, o)
 		"lince_dra", "lince_senal":  # la segunda cámara trampa y las señales de los tres pasos (codigo/lince.gd)

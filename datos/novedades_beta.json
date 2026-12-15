@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.51": [
+		{"que": "Herbario en el Cuaderno", "donde": "Menú, Cuaderno: sube hasta la fila «Herbario» y pulsa Aceptar. Volver sale del herbario.", "mirar": "Doce plantas: SE COGE, APUNTADA, PROTEGIDA · FOTO o VENENOSA. Las no vistas salen como «???»."},
+		{"que": "Mirar una planta la apunta", "donde": "Ponte delante de una encina, un alcornoque, una jara en flor, un cerezo o un pino y pulsa Hablar.", "mirar": "Sale «Apuntas en el herbario». Las que se cogen (romero, poleo…) se apuntan al cogerlas."},
+		{"que": "Orquídea protegida", "donde": "Sierra de San Pedro, en un claro cerrado de arriba a la derecha.", "mirar": "No se arranca: sale la Profesora Encina y lo explica. Con la cámara (guía al 50 %), foto.", "mapa": "sierra_san_pedro 28,2"},
+		{"que": "El jardín de Encina", "donde": "Laboratorio de Badajoz: la puerta nueva de la pared derecha.", "mirar": "Cada planta apuntada llena un hueco. Premios al 25, 50, 75 y 100 %; el último abre el invernadero.", "mapa": "laboratorio 10,5"},
+		{"que": "Dedalera, solo mirar", "donde": "Garganta de los Infiernos, arriba, al final del llano de la derecha.", "mirar": "Es venenosa: se mira y se apunta, nada más. Dibujos y textos de plantas, provisionales.", "mapa": "garganta_infiernos 23,9"}
+	],
 	"0.6.50": [
 		{"que": "Alimañas «estudiadas»", "donde": "Menú, Cuaderno: círculo gris (vista), azul (capturada) u oliva (estudiada) y barra de la guía.", "mirar": "Capturar ya no basta: cada familia tiene una tarea corta. Las partidas de antes empiezan en cero."},
 		{"que": "La tarea de cada alimaña", "donde": "Cuaderno: elige una alimaña vista y pulsa Aceptar para ver su estudio.", "mirar": "Verla de día y de noche, ganar 3 combates, enseñársela a quien sabe o llevársela a la Dra. Blanco."},

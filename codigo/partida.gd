@@ -398,3 +398,5 @@ func sumar(objeto: String, n: int) -> void:
 	if n < 0 and Nube.creador:
 		return  # perfil de creador: nada se gasta
 	datos["objetos"][objeto] = max(0, cuantos(objeto) + n)
+	if n > 0:
+		load("res://codigo/herbario.gd").al_coger(objeto)  # el herbario: las plantas que se cogen se apuntan solas

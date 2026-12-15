@@ -636,6 +636,16 @@ guion: minijuego
 juego: cueva
 texto: Guía: Al caer la tarde salen los murciélagos de la cueva, a por mosquitos. | Guía: Vuelan a oscuras entre las estalactitas sin tocar ni una. Con una alimaña de tipo noche puedes probar tú.
 
+// ---- La orquídea del claro (15-12, herbario): PROTEGIDA. Se mira y se fotografía; no se arranca (codigo/herbario.gd).
+// En el juego es solo «Orquídea»: no se da especie ni sitio real.
+COSA 29,2
+tipo: cosa
+sprite: casillas/orquidea
+guion: planta
+planta: orquidea
+id: orquidea_claro
+
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,10-17,12 ~: Una charca de sierra. En la orilla hay huellas: de ciervo, de jabalí y unas redondas, de gato grande.

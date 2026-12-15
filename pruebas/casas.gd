@@ -517,7 +517,7 @@ func _correr() -> void:
 	var sel_ap: int = cua.sel
 	P.cerrar(cua)
 	await cuadros(2)
-	ok(ap.size() == 1 and str(ap[0]).begins_with("Visita al palacio de Cáceres") and n_ap == 1 and sel_ini == 3 and sel_ap == 2, "y deja una línea en el Cuaderno de campo: la fila «Apuntes», encima de la primera alimaña y debajo de «Leyendas» y «Tabla de tipos» (%s)" % str(ap))
+	ok(ap.size() == 1 and str(ap[0]).begins_with("Visita al palacio de Cáceres") and n_ap == 1 and sel_ini == 4 and sel_ap == 3, "y deja una línea en el Cuaderno de campo: la fila «Apuntes», encima de la primera alimaña y debajo de «Leyendas», «Tabla de tipos» y «Herbario» (%s)" % str(ap))
 	ok(not M.transitable(2, 3) and not M.transitable(7, 5), "las vitrinas no se atraviesan")
 	await salir("palacio", 16, 14)
 

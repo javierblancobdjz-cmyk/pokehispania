@@ -3328,6 +3328,12 @@
 			"x": 30,
 			"y": 24
 		},
+		"dedalera_garganta": {
+			"nombre": "dedalera_garganta",
+			"mapa": "garganta_infiernos",
+			"x": 24,
+			"y": 9
+		},
 		"fulgencio": {
 			"nombre": "Fulgencio, el porquero",
 			"mapa": "garrovillas",
@@ -3440,6 +3446,24 @@
 			"nombre": "el furtivo rezagado",
 			"mapa": "jaraltajo_5",
 			"x": 6,
+			"y": 1
+		},
+		"encina_jardin": {
+			"nombre": "la Profesora Encina",
+			"mapa": "jardin_encina",
+			"x": 2,
+			"y": 3
+		},
+		"maceta_poleo": {
+			"nombre": "maceta_poleo",
+			"mapa": "jardin_encina",
+			"x": 2,
+			"y": 8
+		},
+		"cadena_invernadero": {
+			"nombre": "cadena_invernadero",
+			"mapa": "jardin_encina",
+			"x": 11,
 			"y": 1
 		},
 		"cuadrillero_flor": {
@@ -4053,6 +4077,12 @@
 			"mapa": "sierra_san_pedro",
 			"x": 33,
 			"y": 25
+		},
+		"orquidea_claro": {
+			"nombre": "orquidea_claro",
+			"mapa": "sierra_san_pedro",
+			"x": 29,
+			"y": 2
 		},
 		"acomodador_teatro": {
 			"nombre": "el acomodador",

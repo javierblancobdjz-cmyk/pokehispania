@@ -226,7 +226,9 @@ static func guion_dra(M, o: Dictionary) -> void:
 
 ## El título que sale junto al nombre en las salas de combate.
 static func titulo() -> String:
-	return "Gran Naturalista" if Partida.bandera("gran_naturalista") else ""
+	if Partida.bandera("gran_naturalista"):
+		return "Gran Naturalista"
+	return "Botánica de la Encina" if Partida.bandera("botanica_encina") else ""  # el título del 75 % del herbario
 
 ## Ficha ampliada (solo estudiadas): [[rótulo, texto], …]. Lo que no se sabe no sale.
 static func ficha(esp: String) -> Array:

@@ -1,0 +1,198 @@
+// Mapa «jardin_encina» (15-12, herbario; D-POKEHISPANIA-GUIA-HERBARIO). El jardín de la Profesora Encina, junto al
+// laboratorio: cada planta apuntada pone su dibujo en un hueco; los vacíos se ven con borde de rayas. Nada se trasplanta.
+
+nombre: El jardín de Encina
+rotulo: JARDÍN DE ENCINA
+interior: si
+region: badajoz
+
+MAPA
+   0         1    
+   01234567890123
+00 xxxxxxxxxxxaxx
+01 x............x
+02 x............x
+03 x............x
+04 x............x
+05 a............x
+06 x............x
+07 x............x
+08 x............x
+09 x............x
+10 xxxxxxxxxxxxxx
+FIN
+
+SALIDAS
+0,5 -> laboratorio 10,5 izquierda
+11,0 -> invernadero 3,5 arriba
+
+COSAS
+// La Profesora Encina del jardín: lo presenta la primera vez y da los premios del herbario (25, 50, 75 y 100 %).
+COSA 2,3
+tipo: npc
+sprite: personas/profesora
+guion: jardin_encina
+id: encina_jardin
+nombre: la Profesora Encina
+
+// La maceta de poleo (premio del 50 %): da una mata al día.
+COSA 2,8
+tipo: cosa
+sprite: casillas/planta_maceta
+guion: maceta_poleo
+id: maceta_poleo
+si_bandera: maceta_poleo
+
+// La puerta del invernadero: cerrada hasta el premio del 100 %.
+COSA 11,1
+tipo: cosa
+sprite: personas/cadena
+id: cadena_invernadero
+si_no_bandera: llave_invernadero
+texto: El invernadero. Está cerrado con llave. | Un cartelito: «Plantas raras. Se abre a quien complete el herbario».
+
+// Los huecos: cada planta, dos veces en la misma casilla (apuntada: su dibujo; sin apuntar: el hueco de rayas).
+COSA 5,2
+tipo: cosa
+sprite: casillas/encina
+si_bandera: planta_encina
+texto: Encina. Da sombra en verano y bellotas en otoño. La bellota se coge y cura un poco.
+
+COSA 5,2
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_encina
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 7,2
+tipo: cosa
+sprite: casillas/alcornoque
+si_bandera: planta_alcornoque
+texto: Alcornoque. Su corteza es el corcho: se le saca cada nueve años y vuelve a crecer.
+
+COSA 7,2
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_alcornoque
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 9,2
+tipo: cosa
+sprite: casillas/flor_manchada
+si_bandera: planta_jara
+texto: Jara pringosa. Flor blanca de cinco pétalos, cada uno con su lunar granate. Las hojas pringan: es el ládano.
+
+COSA 9,2
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_jara
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 11,2
+tipo: cosa
+sprite: casillas/cerezo
+si_bandera: planta_cerezo
+texto: Cerezo. En flor pone blanco el valle entero.
+
+COSA 11,2
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_cerezo
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 5,5
+tipo: cosa
+sprite: casillas/pino
+si_bandera: planta_pino
+texto: Pino. La resina huele a verano. Debajo siempre hay piñas roídas.
+
+COSA 5,5
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_pino
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 7,5
+tipo: cosa
+sprite: casillas/mata_romero
+si_bandera: planta_romero
+texto: Romero. Se da en combate: sube la defensa de quien lo lleva.
+
+COSA 7,5
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_romero
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 9,5
+tipo: cosa
+sprite: casillas/mata_cantueso
+si_bandera: planta_cantueso
+texto: Cantueso. Espigas moradas con su penacho. Se da en combate.
+
+COSA 9,5
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_cantueso
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 11,5
+tipo: cosa
+sprite: casillas/mata_tomillo
+si_bandera: planta_tomillo
+texto: Tomillo. Mata baja que huele al pisarla. Se da en combate.
+
+COSA 11,5
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_tomillo
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 5,8
+tipo: cosa
+sprite: casillas/mata_poleo
+si_bandera: planta_poleo
+texto: Poleo. Menta de ribera. Se da en combate.
+
+COSA 5,8
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_poleo
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 7,8
+tipo: cosa
+sprite: casillas/mata_madrono
+si_bandera: planta_madrono
+texto: Madroño. Da a la vez flor y fruto. El fruto muy maduro achispa.
+
+COSA 7,8
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_madrono
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 9,8
+tipo: cosa
+sprite: casillas/orquidea
+si_bandera: planta_orquidea
+texto: Orquídea. Está protegida: se mira y se fotografía, pero no se arranca.
+
+COSA 9,8
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_orquidea
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+
+COSA 11,8
+tipo: cosa
+sprite: casillas/dedalera
+si_bandera: planta_dedalera
+texto: Dedalera. Es venenosa: solo se mira.
+
+COSA 11,8
+tipo: cosa
+sprite: casillas/hueco_rayas
+si_no_bandera: planta_dedalera
+texto: Un hueco vacío, con su borde de rayas. Aquí irá la ficha de una planta que aún no has apuntado.
+

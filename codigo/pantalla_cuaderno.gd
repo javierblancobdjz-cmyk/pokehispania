@@ -5,6 +5,7 @@ signal cerrado(valor)
 
 const UI = preload("res://codigo/ui.gd")
 const Leyendas = preload("res://codigo/leyendas.gd")
+const Herbario = preload("res://codigo/herbario.gd")  ## el herbario de la Profesora Encina
 const Estudio = preload("res://codigo/estudio.gd")  ## la guía de la Dra. Blanco: estado «estudiada» y tareas
 
 const VISIBLES := 13
@@ -13,6 +14,8 @@ var sel := 0
 var desde := 0
 var apuntes: Array = []   ## líneas que han dejado las misiones cumplidas («apunte:» en la ficha); si hay, van en la primera fila
 
+var herb := false         ## dentro del Herbario: la lista de la izquierda son las plantas (se entra con Aceptar en su fila; Volver sale)
+var sel_h := 0
 var pag_ficha := 0        ## 0: la ficha de siempre; 1: el estudio de esa alimaña (tarea y ficha ampliada). Se cambia con Aceptar
 var pag_leyenda := 0      ## qué leyenda se está mirando (fila «Leyendas»; se pasa con izquierda y derecha)
 
@@ -22,7 +25,14 @@ func _hay_leyendas() -> bool:
 
 ## Cuántas filas de la lista van delante de las alimañas («Leyendas» y, si hay algún apunte, «Apuntes»).
 func _extra() -> int:
-	return (1 if _hay_leyendas() else 0) + 1 + (0 if apuntes.is_empty() else 1)
+	return (1 if _hay_leyendas() else 0) + 2 + (0 if apuntes.is_empty() else 1)
+
+## La fila «Herbario» (15-12): debajo de «Tabla de tipos». Con Aceptar se entra en la lista de plantas.
+func _fila_herbario() -> int:
+	return _fila_tipos() + 1
+
+func _en_herbario() -> bool:
+	return sel == _fila_herbario()
 
 ## La fila «Tabla de tipos» (15-12): debajo de «Leyendas» y encima de «Apuntes». Está siempre.
 func _fila_tipos() -> int:
@@ -45,6 +55,20 @@ func _ready() -> void:
 			pag_leyenda = i
 
 func entrada(a: String) -> void:
+	if herb:
+		match a:
+			"arriba":
+				sel_h = max(0, sel_h - 1)
+			"abajo":
+				sel_h = min(Herbario.plantas().size() - 1, sel_h + 1)
+			"cancelar", "menu":
+				herb = false
+		queue_redraw()
+		return
+	if a == "aceptar" and _en_herbario():
+		herb = true
+		queue_redraw()
+		return
 	var n: int = Datos.orden_alimanas.size() + _extra()
 	if a in ["arriba", "abajo"]:
 		pag_ficha = 0
@@ -105,6 +129,9 @@ func _draw() -> void:
 	for h in [25, 50, 75]:
 		draw_line(Vector2(rb.position.x + rb.size.x * h / 100.0, rb.position.y - 3), Vector2(rb.position.x + rb.size.x * h / 100.0, rb.end.y + 3), UI.T_TINTA, 2.0)
 	UI.texto_t(self, Vector2(400, 50), "Guía %d %%" % int(floor(pc + 0.001)), 16, UI.OLIVA.darkened(0.25), 92, HORIZONTAL_ALIGNMENT_RIGHT, 900)
+	if herb:
+		_pintar_herbario()
+		return
 	# Lista
 	UI.caja_p(self, Rect2(16, 80, 300, 622))
 	for k in VISIBLES:
@@ -119,6 +146,8 @@ func _draw() -> void:
 				UI.texto_t(self, Vector2(34, y + 2), "Leyendas (%d de %d)" % [Leyendas.cuantas(), Leyendas.todas().size()], 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			elif desde + k == _fila_tipos():
 				UI.texto_t(self, Vector2(34, y + 2), "Tabla de tipos", 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			elif desde + k == _fila_herbario():
+				UI.texto_t(self, Vector2(34, y + 2), "Herbario (%d de %d)" % [int(Herbario.cuenta()["apuntadas"]), int(Herbario.cuenta()["total"])], 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			else:
 				UI.texto_t(self, Vector2(34, y + 2), "Apuntes (%d)" % apuntes.size(), 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			continue
@@ -143,6 +172,14 @@ func _draw() -> void:
 		return
 	if _en_tipos():
 		_pintar_tipos()
+		return
+	if _en_herbario():
+		var ch: Dictionary = Herbario.cuenta()
+		UI.texto_t(self, Vector2(346, 98), "Herbario", 36, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+		UI.parrafo_t(self, Vector2(346, 160), "El herbario de la Profesora Encina. Las plantas no combaten: se apuntan al mirarlas de cerca, y las que se cogen, al cogerlas.", 576, 22)
+		UI.parrafo_t(self, Vector2(346, 270), "Apuntadas: %d de %d.  En foto: %d." % [int(ch["apuntadas"]), int(ch["total"]), int(ch["fotos"])], 576, 24, UI.OLIVA.darkened(0.2), 900)
+		UI.parrafo_t(self, Vector2(346, 330), "Las protegidas solo se fotografían. Cada planta apuntada tiene su hueco en el jardín de Encina, junto al laboratorio de Badajoz.", 576, 20, UI.T_GRIS)
+		UI.texto_t(self, Vector2(324, 664), "Aceptar: ver las plantas", 18, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	if sel < _extra():
 		# Apuntes: lo que se ha ido anotando al cumplir misiones (una línea por apunte).
@@ -279,3 +316,55 @@ func _pintar_leyenda() -> void:
 		UI.parrafo_t(self, Vector2(346, 344), "Todavía no conoces esta leyenda. Por allí hay quien la cuenta.", 576, 24, UI.T_GRIS)
 	if todas.size() > 1:
 		UI.texto_t(self, Vector2(324, 664), "Aceptar: la leyenda siguiente", 18, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
+
+## El Herbario por dentro: a la izquierda las plantas (la que no se ha visto, «???» con su sitio) y a la derecha su ficha
+## con la chapa: SE COGE, APUNTADA, PROTEGIDA · FOTO, VENENOSA o SIN VER. Arriba, cuántas van y la barra con los hitos.
+func _pintar_herbario() -> void:
+	var ps: Array = Herbario.plantas()
+	var ch: Dictionary = Herbario.cuenta()
+	UI.caja_p(self, Rect2(16, 80, 300, 622))
+	for k in mini(VISIBLES, ps.size()):
+		var i: int = k + maxi(0, sel_h - VISIBLES + 1)
+		var p: Dictionary = ps[i]
+		var y := 92.0 + k * 46
+		if i == sel_h:
+			UI.fila(self, Rect2(26, y - 2, 280, 44), UI.MIEL, 12.0)
+		var visto: bool = Herbario.apuntada(str(p["id"]))
+		UI.texto_t(self, Vector2(34, y + 6), "%02d" % (i + 1), 20, UI.T_GRIS)
+		UI.texto_t(self, Vector2(74, y + 2), str(p["nombre"]) if visto else "???", 25, UI.T_TINTA if visto else UI.T_GRIS)
+		if Herbario.en_foto(str(p["id"])):
+			draw_circle(Vector2(290, y + 20), 9, UI.T_TINTA, true, -1.0, true)
+			draw_circle(Vector2(290, y + 20), 7, UI.TEJA, true, -1.0, true)
+		elif visto:
+			draw_circle(Vector2(290, y + 20), 9, UI.T_TINTA, true, -1.0, true)
+			draw_circle(Vector2(290, y + 20), 7, UI.OLIVA, true, -1.0, true)
+	UI.caja_p(self, Rect2(324, 80, 620, 622))
+	UI.texto_t(self, Vector2(346, 96), "Herbario", 22, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.texto_t(self, Vector2(324, 98), "Apuntadas %d · En foto %d · de %d" % [int(ch["apuntadas"]), int(ch["fotos"]), int(ch["total"])], 18, UI.T_GRIS, 600, HORIZONTAL_ALIGNMENT_RIGHT)
+	var rb := Rect2(346, 132, 576, 12)
+	var pc: float = Herbario.porcentaje()
+	draw_style_box(UI._estilo(Color("deded6"), 6.0, 2.0, UI.T_TINTA), rb)
+	if pc > 0.0:
+		draw_style_box(UI._estilo(Color("d9a63a"), 4.0, 0, Color("d9a63a")), Rect2(rb.position + Vector2(2, 2), Vector2(maxf(8.0, (rb.size.x - 4.0) * pc / 100.0), 8)))
+	for h in [25, 50, 75]:
+		draw_line(Vector2(rb.position.x + rb.size.x * h / 100.0, rb.position.y - 3), Vector2(rb.position.x + rb.size.x * h / 100.0, rb.end.y + 3), UI.T_TINTA, 2.0)
+	var pl: Dictionary = ps[clampi(sel_h, 0, ps.size() - 1)]
+	var tengo: bool = Herbario.apuntada(str(pl["id"]))
+	UI.fila(self, Rect2(344, 170, 176, 176), Color("e4ecd6") if tengo else Color("e6e6e0"), 16.0)
+	var tex: Texture2D = Arte.textura(str(pl["dibujo"])) if tengo else null
+	if tex != null:
+		draw_texture_rect(tex, Rect2(344 + 24, 170 + 24, 128, 128), false)
+	else:
+		UI.texto_t(self, Vector2(344, 226), "?", 64, UI.T_GRIS, 176, HORIZONTAL_ALIGNMENT_CENTER, 900)
+	UI.texto_t(self, Vector2(540, 176), str(pl["nombre"]) if tengo else "???", 34, UI.T_TINTA if tengo else UI.T_GRIS, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.parrafo_t(self, Vector2(540, 228), str(pl["sitio"]), 380, 22, UI.T_GRIS)
+	var chapa: String = Herbario.etiqueta(pl)
+	var col: Color = {"SE COGE": Color("d9a63a"), "APUNTADA": UI.OLIVA, "PROTEGIDA · FOTO": UI.TEJA, "VENENOSA · SOLO MIRAR": UI.PIZARRA}.get(chapa, UI.T_GRIS)
+	UI.pastilla(self, Rect2(540, 296, UI.ancho_t(chapa, 18) + 28, 32), chapa, 18, false, col, UI.BLANCO, false)
+	if tengo:
+		UI.parrafo_t(self, Vector2(346, 376), str(pl["texto"]), 576, 24)
+		if Herbario.en_foto(str(pl["id"])):
+			UI.texto_t(self, Vector2(346, 470), "La tienes en foto.", 20, UI.TEJA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	else:
+		UI.parrafo_t(self, Vector2(346, 376), "Todavía no la has apuntado. Mírala de cerca cuando la encuentres.", 576, 24, UI.T_GRIS)
+	UI.texto_t(self, Vector2(324, 664), "Toca Volver para salir del herbario. Las protegidas solo se fotografían.", 16, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)

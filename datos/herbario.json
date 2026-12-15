@@ -1,0 +1,156 @@
+{
+	"_leeme": "Herbario de la Profesora Encina (15-12, solo beta). Cada planta: id, nombre, etiqueta (coge = se coge y sirve en combate; apuntada; protegida = solo foto; venenosa = solo se mira), sitio, texto, dibujo, «casillas» (los dibujos de casilla que al MIRARLOS la apuntan) y «objetos» (los objetos que al cogerlos la apuntan). Una planta apuntada pone la bandera planta_<id>; su foto, planta_<id>_foto. El orden es el de los huecos del jardín. Quedan para cuando tengan dibujo: castaño, melojo y las demás hasta unas 24. No se dan sitios reales de flora protegida.",
+	"premios": [
+		25,
+		50,
+		75,
+		100
+	],
+	"plantas": [
+		{
+			"id": "encina",
+			"nombre": "Encina",
+			"etiqueta": "coge",
+			"sitio": "Dehesas",
+			"texto": "Da sombra en verano y bellotas en otoño. La bellota se coge y cura un poco.",
+			"dibujo": "casillas/encina",
+			"casillas": [
+				"casillas/encina"
+			],
+			"objetos": [
+				"bellota"
+			]
+		},
+		{
+			"id": "alcornoque",
+			"nombre": "Alcornoque",
+			"etiqueta": "apuntada",
+			"sitio": "Sierra de San Pedro",
+			"texto": "Su corteza es el corcho: se le saca cada nueve años y vuelve a crecer.",
+			"dibujo": "casillas/alcornoque",
+			"casillas": [
+				"casillas/alcornoque"
+			],
+			"objetos": []
+		},
+		{
+			"id": "jara",
+			"nombre": "Jara pringosa",
+			"etiqueta": "apuntada",
+			"sitio": "Jarales",
+			"texto": "Flor blanca de cinco pétalos, cada uno con su lunar granate. Las hojas pringan: es el ládano.",
+			"dibujo": "casillas/flor_manchada",
+			"casillas": [
+				"casillas/flor_manchada",
+				"casillas/jara_alta"
+			],
+			"objetos": []
+		},
+		{
+			"id": "cerezo",
+			"nombre": "Cerezo",
+			"etiqueta": "apuntada",
+			"sitio": "Valle del Jerte",
+			"texto": "En flor pone blanco el valle entero.",
+			"dibujo": "casillas/cerezo",
+			"casillas": [
+				"casillas/cerezo",
+				"casillas/cerezo_b",
+				"casillas/cerezo_c"
+			],
+			"objetos": []
+		},
+		{
+			"id": "pino",
+			"nombre": "Pino",
+			"etiqueta": "apuntada",
+			"sitio": "Pinares",
+			"texto": "La resina huele a verano. Debajo siempre hay piñas roídas.",
+			"dibujo": "casillas/pino",
+			"casillas": [
+				"casillas/pino"
+			],
+			"objetos": []
+		},
+		{
+			"id": "romero",
+			"nombre": "Romero",
+			"etiqueta": "coge",
+			"sitio": "Matorral",
+			"texto": "Se da en combate: sube la defensa de quien lo lleva.",
+			"dibujo": "casillas/mata_romero",
+			"casillas": [],
+			"objetos": [
+				"romero"
+			]
+		},
+		{
+			"id": "cantueso",
+			"nombre": "Cantueso",
+			"etiqueta": "coge",
+			"sitio": "Jarales del Tajo",
+			"texto": "Espigas moradas con su penacho. Se da en combate.",
+			"dibujo": "casillas/mata_cantueso",
+			"casillas": [],
+			"objetos": [
+				"cantueso"
+			]
+		},
+		{
+			"id": "tomillo",
+			"nombre": "Tomillo",
+			"etiqueta": "coge",
+			"sitio": "Riberos del Tajo",
+			"texto": "Mata baja que huele al pisarla. Se da en combate.",
+			"dibujo": "casillas/mata_tomillo",
+			"casillas": [],
+			"objetos": [
+				"tomillo"
+			]
+		},
+		{
+			"id": "poleo",
+			"nombre": "Poleo",
+			"etiqueta": "coge",
+			"sitio": "Riberas",
+			"texto": "Menta de ribera. Se da en combate.",
+			"dibujo": "casillas/mata_poleo",
+			"casillas": [],
+			"objetos": [
+				"poleo"
+			]
+		},
+		{
+			"id": "madrono",
+			"nombre": "Madroño",
+			"etiqueta": "coge",
+			"sitio": "Salto del Gitano",
+			"texto": "Da a la vez flor y fruto. El fruto muy maduro achispa.",
+			"dibujo": "casillas/mata_madrono",
+			"casillas": [],
+			"objetos": [
+				"madrono"
+			]
+		},
+		{
+			"id": "orquidea",
+			"nombre": "Orquídea",
+			"etiqueta": "protegida",
+			"sitio": "Un claro de la Sierra de San Pedro",
+			"texto": "Está protegida: se mira y se fotografía, pero no se arranca.",
+			"dibujo": "casillas/orquidea",
+			"casillas": [],
+			"objetos": []
+		},
+		{
+			"id": "dedalera",
+			"nombre": "Dedalera",
+			"etiqueta": "venenosa",
+			"sitio": "Garganta de los Infiernos",
+			"texto": "Es venenosa: solo se mira.",
+			"dibujo": "casillas/dedalera",
+			"casillas": [],
+			"objetos": []
+		}
+	]
+}

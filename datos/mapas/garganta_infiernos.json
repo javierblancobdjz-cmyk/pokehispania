@@ -295,6 +295,15 @@
 			"texto_gana": [
 				"Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio."
 			]
+		},
+		{
+			"x": 24,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/dedalera",
+			"guion": "planta",
+			"planta": "dedalera",
+			"id": "dedalera_garganta"
 		}
 	],
 	"mirar": [
