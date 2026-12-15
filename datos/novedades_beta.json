@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.27": [
+		{"que": "El arca, a pantalla completa", "donde": "Vegas del Guadiana: habla con la Dra. Blanco. También en el laboratorio, el parque y Alburquerque.", "mirar": "Tu equipo arriba y un prado donde pasean las del arca. Se toca con el dedo, sin cruceta.", "mapa": "vegas 12,7"},
+		{"que": "Ficha de cada alimaña", "donde": "En el arca: toca una alimaña, del prado o de tu equipo.", "mirar": "Dibujo, tipo, nivel, ataques, cómo crece y su dato. Botones: llevar, cambiar por otra, dejar."},
+		{"que": "El arca se abre aunque esté vacía", "donde": "Con la Dra. Blanco o el ayudante del laboratorio, sin tener ninguna guardada.", "mirar": "Antes solo se abría si había alguna dentro. Ahora se ve el prado vacío y tu equipo."},
+		{"que": "Creador: todas, ordenadas", "donde": "Con tu partida de creador, en el arca: botones «Ordenadas» y «Sueltas».", "mirar": "Una de cada especie, por familias y con sus evoluciones en fila. Las nuevas entran solas."}
+	],
 	"0.6.26": [
 		{"que": "Vuelo del Tajo (minijuego)", "donde": "Alcántara, en el mirador: habla con el guarda. Hace falta una alimaña con Vuelo.", "mirar": "Pantalla completa, sin cruceta. Toca un lado o desliza para cambiar de carril. Ojo al «!».", "mapa": "alcantara 5,7"},
 		{"que": "Térmicas (minijuego)", "donde": "Sierra de San Pedro, en el collado de arriba: habla con el anillador. Hace falta Vuelo.", "mirar": "Toca para aletear (gasta fuerza) y métete en las corrientes. A ver si llegas a La Vera.", "mapa": "sierra_san_pedro 16,3"},

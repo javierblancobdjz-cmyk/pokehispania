@@ -279,7 +279,8 @@ func poner_bandera(nombre: String) -> void:
 	if nombre == "cuaderno":
 		# Al recibir el Cuaderno se apuntan las alimañas que ya se llevan.
 		for ind in datos["equipo"] + datos["caja"]:
-			datos["cuaderno"][ind["especie"]] = "capturada"
+			if not bool(ind.get("copia_creador", false)):  # las copias del arca del creador no cuentan (codigo/arca.gd)
+				datos["cuaderno"][ind["especie"]] = "capturada"
 
 ## Sin Cuaderno de campo no se apunta nada.
 func tiene_cuaderno() -> bool:

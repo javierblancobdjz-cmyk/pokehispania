@@ -762,31 +762,10 @@ func _guion_ayudante() -> void:
 
 ## El arca: las alimañas que no caben en el equipo. Se abre en el laboratorio y en el puesto de la Dra. Blanco.
 func _arca() -> void:
-	var P = principal
-	var caja: Array = Partida.datos["caja"]
-	var equipo: Array = Partida.datos["equipo"]
-	while not caja.is_empty():
-		var nombres: Array = []
-		for ind in caja:
-			nombres.append("%s  Nv %d" % [Alimana.nombre(ind), ind["nivel"]])
-		nombres.append("Dejarlo así")
-		var k: int = await P.elegir("En el arca hay %d de tus alimañas. ¿Te llevas alguna?" % caja.size(), nombres, true, nombres.size() - 1)
-		if k < 0 or k >= caja.size():
-			break
-		var elegida: Dictionary = caja[k]
-		if equipo.size() < 6:
-			caja.remove_at(k)
-			equipo.append(elegida)
-			await P.decir("%s vuelve a tu equipo." % Alimana.nombre(elegida))
-		else:
-			await P.decir("Tu equipo está completo. Elige quién se queda en el arca en su lugar.")
-			var i: int = await P.ver_equipo("dejar", 0)
-			if i < 0:
-				continue
-			caja[k] = equipo[i]
-			equipo[i] = elegida
-			Alimana.curar(caja[k])
-			await P.decir("%s se queda en el arca y %s vuelve contigo." % [Alimana.nombre(caja[k]), Alimana.nombre(elegida)])
+	# Desde el 15-12 es una pantalla completa táctil (codigo/arca.gd): prado, ficha de cada alimaña y, en la
+	# partida de creador, todas ordenadas. Se abre siempre, también vacía.
+	await load("res://codigo/arca.gd").usar(principal)
+	queue_redraw()
 
 ## Tienda: artículos, precios y lo que dice quien vende están en datos/tienda.json.
 ## Alguien que regala un objeto una sola vez (las zapatillas, en Badajoz). En el mapa: «guion: regalo», «objeto»,

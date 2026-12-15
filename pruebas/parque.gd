@@ -450,9 +450,14 @@ func _correr() -> void:
 	ok(dicho("Capturar es el último paso, no el primero.", marca) and dicho("a una finca del monte, lejos de carreteras y de toboganes.", marca) and dicho("Agente municipal (que llega corriendo): ¡Plan aprobado!", marca) and dicho("Y tú, al Jerte.", marca), "con el final del guion (los jabalíes, al monte)")
 
 	# ---- después
-	Partida.datos["caja"].clear()  # para que el arca de la Dra. Blanco no abra su lista en la prueba
+	Partida.datos["caja"].clear()
 	marca = vistos.size()
 	await hablar_con("dra_blanco_parque")
+	var arca_abierta = P.pila.back() if not P.pila.is_empty() else null
+	ok(arca_abierta != null and arca_abierta.has_method("plan"), "y abre su arca, aunque esté vacía (desde el 15-12 es una pantalla completa: codigo/arca.gd)")
+	if arca_abierta != null and arca_abierta.has_method("salir"):
+		arca_abierta.salir()
+	await cuadros(3)
 	ok(dicho("La matriarca ya ha mandado su primera posición desde el monte.", marca), "después, la Dra. Blanco cuenta lo de la primera posición")
 	M.cargar_mapa("parque", 17, 3, "arriba")
 	await cuadros(2)
