@@ -1,0 +1,12 @@
+{
+	"_leeme": "Mundo vivo, fase 1 (codigo/vida.gd). Cada persona y cada animal del mapa se gira cada gira_min a gira_max segundos y respira (sube un punto del dibujo durante parte de cada respira_periodo segundos). quietos: dibujos de la carpeta personas que son cosas y no se mueven. animales: dibujos que son animales aunque no estén en alimanas/. pajaros: dibujos de pájaros posados; necesitan su dibujo <nombre>_b con las alas abiertas. Un pájaro alza el vuelo si el jugador está a pajaro_cerca casillas o menos y vuelve cuando han pasado pajaro_vuelve_s segundos y el jugador está a pajaro_lejos casillas o más.",
+	"gira_min": 2,
+	"gira_max": 5,
+	"respira_periodo": 2.4,
+	"quietos": ["personas/miliario", "personas/cadena"],
+	"animales": ["personas/oveja", "personas/perro", "personas/gato", "personas/toro", "personas/pavo_real", "personas/barrigon_collar", "casillas/pato"],
+	"pajaros": ["casillas/buitre"],
+	"pajaro_cerca": 2,
+	"pajaro_vuelve_s": 8,
+	"pajaro_lejos": 4
+}

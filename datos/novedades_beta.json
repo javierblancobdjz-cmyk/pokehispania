@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.19": [
+		{"que": "Gente y animales con vida", "donde": "En todos los mapas. Te llevo a la Plaza de los Vecinos de Badajoz, que está llena de gente.", "mirar": "Cada 2 a 5 segundos se giran (dibujo en espejo) y respiran. ¿Se nota bastante o lo quieres más?", "mapa": "badajoz 30,75"},
+		{"que": "Buitres que alzan el vuelo", "donde": "Sierra de San Pedro, rocas del norte. Te llevo a cuatro casillas de dos buitres posados.", "mirar": "Aletean; a dos casillas echan a volar y vuelven cuando te alejas. El dibujo de alas es mío.", "mapa": "sierra_san_pedro 27,5"},
+		{"que": "Guardas que giran la vista", "donde": "Sierra de San Pedro, junto a la charca. Te llevo cerca del guarda, fuera de su vista.", "mirar": "Mira a un lado y a otro; si al girarse te ve, te reta. Los que miran arriba o abajo no giran.", "mapa": "sierra_san_pedro 11,11"}
+	],
 	"0.6.18": [
 		{"que": "Garbanzo, el gato de los Gómez", "donde": "Plaza de los Vecinos, casa de la familia Gómez. Te llevo dentro; habla con la señora.", "mirar": "Misión corta: el gato sale en la orilla del río, te sigue y se queda en casa. Dibujo mío.", "mapa": "casa_gomez 6,5"},
 		{"que": "Toño, Anselmo y la tía Remedios", "donde": "Plaza de los Vecinos. Te llevo a casa de Toño; Anselmo vive al lado y Remedios en el bloque.", "mirar": "Tres misiones de recoger: banderines por la plaza, corchos en la arena, poleo en la ribera.", "mapa": "casa_tono 6,5"},

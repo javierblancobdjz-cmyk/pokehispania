@@ -1098,7 +1098,7 @@ func quien_me_ve() -> Variant:
 			continue
 		if not _regalo_pendiente(o) and (str(o.get("guion", "")) != "combate" or Partida.bandera("vencido_" + str(o.get("id", "")))):
 			continue
-		var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
+		var v: Vector2i = VEC.get(Vida.mira_de(self, o), Vector2i(0, 1))  # mundo vivo: ve hacia donde mira ahora
 		for k in range(1, n + 1):
 			var c := Vector2i(int(o["x"]), int(o["y"])) + v * k
 			if c == Vector2i(jx, jy):
@@ -1122,7 +1122,7 @@ func _vigilancia() -> bool:
 	var antes := bloqueado
 	bloqueado = true
 	var puesto := Vector2i(int(o["x"]), int(o["y"]))
-	var v: Vector2i = VEC.get(str(o.get("mira", "abajo")), Vector2i(0, 1))
+	var v: Vector2i = VEC.get(Vida.mira_de(self, o), Vector2i(0, 1))
 	_alerta = o
 	Sonido.efecto("alerta")
 	queue_redraw()
@@ -1932,7 +1932,9 @@ func _draw() -> void:
 		_pintar_salidas_interior(cam)
 	HierbaViva.pintar(self, cam)  # la mata de hierba alta que se agita
 	var grandes: Array = []  # [fila en la que se apoya, dibujo, rectángulo]
+	var n_cosa := -1
 	for o in mapa.get("objetos", []):
+		n_cosa += 1
 		var p := Vector2(o["x"], o["y"]) * T - cam
 		if p.x < -19.0 * T or p.y < -T or p.x > pantalla.x + T or p.y > pantalla.y + 19.0 * T:
 			continue  # lejos de la pantalla (el dibujo más grande mide 18 casillas): ni se mira
@@ -1952,6 +1954,13 @@ func _draw() -> void:
 				tex = Arte.paso(ruta, n_paso)
 			else:
 				p.y -= T / 16.0
+		var vida: Dictionary = Vida.pinta(self, n_cosa, o)  # mundo vivo: se gira, respira, aletea o ha echado a volar
+		if not vida.is_empty():
+			if bool(vida["fuera"]):
+				continue  # el pájaro anda volando: su sitio se ve vacío
+			p += vida["mueve"]
+			if bool(vida["b"]) and Arte.textura(ruta + "_b") != null:
+				tex = Arte.textura(ruta + "_b")
 		if tex != null:
 			var rc := _rect_cosa(o, ruta, tex, p)
 			if not rc.intersects(Rect2(Vector2.ZERO, pantalla)):
@@ -1959,6 +1968,11 @@ func _draw() -> void:
 			if (rc.size.x > T + 0.5 or rc.size.y > T + 0.5) and str(o.get("plano", "")) != "si":  # «plano: si» = pintado en el suelo (una rotonda)
 				# Dibujo grande (una farola, una torre, la catedral): se pinta luego, por filas, para que el jugador pase por detrás.
 				grandes.append([int(o["y"]), tex, rc])
+			elif not vida.is_empty() and (bool(vida["espejo"]) or float(vida["alfa"]) < 1.0):
+				if bool(vida["espejo"]):
+					draw_set_transform(Vector2(rc.position.x * 2.0 + rc.size.x, 0.0), 0.0, Vector2(-1.0, 1.0))  # en espejo: mira al otro lado
+				draw_texture_rect(tex, rc, false, Color(1.0, 1.0, 1.0, float(vida["alfa"])))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			else:
 				draw_texture_rect(tex, rc, false)
 		else:

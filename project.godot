@@ -19,6 +19,7 @@ Tiempo="*res://codigo/tiempo.gd"
 Sonido="*res://codigo/sonido.gd"
 HierbaViva="*res://codigo/hierba_viva.gd"
 Revanchas="*res://codigo/revanchas.gd"
+Vida="*res://codigo/vida.gd"
 
 [display]
 
