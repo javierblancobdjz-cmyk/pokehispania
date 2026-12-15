@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 55,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 55,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el Germán",
 			"texto": [
 				"Germán: Soy el cartero. Me sé todos los portales, todos los perros y todos los motes.",
-				"Si buscas a alguien en Badajoz, pregúntame. Si es para cobrarle, no sé nada."
+				"Si buscas a alguien en Badajoz, pregúntame. Si es para cobrarle, no sé nada.",
+				"¿Te pierdes? Las tiendas, en la calle Menacho, cada una con su rótulo. Las casas, por el casco. Y la Catedral, que no se pierde nadie: se ve desde todas partes."
 			]
 		},
 		{

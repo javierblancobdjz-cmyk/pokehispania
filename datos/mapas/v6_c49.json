@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 62,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 62,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"guion": "curar",
 			"texto": [
 				"Custodia: Pensión completa, agua caliente y nada de bichos en las habitaciones.",
-				"Los tuyos, si no ladran ni muerden, pueden pasar al recibidor."
+				"Los tuyos, si no ladran ni muerden, pueden pasar al recibidor.",
+				"Aquí descansa todo el que llega a Badajoz con las alimañas rendidas. Cama limpia y nada de preguntas."
 			],
 			"texto_despues": [
 				"Custodia: Han descansado en el recibidor como benditos. Ya están listos."

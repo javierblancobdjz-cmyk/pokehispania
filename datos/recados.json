@@ -1,6 +1,7 @@
 {
 	"_leeme": "Recados de los mapas que no tienen ficha en MISIONES/ (gente con «tipo: prueba» y «pide: clase xN»): cómo salen en Menú > Misiones > Recados (codigo/diario.gd). «que»: qué hay que hacer; «listo»: cuando ya se lleva todo; «para»: qué se abre, si abre algo. «cosas»: cómo se llama cada cosa que se recoge (lo dice el aviso de arriba y la cuenta). Textos de la máquina, castúo ligero; Javier puede cambiarlos.",
 	"recados": {
+		"guia_visita_catedral": {"titulo": "La visita de Rosario", "que": "Mira los 6 rincones de la Catedral que dice Rosario (retablo, Aguilón, capilla de Santa Ana, tapices, torre y Menacho en el claustro) y vuelve con ella.", "listo": "Ya has visto los 6 rincones: vuelve con Rosario, junto al crucero de la Catedral."},
 		"guarda_adarve": {"titulo": "El reto del adarve", "que": "Toca las 3 torres de este lienzo de la muralla, en la Alcazaba, y vuelve con el guarda.", "listo": "Ya has tocado las 3 torres: díselo al guarda de la Alcazaba."},
 		"cooperativa": {"titulo": "Las cestas de picotas", "que": "Coge las 3 cestas de picotas de los bancales del Valle del Jerte y llévalas a la báscula de la cooperativa, en Cabezuela.", "listo": "Llévale las 3 cestas al de la cooperativa, en la báscula de Cabezuela."},
 		"vecina_soportales": {"titulo": "La colada por los aires", "que": "Busca por la plaza de Garrovillas las 3 cestas de ropa que se llevó el aire y dáselas a la vecina de los soportales.", "listo": "Llévale las 3 cestas a la vecina de los soportales, en la plaza de Garrovillas."},
@@ -12,6 +13,7 @@
 		"agentes_lazos": {"titulo": "Los lazos del furtivo", "que": "Busca los 2 escondites de lazos en el monte de las jaras y llévaselos al agente, a Villarreal de San Carlos.", "listo": "Llévale los lazos al agente del parque, en Villarreal de San Carlos."}
 	},
 	"cosas": {
+		"rincon_catedral": "Rincón de la Catedral",
 		"anilla": "Anilla del buitre", "ave_espantaperros": "Ave apuntada", "avistamiento": "Nota del buitre", "balon_vivero": "Balón del Nuevo Vivero",
 		"banderin_tono": "Banderín de Toño", "brillo": "Cosa que brilla", "buho": "El búho de Aldonza", "cagada_paloma": "Mancha limpia", "camalote": "Mata de camalote",
 		"canelo": "Canelo", "cesta": "Cesta de picotas", "cesta_colada": "Cesta de la colada", "cochino": "Cochino de Fulgencio", "corcho_anselmo": "Corcho de pesca",

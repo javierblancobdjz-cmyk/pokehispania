@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 40,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 40,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"texto": [
 				"Toño: ¡Chacho! ¿A que no me ganas de aquí a la fuente?",
 				"Para correr, lo primero son las zapatillas. Sin ellas ni lo intentes.",
-				"Y el truco: se aprieta en lo llano. En las calles estrechas del casco, despacito, que te comes una maceta."
+				"Y el truco: se aprieta en lo llano. En las calles estrechas del casco, despacito, que te comes una maceta.",
+				"Te dejo puestos tres banderines entre la Plaza Alta y la Plaza de España. Cuando quieras, me buscas y te digo."
 			]
 		},
 		{

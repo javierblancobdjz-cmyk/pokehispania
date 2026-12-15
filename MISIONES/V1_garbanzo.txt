@@ -10,9 +10,9 @@ la_da: senora_gomez
 despues_de: 
 cosa: gato_garbanzo
 cuantas: 1
-resumen: Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río y llévalo a su casa de la Plaza de los Vecinos.
-texto_inicio: Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira la orilla del río, ahí al lado, cruzando la avenida. No lo corras: arrímate despacio y te sigue él.
-texto_pendiente: Señora Gómez: ¿Nada? Mira por la orilla del río, donde la arena. Y despacito, que es muy suyo.
+resumen: Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río, junto al carrizal de detrás de la Alcazaba, y llévalo a la Ferretería Gómez, en la calle Menacho.
+texto_inicio: Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira el carrizal de la orilla del río, por detrás de la Alcazaba. No lo corras: arrímate despacio y te sigue él.
+texto_pendiente: Señora Gómez: ¿Nada? Mira por la orilla del río, junto al carrizal. Y despacito, que es muy suyo.
 texto_fin: Señora Gómez: ¡Garbanzo! ¡Sinvergüenza, dos días por ahí! | Un gato de casa no se va lejos: casi siempre anda a pocas calles, escondido y callado. | Toma, por las molestias. Y gracias, chiquinino.
 recompensa: perras:40 | unguento:1
 bandera: garbanzo_en_casa

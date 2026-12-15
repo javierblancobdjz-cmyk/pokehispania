@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 55,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 55,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el Salmonete",
 			"texto": [
 				"Salmonete: Me llaman Salmonete y soy pescador. No es broma, es el mote.",
-				"En el Guadiana hay barbos como mi brazo. El que diga que exagero, que venga conmigo a las seis."
+				"En el Guadiana hay barbos como mi brazo. El que diga que exagero, que venga conmigo a las seis.",
+				"El Puente de Palmas lo hicieron a principios del siglo XVI. Era alomado, más alto en medio que en las puntas; luego las riadas lo fueron cambiando."
 			]
 		},
 		{

@@ -1261,9 +1261,9 @@
 			"tipo": "recoger",
 			"la_da": "murguista_chano",
 			"despues_de": "",
-			"resumen": "Busca el bombo, la caja y el pito en tres casas bajo la Plaza de España y llévaselos al Chano.",
-			"texto_inicio": "Chano: Chacho, una desgracia. Después del último ensayo cada uno se llevó un instrumento a casa «para que no se perdiera». | Chano: Y ya nadie se acuerda de quién tiene qué. El bombo, la caja y el pito andan por las casas de la calle de aquí abajo. | Chano: Tráemelos y te cantamos una. Sin bombo no hay murga: hay tres señores dando palmas.",
-			"texto_pendiente": "Chano: Faltan instrumentos. Mira en las casas de la calle de abajo: la Milagros, el Salmonete y el horno.",
+			"resumen": "Busca el bombo, la caja y el pito en tres casas del casco (la Milagros, el Salmonete y el horno de la calle Menacho) y llévaselos al Chano.",
+			"texto_inicio": "Chano: Chacho, una desgracia. Después del último ensayo cada uno se llevó un instrumento a casa «para que no se perdiera». | Chano: Y ya nadie se acuerda de quién tiene qué. El bombo, la caja y el pito andan por las casas del casco. | Chano: Tráemelos y te cantamos una. Sin bombo no hay murga: hay tres señores dando palmas.",
+			"texto_pendiente": "Chano: Faltan instrumentos. Mira en las casas del casco: la Milagros, el Salmonete y el horno.",
 			"texto_persona": "",
 			"texto_fin": "Chano: ¡El bombo! ¡La caja! ¡Y el pito, que es el que manda! Atento, que va por ti: | «Badajoz tiene un río que no cabe en un puente, / una torre que espanta y una plaza colorá… | …y un forastero nuevo, que ha venido con su bicho, / ha encontrado en tres casas lo que no encontró nadie más.» | Chano: En febrero, al López de Ayala. Tú, en primera fila.",
 			"recompensa": [
@@ -1623,9 +1623,9 @@
 			"tipo": "recoger",
 			"la_da": "senora_gomez",
 			"despues_de": "",
-			"resumen": "Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río y llévalo a su casa de la Plaza de los Vecinos.",
-			"texto_inicio": "Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira la orilla del río, ahí al lado, cruzando la avenida. No lo corras: arrímate despacio y te sigue él.",
-			"texto_pendiente": "Señora Gómez: ¿Nada? Mira por la orilla del río, donde la arena. Y despacito, que es muy suyo.",
+			"resumen": "Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río, junto al carrizal de detrás de la Alcazaba, y llévalo a la Ferretería Gómez, en la calle Menacho.",
+			"texto_inicio": "Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira el carrizal de la orilla del río, por detrás de la Alcazaba. No lo corras: arrímate despacio y te sigue él.",
+			"texto_pendiente": "Señora Gómez: ¿Nada? Mira por la orilla del río, junto al carrizal. Y despacito, que es muy suyo.",
 			"texto_persona": "",
 			"texto_fin": "Señora Gómez: ¡Garbanzo! ¡Sinvergüenza, dos días por ahí! | Un gato de casa no se va lejos: casi siempre anda a pocas calles, escondido y callado. | Toma, por las molestias. Y gracias, chiquinino.",
 			"recompensa": [
@@ -1652,9 +1652,9 @@
 			"tipo": "recoger",
 			"la_da": "tono_amigo",
 			"despues_de": "",
-			"resumen": "Toca los tres banderines que Toño ha clavado por la Plaza de los Vecinos y vuelve a su casa.",
-			"texto_inicio": "Toño: ¡Chacho! Te he clavado tres banderines por la plaza. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.",
-			"texto_pendiente": "Toño: Tres banderines, que te los he contado. Todos en la plaza: no te me vayas a Portugal.",
+			"resumen": "Toca los tres banderines que Toño ha clavado por la Plaza Alta y la Plaza de España y vuelve a su casa.",
+			"texto_inicio": "Toño: ¡Chacho! Te he clavado tres banderines entre la Plaza Alta y la Plaza de España. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.",
+			"texto_pendiente": "Toño: Tres banderines, que te los he contado. Todos entre las dos plazas: no te me vayas a Portugal.",
 			"texto_persona": "",
 			"texto_fin": "Toño: ¡Los tres! Yo tardo menos, pero yo llevo entrenando desde chico. | Lo dicho: zapatillas para lo llano, y al paso donde haya gente o macetas. Toma, te lo has ganao.",
 			"recompensa": [
@@ -1730,7 +1730,7 @@
 			"despues_de": "",
 			"resumen": "Lleva el traje que ha cosido doña Matilde al letrista de la murga, en el Teatro López de Ayala.",
 			"texto_inicio": "Doña Matilde: Mira, criatura: el traje del letrista de la murga, con las lentejuelas cosidas una a una. | Llévaselo al teatro López de Ayala, que ensayan hoy. Y que no lo arrastre.",
-			"texto_pendiente": "Doña Matilde: Al teatro, junto al quiosco de San Francisco. Y sin correr, que se arruga.",
+			"texto_pendiente": "Doña Matilde: Al teatro, en la calle Menacho, el del rótulo grande. Y sin correr, que se arruga.",
 			"texto_persona": "",
 			"texto_fin": "Letrista: ¡El traje! Doña Matilde cose mejor que yo escribo. | En Carnaval cada murga sale con su disfraz, y media ciudad se viste también. Toma, por el paseo.",
 			"recompensa": [
@@ -2146,6 +2146,12 @@
 			"x": 10,
 			"y": 43
 		},
+		"murguista_chano": {
+			"nombre": "el Chano, el del bombo",
+			"mapa": "badajoz",
+			"x": 42,
+			"y": 54
+		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
 			"mapa": "bar_ribera",
@@ -2464,6 +2470,12 @@
 			"x": 6,
 			"y": 3
 		},
+		"guia_visita_catedral": {
+			"nombre": "Rosario, la guía",
+			"mapa": "catedral",
+			"x": 12,
+			"y": 7
+		},
 		"organista_catedral": {
 			"nombre": "don Eusebio, el organista",
 			"mapa": "catedral",
@@ -2493,6 +2505,12 @@
 			"mapa": "catedral",
 			"x": 8,
 			"y": 21
+		},
+		"monaguillo_catedral": {
+			"nombre": "el monaguillo",
+			"mapa": "catedral",
+			"x": 1,
+			"y": 20
 		},
 		"abuelo_claustro": {
 			"nombre": "un abuelo",

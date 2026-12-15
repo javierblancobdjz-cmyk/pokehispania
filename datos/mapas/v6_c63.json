@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 41,
+			"ay": 62,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 41,
+			"ay": 62,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el Aurelio",
 			"texto": [
 				"Aurelio: Aquí se imprimen los programas de la feria, las esquelas y las coplas de Carnaval.",
-				"Todo con las mismas letras. Hay que saber colocarlas."
+				"Todo con las mismas letras. Hay que saber colocarlas.",
+				"El concurso de murgas es en el López de Ayala, aquí en la calle. Las coplas salen de esta imprenta todavía calentitas."
 			]
 		},
 		{
