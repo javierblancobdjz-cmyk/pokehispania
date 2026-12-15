@@ -47,6 +47,22 @@ const EFECTOS := {
 		{"dur": 0.07, "f0": 784, "f1": 784, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.32, "cae": 0.3},
 		{"dur": 0.24, "f0": 1047, "f1": 1047, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.34, "cae": 0.9},
 	],
+	"red_lanza": [  # la red sale de la mano: un soplo que sube
+		{"dur": 0.22, "f0": 300, "f1": 900, "onda": "ruido", "vol": 0.18, "cae": 0.6},
+	],
+	"red_cae": [  # cae encima: plomos que golpean el suelo
+		{"dur": 0.05, "f0": 180, "f1": 120, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.24, "cae": 0.9},
+		{"dur": 0.04, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0},
+		{"dur": 0.05, "f0": 160, "f1": 110, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.2, "cae": 0.9},
+	],
+	"red_meneo": [  # la alimaña forcejea: roce de cuerdas
+		{"dur": 0.09, "f0": 700, "f1": 400, "onda": "ruido", "vol": 0.14, "cae": 0.7},
+		{"dur": 0.06, "f0": 220, "f1": 160, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.16, "cae": 0.9},
+	],
+	"red_zafa": [  # se suelta: un tirón hacia arriba y cae
+		{"dur": 0.08, "f0": 400, "f1": 900, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.24, "cae": 0.3},
+		{"dur": 0.16, "f0": 700, "f1": 250, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.22, "cae": 0.9},
+	],
 	"nivel": [
 		{"dur": 0.08, "f0": 392, "f1": 392, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.32, "cae": 0.2},
 		{"dur": 0.08, "f0": 494, "f1": 494, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.32, "cae": 0.2},
