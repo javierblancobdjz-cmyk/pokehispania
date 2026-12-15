@@ -1,5 +1,23 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.58": [
+		{
+			"que": "La red se lanza de verdad",
+			"donde": "En un combate con una alimaña salvaje: Mochila, red de captura.",
+			"mirar": "Vuela en arco, se abre y cae. Dentro se menea; al final, nudo o brinco. ¿Va a buen ritmo?"
+		},
+		{
+			"que": "Badajoz, despejado",
+			"donde": "Badajoz entera. Te llevo a la Plaza de los Vecinos: date una vuelta por las calles.",
+			"mirar": "Lo que no se pisa se ve, calles sin tapones y la gente más repartida. Dime dónde te atascas.",
+			"mapa": "badajoz 30,75"
+		},
+		{
+			"que": "Coches que circulan",
+			"donde": "Badajoz, la avenida junto al río y el puente nuevo. Espera un poco en la acera.",
+			"mirar": "Van por su carril y se paran si te pones delante. Los demás, aparcados en su sitio."
+		}
+	],
 	"0.6.57": [
 		{"que": "Charla de la cuadrilla", "donde": "Botón «Charla». Ocupa toda la pantalla, con quién está jugando y quién está escribiendo.", "mirar": "Los mensajes llegan en 1 o 2 segundos. Sube del todo para traer los de antes."},
 		{"que": "Mantén pulsado un mensaje", "donde": "Seis reacciones, «Responder», «Ver dónde está» y «Retar» (solo si está jugando).", "mirar": "Con tu cuenta de creador no sale «Retar». Pruébalo con dos partidas normales."},
