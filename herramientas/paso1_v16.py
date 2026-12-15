@@ -168,7 +168,7 @@ PLAZA = {(x, y) for x in range(20, 47) for y in range(34, 42)}            # Plaz
 PLAZA |= {(x, y) for x in range(14, 20) for y in range(34, 38)}            # entrada desde la Puerta de Palmas
 PLAZA |= {(x, y) for x in range(37, 40) for y in range(31, 34)}            # subida a la Alcazaba
 PLAZA |= {(x, y) for x in range(31, 42) for y in range(42, 46)}            # bajada a la Catedral
-PLAZA |= chaflan(24, 45, 46, 58)                                           # Plaza de España y la de abajo, juntas
+PLAZA |= chaflan(26, 45, 46, 55)                                           # Plaza de España y la de abajo, juntas
 for (x, y) in PLAZA:
     if F[y][x] not in '§ǥŧ~': F[y][x] = 'ǧ'
 F[50][34] = 'ǧ'
@@ -179,8 +179,8 @@ MANZANAS = [
     (20, 42, 30, 44, 'alta'), (42, 42, 46, 44, 'alta'),       # y al sur (por el medio se baja a la Catedral)
     (47, 29, 56, 32), (47, 36, 56, 39),                       # casas del centro detrás de la Plaza Alta, a los dos lados de la calle
     (47, 41, 56, 58),                                         # al este de la plaza grande
-    (18, 45, 23, 61),                                         # al oeste de la plaza grande
-    (24, 59, 56, 61),                                         # al sur de la plaza grande
+    (18, 45, 25, 61),                                         # al oeste de la Plaza de España
+    (26, 56, 46, 61), (47, 59, 56, 61),                       # al sur
 ]
 for m in MANZANAS: manzana(*m)
 # huecos que quedan entre manzanas y calles: acera
