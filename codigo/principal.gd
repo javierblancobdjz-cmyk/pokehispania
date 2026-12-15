@@ -386,6 +386,7 @@ func abrir_menu() -> void:
 	mundo.bloqueado = true
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
 	opciones.insert(9, "Alimaña detrás")  # la primera del equipo te sigue (codigo/companera.gd): se puede quitar
+	opciones.insert(opciones.find("Salir al título"), Dialogo.texto_ajuste())  # lenta, normal o rápida (codigo/dialogo.gd)
 	if tactil != null:
 		opciones.insert(9, "Vibración")  # solo con botones en pantalla
 		opciones.insert(10, "Colocar mandos")
@@ -409,6 +410,9 @@ func abrir_menu() -> void:
 		for i in opciones.size():
 			if str(opciones[i]).begins_with("Alimaña detrás"):
 				opciones[i] = "Alimaña detrás: sí" if Companera.puesta() else "Alimaña detrás: no"
+		for i in opciones.size():
+			if str(opciones[i]).begins_with("Velocidad del texto"):
+				opciones[i] = Dialogo.texto_ajuste()
 		for i in opciones.size():
 			if str(opciones[i]).begins_with("Silenciar charla"):
 				opciones[i] = "Silenciar charla: sí" if acceso.muda() else "Silenciar charla: no"
@@ -489,6 +493,11 @@ func abrir_menu() -> void:
 			# La cruceta, donde caiga el pulgar. Queda guardado con la partida.
 			await panel.colocar_mandos()
 		elif que.begins_with("Sonido: "): Sonido.alternar()
+		elif que.begins_with("Velocidad del texto"):
+			# Lenta → normal → rápida; queda guardada con la partida. Se enseña con una frase de muestra.
+			Partida.datos["texto_vel"] = Dialogo.siguiente_velocidad()
+			Partida.guardar_solo()
+			await decir("Así sale ahora el texto: %s. Y con calma... que las prisas, para los toros." % Dialogo.NOMBRE_VEL[Dialogo.velocidad()])
 		elif que == "Salir al título":
 			var seguro: int = await elegir("¿Salir al título? Lo que no hayas guardado se pierde.", ["No", "Sí"], true)
 			if seguro == 1:
