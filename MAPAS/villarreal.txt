@@ -83,7 +83,7 @@ tipo: npc
 sprite: personas/guia
 id: herminia_villarreal
 nombre: Herminia, la guía
-texto: Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver... | Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.
+texto: Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.
 
 // los agentes del parque: entregarles los lazos (premio extra)
 COSA 23,7

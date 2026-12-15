@@ -1,0 +1,20 @@
+# 37. Tipo PRUEBA «de frente»: Ulpiano, el anillador (el de los Llanos), en el camino del mirador del Salto del Gitano, pide que le leas la anilla de un buitre negro.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# Paga la misión (en el mapa la prueba ya no lleva premio ni texto_cumple). Después te reta (MAPAS/salto_gitano.txt, ulpiano_reto): si le ganas, da los prismáticos.
+
+id: la_anilla_del_buitre
+titulo: La anilla del buitre
+
+tipo: prueba
+la_da: ulpiano
+despues_de:
+necesita_bandera: vencido_barquero_lucio
+
+prueba: ulpiano
+
+resumen: Lee con los prismáticos, desde la orilla, la anilla del buitre negro que le interesa a Ulpiano.
+texto_inicio: Ulpiano: ¡Hombre, el de los Llanos! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla.
+texto_fin: Ulpiano: ¡Es uno de los míos! Lo anillé de pollo en un nido de por aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. | Ulpiano: Los buitres no saben de rayas: vuelan cientos de kilómetros buscando comida. | Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda.
+
+recompensa: perras:100 | red_fina:1
+bandera: anilla_leida

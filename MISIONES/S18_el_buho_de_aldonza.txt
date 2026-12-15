@@ -1,0 +1,21 @@
+# S18 (la 36 del guion). SECUNDARIA, tipo PRUEBA «de frente»: Aldonza, la cetrera de Cáceres, en el patio del castillo de Monfragüe, ha perdido a su búho.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# Paga la misión (en el mapa la prueba ya no lleva premio ni texto_cumple). Después hay revancha opcional (aldonza_revancha).
+
+id: el_buho_de_aldonza
+titulo: El búho de Aldonza
+
+tipo: prueba
+secundaria: si
+sola: si
+la_da: aldonza_buho
+despues_de:
+
+prueba: aldonza_buho
+
+resumen: El búho real de Aldonza se ha escapado por las almenas del castillo de Monfragüe. Búscalo: de noche se le ven los ojos.
+texto_inicio: Aldonza: ¡Mi Granduque se ha escapado por las almenas! He venido a enseñarle las rapaces del parque y mira. | Aldonza: De noche se le ve mejor: busca dos ojos naranjas.
+texto_fin: Aldonza: ¡Aquí estás, granuja! El búho real caza de noche, y su ulular se oye desde muy lejos.
+
+recompensa: caldo:2
+bandera: buho_devuelto

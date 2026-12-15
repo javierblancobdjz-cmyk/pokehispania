@@ -206,6 +206,17 @@ guion: minijuego
 juego: tajo
 texto: Guarda: Desde este mirador se ve el Tajo encajado entre los riscos. | Guarda: Los buitres lo bajan planeando, pegados a la pared. Si llevas quien sepa Vuelo, puedes probar.
 
+// ---- Tajo arriba (misión 30 del guion, 15-12): Eusebio, el cazador del jaral de la Siberia, busca otra vez a Canelo. Está
+// al otro lado del puente, junto al cartel del norte, desde que se gana al tío Lucio y hasta que se le devuelve el perro en Villarreal.
+COSA 12,1
+tipo: npc
+sprite: personas/cazador
+id: eusebio_alcantara
+nombre: Eusebio, el cazador
+si_bandera: vencido_barquero_lucio
+si_no_bandera: hecha_eusebio
+texto: Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas? | Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,2-15,6: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.

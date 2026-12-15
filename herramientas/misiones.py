@@ -22,7 +22,7 @@ TIPOS = {
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
           'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
-          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
+          'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'caduca_bandera', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
                 'prueba': ['prueba'], 'recoger': []}
 SOBRAN = {'capturar': ['rival', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'], 'vencer': ['alimana', 'persona', 'objeto', 'lugar', 'vuelve', 'prueba', 'pide'],
@@ -214,6 +214,8 @@ def comprobar(carpeta):
             e('secundaria: tiene que ser si o no (pone «%s»)' % f.get('secundaria'))
         if secundaria == 'si' and not la_da:
             e('secundaria: una misión secundaria necesita a alguien que la dé (pon «la_da»)')
+        if f.get('caduca_bandera') and not re.fullmatch(r'[a-z0-9_]+', f['caduca_bandera']):
+            e('caduca_bandera: en minúsculas, sin tildes ni espacios (pone «%s»)' % f['caduca_bandera'])
         if f.get('necesita_bandera') and not re.fullmatch(r'[a-z0-9_]+', f['necesita_bandera']):
             e('necesita_bandera: en minúsculas, sin tildes ni espacios (pone «%s»)' % f['necesita_bandera'])
         if tipo in ('capturar', 'vencer', 'prueba', 'recoger') and not la_da:
@@ -336,6 +338,8 @@ def comprobar(carpeta):
             m['secundaria'] = True
         if f.get('necesita_bandera'):
             m['necesita_bandera'] = f['necesita_bandera']
+        if f.get('caduca_bandera'):
+            m['caduca_bandera'] = f['caduca_bandera']
         if f.get('apunte'):
             m['apunte'] = f['apunte']
         misiones.append((nombre, m))

@@ -189,12 +189,8 @@
 			"nombre": "Ulpiano, el anillador",
 			"si_no_bandera": "hecha_ulpiano",
 			"pide": "anilla x1",
-			"premio": "red_fina:1",
 			"texto": [
-				"Ulpiano: ¡Hombre! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla."
-			],
-			"texto_cumple": [
-				"Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas."
+				"Ulpiano: La anilla del buitre negro del alcornoque de enfrente. Se lee con los prismáticos, desde la orilla."
 			],
 			"bandera": "hecha_ulpiano"
 		},
@@ -335,15 +331,7 @@
 			"nivel": 15,
 			"mote": "Calvorote",
 			"equipo": "zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra",
-			"texto": [
-				"Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda.",
-				"Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!"
-			],
 			"texto_entre": "Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.",
-			"texto_gana": [
-				"Herminia: Ganas como mi hermano rema: sin parar."
-			],
-			"perras": 300,
 			"texto_despues": [
 				"Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas."
 			]
@@ -362,15 +350,7 @@
 			"nivel": 15,
 			"mote": "Calvorote",
 			"equipo": "zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra",
-			"texto": [
-				"Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda.",
-				"Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!"
-			],
 			"texto_entre": "Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.",
-			"texto_gana": [
-				"Herminia: Ganas como mi hermano rema: sin parar."
-			],
-			"perras": 300,
 			"texto_despues": [
 				"Herminia: El camino a Plasencia es tuyo. Y si bajas a Alcántara, dile a mi hermano que la barca la quiero limpia."
 			]
@@ -384,12 +364,8 @@
 			"nombre": "Aldonza, la cetrera",
 			"si_no_bandera": "hecha_aldonza_buho",
 			"pide": "buho x1",
-			"premio": "caldo:2",
 			"texto": [
-				"Aldonza: ¡Mi Granduque se ha escapado por las almenas! De noche se le ve mejor: busca dos ojos naranjas."
-			],
-			"texto_cumple": [
-				"Aldonza: ¡Aquí estás, granuja! El búho real caza de noche y su ulular se oye desde muy lejos."
+				"Aldonza: De noche se le ve mejor: busca dos ojos naranjas."
 			],
 			"bandera": "hecha_aldonza_buho"
 		},

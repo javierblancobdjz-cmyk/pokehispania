@@ -1,0 +1,21 @@
+# 38. Tipo VENCER «de frente»: la jefa del tramo, Herminia la Buitrera, en el mirador del Salto del Gitano.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# Dice y paga la misión (en el mapa el combate ya no lleva texto, texto_gana ni perras; lo de entre combates sigue en el mapa). Sin requisito: vale también para quien llegue sin haberle dado la lata.
+# Nada más ganarle da la carta para Lucio (MISIONES/39_el_correo_de_herminia.txt), con la Insignia del Tajo. El madroño del premio llega con las plantas (pieza 7).
+
+id: herminia_la_buitrera
+titulo: Herminia la Buitrera
+
+tipo: vencer
+la_da: herminia_buitrera
+despues_de:
+necesita_bandera: vencido_barquero_lucio
+
+rival: herminia_buitrera
+
+resumen: Gana a Herminia la Buitrera, la guía de Monfragüe, en el mirador del Salto del Gitano.
+texto_inicio: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
+texto_fin: Herminia: Ganas como mi hermano rema: sin parar.
+
+recompensa: perras:300
+bandera: vencido_herminia_buitrera

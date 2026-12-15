@@ -64,7 +64,7 @@ sprite: casillas/cartel_arriba
 rotulo: Al monte
 texto: Puente de Alconétar. Al otro lado, el monte de las jaras y, más allá, Monfragüe.
 
-// ---- la montanera (misión 32): tres cochinos escapados por la dehesa; Fulgencio tapa la cancela hasta que se los devuelves. PROVISIONAL
+// ---- la montanera (misión 32): tres cochinos escapados por la dehesa; Fulgencio tapa la cancela hasta que se los devuelves.
 COSA 15,19
 tipo: prueba
 sprite: personas/pastor
@@ -73,9 +73,8 @@ nombre: Fulgencio, el porquero
 pide: cochino x3
 bloquea: si
 se_aparta: 16,21
-premio: unguento:2
-texto: Fulgencio: ¡Mis cochinos! Se me han escapao por la dehesa. Hasta que no estén los tres, no abro la cancela.
-texto_cumple: Fulgencio: ¡Ahí están! De otoño a invierno se ponen hasta arriba de bellota: a eso le decimos la montanera.
+// Lo que dice al empezar y al cumplir, y lo que paga, está en su misión (MISIONES/32_la_montanera.txt).
+texto: Fulgencio: Hasta que no estén los tres cochinos, no abro la cancela.
 texto_despues: Fulgencio: Ha pasao un perro rubio corriendo para el puente. Con más prisa que un cartero.
 
 COSA 3,7

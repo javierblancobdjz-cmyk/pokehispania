@@ -60,6 +60,7 @@ python3 herramientas/misiones.py lista
 | `marca` | Con `suelta: si`: la marca que queda en el Cuaderno (por ejemplo `anillado`). |
 | `secundaria` | `si` = misión secundaria (ver abajo). |
 | `necesita_bandera` | La misión no se ofrece hasta que esa marca esté puesta (por ejemplo `vencido_cetrera_aldonza`: haber ganado ya ese combate). |
+| `caduca_bandera` | Al revés que `necesita_bandera`: la misión ya no se ofrece si esa marca está puesta (la lata de Lucio no se da a quien ya ganó a Herminia). |
 | `cosa`, `cuantas` | Solo en `recoger`: qué clase de cosa y cuántas. Cuentan también las recogidas antes de tener la misión. |
 | `apunte` | Una línea que queda escrita en el Cuaderno de campo (fila «Apuntes», encima de la primera alimaña) al cumplirla. |
 | `bandera_inicio` | Marca que queda puesta ya al EMPEZAR la misión (no al cumplirla). Sirve para abrir la puerta por la que hay que pasar para cumplirla: la llave del Parque del Príncipe en la misión 14. |
@@ -115,6 +116,8 @@ Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloq
 | `S10_de_espaldas_al_ayuntamiento.txt` | De espaldas al Ayuntamiento (`recoger`: limpiar tres manchas de paloma de la estatua de Morales) | La conserje del Ayuntamiento de Badajoz | 30 perras |
 | `S12_la_murga_sin_bombo.txt` | La murga sin bombo (`recoger`: bombo, caja y pito en tres casas del casco; al final, una copla) | El Chano, en la Plaza de España | 40 perras y un ungüento |
 | `S13_lo_que_guarda_la_tierra.txt` | Lo que guarda la tierra (`recoger`: cerámica, moneda y azulejo en la Alcazaba) | La arqueóloga de la Alcazaba | 1 red fina, 30 perras y un apunte |
+| `S18_el_buho_de_aldonza.txt` | El búho de Aldonza (`prueba` de frente, `sola: si`; la 36 del guion de Tajo arriba) | Aldonza, en el castillo de Monfragüe | 2 caldos |
+| `S19_la_zancanegra_sana.txt` | Una Zancanegra sana (`capturar` y soltar; tras `nido_a_salvo`) | La ornitóloga de los Riberos | 2 redes finas |
 
 Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier el 14-12). Una secundaria puede ir `despues_de` otra secundaria (nunca de una de la historia, ni al revés) y poner una `bandera` que solo usen los mapas. Una secundaria de `vencer` solo se cumple sola al ganar si su ficha dice `sola: si`; las demás siguen volviendo a quien las dio. Quien da varias seguidas (Remigio) ofrece la siguiente en la misma conversación en que se cumple la anterior.
 
@@ -151,7 +154,15 @@ Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier e
 | `27_la_foto.txt` | La foto | La cámara trampa del arroyo | Al empezarla (`foto_vista`), la Dra. Blanco en el arroyo y el cabecilla en el paso del norte; al cumplirla (`foto_lince`), Anselmo ya atiende |
 | `28_las_ovejas_de_anselmo.txt` | Las ovejas de Anselmo | Anselmo, el pastor (su propia prueba) | Las ovejas al empezarla (`ovejas_buscadas`); la cancela final de la sierra (`ovejas_anselmo`) |
 | `29_el_barquero_del_tajo.txt` | El barquero del Tajo | El tío Lucio (su propio combate, en Alcántara) | El puente de Alcántara (`vencido_barquero_lucio`) |
-| `30_el_correo_de_herminia.txt` | El correo de Herminia (`llevar` con vuelta; no va `despues_de` ninguna: solo `necesita_bandera: vencido_herminia_buitrera`) | Herminia la Buitrera, nada más ganarle (o al volver a hablarle si ya se le ganó) | Las tres vallas del camino a Plasencia (`hecha_correo_herminia`) |
+| `30_la_lata_de_lucio.txt` | La lata de Lucio (`hablar` con quien la da) | El tío Lucio, nada más ganarle | `lata_lucio` |
+| `31_los_del_selfi.txt` | Los del selfi (`vencer` de frente) | Iker, que tapa el sendero del nido en los Riberos | `nido_a_salvo`; la ornitóloga da la secundaria S19 |
+| `32_la_montanera.txt` | La montanera de Fulgencio (`prueba` de frente) | Fulgencio, en la cancela de Garrovillas | `montanera` |
+| `33_el_puente_que_se_mudo.txt` | El puente que se mudó (`vencer` de frente) | El pescador del puente, en la entrada del monte de las jaras | `vencido_pescador_alconetar` |
+| `34_canelo_en_el_jaral.txt` | Canelo en el jaral (`llegar` al claro del centro) | La Maruja, la colmenera | `canelo_encontrado` |
+| `35_la_guia_herminia.txt` | La guía Herminia (`hablar` con quien la da; necesita `lata_lucio`) | Herminia, en Villarreal de San Carlos | `lata_entregada` |
+| `37_la_anilla_del_buitre.txt` | La anilla del buitre (`prueba` de frente) | Ulpiano, en el camino del mirador | `anilla_leida` |
+| `38_herminia_la_buitrera.txt` | Herminia la Buitrera (`vencer` de frente, jefa del tramo) | Herminia, en el mirador del Salto del Gitano | `vencido_herminia_buitrera` |
+| `39_el_correo_de_herminia.txt` | El correo de Herminia (`llevar` con vuelta; no va `despues_de` ninguna: solo `necesita_bandera: vencido_herminia_buitrera`) | Herminia la Buitrera, nada más ganarle (o al volver a hablarle si ya se le ganó) | Las tres vallas del camino a Plasencia (`hecha_correo_herminia`) |
 
 Los diálogos, la historia del cencerro, la tía Paca, las «perras» y los precios son propuesta (del chat coordinador y de la máquina): están aquí y en `datos/tienda.json` para que Javier los cambie. Lo de las flores de jara con y sin lunares y lo de la trashumancia por la calzada no está contrastado: vale para el juego, no como dato.
 

@@ -176,13 +176,6 @@
 			"nivel": 13,
 			"mote": "Zoom",
 			"equipo": "patirroja:12:Retoque | gazapin:13:Viral",
-			"perras": 110,
-			"texto": [
-				"Iker: Quita, que voy a por la foto del nido. Desde cerquita sale mejor."
-			],
-			"texto_gana": [
-				"Iker: ¡Pues me voy al monte, y allí no me encuentra nadie!"
-			],
 			"texto_despues": [
 				"Iker se ha ido corriendo hacia el monte."
 			]
@@ -196,7 +189,7 @@
 			"nombre": "la ornitóloga",
 			"texto": [
 				"Ornitóloga: Chis, que está empollando.",
-				"La cigüeña negra es tímida: si la molestas, puede dejar el nido. Se mira de lejos y con prismáticos."
+				"Ornitóloga: La cigüeña negra es tímida: si la molestas, puede dejar el nido y perder los huevos. Se mira de lejos y con prismáticos."
 			]
 		},
 		{

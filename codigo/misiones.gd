@@ -46,6 +46,8 @@ func disponible(m: Dictionary) -> bool:
 		return false
 	if str(m.get("necesita_bandera", "")) != "" and not Partida.bandera(str(m["necesita_bandera"])):
 		return false  # «necesita_bandera» en la ficha: no se ofrece hasta que esa marca esté puesta
+	if str(m.get("caduca_bandera", "")) != "" and Partida.bandera(str(m["caduca_bandera"])):
+		return false  # «caduca_bandera» (15-12): ya no se ofrece si esa marca está puesta (la lata de Lucio, a quien ya ganó a Herminia)
 	var antes := str(m.get("despues_de", ""))
 	return antes == "" or (estado(antes) == "hecha" and Tiempo.pasados("mis_" + antes) >= espera_de(m))
 

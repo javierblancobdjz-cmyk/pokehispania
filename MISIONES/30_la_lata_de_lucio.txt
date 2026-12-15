@@ -1,0 +1,22 @@
+# 30. Tipo HABLAR con quien la da: el tío Lucio, ya vencido, da la lata de perrunillas para su hermana Herminia.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# La da nada más ganarle (o al volver a hablarle si ya se le había ganado). Sin «despues_de»: basta vencido_barquero_lucio.
+# La lata con su cuenta (12) y el cuaderno de palabras llegan con las piezas 2 y 3 del encargo: hoy solo queda la marca lata_lucio.
+
+id: lata_de_lucio
+titulo: La lata de Lucio
+
+tipo: hablar
+la_da: barquero_lucio
+despues_de:
+necesita_bandera: vencido_barquero_lucio
+caduca_bandera: vencido_herminia_buitrera
+
+persona: barquero_lucio
+
+resumen: El tío Lucio te da una lata de perrunillas para su hermana Herminia, guía en Monfragüe.
+texto_inicio: Tío Lucio: Ya que vas río arriba, hazme un favor. | Tío Lucio: Mi hermana Herminia es guía en Monfragüe. Llévale esta lata de perrunillas, que las hace mi mujer. | Tío Lucio: Son doce. Las he contado. Y Herminia las va a contar también, que en mi familia nos fiamos poco.
+texto_fin: Te guardas la lata de perrunillas. Doce, contadas.
+
+recompensa:
+bandera: lata_lucio

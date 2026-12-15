@@ -111,9 +111,8 @@ id: ulpiano
 nombre: Ulpiano, el anillador
 si_no_bandera: hecha_ulpiano
 pide: anilla x1
-premio: red_fina:1
-texto: Ulpiano: ¡Hombre! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla.
-texto_cumple: Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas.
+// Lo que dice al empezar y al cumplir, y lo que paga, está en su misión (MISIONES/37_la_anilla_del_buitre.txt).
+texto: Ulpiano: La anilla del buitre negro del alcornoque de enfrente. Se lee con los prismáticos, desde la orilla.
 
 COSA 23,16
 tipo: npc
@@ -209,6 +208,7 @@ COSA 33,14
 tipo: npc
 sprite: personas/guia
 id: herminia_buitrera
+// Lo que dice antes y al perder, y lo que paga, está en su misión (MISIONES/38_herminia_la_buitrera.txt).
 nombre: Herminia la Buitrera
 si_no_bandera: hecha_correo_herminia
 guion: combate
@@ -217,16 +217,14 @@ especie: granduque
 nivel: 15
 mote: Calvorote
 equipo: zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra
-texto: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
 texto_entre: Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.
-texto_gana: Herminia: Ganas como mi hermano rema: sin parar.
-perras: 300
 texto_despues: Herminia: ¿Le has llevado la carta a mi hermano? Hasta entonces, a Plasencia no pasas.
 
 COSA 33,14
 tipo: npc
 sprite: personas/guia
 id: herminia_buitrera
+// Lo que dice antes y al perder, y lo que paga, está en su misión (MISIONES/38_herminia_la_buitrera.txt).
 nombre: Herminia la Buitrera
 si_bandera: hecha_correo_herminia
 guion: combate
@@ -235,10 +233,7 @@ especie: granduque
 nivel: 15
 mote: Calvorote
 equipo: zancanegra:15:Abantillo | uniblanca:16:Capuchón | zancanegra:16:La Negra
-texto: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
 texto_entre: Herminia: El buitre leonado limpia el monte: sin él, el campo olería a cadáver. | Herminia: El alimoche, el abanto, viene de África cada primavera. | Herminia: El buitre negro anida en lo alto de los árboles, no en las peñas.
-texto_gana: Herminia: Ganas como mi hermano rema: sin parar.
-perras: 300
 texto_despues: Herminia: El camino a Plasencia es tuyo. Y si bajas a Alcántara, dile a mi hermano que la barca la quiero limpia.
 
 // ---- el castillo: Aldonza busca su búho (secundaria), revancha después, y el fotógrafo te ve en la cuesta
@@ -249,9 +244,8 @@ id: aldonza_buho
 nombre: Aldonza, la cetrera
 si_no_bandera: hecha_aldonza_buho
 pide: buho x1
-premio: caldo:2
-texto: Aldonza: ¡Mi Granduque se ha escapado por las almenas! De noche se le ve mejor: busca dos ojos naranjas.
-texto_cumple: Aldonza: ¡Aquí estás, granuja! El búho real caza de noche y su ulular se oye desde muy lejos.
+// Lo que dice al empezar y al cumplir, y lo que paga, está en su misión (MISIONES/S18_el_buho_de_aldonza.txt).
+texto: Aldonza: De noche se le ve mejor: busca dos ojos naranjas.
 
 COSA 4,24
 tipo: npc

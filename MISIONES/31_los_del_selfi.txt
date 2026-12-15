@@ -1,0 +1,19 @@
+# 31. Tipo VENCER «de frente»: Iker, el del selfi, tapa el sendero del nido de los Riberos. Empieza al topárselo y se cumple sola al ganarle.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# Jonatán y Vanesa te ven por el camino (sus frases y lo que pagan están en MAPAS/riberos_tajo.txt). Dice y paga la misión (en el mapa Iker ya no lleva texto, texto_gana ni perras). Al ganarle, la ornitóloga lo cuenta.
+
+id: los_del_selfi
+titulo: Los del selfi
+
+tipo: vencer
+la_da: selfi_iker
+despues_de:
+
+rival: selfi_iker
+
+resumen: Tres chavales buscan la foto de un nido en los Riberos. Gana a Iker, el que va a por ella.
+texto_inicio: Iker: Quita, que voy a por la foto del nido. Desde cerquita sale mejor.
+texto_fin: Iker: ¡Pues me voy al monte, y allí no me encuentra nadie! | Ornitóloga: Chis, que está empollando. | Ornitóloga: La cigüeña negra es tímida: si la molestas, puede dejar el nido y perder los huevos. | Ornitóloga: Se mira de lejos y con prismáticos. Tú lo has entendido; ojalá esos tres también.
+
+recompensa: perras:150 | prismaticos:1
+bandera: nido_a_salvo

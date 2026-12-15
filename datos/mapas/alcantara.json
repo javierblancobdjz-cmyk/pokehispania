@@ -344,6 +344,20 @@
 				"Guarda: Desde este mirador se ve el Tajo encajado entre los riscos.",
 				"Guarda: Los buitres lo bajan planeando, pegados a la pared. Si llevas quien sepa Vuelo, puedes probar."
 			]
+		},
+		{
+			"x": 12,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/cazador",
+			"id": "eusebio_alcantara",
+			"nombre": "Eusebio, el cazador",
+			"si_bandera": "vencido_barquero_lucio",
+			"si_no_bandera": "hecha_eusebio",
+			"texto": [
+				"Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas?",
+				"Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero."
+			]
 		}
 	],
 	"mirar": [

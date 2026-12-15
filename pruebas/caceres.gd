@@ -151,7 +151,7 @@ func _correr() -> void:
 	Partida.datos["objetos"]["red_fina"] = 90
 	print("       (la prueba da por hechas las misiones 2 y 3, sube el equipo a nivel 30 y lleva 90 redes finas)")
 	var total: int = Misiones.lista().size()
-	ok(total == 30, "hay 30 misiones (%d)" % total)
+	ok(total == 38, "hay 38 misiones (%d)" % total)
 
 	# ---- misión 5: calzada arriba
 	M.cargar_mapa("merida", 14, 8, "arriba")
@@ -303,6 +303,6 @@ func _correr() -> void:
 	await cuadros(2)
 	ok(reg.sitio_actual() == "caceres" and reg.visitado("llanos") and reg.se_puede_viajar("llanos") and not reg.se_puede_viajar("plasencia"), "región: Cáceres y los Llanos visitados; Plasencia sigue sin mapa")
 	P.cerrar(reg)
-	ok(str(Misiones.diario().back()).contains("Cumplidas (11 de 30)"), "diario: %s" % str(Misiones.diario().back()))
+	ok(str(Misiones.diario().back()).contains("Cumplidas (11 de 38)"), "diario: %s" % str(Misiones.diario().back()))
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
 	get_tree().quit()

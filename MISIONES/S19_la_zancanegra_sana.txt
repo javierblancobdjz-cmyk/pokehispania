@@ -1,0 +1,22 @@
+# S19. SECUNDARIA, tipo CAPTURAR y soltar: el encargo de la ornitóloga de los Riberos, una vez a salvo el nido.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+
+id: la_zancanegra_sana
+titulo: Una Zancanegra sana
+
+tipo: capturar
+secundaria: si
+la_da: ornitologa_riberos
+despues_de:
+necesita_bandera: nido_a_salvo
+
+alimana: zancanegra
+suelta: si
+
+resumen: Captura una Zancanegra y enséñasela a la ornitóloga de los Riberos: mira que esté sana y la sueltas.
+texto_inicio: Ornitóloga: Si consigues capturar una Zancanegra, tráemela un momento: miro que esté sana y la sueltas.
+texto_pendiente: Ornitóloga: Las Zancanegras andan por los cortados del río. Con calma, que son tímidas.
+texto_fin: Ornitóloga: Está sana: buen peso y las plumas enteras. Venga, a volar. | La Zancanegra echa a volar río arriba.
+
+recompensa: red_fina:2
+bandera:

@@ -1,4 +1,4 @@
-# 30. Tipo LLEVAR, con vuelta: la carta de Herminia la Buitrera (MAPAS/salto_gitano.txt) a su hermano, el tío Lucio, el barquero
+# 39 (antes fichero 30; el id no cambia). Tipo LLEVAR, con vuelta: la carta de Herminia la Buitrera (MAPAS/salto_gitano.txt) a su hermano, el tío Lucio, el barquero
 # de Alcántara (desde el 15-12 al otro lado del puente, en MAPAS/riberos_tajo.txt), y volver con la respuesta. Al cumplirla queda hecha_correo_herminia, que quita las tres
 # vallas del camino a Plasencia (salto_gitano 1,4-6). Arreglo urgente del 15-12 (D-POKEHISPANIA-CORREO-HERMINIA): las vallas
 # esperaban esa marca y ninguna misión la ponía.

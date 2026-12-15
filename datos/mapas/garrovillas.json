@@ -157,12 +157,8 @@
 			"pide": "cochino x3",
 			"bloquea": "si",
 			"se_aparta": "16,21",
-			"premio": "unguento:2",
 			"texto": [
-				"Fulgencio: ¡Mis cochinos! Se me han escapao por la dehesa. Hasta que no estén los tres, no abro la cancela."
-			],
-			"texto_cumple": [
-				"Fulgencio: ¡Ahí están! De otoño a invierno se ponen hasta arriba de bellota: a eso le decimos la montanera."
+				"Fulgencio: Hasta que no estén los tres cochinos, no abro la cancela."
 			],
 			"texto_despues": [
 				"Fulgencio: Ha pasao un perro rubio corriendo para el puente. Con más prisa que un cartero."

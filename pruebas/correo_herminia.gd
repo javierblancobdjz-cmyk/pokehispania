@@ -429,6 +429,7 @@ func _correr() -> void:
 	for b in ["vencido_herminia_buitrera", "hecha_correo_herminia"]:
 		Partida.datos["banderas"].erase(b)
 	Partida.datos["misiones"].erase("correo_herminia")
+	Partida.datos["misiones"].erase("herminia_la_buitrera")  # la 38 (15-12): lo que dice antes y al perder está en su misión
 	for ind in Partida.datos["equipo"]:
 		Alimana.curar(ind)
 	await a_herminia()

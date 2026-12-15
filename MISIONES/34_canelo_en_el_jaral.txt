@@ -1,0 +1,21 @@
+# 34. Tipo LLEGAR: la da la Maruja, la colmenera, a la entrada del monte de las jaras; se cumple sola al llegar al claro del centro, donde está Canelo.
+# Tramo 5 «Tajo arriba» (D-POKEHISPANIA-TAJO-ARRIBA-TEXTOS, pieza 1, 15-12). Textos del guion de Javier (Drive, tajo_arriba_2026-12-14), ya con Herminia y la Maruja.
+# En el claro se recoge a Canelo (te sigue hasta Eusebio, en Villarreal) y los lazos del furtivo (para los agentes): eso lo lleva el mapa (MAPAS/jaraltajo_centro.txt).
+
+id: canelo_en_el_jaral
+titulo: Canelo en el jaral
+
+tipo: llegar
+la_da: maruja
+despues_de:
+necesita_bandera: vencido_barquero_lucio
+
+lugar: jaraltajo_centro
+
+resumen: Un perro rubio ha entrado en el monte de las jaras detrás de un enjambre. Sigue el zumbido de las abejas hasta dar con él.
+texto_inicio: La Maruja: Se me ha ido un enjambre al monte, y un perro rubio ha entrao detrás ladrando. | La Maruja: Las abejas saben el camino: ve donde zumben. | La Maruja: La jara pega más que un chicle en la suela. Eso es el ládano, su resina.
+texto_pendiente: La Maruja: Las abejas saben el camino: ve donde zumben.
+texto_fin: Un claro entre las jaras. Se oye un gañido. | ¡Es Canelo! Y, al lado, el escondite del furtivo.
+
+recompensa: perras:100
+bandera: canelo_encontrado

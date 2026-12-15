@@ -109,13 +109,6 @@
 			"nivel": 12,
 			"mote": "Bocón",
 			"equipo": "galapozo:12:Lenta | barbillo:12:Plata",
-			"perras": 110,
-			"texto": [
-				"Pescador: Vengo del puente, de echar la caña, y por esta vereda no entra nadie sin pelear. Si quieres pasar, gáname."
-			],
-			"texto_gana": [
-				"Pescador: Bueno, pasa. El puente de Alconétar lo hicieron los romanos en otro sitio, y cuando hicieron el pantano lo desmontaron piedra a piedra y lo montaron ahí."
-			],
 			"texto_despues": [
 				"Pescador: Esto es el monte de las jaras. El que entra sin saber, sale con barba."
 			]

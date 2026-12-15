@@ -724,6 +724,192 @@
 			"rival": "barquero_lucio"
 		},
 		{
+			"id": "lata_de_lucio",
+			"titulo": "La lata de Lucio",
+			"tipo": "hablar",
+			"la_da": "barquero_lucio",
+			"despues_de": "",
+			"resumen": "El tío Lucio te da una lata de perrunillas para su hermana Herminia, guía en Monfragüe.",
+			"texto_inicio": "Tío Lucio: Ya que vas río arriba, hazme un favor. | Tío Lucio: Mi hermana Herminia es guía en Monfragüe. Llévale esta lata de perrunillas, que las hace mi mujer. | Tío Lucio: Son doce. Las he contado. Y Herminia las va a contar también, que en mi familia nos fiamos poco.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Te guardas la lata de perrunillas. Doce, contadas.",
+			"recompensa": [],
+			"bandera": "lata_lucio",
+			"vuelve": false,
+			"persona": "barquero_lucio",
+			"necesita_bandera": "vencido_barquero_lucio",
+			"caduca_bandera": "vencido_herminia_buitrera"
+		},
+		{
+			"id": "los_del_selfi",
+			"titulo": "Los del selfi",
+			"tipo": "vencer",
+			"la_da": "selfi_iker",
+			"despues_de": "",
+			"resumen": "Tres chavales buscan la foto de un nido en los Riberos. Gana a Iker, el que va a por ella.",
+			"texto_inicio": "Iker: Quita, que voy a por la foto del nido. Desde cerquita sale mejor.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Iker: ¡Pues me voy al monte, y allí no me encuentra nadie! | Ornitóloga: Chis, que está empollando. | Ornitóloga: La cigüeña negra es tímida: si la molestas, puede dejar el nido y perder los huevos. | Ornitóloga: Se mira de lejos y con prismáticos. Tú lo has entendido; ojalá esos tres también.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 150
+				},
+				{
+					"objeto": "prismaticos",
+					"cuantos": 1
+				}
+			],
+			"bandera": "nido_a_salvo",
+			"vuelve": false,
+			"rival": "selfi_iker"
+		},
+		{
+			"id": "la_montanera",
+			"titulo": "La montanera de Fulgencio",
+			"tipo": "prueba",
+			"la_da": "fulgencio",
+			"despues_de": "",
+			"resumen": "Devuelve a Fulgencio, el porquero, sus tres cochinos, sueltos por la dehesa de Garrovillas.",
+			"texto_inicio": "Fulgencio: ¡Mis cochinos! Se me han escapao por la dehesa. Hasta que no estén los tres, no abro la cancela.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Fulgencio: ¡Ahí están! De otoño a invierno se ponen hasta arriba de bellota: a eso le decimos la montanera. | Fulgencio: Un cochino de montanera se come siete kilos de bellota al día, y hay quien dice que diez. Yo, con dos perrunillas, me apaño. | Fulgencio: Ha pasao un perro rubio corriendo hacia el puente.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 80
+				},
+				{
+					"objeto": "unguento",
+					"cuantos": 2
+				}
+			],
+			"bandera": "montanera",
+			"vuelve": false,
+			"prueba": "fulgencio",
+			"necesita_bandera": "vencido_barquero_lucio"
+		},
+		{
+			"id": "el_puente_que_se_mudo",
+			"titulo": "El puente que se mudó",
+			"tipo": "vencer",
+			"la_da": "pescador_alconetar",
+			"despues_de": "",
+			"resumen": "Gana al pescador del puente de Alconétar, que no deja entrar al monte de las jaras.",
+			"texto_inicio": "Pescador: Vengo del puente, de echar la caña, y por esta vereda no entra nadie sin pelear. Si quieres pasar, gáname.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Pescador: Bueno, pasa. El puente de Alconétar lo hicieron los romanos, para que la Vía de la Plata cruzara el Tajo. | Pescador: Cuando hicieron el pantano iba a quedar debajo del agua, así que lo desmontaron piedra a piedra y lo volvieron a montar donde está. | Pescador: Esto es el monte de las jaras. El que entra sin saber, sale con barba.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 110
+				}
+			],
+			"bandera": "vencido_pescador_alconetar",
+			"vuelve": false,
+			"rival": "pescador_alconetar",
+			"necesita_bandera": "vencido_barquero_lucio"
+		},
+		{
+			"id": "canelo_en_el_jaral",
+			"titulo": "Canelo en el jaral",
+			"tipo": "llegar",
+			"la_da": "maruja",
+			"despues_de": "",
+			"resumen": "Un perro rubio ha entrado en el monte de las jaras detrás de un enjambre. Sigue el zumbido de las abejas hasta dar con él.",
+			"texto_inicio": "La Maruja: Se me ha ido un enjambre al monte, y un perro rubio ha entrao detrás ladrando. | La Maruja: Las abejas saben el camino: ve donde zumben. | La Maruja: La jara pega más que un chicle en la suela. Eso es el ládano, su resina.",
+			"texto_pendiente": "La Maruja: Las abejas saben el camino: ve donde zumben.",
+			"texto_persona": "",
+			"texto_fin": "Un claro entre las jaras. Se oye un gañido. | ¡Es Canelo! Y, al lado, el escondite del furtivo.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 100
+				}
+			],
+			"bandera": "canelo_encontrado",
+			"vuelve": false,
+			"lugar": {
+				"mapa": "jaraltajo_centro"
+			},
+			"necesita_bandera": "vencido_barquero_lucio"
+		},
+		{
+			"id": "la_guia_herminia",
+			"titulo": "La guía Herminia",
+			"tipo": "hablar",
+			"la_da": "herminia_villarreal",
+			"despues_de": "",
+			"resumen": "Dale a Herminia, la guía de Villarreal de San Carlos, la lata de perrunillas de su hermano Lucio.",
+			"texto_inicio": "Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver... | Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Herminia: Este pueblo lo mandó hacer el rey Carlos III para que los viajeros tuvieran dónde dormir sin miedo a los bandoleros. | Herminia: Te espero en el mirador del Salto del Gitano. Allí se ve quién sabe de bichos.",
+			"recompensa": [
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "lata_entregada",
+			"vuelve": false,
+			"persona": "herminia_villarreal",
+			"necesita_bandera": "lata_lucio",
+			"caduca_bandera": "vencido_herminia_buitrera"
+		},
+		{
+			"id": "la_anilla_del_buitre",
+			"titulo": "La anilla del buitre",
+			"tipo": "prueba",
+			"la_da": "ulpiano",
+			"despues_de": "",
+			"resumen": "Lee con los prismáticos, desde la orilla, la anilla del buitre negro que le interesa a Ulpiano.",
+			"texto_inicio": "Ulpiano: ¡Hombre, el de los Llanos! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Ulpiano: ¡Es uno de los míos! Lo anillé de pollo en un nido de por aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. | Ulpiano: Los buitres no saben de rayas: vuelan cientos de kilómetros buscando comida. | Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 100
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "anilla_leida",
+			"vuelve": false,
+			"prueba": "ulpiano",
+			"necesita_bandera": "vencido_barquero_lucio"
+		},
+		{
+			"id": "herminia_la_buitrera",
+			"titulo": "Herminia la Buitrera",
+			"tipo": "vencer",
+			"la_da": "herminia_buitrera",
+			"despues_de": "",
+			"resumen": "Gana a Herminia la Buitrera, la guía de Monfragüe, en el mirador del Salto del Gitano.",
+			"texto_inicio": "Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Herminia: Ganas como mi hermano rema: sin parar.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 300
+				}
+			],
+			"bandera": "vencido_herminia_buitrera",
+			"vuelve": false,
+			"rival": "herminia_buitrera",
+			"necesita_bandera": "vencido_barquero_lucio"
+		},
+		{
 			"id": "correo_herminia",
 			"titulo": "El correo de Herminia",
 			"tipo": "llevar",
@@ -1170,6 +1356,54 @@
 			"necesita_bandera": "inicial_elegido"
 		},
 		{
+			"id": "el_buho_de_aldonza",
+			"titulo": "El búho de Aldonza",
+			"tipo": "prueba",
+			"la_da": "aldonza_buho",
+			"despues_de": "",
+			"resumen": "El búho real de Aldonza se ha escapado por las almenas del castillo de Monfragüe. Búscalo: de noche se le ven los ojos.",
+			"texto_inicio": "Aldonza: ¡Mi Granduque se ha escapado por las almenas! He venido a enseñarle las rapaces del parque y mira. | Aldonza: De noche se le ve mejor: busca dos ojos naranjas.",
+			"texto_pendiente": "",
+			"texto_persona": "",
+			"texto_fin": "Aldonza: ¡Aquí estás, granuja! El búho real caza de noche, y su ulular se oye desde muy lejos.",
+			"recompensa": [
+				{
+					"objeto": "caldo",
+					"cuantos": 2
+				}
+			],
+			"bandera": "buho_devuelto",
+			"vuelve": false,
+			"prueba": "aldonza_buho",
+			"sola": true,
+			"secundaria": true
+		},
+		{
+			"id": "la_zancanegra_sana",
+			"titulo": "Una Zancanegra sana",
+			"tipo": "capturar",
+			"la_da": "ornitologa_riberos",
+			"despues_de": "",
+			"resumen": "Captura una Zancanegra y enséñasela a la ornitóloga de los Riberos: mira que esté sana y la sueltas.",
+			"texto_inicio": "Ornitóloga: Si consigues capturar una Zancanegra, tráemela un momento: miro que esté sana y la sueltas.",
+			"texto_pendiente": "Ornitóloga: Las Zancanegras andan por los cortados del río. Con calma, que son tímidas.",
+			"texto_persona": "",
+			"texto_fin": "Ornitóloga: Está sana: buen peso y las plumas enteras. Venga, a volar. | La Zancanegra echa a volar río arriba.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"suelta": true,
+			"marca": "",
+			"alimana": "zancanegra",
+			"secundaria": true,
+			"necesita_bandera": "nido_a_salvo"
+		},
+		{
 			"id": "garbanzo",
 			"titulo": "Garbanzo",
 			"tipo": "recoger",
@@ -1469,6 +1703,12 @@
 			"mapa": "alcantara",
 			"x": 6,
 			"y": 7
+		},
+		"eusebio_alcantara": {
+			"nombre": "Eusebio, el cazador",
+			"mapa": "alcantara",
+			"x": 12,
+			"y": 1
 		},
 		"a11_turista_33": {
 			"nombre": "un turista",

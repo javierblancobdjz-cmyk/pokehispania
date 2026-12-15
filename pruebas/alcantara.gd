@@ -348,7 +348,7 @@ func _correr() -> void:
 	var ids: Array = []
 	for m in lista.slice(19, 29):
 		ids.append(m["id"])
-	ok(lista.size() == 30 and str(lista[29]["id"]) == "correo_herminia" and ids == ["cancela_del_norte", "paso_canadiense", "castillo_de_alburquerque", "sin_conejos_no_hay_lince", "el_descorche", "pistas_y_lazos", "siguiendo_las_huellas", "la_foto", "ovejas_de_anselmo", "barquero_del_tajo"], "hay 30 misiones (la 30, el correo de Herminia, ya en Monfragüe): las diez de la ruta van de la 20 a la 29, por su orden (%d)" % lista.size())
+	ok(lista.size() == 38 and str(lista[37]["id"]) == "correo_herminia" and str(lista[29]["id"]) == "lata_de_lucio" and ids == ["cancela_del_norte", "paso_canadiense", "castillo_de_alburquerque", "sin_conejos_no_hay_lince", "el_descorche", "pistas_y_lazos", "siguiendo_las_huellas", "la_foto", "ovejas_de_anselmo", "barquero_del_tajo"], "hay 38 misiones (de la 30 a la 38, Tajo arriba; la última, el correo de Herminia): las diez de la ruta van de la 20 a la 29, por su orden (%d)" % lista.size())
 	var cadena := true
 	for k in range(19, 29):
 		if str(lista[k].get("despues_de", "")) != str(lista[k - 1]["id"]):
@@ -938,9 +938,11 @@ func _correr() -> void:
 	await cuadros(2)
 	var todas := true
 	for m in Misiones.lista():
-		if Misiones.estado(m["id"]) != "hecha" and str(m["id"]) != "correo_herminia":   # la 30 es de Monfragüe: aún no se ha ganado a Herminia
+		if Misiones.estado(m["id"]) != "hecha" and Misiones.lista().find(m) < 30:   # de la 31 en adelante es Tajo arriba: aún no se ha ido
 			todas = false
-	ok(todas and Misiones.paso_siguiente("alcantara").is_empty(), "las 29 misiones hasta Alcántara están hechas y la flecha ya no señala nada")
+	var sigue: Dictionary = Misiones.paso_siguiente("alcantara")
+	print("       (siguiente paso: %s)" % str(sigue).substr(0, 160))
+	ok(todas and Misiones.estado("lata_de_lucio") == "hecha" and Partida.bandera("lata_lucio"), "las 29 misiones hasta Alcántara están hechas y Lucio ya ha dado la lata (la 30)")
 
 	# ---- después: la partida guardada y vuelta a cargar recuerda todo
 	ok(Partida.guardar() and Partida.cargar(), "la partida se guarda y se vuelve a cargar")
