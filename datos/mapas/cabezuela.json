@@ -156,50 +156,6 @@
 			]
 		},
 		{
-			"x": 24,
-			"y": 12,
-			"tipo": "npc",
-			"sprite": "personas/abuelo",
-			"id": "abuelo_balcon",
-			"nombre": "el abuelo del balcón",
-			"guion": "combate",
-			"vista": 4,
-			"mira": "abajo",
-			"especie": "granduque",
-			"nivel": 18,
-			"mote": "Balcón",
-			"equipo": "barbona:18:Barbas",
-			"perras": 150,
-			"texto": [
-				"Abuelo: Desde aquí veo todo el valle. Y a ti, que no te escondes nada."
-			],
-			"texto_gana": [
-				"Abuelo: De chico saltábamos por encima de las salamandras en la garganta. Tráeme una de noche, que quiero verla otra vez."
-			]
-		},
-		{
-			"x": 27,
-			"y": 9,
-			"tipo": "npc",
-			"sprite": "personas/turista",
-			"id": "ciclista",
-			"nombre": "la ciclista",
-			"guion": "combate",
-			"vista": 3,
-			"mira": "abajo",
-			"especie": "patirroja",
-			"nivel": 18,
-			"mote": "Pedales",
-			"equipo": "crotora:18:Puerto | barbillo:18:Bajada",
-			"perras": 150,
-			"texto": [
-				"Ciclista: ¡Llevo tres puertos de montaña y aún me quedan ganas!"
-			],
-			"texto_gana": [
-				"Ciclista: Si quieres, te llevo las cestas a la cooperativa. Yo bajo volando."
-			]
-		},
-		{
 			"x": 18,
 			"y": 17,
 			"tipo": "npc",

@@ -436,20 +436,33 @@ func _correr() -> void:
 	r = await ir_y_hablar(1, 4, "abajo")
 	ok(Misiones.estado("campeon_del_barrio") == "activa" and el_combate() == null, "sin ganarle, el campeón espera")
 	marca = vistos.size()
-	r = await ir_y_hablar(3, 4, "abajo")
+	# 15-12: dentro de las casas no se pelea. Las tres alimañas del campeón esperan en los Llanos desde que él te reta.
+	ok(M.objeto_en(3, 5) == null and Partida.bandera("campeon_retado"), "en la posada ya no están sus alimañas, y al retarte queda la bandera campeon_retado")
+	M.cargar_mapa("llanos", 10, 9, "arriba")
+	await cuadros(3)
+	P.pulsar("aceptar")
+	await pasar_textos()
+	r = "llega"
 	var c = el_combate()
 	var bien3: bool = c != null and not c.captura_fija and c.rival["especie"] == "gazapin" and c.rival["nivel"] == 9 and Alimana.nombre(c.rival) == "Orejas" and c.reserva.size() == 2
 	if bien3:
 		bien3 = c.reserva[0]["especie"] == "pinchurro" and c.reserva[0]["nivel"] == 9 and Alimana.nombre(c.reserva[0]) == "Púas" and c.reserva[1]["especie"] == "anillona" and c.reserva[1]["nivel"] == 10 and Alimana.nombre(c.reserva[1]) == "Sombra"
-	ok(r == "llega" and bien3, "sus tres alimañas, al otro lado de la mesa: Orejas (Gazapín 9), Púas (Pinchurro 9) y Sombra (Anillona 10)")
+	ok(r == "llega" and bien3, "sus tres alimañas, en los Llanos: Orejas (Gazapín 9), Púas (Pinchurro 9) y Sombra (Anillona 10)")
 	var r3: String = await combatir()
 	ok(r3 == "victoria" and Partida.bandera("vencido_campeon_del_barrio") and Partida.cuantos("perras") == perras and dicho("Campeón: Hoy me dolía un poco la muñeca.", marca), "se le gana (%s); el combate no da perras: las da la misión" % r3)
 	marca = vistos.size()
+	M.cargar_mapa("posada", 1, 4, "abajo")
+	await cuadros(3)
 	r = await ir_y_hablar(1, 4, "abajo")
 	ok(r == "llega" and Misiones.estado("campeon_del_barrio") == "hecha" and Partida.cuantos("perras") == perras + 150 and dicho("Misión cumplida: «El campeón del barrio». Recibes 150 perras.", marca), "S3 cumplida al volver a hablarle: 150 perras")
 	marca = vistos.size()
-	r = await ir_y_hablar(3, 4, "abajo")
-	ok(el_combate() == null and dicho("Orejas, Púas y Sombra descansan debajo de la mesa.", marca), "ya vencidas, sus alimañas no vuelven a combatir")
+	M.cargar_mapa("llanos", 10, 9, "arriba")
+	await cuadros(3)
+	P.pulsar("aceptar")
+	await pasar_textos()
+	ok(el_combate() == null and dicho("Orejas, Púas y Sombra descansan a la sombra.", marca), "ya vencidas, sus alimañas no vuelven a combatir")
+	M.cargar_mapa("posada", 4, 5, "abajo")
+	await cuadros(3)
 	ok(not M.transitable(7, 1) and not M.transitable(8, 1) and not M.transitable(2, 5), "los barriles y la mesa no se atraviesan")
 	await salir("posada", 17, 25)
 
@@ -508,28 +521,35 @@ func _correr() -> void:
 
 	# ---- S5 · la halconera: «La revancha» (vencer), ya con la cetrera vencida
 	await entrar("halconera", 21, 5, "HALCONERA")
-	ok(not cosa("aldonza_halconera").is_empty() and not cosa("revancha_aldonza").is_empty() and Misiones.disponible(m5) and Misiones.marca(cosa("aldonza_halconera")) == "!", "con la cetrera vencida, Aldonza y sus aves están en la halconera y ella lleva el aviso de misión")
+	ok(not cosa("aldonza_halconera").is_empty() and cosa("revancha_aldonza").is_empty() and Misiones.disponible(m5) and Misiones.marca(cosa("aldonza_halconera")) == "!", "con la cetrera vencida, Aldonza está en la halconera (sus aves, ya no: pelean en los Llanos) y lleva el aviso de misión")
 	marca = vistos.size()
 	r = await ir_y_hablar(2, 5, "arriba")
-	ok(dicho("Mozo: Desde que le ganaste entrena aquí dentro.", marca), "el mozo dice su frase nueva")
+	ok(dicho("Mozo: Desde que le ganaste no para de entrenar.", marca), "el mozo dice su frase nueva")
 	marca = vistos.size()
 	perras = Partida.cuantos("perras")
 	r = await ir_y_hablar(6, 4, "arriba")
-	ok(r == "llega" and Misiones.estado("la_revancha") == "activa" and dicho("Aldonza: Me ganaste en la muralla. Aquí dentro es otra cosa.", marca), "Aldonza da «La revancha» con su frase")
+	ok(r == "llega" and Misiones.estado("la_revancha") == "activa" and dicho("Aldonza: Me ganaste una vez. Con viento de cara es otra cosa.", marca), "Aldonza da «La revancha» con su frase")
 	marca = vistos.size()
-	r = await ir_y_hablar(7, 4, "arriba")
+	# 15-12: la revancha ya no es dentro de la halconera sino en los Llanos.
+	M.cargar_mapa("llanos", 16, 1, "derecha")
+	await cuadros(3)
+	P.pulsar("aceptar")
+	await pasar_textos()
+	r = "llega"
 	c = el_combate()
 	var bien5: bool = c != null and not c.captura_fija and c.rival["especie"] == "uniblanca" and c.rival["nivel"] == 10 and Alimana.nombre(c.rival) == "Chispa" and c.reserva.size() == 3
 	if bien5:
 		bien5 = c.reserva[0]["especie"] == "granduque" and c.reserva[0]["nivel"] == 11 and Alimana.nombre(c.reserva[0]) == "Don Mochuelo" and c.reserva[1]["especie"] == "barbona" and c.reserva[1]["nivel"] == 11 and Alimana.nombre(c.reserva[1]) == "La Gorda" and c.reserva[2]["especie"] == "zancanegra" and c.reserva[2]["nivel"] == 11 and Alimana.nombre(c.reserva[2]) == "Sotana"
 	var muralla: Dictionary = {}
-	for o in Datos.mapa("caceres")["objetos"]:
+	for o in Datos.mapa("llanos")["objetos"]:
 		if str(o.get("id", "")) == "cetrera_aldonza":
 			muralla = o
 	ok(r == "llega" and bien5 and int(muralla.get("nivel", 0)) == 7, "la revancha: Chispa (10), Don Mochuelo (11), La Gorda (11) y una cuarta, Sotana (Zancanegra 11); en la muralla eran 7, 8 y 8")
 	var r5: String = await combatir()
-	ok(r5 == "victoria" and Partida.bandera("vencido_revancha_aldonza") and Partida.cuantos("perras") == perras and dicho("Aldonza: ...Otra vez. Y esta vez en mi casa.", marca) and M.objeto_en(7, 3) == null, "se le gana otra vez (%s); el combate no da perras y las aves vuelven a su sitio" % r5)
+	ok(r5 == "victoria" and Partida.bandera("vencido_revancha_aldonza") and Partida.cuantos("perras") == perras and dicho("Aldonza: ...Otra vez. Y esta vez a campo abierto.", marca) and M.objeto_en(17, 1) == null, "se le gana otra vez (%s); el combate no da perras y las aves se retiran" % r5)
 	marca = vistos.size()
+	M.cargar_mapa("halconera", 6, 4, "arriba")
+	await cuadros(3)
 	r = await ir_y_hablar(6, 4, "arriba")
 	ok(r == "llega" and Misiones.estado("la_revancha") == "hecha" and Partida.cuantos("perras") == perras + 300 and dicho("Misión cumplida: «La revancha». Recibes 300 perras.", marca), "S5 cumplida al volver a hablarle: 300 perras")
 	await salir("halconera", 21, 5)

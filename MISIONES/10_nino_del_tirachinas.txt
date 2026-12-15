@@ -3,6 +3,7 @@
 # Al cumplirla queda la bandera nido_puesto: se quita el nido caído, sale la Crotora en lo alto del campanario
 # y aparece la Dra. Blanco en la charca de los Llanos.
 
+# 15-12 (combates solo en zona salvaje): el niño ya no está junto a la muralla sino en los Llanos, a la salida de Cáceres.
 id: nino_del_tirachinas
 titulo: El niño del tirachinas
 
@@ -12,9 +13,9 @@ despues_de: sarmientos_del_banco
 
 rival: nino_tirachinas
 
-resumen: Convence al niño del tirachinas, junto a la muralla, y vuelve con el campanero.
+resumen: Convence al niño del tirachinas, que anda por los Llanos, a la salida de Cáceres, y vuelve con el campanero.
 texto_inicio: Campanero: Queda el chiquillo. Anda todo el día con el tirachinas apuntando a las palomas, a las farolas y a mí. | Campanero: La horquilla de ese tirachinas es de buena madera. A ver si se la sacas. Por las buenas, eh. Que es un crío.
-texto_pendiente: Campanero: Junto a la muralla. Si oyes ¡fiu! y luego ¡clonc!, es por ahí.
+texto_pendiente: Campanero: Ha salido a los Llanos, por la puerta del sur. Si oyes ¡fiu! y luego ¡clonc!, es por ahí.
 texto_fin: Campanero: ¿La horquilla? ¿Por las buenas? Tú tienes mano. | El campanero sube con el saco de ramas. El niño sube detrás con su horquilla. Tú subes detrás del niño, por si acaso. | Un rato después hay un nido nuevo en la torre: higuera, sarmientos y, en el centro, una horquilla de olmo. | Las dos cigüeñas se posan, echan la cabeza atrás y crotoran: clac-clac-clac-clac. Media plaza aplaude. La otra media ya está acostumbrada. | Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle. | Campanero: Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú.
 
 recompensa: perras:60 | red_fina:1

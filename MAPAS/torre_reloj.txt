@@ -35,22 +35,6 @@ premio: caldo:1
 texto: Relojero: ¡El Abuelo Mayorga no da las horas! Algo atasca la maquinaria.
 texto_cumple: Relojero: ¡Un nido de grajillas! Anidan en huecos de torres y muros, y se llevan cualquier ramita a casa. Suéltalas en la muralla, que allí no molestan.
 
-COSA 4,2
-tipo: npc
-sprite: personas/vecino
-id: relojero_reto
-nombre: el relojero
-guion: combate
-si_bandera: hecha_relojero
-especie: crotora
-nivel: 16
-mote: Grajina
-equipo: uniblanca:16:Cuco
-perras: 140
-texto: Relojero: Antes de bajar, a ver si tienes pulso.
-texto_gana: Relojero: Toma este reloj de bolsillo: te dirá la hora, para saber cuándo sale cada bicho.
-texto_despues: Relojero: Cuentan que el nuestro da las horas y el de Badajoz ni se mueve. Díselo al tío Ceferino, a ver qué contesta.
-
 COSA 1,3
 tipo: recoger
 sprite: casillas/mata
@@ -68,3 +52,12 @@ tipo: recoger
 sprite: casillas/mata
 objeto_mision: ramita
 texto: La última ramita. Ya se oye otra vez el tic-tac.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): el relojero ya no pelea después de su prueba: solo habla.
+COSA 4,2
+tipo: npc
+sprite: personas/vecino
+id: relojero_reto
+nombre: el relojero
+si_bandera: hecha_relojero
+texto: Relojero: Cuentan que el nuestro da las horas y el de Badajoz ni se mueve. Díselo al tío Ceferino, a ver qué contesta.

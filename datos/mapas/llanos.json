@@ -294,6 +294,114 @@
 			"texto": [
 				"Al sur, Mérida."
 			]
+		},
+		{
+			"x": 11,
+			"y": 1,
+			"tipo": "npc",
+			"sprite": "personas/nino_tirachinas",
+			"id": "nino_tirachinas",
+			"nombre": "el niño del tirachinas",
+			"si_no_bandera": "muralla_ganada",
+			"guion": "combate",
+			"especie": "bueyerita",
+			"nivel": 6,
+			"perras": 30,
+			"texto": [
+				"Niño: ¿Mi tirachinas? Ni hablar. Es el mejor de Cáceres. Le di a un cartel a veinte pasos.",
+				"Niño: Si me ganas, a lo mejor. ¡Mi garcilla es la más rápida del barrio!"
+			],
+			"texto_gana": [
+				"Niño: Jo. Vale. Tus alimañas te hacen caso porque las cuidas, ¿no?",
+				"Tú le cuentas que las cigüeñas, los cernícalos y casi todos los pájaros están protegidos, y que una piedra puede romperle un ala a uno para siempre.",
+				"Niño: ...Yo a los pájaros nunca les daba. Casi nunca. Bueno, toma la horquilla. Es de olmo.",
+				"Niño: ¿Me dejas que ponga yo la primera rama?"
+			],
+			"texto_despues": [
+				"Niño: Ahora apunto pájaros en una libreta. Llevo cuarenta y tres cigüeñas.",
+				"Y una paloma con una pata coja, que no sé si cuenta."
+			]
+		},
+		{
+			"x": 17,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "alimanas/granduque",
+			"id": "cetrera_aldonza",
+			"nombre": "las aves de la cetrera Aldonza",
+			"si_no_bandera": "vencido_cetrera_aldonza",
+			"guion": "combate",
+			"especie": "uniblanca",
+			"nivel": 7,
+			"mote": "Chispa",
+			"equipo": "granduque:8:Don Mochuelo | barbona:8:La Gorda",
+			"texto_entre": "Aldonza: Bien. Pero de noche no ves venir a Don Mochuelo. | Aldonza: ¿Tampoco? Pues aquí viene la Gorda. No es de cetrería. Vino sola y no se quiere ir. Come muchísimo.",
+			"perras": 200,
+			"entrada": "jefe",
+			"al_perder": "caceres 4,4 arriba",
+			"texto": [
+				"Se oye un silbido desde la muralla. Chispa, un cernícalo primilla con las uñas blancas, baja en picado y se planta delante de ti.",
+				"La voz de Aldonza llega de lejos: ¡Combate en el llano! Las reglas son las del cielo: aquí manda quien mejor vuela."
+			],
+			"texto_gana": [
+				"Aldonza: ...Vale. Me has ganado limpio.",
+				"Aldonza: La Gorda se va a enfadar conmigo. Hoy no le doy el postre, por floja."
+			],
+			"si_bandera": "collar_puesto"
+		},
+		{
+			"x": 17,
+			"y": 1,
+			"tipo": "cosa",
+			"sprite": "alimanas/uniblanca",
+			"id": "revancha_aldonza",
+			"nombre": "las aves de Aldonza, en la halconera",
+			"si_bandera": "vencido_cetrera_aldonza",
+			"si_no_bandera": "vencido_revancha_aldonza",
+			"guion": "combate",
+			"especie": "uniblanca",
+			"nivel": 10,
+			"mote": "Chispa",
+			"equipo": "granduque:11:Don Mochuelo | barbona:11:La Gorda | zancanegra:11:Sotana",
+			"texto_entre": "Aldonza: Don Mochuelo, que para él siempre es de noche. | Aldonza: ¡La Gorda! Hoy ha desayunado dos veces. | Aldonza: Y a esta no la conoces. Sotana: toda de negro y muy suya.",
+			"entrada": "jefe",
+			"al_perder": "caceres 21,6 abajo",
+			"texto": [
+				"Chispa te ve llegar y sale a tu encuentro sin que nadie la llame.",
+				"Aldonza, que ha bajado detrás: Aquí sí hay viento, y sopla a mi favor. ¡Revancha!"
+			],
+			"texto_gana": [
+				"Aldonza: ...Otra vez. Y esta vez a campo abierto.",
+				"Aldonza: Sotana, no me mires así."
+			]
+		},
+		{
+			"x": 10,
+			"y": 8,
+			"tipo": "cosa",
+			"sprite": "alimanas/gazapin",
+			"id": "campeon_del_barrio",
+			"nombre": "las alimañas del campeón del barrio",
+			"guion": "combate",
+			"especie": "gazapin",
+			"nivel": 9,
+			"mote": "Orejas",
+			"equipo": "pinchurro:9:Púas | anillona:10:Sombra",
+			"texto_entre": "Campeón: Eso era el calentamiento. ¡Púas! | Campeón: Vale. Ahora sí que va en serio. ¡Sombra!",
+			"al_perder": "caceres 4,4 arriba",
+			"texto": [
+				"Orejas, Púas y Sombra te cortan el paso. Detrás llega el campeón, sin resuello.",
+				"Campeón: ¡En mi barrio no me ha ganado nadie!",
+				"Campeón: Nadie del barrio, vamos."
+			],
+			"texto_gana": [
+				"Campeón: ...",
+				"Campeón: Hoy me dolía un poco la muñeca."
+			],
+			"texto_despues": [
+				"Orejas, Púas y Sombra descansan a la sombra. Te miran con respeto."
+			],
+			"si_bandera": "campeon_retado"
 		}
 	],
 	"mirar": [

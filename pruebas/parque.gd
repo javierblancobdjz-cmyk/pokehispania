@@ -196,7 +196,7 @@ func _correr() -> void:
 	ok(M.objeto_en(13, 3) == null and M.objeto_en(12, 3) == null and M.objeto_en(2, 13) == null, "antes de la cetrera no hay agente, ni valla, ni Dra. Blanco en la puerta del parque")
 	ok(not M.transitable(1, 14) and M.letra(0, 14) == "," and str(M.objeto_en(1, 12).get("rotulo", "")) == "Parque del Príncipe", "la puerta del parque tiene su camino y su cartel con flecha, y la cierra la cadena")
 	ok(_texto_de(M.objeto_en(1, 12)).begins_with("Parque del Príncipe. Horario: de sol a sol."), "el cartel de la puerta dice lo del guion")
-	ok(_texto_de(M.objeto_en(18, 5)).contains("la cetrera") and str(M.objeto_en(21, 28).get("guion", "")) == "combate", "el campanero y el niño siguen como en el tramo anterior")
+	ok(_texto_de(M.objeto_en(18, 5)).contains("la cetrera") and M.objeto_en(21, 28) == null and Datos.mapa("llanos")["objetos"].any(func(o): return str(o.get("id", "")) == "nino_tirachinas" and str(o.get("guion", "")) == "combate" and M.objeto_visible(o)), "el campanero sigue como en el tramo anterior y el niño, en los Llanos (15-12: en la ciudad no se pelea)")
 	ok(Datos.mapa("llanos")["objetos"].any(func(o): return str(o.get("id", "")) == "dra_blanco_charca" and M.objeto_visible(o)), "la Dra. Blanco sigue en la charca de los Llanos")
 	await paso_desde("caceres", 12, 6, "arriba")
 	ok(Misiones.estado("camino_cortado") == "", "«Camino cortado» no empieza antes de cumplir la misión de la cetrera")

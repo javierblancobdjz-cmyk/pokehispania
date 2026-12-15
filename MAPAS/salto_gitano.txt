@@ -307,6 +307,24 @@ tipo: cartel
 rotulo: Mirador
 texto: Mirador del Salto del Gitano. Enfrente, la Peña Falcón.
 
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la pelea amistosa de Eusebio era en Villarreal; ahora es aquí, en el Salto del Gitano. Cuando le ganas vuelve al pueblo (villarreal: eusebio_en_casa).
+COSA 5,2
+tipo: npc
+sprite: personas/cazador
+id: eusebio_reto
+nombre: Eusebio, el cazador
+guion: combate
+si_bandera: hecha_eusebio
+especie: berreon
+nivel: 13
+mote: Cuernos
+equipo: perdigon:13:Pinta | gazapin:13:Rabito
+perras: 100
+texto: Eusebio: Por lo de Canelo te debo una. En el pueblo no se pelea, pero aquí sí: ¿una pelea amistosa?
+texto_gana: Eusebio: Ya decía yo que tenías buena mano con los bichos.
+si_no_bandera: vencido_eusebio_reto
+
+
 MIRAR
 23,0-35,9 Z: La Peña Falcón. En sus repisas crían buitres leonados, alimoches y cigüeñas negras.
 0,10-35,12 ~: El Tajo, encajonado. Cuentan que un gitano saltó de lado a lado huyendo de los guardias.

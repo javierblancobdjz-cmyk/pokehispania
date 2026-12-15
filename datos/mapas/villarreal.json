@@ -180,30 +180,6 @@
 			"bandera": "hecha_eusebio"
 		},
 		{
-			"x": 16,
-			"y": 15,
-			"tipo": "npc",
-			"sprite": "personas/cazador",
-			"id": "eusebio_reto",
-			"nombre": "Eusebio, el cazador",
-			"guion": "combate",
-			"si_bandera": "hecha_eusebio",
-			"especie": "berreon",
-			"nivel": 13,
-			"mote": "Cuernos",
-			"equipo": "perdigon:13:Pinta | gazapin:13:Rabito",
-			"perras": 100,
-			"texto": [
-				"Eusebio: Por lo de Canelo te debo una. ¿Una pelea amistosa?"
-			],
-			"texto_gana": [
-				"Eusebio: Ya decía yo que tenías buena mano con los bichos."
-			],
-			"texto_despues": [
-				"Eusebio: Canelo te ha cogido cariño. Mírale el rabo."
-			]
-		},
-		{
 			"x": 21,
 			"y": 7,
 			"tipo": "npc",
@@ -268,6 +244,18 @@
 			"nombre": "una vecina",
 			"texto": [
 				"Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia."
+			]
+		},
+		{
+			"x": 16,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/cazador",
+			"id": "eusebio_en_casa",
+			"nombre": "Eusebio, el cazador",
+			"si_bandera": "vencido_eusebio_reto",
+			"texto": [
+				"Eusebio: Canelo te ha cogido cariño. Mírale el rabo."
 			]
 		}
 	],

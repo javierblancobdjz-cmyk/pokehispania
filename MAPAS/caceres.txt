@@ -199,20 +199,6 @@ nombre: el niño del tirachinas
 si_bandera: parque_limpio
 texto: Niño: Esta noche he contado cero jabalíes. Es la cuenta más aburrida que he hecho nunca. Y la mejor.
 
-COSA 21,28
-tipo: npc
-sprite: personas/nino_tirachinas
-id: nino_tirachinas
-nombre: el niño del tirachinas
-si_no_bandera: muralla_ganada
-guion: combate
-especie: bueyerita
-nivel: 6
-perras: 30
-texto: Niño: ¿Mi tirachinas? Ni hablar. Es el mejor de Cáceres. Le di a un cartel a veinte pasos. | Niño: Si me ganas, a lo mejor. ¡Mi garcilla es la más rápida del barrio!
-texto_gana: Niño: Jo. Vale. Tus alimañas te hacen caso porque las cuidas, ¿no? | Tú le cuentas que las cigüeñas, los cernícalos y casi todos los pájaros están protegidos, y que una piedra puede romperle un ala a uno para siempre. | Niño: ...Yo a los pájaros nunca les daba. Casi nunca. Bueno, toma la horquilla. Es de olmo. | Niño: ¿Me dejas que ponga yo la primera rama?
-texto_despues: Niño: Ahora apunto pájaros en una libreta. Llevo cuarenta y tres cigüeñas. | Y una paloma con una pata coja, que no sé si cuenta.
-
 // ---- la escalera de la muralla: el vigilante la tapa hasta poner el collar a Barrigón
 
 COSA 4,3
@@ -232,24 +218,6 @@ sprite: personas/cetrera
 id: aldonza
 nombre: la cetrera Aldonza
 texto: Aldonza: Chispa ha vuelto a su hueco de la torre. Ella es de aquí. | Las primillas pasan el invierno en África, pero en primavera vuelven al mismo tejado. Como los turistas, pero sin maleta.
-
-COSA 21,0
-tipo: cosa
-sprite: alimanas/granduque
-id: cetrera_aldonza
-nombre: las aves de la cetrera Aldonza
-si_no_bandera: vencido_cetrera_aldonza
-guion: combate
-especie: uniblanca
-nivel: 7
-mote: Chispa
-equipo: granduque:8:Don Mochuelo | barbona:8:La Gorda
-texto_entre: Aldonza: Bien. Pero de noche no ves venir a Don Mochuelo. | Aldonza: ¿Tampoco? Pues aquí viene la Gorda. No es de cetrería. Vino sola y no se quiere ir. Come muchísimo.
-perras: 200
-entrada: jefe
-al_perder: caceres 4,4 arriba
-texto: Aldonza silba. Desde una torre baja Chispa, un cernícalo primilla con las uñas blancas, y se le posa en el guante. | Aldonza: ¡Combate en la muralla! Las reglas son las del cielo: aquí arriba manda quien mejor vuela.
-texto_gana: Aldonza: ...Vale. Me has ganado limpio. | Aldonza: La Gorda se va a enfadar conmigo. Hoy no le doy el postre, por floja.
 
 // ---- la puerta del norte: cerrada con su reja. El cartel sale al limpiar el parque.
 

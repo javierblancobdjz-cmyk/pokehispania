@@ -53,7 +53,7 @@
 			"nombre": "el mozo de la halconera",
 			"si_bandera": "vencido_cetrera_aldonza",
 			"texto": [
-				"Mozo: Desde que le ganaste entrena aquí dentro. No sé quién suda más, si ella o las aves."
+				"Mozo: Desde que le ganaste no para de entrenar. No sé quién suda más, si ella o las aves."
 			]
 		},
 		{
@@ -65,34 +65,8 @@
 			"nombre": "la cetrera Aldonza, en su halconera",
 			"si_bandera": "vencido_cetrera_aldonza",
 			"texto": [
-				"Aldonza: Dos de dos. En la muralla y aquí dentro.",
+				"Aldonza: Dos de dos. Y las dos en el llano.",
 				"Aldonza: La Gorda no te lo perdona. Yo, casi."
-			]
-		},
-		{
-			"x": 7,
-			"y": 3,
-			"tipo": "cosa",
-			"sprite": "alimanas/uniblanca",
-			"id": "revancha_aldonza",
-			"nombre": "las aves de Aldonza, en la halconera",
-			"si_bandera": "vencido_cetrera_aldonza",
-			"si_no_bandera": "vencido_revancha_aldonza",
-			"guion": "combate",
-			"especie": "uniblanca",
-			"nivel": 10,
-			"mote": "Chispa",
-			"equipo": "granduque:11:Don Mochuelo | barbona:11:La Gorda | zancanegra:11:Sotana",
-			"texto_entre": "Aldonza: Don Mochuelo, que aquí dentro siempre es de noche. | Aldonza: ¡La Gorda! Hoy ha desayunado dos veces. | Aldonza: Y a esta no la conoces. Sotana: toda de negro y muy suya.",
-			"entrada": "jefe",
-			"al_perder": "caceres 21,6 abajo",
-			"texto": [
-				"Aldonza se pone el guante. Chispa salta de la percha sin que la llamen.",
-				"Aldonza: Aquí no hay viento que te ayude. ¡Revancha!"
-			],
-			"texto_gana": [
-				"Aldonza: ...Otra vez. Y esta vez en mi casa.",
-				"Aldonza: Sotana, no me mires así."
 			]
 		},
 		{

@@ -4,6 +4,7 @@
 # de nivel 11; y una cuarta, Sotana, Zancanegra de nivel 11) está en la percha de al lado. Los niveles son una propuesta:
 # unos tres más que en la muralla (7, 8 y 8). Lo que se dice antes, entre ave y ave y al ganar está en MAPAS/halconera.txt.
 
+# 15-12 (combates solo en zona salvaje): la revancha ya no es dentro de la halconera sino en los Llanos.
 id: la_revancha
 titulo: La revancha
 secundaria: si
@@ -15,9 +16,9 @@ necesita_bandera: vencido_cetrera_aldonza
 
 rival: revancha_aldonza
 
-resumen: Gana otra vez a las aves de Aldonza, ahora en su halconera de Cáceres, y vuelve a hablar con ella.
-texto_inicio: Aldonza: Me ganaste en la muralla. Aquí dentro es otra cosa. | Aldonza: Las tres de entonces han entrenado. Y hay una cuarta. Están en la percha, a mi lado.
-texto_pendiente: Aldonza: La percha, aquí al lado. Cuando quieras. Ellas ya quieren.
+resumen: Gana otra vez a las aves de Aldonza, ahora en los Llanos de Cáceres, y vuelve a hablar con ella en su halconera.
+texto_inicio: Aldonza: Me ganaste una vez. Con viento de cara es otra cosa. | Aldonza: Las tres de entonces han entrenado. Y hay una cuarta. Aquí dentro no se pelea: te esperan en los Llanos, pasada la puerta del sur.
+texto_pendiente: Aldonza: En los Llanos, pasada la puerta del sur. Cuando quieras. Ellas ya quieren.
 texto_fin: Aldonza: Toma. Lo apostado es lo apostado. | Aldonza: Y no se lo cuentes al mozo, que luego me lo recuerda todas las mañanas.
 
 recompensa: perras:300

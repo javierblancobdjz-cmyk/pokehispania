@@ -267,6 +267,31 @@
 				"Olivarero: Estos olivos son de mi abuelo.",
 				"Mira tú: por la orilla de arriba se va a Garrovillas, pero el camino da más vueltas que una peonza."
 			]
+		},
+		{
+			"x": 13,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "porquerillo",
+			"nombre": "el porquerillo",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "izquierda",
+			"especie": "hozon",
+			"nivel": 13,
+			"mote": "Morcón",
+			"equipo": "rayon:13:Torrezno | gazapin:12:Saltón",
+			"perras": 100,
+			"texto": [
+				"Porquerillo: ¡A ver si sabes de bichos, forastero!"
+			],
+			"texto_gana": [
+				"Porquerillo: ¡Jopo! Mi padre no se lo va a creer."
+			],
+			"texto_despues": [
+				"Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo."
+			]
 		}
 	],
 	"mirar": [

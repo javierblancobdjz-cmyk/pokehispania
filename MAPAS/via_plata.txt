@@ -187,6 +187,44 @@ tipo: objeto
 objeto: unguento
 oculto: si
 
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): el chaval de la urraca retaba en Plasencia; ahora anda por la Vía de la Plata.
+COSA 14,14
+tipo: npc
+sprite: personas/nino_tirachinas
+id: chaval_urraca
+nombre: el chaval de la urraca
+guion: combate
+vista: 4
+mira: izquierda
+especie: crotora
+nivel: 17
+mote: Ladrona
+equipo: patirroja:16:Pinta | crotora:17:Brillos
+perras: 140
+texto: Chaval: ¡Mi urraca no ha robado nada! Bueno, casi nada.
+texto_gana: Chaval: Vale, vale. Lo que tenga la urraca, para la quincallera.
+texto_despues: Chaval: Se llama Chatarra. Le gustan las cosas que hacen ruido.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la estudiante retaba junto a la Puerta del Sol de Plasencia; ahora busca bichos en la Vía de la Plata. Al ganarle, sigue en su casa de Plasencia (casa_estudiante).
+COSA 5,17
+tipo: npc
+sprite: personas/profesora
+id: estudiante
+nombre: la estudiante
+guion: combate
+vista: 4
+mira: derecha
+especie: anillona
+nivel: 17
+mote: Apuntes
+equipo: zancanegra:17:Tesis
+perras: 140
+texto: Estudiante: Estudio bichos. Bueno, estudio para estudiar bichos.
+texto_gana: Estudiante: Esto me lo apunto. Pásate por mi casa, que tengo un encargo.
+texto_despues: Estudiante: La Puerta del Sol de Plasencia mira al este: por ella entra la luz de la mañana.
+
+
+
 MIRAR
 8,10-20,22 R: Losas de la calzada romana, gastadas por dos mil años de pasos.
 1,15-28,16 ~: Un arroyo que baja hacia el Tajo. En verano casi se seca.

@@ -77,22 +77,6 @@ premio: red_fina:1
 texto: Eusebio: ¿Has visto a mi perro? Rubio, con más prisa que un cartero. Otra vez se me ha escapado.
 texto_cumple: Eusebio: ¡Canelo! ¿Y dices que estaba en un lazo? Menos mal que llegaste tú.
 
-COSA 16,15
-tipo: npc
-sprite: personas/cazador
-id: eusebio_reto
-nombre: Eusebio, el cazador
-guion: combate
-si_bandera: hecha_eusebio
-especie: berreon
-nivel: 13
-mote: Cuernos
-equipo: perdigon:13:Pinta | gazapin:13:Rabito
-perras: 100
-texto: Eusebio: Por lo de Canelo te debo una. ¿Una pelea amistosa?
-texto_gana: Eusebio: Ya decía yo que tenías buena mano con los bichos.
-texto_despues: Eusebio: Canelo te ha cogido cariño. Mírale el rabo.
-
 // Herminia, la guía, recibe la lata de perrunillas (misión 35; la lata es mecánica nueva). PROVISIONAL
 COSA 21,7
 tipo: npc
@@ -136,6 +120,16 @@ sprite: personas/senora_migas
 id: vecina_villarreal
 nombre: una vecina
 texto: Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): Eusebio, ya sin pelea, de vuelta en casa.
+COSA 16,15
+tipo: npc
+sprite: personas/cazador
+id: eusebio_en_casa
+nombre: Eusebio, el cazador
+si_bandera: vencido_eusebio_reto
+texto: Eusebio: Canelo te ha cogido cariño. Mírale el rabo.
+
 
 // cerrado de obras hasta que se recoge a Canelo: así el monte de las jaras es obligatorio a la ida
 

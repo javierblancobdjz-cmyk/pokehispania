@@ -474,6 +474,28 @@
 			"texto": [
 				"Mirador del Salto del Gitano. Enfrente, la Peña Falcón."
 			]
+		},
+		{
+			"x": 5,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/cazador",
+			"id": "eusebio_reto",
+			"nombre": "Eusebio, el cazador",
+			"guion": "combate",
+			"si_bandera": "hecha_eusebio",
+			"especie": "berreon",
+			"nivel": 13,
+			"mote": "Cuernos",
+			"equipo": "perdigon:13:Pinta | gazapin:13:Rabito",
+			"perras": 100,
+			"texto": [
+				"Eusebio: Por lo de Canelo te debo una. En el pueblo no se pelea, pero aquí sí: ¿una pelea amistosa?"
+			],
+			"texto_gana": [
+				"Eusebio: Ya decía yo que tenías buena mano con los bichos."
+			],
+			"si_no_bandera": "vencido_eusebio_reto"
 		}
 	],
 	"mirar": [

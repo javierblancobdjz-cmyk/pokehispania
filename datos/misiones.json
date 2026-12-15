@@ -214,9 +214,9 @@
 			"tipo": "vencer",
 			"la_da": "campanero",
 			"despues_de": "sarmientos_del_banco",
-			"resumen": "Convence al niño del tirachinas, junto a la muralla, y vuelve con el campanero.",
+			"resumen": "Convence al niño del tirachinas, que anda por los Llanos, a la salida de Cáceres, y vuelve con el campanero.",
 			"texto_inicio": "Campanero: Queda el chiquillo. Anda todo el día con el tirachinas apuntando a las palomas, a las farolas y a mí. | Campanero: La horquilla de ese tirachinas es de buena madera. A ver si se la sacas. Por las buenas, eh. Que es un crío.",
-			"texto_pendiente": "Campanero: Junto a la muralla. Si oyes ¡fiu! y luego ¡clonc!, es por ahí.",
+			"texto_pendiente": "Campanero: Ha salido a los Llanos, por la puerta del sur. Si oyes ¡fiu! y luego ¡clonc!, es por ahí.",
 			"texto_persona": "",
 			"texto_fin": "Campanero: ¿La horquilla? ¿Por las buenas? Tú tienes mano. | El campanero sube con el saco de ramas. El niño sube detrás con su horquilla. Tú subes detrás del niño, por si acaso. | Un rato después hay un nido nuevo en la torre: higuera, sarmientos y, en el centro, una horquilla de olmo. | Las dos cigüeñas se posan, echan la cabeza atrás y crotoran: clac-clac-clac-clac. Media plaza aplaude. La otra media ya está acostumbrada. | Campanero: Arriba en la muralla está la cetrera, que dice que nadie pasa al norte sin ganarle. | Campanero: Y abajo, en la charca, una doctora preguntaba por alguien con buena mano. Diría que eres tú.",
 			"recompensa": [
@@ -264,9 +264,9 @@
 			"tipo": "vencer",
 			"la_da": "aldonza",
 			"despues_de": "el_revolcadero",
-			"resumen": "Sube a lo alto de la muralla y gánale a la cetrera Aldonza. Nadie pasa al norte sin hacerlo.",
-			"texto_inicio": "Aldonza: ¿Subes con barro hasta las orejas? Entonces tú eres quien le ha puesto el collar al jabalí de la doctora. | Aldonza: Desde aquí arriba se ve todo: el llano, la sierra y el camino del norte. Y por ese camino no pasa nadie sin ganarme a mí. | Aldonza: No es manía. Bueno, un poco sí. Pero quien no sabe llevar a sus alimañas en el llano, en la sierra se pierde.",
-			"texto_pendiente": "Aldonza: ¿Ya has curado a las tuyas? Las mías llevan desde el amanecer calentando las plumas.",
+			"resumen": "Sube a la muralla a hablar con la cetrera Aldonza, gana a sus aves en los Llanos y vuelve con ella. Nadie pasa al norte sin hacerlo.",
+			"texto_inicio": "Aldonza: ¿Subes con barro hasta las orejas? Entonces tú eres quien le ha puesto el collar al jabalí de la doctora. | Aldonza: Desde aquí arriba se ve todo: el llano, la sierra y el camino del norte. Y por ese camino no pasa nadie sin ganarme a mí. | Aldonza: No es manía. Bueno, un poco sí. Pero quien no sabe llevar a sus alimañas en el llano, en la sierra se pierde. | Aldonza: Pero en la ciudad no se pelea. Mis aves vuelan sueltas en los Llanos, pasada la puerta del sur. Gánales allí y vuelve.",
+			"texto_pendiente": "Aldonza: ¿Ya has curado a las tuyas? Las mías te esperan en los Llanos, pasada la puerta del sur: en la ciudad no se pelea.",
 			"texto_persona": "",
 			"texto_fin": "Aldonza: El camino del norte es tuyo. Sigue la Vía de la Plata y llegarás a Plasencia, a la orilla del río Jerte. | Aldonza: Y detrás, el valle del Jerte: en primavera los cerezos lo ponen todo blanco, como si hubiera nevado hacia arriba. | Aldonza: Dicen que en sus gargantas viven alimañas que aquí no has visto ni en dibujos. Yo nunca he ido: no le gusta a la Gorda. | Aldonza: Toma la Pluma de la muralla. Que se sepa en el Jerte que has pasado por aquí.",
 			"recompensa": [
@@ -796,9 +796,9 @@
 			"tipo": "vencer",
 			"la_da": "campeon_barrio",
 			"despues_de": "",
-			"resumen": "Gana a las tres alimañas del campeón del barrio, en la posada de Cáceres, y vuelve a hablar con él.",
-			"texto_inicio": "Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: Mis tres están al otro lado de la mesa. Si te atreves, acércate. Me juego unas perras.",
-			"texto_pendiente": "Campeón: Al otro lado de la mesa. No muerden. Bueno, Púas pincha.",
+			"resumen": "Gana a las tres alimañas del campeón del barrio, en los Llanos de Cáceres, y vuelve a hablar con él en la posada.",
+			"texto_inicio": "Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: En la posada no se pelea: mis tres te esperan en los Llanos, pasada la puerta del sur. Si te atreves, acércate. Me juego unas perras.",
+			"texto_pendiente": "Campeón: En los Llanos, pasada la puerta del sur. No muerden. Bueno, Púas pincha.",
 			"texto_persona": "",
 			"texto_fin": "Campeón: Lo apostado. No las cuentes delante de mí, que me duele. | Campeón: Pero el título no se toca: tú eres campeón de fuera.",
 			"recompensa": [
@@ -809,6 +809,7 @@
 			],
 			"bandera": "",
 			"vuelve": false,
+			"bandera_inicio": "campeon_retado",
 			"rival": "campeon_del_barrio",
 			"secundaria": true
 		},
@@ -847,9 +848,9 @@
 			"tipo": "vencer",
 			"la_da": "aldonza_halconera",
 			"despues_de": "",
-			"resumen": "Gana otra vez a las aves de Aldonza, ahora en su halconera de Cáceres, y vuelve a hablar con ella.",
-			"texto_inicio": "Aldonza: Me ganaste en la muralla. Aquí dentro es otra cosa. | Aldonza: Las tres de entonces han entrenado. Y hay una cuarta. Están en la percha, a mi lado.",
-			"texto_pendiente": "Aldonza: La percha, aquí al lado. Cuando quieras. Ellas ya quieren.",
+			"resumen": "Gana otra vez a las aves de Aldonza, ahora en los Llanos de Cáceres, y vuelve a hablar con ella en su halconera.",
+			"texto_inicio": "Aldonza: Me ganaste una vez. Con viento de cara es otra cosa. | Aldonza: Las tres de entonces han entrenado. Y hay una cuarta. Aquí dentro no se pelea: te esperan en los Llanos, pasada la puerta del sur.",
+			"texto_pendiente": "Aldonza: En los Llanos, pasada la puerta del sur. Cuando quieras. Ellas ya quieren.",
 			"texto_persona": "",
 			"texto_fin": "Aldonza: Toma. Lo apostado es lo apostado. | Aldonza: Y no se lo cuentes al mozo, que luego me lo recuerda todas las mañanas.",
 			"recompensa": [
@@ -925,11 +926,11 @@
 			"tipo": "vencer",
 			"la_da": "remigio",
 			"despues_de": "los_ojos_del_puente",
-			"resumen": "Párale los pies a Vicente, el del cubo, en mitad del Puente de Palmas.",
-			"texto_inicio": "Remigio: ¿Ves a ese del puente con el cubo? Ya me olía yo de dónde venía el galápago de Florida. | Remigio: Ve y párale los pies, que a mí no me hace caso.",
-			"texto_pendiente": "Remigio: Sigue en el puente, con el cubo. Párale los pies.",
+			"resumen": "Párale los pies a Vicente, el del cubo, en la orilla de las Vegas, y vuelve con Remigio.",
+			"texto_inicio": "Remigio: ¿Has visto pasar a uno con un cubo? Ha tirado para las Vegas, río arriba. Ya me olía yo de dónde venía el galápago de Florida. | Remigio: Ve y párale los pies, que a mí no me hace caso.",
+			"texto_pendiente": "Remigio: Anda por las Vegas, en la orilla, con el cubo. Párale los pies.",
 			"texto_persona": "",
-			"texto_fin": "{entra=remigio} Remigio: Bien hecho. Y mira: el río ya baja. | Remigio: Toma, por echar una mano. Cuando quieras pescar, ya sabes dónde está la barca.",
+			"texto_fin": "Remigio: Bien hecho. Y mira: el río ya baja. | Remigio: Toma, por echar una mano. Cuando quieras pescar, ya sabes dónde está la barca.",
 			"recompensa": [
 				{
 					"objeto": "red_fina",
@@ -944,7 +945,6 @@
 			"vuelve": false,
 			"bandera_inicio": "vicente_en_el_puente",
 			"rival": "vicente_tortugas",
-			"sola": true,
 			"texto_espera": "Remigio: Uf, estoy molío. Ve a dar un paseo, que el río no se va a ir a ninguna parte… o eso espero.",
 			"secundaria": true
 		},
@@ -1571,12 +1571,6 @@
 			"mapa": "ayuntamiento",
 			"x": 8,
 			"y": 5
-		},
-		"vicente_tortugas": {
-			"nombre": "Vicente, el del cubo",
-			"mapa": "badajoz",
-			"x": 12,
-			"y": 8
 		},
 		"a11_madre_22": {
 			"nombre": "una vecina",
@@ -2334,18 +2328,6 @@
 			"x": 14,
 			"y": 15
 		},
-		"abuelo_balcon": {
-			"nombre": "el abuelo del balcón",
-			"mapa": "cabezuela",
-			"x": 24,
-			"y": 12
-		},
-		"ciclista": {
-			"nombre": "la ciclista",
-			"mapa": "cabezuela",
-			"x": 27,
-			"y": 9
-		},
 		"familia_pantano": {
 			"nombre": "la madre del pantano",
 			"mapa": "cabezuela",
@@ -2378,21 +2360,15 @@
 		},
 		"nino_tirachinas": {
 			"nombre": "el niño del tirachinas",
-			"mapa": "caceres",
-			"x": 21,
-			"y": 28
+			"mapa": "llanos",
+			"x": 11,
+			"y": 1
 		},
 		"aldonza": {
 			"nombre": "la cetrera Aldonza",
 			"mapa": "caceres",
 			"x": 22,
 			"y": 1
-		},
-		"cetrera_aldonza": {
-			"nombre": "las aves de la cetrera Aldonza",
-			"mapa": "caceres",
-			"x": 21,
-			"y": 0
 		},
 		"agente": {
 			"nombre": "la agente municipal",
@@ -2676,12 +2652,6 @@
 			"x": 4,
 			"y": 2
 		},
-		"bascula": {
-			"nombre": "el de la báscula",
-			"mapa": "cooperativa",
-			"x": 7,
-			"y": 4
-		},
 		"tio_ventura": {
 			"nombre": "el tío Ventura",
 			"mapa": "cortijo",
@@ -2796,29 +2766,17 @@
 			"x": 12,
 			"y": 4
 		},
+		"herminia_revancha": {
+			"nombre": "Herminia",
+			"mapa": "garganta_infiernos",
+			"x": 30,
+			"y": 24
+		},
 		"fulgencio": {
 			"nombre": "Fulgencio, el porquero",
 			"mapa": "garrovillas",
 			"x": 15,
 			"y": 19
-		},
-		"porquerillo": {
-			"nombre": "el porquerillo",
-			"mapa": "garrovillas",
-			"x": 17,
-			"y": 15
-		},
-		"pescador_alconetar": {
-			"nombre": "el pescador del puente",
-			"mapa": "garrovillas",
-			"x": 25,
-			"y": 6
-		},
-		"vecina_soportales": {
-			"nombre": "la vecina de los soportales",
-			"mapa": "garrovillas",
-			"x": 22,
-			"y": 12
 		},
 		"posadera_garrovillas": {
 			"nombre": "la posadera",
@@ -2832,6 +2790,18 @@
 			"x": 30,
 			"y": 12
 		},
+		"vecina_soportales": {
+			"nombre": "la vecina de los soportales",
+			"mapa": "garrovillas",
+			"x": 22,
+			"y": 12
+		},
+		"vecina_soportales_despues": {
+			"nombre": "la vecina de los soportales",
+			"mapa": "garrovillas",
+			"x": 22,
+			"y": 12
+		},
 		"mozo_halconera": {
 			"nombre": "el mozo de la halconera",
 			"mapa": "halconera",
@@ -2842,12 +2812,6 @@
 			"nombre": "la cetrera Aldonza, en su halconera",
 			"mapa": "halconera",
 			"x": 6,
-			"y": 3
-		},
-		"revancha_aldonza": {
-			"nombre": "las aves de Aldonza, en la halconera",
-			"mapa": "halconera",
-			"x": 7,
 			"y": 3
 		},
 		"enfermera_hospital": {
@@ -2897,6 +2861,12 @@
 			"mapa": "jaraltajo_1",
 			"x": 4,
 			"y": 7
+		},
+		"pescador_alconetar": {
+			"nombre": "el pescador del puente",
+			"mapa": "jaraltajo_1",
+			"x": 6,
+			"y": 8
 		},
 		"iker_revancha": {
 			"nombre": "Iker, perdido",
@@ -3016,6 +2986,24 @@
 			"nombre": "la Dra. Blanco",
 			"mapa": "llanos",
 			"x": 19,
+			"y": 8
+		},
+		"cetrera_aldonza": {
+			"nombre": "las aves de la cetrera Aldonza",
+			"mapa": "llanos",
+			"x": 17,
+			"y": 1
+		},
+		"revancha_aldonza": {
+			"nombre": "las aves de Aldonza, en la halconera",
+			"mapa": "llanos",
+			"x": 17,
+			"y": 1
+		},
+		"campeon_del_barrio": {
+			"nombre": "las alimañas del campeón del barrio",
+			"mapa": "llanos",
+			"x": 10,
 			"y": 8
 		},
 		"tio_anselmo": {
@@ -3198,35 +3186,11 @@
 			"x": 22,
 			"y": 11
 		},
-		"chaval_urraca": {
-			"nombre": "el chaval de la urraca",
-			"mapa": "plasencia",
-			"x": 23,
-			"y": 14
-		},
-		"estudiante": {
-			"nombre": "la estudiante",
-			"mapa": "plasencia",
-			"x": 32,
-			"y": 10
-		},
-		"barquillero": {
-			"nombre": "el barquillero de La Isla",
-			"mapa": "plasencia",
-			"x": 12,
-			"y": 27
-		},
 		"dra_plasencia": {
 			"nombre": "la Dra. Blanco",
 			"mapa": "plasencia",
 			"x": 14,
 			"y": 19
-		},
-		"herminia_revancha": {
-			"nombre": "Herminia",
-			"mapa": "plasencia",
-			"x": 24,
-			"y": 13
 		},
 		"posadera": {
 			"nombre": "la posadera",
@@ -3238,12 +3202,6 @@
 			"nombre": "el campeón del barrio",
 			"mapa": "posada",
 			"x": 1,
-			"y": 5
-		},
-		"campeon_del_barrio": {
-			"nombre": "las alimañas del campeón del barrio",
-			"mapa": "posada",
-			"x": 3,
 			"y": 5
 		},
 		"guia_puesto": {
@@ -3287,6 +3245,12 @@
 			"mapa": "riberos_tajo",
 			"x": 10,
 			"y": 20
+		},
+		"porquerillo": {
+			"nombre": "el porquerillo",
+			"mapa": "riberos_tajo",
+			"x": 13,
+			"y": 15
 		},
 		"guarda_salto": {
 			"nombre": "el guarda del parque",
@@ -3335,6 +3299,12 @@
 			"mapa": "salto_gitano",
 			"x": 13,
 			"y": 20
+		},
+		"eusebio_reto": {
+			"nombre": "Eusebio, el cazador",
+			"mapa": "salto_gitano",
+			"x": 5,
+			"y": 2
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",
@@ -3864,6 +3834,30 @@
 			"x": 30,
 			"y": 5
 		},
+		"bascula": {
+			"nombre": "el de la báscula",
+			"mapa": "valle_jerte",
+			"x": 6,
+			"y": 15
+		},
+		"abuelo_balcon": {
+			"nombre": "el abuelo del balcón",
+			"mapa": "valle_jerte",
+			"x": 10,
+			"y": 24
+		},
+		"ciclista": {
+			"nombre": "la ciclista",
+			"mapa": "valle_jerte",
+			"x": 30,
+			"y": 24
+		},
+		"barquillero": {
+			"nombre": "el barquillero de La Isla",
+			"mapa": "valle_jerte",
+			"x": 4,
+			"y": 24
+		},
 		"dra_blanco": {
 			"nombre": "la Dra. Blanco",
 			"mapa": "vegas",
@@ -3887,6 +3881,12 @@
 			"mapa": "vegas",
 			"x": 18,
 			"y": 6
+		},
+		"vicente_tortugas": {
+			"nombre": "Vicente, el del cubo",
+			"mapa": "vegas",
+			"x": 13,
+			"y": 3
 		},
 		"ventero": {
 			"nombre": "el ventero",
@@ -3924,13 +3924,19 @@
 			"x": 25,
 			"y": 21
 		},
-		"eusebio": {
-			"nombre": "Eusebio, el cazador",
-			"mapa": "villarreal",
-			"x": 16,
-			"y": 15
+		"chaval_urraca": {
+			"nombre": "el chaval de la urraca",
+			"mapa": "via_plata",
+			"x": 14,
+			"y": 14
 		},
-		"eusebio_reto": {
+		"estudiante": {
+			"nombre": "la estudiante",
+			"mapa": "via_plata",
+			"x": 5,
+			"y": 17
+		},
+		"eusebio": {
 			"nombre": "Eusebio, el cazador",
 			"mapa": "villarreal",
 			"x": 16,
@@ -3965,6 +3971,12 @@
 			"mapa": "villarreal",
 			"x": 9,
 			"y": 7
+		},
+		"eusebio_en_casa": {
+			"nombre": "Eusebio, el cazador",
+			"mapa": "villarreal",
+			"x": 16,
+			"y": 15
 		},
 		"tio_paco_vivero": {
 			"nombre": "el tío Paco",

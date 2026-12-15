@@ -206,81 +206,6 @@
 			"bandera": "cogido_garrovillas_2_23"
 		},
 		{
-			"x": 17,
-			"y": 15,
-			"tipo": "npc",
-			"sprite": "personas/mozo",
-			"id": "porquerillo",
-			"nombre": "el porquerillo",
-			"guion": "combate",
-			"vista": 4,
-			"mira": "abajo",
-			"especie": "hozon",
-			"nivel": 13,
-			"mote": "Morcón",
-			"equipo": "rayon:13:Torrezno | gazapin:12:Saltón",
-			"perras": 100,
-			"texto": [
-				"Porquerillo: ¡A ver si sabes de bichos, forastero!"
-			],
-			"texto_gana": [
-				"Porquerillo: ¡Jopo! Mi padre no se lo va a creer."
-			],
-			"texto_despues": [
-				"Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo."
-			]
-		},
-		{
-			"x": 25,
-			"y": 6,
-			"tipo": "npc",
-			"sprite": "personas/pescador",
-			"id": "pescador_alconetar",
-			"nombre": "el pescador del puente",
-			"guion": "combate",
-			"bloquea": "si",
-			"se_aparta": "24,7",
-			"especie": "barbillo",
-			"nivel": 12,
-			"mote": "Bocón",
-			"equipo": "galapozo:12:Lenta | barbillo:12:Plata",
-			"perras": 110,
-			"texto": [
-				"Pescador: Este puente es mío hasta que se ponga el sol. Si quieres pasar, gáname."
-			],
-			"texto_gana": [
-				"Pescador: Bueno, pasa. Este puente lo hicieron los romanos en otro sitio, y cuando hicieron el pantano lo desmontaron piedra a piedra y lo montaron aquí."
-			],
-			"texto_despues": [
-				"Pescador: Al otro lao está el monte de las jaras. El que entra sin saber, sale con barba."
-			]
-		},
-		{
-			"x": 22,
-			"y": 12,
-			"tipo": "npc",
-			"sprite": "personas/senora_migas",
-			"id": "vecina_soportales",
-			"nombre": "la vecina de los soportales",
-			"guion": "combate",
-			"vista": 4,
-			"mira": "derecha",
-			"especie": "crotora",
-			"nivel": 13,
-			"mote": "Picuda",
-			"equipo": "uniblanca:12:Chica",
-			"perras": 80,
-			"texto": [
-				"Vecina: ¡Cucha, un forastero! A ver qué traes."
-			],
-			"texto_gana": [
-				"Vecina: Pues sí que traes. ¿No te sobrará una perrunilla?"
-			],
-			"texto_despues": [
-				"Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día."
-			]
-		},
-		{
 			"x": 32,
 			"y": 6,
 			"tipo": "cosa",
@@ -348,6 +273,73 @@
 			"objeto": "unguento",
 			"oculto": "si",
 			"bandera": "cogido_garrovillas_31_7"
+		},
+		{
+			"x": 22,
+			"y": 12,
+			"tipo": "prueba",
+			"sprite": "personas/senora_migas",
+			"id": "vecina_soportales",
+			"nombre": "la vecina de los soportales",
+			"si_no_bandera": "hecha_vecina_soportales",
+			"pide": "cesta_colada x3",
+			"premio": "perras:80",
+			"texto": [
+				"Vecina: ¡Cucha, un forastero! Hazme un recado, anda: el aire me ha volado tres cestas de la colada por la plaza.",
+				"Vecina: Tráemelas, que yo con estas rodillas no me agacho."
+			],
+			"texto_cumple": [
+				"Vecina: ¡Las tres! Pues sí que tienes buenas piernas. Toma, para unas perrunillas."
+			],
+			"bandera": "hecha_vecina_soportales"
+		},
+		{
+			"x": 22,
+			"y": 12,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "vecina_soportales_despues",
+			"nombre": "la vecina de los soportales",
+			"si_bandera": "hecha_vecina_soportales",
+			"texto": [
+				"Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día."
+			]
+		},
+		{
+			"x": 23,
+			"y": 14,
+			"tipo": "recoger",
+			"objeto_mision": "cesta_colada",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "hecha_vecina_soportales",
+			"texto": [
+				"Una cesta de la colada, volcada. Es de la vecina de los soportales."
+			],
+			"bandera": "cogido_garrovillas_23_14"
+		},
+		{
+			"x": 28,
+			"y": 15,
+			"tipo": "recoger",
+			"objeto_mision": "cesta_colada",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "hecha_vecina_soportales",
+			"texto": [
+				"Una cesta de la colada, volcada. Es de la vecina de los soportales."
+			],
+			"bandera": "cogido_garrovillas_28_15"
+		},
+		{
+			"x": 30,
+			"y": 13,
+			"tipo": "recoger",
+			"objeto_mision": "cesta_colada",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "hecha_vecina_soportales",
+			"texto": [
+				"Una cesta de la colada, volcada. Es de la vecina de los soportales."
+			],
+			"bandera": "cogido_garrovillas_30_13"
 		}
 	],
 	"mirar": [

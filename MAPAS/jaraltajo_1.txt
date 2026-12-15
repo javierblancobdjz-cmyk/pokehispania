@@ -53,3 +53,22 @@ tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Garrovillas
 texto: Al sur, el puente y Garrovillas.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): el pescador que tapaba el puente de Alconétar (Garrovillas) tapa ahora la entrada del monte de las jaras.
+// Su casilla es el único paso desde la entrada; al perder se aparta a 5,7. Textos retocados lo justo para el sitio nuevo.
+COSA 6,8
+tipo: npc
+sprite: personas/pescador
+id: pescador_alconetar
+nombre: el pescador del puente
+guion: combate
+bloquea: si
+se_aparta: 5,7
+especie: barbillo
+nivel: 12
+mote: Bocón
+equipo: galapozo:12:Lenta | barbillo:12:Plata
+perras: 110
+texto: Pescador: Vengo del puente, de echar la caña, y por esta vereda no entra nadie sin pelear. Si quieres pasar, gáname.
+texto_gana: Pescador: Bueno, pasa. El puente de Alconétar lo hicieron los romanos en otro sitio, y cuando hicieron el pantano lo desmontaron piedra a piedra y lo montaron ahí.
+texto_despues: Pescador: Esto es el monte de las jaras. El que entra sin saber, sale con barba.

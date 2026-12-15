@@ -3,6 +3,7 @@
 # está al otro lado de la mesa. Los niveles son una propuesta. Lo que se dice antes, entre una y otra y al ganar está en el
 # mapa (MAPAS/posada.txt).
 
+# 15-12 (combates solo en zona salvaje): las alimañas del campeón ya no pelean en la posada sino en los Llanos. bandera_inicio las hace salir allí.
 id: campeon_del_barrio
 titulo: El campeón del barrio
 secundaria: si
@@ -13,9 +14,10 @@ despues_de:
 
 rival: campeon_del_barrio
 
-resumen: Gana a las tres alimañas del campeón del barrio, en la posada de Cáceres, y vuelve a hablar con él.
-texto_inicio: Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: Mis tres están al otro lado de la mesa. Si te atreves, acércate. Me juego unas perras.
-texto_pendiente: Campeón: Al otro lado de la mesa. No muerden. Bueno, Púas pincha.
+resumen: Gana a las tres alimañas del campeón del barrio, en los Llanos de Cáceres, y vuelve a hablar con él en la posada.
+texto_inicio: Campeón: ¿De fuera y con alimañas? Aquí el campeón del barrio soy yo. | Campeón: En la posada no se pelea: mis tres te esperan en los Llanos, pasada la puerta del sur. Si te atreves, acércate. Me juego unas perras.
+texto_pendiente: Campeón: En los Llanos, pasada la puerta del sur. No muerden. Bueno, Púas pincha.
 texto_fin: Campeón: Lo apostado. No las cuentes delante de mí, que me duele. | Campeón: Pero el título no se toca: tú eres campeón de fuera.
 
 recompensa: perras:150
+bandera_inicio: campeon_retado

@@ -228,6 +228,95 @@
 			"objeto": "caldo",
 			"oculto": "si",
 			"bandera": "cogido_valle_jerte_25_3"
+		},
+		{
+			"x": 6,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/obrero",
+			"id": "bascula",
+			"nombre": "el de la báscula",
+			"guion": "combate",
+			"especie": "berreon",
+			"nivel": 17,
+			"mote": "Kilo",
+			"equipo": "crotora:17:Grajina",
+			"perras": 130,
+			"texto": [
+				"Báscula: ¿Pesas lo mismo que ganas? A ver."
+			],
+			"texto_gana": [
+				"Báscula: En primavera el valle entero se pone blanco: es la flor del cerezo. Vuelve a verlo."
+			]
+		},
+		{
+			"x": 10,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_balcon",
+			"nombre": "el abuelo del balcón",
+			"guion": "combate",
+			"vista": 4,
+			"mira": "arriba",
+			"especie": "granduque",
+			"nivel": 18,
+			"mote": "Balcón",
+			"equipo": "barbona:18:Barbas",
+			"perras": 150,
+			"texto": [
+				"Abuelo: Desde mi balcón veo todo el valle. Y aquí abajo te veo a ti, que no te escondes nada."
+			],
+			"texto_gana": [
+				"Abuelo: De chico saltábamos por encima de las salamandras en la garganta. Tráeme una de noche, que quiero verla otra vez."
+			]
+		},
+		{
+			"x": 30,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "ciclista",
+			"nombre": "la ciclista",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "arriba",
+			"especie": "patirroja",
+			"nivel": 18,
+			"mote": "Pedales",
+			"equipo": "crotora:18:Puerto | barbillo:18:Bajada",
+			"perras": 150,
+			"texto": [
+				"Ciclista: ¡Llevo tres puertos de montaña y aún me quedan ganas!"
+			],
+			"texto_gana": [
+				"Ciclista: Si quieres, te llevo las cestas a la cooperativa. Yo bajo volando."
+			]
+		},
+		{
+			"x": 4,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "barquillero",
+			"nombre": "el barquillero de La Isla",
+			"guion": "combate",
+			"vista": 3,
+			"mira": "arriba",
+			"especie": "barbillo",
+			"nivel": 17,
+			"mote": "Canela",
+			"equipo": "galapozo:16:Ruleta | barbillo:17:Barquillo",
+			"perras": 140,
+			"texto": [
+				"Barquillero: ¡Barquillos, barquillos! Si me ganas, te doy uno."
+			],
+			"texto_gana": [
+				"Barquillero: Toma, que cura más que un caldo."
+			],
+			"texto_despues": [
+				"Barquillero: La Isla es el parque del río, en Plasencia. En verano, allí se está mejor que en ningún sitio."
+			]
 		}
 	],
 	"mirar": [

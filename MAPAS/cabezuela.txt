@@ -70,39 +70,7 @@ guion: curar
 texto: Posadera: Una cereza y un ratito a la sombra, y como nuevo.
 
 // el abuelo del balcón te ve desde arriba (en casa, su nieta te cambia una alimaña; encargo: ver una salamandra de noche)
-COSA 24,12
-tipo: npc
-sprite: personas/abuelo
-id: abuelo_balcon
-nombre: el abuelo del balcón
-guion: combate
-vista: 4
-mira: abajo
-especie: granduque
-nivel: 18
-mote: Balcón
-equipo: barbona:18:Barbas
-perras: 150
-texto: Abuelo: Desde aquí veo todo el valle. Y a ti, que no te escondes nada.
-texto_gana: Abuelo: De chico saltábamos por encima de las salamandras en la garganta. Tráeme una de noche, que quiero verla otra vez.
-
 // la ciclista te ve en la carretera
-COSA 27,9
-tipo: npc
-sprite: personas/turista
-id: ciclista
-nombre: la ciclista
-guion: combate
-vista: 3
-mira: abajo
-especie: patirroja
-nivel: 18
-mote: Pedales
-equipo: crotora:18:Puerto | barbillo:18:Bajada
-perras: 150
-texto: Ciclista: ¡Llevo tres puertos de montaña y aún me quedan ganas!
-texto_gana: Ciclista: Si quieres, te llevo las cestas a la cooperativa. Yo bajo volando.
-
 // ---- misión 46: la carta del pantano (después de vencer a Eladio). Gancho de Granadilla. PROVISIONAL
 COSA 18,17
 tipo: npc

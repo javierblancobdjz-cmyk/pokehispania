@@ -38,29 +38,13 @@ guion: curar
 texto: Posadera: ¿Cansados? Sentaos junto a los barriles. Aquí descansa todo el que entra por el Arco.
 
 // El campeón del barrio da la secundaria S3 y a él se vuelve. El combate (rival campeon_del_barrio) son sus tres alimañas,
-// al otro lado de la mesa: quien da una misión de vencer no puede ser a la vez el rival (como Aldonza en la muralla).
+// que desde el 15-12 esperan en los Llanos (llanos.txt): dentro de las casas no se pelea.
 COSA 1,5
 tipo: npc
 sprite: personas/campeon
 id: campeon_barrio
 nombre: el campeón del barrio
 texto: Campeón: Sigo siendo el campeón del barrio. Tú es que eres de otro barrio.
-
-COSA 3,5
-tipo: cosa
-sprite: alimanas/gazapin
-id: campeon_del_barrio
-nombre: las alimañas del campeón del barrio
-guion: combate
-especie: gazapin
-nivel: 9
-mote: Orejas
-equipo: pinchurro:9:Púas | anillona:10:Sombra
-texto_entre: Campeón: Eso era el calentamiento. ¡Púas! | Campeón: Vale. Ahora sí que va en serio. ¡Sombra!
-al_perder: posada 4,5 arriba
-texto: Campeón: ¡Haced sitio en la mesa! En esta posada no me ha ganado nadie. | Campeón: Nadie del barrio, vamos.
-texto_gana: Campeón: ... | Campeón: Hoy me dolía un poco la muñeca.
-texto_despues: Orejas, Púas y Sombra descansan debajo de la mesa. Te miran con respeto.
 
 COSA 7,1
 tipo: cosa

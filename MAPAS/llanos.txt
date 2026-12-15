@@ -189,6 +189,85 @@ sprite: casillas/cartel_abajo
 rotulo: Mérida
 texto: Al sur, Mérida.
 
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): el niño del tirachinas (misión 10) retaba junto a la muralla de Cáceres; ahora tira piedras aquí, a la salida de la puerta del sur.
+// Con la muralla ganada vuelve a Cáceres (sus otras dos fichas siguen en caceres.txt, 21,28).
+COSA 11,1
+tipo: npc
+sprite: personas/nino_tirachinas
+id: nino_tirachinas
+nombre: el niño del tirachinas
+si_no_bandera: muralla_ganada
+guion: combate
+especie: bueyerita
+nivel: 6
+perras: 30
+texto: Niño: ¿Mi tirachinas? Ni hablar. Es el mejor de Cáceres. Le di a un cartel a veinte pasos. | Niño: Si me ganas, a lo mejor. ¡Mi garcilla es la más rápida del barrio!
+texto_gana: Niño: Jo. Vale. Tus alimañas te hacen caso porque las cuidas, ¿no? | Tú le cuentas que las cigüeñas, los cernícalos y casi todos los pájaros están protegidos, y que una piedra puede romperle un ala a uno para siempre. | Niño: ...Yo a los pájaros nunca les daba. Casi nunca. Bueno, toma la horquilla. Es de olmo. | Niño: ¿Me dejas que ponga yo la primera rama?
+texto_despues: Niño: Ahora apunto pájaros en una libreta. Llevo cuarenta y tres cigüeñas. | Y una paloma con una pata coja, que no sé si cuenta.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): las aves de la cetrera Aldonza (misión 12, jefa) peleaban en lo alto de la muralla; ahora las suelta aquí, en el campo.
+// Aldonza sigue arriba, en la muralla: da la misión y a ella se vuelve. Salen con collar_puesto (misión 11 hecha).
+COSA 17,1
+tipo: cosa
+sprite: alimanas/granduque
+id: cetrera_aldonza
+nombre: las aves de la cetrera Aldonza
+si_no_bandera: vencido_cetrera_aldonza
+guion: combate
+especie: uniblanca
+nivel: 7
+mote: Chispa
+equipo: granduque:8:Don Mochuelo | barbona:8:La Gorda
+texto_entre: Aldonza: Bien. Pero de noche no ves venir a Don Mochuelo. | Aldonza: ¿Tampoco? Pues aquí viene la Gorda. No es de cetrería. Vino sola y no se quiere ir. Come muchísimo.
+perras: 200
+entrada: jefe
+al_perder: caceres 4,4 arriba
+texto: Se oye un silbido desde la muralla. Chispa, un cernícalo primilla con las uñas blancas, baja en picado y se planta delante de ti. | La voz de Aldonza llega de lejos: ¡Combate en el llano! Las reglas son las del cielo: aquí manda quien mejor vuela.
+texto_gana: Aldonza: ...Vale. Me has ganado limpio. | Aldonza: La Gorda se va a enfadar conmigo. Hoy no le doy el postre, por floja.
+si_bandera: collar_puesto
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la revancha de Aldonza (S5) era dentro de la halconera; ahora es aquí, a campo abierto. Aldonza sigue en su halconera.
+COSA 17,1
+tipo: cosa
+sprite: alimanas/uniblanca
+id: revancha_aldonza
+nombre: las aves de Aldonza, en la halconera
+si_bandera: vencido_cetrera_aldonza
+si_no_bandera: vencido_revancha_aldonza
+guion: combate
+especie: uniblanca
+nivel: 10
+mote: Chispa
+equipo: granduque:11:Don Mochuelo | barbona:11:La Gorda | zancanegra:11:Sotana
+texto_entre: Aldonza: Don Mochuelo, que para él siempre es de noche. | Aldonza: ¡La Gorda! Hoy ha desayunado dos veces. | Aldonza: Y a esta no la conoces. Sotana: toda de negro y muy suya.
+entrada: jefe
+al_perder: caceres 21,6 abajo
+texto: Chispa te ve llegar y sale a tu encuentro sin que nadie la llame. | Aldonza, que ha bajado detrás: Aquí sí hay viento, y sopla a mi favor. ¡Revancha!
+texto_gana: Aldonza: ...Otra vez. Y esta vez a campo abierto. | Aldonza: Sotana, no me mires así.
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): las tres alimañas del campeón del barrio (S3) peleaban dentro de la Posada del Arco; ahora esperan aquí.
+// Salen cuando el campeón te reta (bandera campeon_retado, al empezar la S3). El campeón sigue en la posada.
+COSA 10,8
+tipo: cosa
+sprite: alimanas/gazapin
+id: campeon_del_barrio
+nombre: las alimañas del campeón del barrio
+guion: combate
+especie: gazapin
+nivel: 9
+mote: Orejas
+equipo: pinchurro:9:Púas | anillona:10:Sombra
+texto_entre: Campeón: Eso era el calentamiento. ¡Púas! | Campeón: Vale. Ahora sí que va en serio. ¡Sombra!
+al_perder: caceres 4,4 arriba
+texto: Orejas, Púas y Sombra te cortan el paso. Detrás llega el campeón, sin resuello. | Campeón: ¡En mi barrio no me ha ganado nadie! | Campeón: Nadie del barrio, vamos.
+texto_gana: Campeón: ... | Campeón: Hoy me dolía un poco la muñeca.
+texto_despues: Orejas, Púas y Sombra descansan a la sombra. Te miran con respeto.
+si_bandera: campeon_retado
+
+
+
+
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 19,4-24,7 ~: La charca del Revolcadero. En el barro de la orilla hay huellas de pezuña. Muchas.

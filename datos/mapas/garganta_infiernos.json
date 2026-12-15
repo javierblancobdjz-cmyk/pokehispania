@@ -274,6 +274,27 @@
 			"tipo": "objeto",
 			"objeto": "unguento",
 			"bandera": "cogido_garganta_infiernos_23_1"
+		},
+		{
+			"x": 30,
+			"y": 24,
+			"tipo": "npc",
+			"sprite": "personas/guia",
+			"id": "herminia_revancha",
+			"nombre": "Herminia",
+			"guion": "combate",
+			"si_bandera": "vencido_eladio",
+			"especie": "granduque",
+			"nivel": 19,
+			"mote": "Calvorote",
+			"equipo": "zancanegra:19:Abantillo | uniblanca:19:Capuchón | zancanegra:19:La Negra",
+			"perras": 300,
+			"texto": [
+				"Herminia: He subido al valle a por picotas. ¿Y a mi hermano no le llevas unas pocas?"
+			],
+			"texto_gana": [
+				"Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio."
+			]
 		}
 	],
 	"mirar": [

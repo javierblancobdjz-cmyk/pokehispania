@@ -119,59 +119,8 @@ objeto_mision: brillo
 texto: Algo brilla: es una chapa de la quincallera. Lo que se llevó la urraca.
 
 // el chaval de la urraca te ve en la plaza
-COSA 23,14
-tipo: npc
-sprite: personas/nino_tirachinas
-id: chaval_urraca
-nombre: el chaval de la urraca
-guion: combate
-vista: 4
-mira: izquierda
-especie: crotora
-nivel: 17
-mote: Ladrona
-equipo: patirroja:16:Pinta | crotora:17:Brillos
-perras: 140
-texto: Chaval: ¡Mi urraca no ha robado nada! Bueno, casi nada.
-texto_gana: Chaval: Vale, vale. Lo que tenga la urraca, para la quincallera.
-texto_despues: Chaval: Se llama Chatarra. Le gustan las cosas que hacen ruido.
-
 // la estudiante te ve junto a la Puerta del Sol (en su casa te cambia una alimaña)
-COSA 32,10
-tipo: npc
-sprite: personas/profesora
-id: estudiante
-nombre: la estudiante
-guion: combate
-vista: 4
-mira: izquierda
-especie: anillona
-nivel: 17
-mote: Apuntes
-equipo: zancanegra:17:Tesis
-perras: 140
-texto: Estudiante: Estudio bichos. Bueno, estudio para estudiar bichos.
-texto_gana: Estudiante: Esto me lo apunto. Pásate por mi casa, que tengo un encargo.
-texto_despues: Estudiante: La Puerta del Sol mira al este: por aquí entra la luz de la mañana.
-
 // el barquillero de La Isla te ve junto al río; premio: un barquillo que cura
-COSA 12,27
-tipo: npc
-sprite: personas/vecino
-id: barquillero
-nombre: el barquillero de La Isla
-guion: combate
-vista: 3
-mira: izquierda
-especie: barbillo
-nivel: 17
-mote: Canela
-equipo: galapozo:16:Ruleta | barbillo:17:Barquillo
-perras: 140
-texto: Barquillero: ¡Barquillos, barquillos! Si me ganas, te doy uno.
-texto_gana: Barquillero: Toma, que cura más que un caldo.
-texto_despues: Barquillero: La Isla es el parque del río. En verano, aquí se está mejor que en ningún sitio.
-
 // la Dra. Blanco, de paso (recado «Agua de cuatro ríos», gancho del microscopio de Granadilla)
 COSA 14,19
 tipo: npc
@@ -181,21 +130,6 @@ nombre: la Dra. Blanco
 texto: Dra. Blanco: ¡Qué casualidad! Estoy de paso, buscando rastros de jabalí en el río. | Dra. Blanco: ¿Me traes un frasquito de agua de cuatro ríos? Del Guadiana, del Tajo, del Tiétar y del Jerte. Ya los miraremos cuando tengamos con qué.
 
 // revancha de Herminia (después de vencer a Eladio)
-COSA 24,13
-tipo: npc
-sprite: personas/guia
-id: herminia_revancha
-nombre: Herminia
-guion: combate
-si_bandera: vencido_eladio
-especie: granduque
-nivel: 19
-mote: Calvorote
-equipo: zancanegra:19:Abantillo | uniblanca:19:Capuchón | zancanegra:19:La Negra
-perras: 300
-texto: Herminia: He bajado al mercado a por pimentón. ¿Y a mi hermano no le llevas picotas?
-texto_gana: Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio.
-
 COSA 2,22
 tipo: objeto
 objeto: caldo

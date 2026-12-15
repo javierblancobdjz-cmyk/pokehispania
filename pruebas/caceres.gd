@@ -235,7 +235,9 @@ func _correr() -> void:
 	await hablar_con("campanero")
 	ok(Misiones.estado("nino_del_tirachinas") == "activa", "sin ganar al niño, el campanero espera")
 	perras = Partida.cuantos("perras")
-	await hablar_desde("caceres", 20, 28, "derecha")
+	# 15-12: el niño ya no reta junto a la muralla sino en los Llanos, a la salida de la puerta del sur (en la ciudad no se pelea).
+	ok(Datos.mapa("caceres")["objetos"].all(func(o): return str(o.get("guion", "")) != "combate"), "en Cáceres no queda ningún combate")
+	await hablar_desde("llanos", 12, 1, "izquierda")
 	var rn: String = await combatir()
 	ok(rn == "victoria" and Partida.bandera("vencido_nino_tirachinas") and Partida.cuantos("perras") == perras + 30, "ganar al niño del tirachinas da 30 perras (%s)" % rn)
 	await hablar_con("campanero")
@@ -283,7 +285,8 @@ func _correr() -> void:
 	await hablar_desde("caceres", 21, 1, "derecha")
 	ok(Misiones.estado("cetrera_de_la_muralla") == "activa" and el_combate() == null, "sin ganarle, Aldonza espera")
 	perras = Partida.cuantos("perras")
-	await hablar_desde("caceres", 21, 1, "arriba")
+	# 15-12: las aves de Aldonza ya no pelean en lo alto de la muralla sino en los Llanos; ella sigue arriba.
+	await hablar_desde("llanos", 16, 1, "derecha")
 	c = el_combate()
 	ok(c != null and not c.captura_fija and Alimana.nombre(c.rival) == "Chispa" and c.reserva.size() == 2, "las aves de Aldonza: sale Chispa y quedan dos detrás")
 	var ra: String = await combatir()

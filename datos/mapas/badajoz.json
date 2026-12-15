@@ -1099,32 +1099,6 @@
 			"adorno": "si"
 		},
 		{
-			"x": 12,
-			"y": 8,
-			"tipo": "npc",
-			"sprite": "personas/mozo",
-			"id": "vicente_tortugas",
-			"nombre": "Vicente, el del cubo",
-			"si_bandera": "vicente_en_el_puente",
-			"si_no_bandera": "riada_palmas",
-			"guion": "combate",
-			"especie": "orejarroja",
-			"nivel": 5,
-			"equipo": "orejarroja:6",
-			"perras": 30,
-			"se_aparta": "10,8",
-			"texto": [
-				"Vicente: ¿Qué pasa? Han crecido mucho y en la pecera no caben. En el río estarán mejor, ¿no?"
-			],
-			"texto_entre": "Vicente: ¡Eh, que me queda otro en el cubo!",
-			"texto_gana": [
-				"Vicente: Vale, vale. Los llevo al centro de recuperación y no suelto ni uno más."
-			],
-			"texto_despues": [
-				"Vicente: Que sí, que ya voy. Al centro de recuperación."
-			]
-		},
-		{
 			"x": 10,
 			"y": 9,
 			"tipo": "cosa",

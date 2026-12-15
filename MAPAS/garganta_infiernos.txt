@@ -187,6 +187,23 @@ COSA 23,1
 tipo: objeto
 objeto: unguento
 
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la revancha de Herminia era en Plasencia; ahora es aquí, en la garganta.
+COSA 30,24
+tipo: npc
+sprite: personas/guia
+id: herminia_revancha
+nombre: Herminia
+guion: combate
+si_bandera: vencido_eladio
+especie: granduque
+nivel: 19
+mote: Calvorote
+equipo: zancanegra:19:Abantillo | uniblanca:19:Capuchón | zancanegra:19:La Negra
+perras: 300
+texto: Herminia: He subido al valle a por picotas. ¿Y a mi hermano no le llevas unas pocas?
+texto_gana: Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio.
+
+
 MIRAR
 11,13-28,22 ~: El agua de la garganta, transparente y helada, salta entre piedras de granito.
 5,5-20,8 ~: Los Pilones: pozas redondas que el agua ha excavado en el granito.

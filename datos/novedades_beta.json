@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.24": [
+		{"que": "En pueblos y casas ya no se pelea", "donde": "Cáceres, Garrovillas, Plasencia, Cabezuela, Villarreal y sus casas. Te llevo a Garrovillas.", "mirar": "Pasea por la plaza: nadie te reta al verte. La vecina ya no pelea: pide un recado (tres cestas).", "mapa": "garrovillas 24,12"},
+		{"que": "Aldonza pelea en los Llanos", "donde": "Llanos de Cáceres, nada más salir por la puerta del sur. Te llevo allí.", "mirar": "A la derecha, sus aves (si llevas la misión 12). A la izquierda, el niño del tirachinas.", "mapa": "llanos 14,1"},
+		{"que": "Vicente, el del cubo, en las Vegas", "donde": "Las Vegas, en la orilla del río. Te llevo a su lado (sale con la misión de Remigio).", "mirar": "Ya no está en el Puente de Palmas. Al ganarle hay que volver con Remigio para cobrar.", "mapa": "vegas 13,5"},
+		{"que": "Entrenadores mudados al campo", "donde": "Valle del Jerte, Vía de la Plata, Riberos, Salto del Gitano y la Garganta. Te llevo al valle.", "mirar": "En la carretera de abajo están el barquillero, el abuelo del balcón y la ciclista: te ven y retan.", "mapa": "valle_jerte 7,22"}
+	],
 	"0.6.23": [
 		{"que": "Tu primera alimaña te sigue", "donde": "En cualquier mapa de fuera: da un paso y va detrás. En las casas pequeñas se queda en la puerta.", "mirar": "Gírate hacia ella y pulsa Hablar·Ver: hace su gesto, suena su grito y sale una frase suya."},
 		{"que": "Quitar la alimaña de detrás", "donde": "Menú: «Alimaña detrás: sí / no». Queda guardado con la partida.", "mirar": "Ponla en «no» y anda: ya no te sigue. Con un acompañante de misión (Canelo) tampoco sale."}

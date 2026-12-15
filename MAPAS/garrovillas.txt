@@ -100,59 +100,8 @@ sigue: si
 texto: Un cochino ibérico, negro y con la panza llena de bellota. Te sigue.
 
 // el hijo del porquero te reta al verte en el camino del pueblo
-COSA 17,15
-tipo: npc
-sprite: personas/mozo
-id: porquerillo
-nombre: el porquerillo
-guion: combate
-vista: 4
-mira: abajo
-especie: hozon
-nivel: 13
-mote: Morcón
-equipo: rayon:13:Torrezno | gazapin:12:Saltón
-perras: 100
-texto: Porquerillo: ¡A ver si sabes de bichos, forastero!
-texto_gana: Porquerillo: ¡Jopo! Mi padre no se lo va a creer.
-texto_despues: Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo.
-
 // ---- el pescador que tapa el puente de Alconétar (misión 33). PROVISIONAL
-COSA 25,6
-tipo: npc
-sprite: personas/pescador
-id: pescador_alconetar
-nombre: el pescador del puente
-guion: combate
-bloquea: si
-se_aparta: 24,7
-especie: barbillo
-nivel: 12
-mote: Bocón
-equipo: galapozo:12:Lenta | barbillo:12:Plata
-perras: 110
-texto: Pescador: Este puente es mío hasta que se ponga el sol. Si quieres pasar, gáname.
-texto_gana: Pescador: Bueno, pasa. Este puente lo hicieron los romanos en otro sitio, y cuando hicieron el pantano lo desmontaron piedra a piedra y lo montaron aquí.
-texto_despues: Pescador: Al otro lao está el monte de las jaras. El que entra sin saber, sale con barba.
-
 // vecina bajo los soportales: te ve
-COSA 22,12
-tipo: npc
-sprite: personas/senora_migas
-id: vecina_soportales
-nombre: la vecina de los soportales
-guion: combate
-vista: 4
-mira: derecha
-especie: crotora
-nivel: 13
-mote: Picuda
-equipo: uniblanca:12:Chica
-perras: 80
-texto: Vecina: ¡Cucha, un forastero! A ver qué traes.
-texto_gana: Vecina: Pues sí que traes. ¿No te sobrará una perrunilla?
-texto_despues: Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día.
-
 COSA 32,6
 tipo: cosa
 sprite: casillas/valla
@@ -196,6 +145,57 @@ COSA 31,7
 tipo: objeto
 objeto: unguento
 oculto: si
+
+// Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): la vecina de los soportales ya no reta al verte: da un recado corto (tres cestas por la plaza) y paga lo que daba al ganarle.
+// Textos MÍOS, provisionales.
+COSA 22,12
+tipo: prueba
+sprite: personas/senora_migas
+id: vecina_soportales
+nombre: la vecina de los soportales
+si_no_bandera: hecha_vecina_soportales
+pide: cesta_colada x3
+premio: perras:80
+texto: Vecina: ¡Cucha, un forastero! Hazme un recado, anda: el aire me ha volado tres cestas de la colada por la plaza. | Vecina: Tráemelas, que yo con estas rodillas no me agacho.
+texto_cumple: Vecina: ¡Las tres! Pues sí que tienes buenas piernas. Toma, para unas perrunillas.
+
+// la misma vecina, con el recado hecho
+COSA 22,12
+tipo: npc
+sprite: personas/senora_migas
+id: vecina_soportales_despues
+nombre: la vecina de los soportales
+si_bandera: hecha_vecina_soportales
+texto: Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día.
+
+// cesta del recado de la vecina
+COSA 23,14
+tipo: recoger
+objeto_mision: cesta_colada
+sprite: casillas/cesta
+si_no_bandera: hecha_vecina_soportales
+texto: Una cesta de la colada, volcada. Es de la vecina de los soportales.
+
+// cesta del recado de la vecina
+COSA 28,15
+tipo: recoger
+objeto_mision: cesta_colada
+sprite: casillas/cesta
+si_no_bandera: hecha_vecina_soportales
+texto: Una cesta de la colada, volcada. Es de la vecina de los soportales.
+
+// cesta del recado de la vecina
+COSA 30,13
+tipo: recoger
+objeto_mision: cesta_colada
+sprite: casillas/cesta
+si_no_bandera: hecha_vecina_soportales
+texto: Una cesta de la colada, volcada. Es de la vecina de los soportales.
+
+
+
+
+
 
 MIRAR
 21,10-31,10 I: Los soportales de la plaza de Garrovillas. Con lluvia o con sol, aquí se está bien.

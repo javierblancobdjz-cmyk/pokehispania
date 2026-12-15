@@ -43,10 +43,10 @@ sprite: personas/mozo
 id: mozo_halconera
 nombre: el mozo de la halconera
 si_bandera: vencido_cetrera_aldonza
-texto: Mozo: Desde que le ganaste entrena aquí dentro. No sé quién suda más, si ella o las aves.
+texto: Mozo: Desde que le ganaste no para de entrenar. No sé quién suda más, si ella o las aves.
 
 // Aldonza baja a la halconera cuando ya se le ha ganado en la muralla (bandera vencido_cetrera_aldonza).
-// Da la secundaria S5, «La revancha». El combate (rival revancha_aldonza) son sus aves, en la percha de al lado.
+// Da la secundaria S5, «La revancha». El combate (rival revancha_aldonza) son sus aves, que desde el 15-12 esperan en los Llanos (llanos.txt).
 // OJO: la Aldonza de lo alto de la muralla (caceres.txt, 22,1) no se ha tocado: es de la historia (misión 12).
 COSA 6,3
 tipo: npc
@@ -54,25 +54,7 @@ sprite: personas/cetrera
 id: aldonza_halconera
 nombre: la cetrera Aldonza, en su halconera
 si_bandera: vencido_cetrera_aldonza
-texto: Aldonza: Dos de dos. En la muralla y aquí dentro. | Aldonza: La Gorda no te lo perdona. Yo, casi.
-
-COSA 7,3
-tipo: cosa
-sprite: alimanas/uniblanca
-id: revancha_aldonza
-nombre: las aves de Aldonza, en la halconera
-si_bandera: vencido_cetrera_aldonza
-si_no_bandera: vencido_revancha_aldonza
-guion: combate
-especie: uniblanca
-nivel: 10
-mote: Chispa
-equipo: granduque:11:Don Mochuelo | barbona:11:La Gorda | zancanegra:11:Sotana
-texto_entre: Aldonza: Don Mochuelo, que aquí dentro siempre es de noche. | Aldonza: ¡La Gorda! Hoy ha desayunado dos veces. | Aldonza: Y a esta no la conoces. Sotana: toda de negro y muy suya.
-entrada: jefe
-al_perder: caceres 21,6 abajo
-texto: Aldonza se pone el guante. Chispa salta de la percha sin que la llamen. | Aldonza: Aquí no hay viento que te ayude. ¡Revancha!
-texto_gana: Aldonza: ...Otra vez. Y esta vez en mi casa. | Aldonza: Sotana, no me mires así.
+texto: Aldonza: Dos de dos. Y las dos en el llano. | Aldonza: La Gorda no te lo perdona. Yo, casi.
 
 COSA 2,1
 tipo: cosa
