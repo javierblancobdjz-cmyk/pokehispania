@@ -14,7 +14,7 @@ MAPA
 02 xssssssssssx
 03 xssMMMsssssx
 04 xssssssssssx
-05 xssssssssssa
+05 xssssssssssx
 06 xssssssssssx
 07 xssssssssssx
 08 xxxxxaaxxxxx
@@ -22,14 +22,11 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 30,54 abajo
-6,8 -> badajoz 30,54 abajo
-// El jardín de Encina (15-12, herbario): la puerta de la derecha.
-11,5 -> jardin_encina 1,5 derecha
+5,8 -> badajoz 4,26 abajo
+6,8 -> badajoz 4,26 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 COSA 4,2
 tipo: npc
 sprite: personas/profesora

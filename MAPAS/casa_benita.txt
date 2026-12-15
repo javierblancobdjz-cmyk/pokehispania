@@ -22,12 +22,11 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-4,7 -> alcantara 22,11 abajo
-5,7 -> alcantara 22,11 abajo
+4,7 -> alcantara 21,8 abajo
+5,7 -> alcantara 21,8 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 COSA 3,2
 tipo: npc
 sprite: personas/senora_migas

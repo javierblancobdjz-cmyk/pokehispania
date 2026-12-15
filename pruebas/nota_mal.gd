@@ -6,6 +6,7 @@ extends Node
 ## Uso: godot --audio-driver Dummy --path . --resolution 540x1170 -- --prueba=res://pruebas/nota_mal.gd --tactil=1 --guardado=<copia>
 ##      (o --resolution 960x720 sin --tactil, para el ordenador). Con --cap=<carpeta> [--pref=<prefijo>] deja capturas.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const PB = preload("res://pruebas/panel_beta.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const NotaMal = preload("res://codigo/nota_mal.gd")
@@ -50,12 +51,12 @@ func pulsar(a: String) -> void:
 
 func en_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 func pasar_textos() -> void:
 	for i in 100:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or en_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or en_lista():
 			return
 		await pulsar("aceptar")
 

@@ -11,9 +11,9 @@
 		"E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E",
 		"E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E",
 		"E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E",
-		"E..~~~~~~~~~~~~~~~$~~~~~~~~~~~~~~~..jjjE",
-		"E.....~~~~~~~~~~~~$~~~~~~~~~.....jjjjjjE",
-		"Ejjj.........~~~~~$~~~~~~~~~~~E..jjjjjjE",
+		"E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE",
+		"E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE",
+		"Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE",
 		"EjjjjjE...............DDDDDDDD...jjjjj.E",
 		"Ejjjjj....E....jjjjjj....E.......jjj...E",
 		"E.jjj.........jjjjjjjj.................E",
@@ -36,24 +36,24 @@
 			"x": 0,
 			"y": 10,
 			"a": "merida",
-			"ax": 46,
-			"ay": 14,
+			"ax": 26,
+			"ay": 9,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 11,
 			"a": "merida",
-			"ax": 46,
-			"ay": 15,
+			"ax": 26,
+			"ay": 10,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 12,
 			"a": "merida",
-			"ax": 46,
-			"ay": 16,
+			"ax": 26,
+			"ay": 11,
 			"dir": "izquierda"
 		},
 		{
@@ -259,14 +259,6 @@
 			"texto_pierde": [
 				"Cuando vuelves a mirar, en el río solo queda el reflejo de los juncos. La Abuela Zanca volverá."
 			]
-		},
-		{
-			"x": 18,
-			"y": 2,
-			"tipo": "objeto",
-			"objeto": "red_fina",
-			"cantidad": 3,
-			"bandera": "cogido_siberia_18_2"
 		}
 	],
 	"mirar": [

@@ -3,6 +3,7 @@ extends Node
 ## una con quien la enseña; se apuntan al hablarle, una sola vez; el menú las lista; con las diez, Herminia da el título.
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/palabras.gd --guardado=<copia de la partida de humo>
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const UI = preload("res://codigo/ui.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
@@ -39,11 +40,11 @@ func arriba():
 
 func con_opciones() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 func _apuntar() -> void:
 	var t = arriba()
-	if t is Dialogo and not t.paginas.is_empty():
+	if (t is Dialogo or t is MenuPausa) and not t.paginas.is_empty():
 		var clave := "%d:%d" % [t.get_instance_id(), t.i]
 		if not _apuntadas.has(clave):
 			_apuntadas[clave] = true

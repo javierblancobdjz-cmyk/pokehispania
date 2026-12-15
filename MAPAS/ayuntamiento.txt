@@ -23,12 +23,11 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 31,46 derecha
-6,8 -> badajoz 31,46 derecha
+5,8 -> badajoz 20,19 abajo
+6,8 -> badajoz 20,19 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 COSA 5,2
 tipo: npc
 sprite: personas/agente
@@ -58,4 +57,3 @@ sprite: personas/senora_migas
 id: conserje_ayuntamiento
 nombre: la conserje
 texto: Conserje: Aquí se entra con una instancia o con una fregona. Yo soy la de la fregona.
-

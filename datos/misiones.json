@@ -113,7 +113,7 @@
 			"vuelve": false,
 			"empieza_en": {
 				"mapa": "merida",
-				"x": 26,
+				"x": 14,
 				"y": 3
 			},
 			"lugar": {
@@ -1201,177 +1201,6 @@
 			"necesita_bandera": "inicial_elegido"
 		},
 		{
-			"id": "de_espaldas_al_ayuntamiento",
-			"titulo": "De espaldas al Ayuntamiento",
-			"tipo": "recoger",
-			"la_da": "conserje_ayuntamiento",
-			"despues_de": "",
-			"resumen": "Limpia las tres manchas de paloma de la estatua de Morales y vuelve con la conserje.",
-			"texto_inicio": "Conserje: Tú, que tienes piernas nuevas: las palomas me han puesto perdido al Divino, ahí fuera. | Conserje: Toma el trapo. Son tres manchas: en el pedestal, en la losa y debajo del naranjo. Yo con la fregona no llego.",
-			"texto_pendiente": "Conserje: Te quedan manchas. Mira el pedestal, la losa de al lado y el naranjo.",
-			"texto_persona": "",
-			"texto_fin": "Conserje: Reluciente. Y eso que a esta casa le da la espalda desde 1925. | Conserje: Cuentan que la estatua la pagaron los vecinos y que por eso mira a la Catedral y no a nosotros. Yo no lo he visto escrito en ningún papel, y aquí hay muchos. | Conserje: Si quieres la versión larga, pregúntale al tío Ceferino, el del banco.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "palomas_morales",
-			"pide": [],
-			"cosa": "cagada_paloma",
-			"cuantas": 3,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido"
-		},
-		{
-			"id": "los_pavos_de_castelar",
-			"titulo": "Los pavos de Castelar",
-			"tipo": "prueba",
-			"la_da": "jardinero_castelar",
-			"despues_de": "",
-			"resumen": "Busca por el casco antiguo de Badajoz los tres pavos reales escapados y llévaselos al jardinero de Castelar.",
-			"texto_inicio": "Jardinero: ¡Chacho, qué ruina! Me he dejado la cancela abierta y se me han ido tres pavos reales al casco antiguo. | Jardinero: Uno tiró para la Plaza Alta, otro para la Plaza de España y el otro, a saber. | Jardinero: Si te arrimas despacio, te siguen: son muy suyos, pero curiosos.",
-			"texto_pendiente": "Jardinero: Tres, criatura, son tres. Y no les grites, que gritan ellos más.",
-			"texto_persona": "",
-			"texto_fin": "Jardinero: ¡Los tres, y con todas las plumas! El pavo real no es de aquí: lo trajeron de la India para adornar jardines. | Jardinero: Toma, por el paseo. Y si ves la cancela abierta, ciérrala tú, que a mí se me va el santo al cielo.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				},
-				{
-					"objeto": "caldo",
-					"cuantos": 1
-				}
-			],
-			"bandera": "pavos_castelar",
-			"vuelve": false,
-			"bandera_inicio": "pavos_buscados",
-			"prueba": "jardinero_castelar",
-			"sola": true,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido"
-		},
-		{
-			"id": "la_murga_sin_bombo",
-			"titulo": "La murga sin bombo",
-			"tipo": "recoger",
-			"la_da": "murguista_chano",
-			"despues_de": "",
-			"resumen": "Busca el bombo, la caja y el pito en tres casas bajo la Plaza de España y llévaselos al Chano.",
-			"texto_inicio": "Chano: Chacho, una desgracia. Después del último ensayo cada uno se llevó un instrumento a casa «para que no se perdiera». | Chano: Y ya nadie se acuerda de quién tiene qué. El bombo, la caja y el pito andan por las casas de la calle de aquí abajo. | Chano: Tráemelos y te cantamos una. Sin bombo no hay murga: hay tres señores dando palmas.",
-			"texto_pendiente": "Chano: Faltan instrumentos. Mira en las casas de la calle de abajo: la Milagros, el Salmonete y el horno.",
-			"texto_persona": "",
-			"texto_fin": "Chano: ¡El bombo! ¡La caja! ¡Y el pito, que es el que manda! Atento, que va por ti: | «Badajoz tiene un río que no cabe en un puente, / una torre que espanta y una plaza colorá… | …y un forastero nuevo, que ha venido con su bicho, / ha encontrado en tres casas lo que no encontró nadie más.» | Chano: En febrero, al López de Ayala. Tú, en primera fila.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				},
-				{
-					"objeto": "unguento",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "murga_busca",
-			"pide": [],
-			"cosa": "instrumento_murga",
-			"cuantas": 3,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido"
-		},
-		{
-			"id": "lo_que_guarda_la_tierra",
-			"titulo": "Lo que guarda la tierra",
-			"tipo": "recoger",
-			"la_da": "arqueologa_alcazaba",
-			"despues_de": "",
-			"resumen": "Busca en la Alcazaba de Badajoz un trozo de cerámica, una moneda y un azulejo y llévaselos a la arqueóloga.",
-			"texto_inicio": "Arqueóloga: Ha llovido y la tierra ha soltado cosas. Me faltan manos y me sobran turistas. | Arqueóloga: Por la Alcazaba han asomado un trozo de cerámica, una moneda y un azulejo. Tráemelos sin limpiarlos: la tierra también cuenta.",
-			"texto_pendiente": "Arqueóloga: Faltan piezas. Mira donde la tierra está removida, dentro de la muralla.",
-			"texto_persona": "",
-			"texto_fin": "Arqueóloga: Cerámica vidriada, de cuando esto era la ciudad de los almohades. La moneda, por las letras, también. | Arqueóloga: Y el azulejo es más nuevo: de alguna casa que hubo aquí arriba cuando la Alcazaba era un barrio. | Arqueóloga: Van al museo, con su ficha y tu nombre de quien las encontró. Las cosas son de todos, pero encontrarlas es de uno.",
-			"recompensa": [
-				{
-					"objeto": "red_fina",
-					"cuantos": 1
-				},
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "excavacion_alcazaba",
-			"pide": [],
-			"cosa": "hallazgo_alcazaba",
-			"cuantas": 3,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido",
-			"apunte": "En la Alcazaba de Badajoz hay restos de mil años de ciudad. Lo que se encuentra se lleva al museo, no a casa."
-		},
-		{
-			"id": "la_campana_nueva",
-			"titulo": "La campana nueva",
-			"tipo": "recoger",
-			"la_da": "campanero_espantaperros",
-			"despues_de": "",
-			"resumen": "Asómate a los tres catalejos de la torre de Espantaperros, apunta las aves que veas y vuelve con el campanero.",
-			"texto_inicio": "Campanero: ¡Has subido sin echar el bofe! Ocho lados tiene la torre y yo, dos rodillas. | Campanero: La campana vieja está en el museo. Esta es nueva, de 2021, y la toco yo. | Campanero: Si quieres tocarla, gánatelo: asómate a los tres catalejos y apunta qué pájaros ves.",
-			"texto_pendiente": "Campanero: Tres catalejos, criatura. Mira y apunta.",
-			"texto_persona": "",
-			"texto_fin": "Campanero: Cigüeñas y cernícalos: los vecinos más viejos de la Alcazaba. | Campanero: Hala, dale a la cuerda. Un toque solo, que si no se asusta media ciudad.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				}
-			],
-			"bandera": "campana_tocada",
-			"vuelve": false,
-			"bandera_inicio": "oteando_espantaperros",
-			"pide": [],
-			"cosa": "ave_espantaperros",
-			"cuantas": 3,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido",
-			"apunte": "En lo alto de Espantaperros hay campana nueva desde 2021; la vieja está en el Museo Arqueológico. Desde la torre se ven cigüeñas y cernícalos."
-		},
-		{
-			"id": "el_balon_del_vivero",
-			"titulo": "El balón del Nuevo Vivero",
-			"tipo": "recoger",
-			"la_da": "utillero_vivero",
-			"despues_de": "",
-			"resumen": "Busca en Valdepasillas el balón que salió por encima de la grada y llévaselo al utillero del Nuevo Vivero.",
-			"texto_inicio": "Utillero: ¡Otra vez! El delantero ha chutado a puerta y el balón ha salido por encima de la grada. Botó en la carretera y tiró para Valdepasillas. | Si lo ves, tráemelo, que es el bueno. El otro está pinchado.",
-			"texto_pendiente": "Utillero: Por Valdepasillas, seguro. Mira en la hierba alta, que ese balón tiene querencia.",
-			"texto_persona": "",
-			"texto_fin": "Utillero: ¡El bueno! Ni un rasguño. Toma, por la carrera. | Y dile al delantero que la portería es lo blanco. Lo de abajo.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				},
-				{
-					"objeto": "unguento",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"pide": [],
-			"cosa": "balon_vivero",
-			"cuantas": 1,
-			"secundaria": true
-		},
-		{
 			"id": "un_salto_de_leyenda",
 			"titulo": "Un salto de leyenda",
 			"tipo": "recoger",
@@ -1500,36 +1329,6 @@
 			"necesita_bandera": "canelo_encontrado"
 		},
 		{
-			"id": "los_tres_puentes_romanos",
-			"titulo": "Los tres puentes romanos",
-			"tipo": "recoger",
-			"la_da": "barquero_lucio",
-			"despues_de": "",
-			"resumen": "Sella el cuaderno en los puentes romanos de Mérida, Alconétar y Alcántara.",
-			"texto_inicio": "Tío Lucio: Ya que tienes barca, un recado de barquero: sella el cuaderno en los tres puentes romanos. | Tío Lucio: Mérida, Alconétar y Alcántara. Junto a cada uno hay una piedra labrada.",
-			"texto_pendiente": "Tío Lucio: Tres puentes: Mérida, Alconétar y Alcántara. La piedra labrada, al lado de cada uno.",
-			"texto_persona": "",
-			"texto_fin": "Tío Lucio: El que pisa los tres ya sabe por dónde iban los romanos. | Tío Lucio: Caminante de la Vía de la Plata, te llamo yo desde hoy.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 150
-				},
-				{
-					"objeto": "red_fina",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"pide": [],
-			"cosa": "sello_puente",
-			"cuantas": 3,
-			"secundaria": true,
-			"necesita_bandera": "hecha_correo_herminia",
-			"apunte": "Caminante de la Vía de la Plata: sellados los puentes romanos de Mérida, Alconétar y Alcántara."
-		},
-		{
 			"id": "la_anilla_viajera",
 			"titulo": "La anilla viajera",
 			"tipo": "recoger",
@@ -1586,245 +1385,6 @@
 			"objeto": "el recado de Herminia",
 			"secundaria": true,
 			"necesita_bandera": "hecha_correo_herminia"
-		},
-		{
-			"id": "la_excursion_de_dona_rufina",
-			"titulo": "La excursión de doña Rufina",
-			"tipo": "recoger",
-			"la_da": "vecina_merida",
-			"despues_de": "",
-			"resumen": "Apunta las placas del teatro, el anfiteatro, la Alcazaba y el templo de Diana, y vuelve con la vecina.",
-			"texto_inicio": "Vecina: Doña Rufina, la maestra, lleva mañana a los chiquillos de excursión y me ha pedido las fechas. | Vecina: Apúntame las cuatro placas: teatro, anfiteatro, Alcazaba y templo de Diana.",
-			"texto_pendiente": "Vecina: Cuatro placas: teatro, anfiteatro, Alcazaba y templo de Diana. Están al lado de cada uno.",
-			"texto_persona": "",
-			"texto_fin": "Vecina: Dos mil años el teatro y mil doscientos la Alcazaba. Se lo llevo ahora a doña Rufina. | Vecina: En Mérida, lo nuevo es lo que tiene menos de quinientos.",
-			"recompensa": [
-				{
-					"objeto": "unguento",
-					"cuantos": 2
-				},
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"pide": [],
-			"cosa": "placa_merida",
-			"cuantas": 4,
-			"secundaria": true,
-			"necesita_bandera": "inicial_elegido",
-			"apunte": "Mérida: teatro (siglo I a. C.), anfiteatro (8 a. C.), templo de Diana (siglo I) y Alcazaba (835)."
-		},
-		{
-			"id": "garbanzo",
-			"titulo": "Garbanzo",
-			"tipo": "recoger",
-			"la_da": "senora_gomez",
-			"despues_de": "",
-			"resumen": "Busca a Garbanzo, el gato pardo de los Gómez, por la orilla del río y llévalo a su casa de la Plaza de los Vecinos.",
-			"texto_inicio": "Señora Gómez: ¡Ay, criatura! ¿Me buscas tú a Garbanzo? Pardo, con una oreja mellada. | Le tira la orilla del río, ahí al lado, cruzando la avenida. No lo corras: arrímate despacio y te sigue él.",
-			"texto_pendiente": "Señora Gómez: ¿Nada? Mira por la orilla del río, donde la arena. Y despacito, que es muy suyo.",
-			"texto_persona": "",
-			"texto_fin": "Señora Gómez: ¡Garbanzo! ¡Sinvergüenza, dos días por ahí! | Un gato de casa no se va lejos: casi siempre anda a pocas calles, escondido y callado. | Toma, por las molestias. Y gracias, chiquinino.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				},
-				{
-					"objeto": "unguento",
-					"cuantos": 1
-				}
-			],
-			"bandera": "garbanzo_en_casa",
-			"vuelve": false,
-			"bandera_inicio": "garbanzo_buscado",
-			"pide": [],
-			"cosa": "gato_garbanzo",
-			"cuantas": 1,
-			"secundaria": true
-		},
-		{
-			"id": "la_vuelta_de_tono",
-			"titulo": "La vuelta de Toño",
-			"tipo": "recoger",
-			"la_da": "tono_amigo",
-			"despues_de": "",
-			"resumen": "Toca los tres banderines que Toño ha clavado por la Plaza de los Vecinos y vuelve a su casa.",
-			"texto_inicio": "Toño: ¡Chacho! Te he clavado tres banderines por la plaza. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.",
-			"texto_pendiente": "Toño: Tres banderines, que te los he contado. Todos en la plaza: no te me vayas a Portugal.",
-			"texto_persona": "",
-			"texto_fin": "Toño: ¡Los tres! Yo tardo menos, pero yo llevo entrenando desde chico. | Lo dicho: zapatillas para lo llano, y al paso donde haya gente o macetas. Toma, te lo has ganao.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "banderines_tono",
-			"pide": [],
-			"cosa": "banderin_tono",
-			"cuantas": 3,
-			"secundaria": true
-		},
-		{
-			"id": "deberes_de_campo",
-			"titulo": "Deberes de campo",
-			"tipo": "capturar",
-			"la_da": "maestra_pilar",
-			"despues_de": "",
-			"resumen": "Captura una crotorín en la hierba de las murallas de Badajoz y enséñasela a la maestra Pilar.",
-			"texto_inicio": "Maestra Pilar: Te pongo deberes. En la hierba de las murallas vive la crotorín. Cógeme una. | Antes mira el Cuaderno: te dice si ya la tienes vista o cogida. Así sabes qué buscas.",
-			"texto_pendiente": "Maestra Pilar: La crotorín, en la hierba de las murallas. Y el Cuaderno abierto, que para eso está.",
-			"texto_persona": "",
-			"texto_fin": "Maestra Pilar: Muy bien. ¿Ves? En el Cuaderno ya sale con su ficha entera. | Lo que se apunta no se olvida. Toma: una red fina, para la siguiente.",
-			"recompensa": [
-				{
-					"objeto": "red_fina",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"alimana": "crotorin",
-			"secundaria": true
-		},
-		{
-			"id": "los_corchos_de_anselmo",
-			"titulo": "Los corchos del señor Anselmo",
-			"tipo": "recoger",
-			"la_da": "anselmo_pescador",
-			"despues_de": "",
-			"resumen": "Recoge en la arena de la orilla del Guadiana los tres corchos de pesca del señor Anselmo y llévaselos.",
-			"texto_inicio": "Señor Anselmo: Ayer se me soltaron tres corchos de las cañas y la corriente los arrimó a la orilla. | Si bajas al río, mira por la arena. Son de corcho de alcornoque, de los de antes.",
-			"texto_pendiente": "Señor Anselmo: Tres corchos, por la orilla, donde la arena. El río devuelve lo que no es suyo.",
-			"texto_persona": "",
-			"texto_fin": "Señor Anselmo: ¡Los tres! El corcho flota porque está lleno de aire: por eso avisa cuando pica el barbo. | Y se saca del alcornoque sin cortarlo: a los nueve años ha echado corcho nuevo. Toma.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				},
-				{
-					"objeto": "red",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "corchos_buscados",
-			"pide": [],
-			"cosa": "corcho_anselmo",
-			"cuantas": 3,
-			"secundaria": true
-		},
-		{
-			"id": "el_traje_de_la_murga",
-			"titulo": "El traje de la murga",
-			"tipo": "llevar",
-			"la_da": "matilde_costurera",
-			"despues_de": "",
-			"resumen": "Lleva el traje que ha cosido doña Matilde al letrista de la murga, en el Teatro López de Ayala.",
-			"texto_inicio": "Doña Matilde: Mira, criatura: el traje del letrista de la murga, con las lentejuelas cosidas una a una. | Llévaselo al teatro López de Ayala, que ensayan hoy. Y que no lo arrastre.",
-			"texto_pendiente": "Doña Matilde: Al teatro, junto al quiosco de San Francisco. Y sin correr, que se arruga.",
-			"texto_persona": "",
-			"texto_fin": "Letrista: ¡El traje! Doña Matilde cose mejor que yo escribo. | En Carnaval cada murga sale con su disfraz, y media ciudad se viste también. Toma, por el paseo.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 40
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"persona": "letrista_murga",
-			"objeto": "el traje de la murga",
-			"secundaria": true
-		},
-		{
-			"id": "a_volar",
-			"titulo": "A volar",
-			"tipo": "llegar",
-			"la_da": "rocio_amiga",
-			"despues_de": "",
-			"resumen": "Sube el vencejo de Rocío al paseo de murallas y suéltalo desde la punta del baluarte.",
-			"texto_inicio": "Rocío: El vencejo ya está fuerte. Hay que soltarlo desde un sitio alto y despejado. | Súbelo a las murallas, a la punta de un baluarte. Lo levantas en la mano y esperas.",
-			"texto_pendiente": "Rocío: A las murallas, por la escalera del sur. Y arriba, a la punta del baluarte.",
-			"texto_persona": "",
-			"texto_fin": "Abres la mano en la punta del baluarte. El vencejo tiembla, se asoma y se echa al aire. | Da una vuelta sobre la muralla y se pierde chillando. | Un vencejo pasa meses sin posarse: come y duerme volando.",
-			"recompensa": [
-				{
-					"objeto": "perras",
-					"cuantos": 30
-				},
-				{
-					"objeto": "caldo",
-					"cuantos": 1
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"lugar": {
-				"mapa": "murallas",
-				"x": 11,
-				"y": 6
-			},
-			"secundaria": true
-		},
-		{
-			"id": "poleo_para_la_tia",
-			"titulo": "Poleo para la tía",
-			"tipo": "recoger",
-			"la_da": "tia_remedios_vecina",
-			"despues_de": "",
-			"resumen": "Coge tres matas de poleo en la hierba de la orilla del Guadiana y llévaselas a la tía Remedios.",
-			"texto_inicio": "Tía Remedios: Se me ha acabado el poleo, criatura. Crece a la vera del río, donde la tierra está mojada. | Tráeme tres matas. Huele a menta: no tiene pérdida.",
-			"texto_pendiente": "Tía Remedios: Tres matas de poleo, por la hierba de la orilla. Arrima la nariz: a menta.",
-			"texto_persona": "",
-			"texto_fin": "Tía Remedios: ¡Qué olor! El poleo es una menta: en infusión, después de comer, asienta el estómago. | Poquino, eso sí, que todo en su medida. Toma dos ungüentos de los míos.",
-			"recompensa": [
-				{
-					"objeto": "unguento",
-					"cuantos": 2
-				}
-			],
-			"bandera": "",
-			"vuelve": false,
-			"bandera_inicio": "poleo_buscado",
-			"pide": [],
-			"cosa": "mata_poleo",
-			"cuantas": 3,
-			"secundaria": true
-		},
-		{
-			"id": "la_porfia_del_bar",
-			"titulo": "La porfía del bar",
-			"tipo": "hablar",
-			"la_da": "camarera_ribera",
-			"despues_de": "",
-			"resumen": "Pregúntale al tío Ceferino, en la Plaza de España, por qué a Morales lo llaman el Divino, y cuéntaselo a la Mari Carmen.",
-			"texto_inicio": "Mari Carmen: Aquí hay liada una porfía: que por qué a Morales, el pintor, lo llaman el Divino. | El que lo sabe es el tío Ceferino, que para en un banco de la Plaza de España. Pregúntale tú.",
-			"texto_pendiente": "Mari Carmen: El tío Ceferino, en su banco de la Plaza de España. De ahí no se menea.",
-			"texto_persona": "Tío Ceferino: ¿Lo de Divino? Cuentan que es porque casi no pintó más que vírgenes y cristos, y con mucha finura. | Luis de Morales, del siglo dieciséis. Vivió y trabajó aquí, en Badajoz. Díselo a la Mari Carmen.",
-			"texto_fin": "Mari Carmen: ¡Por pintar cosas santas! Pues el Sebas decía que era por lo bien que comía. | Una porfía menos. Toma: invita la casa.",
-			"recompensa": [
-				{
-					"objeto": "caldo",
-					"cuantos": 1
-				},
-				{
-					"objeto": "perras",
-					"cuantos": 20
-				}
-			],
-			"bandera": "",
-			"vuelve": true,
-			"persona": "tio_ceferino",
-			"secundaria": true
 		}
 	],
 	"personas": {
@@ -1843,218 +1403,32 @@
 		"tendera_alburquerque": {
 			"nombre": "la tendera del puesto",
 			"mapa": "alburquerque",
-			"x": 8,
-			"y": 10
+			"x": 9,
+			"y": 8
 		},
 		"abuelo_alburquerque": {
 			"nombre": "el abuelo de la cuesta",
 			"mapa": "alburquerque",
-			"x": 16,
-			"y": 9
+			"x": 15,
+			"y": 8
 		},
 		"nino_alburquerque": {
 			"nombre": "el niño de la plaza",
 			"mapa": "alburquerque",
-			"x": 12,
-			"y": 15
-		},
-		"guardia_puente": {
-			"nombre": "el guardia civil del puente",
-			"mapa": "alcantara",
-			"x": 15,
-			"y": 7
-		},
-		"camionero_alcantara": {
-			"nombre": "el camionero",
-			"mapa": "alcantara",
-			"x": 12,
-			"y": 9
-		},
-		"guardia_terraza": {
-			"nombre": "el guardia civil, en la terraza",
-			"mapa": "alcantara",
-			"x": 9,
-			"y": 15
+			"x": 20,
+			"y": 12
 		},
 		"hospedera_alcantara": {
 			"nombre": "la hospedera de Alcántara",
 			"mapa": "alcantara",
-			"x": 18,
-			"y": 17
+			"x": 16,
+			"y": 12
 		},
 		"turista_alcantara": {
 			"nombre": "el turista del puente",
 			"mapa": "alcantara",
-			"x": 17,
-			"y": 8
-		},
-		"campanero_alcantara": {
-			"nombre": "el campanero de Alcántara",
-			"mapa": "alcantara",
-			"x": 17,
-			"y": 14
-		},
-		"abuelo_plaza_alcantara": {
-			"nombre": "el abuelo de la plaza",
-			"mapa": "alcantara",
-			"x": 20,
-			"y": 16
-		},
-		"frutera_alcantara": {
-			"nombre": "la frutera del mercadillo",
-			"mapa": "alcantara",
-			"x": 11,
-			"y": 18
-		},
-		"nino_alcantara": {
-			"nombre": "el niño de Alcántara",
-			"mapa": "alcantara",
-			"x": 11,
+			"x": 8,
 			"y": 11
-		},
-		"guarda_mirador_tajo": {
-			"nombre": "el guarda del mirador",
-			"mapa": "alcantara",
-			"x": 6,
-			"y": 7
-		},
-		"eusebio_alcantara": {
-			"nombre": "Eusebio, el cazador",
-			"mapa": "alcantara",
-			"x": 12,
-			"y": 1
-		},
-		"a11_turista_33": {
-			"nombre": "un turista",
-			"mapa": "alcazaba",
-			"x": 16,
-			"y": 11
-		},
-		"abuelo_alcazaba": {
-			"nombre": "un abuelo",
-			"mapa": "alcazaba",
-			"x": 21,
-			"y": 8
-		},
-		"arqueologa_alcazaba": {
-			"nombre": "la arqueóloga",
-			"mapa": "alcazaba",
-			"x": 10,
-			"y": 22
-		},
-		"guarda_adarve": {
-			"nombre": "el guarda de la Alcazaba",
-			"mapa": "alcazaba",
-			"x": 38,
-			"y": 10
-		},
-		"guarda_adarve_despues": {
-			"nombre": "el guarda de la Alcazaba",
-			"mapa": "alcazaba",
-			"x": 38,
-			"y": 10
-		},
-		"dependiente_redes": {
-			"nombre": "el dependiente de los objetos",
-			"mapa": "alimana_inglesa",
-			"x": 16,
-			"y": 5
-		},
-		"senorita_informacion": {
-			"nombre": "la de información",
-			"mapa": "alimana_inglesa",
-			"x": 9,
-			"y": 7
-		},
-		"a11_nino_pb": {
-			"nombre": "un niño",
-			"mapa": "alimana_inglesa",
-			"x": 13,
-			"y": 10
-		},
-		"a11_abuelo_pb": {
-			"nombre": "un abuelo",
-			"mapa": "alimana_inglesa",
-			"x": 6,
-			"y": 10
-		},
-		"jardinera_inglesa": {
-			"nombre": "la señá Juana",
-			"mapa": "alimana_inglesa_1",
-			"x": 16,
-			"y": 5
-		},
-		"a11_clienta_1": {
-			"nombre": "una señora",
-			"mapa": "alimana_inglesa_1",
-			"x": 9,
-			"y": 6
-		},
-		"cliente_semillas": {
-			"nombre": "el Benito",
-			"mapa": "alimana_inglesa_1",
-			"x": 15,
-			"y": 9
-		},
-		"eusebia_ataques": {
-			"nombre": "doña Eusebia",
-			"mapa": "alimana_inglesa_2",
-			"x": 16,
-			"y": 5
-		},
-		"a11_mozo_2": {
-			"nombre": "un mozo",
-			"mapa": "alimana_inglesa_2",
-			"x": 9,
-			"y": 9
-		},
-		"a11_turista_2": {
-			"nombre": "un turista",
-			"mapa": "alimana_inglesa_2",
-			"x": 15,
-			"y": 7
-		},
-		"dependienta_extremadura": {
-			"nombre": "la dependienta",
-			"mapa": "alimana_inglesa_3",
-			"x": 16,
-			"y": 5
-		},
-		"a11_turista_3": {
-			"nombre": "un turista",
-			"mapa": "alimana_inglesa_3",
-			"x": 9,
-			"y": 6
-		},
-		"a11_abuelo_3": {
-			"nombre": "un abuelo",
-			"mapa": "alimana_inglesa_3",
-			"x": 6,
-			"y": 10
-		},
-		"camarera_cafeteria": {
-			"nombre": "la camarera",
-			"mapa": "alimana_inglesa_4",
-			"x": 16,
-			"y": 5
-		},
-		"a11_abuelo_4": {
-			"nombre": "un abuelo",
-			"mapa": "alimana_inglesa_4",
-			"x": 12,
-			"y": 5
-		},
-		"a11_madre_4": {
-			"nombre": "una señora",
-			"mapa": "alimana_inglesa_4",
-			"x": 15,
-			"y": 8
-		},
-		"a11_mozo_4": {
-			"nombre": "un mozo",
-			"mapa": "alimana_inglesa_4",
-			"x": 10,
-			"y": 9
 		},
 		"funcionario_registro": {
 			"nombre": "el funcionario",
@@ -2068,767 +1442,47 @@
 			"x": 8,
 			"y": 5
 		},
-		"a11_madre_22": {
-			"nombre": "una vecina",
+		"vecino_rio": {
+			"nombre": "el vecino del río",
 			"mapa": "badajoz",
-			"x": 12,
-			"y": 18
-		},
-		"a11_mozo_25": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 8,
-			"y": 19
-		},
-		"obrero_puente": {
-			"nombre": "el obrero del puente",
-			"mapa": "badajoz",
-			"x": 17,
-			"y": 19
-		},
-		"a11_senora_migas_29": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 79,
-			"y": 22
-		},
-		"a11_madre_31": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 53,
-			"y": 23
-		},
-		"a11_turista_32": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 83,
-			"y": 23
+			"x": 14,
+			"y": 9
 		},
 		"remigio": {
 			"nombre": "Remigio, el barquero",
 			"mapa": "badajoz",
-			"x": 15,
-			"y": 25
+			"x": 17,
+			"y": 8
 		},
-		"a11_nino_34": {
-			"nombre": "un niño",
+		"obrero_puente": {
+			"nombre": "el obrero del puente",
 			"mapa": "badajoz",
-			"x": 61,
-			"y": 24
-		},
-		"a11_turista_35": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 13,
-			"y": 25
-		},
-		"a11_profesora_39": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 81,
-			"y": 25
-		},
-		"a11_madre_46": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 10,
-			"y": 30
-		},
-		"vecino_rio": {
-			"nombre": "el vecino del río",
-			"mapa": "badajoz",
-			"x": 11,
-			"y": 34
-		},
-		"a11_frutera_54": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 34
+			"x": 8,
+			"y": 12
 		},
 		"vecina_lince": {
 			"nombre": "la vecina de la plaza",
 			"mapa": "badajoz",
-			"x": 27,
-			"y": 34
-		},
-		"a11_tia_paca_55": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 32,
-			"y": 34
-		},
-		"a11_senora_migas_56": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 36,
-			"y": 34
-		},
-		"a11_abuelo_58": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 78,
-			"y": 35
-		},
-		"a11_abuelo_59": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 22,
-			"y": 36
-		},
-		"a11_profesora_60": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 27,
-			"y": 36
-		},
-		"a11_mozo_62": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 19,
-			"y": 37
-		},
-		"a11_madre_68": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 13,
-			"y": 38
-		},
-		"a11_profesora_69": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 38
-		},
-		"a11_mozo_70": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 34,
-			"y": 38
-		},
-		"a11_posadera_72": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 41,
-			"y": 38
-		},
-		"a11_mozo_73": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 56,
-			"y": 38
-		},
-		"a11_senora_migas_76": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 17,
-			"y": 39
-		},
-		"a11_madre_77": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 56,
-			"y": 39
-		},
-		"a11_turista_82": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 35,
-			"y": 40
-		},
-		"a11_tia_paca_83": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 56,
-			"y": 40
-		},
-		"a11_madre_84": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 17,
-			"y": 41
-		},
-		"a11_posadera_85": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 18,
-			"y": 41
-		},
-		"a11_profesora_86": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 41
-		},
-		"a11_tia_paca_93": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 64,
-			"y": 41
-		},
-		"a11_posadera_94": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 34,
-			"y": 42
-		},
-		"a11_frutera_95": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 38,
-			"y": 42
-		},
-		"a11_profesora_97": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 49,
-			"y": 43
-		},
-		"a11_profesora_98": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 50,
-			"y": 44
-		},
-		"juani_san_juan": {
-			"nombre": "la Juani",
-			"mapa": "badajoz",
-			"x": 32,
-			"y": 46
-		},
-		"a11_posadera_106": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 35,
-			"y": 46
-		},
-		"a11_abuelo_111": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 12,
-			"y": 47
-		},
-		"a11_nino_114": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 38,
-			"y": 48
-		},
-		"a11_senora_migas_115": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 43,
-			"y": 48
-		},
-		"a11_senora_migas_116": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 56,
-			"y": 48
-		},
-		"a11_profesora_119": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 43,
-			"y": 49
-		},
-		"a11_madre_122": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 60,
-			"y": 49
-		},
-		"a11_mozo_127": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 34,
-			"y": 50
-		},
-		"a11_nino_128": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 35,
-			"y": 50
-		},
-		"a11_turista_129": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 37,
-			"y": 50
-		},
-		"a11_profesora_132": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 85,
-			"y": 50
-		},
-		"a11_tia_paca_133": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 24,
-			"y": 51
-		},
-		"a11_frutera_136": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 53,
-			"y": 51
-		},
-		"a11_senora_migas_138": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 24,
-			"y": 52
-		},
-		"a11_nino_139": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 43,
-			"y": 52
-		},
-		"a11_senora_migas_140": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 48,
-			"y": 52
-		},
-		"a11_nino_149": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 47,
-			"y": 53
-		},
-		"a11_posadera_151": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 47,
-			"y": 54
-		},
-		"a11_frutera_152": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 48,
-			"y": 54
-		},
-		"a11_mozo_153": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 55,
-			"y": 54
-		},
-		"a11_abuelo_157": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 10,
-			"y": 55
-		},
-		"a11_nino_158": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 25,
-			"y": 55
-		},
-		"a11_abuelo_160": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 51,
-			"y": 55
-		},
-		"a11_turista_162": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 25,
-			"y": 56
-		},
-		"a11_posadera_174": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 53,
-			"y": 58
-		},
-		"a11_frutera_179": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 66,
-			"y": 59
-		},
-		"a11_mozo_183": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 43,
-			"y": 60
-		},
-		"a11_madre_186": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 78,
-			"y": 60
-		},
-		"a11_madre_197": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 12,
-			"y": 62
-		},
-		"a11_profesora_198": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 44,
-			"y": 62
-		},
-		"a11_senora_migas_199": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 19,
-			"y": 64
-		},
-		"a11_abuelo_200": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 25,
-			"y": 64
-		},
-		"a11_abuelo_201": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 46,
-			"y": 64
-		},
-		"a11_turista_203": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 52,
-			"y": 64
-		},
-		"a11_obrero_204": {
-			"nombre": "un obrero",
-			"mapa": "badajoz",
-			"x": 84,
-			"y": 64
+			"x": 29,
+			"y": 20
 		},
 		"vecino_salida": {
 			"nombre": "el vecino del camino",
 			"mapa": "badajoz",
-			"x": 85,
-			"y": 66
+			"x": 38,
+			"y": 23
 		},
 		"vecino_este": {
 			"nombre": "el vecino del camino del este",
 			"mapa": "badajoz",
-			"x": 82,
-			"y": 68
-		},
-		"a11_abuelo_222": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 71
-		},
-		"a11_madre_240": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 47,
-			"y": 73
-		},
-		"a11_frutera_241": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 53,
-			"y": 73
-		},
-		"a11_frutera_242": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 63,
-			"y": 73
-		},
-		"a11_tia_paca_243": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 28,
-			"y": 74
-		},
-		"a11_turista_245": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 32,
-			"y": 75
-		},
-		"a11_madre_247": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 42,
-			"y": 75
-		},
-		"a11_profesora_249": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
 			"x": 37,
-			"y": 76
-		},
-		"a11_frutera_250": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 45,
-			"y": 76
-		},
-		"a11_mozo_251": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 56,
-			"y": 76
-		},
-		"a11_posadera_252": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 63,
-			"y": 76
-		},
-		"a11_mozo_253": {
-			"nombre": "un mozo",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 77
-		},
-		"a11_turista_265": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 28,
-			"y": 81
-		},
-		"a11_madre_266": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 45,
-			"y": 81
-		},
-		"a11_hortelano_267": {
-			"nombre": "un hortelano",
-			"mapa": "badajoz",
-			"x": 79,
-			"y": 81
-		},
-		"a11_hortelano_268": {
-			"nombre": "un hortelano",
-			"mapa": "badajoz",
-			"x": 84,
-			"y": 81
-		},
-		"a11_posadera_271": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 37,
-			"y": 82
-		},
-		"a11_nino_272": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 53,
-			"y": 82
-		},
-		"a11_posadera_273": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 58,
-			"y": 82
-		},
-		"a11_frutera_274": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 66,
-			"y": 82
-		},
-		"a11_nino_275": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 83
-		},
-		"a11_hortelano_284": {
-			"nombre": "un hortelano",
-			"mapa": "badajoz",
-			"x": 84,
-			"y": 88
-		},
-		"a11_nino_285": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 89
-		},
-		"a11_posadera_288": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 48,
-			"y": 92
-		},
-		"a11_profesora_289": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 65,
-			"y": 92
-		},
-		"a11_tia_paca_299": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 63,
-			"y": 95
+			"y": 22
 		},
 		"vecina_zapatillas": {
 			"nombre": "la Fermina",
 			"mapa": "badajoz",
-			"x": 60,
-			"y": 94
-		},
-		"a11_nino_301": {
-			"nombre": "un niño",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 95
-		},
-		"a11_abuelo_302": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 54,
-			"y": 95
-		},
-		"a11_hortelano_304": {
-			"nombre": "un hortelano",
-			"mapa": "badajoz",
-			"x": 84,
-			"y": 95
-		},
-		"a11_turista_305": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 61,
-			"y": 96
-		},
-		"a11_frutera_312": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 57,
-			"y": 100
-		},
-		"a11_tia_paca_313": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 20,
-			"y": 101
-		},
-		"a11_frutera_321": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 32,
-			"y": 102
-		},
-		"a11_frutera_322": {
-			"nombre": "una frutera",
-			"mapa": "badajoz",
-			"x": 43,
-			"y": 102
-		},
-		"a11_abuelo_323": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 51,
-			"y": 102
-		},
-		"a11_turista_324": {
-			"nombre": "un turista",
-			"mapa": "badajoz",
-			"x": 67,
-			"y": 102
-		},
-		"a11_hortelano_326": {
-			"nombre": "un hortelano",
-			"mapa": "badajoz",
-			"x": 84,
-			"y": 102
-		},
-		"a11_profesora_330": {
-			"nombre": "una señora",
-			"mapa": "badajoz",
-			"x": 37,
-			"y": 103
-		},
-		"a11_tia_paca_335": {
-			"nombre": "una vecina",
-			"mapa": "badajoz",
-			"x": 38,
-			"y": 124
-		},
-		"a11_abuelo_336": {
-			"nombre": "un abuelo",
-			"mapa": "badajoz",
-			"x": 49,
-			"y": 125
-		},
-		"tio_ceferino": {
-			"nombre": "el tío Ceferino",
-			"mapa": "badajoz",
-			"x": 32,
-			"y": 47
-		},
-		"murguista_chano": {
-			"nombre": "el Chano, el del bombo",
-			"mapa": "badajoz",
-			"x": 40,
-			"y": 48
-		},
-		"jardinero_castelar": {
-			"nombre": "el jardinero de Castelar",
-			"mapa": "badajoz",
-			"x": 61,
-			"y": 44
-		},
-		"jardinero_castelar_despues": {
-			"nombre": "el jardinero de Castelar",
-			"mapa": "badajoz",
-			"x": 61,
-			"y": 44
-		},
-		"mercadillo_hierbera": {
-			"nombre": "la hierbera",
-			"mapa": "badajoz",
-			"x": 22,
-			"y": 34
-		},
-		"mercadillo_cacharrera": {
-			"nombre": "la cacharrera",
-			"mapa": "badajoz",
-			"x": 29,
-			"y": 34
-		},
-		"mercadillo_pescador": {
-			"nombre": "el pescador",
-			"mapa": "badajoz",
-			"x": 34,
-			"y": 34
-		},
-		"basura_orilla": {
-			"nombre": "basura_orilla",
-			"mapa": "badajoz",
-			"x": 10,
-			"y": 76
-		},
-		"vicente_orilla": {
-			"nombre": "Vicente, el del cubo",
-			"mapa": "badajoz",
-			"x": 12,
-			"y": 76
-		},
-		"camarera_ribera": {
-			"nombre": "la Mari Carmen",
-			"mapa": "bar_ribera",
-			"x": 3,
-			"y": 3
-		},
-		"cliente_ribera": {
-			"nombre": "el Sebas",
-			"mapa": "bar_ribera",
-			"x": 8,
-			"y": 5
+			"x": 19,
+			"y": 22
 		},
 		"posadera_cabezuela": {
 			"nombre": "la posadera de Cabezuela",
@@ -2890,53 +1544,11 @@
 			"x": 2,
 			"y": 13
 		},
-		"pastor_canada": {
-			"nombre": "el pastor de la cañada",
-			"mapa": "canada_real",
-			"x": 9,
-			"y": 2
-		},
-		"perro_canada": {
-			"nombre": "perro_canada",
-			"mapa": "canada_real",
-			"x": 3,
-			"y": 1
-		},
-		"taquillera_vivero": {
-			"nombre": "la taquillera",
-			"mapa": "carretera_olivenza",
-			"x": 10,
-			"y": 10
-		},
-		"aficionado_aparcamiento": {
-			"nombre": "el Pepe Luis",
-			"mapa": "carretera_olivenza",
-			"x": 14,
-			"y": 11
-		},
-		"casero_norte": {
-			"nombre": "el casero",
-			"mapa": "carretera_olivenza",
-			"x": 25,
-			"y": 10
-		},
-		"mayoral_sur": {
-			"nombre": "el mayoral",
-			"mapa": "carretera_olivenza",
-			"x": 16,
-			"y": 30
-		},
-		"casera_campeon": {
-			"nombre": "la abuela Engracia",
+		"mama": {
+			"nombre": "Mamá",
 			"mapa": "casa",
 			"x": 6,
 			"y": 4
-		},
-		"anselmo_pescador": {
-			"nombre": "el señor Anselmo",
-			"mapa": "casa_anselmo",
-			"x": 6,
-			"y": 3
 		},
 		"nieta_balcon": {
 			"nombre": "la nieta del abuelo",
@@ -2955,12 +1567,6 @@
 			"mapa": "casa_benita",
 			"x": 7,
 			"y": 5
-		},
-		"mama": {
-			"nombre": "Mamá",
-			"mapa": "casa_campeon",
-			"x": 4,
-			"y": 4
 		},
 		"tio_quico": {
 			"nombre": "el tío Quico, el cantero",
@@ -3009,18 +1615,6 @@
 			"mapa": "casa_estudiante",
 			"x": 6,
 			"y": 3
-		},
-		"senor_gomez": {
-			"nombre": "el señor Gómez",
-			"mapa": "casa_gomez",
-			"x": 5,
-			"y": 2
-		},
-		"senora_gomez": {
-			"nombre": "la señora Gómez",
-			"mapa": "casa_gomez",
-			"x": 8,
-			"y": 4
 		},
 		"tia_felisa": {
 			"nombre": "la tía Felisa",
@@ -3076,12 +1670,6 @@
 			"x": 6,
 			"y": 5
 		},
-		"matilde_costurera": {
-			"nombre": "doña Matilde",
-			"mapa": "casa_matilde",
-			"x": 6,
-			"y": 3
-		},
 		"tio_nicasio": {
 			"nombre": "el tío Nicasio",
 			"mapa": "casa_nicasio",
@@ -3106,101 +1694,29 @@
 			"x": 3,
 			"y": 3
 		},
-		"maestra_pilar": {
-			"nombre": "la maestra Pilar",
-			"mapa": "casa_pilar",
-			"x": 6,
-			"y": 3
-		},
-		"pura_herbolario": {
-			"nombre": "la señá Pura",
-			"mapa": "casa_rocio",
-			"x": 2,
-			"y": 2
-		},
-		"rocio_amiga": {
-			"nombre": "Rocío",
-			"mapa": "casa_rocio",
-			"x": 8,
-			"y": 4
-		},
 		"tia_sabina": {
 			"nombre": "la tía Sabina",
 			"mapa": "casa_sabina",
 			"x": 5,
 			"y": 2
 		},
-		"tono_amigo": {
-			"nombre": "Toño",
-			"mapa": "casa_tono",
-			"x": 6,
-			"y": 3
-		},
-		"organista_catedral": {
-			"nombre": "don Eusebio, el organista",
-			"mapa": "catedral",
-			"x": 15,
-			"y": 12
-		},
 		"sacristan_catedral": {
 			"nombre": "el sacristán",
 			"mapa": "catedral",
-			"x": 4,
-			"y": 3
-		},
-		"turista_catedral": {
-			"nombre": "un turista",
-			"mapa": "catedral",
-			"x": 17,
-			"y": 3
-		},
-		"guia_catedral": {
-			"nombre": "Rosario, la guía",
-			"mapa": "catedral",
-			"x": 12,
-			"y": 7
+			"x": 6,
+			"y": 1
 		},
 		"vecina_catedral": {
 			"nombre": "la vecina del banco",
 			"mapa": "catedral",
-			"x": 8,
-			"y": 21
-		},
-		"abuelo_claustro": {
-			"nombre": "un abuelo",
-			"mapa": "catedral_claustro",
-			"x": 5,
-			"y": 12
-		},
-		"nino_claustro": {
-			"nombre": "un niño",
-			"mapa": "catedral_claustro",
-			"x": 12,
-			"y": 12
+			"x": 2,
+			"y": 5
 		},
 		"sacristan_plasencia": {
 			"nombre": "el sacristán",
 			"mapa": "catedral_plasencia",
 			"x": 5,
 			"y": 2
-		},
-		"chelo_disfraces": {
-			"nombre": "la Maruja",
-			"mapa": "cerro_casa",
-			"x": 6,
-			"y": 2
-		},
-		"churrera": {
-			"nombre": "la Loli",
-			"mapa": "churreria",
-			"x": 3,
-			"y": 3
-		},
-		"cliente_churros": {
-			"nombre": "el Tomás",
-			"mapa": "churreria",
-			"x": 8,
-			"y": 5
 		},
 		"venado_viejo": {
 			"nombre": "el venado viejo",
@@ -3225,12 +1741,6 @@
 			"mapa": "cortijo",
 			"x": 3,
 			"y": 5
-		},
-		"casera_cortijo": {
-			"nombre": "la casera",
-			"mapa": "cortijo_toros",
-			"x": 6,
-			"y": 2
 		},
 		"vaquero_cipriano": {
 			"nombre": "Cipriano, el vaquero",
@@ -3274,18 +1784,6 @@
 			"x": 18,
 			"y": 17
 		},
-		"pinchadiscos": {
-			"nombre": "el Dani",
-			"mapa": "discoteca",
-			"x": 5,
-			"y": 2
-		},
-		"bailona": {
-			"nombre": "una chica",
-			"mapa": "discoteca",
-			"x": 8,
-			"y": 5
-		},
 		"ermitano_cambio": {
 			"nombre": "el ermitaño",
 			"mapa": "ermita_castillo",
@@ -3298,23 +1796,11 @@
 			"x": 5,
 			"y": 2
 		},
-		"campanero_espantaperros": {
-			"nombre": "el campanero",
-			"mapa": "espantaperros_alto",
-			"x": 5,
-			"y": 2
-		},
 		"frutera": {
 			"nombre": "la frutera",
 			"mapa": "fruteria",
 			"x": 5,
 			"y": 3
-		},
-		"conserje_galera": {
-			"nombre": "la conserje",
-			"mapa": "galera",
-			"x": 8,
-			"y": 5
 		},
 		"guarda_garganta_aviso": {
 			"nombre": "la guarda del espacio natural",
@@ -3400,24 +1886,6 @@
 			"x": 6,
 			"y": 3
 		},
-		"enfermera_hospital": {
-			"nombre": "la enfermera",
-			"mapa": "hospital",
-			"x": 5,
-			"y": 2
-		},
-		"paciente_hospital": {
-			"nombre": "el tío Ramón",
-			"mapa": "hospital",
-			"x": 2,
-			"y": 4
-		},
-		"nino_hospital": {
-			"nombre": "un niño",
-			"mapa": "hospital",
-			"x": 9,
-			"y": 6
-		},
 		"sacristan_garrovillas": {
 			"nombre": "el sacristán",
 			"mapa": "iglesia_garrovillas",
@@ -3471,96 +1939,6 @@
 			"mapa": "jaraltajo_5",
 			"x": 6,
 			"y": 1
-		},
-		"encina_jardin": {
-			"nombre": "la Profesora Encina",
-			"mapa": "jardin_encina",
-			"x": 2,
-			"y": 3
-		},
-		"maceta_poleo": {
-			"nombre": "maceta_poleo",
-			"mapa": "jardin_encina",
-			"x": 2,
-			"y": 8
-		},
-		"cadena_invernadero": {
-			"nombre": "cadena_invernadero",
-			"mapa": "jardin_encina",
-			"x": 11,
-			"y": 1
-		},
-		"parcela_bellotas": {
-			"nombre": "parcela_bellotas",
-			"mapa": "jardin_encina",
-			"x": 3,
-			"y": 6
-		},
-		"cuadrillero_flor": {
-			"nombre": "el cuadrillero escondido",
-			"mapa": "laberinto_cerezos",
-			"x": 12,
-			"y": 24
-		},
-		"cuadrillera_ambrunes": {
-			"nombre": "la cuadrillera de las ambrunesas",
-			"mapa": "laberinto_cerezos",
-			"x": 5,
-			"y": 27
-		},
-		"mozo_ramas": {
-			"nombre": "el mozo de las ramas",
-			"mapa": "laberinto_cerezos",
-			"x": 15,
-			"y": 30
-		},
-		"nino_escondite": {
-			"nombre": "el niño del escondite",
-			"mapa": "laberinto_cerezos",
-			"x": 24,
-			"y": 30
-		},
-		"injertadora": {
-			"nombre": "la injertadora",
-			"mapa": "laberinto_cerezos",
-			"x": 30,
-			"y": 23
-		},
-		"capataz_flor": {
-			"nombre": "el capataz del cerezal",
-			"mapa": "laberinto_cerezos",
-			"x": 29,
-			"y": 21
-		},
-		"apicultora": {
-			"nombre": "la apicultora del velo",
-			"mapa": "laberinto_cerezos",
-			"x": 23,
-			"y": 2
-		},
-		"nieto_remedios": {
-			"nombre": "el nieto de la tía Remedios",
-			"mapa": "laberinto_cerezos",
-			"x": 33,
-			"y": 26
-		},
-		"guarda_cerezal": {
-			"nombre": "el guarda del cerezal",
-			"mapa": "laberinto_cerezos",
-			"x": 5,
-			"y": 17
-		},
-		"tia_remedios": {
-			"nombre": "la tía Remedios, la colmenera",
-			"mapa": "laberinto_cerezos",
-			"x": 28,
-			"y": 14
-		},
-		"vieja_cerezo": {
-			"nombre": "la Vieja del Cerezo",
-			"mapa": "laberinto_cerezos",
-			"x": 22,
-			"y": 16
 		},
 		"profesora": {
 			"nombre": "la Profesora Encina",
@@ -3643,44 +2021,20 @@
 		"tio_anselmo": {
 			"nombre": "el tío Anselmo",
 			"mapa": "merida",
-			"x": 27,
-			"y": 7
+			"x": 15,
+			"y": 6
 		},
 		"nino_merida": {
 			"nombre": "el niño de Mérida",
 			"mapa": "merida",
-			"x": 16,
-			"y": 12
+			"x": 8,
+			"y": 9
 		},
 		"vecina_merida": {
 			"nombre": "la vecina de Mérida",
 			"mapa": "merida",
-			"x": 36,
-			"y": 9
-		},
-		"porquero_montanera": {
-			"nombre": "el porquero",
-			"mapa": "montanera",
-			"x": 2,
-			"y": 5
-		},
-		"abuelo_murallas": {
-			"nombre": "un abuelo",
-			"mapa": "murallas",
-			"x": 27,
-			"y": 2
-		},
-		"pintora_murallas": {
-			"nombre": "una pintora",
-			"mapa": "murallas",
-			"x": 34,
-			"y": 6
-		},
-		"nino_murallas": {
-			"nombre": "un niño",
-			"mapa": "murallas",
-			"x": 14,
-			"y": 3
+			"x": 20,
+			"y": 8
 		},
 		"guia_museo": {
 			"nombre": "la guía del museo",
@@ -3693,78 +2047,6 @@
 			"mapa": "museo",
 			"x": 4,
 			"y": 0
-		},
-		"utillero_vivero": {
-			"nombre": "el utillero",
-			"mapa": "nuevo_vivero",
-			"x": 4,
-			"y": 9
-		},
-		"delantero_vivero": {
-			"nombre": "el delantero",
-			"mapa": "nuevo_vivero",
-			"x": 13,
-			"y": 5
-		},
-		"portero_vivero": {
-			"nombre": "el portero",
-			"mapa": "nuevo_vivero",
-			"x": 3,
-			"y": 5
-		},
-		"abonado_vivero": {
-			"nombre": "el tío Marcelino",
-			"mapa": "nuevo_vivero",
-			"x": 11,
-			"y": 2
-		},
-		"tio_joaquim": {
-			"nombre": "el tío Joaquim",
-			"mapa": "olivenza",
-			"x": 15,
-			"y": 13
-		},
-		"conceicao": {
-			"nombre": "la Conceição",
-			"mapa": "olivenza",
-			"x": 21,
-			"y": 14
-		},
-		"nino_olivenza": {
-			"nombre": "un niño",
-			"mapa": "olivenza",
-			"x": 12,
-			"y": 14
-		},
-		"pescador_ajuda": {
-			"nombre": "el Zé",
-			"mapa": "olivenza",
-			"x": 6,
-			"y": 22
-		},
-		"avo_gloria": {
-			"nombre": "la avó Glória",
-			"mapa": "olivenza_casa",
-			"x": 6,
-			"y": 3
-		},
-		"fatima_dulces": {
-			"nombre": "la Fátima",
-			"mapa": "olivenza_dulces",
-			"x": 3,
-			"y": 3
-		},
-		"turista_dulces": {
-			"nombre": "un turista",
-			"mapa": "olivenza_dulces",
-			"x": 8,
-			"y": 4
-		},
-		"rosario_iglesia": {
-			"nombre": "la Rosário",
-			"mapa": "olivenza_iglesia",
-			"x": 4,
-			"y": 4
 		},
 		"guia_palacio": {
 			"nombre": "la guía del palacio",
@@ -3795,18 +2077,6 @@
 			"mapa": "parque",
 			"x": 12,
 			"y": 12
-		},
-		"presidente_pena": {
-			"nombre": "el presidente de la peña",
-			"mapa": "pena_blanquinegra",
-			"x": 5,
-			"y": 2
-		},
-		"socio_pena": {
-			"nombre": "el tío Curro",
-			"mapa": "pena_blanquinegra",
-			"x": 8,
-			"y": 6
 		},
 		"posadera_plasencia": {
 			"nombre": "la posadera de la plaza",
@@ -3904,12 +2174,6 @@
 			"x": 4,
 			"y": 21
 		},
-		"camionero_riberos": {
-			"nombre": "el camionero, al otro lado",
-			"mapa": "riberos_tajo",
-			"x": 10,
-			"y": 18
-		},
 		"mujer_lucio": {
 			"nombre": "la mujer de Lucio",
 			"mapa": "riberos_tajo",
@@ -3987,18 +2251,6 @@
 			"mapa": "salto_gitano",
 			"x": 29,
 			"y": 14
-		},
-		"sacristana_almocovar": {
-			"nombre": "la sacristana de Santa María",
-			"mapa": "santa_maria_almocovar",
-			"x": 4,
-			"y": 1
-		},
-		"vecina_almocovar": {
-			"nombre": "la vecina del último banco",
-			"mapa": "santa_maria_almocovar",
-			"x": 3,
-			"y": 7
 		},
 		"guarda_coto": {
 			"nombre": "el guarda del coto",
@@ -4156,70 +2408,10 @@
 			"x": 24,
 			"y": 6
 		},
-		"acomodador_teatro": {
-			"nombre": "el acomodador",
-			"mapa": "teatro",
-			"x": 9,
-			"y": 9
-		},
-		"letrista_murga": {
-			"nombre": "el letrista",
-			"mapa": "teatro",
-			"x": 6,
-			"y": 2
-		},
-		"costurera_murga": {
-			"nombre": "la costurera",
-			"mapa": "teatro",
-			"x": 3,
-			"y": 5
-		},
-		"nino_teatro": {
-			"nombre": "un niño",
-			"mapa": "teatro",
-			"x": 11,
-			"y": 7
-		},
 		"tia_paca": {
 			"nombre": "la tía Paca",
 			"mapa": "tienda",
 			"x": 4,
-			"y": 3
-		},
-		"lolo_peces": {
-			"nombre": "el Nando",
-			"mapa": "torre1_piso1",
-			"x": 6,
-			"y": 3
-		},
-		"tia_angelita": {
-			"nombre": "la tía Angelita",
-			"mapa": "torre1_piso2",
-			"x": 5,
-			"y": 3
-		},
-		"portera_torre1": {
-			"nombre": "la Reme, la portera",
-			"mapa": "torre1_portal",
-			"x": 4,
-			"y": 5
-		},
-		"murguista_torre2": {
-			"nombre": "el Quini",
-			"mapa": "torre2_piso1",
-			"x": 6,
-			"y": 3
-		},
-		"senora_macetas": {
-			"nombre": "la Lourdes",
-			"mapa": "torre2_piso2",
-			"x": 5,
-			"y": 3
-		},
-		"nino_ascensor": {
-			"nombre": "un niño",
-			"mapa": "torre2_portal",
-			"x": 8,
 			"y": 3
 		},
 		"relojero": {
@@ -4233,348 +2425,6 @@
 			"mapa": "torre_reloj",
 			"x": 4,
 			"y": 2
-		},
-		"v6_c01_vecino": {
-			"nombre": "la tía Antoñita",
-			"mapa": "v6_c01",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c03_vecino": {
-			"nombre": "el Sixto",
-			"mapa": "v6_c03",
-			"x": 2,
-			"y": 2
-		},
-		"v6_c04_vecino": {
-			"nombre": "el Eulogio",
-			"mapa": "v6_c04",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c05_vecino": {
-			"nombre": "el Froilán",
-			"mapa": "v6_c05",
-			"x": 2,
-			"y": 2
-		},
-		"v6_c06_vecino": {
-			"nombre": "la tía Engracia",
-			"mapa": "v6_c06",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c07_vecino": {
-			"nombre": "la Paulina",
-			"mapa": "v6_c07",
-			"x": 4,
-			"y": 2
-		},
-		"v6_c08_vecino": {
-			"nombre": "la Casilda",
-			"mapa": "v6_c08",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c09_vecino": {
-			"nombre": "el maestro Evaristo",
-			"mapa": "v6_c09",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c10_vecino": {
-			"nombre": "la tía Leandra",
-			"mapa": "v6_c10",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c11_vecino": {
-			"nombre": "la Lolina",
-			"mapa": "v6_c11",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c12_vecino": {
-			"nombre": "el Ildefonso",
-			"mapa": "v6_c12",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c13_vecino": {
-			"nombre": "la Pura",
-			"mapa": "v6_c13",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c14_vecino": {
-			"nombre": "el Chato",
-			"mapa": "v6_c14",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c15_vecino": {
-			"nombre": "la Nati",
-			"mapa": "v6_c15",
-			"x": 6,
-			"y": 4
-		},
-		"v6_c17_vecino": {
-			"nombre": "la Florentina",
-			"mapa": "v6_c17",
-			"x": 2,
-			"y": 2
-		},
-		"v6_c18_vecino": {
-			"nombre": "don Anselmo, el practicante",
-			"mapa": "v6_c18",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c19_vecino": {
-			"nombre": "el Chispa",
-			"mapa": "v6_c19",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c20_vecino": {
-			"nombre": "la tía Visitación",
-			"mapa": "v6_c20",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c25_vecino": {
-			"nombre": "la Pepa",
-			"mapa": "v6_c25",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c26_vecino": {
-			"nombre": "el Serafín",
-			"mapa": "v6_c26",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c27_vecino": {
-			"nombre": "el tío Ricardo",
-			"mapa": "v6_c27",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c30_vecino": {
-			"nombre": "el Segismundo",
-			"mapa": "v6_c30",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c31_vecino": {
-			"nombre": "la Rosalía",
-			"mapa": "v6_c31",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c32_vecino": {
-			"nombre": "la Tomasa del corral",
-			"mapa": "v6_c32",
-			"x": 6,
-			"y": 4
-		},
-		"v6_c33_vecino": {
-			"nombre": "el Nicanor",
-			"mapa": "v6_c33",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c34_vecino": {
-			"nombre": "la Sole",
-			"mapa": "v6_c34",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c35_vecino": {
-			"nombre": "el Policarpo",
-			"mapa": "v6_c35",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c36_vecino": {
-			"nombre": "doña Amparo",
-			"mapa": "v6_c36",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c37_vecino": {
-			"nombre": "la Isabelita",
-			"mapa": "v6_c37",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c42_vecino": {
-			"nombre": "el Germán",
-			"mapa": "v6_c42",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c44_vecino": {
-			"nombre": "la tía Milagros",
-			"mapa": "v6_c44",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c45_vecino": {
-			"nombre": "el Salmonete",
-			"mapa": "v6_c45",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c46_vecino": {
-			"nombre": "la Petronila",
-			"mapa": "v6_c46",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c47_vecino": {
-			"nombre": "el Tinín",
-			"mapa": "v6_c47",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c48_vecino": {
-			"nombre": "la Reme",
-			"mapa": "v6_c48",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c49_vecino": {
-			"nombre": "la Custodia",
-			"mapa": "v6_c49",
-			"x": 8,
-			"y": 3
-		},
-		"v6_c50_vecino": {
-			"nombre": "el Toñín",
-			"mapa": "v6_c50",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c51_vecino": {
-			"nombre": "el Paquito",
-			"mapa": "v6_c51",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c52_vecino": {
-			"nombre": "la Dolores",
-			"mapa": "v6_c52",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c53_vecino": {
-			"nombre": "la Fidela",
-			"mapa": "v6_c53",
-			"x": 6,
-			"y": 4
-		},
-		"v6_c54_vecino": {
-			"nombre": "el maestro Leandro",
-			"mapa": "v6_c54",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c55_vecino": {
-			"nombre": "la Chari",
-			"mapa": "v6_c55",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c56_vecino": {
-			"nombre": "el Venancio",
-			"mapa": "v6_c56",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c57_vecino": {
-			"nombre": "la Vero",
-			"mapa": "v6_c57",
-			"x": 8,
-			"y": 3
-		},
-		"v6_c58_vecino": {
-			"nombre": "el tío Blas",
-			"mapa": "v6_c58",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c59_vecino": {
-			"nombre": "la Paca",
-			"mapa": "v6_c59",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c61_vecino": {
-			"nombre": "el Wenceslao",
-			"mapa": "v6_c61",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c62_vecino": {
-			"nombre": "la Trini",
-			"mapa": "v6_c62",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c63_vecino": {
-			"nombre": "el Aurelio",
-			"mapa": "v6_c63",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c64_vecino": {
-			"nombre": "el tío Liborio",
-			"mapa": "v6_c64",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c66_vecino": {
-			"nombre": "la tía Montaña",
-			"mapa": "v6_c66",
-			"x": 4,
-			"y": 2
-		},
-		"v6_c67_vecino": {
-			"nombre": "el Faustino",
-			"mapa": "v6_c67",
-			"x": 6,
-			"y": 2
-		},
-		"v6_c69_vecino": {
-			"nombre": "la Maite",
-			"mapa": "v6_c69",
-			"x": 6,
-			"y": 2
-		},
-		"v6_c70_vecino": {
-			"nombre": "el Saúl",
-			"mapa": "v6_c70",
-			"x": 2,
-			"y": 3
-		},
-		"v6_c71_vecino": {
-			"nombre": "el Isidro",
-			"mapa": "v6_c71",
-			"x": 6,
-			"y": 3
-		},
-		"v6_c72_vecino": {
-			"nombre": "la Conchi",
-			"mapa": "v6_c72",
-			"x": 9,
-			"y": 2
-		},
-		"tia_remedios_vecina": {
-			"nombre": "la tía Remedios",
-			"mapa": "valdepasillas_bloque",
-			"x": 6,
-			"y": 3
 		},
 		"cuadrilla_abajo": {
 			"nombre": "la cuadrilla del bancal de abajo",
@@ -4749,12 +2599,6 @@
 			"mapa": "villarreal",
 			"x": 16,
 			"y": 15
-		},
-		"tio_paco_vivero": {
-			"nombre": "el tío Paco",
-			"mapa": "vivero_casa",
-			"x": 5,
-			"y": 3
 		}
 	}
 }

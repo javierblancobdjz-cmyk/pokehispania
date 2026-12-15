@@ -32,7 +32,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 COSA 4,7
 tipo: npc
 sprite: personas/botanica

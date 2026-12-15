@@ -1,12 +1,6 @@
 // Mapa «alburquerque». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
 // Ruta de Alcántara (13-12-2026), con el guion de las misiones 20 a 29. Los textos marcados «PROVISIONAL» no están en el guion: son cortos, de relleno.
-// REHECHO el 15-12 (D-POKEHISPANIA-PUEBLOS-COMO-BADAJOZ, con el estilo de Alcántara v3): de 26x16 a 32x26. Pueblo blanco en cuesta,
-// en tres terrazas separadas por dos bancales («U», filas 13 y 18: se bajan de un salto) y unidas por cuestas de escalones («S»).
-// Arriba, el castillo de Luna en su peña de granito (en el MISMO sitio de antes: el patio, la guardesa, la Dra. Blanco, el
-// despertar en 4,4 y la misión 22 no se mueven), la casa del corchero y la de la cuesta (tampoco se mueven) y la salida a la
-// sierra; en medio, la plaza con su fuente, la casa de los pastores y la de Sabina; abajo, cercas de piedra, alcornoques y la
-// entrada desde la dehesa. Se dibuja con el guion de la máquina (no está en el repositorio): desde hoy manda este fichero.
 
 nombre: Alburquerque
 rotulo: ALBURQUERQUE
@@ -14,53 +8,43 @@ interior: no
 region: alburquerque
 
 MAPA
-   0         1         2         3 
-   01234567890123456789012345678901
-00 0YE0YEE9YE0EYEYE0YEE,,,0EYEYE0YY
-01 YKAAAAAQZZ....8878..,,,.YE...EYE
-02 Em,,,,,mZZ..b.1521..,,,....0..E0
-03 Em,,,,,mZZf...1321..,,,.Y......E
-04 9m,,,,,mZZ.....,....,,,.99.99..Y
-05 YKAA,AAKZZ.8788,..Y.,,,....Y...E
-06 E...,...ZZ.1251,....,,,......0.Y
-07 0ZZZHZZZZZ.1321,....,,,..Y.....E
-08 EZZZHZZZZZ..,..,..f.,,,.....Y..0
-09 Y.f.,.....b.,..,....,,,.f.....YY
-10 E.b.,.......,..,....,,,......YEE
-11 Y.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E
-12 E..Y..,...f......b....,...f.Y..9
-13 0UUUUUSUUUUUUUUUUUUUUUSUUUUUUUUY
-14 Y8878.,.ñççççkñ.....Y.,.8788...E
-15 E1521.,fçFççççç...f...,.1251.0.0
-16 E1321.,.¡ççççç¡.b.....,.1321...E
-17 9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Y
-18 YUUUUUUUUUUSUUUUUUUUUUUUUUSUUUUE
-19 E.........,,,.............,...YY
-20 0..Y....Y.,,,.0.9999999....Y..EE
-21 E.0.......,,,...9hhhhh9..Y...0.0
-22 Y.....Y...,,,.Y.9hh.hh9.....Y..Y
-23 EE..Y.....,,,...999.999.0......E
-24 YYE....0..,,,................YEE
-25 EEE9YE0EYE,,,YEE9YE0EYEYE0YEE9Y9
+   0         1         2     
+   01234567890123456789012345
+00 EEEEEEEEEEEEEEEEEEEE,,,EEE
+01 EKAAAAAQE.....TTTT..,,,..E
+02 Em,,,,,mE.f...TTTT..,,,..E
+03 Em,,,,,mE.....WP#W..,,,..E
+04 Em,,,,,mE.........,,,....E
+05 EKAA,AAKE..TTTT...,......E
+06 E...,......TTTT...,..b...E
+07 E.b.,,,,,..WP#W...,......E
+08 E.......,.........,..TTT.E
+09 ETTTT...,,,,,,,,,,,..TTT.E
+10 ETTTT......,.........WPW.E
+11 EWP#W..f...,....b........E
+12 E......,,,,,..........f..E
+13 E.b....,.................E
+14 E......,,,,,,............E
+15 EEEEEEEEEE,,,EEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-10,25 -> dehesa_norte 3,1 abajo
-11,25 -> dehesa_norte 4,1 abajo
-12,25 -> dehesa_norte 5,1 abajo
+10,15 -> dehesa_norte 3,1 abajo
+11,15 -> dehesa_norte 4,1 abajo
+12,15 -> dehesa_norte 5,1 abajo
 20,0 -> sierra_san_pedro 1,28 arriba
 21,0 -> sierra_san_pedro 2,28 arriba
 22,0 -> sierra_san_pedro 3,28 arriba
-// Las casas: cada puerta lleva a su interior.
+// Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
 15,3 -> casa_corchero 4,6 arriba
 12,7 -> casa_cuesta 4,6 arriba
-25,16 -> casa_sabina 4,6 arriba
-2,16 -> casa_pastores 4,6 arriba
+22,10 -> casa_sabina 4,6 arriba
+2,11 -> casa_pastores 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-COSA 13,24
+COSA 13,14
 tipo: cartel
 sprite: casillas/cartel_abajo
 rotulo: Badajoz
@@ -99,7 +83,7 @@ guion: arca
 texto: Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo.
 
 // ---- el puesto: redes y ungüentos
-COSA 8,10
+COSA 9,8
 tipo: npc
 sprite: personas/frutera
 id: tendera_alburquerque
@@ -107,7 +91,7 @@ nombre: la tendera del puesto
 guion: tienda
 puesto: alburquerque
 
-COSA 16,9
+COSA 15,8
 tipo: npc
 sprite: personas/abuelo
 id: abuelo_alburquerque
@@ -115,7 +99,7 @@ nombre: el abuelo de la cuesta
 // PROVISIONAL
 texto: Abuelo: Aquí todas las calles suben al castillo. Y luego hay que bajarlas.
 
-COSA 12,15
+COSA 20,12
 tipo: npc
 sprite: personas/nino
 id: nino_alburquerque
@@ -126,10 +110,3 @@ texto: Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está l
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 1,1-7,5 KAQm: El castillo de Luna. Se llama así por don Álvaro de Luna, que lo reformó en el siglo XV. | La torre del homenaje mide unos 24 metros. Desde arriba se ve Portugal.
-8,1-9,8 Z: La peña del castillo: un risco de granito que se ve desde media comarca.
-1,7-7,8 Z: La peña del castillo: un risco de granito que se ve desde media comarca.
-1,13-30,13 U: Un bancal: un muro de piedra seca que sujeta la tierra de la ladera. Se baja de un salto; para subir, la cuesta.
-1,18-30,18 U: Un bancal: un muro de piedra seca que sujeta la tierra de la ladera. Se baja de un salto; para subir, la cuesta.
-16,20-22,23 9: Una cerca de piedra, sin argamasa. Dentro, un huerto al abrigo del aire.
-0,19-31,25 Y: Un alcornoque. Cada nueve años le quitan el corcho, y la corteza vuelve a crecer.
-9,15: La fuente de la plaza. Aquí paran los que suben al castillo, a coger aire.

@@ -203,8 +203,28 @@ func guardar() -> String:
 	var n: Dictionary = Partida.datos["nube"]
 	var r = await llamar("pkh_guardar", {"p_nombre": n["nombre"], "p_pin": n["pin"], "p_datos": copia})
 	ultimo_estado = str(r) if typeof(r) == TYPE_STRING else "sin_conexion"
+	if ultimo_estado == "ok":
+		_poner_clave("pkh_copia", "%d %s" % [int(Time.get_unix_time_from_system()), str(n["nombre"])])
 	subida.emit(ultimo_estado)
 	return ultimo_estado
+
+## «copia en internet: hoy 20:41»: la última que ha llegado al servidor desde este aparato, para «Mi cuenta».
+func texto_copia() -> String:
+	if not con_cuenta():
+		return "guardada en este aparato"
+	var p := _clave("pkh_copia").split(" ", false, 1)
+	if p.size() < 2 or not p[0].is_valid_int() or p[1] != str(Partida.datos["nube"]["nombre"]):
+		return "copia en internet: se hace sola al guardar"
+	var desfase := int(Time.get_time_zone_from_system()["bias"]) * 60
+	var cuando := Time.get_datetime_dict_from_unix_time(int(p[0]) + desfase)
+	var hoy := Time.get_datetime_dict_from_system()
+	var ayer := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + desfase - 86400)
+	var dia := "%d-%d" % [cuando["day"], cuando["month"]]
+	if cuando["day"] == hoy["day"] and cuando["month"] == hoy["month"] and cuando["year"] == hoy["year"]:
+		dia = "hoy"
+	elif cuando["day"] == ayer["day"] and cuando["month"] == ayer["month"] and cuando["year"] == ayer["year"]:
+		dia = "ayer"
+	return "copia en internet: %s %d:%02d" % [dia, cuando["hour"], cuando["minute"]]
 
 ## Sube la partida sin hacer esperar al juego. Si ya hay una subida en marcha, hace otra al acabar.
 func guardar_de_fondo() -> void:

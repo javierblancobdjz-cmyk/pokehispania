@@ -43,9 +43,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
-// ---- la puerta
-
 COSA 24,9
 tipo: cartel
 sprite: casillas/cartel_derecha

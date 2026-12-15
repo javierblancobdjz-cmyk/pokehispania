@@ -22,45 +22,41 @@ MAPA
 06 E..Ef...bbbbbbbb...,...jjj.E.E
 07 EE......>.....Eb...,EE.......E
 08 EEE.jjjj>.jjj..b...,EE.EEEE..E
-09 E...jjjjb.jjj..b...,.......,,,
-10 E...jjjj..jjj......,,,,,,,,,.,
-11 EE..........~~~~.......E......
+09 E...jjjjb.jjj..b...,.......,,E
+10 E...jjjj..jjj......,,,,,,,,,.E
+11 EE..........~~~~.......E.....E
 12 E.TTTT.....~~~~~~..jjjjj..E..E
 13 E.TTTT.....~~~~~~..jjjjj.....E
 14 E.WPW#.E....~~~~...jjjjj..E..E
 15 E......,,,,,,,,,,,,,,,,,,,,.jE
-16 EE..f.,.jj.E...ZZY...E....,.jE
+16 EE..f.,....E.........E....,.jE
 17 E.....,..........f........,..E
 18 UUUUUUUUUUUUUUUUUUUUUUUUUU,bbE
 19 E.....,...................,.EE
 20 E.jjj.,,,,,,,,,,,,,,,,,,,,,..E
-21 E.jjj....E..Z....E..b....E...E
+21 E.jjj....E.......E.......E...E
 22 E.jjj..EEEEEEbbbbbbbEEEEEE..EE
 23 EEjjjbEE..jjjjjjjjjj....EE...E
-24 EEjjjbEE..jjjjjjjjjj......ZZ.E
+24 EEjjjbEE..jjjjjjjjjj.........E
 25 EE.j.bEE..jjjjjjjjjj..E..f...E
-26 EEjjjbEE..jjjjjjjjj..EEE.....E
+26 EEjjjbEE..jjjj.......EEE.....E
 27 EEjjjbEE..bbbbbbbbbbbbbbbbbbbE
-28 E.jjj.......Z..jjj.......,...E
-29 EE.f......E....E.jj..,,,,,...E
+28 E.jjj....................,...E
+29 EE.f......E....E.....,,,,,...E
 30 EEEEE.....EEEEEE.....,,,ZEEEEE
 31 EEEEEEEEEEEEEEEEEEEEZ,,,EEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-21,31 -> badajoz 71,1 abajo
-22,31 -> badajoz 72,1 abajo
-23,31 -> badajoz 73,1 abajo
-3,0 -> alburquerque 10,24 arriba
-4,0 -> alburquerque 11,24 arriba
-5,0 -> alburquerque 12,24 arriba
+21,31 -> badajoz 9,1 abajo
+22,31 -> badajoz 10,1 abajo
+23,31 -> badajoz 11,1 abajo
+3,0 -> alburquerque 10,14 arriba
+4,0 -> alburquerque 11,14 arriba
+5,0 -> alburquerque 12,14 arriba
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
 3,14 -> cortijo 4,6 arriba
-// El encinar de la montanera (15-12): juego de bellotas y jabalíes; no lleva a ningún otro sitio.
-29,9 -> montanera 1,6 derecha
-29,10 -> montanera 1,7 derecha
-29,11 -> montanera 1,8 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

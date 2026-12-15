@@ -4,35 +4,31 @@
 	"interior": false,
 	"region": "alcantara",
 	"pesca": "tajo_pesca",
-	"al_perder": "alcantara 18,16 abajo",
+	"al_perder": "alcantara 16,13 arriba",
 	"filas": [
-		"0^E0^E^E0^E^Ċ,,,Ċ^E0^E^E0^E^0E",
-		"E0^§§^E§0§^E.,,,..E^§0§§E^§0^E",
-		"%%%%%%%%%%%%%!!!%%%%%%%%%%%%%%",
-		"~~~&&~~~~~~~~!!!~~~~~~~~&~~~~~",
-		"~~~~~~~~~~~~~!!!~~~~~~~~~~~~~~",
-		"&&~~~~~~~~~~~!!!~~~~~~~~~~~&&&",
-		"0%%%%%%%%%%%%!!!%%%%%%%%%%%%%0",
-		"^0..f........,,,.§§§§§§§§§§§^0",
-		"^0.887888.....,,,..7888888§§^0",
-		"0^.625152.....,,...621521688§^",
-		"^..612312+...,,,...621312612+0",
-		"0^f..,,..Ĉ..,,,..*...,,,..f.^^",
-		"^0UUUSSUUUKmmSSSmmKUUUSSUUU.0^",
-		"0.f..,,,TTTTRRRRRRTTTN,,8878^0",
-		"^0.....,IIII¡ççç¡RTTTK,.88880^",
-		"0^88788,µRµRñçFçñR6đ6K,*2316+0",
-		"^088888,RR¿RRçççRRRRR.,.,,.b^^",
-		"0^61412,bRĐĐRRRRĐĐRkb.,.,.f0^0",
-		"^9Ĉ,ĉ,,,,UU.,,,.UĊĊċĊĊ,,,..^0^",
-		"099hh*9..,,,,,..fĊhhhĊ.,,.^0^0",
-		"^0^999......,,,..ĊĊĊĊĊ.,.^0^0^",
-		"0^0^E0^E^E0^,,,^E0^0^E^0^E0^0E"
+		"EEEEEEEEEEEEv,,,vvEEEEEEEEEEEE",
+		"EEEEEEEEEEEE......EEEEEEEEEEEE",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
+		"E..bb......mm.,,.mm.TTTT.bb..E",
+		"E.....TTTT....,,....TTTT.....E",
+		"E.....TTTT....,,....WP#W.....E",
+		"E.b...WP#W..,,,,..........b..E",
+		"E...........,mmmmmmmmmmmmmmmmE",
+		"E..,,,,,,,,,,.....f....TTTT..E",
+		"E..,......n....n.......TTTT..E",
+		"E..,........f..........WP#W..E",
+		"E..,..TTTT...................E",
+		"E..,..TTTT.bbUUUbbbbbbbbbbbbbE",
+		"E..,..WP#W...........b.......E",
+		"E..,,,,,,,,,,,,..............E",
+		"EEEEEEEEEEEE,,,EEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
 			"x": 12,
-			"y": 21,
+			"y": 17,
 			"a": "sierra_san_pedro",
 			"ax": 32,
 			"ay": 1,
@@ -40,7 +36,7 @@
 		},
 		{
 			"x": 13,
-			"y": 21,
+			"y": 17,
 			"a": "sierra_san_pedro",
 			"ax": 33,
 			"ay": 1,
@@ -48,7 +44,7 @@
 		},
 		{
 			"x": 14,
-			"y": 21,
+			"y": 17,
 			"a": "sierra_san_pedro",
 			"ax": 34,
 			"ay": 1,
@@ -79,71 +75,42 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 6,
-			"y": 10,
+			"x": 7,
+			"y": 8,
 			"a": "casa_cantero",
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
 		},
 		{
-			"x": 22,
-			"y": 10,
+			"x": 21,
+			"y": 7,
 			"a": "casa_benita",
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
 		},
 		{
-			"x": 25,
-			"y": 15,
+			"x": 24,
+			"y": 12,
 			"a": "casa_nicasio",
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
 		},
 		{
-			"x": 4,
-			"y": 17,
+			"x": 7,
+			"y": 15,
 			"a": "casa_lucrecia",
 			"ax": 4,
 			"ay": 6,
-			"dir": "arriba"
-		},
-		{
-			"x": 19,
-			"y": 15,
-			"a": "santa_maria_almocovar",
-			"ax": 4,
-			"ay": 7,
 			"dir": "arriba"
 		}
 	],
 	"objetos": [
 		{
-			"x": 10,
-			"y": 7,
-			"tipo": "recoger",
-			"objeto_mision": "sello_puente",
-			"sprite": "casillas/piedras",
-			"texto": [
-				"Una piedra labrada junto al puente de Alcántara: lo levantaron en tiempos del emperador Trajano y sigue en uso. Sellas el cuaderno."
-			],
-			"bandera": "cogido_alcantara_10_7"
-		},
-		{
-			"x": 10,
-			"y": 7,
-			"tipo": "cosa",
-			"sprite": "casillas/piedras",
-			"si_bandera": "cogido_alcantara_10_7",
-			"texto": [
-				"Una piedra labrada junto al puente de Alcántara: lo levantaron en tiempos del emperador Trajano y sigue en uso. Sellas el cuaderno."
-			]
-		},
-		{
 			"x": 15,
-			"y": 20,
+			"y": 16,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
 			"rotulo": "Sierra de San Pedro",
@@ -153,7 +120,7 @@
 		},
 		{
 			"x": 16,
-			"y": 9,
+			"y": 7,
 			"rotulo": "Puente romano",
 			"tipo": "cartel",
 			"texto": [
@@ -172,118 +139,8 @@
 			]
 		},
 		{
-			"x": 13,
-			"y": 4,
-			"tipo": "cosa",
-			"sprite": "casillas/arco_trajano",
-			"ancla": "esquina",
-			"texto": [
-				"El Arco de Trajano, en medio del puente. Arriba, la lápida con el nombre del emperador."
-			]
-		},
-		{
-			"x": 15,
-			"y": 4,
-			"tipo": "invisible",
-			"texto": [
-				"El Arco de Trajano, en medio del puente. Arriba, la lápida con el nombre del emperador."
-			]
-		},
-		{
-			"x": 17,
-			"y": 7,
-			"tipo": "cosa",
-			"sprite": "casillas/templete",
-			"ancla": "esquina",
-			"texto": [
-				"Un templete romano. Cuentan que aquí está enterrado Cayo Julio Lácer, el que hizo el puente.",
-				"En la piedra dice: «Hice un puente que durará por los siglos del mundo»."
-			]
-		},
-		{
-			"x": 12,
-			"y": 7,
-			"tipo": "cosa",
-			"sprite": "casillas/senal_camiones",
-			"texto": [
-				"Una señal redonda: prohibido el paso de camiones por el puente."
-			]
-		},
-		{
-			"x": 15,
-			"y": 7,
-			"tipo": "npc",
-			"sprite": "personas/guardia_civil",
-			"id": "guardia_puente",
-			"nombre": "el guardia civil del puente",
-			"si_no_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Guardia: Por el puente no pasan camiones. Tiene casi dos mil años y no está para cargas.",
-				"Guardia: El que vaya para Portugal, que dé la vuelta por la carretera."
-			],
-			"texto_despues": [
-				"Guardia: ¿El del camión? Ya sé que espera. Yo me tomo el café a las once en punto, y él lo sabe.",
-				"Guardia: Llevamos así tres años: él esperando y yo aquí. A ver quién se cansa antes."
-			]
-		},
-		{
-			"x": 9,
-			"y": 9,
-			"tipo": "cosa",
-			"sprite": "casillas/camion",
-			"ancla": "esquina",
-			"si_no_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Un camión aparcado con el motor apagado. En el parabrisas, un cartón: «Vuelvo cuando se vaya el guardia»."
-			]
-		},
-		{
-			"x": 10,
-			"y": 9,
-			"tipo": "invisible",
-			"si_no_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Un camión aparcado con el motor apagado. En el parabrisas, un cartón: «Vuelvo cuando se vaya el guardia»."
-			]
-		},
-		{
-			"x": 11,
-			"y": 9,
-			"tipo": "invisible",
-			"si_no_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"La cabina del camión. En el salpicadero, un termo y un mapa de carreteras muy doblado."
-			]
-		},
-		{
-			"x": 12,
-			"y": 9,
-			"tipo": "npc",
-			"sprite": "personas/camionero",
-			"id": "camionero_alcantara",
-			"nombre": "el camionero",
-			"si_no_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Camionero: Por la carretera son cuarenta minutos más hasta Portugal. Por el puente, cinco.",
-				"Camionero: Yo espero. El guardia se va a las once a tomar café a la plaza.",
-				"Camionero: Y el puente no se ha caído en dos mil años: no se va a caer por mí."
-			]
-		},
-		{
-			"x": 9,
-			"y": 15,
-			"tipo": "npc",
-			"sprite": "personas/guardia_civil",
-			"id": "guardia_terraza",
-			"nombre": "el guardia civil, en la terraza",
-			"si_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Guardia: ¿Que ha pasado el camión? Pues yo no lo he visto. Y si no lo he visto, no ha pasao."
-			]
-		},
-		{
-			"x": 18,
-			"y": 17,
+			"x": 16,
+			"y": 12,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "hospedera_alcantara",
@@ -294,8 +151,8 @@
 			]
 		},
 		{
-			"x": 17,
-			"y": 8,
+			"x": 8,
+			"y": 11,
 			"tipo": "npc",
 			"sprite": "personas/turista",
 			"id": "turista_alcantara",
@@ -303,90 +160,14 @@
 			"texto": [
 				"Turista: Dicen que el puente no lleva ni una gota de cemento. Solo piedra sobre piedra."
 			]
-		},
-		{
-			"x": 17,
-			"y": 14,
-			"tipo": "npc",
-			"sprite": "personas/campanero",
-			"id": "campanero_alcantara",
-			"nombre": "el campanero de Alcántara",
-			"texto": [
-				"Campanero: Las cigüeñas de la torre crían cada año en el mismo nido.",
-				"Campanero: Cuando toco a misa ni se inmutan. Están más hechas a la campana que yo."
-			]
-		},
-		{
-			"x": 20,
-			"y": 16,
-			"tipo": "npc",
-			"sprite": "personas/abuelo",
-			"id": "abuelo_plaza_alcantara",
-			"nombre": "el abuelo de la plaza",
-			"texto": [
-				"Abuelo: Santa María de Almocóvar. Aquí me bautizaron, aquí me casé y aquí vengo a la fresca.",
-				"Abuelo: La puerta está abierta, criatura. Entra, que dentro no hace calor."
-			]
-		},
-		{
-			"x": 11,
-			"y": 18,
-			"tipo": "npc",
-			"sprite": "personas/frutera",
-			"id": "frutera_alcantara",
-			"nombre": "la frutera del mercadillo",
-			"texto": [
-				"Frutera: ¡Cerezas del Jerte, higos y tomates de la huerta de aquí al lado!",
-				"Frutera: Hoy no despacho, que estoy colocando. Pero mirar es gratis."
-			]
-		},
-		{
-			"x": 11,
-			"y": 11,
-			"tipo": "npc",
-			"sprite": "personas/nino",
-			"id": "nino_alcantara",
-			"nombre": "el niño de Alcántara",
-			"texto": [
-				"Niño: El guardia y el del camión llevan así desde que yo era chiquinino.",
-				"Niño: Yo voy con el del camión."
-			]
-		},
-		{
-			"x": 6,
-			"y": 7,
-			"tipo": "npc",
-			"sprite": "personas/guarda",
-			"id": "guarda_mirador_tajo",
-			"nombre": "el guarda del mirador",
-			"guion": "minijuego",
-			"juego": "tajo",
-			"texto": [
-				"Guarda: Desde este mirador se ve el Tajo encajado entre los riscos.",
-				"Guarda: Los buitres lo bajan planeando, pegados a la pared. Si llevas quien sepa Vuelo, puedes probar."
-			]
-		},
-		{
-			"x": 12,
-			"y": 1,
-			"tipo": "npc",
-			"sprite": "personas/cazador",
-			"id": "eusebio_alcantara",
-			"nombre": "Eusebio, el cazador",
-			"si_bandera": "vencido_barquero_lucio",
-			"si_no_bandera": "hecha_eusebio",
-			"texto": [
-				"Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas?",
-				"Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero."
-			]
 		}
 	],
 	"mirar": [
 		{
-			"x1": 13,
+			"x1": 14,
 			"y1": 2,
 			"x2": 15,
-			"y2": 6,
+			"y2": 4,
 			"texto": [
 				"El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano.",
 				"En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue."
@@ -394,21 +175,12 @@
 		},
 		{
 			"x1": 0,
-			"y1": 3,
+			"y1": 2,
 			"x2": 29,
-			"y2": 5,
+			"y2": 4,
 			"solo": "~",
 			"texto": [
 				"El Tajo. Viene de muy lejos y aquí pasa encajado entre riscos, camino de Portugal."
-			]
-		},
-		{
-			"x1": 18,
-			"y1": 13,
-			"x2": 20,
-			"y2": 14,
-			"texto": [
-				"Santa María de Almocóvar. La portada es de granito y la puerta está abierta."
 			]
 		}
 	]

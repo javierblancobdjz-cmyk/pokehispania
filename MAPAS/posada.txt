@@ -27,7 +27,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // La posadera cura al equipo (guion curar): el sitio para descansar en Cáceres.
 COSA 5,3
 tipo: npc

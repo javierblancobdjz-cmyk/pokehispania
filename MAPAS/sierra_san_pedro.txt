@@ -8,17 +8,15 @@ interior: no
 region: sierra_san_pedro
 al_perder: alburquerque 4,4 arriba
 hierba j: sierra_san_pedro
-// El claro de los conejos (15-12): la hierba alta de arriba, donde caza el Viejo del Risco (codigo/lince.gd).
-hierba y: claro_conejos
 
 MAPA
    0         1         2         3     
    012345678901234567890123456789012345
 00 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y
 01 YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y
-02 YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y
-03 YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY
-04 YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY
+02 YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y
+03 YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY
+04 YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY
 05 YY......YYYYYY...YYYY....ZZ.ZZY.vvYY
 06 YYYYY...YYYYYY...........jjjjj....vY
 07 YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY
@@ -29,20 +27,20 @@ MAPA
 12 Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY
 13 YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY
 14 YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y
-15 YZ.....>.......jjjjjj,,,,,,,Z..Z....
-16 YZ.f...>..YYY..jjjjjj.,YYY,.Z.jjj...
-17 YZ.....ZZ.YYY.........,YYY,.ZZZZjj..
+15 YZ.....>.......jjjjjj,,,,,,,Z..Z...Y
+16 YZ.f...>..YYY..jjjjjj.,YYY,.Z......Y
+17 YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y
 18 YZZ...........ZZZZZZZZ,...,........Y
 19 YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY
 20 YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY
-21 Y..Z......jjjjZZZ..ZZZjjjj.ZYY~~~~~Y
-22 YZjjjZ......jjj....f........YY.....Y
+21 Y.........jjjjZZZ..ZZZjjjj.ZYY~~~~~Y
+22 YZjjjZ.............f........YY.....Y
 23 YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y
 24 YZjjjZYYYYYYYYY.............YY.jjj.Y
 25 YZjjj<.........jjjjjjjjjjj..YY..o..Y
 26 YZjjj<.YY......jjjjjjjjjjj..YYY...YY
 27 YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY
-28 Y,,,.Z.YY..ZZ.....jjj.............YY
+28 Y,,,.Z.YY..ZZ.....................YY
 29 Y,,,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 FIN
 
@@ -53,13 +51,9 @@ SALIDAS
 1,29 -> alburquerque 20,1 abajo
 2,29 -> alburquerque 21,1 abajo
 3,29 -> alburquerque 22,1 abajo
-32,0 -> alcantara 12,20 arriba
-33,0 -> alcantara 13,20 arriba
-34,0 -> alcantara 14,20 arriba
-// La cañada real (15-12): juego de cruzar entre ovejas; no lleva a ningún otro sitio.
-35,15 -> canada_real 1,13 derecha
-35,16 -> canada_real 1,14 derecha
-35,17 -> canada_real 1,15 derecha
+32,0 -> alcantara 12,16 arriba
+33,0 -> alcantara 13,16 arriba
+34,0 -> alcantara 14,16 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -644,7 +638,6 @@ sprite: casillas/orquidea
 guion: planta
 planta: orquidea
 id: orquidea_claro
-
 
 // ---- Misión suelta 5, «El cervatillo solo» (15-12, codigo/campo.gd): Remedios, la pastora, y el cervatillo bajo la jara.
 COSA 8,22

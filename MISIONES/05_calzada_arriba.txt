@@ -7,7 +7,7 @@ titulo: Calzada arriba
 tipo: llegar
 la_da:
 # empieza_en: la calzada del norte de Mérida, donde estaban las ovejas (vale esa casilla y las de alrededor)
-empieza_en: merida 26,3
+empieza_en: merida 14,3
 despues_de: cencerro_del_manso
 
 # lugar: mapa (o «mapa columna,fila») al que hay que llegar

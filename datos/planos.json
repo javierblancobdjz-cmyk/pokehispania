@@ -1,10 +1,22 @@
 {
 	"_leeme": "Nombres para el plano de cada sitio (codigo/plano.gd, Menú > Mapa). Todo es opcional: el plano se pinta solo desde el mapa. Por mapa: «agua» = nombre del río o embalse (se rotula sobre el agua); «puente» = nombre del puente (sobre las casillas de puente); «etiquetas» = [{x, y, nombre}] para monumentos; «nombres» = {mapa_interior: nombre} si el del propio mapa no vale; «primero» = [mapas] que van delante en la lista numerada.",
-	"badajoz": {"agua": "Guadiana", "etiquetas": [{"x": 12, "y": 5, "nombre": "Pte. de Palmas"}, {"x": 72, "y": 5, "nombre": "Pte. Autonomía"}], "primero": ["casa_campeon", "laboratorio", "casa", "tienda", "museo", "catedral", "ayuntamiento", "alcazaba", "teatro"]},
-	"vegas": {"agua": "Guadiana"},
-	"merida": {"agua": "Guadiana", "puente": "Puente romano", "etiquetas": [{"x": 20, "y": 10, "nombre": "Alcazaba"}, {"x": 34, "y": 6, "nombre": "Teatro"}, {"x": 43, "y": 6, "nombre": "Anfiteatro"}, {"x": 35, "y": 20, "nombre": "Templo de Diana"}]},
-	"alburquerque": {"etiquetas": [{"x": 4, "y": 3, "nombre": "Castillo de Luna"}, {"x": 11, "y": 15, "nombre": "Plaza"}]},
-	"alcantara": {"agua": "Tajo", "puente": "Puente romano"},
-	"riberos_tajo": {"agua": "Tajo"},
-	"jaraltajo_1": {"agua": "Tajo"}
+	"badajoz": {
+		"agua": "Guadiana"
+	},
+	"vegas": {
+		"agua": "Guadiana"
+	},
+	"merida": {
+		"agua": "Guadiana"
+	},
+	"alcantara": {
+		"agua": "Tajo",
+		"puente": "Puente romano"
+	},
+	"riberos_tajo": {
+		"agua": "Tajo"
+	},
+	"jaraltajo_1": {
+		"agua": "Tajo"
+	}
 }

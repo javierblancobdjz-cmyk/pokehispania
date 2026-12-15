@@ -14,9 +14,9 @@ MAPA
 01 E~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~E
 02 E~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~~~~~~~E
 03 E~~~~~~~~~~~~~~~.E..~~~~~~~~~~~~~~~~~~~E
-04 E..~~~~~~~~~~~~~~~$~~~~~~~~~~~~~~~..jjjE
-05 E.....~~~~~~~~~~~~$~~~~~~~~~.....jjjjjjE
-06 Ejjj.........~~~~~$~~~~~~~~~~~E..jjjjjjE
+04 E..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..jjjE
+05 E.....~~~~~~~~~~~~~~~~~~~~~~.....jjjjjjE
+06 Ejjj.........~~~~~~~~~~~~~~~~~E..jjjjjjE
 07 EjjjjjE...............DDDDDDDD...jjjjj.E
 08 Ejjjjj....E....jjjjjj....E.......jjj...E
 09 E.jjj.........jjjjjjjj.................E
@@ -37,16 +37,15 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-0,10 -> merida 46,14 izquierda
-0,11 -> merida 46,15 izquierda
-0,12 -> merida 46,16 izquierda
+0,10 -> merida 26,9 izquierda
+0,11 -> merida 26,10 izquierda
+0,12 -> merida 26,11 izquierda
 8,22 -> jaral_1 6,9 arriba
 9,22 -> jaral_1 6,9 arriba
 10,22 -> jaral_1 6,9 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 COSA 3,10
 tipo: cartel
 texto: LA SIBERIA EXTREMEÑA. Tierra de embalses, jaras y encinas. | Coto vigilado: aquí las alimañas se capturan y se cuidan, no se abaten. Al sur, el jaral.
@@ -157,12 +156,6 @@ texto_gana: La Abuela Zanca da tres pasos largos por el agua, sin prisa, y se va
 texto_se_va: La Abuela Zanca se cansa de ti. Abre las alas y se va río arriba, rozando el agua.
 // PROVISIONAL
 texto_pierde: Cuando vuelves a mirar, en el río solo queda el reflejo de los juncos. La Abuela Zanca volverá.
-
-// El islote del embalse: solo se llega por las pasaderas, con el poder «Vadear».
-COSA 18,2
-tipo: objeto
-objeto: red_fina
-cantidad: 3
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

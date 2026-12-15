@@ -4,6 +4,7 @@ extends Node
 ## Hace trampas a propósito y las dice: pone banderas de «vencido», suma pasos y sube de nivel al equipo.
 ## Lo temporal va a pruebas/_tmp/ y se borra al acabar.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
 const Alimana = preload("res://codigo/alimana.gd")
@@ -35,14 +36,14 @@ func pulsar(a: String) -> void:
 
 func hay_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 ## Pasa textos hasta que no quede nada abierto o haya una lista de opciones.
 func pasar_textos() -> void:
 	for i in 400:
 		await cuadros(1)
 		var t = arriba()
-		if t == null or not (t is Dialogo) or hay_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or hay_lista():
 			return
 		await pulsar("aceptar")
 
@@ -222,14 +223,14 @@ func _sonido() -> void:
 	Sonido.ruta_ajustes = "res://pruebas/_tmp/tanda1_ajustes.json"
 	await pulsar("menu")
 	var t = arriba()
-	ok(t is Dialogo and t.opciones.has("Sonido: sí") and t.opciones.find("Sonido: sí") == t.opciones.find("Aviso de misión: sí") + 1, "el menú tiene «Sonido: sí» debajo de «Aviso de misión»: %s" % (str(t.opciones) if t is Dialogo else ""))
+	ok((t is Dialogo or t is MenuPausa) and t.opciones.has("Sonido: sí") and t.opciones.find("Sonido: sí") == t.opciones.find("Aviso de misión: sí") + 1, "el menú tiene «Sonido: sí» debajo de «Aviso de misión»: %s" % (str(t.opciones) if (t is Dialogo or t is MenuPausa) else ""))
 	var pasos_menu := int(Sonido.cuenta.get("menu", 0))
 	await pulsar("abajo")
 	ok(int(Sonido.cuenta.get("menu", 0)) == pasos_menu + 1, "moverse por el menú pide el efecto de paso de menú")
 	await elige("Sonido: sí")
 	await cuadros(3)
 	t = arriba()
-	ok(not Sonido.activo and t is Dialogo and t.opciones.has("Sonido: no") and not Sonido.puede_sonar() and Sonido.sonando == "", "al tocarla queda «Sonido: no», y ya no suena ni música ni efectos")
+	ok(not Sonido.activo and (t is Dialogo or t is MenuPausa) and t.opciones.has("Sonido: no") and not Sonido.puede_sonar() and Sonido.sonando == "", "al tocarla queda «Sonido: no», y ya no suena ni música ni efectos")
 	ok(FileAccess.file_exists(Sonido.ruta_ajustes), "la opción se guarda en el aparato (fichero de ajustes)")
 	Sonido.activo = true
 	Sonido.leer_ajustes()
@@ -461,7 +462,7 @@ func _revanchas() -> void:
 	ok(Partida.datos["banderas"].has("rev_guarda_coto") and not R.lista(M, g), "recién vencido no hay revancha: se apunta desde qué paso corre la espera (%s)" % str(Partida.datos["banderas"].get("rev_guarda_coto")))
 	await pulsar("aceptar")
 	var t = arriba()
-	ok(t is Dialogo and t.opciones.is_empty(), "si se le habla antes de tiempo dice lo de siempre, sin preguntar")
+	ok((t is Dialogo or t is MenuPausa) and t.opciones.is_empty(), "si se le habla antes de tiempo dice lo de siempre, sin preguntar")
 	await pasar_textos()
 	Partida.datos["pasos"] += R.pasos_de_espera() - 1
 	ok(not R.lista(M, g), "a un paso de cumplirse (%d) todavía no" % (R.pasos_de_espera() - 1))
@@ -475,7 +476,7 @@ func _revanchas() -> void:
 	var perras_antes: int = Partida.cuantos("perras")
 	await pulsar("aceptar")
 	t = arriba()
-	ok(t is Dialogo and "¿La revancha?" in str(t.paginas[0]) and t.opciones == ["Sí", "Ahora no"], "al hablarle pregunta «¿La revancha?» con Sí / Ahora no: %s" % (str(t.paginas[0]) if t is Dialogo else ""))
+	ok((t is Dialogo or t is MenuPausa) and "¿La revancha?" in str(t.paginas[0]) and t.opciones == ["Sí", "Ahora no"], "al hablarle pregunta «¿La revancha?» con Sí / Ahora no: %s" % (str(t.paginas[0]) if (t is Dialogo or t is MenuPausa) else ""))
 	await elige("Ahora no")
 	await pasar_textos()
 	ok(combate_abierto() == null and arriba() == null and Partida.cuantos("perras") == perras_antes and R.lista(M, g) and Partida.datos["banderas"] == banderas_antes, "se puede decir que no: no hay combate, no cambia nada y la revancha sigue ofrecida")
@@ -572,7 +573,7 @@ func _revanchas() -> void:
 	R.al_hablar(M, pa)
 	await cuadros(3)
 	t = arriba()
-	ok(t is Dialogo and "¿La revancha?" in str(t.paginas[0]) and int(pa["x"]) == int(pa.get("_x0", pa["x"])) and int(pa["y"]) == int(pa.get("_y0", pa["y"])), "al hablarle pregunta «¿La revancha?» desde su sitio")
+	ok((t is Dialogo or t is MenuPausa) and "¿La revancha?" in str(t.paginas[0]) and int(pa["x"]) == int(pa.get("_x0", pa["x"])) and int(pa["y"]) == int(pa.get("_y0", pa["y"])), "al hablarle pregunta «¿La revancha?» desde su sitio")
 	ok(int(Sonido.cuenta.get("revancha", 0)) >= 3, "y suena su aviso")
 	await elige("Ahora no")
 	await pasar_textos()

@@ -3,6 +3,7 @@ extends Node
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/humo.gd --guardado=/tmp/x.json [--fase=2] [--fotos=1]
 ## Juega con las mismas teclas que una persona (principal.pulsar) y con pasos de casilla.
 
+const MenuPausa = preload("res://codigo/menu.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
 
@@ -46,7 +47,7 @@ func pasar_textos() -> void:
 		if t != null and t.get("linea") != null:
 			await pulsar("aceptar")  # petición de nombre: se acepta el que viene
 			continue
-		if t == null or not (t is Dialogo):
+		if t == null or not ((t is Dialogo or t is MenuPausa)):
 			return
 		if not t.opciones.is_empty() and t._ultima():
 			return
@@ -63,12 +64,6 @@ func andar(d: String, n: int) -> void:
 	for i in n:
 		M.paso(d)  # sin esperar: si salta un combate, lo lleva la prueba
 		await cuadros(1)
-		# Al cruzar una puerta el mapa funde a negro y vuelve (15-12): mientras dura, el mando no responde. La prueba
-		# mueve al jugador sin pasar por el mando, así que espera aquí lo que esperaría un jugador.
-		for k in 120:
-			if not M.bloqueado or arriba_pila() != null:
-				break
-			await cuadros(1)
 		if arriba_pila() != null:
 			return
 
@@ -87,7 +82,7 @@ func combate(captura: String) -> String:
 		if res[0] != "":
 			break
 		var t = arriba_pila()
-		if t is Dialogo and not t.opciones.is_empty() and t._ultima():
+		if (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima():
 			var primera := str(t.opciones[0])
 			if primera == "Luchar":
 				if especie == captura:
@@ -118,26 +113,29 @@ func _fase1() -> void:
 	await foto("01_titulo")
 	await pulsar("aceptar")  # Partida nueva (no hay guardado)
 	await pasar_textos()
-	comprobar(M.mapa_id == "casa_campeon" and M.visible, "la partida nueva empieza en tu casa, en la Plaza de los Vecinos de Badajoz")
+	comprobar(M.mapa_id == "casa" and M.visible, "la partida nueva empieza en casa, en Badajoz")
 	await foto("02_casa")
 	await andar("abajo", 3)
 	comprobar(M.mapa_id == "badajoz", "al salir de casa se llega a Badajoz (mapa: %s)" % M.mapa_id)
 	await foto("03_badajoz")
-	# Badajoz del plano A11 (14-12): la ciudad es grande, así que los trechos largos se saltan colocando al
-	# jugador; lo que se comprueba se anda. Tu casa da a la calle de la Puerta de Palmas (21,42).
-	comprobar(M.jx == 43 and M.jy == 73, "y se sale delante de tu puerta, en la Plaza de los Vecinos (%d,%d)" % [M.jx, M.jy])
+	# Badajoz nuevo (14-12): de tu casa (puerta 3,15) a la calle de abajo (fila 23), que lleva al este
 	await andar("abajo", 1)
-	await andar("derecha", 3)
-	# La Fermina regala las zapatillas en la plaza de La Alimaña Inglesa (lo prueba velocidades.gd). Aquí nadie para al jugador.
-	await pasar_textos()
-	comprobar(arriba_pila() == null and not M.bloqueado and Partida.cuantos("zapatillas") == 0, "por las calles del casco nadie para al jugador (las zapatillas se regalan en la plaza de La Alimaña Inglesa)")
-	# Sin alimaña no se puede salir por el este: el vecino y las vallas cierran la plazuela de la salida a las Vegas
-	M.cargar_mapa("badajoz", 81, 66, "derecha")
-	await cuadros(4)
-	await andar("derecha", 8)
-	comprobar(M.jx == 84 and M.jy == 66 and M.mapa_id == "badajoz" and M.objeto_en(85, 66) != null, "sin alimaña, un vecino corta el paso al este (%d,%d)" % [M.jx, M.jy])
-	M.cargar_mapa("badajoz", 30, 54, "arriba")
-	await cuadros(4)
+	await andar("derecha", 5)
+	await andar("abajo", 6)
+	# Sin alimaña no se puede salir por el este
+	await andar("derecha", 12)
+	# La Fermina (19,22) llama al pasar y regala las zapatillas (14-12): se le atiende y se sigue.
+	for i in 200:
+		await cuadros(2)
+		await pasar_textos()
+		if arriba_pila() == null and not M.bloqueado:
+			break
+	comprobar(Partida.cuantos("zapatillas") == 1 and Partida.bandera("zapatillas_regaladas"), "al pasar por el cruce, la Fermina regala las zapatillas")
+	await andar("derecha", 35)
+	comprobar(M.jx == 37 and M.jy == 23 and M.mapa_id == "badajoz", "sin alimaña, un vecino corta el paso al este (%d,%d)" % [M.jx, M.jy])
+	await andar("izquierda", 29)
+	await andar("abajo", 3)
+	await andar("izquierda", 4)
 	await andar("arriba", 1)
 	comprobar(M.mapa_id == "laboratorio", "se entra al laboratorio (mapa: %s)" % M.mapa_id)
 	await andar("arriba", 3)
@@ -151,10 +149,10 @@ func _fase1() -> void:
 	comprobar(Partida.cuantos("red") == 0 and Partida.cuantos("perras") == 30 and not Partida.tiene_cuaderno(), "la profesora ya no da redes: da ungüentos y 30 perras, y todavía no hay Cuaderno")
 	comprobar(Misiones.estado("cuaderno_dra_blanco") == "activa", "la profesora da la misión del cuaderno al entregar la inicial")
 	await andar("abajo", 4)
-	comprobar(M.mapa_id == "badajoz" and M.jx == 30 and M.jy == 54, "se sale del laboratorio")
-	M.cargar_mapa("badajoz", 81, 65, "derecha")  # por el carril de arriba se llega a la fila de la Dra. Blanco
-	await cuadros(4)
-	await andar("derecha", 5)
+	comprobar(M.mapa_id == "badajoz", "se sale del laboratorio")
+	await andar("derecha", 4)
+	await andar("arriba", 3)
+	await andar("derecha", 31)
 	comprobar(M.mapa_id == "vegas", "por el este se llega a las Vegas del Guadiana, ya no a la Siberia (mapa: %s)" % M.mapa_id)
 	await foto("06_vegas")
 	await andar("derecha", 11)

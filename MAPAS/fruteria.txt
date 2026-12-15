@@ -27,7 +27,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // La frutera (la misma de las misiones 8 y 16 de la historia: mismo id). Da la secundaria S1, «El melón del campanero».
 // Lo que dice aquí solo sale cuando no tiene ninguna misión que dar ni que recibir.
 COSA 5,3

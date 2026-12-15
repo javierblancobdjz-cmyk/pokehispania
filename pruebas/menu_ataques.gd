@@ -4,6 +4,7 @@ extends Node
 ## teclado en el combate y el detalle desde la ficha del arca. No cambia ataques, números ni efectos.
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/menu_ataques.gd --guardado=<copia de la partida de humo> [--cap=carpeta]
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const UI = preload("res://codigo/ui.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
@@ -40,11 +41,11 @@ func arriba():
 
 func con_opciones() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 func _apuntar() -> void:
 	var t = arriba()
-	if t is Dialogo and not t.paginas.is_empty():
+	if (t is Dialogo or t is MenuPausa) and not t.paginas.is_empty():
 		var clave := "%d:%d" % [t.get_instance_id(), t.i]
 		if not _apuntadas.has(clave):
 			_apuntadas[clave] = true
@@ -339,7 +340,7 @@ func _correr() -> void:
 		_apuntar()
 		if arriba() is PantallaEquipo:
 			break
-		if arriba() is Dialogo:
+		if (arriba() is Dialogo or arriba() is MenuPausa):
 			P.pulsar("aceptar")
 	ok(dicho("Le das ungüento a Rayón. Se recupera.", marca_u) and int(rayon["vida"]) > 3 and Partida.cuantos("unguento") == 1, "el ungüento cura como antes y gasta uno")
 	ok(arriba() is PantallaEquipo, "y se vuelve al Equipo")
@@ -361,7 +362,7 @@ func _correr() -> void:
 	pregunta.call()
 	await cuadros(3)
 	var d = arriba()
-	ok(d is Dialogo and d.opciones.size() == 4, "al elegir ataque en combate salen los cuatro")
+	ok((d is Dialogo or d is MenuPausa) and d.opciones.size() == 4, "al elegir ataque en combate salen los cuatro")
 	P.pulsar("menu")
 	var frase0: String = str(d.extra.get("_ayuda_txt", ""))
 	var a0: Dictionary = Datos.ataques[atqs[0]]

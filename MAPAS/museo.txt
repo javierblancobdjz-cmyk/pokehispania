@@ -1,6 +1,6 @@
 // Mapa «museo». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// El Museo Arqueológico, dentro de la Alcazaba de Badajoz (MAPAS/alcazaba.txt, puerta 33,5). Interior propio: tres piezas en la pared del
+// El Museo Arqueológico, dentro de la Alcazaba de Badajoz (puerta 31,12). Interior propio: tres piezas en la pared del
 // fondo, dos vitrinas y la guía, que da la secundaria S9 («La campana de Espantaperros»).
 
 nombre: Museo Arqueológico
@@ -22,12 +22,11 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-4,7 -> alcazaba 33,6 abajo
-5,7 -> alcazaba 33,6 abajo
+4,7 -> badajoz 31,13 abajo
+5,7 -> badajoz 31,13 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // La guía del museo da la secundaria S9 y a ella se vuelve.
 COSA 6,5
 tipo: npc

@@ -5,15 +5,14 @@
 	"region": "sierra_san_pedro",
 	"al_perder": "alburquerque 4,4 arriba",
 	"encuentros": {
-		"j": "sierra_san_pedro",
-		"y": "claro_conejos"
+		"j": "sierra_san_pedro"
 	},
 	"filas": [
 		"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY,,,Y",
 		"YYYYYYYYYYYYYYYYYYYYYYYYZZZZZZY.,,,Y",
-		"YYY.....yyyy.....YYYYYYYZ.....Z.,,,Y",
-		"YY..ZZ..yyyy..f..YYYYYYYZ..f..Z,,,ZY",
-		"YY..ZZ..yyyy.....YYYYYYYZZ...ZZ,YYYY",
+		"YYY.....jjjj.....YYYYYYYZ.....Z.,,,Y",
+		"YY..ZZ..jjjj..f..YYYYYYYZ..f..Z,,,ZY",
+		"YY..ZZ..jjjj.....YYYYYYYZZ...ZZ,YYYY",
 		"YY......YYYYYY...YYYY....ZZ.ZZY.vvYY",
 		"YYYYY...YYYYYY...........jjjjj....vY",
 		"YYYYY...YYYYYYYYYYYYYY...jjjjjY...vY",
@@ -24,20 +23,20 @@
 		"Y..o.YYY.ZY..~~~~~...Y.......YYYYYYY",
 		"YYYYYYYY.YYUUUUUUUUUUYUUUUUUUYYYYYYY",
 		"YZZZZZZZ.......jjjjjj.,.....ZZZZ...Y",
-		"YZ.....>.......jjjjjj,,,,,,,Z..Z....",
-		"YZ.f...>..YYY..jjjjjj.,YYY,.Z.jjj...",
-		"YZ.....ZZ.YYY.........,YYY,.ZZZZjj..",
+		"YZ.....>.......jjjjjj,,,,,,,Z..Z...Y",
+		"YZ.f...>..YYY..jjjjjj.,YYY,.Z......Y",
+		"YZ.....ZZ.YYY.........,YYY,.ZZZZ...Y",
 		"YZZ...........ZZZZZZZZ,...,........Y",
 		"YYYYYYYY..jjjjZ.Z..Z.Zjjjj,.YYYYYYYY",
 		"YYYYYYYYZZZZZZZ......ZZZZZ.ZYYYYYYYY",
-		"Y..Z......jjjjZZZ..ZZZjjjj.ZYY~~~~~Y",
-		"YZjjjZ......jjj....f........YY.....Y",
+		"Y.........jjjjZZZ..ZZZjjjj.ZYY~~~~~Y",
+		"YZjjjZ.............f........YY.....Y",
 		"YZjjjZYYYYYYYYYUUUUUUUUUUU..YY.....Y",
 		"YZjjjZYYYYYYYYY.............YY.jjj.Y",
 		"YZjjj<.........jjjjjjjjjjj..YY..o..Y",
 		"YZjjj<.YY......jjjjjjjjjjj..YYY...YY",
 		"YZjjjZ.YY..ZZ..jjjjjjjjjjj..YYYUUUYY",
-		"Y,,,.Z.YY..ZZ.....jjj.............YY",
+		"Y,,,.Z.YY..ZZ.....................YY",
 		"Y,,,YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
 	],
 	"salidas": [
@@ -86,7 +85,7 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 12,
-			"ay": 20,
+			"ay": 16,
 			"dir": "arriba"
 		},
 		{
@@ -94,7 +93,7 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 13,
-			"ay": 20,
+			"ay": 16,
 			"dir": "arriba"
 		},
 		{
@@ -102,32 +101,8 @@
 			"y": 0,
 			"a": "alcantara",
 			"ax": 14,
-			"ay": 20,
+			"ay": 16,
 			"dir": "arriba"
-		},
-		{
-			"x": 35,
-			"y": 15,
-			"a": "canada_real",
-			"ax": 1,
-			"ay": 13,
-			"dir": "derecha"
-		},
-		{
-			"x": 35,
-			"y": 16,
-			"a": "canada_real",
-			"ax": 1,
-			"ay": 14,
-			"dir": "derecha"
-		},
-		{
-			"x": 35,
-			"y": 17,
-			"a": "canada_real",
-			"ax": 1,
-			"ay": 15,
-			"dir": "derecha"
 		}
 	],
 	"objetos": [

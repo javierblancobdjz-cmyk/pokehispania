@@ -1,11 +1,5 @@
 // Mapa «merida». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// REHECHO el 15-12 (D-POKEHISPANIA-PUEBLOS-COMO-BADAJOZ, con el estilo de Alcántara v3 de MAPAS-MEJORES-RESTO): de 28x20 a 48x30.
-// El Guadiana ancho (columnas 3-14) con el puente romano largo y de tres de ancho (filas 14-16); en la cabeza del puente, la
-// Alcazaba; la calle mayor va del puente a la Siberia (filas 14-16); la calzada romana sube sola por la columna 26 hasta la valla
-// (fila 2) y sale a los Llanos por 26-28; al nordeste, el teatro y el anfiteatro; al sur de la calle, la plaza del templo de
-// Diana; al sureste, el olivar; junto al río, la vega. Dos casas, las dos con interior. En Mérida no saltan alimañas.
-// Se dibuja con el guion de la máquina (no está en el repositorio): desde hoy manda este fichero.
 
 nombre: Mérida
 rotulo: MÉRIDA
@@ -13,233 +7,147 @@ interior: no
 region: merida
 
 MAPA
-   0         1         2         3         4       
-   012345678901234567890123456789012345678901234567
-00 E^E~~~~~~~~~~~~^EE^E0E^^EERRR^EE^E0E^^EE^EE^EE^E
-01 ^E^~~~~~~~~~~~~.E^........RRR................EEE
-02 ^^.~~~~~~~~~~~~.vvvvvvvvvvRvvvvvvvvvEvvvvvvvvvv^
-03 E..~~~~~~~~~~~~......E....R....................E
-04 E..~~~~~~~~~~~~f...f......R....ccccccc...gggg..0
-05 ^..~~~~&&~~~~~~...........R....ccccccc..gg,,gg.E
-06 E..~~~~~&~~~~~~...b...E...R..E.eeeeeee..g,,,,g.^
-07 EE.~~~~~~~~~~~~...........R....ggggggg..g,,,,g.^
-08 ^^E~~~~~~~~~~~~..KAAAAAK..R....bgggggb..gg,,gg.E
-09 E..~~~~~~~~~~~~..m§§§§§m..R.............bg,,gbEE
-10 E..~~~~~~~~~~~~f.m§§§§§mf.R...b887888.....,,.EE^
-11 ^..~~~~~~~~~~~~..m§§§§§m..R....152521f....,,..^E
-12 E..~~~~~~~~~~~~..KmmVmmK..R....121321.E...,,...E
-13 .f.~~~~~~~~~~~~........f..R...............,,...^
-14 ,,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,
-15 ,,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,
-16 ,,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,
-17 ..b~~~~~~~~~~~~............,.f.¡ççççççç¡.....f.E
-18 E..~~~~~~~~~~~~...888788b..,...ççççççççç.......0
-19 ^..~~~~~~~~~~~~...125152...,...çñcccccñç.^.^.^EE
-20 E^.~~~~~~~~~~~~f..121231+..,.f.µçcccccçµ......^^
-21 EEE~~~~~~~~~~~~.b..........,...çñçççççñç.^.^.^.^
-22 ^..~~~~~~~~~~~~............,...ççkçFçkçç.......E
-23 E..~~~~~~&&~~~~.ĊĊĊĊċĊĊĊĊ..,...¡ççççççç¡.^.^.^.E
-24 E..~~~~~~&&~~~~..hhhhhhh...,.E.................^
-25 ^..~~~~~~~~~~~~..hhhhhhhỹ..,........f....^.^.^.E
-26 E..~~~~~~~~~~~~b.hhhhhhh...,..f.......E........E
-27 0E.~~~~~~~~~~~~..hhhhhhh...........E.....^.^.^.^
-28 EE^~~~~~~~~~~~~......EE..........EE.....E^.....E
-29 ^0E~~~~~~~~~~~~0E^^EE^EE^EE^E0E^^EE^EE^EE^E0E^^E
+   0         1         2       
+   0123456789012345678901234567
+00 EEEEEEEEEEEEEERRREEEEEEEEEEE
+01 E...~~~.......RRR..........E
+02 E...~~~vvvvvvvRvvvvvvvvEvvvE
+03 E.E.~~~..E....R..ccccccc...E
+04 E...~~~.......R..ccccccc...E
+05 E...~~~.......R..eeeeeee...E
+06 E...~~~....E..R..ggggggg...E
+07 E...~~~.......R..bgggggb...E
+08 E...~~~.....f.R............E
+09 ,,,,~~~.......R......f....,,
+10 ,,,BBBBB,,,,,,,,,,,,,,,,,,,,
+11 ,,,,~~~..f....,.......f...,,
+12 E...~~~.......,............E
+13 E...~~~.TTTT..,....TTTTT...E
+14 E...~~~.TTTT..,....TTTTT...E
+15 E...~~~bWPW#b.,...bW#P#Wb..E
+16 E.E.~~~.......,.........E..E
+17 E...~~~...E...,..E.........E
+18 E...~~~.......,............E
+19 EEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-0,14 -> vegas 24,6 izquierda
-0,15 -> vegas 24,7 izquierda
-0,16 -> vegas 24,8 izquierda
-47,14 -> siberia 1,10 derecha
-47,15 -> siberia 1,11 derecha
-47,16 -> siberia 1,12 derecha
-26,0 -> llanos 14,19 arriba
-27,0 -> llanos 15,19 arriba
-28,0 -> llanos 16,19 arriba
+0,9 -> vegas 24,6 izquierda
+0,10 -> vegas 24,7 izquierda
+0,11 -> vegas 24,8 izquierda
+27,9 -> siberia 1,10 derecha
+27,10 -> siberia 1,11 derecha
+27,11 -> siberia 1,12 derecha
+14,0 -> llanos 14,19 arriba
+15,0 -> llanos 15,19 arriba
+16,0 -> llanos 16,19 arriba
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
-22,20 -> casa_marcial 4,6 arriba
-34,12 -> casa_maestra 4,6 arriba
+9,15 -> casa_marcial 4,6 arriba
+21,15 -> casa_maestra 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
-// ---- una piedra junto al puente romano, para sellar el cuaderno (S22, «Los tres puentes romanos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
-// para la misión; después es una cosa normal.
-COSA 16,18
-tipo: recoger
-objeto_mision: sello_puente
-sprite: casillas/piedras
-texto: Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno.
-
-COSA 16,18
-tipo: cosa
-sprite: casillas/piedras
-si_bandera: cogido_merida_16_18
-texto: Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno.
-
-COSA 26,5
+COSA 14,5
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Beee. | No piensa moverse.
 
-COSA 26,4
+COSA 14,4
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: El manso. Un carnero grande, muy serio y muy quieto. Le falta algo en el cuello.
 
-COSA 26,3
+COSA 14,3
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Beee.
 
-COSA 25,4
+COSA 13,4
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Esta mastica mirándote fijamente.
 
-COSA 27,3
+COSA 15,3
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Beee.
 
-COSA 26,2
+COSA 14,2
 tipo: cosa
 sprite: personas/oveja
 si_no_bandera: calzada_abierta
 texto: Dormida. Ronca un poco.
 
-COSA 27,8
+COSA 15,7
 tipo: cosa
 sprite: personas/miliario
 texto: Un miliario romano. Se lee a medias: «...A EMERITA...». Lo demás lo ha borrado el tiempo. O las ovejas.
 
-COSA 27,7
+COSA 15,6
 tipo: npc
 sprite: personas/pastor
 id: tio_anselmo
 nombre: el tío Anselmo
 texto: Tío Anselmo: Ya van calzada arriba, a la sierra. Y yo detrás, como siempre. | Las piedras del camino las pusieron los romanos, pero el camino lo hicieron las ovejas.
 
-COSA 25,1
+COSA 13,1
 tipo: cartel
 si_bandera: calzada_abierta
 texto: Vía de la Plata. Al norte, los Llanos de Cáceres.
 
-COSA 27,27
+COSA 14,17
 tipo: cartel
 texto: Zafra, al sur. Carretera cortada. | Vuelva usted mañana. O pasado.
 
-COSA 16,12
+COSA 8,9
 tipo: npc
 sprite: personas/nino
 id: nino_merida
 nombre: el niño de Mérida
 texto: Mi abuela dice que por esta calzada pasaron las legiones. | Ahora no pasa ni mi bici.
 
-COSA 1,13
+COSA 2,8
 rotulo: Puente romano
 tipo: cartel
 texto: Puente romano de Mérida sobre el Guadiana. Lleva dos mil años aguantando. No corras.
 
-COSA 45,13
+COSA 25,9
 tipo: cartel
 texto: Al este, la Siberia: embalses, jaras y guardas con ganas de pelea.
 
-COSA 36,9
+COSA 20,8
 tipo: npc
 sprite: personas/madre
 id: vecina_merida
 nombre: la vecina de Mérida
 texto: Aquí levantas una piedra y sale un romano. | Mi cuñado quiso hacer una piscina y le salió un mosaico. Sigue sin piscina.
 
-COSA 27,2
+COSA 15,2
 tipo: cartel
 sprite: casillas/cartel_arriba
 rotulo: Vía de la Plata
 texto: Vía de la Plata. Al norte, los Llanos de Cáceres.
 
-COSA 46,17
+COSA 26,12
 tipo: cartel
 sprite: casillas/cartel_derecha
 rotulo: La Siberia
 texto: Al este, la Siberia.
 
-COSA 1,17
+COSA 1,12
 tipo: cartel
 sprite: casillas/cartel_izquierda
 rotulo: Las Vegas
 texto: Al oeste, las Vegas del Guadiana.
 
-// ---- placa de un monumento (S25, «La excursión de doña Rufina»; 15-12, texto de la máquina). Va dos veces: la primera vez
-// que se mira cuenta para la misión; después es una cosa normal.
-COSA 38,8
-tipo: recoger
-objeto_mision: placa_merida
-sprite: casillas/cartel
-texto: Placa del teatro: «Teatro romano. Siglo I antes de Cristo. Sigue en uso.» La apuntas en el cuaderno.
-
-COSA 38,8
-tipo: cosa
-sprite: casillas/cartel
-si_bandera: cogido_merida_38_8
-texto: Placa del teatro: «Teatro romano. Siglo I antes de Cristo. Sigue en uso.» La apuntas en el cuaderno.
-
-// ---- placa de un monumento (S25, «La excursión de doña Rufina»; 15-12, texto de la máquina). Va dos veces: la primera vez
-// que se mira cuenta para la misión; después es una cosa normal.
-COSA 44,10
-tipo: recoger
-objeto_mision: placa_merida
-sprite: casillas/cartel
-texto: Placa del anfiteatro: «Anfiteatro romano. Año 8 antes de Cristo.» La apuntas en el cuaderno.
-
-COSA 44,10
-tipo: cosa
-sprite: casillas/cartel
-si_bandera: cogido_merida_44_10
-texto: Placa del anfiteatro: «Anfiteatro romano. Año 8 antes de Cristo.» La apuntas en el cuaderno.
-
-// ---- placa de un monumento (S25, «La excursión de doña Rufina»; 15-12, texto de la máquina). Va dos veces: la primera vez
-// que se mira cuenta para la misión; después es una cosa normal.
-COSA 24,12
-tipo: recoger
-objeto_mision: placa_merida
-sprite: casillas/cartel
-texto: Placa de la Alcazaba: «Alcazaba árabe. Año 835.» La apuntas en el cuaderno.
-
-COSA 24,12
-tipo: cosa
-sprite: casillas/cartel
-si_bandera: cogido_merida_24_12
-texto: Placa de la Alcazaba: «Alcazaba árabe. Año 835.» La apuntas en el cuaderno.
-
-// ---- placa de un monumento (S25, «La excursión de doña Rufina»; 15-12, texto de la máquina). Va dos veces: la primera vez
-// que se mira cuenta para la misión; después es una cosa normal.
-COSA 35,18
-tipo: recoger
-objeto_mision: placa_merida
-sprite: casillas/cartel
-texto: Placa del templo: «Templo de Diana. Siglo I.» La apuntas en el cuaderno.
-
-COSA 35,18
-tipo: cosa
-sprite: casillas/cartel
-si_bandera: cogido_merida_35_18
-texto: Placa del templo: «Templo de Diana. Siglo I.» La apuntas en el cuaderno.
-
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
-31,4-37,8: El teatro romano de Mérida. Lo mandó levantar Agripa hacia el año 16 antes de Cristo y cabían unas seis mil personas. | Cada verano vuelve a llenarse: aquí se sigue haciendo teatro.
-40,4-45,9 g: El anfiteatro romano, pegado al teatro. Aquí luchaban gladiadores y fieras, y cabían más del doble que al lado.
-17,8-23,12: La Alcazaba de Mérida. La mandó hacer Abderramán II en el año 835, con sillares romanos y visigodos, para guardar el puente.
-33,19-37,20: El templo de Diana. El nombre se lo pusieron después: en realidad era del culto al emperador. | Se salvó porque un noble se hizo el palacio dentro.
-3,14-14,16: El puente romano sobre el Guadiana: 792 metros y sesenta arcos. Dos mil años pasando gente, carros y ovejas.
-3,0-14,29 ~: El Guadiana. Baja ancho y despacio, camino de Badajoz y de Portugal.
-41,19-46,27 ^: Un olivar viejo. Los romanos ya sacaban aceite de esta tierra y lo mandaban a Roma en ánforas.
-17,24-23,27: La vega: huertas regadas con el agua del Guadiana. Tomates, pimientos y maíz.
+17,3-23,7: El teatro romano de Mérida. Lo mandó levantar Agripa hacia el año 16 antes de Cristo y cabían unas seis mil personas. | Cada verano vuelve a llenarse: aquí se sigue haciendo teatro.
+3,10-7,10: El puente romano sobre el Guadiana: 792 metros y sesenta arcos. Dos mil años pasando gente, carros y ovejas.
+4,1-6,19 ~: El Guadiana. Baja ancho y despacio, camino de Badajoz y de Portugal.

@@ -1,184 +1,49 @@
 // Mapa «catedral». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
 // Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
-// La Catedral de Badajoz por dentro: tres naves, crucero con la lámpara, coro en medio con sus órganos, capilla mayor con el retablo, sacristía con tapices y puerta al claustro.
+// La Catedral de San Juan Bautista de Badajoz por dentro (puerta 12,22): una nave con columnas y bancos, el sacristán y
+// una vecina. Regla de la casa: lo que por fuera parece un edificio con puerta, se entra y dentro hay algo que hacer.
 
-nombre: Catedral de Badajoz
-rotulo: CATEDRAL DE BADAJOZ
+nombre: Catedral de San Juan
+rotulo: CATEDRAL
 interior: si
 region: badajoz
 
 MAPA
-   0         1         2 
-   0123456789012345678901
-00 mmmmmmmmmmmmmmmmmmmmmm
-01 mǥǥǥǥǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm
-02 mǧǧǧǧǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm
-03 mǧǧǧǧǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm
-04 mǧǧǧǧǧmǧǧǧǥǥǧǧǧmǧǧǧǧǧm
-05 mmmǧmmmǧǧǧǧǧǧǧǧmmmǧmmm
-06 mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm
-07 mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧa
-08 mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm
-09 mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm
-10 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-11 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-12 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-13 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-14 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-15 mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm
-16 mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm
-17 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
-18 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-19 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
-20 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-21 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
-22 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-23 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
-24 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-25 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
-26 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-27 mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm
-28 mmmmmmmmmmaammmmmmmmmm
+   0123456789
+00 xxxxxxxxxx
+01 xsssaasssx
+02 xscsaascsx
+03 xssnaanssx
+04 xscsaascsx
+05 xssnaanssx
+06 xscsaascsx
+07 xsssaasssx
+08 xxxxaaxxxx
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-10,28 -> badajoz 36,46 abajo
-11,28 -> badajoz 36,46 abajo
-21,7 -> catedral_claustro 1,6 derecha
+4,8 -> badajoz 12,23 abajo
+5,8 -> badajoz 12,23 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
-COSA 9,3
-tipo: cosa
-sprite: casillas/retablo_mayor
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 8,2
-tipo: invisible
-texto: El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717. | En medio, San Juan Bautista, el patrón de la Catedral, con su piel de camello y su corderito. La talla es de Juan Alonso Villabrille, de 1718.
-
-COSA 10,4
-tipo: cosa
-sprite: casillas/altar_mayor
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 11,4
-tipo: invisible
-texto: El altar mayor. Detrás, el retablo brilla como si tuviera el sol dentro.
-
-COSA 9,8
-tipo: cosa
-sprite: casillas/lampara_crucero
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 10,6
-tipo: invisible
-texto: Miras arriba: la lámpara del crucero. Seis metros y medio, 102 brazos y 3.750 kilos. | La trajeron en 1878 del Palacio del Congreso, en Madrid. Nadie se queda debajo mucho rato.
-
-COSA 8,14
-tipo: cosa
-sprite: casillas/coro_catedral
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 10,15
-tipo: invisible
-texto: El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España. | La sillería la talló Jerónimo de Valencia entre 1555 y 1559. En el centro, el facistol de bronce que llaman «el Aguilón».
-
-COSA 10,9
-tipo: invisible
-texto: La reja del coro. Dentro, las sillas de madera tallada y el Aguilón con un libro de coro tan grande que hacen falta dos para pasar la hoja.
-
-COSA 7,13
-tipo: cosa
-sprite: casillas/organo
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 13,13
-tipo: cosa
-sprite: casillas/organo
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 15,12
-tipo: npc
-sprite: personas/abuelo
-id: organista_catedral
-nombre: don Eusebio, el organista
-texto: Don Eusebio: Chist, que estoy afinando. | El coro tiene tres órganos: dos del Renacimiento y uno barroco. Esas trompetas que salen para fuera son cosa de los órganos de España: suenan como una banda entera. | El barroco tiene más genio que yo. Y ya es decir.
-
-COSA 1,1
-tipo: cosa
-sprite: casillas/tapiz
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 3,1
-tipo: cosa
-sprite: casillas/tapiz
-ancla: esquina
-adorno: si
-texto: x
-
-COSA 2,2
-tipo: invisible
-texto: La sacristía, de 1697. En las paredes, tapices flamencos del siglo XVI: guarda ocho. | Hay gente en ellos de cuando la ropa pesaba más que la persona.
-
-COSA 4,3
+COSA 6,1
 tipo: npc
 sprite: personas/campanero
 id: sacristan_catedral
 nombre: el sacristán
-texto: Sacristán: Habla bajito, que aquí todo retumba. | La torre mide 41 metros y los relojes los pusieron en 1715. Arriba mandan las cigüeñas: cuando crotoran no se oye ni el órgano.
+texto: Sacristán: Habla bajito, que aquí todo retumba. | Sacristán: Los muros son gordos como los de un castillo. Y arriba, en la torre, mandan las cigüeñas: cuando crotoran no se oye ni el órgano.
 
-COSA 18,2
-tipo: invisible
-texto: La escalera de la torre. Hoy está cerrada: las cigüeñas están criando y no quieren visitas.
-
-COSA 17,3
-tipo: npc
-sprite: personas/turista
-id: turista_catedral
-nombre: un turista
-texto: Turista: Desde fuera parece un castillo y dentro es todo luz y oro. Me han dicho que no me vaya sin ver el claustro.
-
-COSA 12,7
-tipo: npc
-sprite: personas/profesora
-id: guia_catedral
-nombre: Rosario, la guía
-texto: Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista. | La empezaron en el siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso. | Tres naves, el crucero y la capilla mayor. Mira la lámpara, el coro y el retablo, y no te vayas sin pasar al claustro por esa puerta: ahí descansa el general Menacho.
-
-COSA 8,21
+COSA 2,5
 tipo: npc
 sprite: personas/madre
 id: vecina_catedral
 nombre: la vecina del banco
 texto: Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria.
 
-COSA 20,24
+COSA 8,1
 tipo: objeto
 objeto: unguento
 cantidad: 1
 texto: Detrás de la última columna hay un tarro de ungüento olvidado. Te lo guardas.
-
-COSA 1,18
-tipo: invisible
-texto: Una capilla lateral con su reja y sus velas. Huele a cera y a siglos.
-
-COSA 20,18
-tipo: invisible
-texto: Una capilla lateral. Una placa dice que la Catedral es catedral metropolitana desde 1994.

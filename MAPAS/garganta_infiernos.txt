@@ -203,7 +203,6 @@ perras: 300
 texto: Herminia: He subido al valle a por picotas. ¿Y a mi hermano no le llevas unas pocas?
 texto_gana: Herminia: Has crecido desde el Salto. Dale recuerdos a Lucio.
 
-
 // ---- La dedalera (15-12, herbario): venenosa, solo se mira (codigo/herbario.gd).
 COSA 24,9
 tipo: cosa
@@ -211,7 +210,6 @@ sprite: casillas/dedalera
 guion: planta
 planta: dedalera
 id: dedalera_garganta
-
 
 MIRAR
 11,13-28,22 ~: El agua de la garganta, transparente y helada, salta entre piedras de granito.

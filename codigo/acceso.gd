@@ -9,10 +9,9 @@ extends Control
 ## Las cuentas de creador no llevan interruptor (siguen siempre en la versión de pruebas): solo «Sugerir aquí».
 ## Va en los dos paquetes: el de todos tiene que saber enseñar el interruptor para poder entrar.
 ## CHARLA (D-POKEHISPANIA-CHARLA-ADELANTADO, 15-12): debajo, el botón «Charla» (codigo/charla.gd) para las partidas
-## marcadas y la de creador, en la versión que tengan puesta, con un globito teja con los mensajes nuevos. Al
-## entrar y cada CHARLA_CADA segundos se dice al servidor que se está jugando y dónde (pkh_charla_ping), y él contesta
-## cuántos mensajes hay sin leer. Si hay más que antes: sonidito, globito y, si es un aviso de Javier
-## (pkh_charla_nuevos), una tira corta abajo; tocarla abre la charla. «Silenciar charla» (Menú) quita sonido y globito.
+## marcadas y la de creador, en la versión que tengan puesta, con un globito teja con los mensajes nuevos. Se pregunta
+## al servidor (pkh_charla_nuevos) al entrar y cada CHARLA_CADA segundos mientras se juega, no más. Si hay un aviso
+## nuevo de Javier, sale una tira corta abajo unos segundos; tocarla abre la charla.
 
 const UI = preload("res://codigo/ui.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
@@ -20,7 +19,7 @@ const Instancia = preload("res://codigo/instancia.gd")
 const Titulo = preload("res://codigo/titulo.gd")
 const Charla = preload("res://codigo/charla.gd")
 
-const CHARLA_CADA := 20.0   ## segundos entre aviso y aviso de «estoy jugando»
+const CHARLA_CADA := 60.0   ## segundos entre pregunta y pregunta de «¿hay mensajes nuevos?»
 const TIRA_DURA := 9.0      ## segundos que se queda la tira del aviso
 
 const TEXTOS := {"rotulo": "Acceso adelantado", "si": "Activado", "no": "Desactivado", "cambiando": "Cambiando…", "sugerir": "Sugerir aquí", "charla": "Charla", "tira": "Javier: %s"}
@@ -34,7 +33,6 @@ var charla_preguntas := 0 ## cuántas veces se ha preguntado al servidor (para l
 var tira: Control         ## la tira del aviso, abajo (nodo aparte: no tapa el mapa)
 var _charla_reloj := 0.0  ## segundos que faltan para volver a preguntar
 var _charla_pidiendo := false
-var _charla_estrenada := false  ## ya se sabe cuántos había al entrar
 var _charla_quien := ""   ## de qué partida son esos números
 var _aviso_visto := 0     ## id del último aviso ya enseñado en la tira
 var _tira_queda := 0.0
@@ -124,11 +122,7 @@ func zona_tira() -> Rect2:
 	var h := roundf(20 * kk) + minf(PanelBeta._alto(TEXTOS["tira"] % charla_aviso, dentro, tam), UI.fuente().get_height(tam) * 2.0)
 	return Rect2(16.0, P.marco.size.y - float(P.solape) - h - roundf(14 * kk), w, h)
 
-## «Silenciar charla»: ni sonidito ni globito (los avisos de Javier siguen saliendo en su tira).
-func muda() -> bool:
-	return Partida.datos.get("charla_muda") == true
-
-## Dice que se está jugando y dónde, y trae cuántos mensajes hay sin leer; si hay más que antes, mira si alguno es un aviso.
+## Pregunta al servidor cuántos mensajes hay sin leer y si hay un aviso nuevo de Javier.
 func preguntar_charla() -> void:
 	if _charla_pidiendo or not charla_permitida():
 		return
@@ -136,34 +130,16 @@ func preguntar_charla() -> void:
 	_charla_pidiendo = true
 	_charla_reloj = CHARLA_CADA
 	charla_preguntas += 1
-	var M = P.mundo
-	var visto := int(Partida.datos.get("charla_visto", 0))
-	var r = await PanelBeta._transporte("pkh_charla_ping", {"p_nombre": c["nombre"], "p_pin": c["pin"], "p_desde": visto,
-		"p_datos": {"escribiendo": false, "mapa": str(M.mapa_id), "sitio": sitio_de(M), "x": int(M.jx), "y": int(M.jy)}})
+	var r = await PanelBeta._transporte("pkh_charla_nuevos", {"p_nombre": c["nombre"], "p_pin": c["pin"], "p_desde": int(Partida.datos.get("charla_visto", 0))})
 	_charla_pidiendo = false
 	if typeof(r) != TYPE_DICTIONARY or str(r.get("estado", "")) != "ok":
 		return   # sin conexión o sin permiso: no se enseña nada y se vuelve a preguntar a su hora
-	if _charla_abierta() or visto != int(Partida.datos.get("charla_visto", 0)) or str(c["nombre"]) != _charla_quien:
-		return   # mientras contestaba se ha abierto la charla o ha entrado otra partida: ese número ya no vale
-	var antes := charla_nuevos
 	charla_nuevos = int(r["nuevos"]) if typeof(r.get("nuevos")) in [TYPE_INT, TYPE_FLOAT] else 0
-	if charla_nuevos <= antes:
-		_charla_estrenada = true
-		return
-	if _charla_estrenada and not muda() and P.pila.is_empty():   # al entrar en la partida no suena: solo lo que llega jugando
-		Sonido.efecto("charla")
-	_charla_estrenada = true
-	r = await PanelBeta._transporte("pkh_charla_nuevos", {"p_nombre": c["nombre"], "p_pin": c["pin"], "p_desde": visto})
-	if typeof(r) != TYPE_DICTIONARY or _charla_abierta() or str(c["nombre"]) != _charla_quien:
-		return
 	var a = r.get("aviso")
 	if typeof(a) == TYPE_DICTIONARY and typeof(a.get("id")) in [TYPE_INT, TYPE_FLOAT] and int(a["id"]) > _aviso_visto:
 		_aviso_visto = int(a["id"])
 		charla_aviso = PanelBeta._linea(a.get("texto", "") if a.get("texto") != null else "").substr(0, 200)
 		_tira_queda = TIRA_DURA if charla_aviso != "" else 0.0
-
-func _charla_abierta() -> bool:
-	return P.pila.any(func(n): return n.get_script() == Charla)
 
 ## Abre la charla con el sitio donde está el jugador; al cerrarla, lo leído ya no cuenta como nuevo.
 func abrir_charla() -> void:
@@ -189,10 +165,9 @@ func _llevar_charla(d: float) -> void:
 		_aviso_visto = 0
 		_tira_queda = 0.0
 		_charla_reloj = 0.0
-		_charla_estrenada = false
 	if quien != "" and P.mundo.visible:
 		_charla_reloj -= d
-		if _charla_reloj <= 0.0 and not _charla_abierta():   # también en un combate o en un menú: se sigue jugando
+		if _charla_reloj <= 0.0 and P.pila.is_empty():
 			preguntar_charla()
 	if _tira_queda > 0.0 and _jugando():
 		_tira_queda -= d
@@ -297,7 +272,7 @@ func _pintar_charla(r3: Rect2, kk: float) -> void:
 	var y := cara.position.y + (cara.size.y - UI.fuente().get_height(tam)) / 2.0
 	Charla.pintar_globo(self, Vector2(x, y + tam * 0.2), tam * 0.95, T["tinta"])
 	PanelBeta._parrafo(self, Vector2(x + tam * 1.5, y), TEXTOS["charla"], -1, tam, T["tinta"], true)
-	if charla_nuevos > 0 and not muda():   # el globito teja con cuántos hay sin leer
+	if charla_nuevos > 0:   # el globito teja con cuántos hay sin leer
 		var n := "99+" if charla_nuevos > 99 else str(charla_nuevos)
 		var tn := int(tam * 0.8)
 		var rad := maxf(tn * 0.75, (UI.ancho_texto(n, tn) + tn * 0.7) / 2.0)

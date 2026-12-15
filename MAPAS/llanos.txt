@@ -17,40 +17,37 @@ MAPA
 00 vvvvvvvvvvvvvRRRvvvvvvvvvvvvvv
 01 v......f.....RRR........f....v
 02 vvvvvvvvvvvvvvRvvvvvvvvvvvvvvv
-03 v..Z....b.....R....,,,,,,..Z.v
-04 v..jjjj..ZZ...R...,,~~~~,,rr.v
+03 v.............R....,,,,,,....v
+04 v..jjjj.......R...,,~~~~,,rr.v
 05 v.jjjjjj......R...,~~~~~~,rrrv
-06 v.jjjjjj...Eb.R...,~~~~~~,rrrv
-07 v..jjjj..Z....R...,,~~~~,,rr.v
+06 v.jjjjjj...E..R...,~~~~~~,rrrv
+07 v..jjjj.......R...,,~~~~,,rr.v
 08 v.............R....,,,,,,E...v
-09 v......f.jjjj.R.ZZ...........v
-10 v...E..9.jjjj.R......jjjj....v
-11 v......9.jjj..R.....jjjjjj...v
-12 v99...99......R.....jjjjjj...v
+09 v......f......R..............v
+10 v...E.........R......jjjj....v
+11 v.............R.....jjjjjj...v
+12 v.............R.....jjjjjj...v
 13 v....jjjjj....R......jjjj....v
-14 v...jjjjjjj.Z.R.ĊĊĊĊĊĊ.......v
-15 v...jjjjjjj...R.........f.b..v
-16 v....jjjjj....R..E.bb........v
-17 vUUUUUUUUUU...R..............v
-18 v..f.jjjj.....R.....jjjj.Z...v
-19 v....jjjj.....RRR............v
+14 v...jjjjjjj...R..............v
+15 v...jjjjjjj...R.........f....v
+16 v....jjjjj....R..E...........v
+17 v.............R..............v
+18 v..f..........R..............v
+19 v.............RRR............v
 20 vvvvvvvvvvvvvvRRRvvvvvvvvvvvvv
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-14,20 -> merida 26,1 abajo
-15,20 -> merida 27,1 abajo
-16,20 -> merida 28,1 abajo
+14,20 -> merida 14,1 abajo
+15,20 -> merida 15,1 abajo
+16,20 -> merida 16,1 abajo
 13,0 -> caceres 11,28 arriba
 14,0 -> caceres 12,28 arriba
 15,0 -> caceres 13,28 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
-// ---- la calzada y la entrada
-
 // ---- una percha donde se vio al ave anillada (S23, «La anilla viajera») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
 // para la misión; después es una cosa normal.
 COSA 18,11

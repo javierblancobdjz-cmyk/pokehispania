@@ -27,7 +27,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // La guía da la secundaria S4, «Visita guiada»: mirar los tres cuadros y volver a ella.
 COSA 3,2
 tipo: npc

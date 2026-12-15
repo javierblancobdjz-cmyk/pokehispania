@@ -27,7 +27,6 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // El mozo, en dos tiempos: antes y después de ganar a la cetrera en la muralla.
 COSA 2,4
 tipo: npc

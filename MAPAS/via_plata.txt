@@ -223,8 +223,6 @@ texto: Estudiante: Estudio bichos. Bueno, estudio para estudiar bichos.
 texto_gana: Estudiante: Esto me lo apunto. Pásate por mi casa, que tengo un encargo.
 texto_despues: Estudiante: La Puerta del Sol de Plasencia mira al este: por ella entra la luz de la mañana.
 
-
-
 MIRAR
 8,10-20,22 R: Losas de la calzada romana, gastadas por dos mil años de pasos.
 1,15-28,16 ~: Un arroyo que baja hacia el Tajo. En verano casi se seca.

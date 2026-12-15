@@ -13,14 +13,14 @@
 		"E~~~~~~~~~~~~~~~~~~~~~~~~E",
 		"Errrr..rrrrr....rrrr..rrrE",
 		"E.rrr...rrr......rrr...r.E",
-		"E..........Z....b........E",
+		"E........................E",
 		"E.......................,,",
 		",,,,,,,,,,,,,,,,,,,,,,,,,,",
 		",,,hhhh..b..hhhhh...hhhh,,",
 		",,rhhhh.....hhhhh...hhhh.E",
-		"E...Z....f.......bb..f...E",
-		"E..rrr.......rrrr.....rrrE",
-		"E..rrr....E..rrrr....ErrrE",
+		"E........f...........f...E",
+		"E..rrr.......rrrr........E",
+		"E..rrr....E..rrrr....E...E",
 		"EEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
@@ -28,24 +28,24 @@
 			"x": 0,
 			"y": 7,
 			"a": "badajoz",
-			"ax": 85,
-			"ay": 65,
+			"ax": 38,
+			"ay": 23,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 85,
-			"ay": 66,
+			"ax": 38,
+			"ay": 24,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 9,
 			"a": "badajoz",
-			"ax": 85,
-			"ay": 67,
+			"ax": 38,
+			"ay": 25,
 			"dir": "izquierda"
 		},
 		{
@@ -53,7 +53,7 @@
 			"y": 6,
 			"a": "merida",
 			"ax": 1,
-			"ay": 14,
+			"ay": 9,
 			"dir": "derecha"
 		},
 		{
@@ -61,7 +61,7 @@
 			"y": 7,
 			"a": "merida",
 			"ax": 1,
-			"ay": 15,
+			"ay": 10,
 			"dir": "derecha"
 		},
 		{
@@ -69,7 +69,7 @@
 			"y": 8,
 			"a": "merida",
 			"ax": 1,
-			"ay": 16,
+			"ay": 11,
 			"dir": "derecha"
 		}
 	],

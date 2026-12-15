@@ -4,6 +4,7 @@ extends Node
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/laboratorio.gd --guardado=<copia de la partida de humo> --semilla=7
 ## Con ventana (--resolution 540x1170, --tactil=1) y --cap=<carpeta> deja capturas del móvil en vertical.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
 const Alimana = preload("res://codigo/alimana.gd")
@@ -48,13 +49,13 @@ func pulsar(a: String) -> void:
 
 func en_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 ## Acepta textos hasta que no quede caja abierta o haya una lista de opciones.
 func pasar_textos() -> void:
 	for i in 400:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or en_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or en_lista():
 			return
 		if not t.auto:
 			vistos.append(str(t.paginas[t.i]))
@@ -65,7 +66,7 @@ func opciones() -> Array:
 
 func pregunta() -> String:
 	var t = arriba()
-	return str(t.paginas[t.i]) if t is Dialogo and not t.paginas.is_empty() else ""
+	return str(t.paginas[t.i]) if (t is Dialogo or t is MenuPausa) and not t.paginas.is_empty() else ""
 
 ## Elige la opción que empieza por ese texto; en las listas por páginas, pasa de página hasta dar con ella.
 func elige(empieza: String) -> bool:
@@ -114,7 +115,7 @@ func jugar_combate(red_primero: bool = false) -> void:
 		if combate_abierto() == null:
 			break
 		var t = arriba()
-		if t is Dialogo and not t.auto and not t.paginas.is_empty():
+		if (t is Dialogo or t is MenuPausa) and not t.auto and not t.paginas.is_empty():
 			var texto := str(t.paginas[t.i])
 			if foto_numeros and texto.contains("Daño") and texto.contains("Precisión"):
 				foto_numeros = false
@@ -134,7 +135,7 @@ func jugar_combate(red_primero: bool = false) -> void:
 			else:
 				t.sel = 0
 			await pulsar("aceptar")
-		elif t is Dialogo and not t.auto:
+		elif (t is Dialogo or t is MenuPausa) and not t.auto:
 			vistos.append(str(t.paginas[t.i]))
 			await pulsar("aceptar")
 		else:
@@ -414,7 +415,7 @@ func _con_marca() -> void:
 	comprobar("%s %d,%d" % [M.mapa_id, M.jx, M.jy] == sitio, "y se sigue en el mismo sitio (%s)" % sitio)
 	await elige("Atrás")
 	comprobar(not Lab.de_verdad, "al salir del laboratorio, «De verdad» se apaga solo")
-	comprobar(arriba() is Dialogo and arriba().extra.has("creador") and opciones().has("Laboratorio de combates"), "«Atrás» vuelve al menú del creador")
+	comprobar((arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("creador") and opciones().has("Laboratorio de combates"), "«Atrás» vuelve al menú del creador")
 	await pulsar("cancelar")
 	await pulsar("cancelar")
 	await cuadros(4)

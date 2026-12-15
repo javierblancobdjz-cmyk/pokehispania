@@ -8,6 +8,7 @@ extends Node
 ##      (o --resolution 960x720 sin --tactil, para el ordenador). Con --cap=<carpeta> [--pref=<prefijo>] deja capturas.
 ## La herramienta del Mac se prueba sobre una copia de MAPAS/ en pruebas/_tmp/ (se borra al acabar).
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const PB = preload("res://pruebas/panel_beta.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const EditorMapas = preload("res://codigo/editor_mapas.gd")
@@ -60,7 +61,7 @@ func pulsar(a: String) -> void:
 
 func en_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 func opciones() -> Array:
 	return arriba().opciones if en_lista() else []
@@ -68,7 +69,7 @@ func opciones() -> Array:
 func pasar_textos() -> void:
 	for i in 100:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or en_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or en_lista():
 			return
 		await pulsar("aceptar")
 
@@ -288,7 +289,7 @@ func _sin_marca() -> void:
 	comprobar(not ops2.is_empty() and gris, "con una sala abierta, «Editor de mapas» sale en gris con «Ábrelo andando por un mapa»")
 	await elige("Editor de mapas")
 	await cuadros(6)
-	comprobar(editor() == null and arriba() is Dialogo and arriba().extra.has("creador"), "y tocarlo en gris no abre nada: se sigue en el menú del creador")
+	comprobar(editor() == null and (arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("creador"), "y tocarlo en gris no abre nada: se sigue en el menú del creador")
 	for i in 6:
 		if P.pila.is_empty():
 			break
@@ -459,9 +460,9 @@ func _con_marca(filas_antes: Array) -> void:
 	comprobar(not ed.paso_de_prueba("arriba") and M.jy == 14, "el arbusto puesto en 11,13 es sólido")
 	comprobar(not ed.paso_de_prueba("abajo") and M.jy == 14, "el cartel puesto en 11,15 tapa su casilla")
 	ed.hablar()
-	await esperar(func(): return arriba() is Dialogo, 30)
+	await esperar(func(): return (arriba() is Dialogo or arriba() is MenuPausa), 30)
 	var d = arriba()
-	comprobar(d is Dialogo and str(d.paginas[0]) == CARTEL, "mirando al cartel nuevo se lee su texto")
+	comprobar((d is Dialogo or d is MenuPausa) and str(d.paginas[0]) == CARTEL, "mirando al cartel nuevo se lee su texto")
 	await pasar_textos()
 	await esperar(func(): return editor() != null, 30)
 	comprobar(ed.paso_de_prueba("izquierda") and ed.paso_de_prueba("abajo") and ed.paso_de_prueba("izquierda") and M.jx == 9 and M.jy == 15, "la hierba puesta en 9,15 se pisa")

@@ -18,16 +18,16 @@
 			"x": 4,
 			"y": 7,
 			"a": "alburquerque",
-			"ax": 25,
-			"ay": 17,
+			"ax": 22,
+			"ay": 11,
 			"dir": "abajo"
 		},
 		{
 			"x": 5,
 			"y": 7,
 			"a": "alburquerque",
-			"ax": 25,
-			"ay": 17,
+			"ax": 22,
+			"ay": 11,
 			"dir": "abajo"
 		}
 	],

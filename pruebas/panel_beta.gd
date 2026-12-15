@@ -51,10 +51,7 @@ class Servidor:
 			"pkh_instancia_entregar": r = instancia_entregar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_asunto"), cuerpo.get("p_texto"), cuerpo.get("p_mapa"), cuerpo.get("p_sello"))
 			"pkh_sugerencia_enviar": r = sugerencia_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"))
 			"pkh_charla_nuevos": r = charla_nuevos(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_desde"))
-			"pkh_charla_leer": r = charla_leer(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_desde"), cuerpo.get("p_antes"))
-			"pkh_charla_ping": r = charla_ping(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"), cuerpo.get("p_desde"))
-			"pkh_charla_reaccionar": r = charla_reaccionar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_emoji"))
-			"pkh_sala_crear", "pkh_sala_unirse", "pkh_sala_recibir", "pkh_sala_enviar", "pkh_sala_cerrar": r = sala(funcion, cuerpo)
+			"pkh_charla_leer": r = charla_leer(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_desde"))
 			"pkh_charla_enviar": r = charla_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"))
 			"pkh_charla_moderar": r = charla_moderar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
 			"pkh_panel_instancias": r = panel_instancias(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
@@ -248,92 +245,6 @@ class Servidor:
 	var _id_charla := 0
 	var callados := {}           ## clave de la partida -> hasta cuándo (partidas.callado_hasta, en el futuro)
 	var visibles := {}           ## clave -> nombre tal como se escribió (partidas.nombre_visible)
-	var reac := {}               ## id de mensaje -> {clave: emoji} (pkh_charla_reac)
-	var reac_hace := {}          ## ids con reacción puesta en los últimos 2 minutos
-	var pings := {}              ## clave -> lo último que dijo (p_datos)
-	var jugando_ahora: Array = [] ## claves vistas en los últimos 60 s
-	var escriben: Array = []     ## nombres que están escribiendo
-	var salas := {}              ## código -> {a, b, cerrada}
-	const EMOJIS := ["👍", "😂", "😮", "❤️", "🐗", "🦅"]
-
-	func _visible(clave: String) -> String:
-		return str(visibles.get(clave, clave))
-
-	## pkh_charla_fila: un mensaje como lo ve esa partida.
-	func charla_fila(m: Dictionary, yo: String) -> Dictionary:
-		var resp = null
-		for x in charla:
-			if m.get("responde_a") == x["id"] and not x["borrada"]:
-				resp = {"id": x["id"], "autor": x["autor_visible"], "texto": str(x["texto"]).left(60)}
-		var cuenta_e := {}
-		for a in reac.get(m["id"], {}):
-			var e: String = reac[m["id"]][a]
-			if not cuenta_e.has(e):
-				cuenta_e[e] = {"emoji": e, "n": 0, "mia": false}
-			cuenta_e[e]["n"] += 1
-			cuenta_e[e]["mia"] = cuenta_e[e]["mia"] or a == yo
-		return {"id": m["id"], "autor": m["autor_visible"], "yo": m["autor"] == yo, "texto": m["texto"], "mapa": m["mapa"], "sitio": m["sitio"], "aviso": m["aviso"], "creada": m["creada"], "adjunto": m.get("adjunto"), "responde": resp, "reacciones": cuenta_e.values()}
-
-	func charla_ping(nombre, pin, datos, desde) -> Dictionary:
-		var acc := charla_acceso(nombre, pin)
-		if not (acc in ["ok", "creador"]):
-			return {"estado": acc}
-		var yo := _clave(nombre)
-		pings[yo] = datos
-		if not jugando_ahora.has(yo):
-			jugando_ahora.append(yo)
-		var n := 0
-		for m in charla:
-			if not m["borrada"] and int(m["id"]) > int(desde):
-				n += 1
-		return {"estado": "ok", "en_el_acceso": adelantadas.size() + 1, "nuevos": n, "escribiendo": escriben.filter(func(x): return x != _visible(yo)),
-			"jugando": jugando_ahora.map(func(c): return {"nombre": c, "autor": _visible(c), "donde": pings.get(c)})}
-
-	func charla_reaccionar(nombre, pin, id, emoji) -> Dictionary:
-		var acc := charla_acceso(nombre, pin)
-		if not (acc in ["ok", "creador"]):
-			return {"estado": acc}
-		if not EMOJIS.has(emoji):
-			return {"estado": "emoji"}
-		if not charla.any(func(m): return m["id"] == int(id) and not m["borrada"]):
-			return {"estado": "no_existe"}
-		var de: Dictionary = reac.get_or_add(int(id), {})
-		if de.get(_clave(nombre)) == emoji:
-			de.erase(_clave(nombre))
-		else:
-			de[_clave(nombre)] = emoji
-			reac_hace[int(id)] = true
-		return {"estado": "ok"}
-
-	## pkh_charla_adjunto_limpio.
-	func adjunto_limpio(p) -> Variant:
-		if typeof(p) != TYPE_DICTIONARY:
-			return null
-		if p.get("tipo") == "alimana":
-			return {"tipo": "alimana", "especie": str(p.get("especie", "")).left(30), "nivel": clampi(int(p.get("nivel", 1)), 1, 100), "mote": str(p.get("mote", "")).left(14)}
-		if p.get("tipo") == "reto" and str(p.get("codigo", "")).length() == 4:
-			return {"tipo": "reto", "codigo": p["codigo"], "para": _clave(p.get("para", "")).left(12)}
-		return null
-
-	## Las salas de amigos, lo justo para un reto: crear, unirse, recibir (sin mensajes), enviar y cerrar.
-	func sala(funcion: String, c: Dictionary) -> Variant:
-		var cod := str(c.get("p_codigo", ""))
-		if funcion == "pkh_sala_crear":
-			cod = ["AB2C", "AB3C", "AB4C", "AB5C"][salas.size() % 4]
-			salas[cod] = {"a": str(c["p_nombre"]), "b": "", "cerrada": false}
-			return {"estado": "ok", "codigo": cod, "token": "t"}
-		if not salas.has(cod) or salas[cod]["cerrada"]:
-			return {"estado": "no_existe"}
-		match funcion:
-			"pkh_sala_unirse":
-				if salas[cod]["b"] != "":
-					return {"estado": "llena"}
-				salas[cod]["b"] = str(c["p_nombre"])
-				return {"estado": "ok", "codigo": cod, "token": "t2", "rival": salas[cod]["a"]}
-			"pkh_sala_recibir": return {"estado": "ok", "rival": salas[cod]["b"] if salas[cod]["b"] != "" else null, "hace": 0, "mensajes": []}
-			"pkh_sala_cerrar": salas[cod]["cerrada"] = true
-		return "ok"
-
 	var charla_espera := false   ## true = hace como si el anterior de esa partida fuera de hace menos de 10 segundos
 
 	## pkh_charla_acceso: lo de pkh_comprobar, o 'creador', 'ok' (marcada) o 'no_adelantado'.
@@ -351,8 +262,7 @@ class Servidor:
 			return {"estado": acc}
 		var d: Dictionary = datos if typeof(datos) == TYPE_DICTIONARY else {}
 		var v_texto := str(d.get("texto", "") if d.get("texto") != null else "").strip_edges()
-		var v_adj = adjunto_limpio(d.get("adjunto"))
-		if v_texto.length() < 1 and v_adj == null:
+		if v_texto.length() < 1:
 			return {"estado": "corto"}
 		if v_texto.length() > 200:
 			return {"estado": "largo"}
@@ -364,39 +274,29 @@ class Servidor:
 			var mios: Array = charla.filter(func(m): return m["autor"] == quien)
 			if charla_espera and not mios.is_empty():
 				return {"estado": "espera"}
-			if mios.size() >= 200:
+			if mios.size() >= 60:
 				return {"estado": "cupo"}
 		_id_charla += 1
 		charla.append({"id": _id_charla, "autor": quien, "autor_visible": str(visibles.get(quien, quien)), "texto": v_texto,
 			"mapa": str(d.get("mapa", "") if d.get("mapa") != null else "").substr(0, 60), "sitio": str(d.get("sitio", "") if d.get("sitio") != null else "").substr(0, 60),
-			"aviso": v_aviso, "borrada": false, "creada": ahora(), "adjunto": v_adj, "responde_a": d.get("responde_a")})
+			"aviso": v_aviso, "borrada": false, "creada": ahora()})
 		return {"estado": "ok", "id": _id_charla}
 
-	func charla_leer(nombre, pin, desde, antes = 0) -> Dictionary:
+	func charla_leer(nombre, pin, desde) -> Dictionary:
 		var acc := charla_acceso(nombre, pin)
 		if not (acc in ["ok", "creador"]):
 			return {"estado": acc}
-		var yo := _clave(nombre)
 		var d := int(desde) if typeof(desde) in [TYPE_INT, TYPE_FLOAT] else 0
-		var an := int(antes) if typeof(antes) in [TYPE_INT, TYPE_FLOAT] else 0
 		var mensajes: Array = []
-		var cambios: Array = []
-		var borrados: Array = []
 		for m in charla:
-			var id := int(m["id"])
-			if m["borrada"]:
-				if id <= d:
-					borrados.append(id)
-			elif (id < an) if an > 0 else (id > d):
-				mensajes.append(charla_fila(m, yo))
-			elif id <= d and reac_hace.has(id) and not (reac.get(id, {}) as Dictionary).is_empty():
-				cambios.append(charla_fila(m, yo))
+			if not m["borrada"] and int(m["id"]) > d:
+				mensajes.append({"id": m["id"], "autor": m["autor_visible"], "texto": m["texto"], "mapa": m["mapa"], "sitio": m["sitio"], "aviso": m["aviso"], "creada": m["creada"]})
 		var avisos: Array = []
 		for i in range(charla.size() - 1, -1, -1):
 			var m: Dictionary = charla[i]
 			if m["aviso"] and not m["borrada"] and avisos.size() < 3:
 				avisos.append({"id": m["id"], "autor": m["autor_visible"], "texto": m["texto"], "creada": m["creada"]})
-		return {"estado": "ok", "creador": acc == "creador", "ultimo_id": _id_charla, "mensajes": mensajes.slice(maxi(0, mensajes.size() - (50 if an > 0 else 100))), "cambios": cambios, "borrados": borrados, "avisos": avisos}
+		return {"estado": "ok", "creador": acc == "creador", "ultimo_id": _id_charla, "mensajes": mensajes.slice(maxi(0, mensajes.size() - 100)), "avisos": avisos}
 
 	func charla_nuevos(nombre, pin, desde) -> Dictionary:
 		var acc := charla_acceso(nombre, pin)
@@ -723,7 +623,7 @@ func _con_marca() -> void:
 	await cuadros(4)
 	comprobar(opciones().has("Creador"), "con la marca, el menú tiene «Creador»")
 	await elige("Creador")
-	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 13, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
+	comprobar(opciones().has("Panel de la beta") and opciones().size() <= 11, "el menú del creador tiene «Panel de la beta» (%d opciones)" % opciones().size())
 	await foto("0_menu_creador")
 	await elige("Panel de la beta")
 	await cuadros(4)
@@ -731,7 +631,7 @@ func _con_marca() -> void:
 	comprobar(p != null and p.fase == "lista", "se abre el panel y enseña la lista")
 	if p == null:
 		return
-	comprobar(S.llamadas.filter(func(x): return x != "pkh_charla_ping") == ["pkh_panel_lista", "pkh_panel_instancias"], "abrirlo pide la lista y las instancias nuevas, nada más: %s" % str(S.llamadas))
+	comprobar(S.llamadas == ["pkh_panel_lista", "pkh_panel_instancias"], "abrirlo pide la lista y las instancias nuevas, nada más: %s" % str(S.llamadas))
 	comprobar(p.cambios.size() == 7 and p.plan()["tarjetas"].size() == 7, "la lista trae los 7 cambios, una tarjeta por cambio")
 	comprobar(str(p.cambios[0]["id"]) == "laboratorio-combates" and str(p.cambios[6]["id"]) == "sin-resumen", "en el orden en que entraron en la beta")
 	var sello := PanelBeta.sello_propio()

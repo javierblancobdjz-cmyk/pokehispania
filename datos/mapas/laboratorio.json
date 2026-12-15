@@ -9,7 +9,7 @@
 		"xssssssssssx",
 		"xssMMMsssssx",
 		"xssssssssssx",
-		"xssssssssssa",
+		"xssssssssssx",
 		"xssssssssssx",
 		"xssssssssssx",
 		"xxxxxaaxxxxx"
@@ -19,25 +19,17 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 30,
-			"ay": 54,
+			"ax": 4,
+			"ay": 26,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 30,
-			"ay": 54,
+			"ax": 4,
+			"ay": 26,
 			"dir": "abajo"
-		},
-		{
-			"x": 11,
-			"y": 5,
-			"a": "jardin_encina",
-			"ax": 1,
-			"ay": 5,
-			"dir": "derecha"
 		}
 	],
 	"objetos": [

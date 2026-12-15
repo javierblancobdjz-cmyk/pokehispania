@@ -1,266 +1,53 @@
 {
-	"nombre": "Catedral de Badajoz",
-	"rotulo": "CATEDRAL DE BADAJOZ",
+	"nombre": "Catedral de San Juan",
+	"rotulo": "CATEDRAL",
 	"interior": true,
 	"region": "badajoz",
 	"filas": [
-		"mmmmmmmmmmmmmmmmmmmmmm",
-		"mǥǥǥǥǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm",
-		"mǧǧǧǧǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm",
-		"mǧǧǧǧǧmǧǧǥǥǥǥǧǧmǧǧǧǧǧm",
-		"mǧǧǧǧǧmǧǧǧǥǥǧǧǧmǧǧǧǧǧm",
-		"mmmǧmmmǧǧǧǧǧǧǧǧmmmǧmmm",
-		"mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧa",
-		"mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm",
-		"mmmmmmmmmmaammmmmmmmmm"
+		"xxxxxxxxxx",
+		"xsssaasssx",
+		"xscsaascsx",
+		"xssnaanssx",
+		"xscsaascsx",
+		"xssnaanssx",
+		"xscsaascsx",
+		"xsssaasssx",
+		"xxxxaaxxxx"
 	],
 	"salidas": [
 		{
-			"x": 10,
-			"y": 28,
+			"x": 4,
+			"y": 8,
 			"a": "badajoz",
-			"ax": 36,
-			"ay": 46,
+			"ax": 12,
+			"ay": 23,
 			"dir": "abajo"
 		},
 		{
-			"x": 11,
-			"y": 28,
+			"x": 5,
+			"y": 8,
 			"a": "badajoz",
-			"ax": 36,
-			"ay": 46,
+			"ax": 12,
+			"ay": 23,
 			"dir": "abajo"
-		},
-		{
-			"x": 21,
-			"y": 7,
-			"a": "catedral_claustro",
-			"ax": 1,
-			"ay": 6,
-			"dir": "derecha"
 		}
 	],
 	"objetos": [
 		{
-			"x": 9,
-			"y": 3,
-			"tipo": "cosa",
-			"sprite": "casillas/retablo_mayor",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 8,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
-				"El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717.",
-				"En medio, San Juan Bautista, el patrón de la Catedral, con su piel de camello y su corderito. La talla es de Juan Alonso Villabrille, de 1718."
-			]
-		},
-		{
-			"x": 10,
-			"y": 4,
-			"tipo": "cosa",
-			"sprite": "casillas/altar_mayor",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 11,
-			"y": 4,
-			"tipo": "invisible",
-			"texto": [
-				"El altar mayor. Detrás, el retablo brilla como si tuviera el sol dentro."
-			]
-		},
-		{
-			"x": 9,
-			"y": 8,
-			"tipo": "cosa",
-			"sprite": "casillas/lampara_crucero",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 10,
-			"y": 6,
-			"tipo": "invisible",
-			"texto": [
-				"Miras arriba: la lámpara del crucero. Seis metros y medio, 102 brazos y 3.750 kilos.",
-				"La trajeron en 1878 del Palacio del Congreso, en Madrid. Nadie se queda debajo mucho rato."
-			]
-		},
-		{
-			"x": 8,
-			"y": 14,
-			"tipo": "cosa",
-			"sprite": "casillas/coro_catedral",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 10,
-			"y": 15,
-			"tipo": "invisible",
-			"texto": [
-				"El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España.",
-				"La sillería la talló Jerónimo de Valencia entre 1555 y 1559. En el centro, el facistol de bronce que llaman «el Aguilón»."
-			]
-		},
-		{
-			"x": 10,
-			"y": 9,
-			"tipo": "invisible",
-			"texto": [
-				"La reja del coro. Dentro, las sillas de madera tallada y el Aguilón con un libro de coro tan grande que hacen falta dos para pasar la hoja."
-			]
-		},
-		{
-			"x": 7,
-			"y": 13,
-			"tipo": "cosa",
-			"sprite": "casillas/organo",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 13,
-			"y": 13,
-			"tipo": "cosa",
-			"sprite": "casillas/organo",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 15,
-			"y": 12,
-			"tipo": "npc",
-			"sprite": "personas/abuelo",
-			"id": "organista_catedral",
-			"nombre": "don Eusebio, el organista",
-			"texto": [
-				"Don Eusebio: Chist, que estoy afinando.",
-				"El coro tiene tres órganos: dos del Renacimiento y uno barroco. Esas trompetas que salen para fuera son cosa de los órganos de España: suenan como una banda entera.",
-				"El barroco tiene más genio que yo. Y ya es decir."
-			]
-		},
-		{
-			"x": 1,
+			"x": 6,
 			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/tapiz",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 3,
-			"y": 1,
-			"tipo": "cosa",
-			"sprite": "casillas/tapiz",
-			"ancla": "esquina",
-			"adorno": "si",
-			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 2,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
-				"La sacristía, de 1697. En las paredes, tapices flamencos del siglo XVI: guarda ocho.",
-				"Hay gente en ellos de cuando la ropa pesaba más que la persona."
-			]
-		},
-		{
-			"x": 4,
-			"y": 3,
 			"tipo": "npc",
 			"sprite": "personas/campanero",
 			"id": "sacristan_catedral",
 			"nombre": "el sacristán",
 			"texto": [
 				"Sacristán: Habla bajito, que aquí todo retumba.",
-				"La torre mide 41 metros y los relojes los pusieron en 1715. Arriba mandan las cigüeñas: cuando crotoran no se oye ni el órgano."
+				"Sacristán: Los muros son gordos como los de un castillo. Y arriba, en la torre, mandan las cigüeñas: cuando crotoran no se oye ni el órgano."
 			]
 		},
 		{
-			"x": 18,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
-				"La escalera de la torre. Hoy está cerrada: las cigüeñas están criando y no quieren visitas."
-			]
-		},
-		{
-			"x": 17,
-			"y": 3,
-			"tipo": "npc",
-			"sprite": "personas/turista",
-			"id": "turista_catedral",
-			"nombre": "un turista",
-			"texto": [
-				"Turista: Desde fuera parece un castillo y dentro es todo luz y oro. Me han dicho que no me vaya sin ver el claustro."
-			]
-		},
-		{
-			"x": 12,
-			"y": 7,
-			"tipo": "npc",
-			"sprite": "personas/profesora",
-			"id": "guia_catedral",
-			"nombre": "Rosario, la guía",
-			"texto": [
-				"Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista.",
-				"La empezaron en el siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso.",
-				"Tres naves, el crucero y la capilla mayor. Mira la lámpara, el coro y el retablo, y no te vayas sin pasar al claustro por esa puerta: ahí descansa el general Menacho."
-			]
-		},
-		{
-			"x": 8,
-			"y": 21,
+			"x": 2,
+			"y": 5,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "vecina_catedral",
@@ -270,31 +57,15 @@
 			]
 		},
 		{
-			"x": 20,
-			"y": 24,
+			"x": 8,
+			"y": 1,
 			"tipo": "objeto",
 			"objeto": "unguento",
 			"cantidad": 1,
 			"texto": [
 				"Detrás de la última columna hay un tarro de ungüento olvidado. Te lo guardas."
 			],
-			"bandera": "cogido_catedral_20_24"
-		},
-		{
-			"x": 1,
-			"y": 18,
-			"tipo": "invisible",
-			"texto": [
-				"Una capilla lateral con su reja y sus velas. Huele a cera y a siglos."
-			]
-		},
-		{
-			"x": 20,
-			"y": 18,
-			"tipo": "invisible",
-			"texto": [
-				"Una capilla lateral. Una placa dice que la Catedral es catedral metropolitana desde 1994."
-			]
+			"bandera": "cogido_catedral_8_1"
 		}
 	]
 }

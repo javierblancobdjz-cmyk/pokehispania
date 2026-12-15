@@ -372,6 +372,25 @@ static func icono(ci: CanvasItem, c: Vector2, radio: float, color: Color, cual: 
 			for i in 8:
 				var a := TAU * i / 8.0
 				ci.draw_line(c + Vector2(cos(a), sin(a)) * q * 0.55, c + Vector2(cos(a), sin(a)) * q * 0.9, b, q * 0.16, true)
+		"engranaje":
+			for i in 8:
+				var ag := TAU * i / 8.0
+				ci.draw_line(c + Vector2(cos(ag), sin(ag)) * q * 0.5, c + Vector2(cos(ag), sin(ag)) * q * 0.95, b, q * 0.3, true)
+			ci.draw_circle(c, q * 0.68, b, true, -1.0, true)
+			ci.draw_circle(c, q * 0.28, color, true, -1.0, true)
+		"bocadillo":
+			fila(ci, Rect2(c + Vector2(-q * 0.85, -q * 0.75), Vector2(q * 1.7, q * 1.15)), b, q * 0.35)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-q * 0.45, q * 0.3), c + Vector2(q * 0.15, q * 0.3), c + Vector2(-q * 0.5, q * 0.85)]), b)
+			for g3 in [-0.4, 0.0, 0.4]:
+				ci.draw_circle(c + Vector2(q * g3, -q * 0.17), q * 0.12, color, true, -1.0, true)
+		"movil":
+			fila(ci, Rect2(c + Vector2(-q * 0.4, -q * 0.8), Vector2(q * 0.8, q * 1.6)), b, q * 0.18)
+			ci.draw_rect(Rect2(c + Vector2(-q * 0.24, -q * 0.55), Vector2(q * 0.48, q * 0.95)), color)
+			for lado in [-1.0, 1.0]:
+				ci.draw_line(c + Vector2(q * 0.72 * lado, -q * 0.4), c + Vector2(q * 0.72 * lado, q * 0.4), b, q * 0.16, true)
+		"mando":
+			ci.draw_rect(Rect2(c + Vector2(-q * 0.25, -q * 0.8), Vector2(q * 0.5, q * 1.6)), b)
+			ci.draw_rect(Rect2(c + Vector2(-q * 0.8, -q * 0.25), Vector2(q * 1.6, q * 0.5)), b)
 		"nota":
 			ci.draw_circle(c + Vector2(-q * 0.25, q * 0.5), q * 0.3, b, true, -1.0, true)
 			ci.draw_rect(Rect2(c + Vector2(q * 0.0, -q * 0.8), Vector2(q * 0.16, q * 1.3)), b)

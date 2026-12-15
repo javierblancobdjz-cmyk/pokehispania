@@ -4,41 +4,31 @@
 	"interior": false,
 	"region": "merida",
 	"filas": [
-		"E^E~~~~~~~~~~~~^EE^E0E^^EERRR^EE^E0E^^EE^EE^EE^E",
-		"^E^~~~~~~~~~~~~.E^........RRR................EEE",
-		"^^.~~~~~~~~~~~~.vvvvvvvvvvRvvvvvvvvvEvvvvvvvvvv^",
-		"E..~~~~~~~~~~~~......E....R....................E",
-		"E..~~~~~~~~~~~~f...f......R....ccccccc...gggg..0",
-		"^..~~~~&&~~~~~~...........R....ccccccc..gg,,gg.E",
-		"E..~~~~~&~~~~~~...b...E...R..E.eeeeeee..g,,,,g.^",
-		"EE.~~~~~~~~~~~~...........R....ggggggg..g,,,,g.^",
-		"^^E~~~~~~~~~~~~..KAAAAAK..R....bgggggb..gg,,gg.E",
-		"E..~~~~~~~~~~~~..m§§§§§m..R.............bg,,gbEE",
-		"E..~~~~~~~~~~~~f.m§§§§§mf.R...b887888.....,,.EE^",
-		"^..~~~~~~~~~~~~..m§§§§§m..R....152521f....,,..^E",
-		"E..~~~~~~~~~~~~..KmmVmmK..R....121321.E...,,...E",
-		".f.~~~~~~~~~~~~........f..R...............,,...^",
-		",,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,",
-		",,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,",
-		",,,BBBBBBBBBBBB,,,,,,,,,,,R,,,,,,,,,,,,,,,,,,,,,",
-		"..b~~~~~~~~~~~~............,.f.¡ççççççç¡.....f.E",
-		"E..~~~~~~~~~~~~...888788b..,...ççççççççç.......0",
-		"^..~~~~~~~~~~~~...125152...,...çñcccccñç.^.^.^EE",
-		"E^.~~~~~~~~~~~~f..121231+..,.f.µçcccccçµ......^^",
-		"EEE~~~~~~~~~~~~.b..........,...çñçççççñç.^.^.^.^",
-		"^..~~~~~~~~~~~~............,...ççkçFçkçç.......E",
-		"E..~~~~~~&&~~~~.ĊĊĊĊċĊĊĊĊ..,...¡ççççççç¡.^.^.^.E",
-		"E..~~~~~~&&~~~~..hhhhhhh...,.E.................^",
-		"^..~~~~~~~~~~~~..hhhhhhhỹ..,........f....^.^.^.E",
-		"E..~~~~~~~~~~~~b.hhhhhhh...,..f.......E........E",
-		"0E.~~~~~~~~~~~~..hhhhhhh...........E.....^.^.^.^",
-		"EE^~~~~~~~~~~~~......EE..........EE.....E^.....E",
-		"^0E~~~~~~~~~~~~0E^^EE^EE^EE^E0E^^EE^EE^EE^E0E^^E"
+		"EEEEEEEEEEEEEERRREEEEEEEEEEE",
+		"E...~~~.......RRR..........E",
+		"E...~~~vvvvvvvRvvvvvvvvEvvvE",
+		"E.E.~~~..E....R..ccccccc...E",
+		"E...~~~.......R..ccccccc...E",
+		"E...~~~.......R..eeeeeee...E",
+		"E...~~~....E..R..ggggggg...E",
+		"E...~~~.......R..bgggggb...E",
+		"E...~~~.....f.R............E",
+		",,,,~~~.......R......f....,,",
+		",,,BBBBB,,,,,,,,,,,,,,,,,,,,",
+		",,,,~~~..f....,.......f...,,",
+		"E...~~~.......,............E",
+		"E...~~~.TTTT..,....TTTTT...E",
+		"E...~~~.TTTT..,....TTTTT...E",
+		"E...~~~bWPW#b.,...bW#P#Wb..E",
+		"E.E.~~~.......,.........E..E",
+		"E...~~~...E...,..E.........E",
+		"E...~~~.......,............E",
+		"EEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
 			"x": 0,
-			"y": 14,
+			"y": 9,
 			"a": "vegas",
 			"ax": 24,
 			"ay": 6,
@@ -46,7 +36,7 @@
 		},
 		{
 			"x": 0,
-			"y": 15,
+			"y": 10,
 			"a": "vegas",
 			"ax": 24,
 			"ay": 7,
@@ -54,38 +44,38 @@
 		},
 		{
 			"x": 0,
-			"y": 16,
+			"y": 11,
 			"a": "vegas",
 			"ax": 24,
 			"ay": 8,
 			"dir": "izquierda"
 		},
 		{
-			"x": 47,
-			"y": 14,
+			"x": 27,
+			"y": 9,
 			"a": "siberia",
 			"ax": 1,
 			"ay": 10,
 			"dir": "derecha"
 		},
 		{
-			"x": 47,
-			"y": 15,
+			"x": 27,
+			"y": 10,
 			"a": "siberia",
 			"ax": 1,
 			"ay": 11,
 			"dir": "derecha"
 		},
 		{
-			"x": 47,
-			"y": 16,
+			"x": 27,
+			"y": 11,
 			"a": "siberia",
 			"ax": 1,
 			"ay": 12,
 			"dir": "derecha"
 		},
 		{
-			"x": 26,
+			"x": 14,
 			"y": 0,
 			"a": "llanos",
 			"ax": 14,
@@ -93,7 +83,7 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 27,
+			"x": 15,
 			"y": 0,
 			"a": "llanos",
 			"ax": 15,
@@ -101,7 +91,7 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 28,
+			"x": 16,
 			"y": 0,
 			"a": "llanos",
 			"ax": 16,
@@ -109,16 +99,16 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 22,
-			"y": 20,
+			"x": 9,
+			"y": 15,
 			"a": "casa_marcial",
 			"ax": 4,
 			"ay": 6,
 			"dir": "arriba"
 		},
 		{
-			"x": 34,
-			"y": 12,
+			"x": 21,
+			"y": 15,
 			"a": "casa_maestra",
 			"ax": 4,
 			"ay": 6,
@@ -127,28 +117,7 @@
 	],
 	"objetos": [
 		{
-			"x": 16,
-			"y": 18,
-			"tipo": "recoger",
-			"objeto_mision": "sello_puente",
-			"sprite": "casillas/piedras",
-			"texto": [
-				"Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno."
-			],
-			"bandera": "cogido_merida_16_18"
-		},
-		{
-			"x": 16,
-			"y": 18,
-			"tipo": "cosa",
-			"sprite": "casillas/piedras",
-			"si_bandera": "cogido_merida_16_18",
-			"texto": [
-				"Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno."
-			]
-		},
-		{
-			"x": 26,
+			"x": 14,
 			"y": 5,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -159,7 +128,7 @@
 			]
 		},
 		{
-			"x": 26,
+			"x": 14,
 			"y": 4,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -169,7 +138,7 @@
 			]
 		},
 		{
-			"x": 26,
+			"x": 14,
 			"y": 3,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -179,7 +148,7 @@
 			]
 		},
 		{
-			"x": 25,
+			"x": 13,
 			"y": 4,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -189,7 +158,7 @@
 			]
 		},
 		{
-			"x": 27,
+			"x": 15,
 			"y": 3,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -199,7 +168,7 @@
 			]
 		},
 		{
-			"x": 26,
+			"x": 14,
 			"y": 2,
 			"tipo": "cosa",
 			"sprite": "personas/oveja",
@@ -209,8 +178,8 @@
 			]
 		},
 		{
-			"x": 27,
-			"y": 8,
+			"x": 15,
+			"y": 7,
 			"tipo": "cosa",
 			"sprite": "personas/miliario",
 			"texto": [
@@ -218,8 +187,8 @@
 			]
 		},
 		{
-			"x": 27,
-			"y": 7,
+			"x": 15,
+			"y": 6,
 			"tipo": "npc",
 			"sprite": "personas/pastor",
 			"id": "tio_anselmo",
@@ -230,7 +199,7 @@
 			]
 		},
 		{
-			"x": 25,
+			"x": 13,
 			"y": 1,
 			"tipo": "cartel",
 			"si_bandera": "calzada_abierta",
@@ -239,8 +208,8 @@
 			]
 		},
 		{
-			"x": 27,
-			"y": 27,
+			"x": 14,
+			"y": 17,
 			"tipo": "cartel",
 			"texto": [
 				"Zafra, al sur. Carretera cortada.",
@@ -248,8 +217,8 @@
 			]
 		},
 		{
-			"x": 16,
-			"y": 12,
+			"x": 8,
+			"y": 9,
 			"tipo": "npc",
 			"sprite": "personas/nino",
 			"id": "nino_merida",
@@ -260,8 +229,8 @@
 			]
 		},
 		{
-			"x": 1,
-			"y": 13,
+			"x": 2,
+			"y": 8,
 			"rotulo": "Puente romano",
 			"tipo": "cartel",
 			"texto": [
@@ -269,16 +238,16 @@
 			]
 		},
 		{
-			"x": 45,
-			"y": 13,
+			"x": 25,
+			"y": 9,
 			"tipo": "cartel",
 			"texto": [
 				"Al este, la Siberia: embalses, jaras y guardas con ganas de pelea."
 			]
 		},
 		{
-			"x": 36,
-			"y": 9,
+			"x": 20,
+			"y": 8,
 			"tipo": "npc",
 			"sprite": "personas/madre",
 			"id": "vecina_merida",
@@ -289,7 +258,7 @@
 			]
 		},
 		{
-			"x": 27,
+			"x": 15,
 			"y": 2,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_arriba",
@@ -299,8 +268,8 @@
 			]
 		},
 		{
-			"x": 46,
-			"y": 17,
+			"x": 26,
+			"y": 12,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_derecha",
 			"rotulo": "La Siberia",
@@ -310,175 +279,43 @@
 		},
 		{
 			"x": 1,
-			"y": 17,
+			"y": 12,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_izquierda",
 			"rotulo": "Las Vegas",
 			"texto": [
 				"Al oeste, las Vegas del Guadiana."
 			]
-		},
-		{
-			"x": 38,
-			"y": 8,
-			"tipo": "recoger",
-			"objeto_mision": "placa_merida",
-			"sprite": "casillas/cartel",
-			"texto": [
-				"Placa del teatro: «Teatro romano. Siglo I antes de Cristo. Sigue en uso.» La apuntas en el cuaderno."
-			],
-			"bandera": "cogido_merida_38_8"
-		},
-		{
-			"x": 38,
-			"y": 8,
-			"tipo": "cosa",
-			"sprite": "casillas/cartel",
-			"si_bandera": "cogido_merida_38_8",
-			"texto": [
-				"Placa del teatro: «Teatro romano. Siglo I antes de Cristo. Sigue en uso.» La apuntas en el cuaderno."
-			]
-		},
-		{
-			"x": 44,
-			"y": 10,
-			"tipo": "recoger",
-			"objeto_mision": "placa_merida",
-			"sprite": "casillas/cartel",
-			"texto": [
-				"Placa del anfiteatro: «Anfiteatro romano. Año 8 antes de Cristo.» La apuntas en el cuaderno."
-			],
-			"bandera": "cogido_merida_44_10"
-		},
-		{
-			"x": 44,
-			"y": 10,
-			"tipo": "cosa",
-			"sprite": "casillas/cartel",
-			"si_bandera": "cogido_merida_44_10",
-			"texto": [
-				"Placa del anfiteatro: «Anfiteatro romano. Año 8 antes de Cristo.» La apuntas en el cuaderno."
-			]
-		},
-		{
-			"x": 24,
-			"y": 12,
-			"tipo": "recoger",
-			"objeto_mision": "placa_merida",
-			"sprite": "casillas/cartel",
-			"texto": [
-				"Placa de la Alcazaba: «Alcazaba árabe. Año 835.» La apuntas en el cuaderno."
-			],
-			"bandera": "cogido_merida_24_12"
-		},
-		{
-			"x": 24,
-			"y": 12,
-			"tipo": "cosa",
-			"sprite": "casillas/cartel",
-			"si_bandera": "cogido_merida_24_12",
-			"texto": [
-				"Placa de la Alcazaba: «Alcazaba árabe. Año 835.» La apuntas en el cuaderno."
-			]
-		},
-		{
-			"x": 35,
-			"y": 18,
-			"tipo": "recoger",
-			"objeto_mision": "placa_merida",
-			"sprite": "casillas/cartel",
-			"texto": [
-				"Placa del templo: «Templo de Diana. Siglo I.» La apuntas en el cuaderno."
-			],
-			"bandera": "cogido_merida_35_18"
-		},
-		{
-			"x": 35,
-			"y": 18,
-			"tipo": "cosa",
-			"sprite": "casillas/cartel",
-			"si_bandera": "cogido_merida_35_18",
-			"texto": [
-				"Placa del templo: «Templo de Diana. Siglo I.» La apuntas en el cuaderno."
-			]
 		}
 	],
 	"mirar": [
 		{
-			"x1": 31,
-			"y1": 4,
-			"x2": 37,
-			"y2": 8,
+			"x1": 17,
+			"y1": 3,
+			"x2": 23,
+			"y2": 7,
 			"texto": [
 				"El teatro romano de Mérida. Lo mandó levantar Agripa hacia el año 16 antes de Cristo y cabían unas seis mil personas.",
 				"Cada verano vuelve a llenarse: aquí se sigue haciendo teatro."
 			]
 		},
 		{
-			"x1": 40,
-			"y1": 4,
-			"x2": 45,
-			"y2": 9,
-			"solo": "g",
-			"texto": [
-				"El anfiteatro romano, pegado al teatro. Aquí luchaban gladiadores y fieras, y cabían más del doble que al lado."
-			]
-		},
-		{
-			"x1": 17,
-			"y1": 8,
-			"x2": 23,
-			"y2": 12,
-			"texto": [
-				"La Alcazaba de Mérida. La mandó hacer Abderramán II en el año 835, con sillares romanos y visigodos, para guardar el puente."
-			]
-		},
-		{
-			"x1": 33,
-			"y1": 19,
-			"x2": 37,
-			"y2": 20,
-			"texto": [
-				"El templo de Diana. El nombre se lo pusieron después: en realidad era del culto al emperador.",
-				"Se salvó porque un noble se hizo el palacio dentro."
-			]
-		},
-		{
 			"x1": 3,
-			"y1": 14,
-			"x2": 14,
-			"y2": 16,
+			"y1": 10,
+			"x2": 7,
+			"y2": 10,
 			"texto": [
 				"El puente romano sobre el Guadiana: 792 metros y sesenta arcos. Dos mil años pasando gente, carros y ovejas."
 			]
 		},
 		{
-			"x1": 3,
-			"y1": 0,
-			"x2": 14,
-			"y2": 29,
+			"x1": 4,
+			"y1": 1,
+			"x2": 6,
+			"y2": 19,
 			"solo": "~",
 			"texto": [
 				"El Guadiana. Baja ancho y despacio, camino de Badajoz y de Portugal."
-			]
-		},
-		{
-			"x1": 41,
-			"y1": 19,
-			"x2": 46,
-			"y2": 27,
-			"solo": "^",
-			"texto": [
-				"Un olivar viejo. Los romanos ya sacaban aceite de esta tierra y lo mandaban a Roma en ánforas."
-			]
-		},
-		{
-			"x1": 17,
-			"y1": 24,
-			"x2": 23,
-			"y2": 27,
-			"texto": [
-				"La vega: huertas regadas con el agua del Guadiana. Tomates, pimientos y maíz."
 			]
 		}
 	]

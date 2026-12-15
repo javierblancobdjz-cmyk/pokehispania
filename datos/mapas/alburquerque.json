@@ -4,37 +4,27 @@
 	"interior": false,
 	"region": "alburquerque",
 	"filas": [
-		"0YE0YEE9YE0EYEYE0YEE,,,0EYEYE0YY",
-		"YKAAAAAQZZ....8878..,,,.YE...EYE",
-		"Em,,,,,mZZ..b.1521..,,,....0..E0",
-		"Em,,,,,mZZf...1321..,,,.Y......E",
-		"9m,,,,,mZZ.....,....,,,.99.99..Y",
-		"YKAA,AAKZZ.8788,..Y.,,,....Y...E",
-		"E...,...ZZ.1251,....,,,......0.Y",
-		"0ZZZHZZZZZ.1321,....,,,..Y.....E",
-		"EZZZHZZZZZ..,..,..f.,,,.....Y..0",
-		"Y.f.,.....b.,..,....,,,.f.....YY",
-		"E.b.,.......,..,....,,,......YEE",
-		"Y.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.E",
-		"E..Y..,...f......b....,...f.Y..9",
-		"0UUUUUSUUUUUUUUUUUUUUUSUUUUUUUUY",
-		"Y8878.,.ñççççkñ.....Y.,.8788...E",
-		"E1521.,fçFççççç...f...,.1251.0.0",
-		"E1321.,.¡ççççç¡.b.....,.1321...E",
-		"9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Y",
-		"YUUUUUUUUUUSUUUUUUUUUUUUUUSUUUUE",
-		"E.........,,,.............,...YY",
-		"0..Y....Y.,,,.0.9999999....Y..EE",
-		"E.0.......,,,...9hhhhh9..Y...0.0",
-		"Y.....Y...,,,.Y.9hh.hh9.....Y..Y",
-		"EE..Y.....,,,...999.999.0......E",
-		"YYE....0..,,,................YEE",
-		"EEE9YE0EYE,,,YEE9YE0EYEYE0YEE9Y9"
+		"EEEEEEEEEEEEEEEEEEEE,,,EEE",
+		"EKAAAAAQE.....TTTT..,,,..E",
+		"Em,,,,,mE.f...TTTT..,,,..E",
+		"Em,,,,,mE.....WP#W..,,,..E",
+		"Em,,,,,mE.........,,,....E",
+		"EKAA,AAKE..TTTT...,......E",
+		"E...,......TTTT...,..b...E",
+		"E.b.,,,,,..WP#W...,......E",
+		"E.......,.........,..TTT.E",
+		"ETTTT...,,,,,,,,,,,..TTT.E",
+		"ETTTT......,.........WPW.E",
+		"EWP#W..f...,....b........E",
+		"E......,,,,,..........f..E",
+		"E.b....,.................E",
+		"E......,,,,,,............E",
+		"EEEEEEEEEE,,,EEEEEEEEEEEEE"
 	],
 	"salidas": [
 		{
 			"x": 10,
-			"y": 25,
+			"y": 15,
 			"a": "dehesa_norte",
 			"ax": 3,
 			"ay": 1,
@@ -42,7 +32,7 @@
 		},
 		{
 			"x": 11,
-			"y": 25,
+			"y": 15,
 			"a": "dehesa_norte",
 			"ax": 4,
 			"ay": 1,
@@ -50,7 +40,7 @@
 		},
 		{
 			"x": 12,
-			"y": 25,
+			"y": 15,
 			"a": "dehesa_norte",
 			"ax": 5,
 			"ay": 1,
@@ -97,8 +87,8 @@
 			"dir": "arriba"
 		},
 		{
-			"x": 25,
-			"y": 16,
+			"x": 22,
+			"y": 10,
 			"a": "casa_sabina",
 			"ax": 4,
 			"ay": 6,
@@ -106,7 +96,7 @@
 		},
 		{
 			"x": 2,
-			"y": 16,
+			"y": 11,
 			"a": "casa_pastores",
 			"ax": 4,
 			"ay": 6,
@@ -116,7 +106,7 @@
 	"objetos": [
 		{
 			"x": 13,
-			"y": 24,
+			"y": 14,
 			"tipo": "cartel",
 			"sprite": "casillas/cartel_abajo",
 			"rotulo": "Badajoz",
@@ -169,8 +159,8 @@
 			]
 		},
 		{
-			"x": 8,
-			"y": 10,
+			"x": 9,
+			"y": 8,
 			"tipo": "npc",
 			"sprite": "personas/frutera",
 			"id": "tendera_alburquerque",
@@ -179,8 +169,8 @@
 			"puesto": "alburquerque"
 		},
 		{
-			"x": 16,
-			"y": 9,
+			"x": 15,
+			"y": 8,
 			"tipo": "npc",
 			"sprite": "personas/abuelo",
 			"id": "abuelo_alburquerque",
@@ -190,8 +180,8 @@
 			]
 		},
 		{
-			"x": 12,
-			"y": 15,
+			"x": 20,
+			"y": 12,
 			"tipo": "npc",
 			"sprite": "personas/nino",
 			"id": "nino_alburquerque",
@@ -211,75 +201,6 @@
 			"texto": [
 				"El castillo de Luna. Se llama así por don Álvaro de Luna, que lo reformó en el siglo XV.",
 				"La torre del homenaje mide unos 24 metros. Desde arriba se ve Portugal."
-			]
-		},
-		{
-			"x1": 8,
-			"y1": 1,
-			"x2": 9,
-			"y2": 8,
-			"solo": "Z",
-			"texto": [
-				"La peña del castillo: un risco de granito que se ve desde media comarca."
-			]
-		},
-		{
-			"x1": 1,
-			"y1": 7,
-			"x2": 7,
-			"y2": 8,
-			"solo": "Z",
-			"texto": [
-				"La peña del castillo: un risco de granito que se ve desde media comarca."
-			]
-		},
-		{
-			"x1": 1,
-			"y1": 13,
-			"x2": 30,
-			"y2": 13,
-			"solo": "U",
-			"texto": [
-				"Un bancal: un muro de piedra seca que sujeta la tierra de la ladera. Se baja de un salto; para subir, la cuesta."
-			]
-		},
-		{
-			"x1": 1,
-			"y1": 18,
-			"x2": 30,
-			"y2": 18,
-			"solo": "U",
-			"texto": [
-				"Un bancal: un muro de piedra seca que sujeta la tierra de la ladera. Se baja de un salto; para subir, la cuesta."
-			]
-		},
-		{
-			"x1": 16,
-			"y1": 20,
-			"x2": 22,
-			"y2": 23,
-			"solo": "9",
-			"texto": [
-				"Una cerca de piedra, sin argamasa. Dentro, un huerto al abrigo del aire."
-			]
-		},
-		{
-			"x1": 0,
-			"y1": 19,
-			"x2": 31,
-			"y2": 25,
-			"solo": "Y",
-			"texto": [
-				"Un alcornoque. Cada nueve años le quitan el corcho, y la corteza vuelve a crecer."
-			]
-		},
-		{
-			"x1": 9,
-			"y1": 15,
-			"x2": 9,
-			"y2": 15,
-			"texto": [
-				"La fuente de la plaza. Aquí paran los que suben al castillo, a coger aire."
 			]
 		}
 	]

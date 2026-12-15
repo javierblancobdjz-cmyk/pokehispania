@@ -4,7 +4,7 @@
 	"interior": false,
 	"region": "garrovillas",
 	"pesca": "tajo_pesca",
-	"al_perder": "alcantara 18,16 abajo",
+	"al_perder": "alcantara 16,13 arriba",
 	"encuentros": {
 		"j": "riberos_tajo"
 	},
@@ -37,7 +37,7 @@
 		"EE..........jjjjj...b...........EEEE",
 		"EE.,,,,,,,,,jjjjj,,,,,,,,,,,,,,.EEEE",
 		"EE.,,,..f...jjjjj........b.f....EEEE",
-		"EE0,,,0EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
 		"EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
 		"EEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
@@ -363,48 +363,6 @@
 			]
 		},
 		{
-			"x": 7,
-			"y": 18,
-			"tipo": "cosa",
-			"sprite": "casillas/camion",
-			"ancla": "esquina",
-			"si_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"El camión, ya de este lado del río. El motor aún está caliente."
-			]
-		},
-		{
-			"x": 8,
-			"y": 18,
-			"tipo": "invisible",
-			"si_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"El camión, ya de este lado del río. El motor aún está caliente."
-			]
-		},
-		{
-			"x": 9,
-			"y": 18,
-			"tipo": "invisible",
-			"si_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"La cabina del camión. En el salpicadero, un mapa de carreteras muy doblado."
-			]
-		},
-		{
-			"x": 10,
-			"y": 18,
-			"tipo": "npc",
-			"sprite": "personas/camionero",
-			"id": "camionero_riberos",
-			"nombre": "el camionero, al otro lado",
-			"si_bandera": "vencido_barquero_lucio",
-			"texto": [
-				"Camionero: Cinco minutos por el puente. Tres años esperando para ahorrarme cuarenta.",
-				"Camionero: Con el jaleo que armasteis el barquero y tú, el guardia se fue antes al café. El termo de ahí es para ti."
-			]
-		},
-		{
 			"x": 6,
 			"y": 18,
 			"tipo": "objeto",
@@ -443,6 +401,26 @@
 			"si_bandera": "cambio_mujer_lucio",
 			"texto": [
 				"La mujer de Lucio: La cigüeña baja al río por las mañanas y vuelve sola. ¿Perrunilla come bien?"
+			]
+		},
+		{
+			"x": 2,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"Un cesto de mimbre con las redes del barquero, plantado en mitad del paso."
+			]
+		},
+		{
+			"x": 6,
+			"y": 21,
+			"tipo": "cosa",
+			"sprite": "casillas/cesta",
+			"si_no_bandera": "vencido_barquero_lucio",
+			"texto": [
+				"Un cesto de mimbre con las redes del barquero, plantado en mitad del paso."
 			]
 		}
 	],

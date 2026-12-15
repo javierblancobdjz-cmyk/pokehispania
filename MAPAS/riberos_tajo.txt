@@ -4,7 +4,7 @@ rotulo: RIBEROS DEL TAJO
 interior: no
 region: garrovillas
 pesca: tajo_pesca
-al_perder: alcantara 18,16 abajo
+al_perder: alcantara 16,13 arriba
 hierba j: riberos_tajo
 al_entrar: Riberos del Tajo. El río va encajado entre cortados de pizarra. | Aquí arriba anidan aves que no soportan que las molesten.
 al_entrar_bandera: visto_riberos
@@ -33,7 +33,7 @@ MAPA
 18 EE..........jjjjj...b...........EEEE
 19 EE.,,,,,,,,,jjjjj,,,,,,,,,,,,,,.EEEE
 20 EE.,,,..f...jjjjj........b.f....EEEE
-21 EE0,,,0EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+21 EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 22 EE.,,,.EEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 23 EEE,,,EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
@@ -241,34 +241,6 @@ si_no_bandera: vencido_barquero_lucio
 // PROVISIONAL
 texto: Un cesto de mimbre con las redes del barquero, plantado en mitad del paso.
 
-// ---- «El café de las once»: ganado el barquero, el camión que esperaba en Alcántara ya ha cruzado el puente
-COSA 7,18
-tipo: cosa
-sprite: casillas/camion
-ancla: esquina
-si_bandera: vencido_barquero_lucio
-// PROVISIONAL
-texto: El camión, ya de este lado del río. El motor aún está caliente.
-
-COSA 8,18
-tipo: invisible
-si_bandera: vencido_barquero_lucio
-texto: El camión, ya de este lado del río. El motor aún está caliente.
-
-COSA 9,18
-tipo: invisible
-si_bandera: vencido_barquero_lucio
-texto: La cabina del camión. En el salpicadero, un mapa de carreteras muy doblado.
-
-COSA 10,18
-tipo: npc
-sprite: personas/camionero
-id: camionero_riberos
-nombre: el camionero, al otro lado
-si_bandera: vencido_barquero_lucio
-// PROVISIONAL
-texto: Camionero: Cinco minutos por el puente. Tres años esperando para ahorrarme cuarenta. | Camionero: Con el jaleo que armasteis el barquero y tú, el guardia se fue antes al café. El termo de ahí es para ti.
-
 COSA 6,18
 tipo: objeto
 objeto: caldo
@@ -298,6 +270,18 @@ id: mujer_lucio_hecho
 nombre: la mujer de Lucio
 si_bandera: cambio_mujer_lucio
 texto: La mujer de Lucio: La cigüeña baja al río por las mañanas y vuelve sola. ¿Perrunilla come bien?
+
+COSA 2,21
+tipo: cosa
+sprite: casillas/cesta
+si_no_bandera: vencido_barquero_lucio
+texto: Un cesto de mimbre con las redes del barquero, plantado en mitad del paso.
+
+COSA 6,21
+tipo: cosa
+sprite: casillas/cesta
+si_no_bandera: vencido_barquero_lucio
+texto: Un cesto de mimbre con las redes del barquero, plantado en mitad del paso.
 
 MIRAR
 0,0-35,3 ~: El Tajo, embalsado. Bajo el agua quedaron caminos y huertas.

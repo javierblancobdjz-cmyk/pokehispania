@@ -19,17 +19,17 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 31,
-			"ay": 46,
-			"dir": "derecha"
+			"ax": 20,
+			"ay": 19,
+			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 31,
-			"ay": 46,
-			"dir": "derecha"
+			"ax": 20,
+			"ay": 19,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

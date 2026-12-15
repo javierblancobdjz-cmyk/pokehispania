@@ -160,27 +160,6 @@
 			"bandera": "cogido_garrovillas_2_13"
 		},
 		{
-			"x": 23,
-			"y": 6,
-			"tipo": "recoger",
-			"objeto_mision": "sello_puente",
-			"sprite": "casillas/piedras",
-			"texto": [
-				"Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno."
-			],
-			"bandera": "cogido_garrovillas_23_6"
-		},
-		{
-			"x": 23,
-			"y": 6,
-			"tipo": "cosa",
-			"sprite": "casillas/piedras",
-			"si_bandera": "cogido_garrovillas_23_6",
-			"texto": [
-				"Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno."
-			]
-		},
-		{
 			"x": 19,
 			"y": 6,
 			"tipo": "cosa",

@@ -16,29 +16,28 @@ MAPA
 02 E~~~~~~~~~~~~~~~~~~~~~~~~E
 03 Errrr..rrrrr....rrrr..rrrE
 04 E.rrr...rrr......rrr...r.E
-05 E..........Z....b........E
+05 E........................E
 06 E.......................,,
 07 ,,,,,,,,,,,,,,,,,,,,,,,,,,
 08 ,,,hhhh..b..hhhhh...hhhh,,
 09 ,,rhhhh.....hhhhh...hhhh.E
-10 E...Z....f.......bb..f...E
-11 E..rrr.......rrrr.....rrrE
-12 E..rrr....E..rrrr....ErrrE
+10 E........f...........f...E
+11 E..rrr.......rrrr........E
+12 E..rrr....E..rrrr....E...E
 13 EEEEEEEEEEEEEEEEEEEEEEEEEE
 FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-0,7 -> badajoz 85,65 izquierda
-0,8 -> badajoz 85,66 izquierda
-0,9 -> badajoz 85,67 izquierda
-25,6 -> merida 1,14 derecha
-25,7 -> merida 1,15 derecha
-25,8 -> merida 1,16 derecha
+0,7 -> badajoz 38,23 izquierda
+0,8 -> badajoz 38,24 izquierda
+0,9 -> badajoz 38,25 izquierda
+25,6 -> merida 1,9 derecha
+25,7 -> merida 1,10 derecha
+25,8 -> merida 1,11 derecha
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
-
 // La Dra. Blanco deja su puesto y se va a Cáceres al cumplir la misión 13 (bandera dra_en_caceres).
 COSA 12,6
 tipo: npc

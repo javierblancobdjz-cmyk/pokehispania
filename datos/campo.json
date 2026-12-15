@@ -1,35 +1,12 @@
 {
 	"_leeme": "Misiones sueltas de naturalista (codigo/campo.gd). Textos aprobados por Javier el 14-12-2026 (Drive POKEHISPANIA/naturalista_2026-12-14/textos_misiones_guardianes_2026-12-14.md). Las frases de apoyo que no están en ese documento (pendiente, lista, de día, lo que se ve en cada cosa) son PROVISIONALES. tipo: contar (mirar «cuantas» cosas y volver) o elegir (dos botones; el primero es el bueno; el otro se explica y se repite).",
 	"propios": [
-		"vicente_orilla",
 		"encina_charca",
 		"remedios_pastora",
 		"encina_sierra",
 		"dra_blanco_vegas"
 	],
 	"misiones": [
-		{
-			"id": "florida",
-			"titulo": "Los de Florida",
-			"da": "vicente_orilla",
-			"tipo": "contar",
-			"cuantas": 3,
-			"cuenta": "Galápagos mirados",
-			"necesita": [
-				"cuaderno"
-			],
-			"texto_inicio": "Vicente: Ya no suelto ninguno, ¡eh! Pero alguno quedó de antes. | Ahí abajo hay galápagos tomando el sol. ¿Sabes cuáles son de aquí y cuáles de Florida?",
-			"texto_pendiente": "Vicente: Ahí abajo, tomando el sol. Mira los tres y me dices cuál es de Florida.",
-			"texto_lista": "Ya has mirado los tres. Uno tiene manchas rojas detrás del ojo.",
-			"texto_fin": "Vicente: O sea, que el de las orejas rojas es el mío. Bueno, el que yo solté. | Vale: aviso al centro de recuperación y que vengan ellos. Yo no lo toco, que bastante lío armé.",
-			"reputacion": 10,
-			"motivo": "Has avisado de un galápago de Florida",
-			"ve": [
-				"galapozo",
-				"orejarroja"
-			],
-			"resumen": "Mira los tres galápagos de la orilla del Guadiana, en Badajoz, y dile a Vicente cuál es de Florida."
-		},
 		{
 			"id": "alarma",
 			"titulo": "La señal de alarma",

@@ -401,6 +401,22 @@ func _en_paginas(cabecera: String, titulos: Array, letras: int = 80) -> Array:
 		pags.append("%s%s: %s%s" % [cabecera, "" if trozos.size() == 1 else " · %d/%d" % [i + 1, trozos.size()], trozos[i], "." if i == trozos.size() - 1 else "…"])
 	return pags
 
+## Misiones en marcha que aún no se han mirado en el menú (globito rojo de «Mapa» y «Misiones»). En la partida,
+## «misiones_vistas»: las que ya se han mirado. Una partida de antes de esto las da todas por vistas al cargar.
+func sin_ver() -> Array:
+	var vistas = Partida.datos.get("misiones_vistas", [])
+	var r: Array = []
+	for m in todas():
+		if estado(m["id"]) in ["activa", "vuelta"] and not (vistas is Array and vistas.has(str(m["id"]))):
+			r.append(str(m["id"]))
+	return r
+
+func marcar_vistas() -> void:
+	if sin_ver().is_empty():
+		return
+	Partida.datos["misiones_vistas"] = Partida.datos["misiones"].keys()
+	Partida.guardar_solo()
+
 func diario() -> Array:
 	var activas: Array = []
 	var hechas: Array = []

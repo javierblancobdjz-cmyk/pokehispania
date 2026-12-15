@@ -7,6 +7,7 @@ extends Node
 ##  5. «Colocar mandos» (Menú): el centro va donde cae el pulgar, acotado, se guarda y se puede volver a como estaba.
 ## Uso: godot --path . --resolution 540x1170 -- --prueba=res://pruebas/joystick.gd --tactil=1 --guardado=<copia de partida con equipo> [--cap=<carpeta>]
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const PanelTactil = preload("res://codigo/panel_tactil.gd")
 
@@ -177,9 +178,9 @@ func _correr() -> void:
 	P.pulsar("menu")
 	await cuadros(6)
 	var menu = P.pila.back() if not P.pila.is_empty() else null
-	ok(menu is Dialogo and menu.opciones.has("Colocar mandos"), "en el Menú está «Colocar mandos»")
+	ok((menu is Dialogo or menu is MenuPausa) and menu.opciones.has("Colocar mandos"), "en el Menú está «Colocar mandos»")
 	await foto("joystick_4_menu")
-	if menu is Dialogo:
+	if (menu is Dialogo or menu is MenuPausa):
 		menu.sel = menu.opciones.find("Colocar mandos")
 		P.pulsar("aceptar")
 		await cuadros(6)

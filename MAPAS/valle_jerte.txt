@@ -209,10 +209,6 @@ texto: Barquillero: ¡Barquillos, barquillos! Si me ganas, te doy uno.
 texto_gana: Barquillero: Toma, que cura más que un caldo.
 texto_despues: Barquillero: La Isla es el parque del río, en Plasencia. En verano, allí se está mejor que en ningún sitio.
 
-
-
-
-
 MIRAR
 1,16-38,16 U: Un bancal de piedra seca. Sujeta la tierra para que la lluvia no se la lleve ladera abajo.
 1,25-38,28 ~: El río Jerte. Más abajo pasa por Plasencia.

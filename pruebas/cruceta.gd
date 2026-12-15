@@ -4,6 +4,7 @@ extends Node
 ## Uso (con ventana): godot --path . --resolution 540x1170 -- --prueba=res://pruebas/cruceta.gd --tactil=1 --guardado=<copia de partida con equipo> [--cap=<carpeta de capturas>]
 ## Los toques van como InputEventScreenTouch/Drag de verdad (Input.parse_input_event), con su índice de dedo.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const PanelTactil = preload("res://codigo/panel_tactil.gd")
 
@@ -243,11 +244,11 @@ func _correr() -> void:
 	await dedo(3, "pulsa", c2)
 	await get_tree().create_timer(0.7).timeout
 	await cuadros(4)
-	ok(not P.pila.is_empty() and P.pila.back() is Dialogo and P.pila.back().opciones.size() >= 2, "mantener pulsada la herramienta 2 abre el selector para cambiarla")
+	ok(not P.pila.is_empty() and P.pila.(back() is Dialogo or back() is MenuPausa) and P.pila.back().opciones.size() >= 2, "mantener pulsada la herramienta 2 abre el selector para cambiarla")
 	await foto("selector_herramienta")
 	await dedo(3, "suelta", c2)
 	await cuadros(4)
-	ok(not P.pila.is_empty() and P.pila.back() is Dialogo, "al soltar, el selector sigue abierto (no se usa la herramienta)")
+	ok(not P.pila.is_empty() and P.pila.(back() is Dialogo or back() is MenuPausa), "al soltar, el selector sigue abierto (no se usa la herramienta)")
 	var atajo_antes := str(Partida.datos.get("atajo", ""))
 	var otra: int = 1 - maxi(0, Partida.especiales().find(atajo_antes))
 	P.panel.tocar(otra)
@@ -266,7 +267,7 @@ func _correr() -> void:
 	await cuadros(4)
 	var d = P.pila.back() if not P.pila.is_empty() else null
 	var kv := -1
-	if d is Dialogo:
+	if (d is Dialogo or d is MenuPausa):
 		for i in d.opciones.size():
 			if str(d.opciones[i]).begins_with("Vibración"):
 				kv = i
@@ -279,7 +280,7 @@ func _correr() -> void:
 		await cuadros(4)
 		d = P.pila.back()
 		var guardado = JSON.parse_string(FileAccess.get_file_as_string(Partida.ruta_guardado))
-		ok(Partida.datos.get("vibracion", true) == false and d is Dialogo and str(d.opciones[kv]) == "Vibración: no", "al tocarlo pasa a «Vibración: no»")
+		ok(Partida.datos.get("vibracion", true) == false and (d is Dialogo or d is MenuPausa) and str(d.opciones[kv]) == "Vibración: no", "al tocarlo pasa a «Vibración: no»")
 		ok(typeof(guardado) == TYPE_DICTIONARY and guardado.get("vibracion", true) == false, "queda guardado en la partida (vibracion: false)")
 		var vib3: int = P.panel.vibraciones
 		P.pulsar("cancelar")
@@ -302,12 +303,12 @@ func _correr() -> void:
 	P.mundo._guion_tienda()
 	for i in 200:   # la tía Paca habla sin estar delante (aquí se llama al guion a mano): entra andando y se va (escena.gd)
 		await cuadros(2)
-		if P.pila.back() is Dialogo and not P.pila.back().opciones.is_empty():
+		if P.pila.(back() is Dialogo or back() is MenuPausa) and not P.pila.back().opciones.is_empty():
 			print("       (la lista de la tienda sale a la vuelta %d)" % i)
 			break
 		P.pulsar("aceptar")
 	await foto("tienda")
-	ok(P.pila.back() is Dialogo and P.pila.back().opciones.size() >= 2 and P.panel.zonas.size() >= 2, "la tienda enseña sus artículos como botones del panel")
+	ok(P.pila.(back() is Dialogo or back() is MenuPausa) and P.pila.back().opciones.size() >= 2 and P.panel.zonas.size() >= 2, "la tienda enseña sus artículos como botones del panel")
 	while not P.pila.is_empty():
 		P.pulsar("cancelar")
 		await cuadros(3)

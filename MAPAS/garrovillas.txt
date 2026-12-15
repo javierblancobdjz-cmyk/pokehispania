@@ -73,20 +73,6 @@ objeto_mision: enjambre
 sprite: casillas/mata
 texto: Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja.
 
-// ---- una piedra junto al puente romano, para sellar el cuaderno (S22, «Los tres puentes romanos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
-// para la misión; después es una cosa normal.
-COSA 23,6
-tipo: recoger
-objeto_mision: sello_puente
-sprite: casillas/piedras
-texto: Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno.
-
-COSA 23,6
-tipo: cosa
-sprite: casillas/piedras
-si_bandera: cogido_garrovillas_23_6
-texto: Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno.
-
 // ---- la barca del tío Lucio, amarrada (15-12, pieza 8): aparece al cumplir «El correo de Herminia». «barca: <embarcadero>»
 // (datos/barca.json, codigo/barca.gd): al mirarla pregunta adónde ir por el río. Texto de la máquina.
 COSA 19,6
@@ -255,11 +241,6 @@ objeto_mision: cesta_colada
 sprite: casillas/cesta
 si_no_bandera: hecha_vecina_soportales
 texto: Una cesta de la colada, volcada. Es de la vecina de los soportales.
-
-
-
-
-
 
 MIRAR
 21,10-31,10 I: Los soportales de la plaza de Garrovillas. Con lluvia o con sol, aquí se está bien.
