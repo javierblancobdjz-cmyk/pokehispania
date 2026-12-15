@@ -236,6 +236,8 @@ func _correr() -> void:
 		if not Vida._est.has(i):
 			continue
 		var o: Dictionary = objetos[i]
+		if o.has("circula"):
+			continue  # los coches que circulan van por su carril, no pasean (mundo vivo de los coches, 15-12)
 		var r: int = Vida.radio(M, o, Vida._est[i])
 		radios[i] = r
 		var fijo: bool = int(o.get("vista", 0)) > 0 or str(o.get("guion", "")) != "" or str(o.get("tipo", "")) in ["prueba", "recoger"] or o.has("bloquea") or o.has("se_aparta") or int(por_casilla[casa[i]]) > 1
@@ -279,6 +281,8 @@ func _correr() -> void:
 		var ocupadas := {}
 		for i in objetos.size():
 			var o: Dictionary = objetos[i]
+			if o.has("circula"):
+				continue  # un coche que circula: lo mira la prueba de los coches
 			var c := Vector2i(int(o["x"]), int(o["y"]))
 			if not radios.has(i):
 				if c != casa[i]:

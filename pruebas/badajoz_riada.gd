@@ -461,7 +461,7 @@ func _correr() -> void:
 	ok(r == "llega" and Misiones.estado("crece_el_guadiana") == "activa" and Partida.bandera("riada_empieza") and dichas("crece_el_guadiana", "texto_inicio", marca), "Remigio da «Crece el Guadiana» con su texto entero (%s, %s)" % [r, Misiones.estado("crece_el_guadiana")])
 	ok(str(mision("crece_el_guadiana").get("fundido", "")) == "Tres días lloviendo" and bool(mision("crece_el_guadiana").get("secundaria", false)), "es secundaria y empieza con el fundido «Tres días lloviendo»")
 	var charcos := 0
-	for c in [Vector2i(11, 14), Vector2i(12, 12), Vector2i(13, 10), Vector2i(11, 6), Vector2i(8, 18), Vector2i(12, 4)]:
+	for c in [Vector2i(11, 14), Vector2i(12, 12), Vector2i(13, 10), Vector2i(11, 6), Vector2i(6, 17), Vector2i(12, 4)]:
 		if visible_en(c.x, c.y, "casillas/charco") and M.objeto_en(c.x, c.y) != null and M.objeto_en(c.x, c.y) != null and not M.transitable(c.x, c.y):
 			charcos += 1
 	ok(charcos == 6, "con la riada, seis charcos tapan trozos del camino del paseo y no se pisan (%d)" % charcos)
@@ -473,8 +473,8 @@ func _correr() -> void:
 	ok(dichas("crece_el_guadiana", "texto_pendiente", marca) and Misiones.estado("crece_el_guadiana") == "activa", "sin galápagos, Remigio dice lo de «Faltan galápagos»")
 	r = await ir_y_hablar(11, 12, "abajo")
 	var r2: String = await ir_y_hablar(13, 8, "abajo")
-	var r3: String = await ir_y_hablar(10, 19, "izquierda")
-	ok(r == "llega" and r2 == "llega" and r3 == "llega" and cuantos("galapago_varado") == 3 and not visible_en(11, 13, "alimanas/galapozo") and not visible_en(9, 19, "alimanas/galapozo"), "se recogen andando los tres galápagos varados y desaparecen del paseo (%d; %s %s %s)" % [cuantos("galapago_varado"), r, r2, r3])
+	var r3: String = await ir_y_hablar(6, 19, "izquierda")  # 15-12: ya no se pasa por detrás de las torres de la Puerta de Palmas
+	ok(r == "llega" and r2 == "llega" and r3 == "llega" and cuantos("galapago_varado") == 3 and not visible_en(11, 13, "alimanas/galapozo") and not visible_en(5, 19, "alimanas/galapozo"), "se recogen andando los tres galápagos varados y desaparecen del paseo (%d; %s %s %s)" % [cuantos("galapago_varado"), r, r2, r3])
 	marca = vistos.size()
 	await ir_y_hablar(15, 26, "arriba")
 	ok(Misiones.estado("crece_el_guadiana") == "hecha" and dichas("crece_el_guadiana", "texto_fin", marca) and cuantos("perras") == perras + 50, "al volver con los tres, Remigio cuenta lo del galápago de Florida y da 50 perras (%s, +%d)" % [Misiones.estado("crece_el_guadiana"), cuantos("perras") - perras])
@@ -530,7 +530,7 @@ func _correr() -> void:
 	ok(cuantos("red_fina") == finas + 2 and cuantos("perras") == perras + 150 + 30, "premio: 2 redes finas y 150 perras, más las 30 de Vicente (+%d, +%d)" % [cuantos("red_fina") - finas, cuantos("perras") - perras])
 	await cuadros(30)
 	charcos = 0
-	for c in [Vector2i(11, 14), Vector2i(12, 12), Vector2i(13, 10), Vector2i(11, 6), Vector2i(8, 18), Vector2i(12, 4)]:
+	for c in [Vector2i(11, 14), Vector2i(12, 12), Vector2i(13, 10), Vector2i(11, 6), Vector2i(6, 17), Vector2i(12, 4)]:
 		if visible_en(c.x, c.y, "casillas/charco"):
 			charcos += 1
 	rem = persona("remigio")
@@ -540,7 +540,7 @@ func _correr() -> void:
 			temporales += 1
 	ok(charcos == 0 and persona("vicente_tortugas").is_empty() and not rem.is_empty() and int(rem["x"]) == 6 and int(rem["y"]) == 24 and visible_en(5, 24, "casillas/barca") and temporales == 0, "el río baja: se van los charcos y Vicente, y Remigio se queda en el paseo con su barca (charcos %d, Remigio %s, de paso %d)" % [charcos, str(rem.get("x", "?")), temporales])
 	ok(not M.bloqueado and P.pila.is_empty(), "al acabar se puede andar")
-	r = await ir_y_hablar(6, 23, "abajo")
+	r = await ir_y_hablar(6, 25, "arriba")  # 15-12: detrás de Remigio ya no se llega (las torres de la Puerta no se atraviesan)
 	await captura("12_remigio_y_su_barca")
 	ok(r == "llega" and dicho("Remigio: El río ya va por su sitio.", marca), "Remigio, ya en el paseo, dice que el río va por su sitio")
 

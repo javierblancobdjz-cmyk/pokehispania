@@ -43,7 +43,9 @@ func nueva() -> void:
 		"equipo": [],
 		"caja": [],
 		"cuaderno": {},
-		"banderas": {"badajoz_mudado": true, "badajoz_a11": true},  # partida nueva: ya nace en el Badajoz de ahora
+		# Partida nueva: ya nace en el Badajoz de ahora. En la versión de todos, mientras siga con el Badajoz viejo
+		# («badajoz_viejo» en datos/config.json), sin marcar: se mudará cuando le llegue el nuevo.
+		"banderas": {} if bool(Datos.cfg("badajoz_viejo", false)) else {"badajoz_mudado": true, "badajoz_a11": true},
 		"misiones": {},
 		"visitados": {},
 		"objetos": {"red": 0, "unguento": 0},
@@ -124,7 +126,7 @@ const MAPAS_REHECHOS := ["alimana_inglesa", "alimana_inglesa_1", "alimana_ingles
 const DELANTE_DE_CASA := [21, 42]
 
 func _mudar_badajoz() -> void:
-	if bandera("badajoz_a11"):
+	if bandera("badajoz_a11") or bool(Datos.cfg("badajoz_viejo", false)):
 		return
 	datos["banderas"]["badajoz_a11"] = true
 	datos["banderas"]["badajoz_mudado"] = true
@@ -203,6 +205,21 @@ func aplicar(d: Variant) -> bool:
 		datos["vibracion"] = d["vibracion"]  # botones del móvil: vibran si no se dice otra cosa
 	if typeof(d.get("charla_muda")) == TYPE_BOOL:
 		datos["charla_muda"] = d["charla_muda"]  # «Silenciar charla»: ni sonidito ni globito
+	# Lo que se fue añadiendo después y no se leía al cargar: se perdía al volver a entrar (arreglado el 15-12). Solo se
+	# coge si es del tipo que toca; si falta, cada cosa tiene su valor de siempre.
+	for k in ["companera", "en_bici", "bellotas_deuda", "fantasma", "sin_retos", "amuleto", "rapido"]:
+		if typeof(d.get(k)) == TYPE_BOOL:
+			datos[k] = d[k]
+	for k in ["lince_combates", "montanera_mejor"]:
+		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
+			datos[k] = maxi(0, int(d[k]))
+	for k in ["reputacion_dia", "maceta_dia", "entrada_salvaje"]:
+		if typeof(d.get(k)) == TYPE_STRING:
+			datos[k] = d[k]
+	if typeof(d.get("minijuegos")) == TYPE_DICTIONARY:
+		datos["minijuegos"] = d["minijuegos"]
+	# Misiones ya miradas en el menú (globito rojo). Las partidas de antes las dan todas por vistas.
+	datos["misiones_vistas"] = d["misiones_vistas"] if typeof(d.get("misiones_vistas")) == TYPE_ARRAY else datos["misiones"].keys()
 	if bandera("inicial_elegido"):
 		dar_especiales()  # partidas guardadas antes de que existieran
 	if _antigua and not datos["objetos"].has("perras"):

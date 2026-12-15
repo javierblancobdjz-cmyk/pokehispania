@@ -3,6 +3,7 @@ extends Node
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/humo.gd --guardado=/tmp/x.json [--fase=2] [--fotos=1]
 ## Juega con las mismas teclas que una persona (principal.pulsar) y con pasos de casilla.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Combate = preload("res://codigo/combate.gd")
 
@@ -46,7 +47,7 @@ func pasar_textos() -> void:
 		if t != null and t.get("linea") != null:
 			await pulsar("aceptar")  # petición de nombre: se acepta el que viene
 			continue
-		if t == null or not (t is Dialogo):
+		if t == null or not ((t is Dialogo or t is MenuPausa)):
 			return
 		if not t.opciones.is_empty() and t._ultima():
 			return
@@ -87,7 +88,7 @@ func combate(captura: String) -> String:
 		if res[0] != "":
 			break
 		var t = arriba_pila()
-		if t is Dialogo and not t.opciones.is_empty() and t._ultima():
+		if (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima():
 			var primera := str(t.opciones[0])
 			if primera == "Luchar":
 				if especie == captura:

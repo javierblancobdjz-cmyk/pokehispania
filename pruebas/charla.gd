@@ -8,6 +8,7 @@ extends Node
 ## NO toca la red: usa el servidor simulado de pruebas/panel_beta.gd.
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/charla.gd --guardado=<copia de la partida de humo>
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const PB = preload("res://pruebas/panel_beta.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const Charla = preload("res://codigo/charla.gd")
@@ -48,13 +49,13 @@ func arriba() -> Variant:
 
 func en_lista() -> bool:
 	var t = arriba()
-	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+	return (t is Dialogo or t is MenuPausa) and not t.opciones.is_empty() and t._ultima()
 
 var _vistos := {}
 
 func _apuntar() -> void:
 	var t = arriba()
-	if t is Dialogo and not _vistos.has(t.get_instance_id()):
+	if (t is Dialogo or t is MenuPausa) and not _vistos.has(t.get_instance_id()):
 		_vistos[t.get_instance_id()] = true
 		for pg in t.paginas:
 			dichos.append(str(pg))
@@ -69,7 +70,7 @@ func pasar_textos() -> void:
 	for i in 100:
 		_apuntar()
 		var t = arriba()
-		if t == null or not (t is Dialogo) or en_lista():
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or en_lista():
 			return
 		P.pulsar("aceptar")
 		await cuadros()
@@ -424,7 +425,7 @@ func _correr() -> void:
 	p._accion("hacer:retar")
 	await cuadros(10)
 	Nube.llamar("pkh_sala_unirse", {"p_codigo": "AB3C", "p_nombre": "Jorge"})
-	ok(await espera_a(func(): return arriba() is Dialogo and str(arriba().paginas).contains("Conectado con Jorge")), "si acepta, los dos entran en la sala")
+	ok(await espera_a(func(): return (arriba() is Dialogo or arriba() is MenuPausa) and str(arriba().paginas).contains("Conectado con Jorge")), "si acepta, los dos entran en la sala")
 	await pasar_textos()
 	ok(en_lista() and arriba().opciones.has("Proponer combate"), "la de siempre: proponer combate")
 	await elige("Desconectar")
@@ -440,7 +441,7 @@ func _correr() -> void:
 	ok(ids(p).has("aceptar_reto:%d" % reto_a_mi) and not ids(p).has("aceptar_reto:%d" % S.charla[-1]["id"]), "el reto que es para mí trae «Aceptar reto»; el que es para otro, no")
 	await foto("charla_7_reto")
 	await zona(p, "aceptar_reto:%d" % reto_a_mi)
-	ok(await espera_a(func(): return arriba() is Dialogo and str(arriba().paginas).contains("Conectado con Jorge")), "«Aceptar reto» entra en su sala")
+	ok(await espera_a(func(): return (arriba() is Dialogo or arriba() is MenuPausa) and str(arriba().paginas).contains("Conectado con Jorge")), "«Aceptar reto» entra en su sala")
 	await pasar_textos()
 	await elige("Desconectar")
 	await pasar_textos()

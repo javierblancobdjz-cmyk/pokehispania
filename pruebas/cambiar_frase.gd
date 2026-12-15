@@ -7,6 +7,7 @@ extends Node
 ##      (o --resolution 960x720 sin --tactil, para el ordenador). Con --cap=<carpeta> [--pref=<prefijo>] deja capturas.
 ## También prueba herramientas/frases.py (buscar, y aplicar sobre una copia en pruebas/_tmp/, que se borra).
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const PB = preload("res://pruebas/panel_beta.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")
@@ -52,7 +53,7 @@ func pulsar(a: String) -> void:
 func pasar_textos() -> void:
 	for i in 100:
 		var t = arriba()
-		if t == null or not (t is Dialogo) or (not t.opciones.is_empty() and t._ultima()):
+		if t == null or not ((t is Dialogo or t is MenuPausa)) or (not t.opciones.is_empty() and t._ultima()):
 			return
 		await pulsar("aceptar")
 	await cuadros(3)
@@ -63,7 +64,7 @@ func cuadro() -> Variant:
 
 func dialogo() -> Variant:
 	var t = arriba()
-	return t if t is Dialogo else null
+	return t if (t is Dialogo or t is MenuPausa) else null
 
 func chapa(d) -> Control:
 	return d.get_node_or_null("ChapaCambiarFrase") if d != null else null
@@ -431,7 +432,7 @@ func _pestana() -> void:
 	for paso in ["Creador", "Panel de la beta"]:
 		await pasar_textos()
 		var t = arriba()
-		if t is Dialogo:
+		if (t is Dialogo or t is MenuPausa):
 			for k in t.opciones.size():
 				if str(t.opciones[k]).begins_with(paso):
 					t.sel = k

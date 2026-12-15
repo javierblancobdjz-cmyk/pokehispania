@@ -13,6 +13,7 @@ const PantallaEquipo = preload("res://codigo/pantalla_equipo.gd")
 const PantallaCuaderno = preload("res://codigo/pantalla_cuaderno.gd")
 const EntradaTexto = preload("res://codigo/entrada_texto.gd")
 const Espera = preload("res://codigo/espera.gd")
+const Menu = preload("res://codigo/menu.gd")  ## el menú de pausa: menú, ajustes y mi cuenta
 const CombateRed = preload("res://codigo/combate_red.gd")
 const PantallaRegion = preload("res://codigo/pantalla_region.gd")
 const NotaMal = preload("res://codigo/nota_mal.gd")  ## «Esto está mal» del creador (botón sobre el mapa y tecla F8)
@@ -392,12 +393,15 @@ func abrir_menu() -> void:
 	var Palabras = load("res://codigo/palabras.gd")
 	if Palabras.cuantas() > 0:
 		opciones.insert(opciones.find("Salir al título"), "Palabras de aquí")  # el cuaderno de palabras (Tajo arriba): sale al apuntar la primera
-	if acceso.charla_permitida():
+	if acceso.charla_permitida() and acceso.has_method("muda"):  # la charla de antes no suena: no hay qué silenciar
 		opciones.insert(opciones.find("Salir al título"), "Silenciar charla")
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(opciones.find("Salir al título"), "Creador")
-	var sel := 0
+	# La lista lleva todo lo que se puede elegir; en qué pantalla va cada cosa y cómo se pinta, codigo/menu.gd.
+	var pagina := "menu"
+	var foco := ""
+	var teclas := tactil == null
 	while true:
 		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
 		Sonido.poner_en_menu(opciones)
@@ -411,9 +415,12 @@ func abrir_menu() -> void:
 			for i in opciones.size():
 				if str(opciones[i]).begins_with("Vibración"):
 					opciones[i] = "Vibración: sí" if panel.vibracion_activa() else "Vibración: no"
-		var op: int = await elegir("", opciones, true, sel, cabecera_menu())
-		if op >= 0:
-			sel = op
+		var menu: Control = Menu.abrir(self, opciones.duplicate(), datos_menu(), pagina, foco, teclas)
+		var op: int = await menu.cerrado
+		pagina = menu.pagina  # al volver de lo elegido se sigue en la misma pantalla, con lo mismo marcado
+		foco = menu.foco
+		teclas = menu.con_teclas
+		menu.quitar()
 		var que: String = opciones[op] if op >= 0 and op < opciones.size() else "Cerrar"
 		if que == "Creador":
 			if await Creador.menu(self):
@@ -441,11 +448,13 @@ func abrir_menu() -> void:
 		elif que == "Conexión":
 			await menu_conexion()
 		elif que == "Misiones":
+			Misiones.marcar_vistas()
 			var diario: Array = Misiones.diario()
 			await decir(diario, {}, {"hoja": hoja_misiones(diario)})
 		elif que == "Palabras de aquí":
 			await decir(Palabras.paginas())
 		elif que == "Mapa":
+			Misiones.marcar_vistas()
 			if await ver_region():
 				break  # ha viajado: el menú se cierra
 			if Partida.bandera("poder_desde_arriba"):
@@ -472,6 +481,8 @@ func abrir_menu() -> void:
 			Partida.guardar_solo()
 		elif que.begins_with("Novedades"):
 			await Version.ver(self)
+			if Version.toca():
+				Version.marcar_vista()
 		elif que == "Colocar mandos":
 			# La cruceta, donde caiga el pulgar. Queda guardado con la partida.
 			await panel.colocar_mandos()
@@ -485,6 +496,20 @@ func abrir_menu() -> void:
 		else:
 			break
 	mundo.bloqueado = false
+
+## Lo que enseña el menú: chapitas de arriba, globitos, la tarjeta de «Mi cuenta» y el pie.
+func datos_menu() -> Dictionary:
+	var t := Time.get_datetime_dict_from_system()
+	var cuenta: bool = Nube.con_cuenta()
+	var nombre := str(Partida.datos["nube"]["nombre"]) if cuenta else str(Partida.datos.get("nombre", ""))
+	var sin_cuenta: bool = Nube.activa() and not cuenta
+	return {
+		"hojas": load("res://codigo/reputacion.gd").valor(), "perras": Partida.cuantos("perras"), "hora": "%d:%02d" % [t["hour"], t["minute"]],
+		"alimanas": Partida.datos["equipo"].size(), "misiones_nuevas": Misiones.sin_ver().size(),
+		"sin_cuenta": sin_cuenta, "novedades_nuevas": Version.toca(), "nombre": nombre,
+		"copia": "¡Sin nombre ni PIN! Solo en este aparato" if sin_cuenta else Nube.texto_copia(),
+		"pie": " · ".join(PackedStringArray([Version.corta(), nombre].filter(func(x): return str(x) != ""))),
+	}
 
 ## Cabecera del menú (tema común): «Menú» y, a la derecha, el sitio y la hora. Solo aspecto.
 func cabecera_menu() -> Dictionary:

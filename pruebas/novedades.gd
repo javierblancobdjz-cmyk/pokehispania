@@ -6,6 +6,7 @@ extends Node
 ##  4. se puede volver a ver en el Menú.
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/novedades.gd --guardado=<copia de la partida de humo>
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Dialogo = preload("res://codigo/dialogo.gd")
 const Version = preload("res://codigo/version.gd")
 const TMP := "res://pruebas/_tmp/novedades_vistas.json"
@@ -88,8 +89,8 @@ func _correr() -> void:
 	Version.al_abrir(P)
 	await cuadros(6)
 	var t = arriba()
-	ok(t is Dialogo and t.extra.has("hoja") and str(t.extra["hoja"]["titulo"]) == "En esta actualización" and str(t.extra["hoja"]["dato"]) == "PokeHispania v" + n, "al abrir el juego sale la hoja «En esta actualización», con «PokeHispania v%s» en pequeño" % n)
-	if t is Dialogo and t.extra.has("hoja"):
+	ok((t is Dialogo or t is MenuPausa) and t.extra.has("hoja") and str(t.extra["hoja"]["titulo"]) == "En esta actualización" and str(t.extra["hoja"]["dato"]) == "PokeHispania v" + n, "al abrir el juego sale la hoja «En esta actualización», con «PokeHispania v%s» en pequeño" % n)
+	if (t is Dialogo or t is MenuPausa) and t.extra.has("hoja"):
 		var filas: Array = t.extra["hoja"]["filas"]
 		var numeradas := filas.size() == l.size()
 		for i in filas.size():
@@ -100,18 +101,18 @@ func _correr() -> void:
 	await foto("novedades_2_hoja")
 	P.pulsar("aceptar")
 	await cuadros(6)
-	ok(not (arriba() is Dialogo and arriba().extra.has("hoja")), "«¡A jugar!» la cierra")
+	ok(not ((arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("hoja")), "«¡A jugar!» la cierra")
 	ok(Version.vista() == n and not Version.toca(), "queda apuntado en el aparato: no vuelve a salir")
 	Version.al_abrir(P)
 	await cuadros(4)
-	ok(not (arriba() is Dialogo and arriba().extra.has("hoja")), "al abrir otra vez, no sale")
+	ok(not ((arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("hoja")), "al abrir otra vez, no sale")
 	# Quien empieza de cero en este aparato no la ve, y queda apuntada.
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TMP))
 	var ruta: String = Partida.ruta_guardado
 	Partida.ruta_guardado = "res://pruebas/_tmp/no_hay_partida.json"
 	Version.al_abrir(P)
 	await cuadros(4)
-	ok(arriba() is Dialogo and arriba().extra.has("hoja"), "sale a todos: también en un aparato sin partida guardada")
+	ok((arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("hoja"), "sale a todos: también en un aparato sin partida guardada")
 	P.pulsar("aceptar")
 	await cuadros(6)
 	ok(Version.vista() == n, "y queda apuntada")
@@ -128,7 +129,7 @@ func _correr() -> void:
 	await cuadros(6)
 	var menu = arriba()
 	var k := -1
-	if menu is Dialogo:
+	if (menu is Dialogo or menu is MenuPausa):
 		for i in menu.opciones.size():
 			if str(menu.opciones[i]).begins_with("Novedades"):
 				k = i
@@ -138,7 +139,7 @@ func _correr() -> void:
 		menu.sel = k
 		P.pulsar("aceptar")
 		await cuadros(6)
-		ok(arriba() is Dialogo and arriba().extra.has("hoja") and arriba() != menu, "y desde ahí se vuelve a ver la hoja")
+		ok((arriba() is Dialogo or arriba() is MenuPausa) and arriba().extra.has("hoja") and arriba() != menu, "y desde ahí se vuelve a ver la hoja")
 		P.pulsar("aceptar")
 		await cuadros(6)
 	Version.ruta_vistas = ""

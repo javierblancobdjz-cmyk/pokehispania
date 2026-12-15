@@ -5,6 +5,7 @@ extends Node
 ## Uso: godot --headless --path . -- --prueba=res://pruebas/escena.gd --guardado=<copia de la partida de humo> --semilla=7
 ## Con ventana y --cap=<carpeta> [--pref=<prefijo>] (móvil: --resolution 540x1170 --tactil=1) deja capturas.
 
+const MenuPausa = preload("res://codigo/menu.gd")  ## el menú de pausa: lleva «opciones» y «sel» como un diálogo
 const Escena = preload("res://codigo/escena.gd")
 const Dialogo = preload("res://codigo/dialogo.gd")
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")
@@ -78,7 +79,7 @@ func leer(texto: Variant, con: Dictionary = {}, fotos: Dictionary = {}) -> Array
 		if fin[0]:
 			break
 		var d = arriba()
-		if not (d is Dialogo):
+		if not ((d is Dialogo or d is MenuPausa)):
 			continue
 		if d.en_escena:
 			escondida = true

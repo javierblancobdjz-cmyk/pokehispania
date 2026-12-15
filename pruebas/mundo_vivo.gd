@@ -229,7 +229,7 @@ func _correr() -> void:
 		var o: Dictionary = objetos[i]
 		var c: String = Vida.clase(o)
 		var s := str(o.get("sprite", ""))
-		if c != "" and M.objeto_visible(o) and int(o.get("vista", 0)) == 0:
+		if c != "" and c != "coche" and M.objeto_visible(o) and int(o.get("vista", 0)) == 0:  # los coches no se giran ni respiran
 			vivos[i] = false
 		if (str(o.get("tipo", "")) in ["cartel", "invisible", "objeto"] or s.begins_with("casillas/farola") or s == "casillas/banderin") and c != "":
 			mal_clase.append(s)

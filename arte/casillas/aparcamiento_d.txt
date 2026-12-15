@@ -1,0 +1,17 @@
+// Plaza de aparcamiento, con la raya a la derecha (la del carril queda a la derecha)
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeeeAAw
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeeeeew
+eeeeeeAeeeeeeeew
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeAeeew
+eeeeAeeeeeeeeeew
+eAeeeeeeeeeeeeew
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeeeeew
+eeeeeeeeeeeeeeAw
+eeeeeeeeeeeAeeew
+eeeeeeeeeeeeeeew
+wwwwwwwwwwwwwwww
