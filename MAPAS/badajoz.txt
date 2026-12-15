@@ -2596,6 +2596,69 @@ sprite: casillas/hallazgo
 si_bandera: excavacion_alcazaba
 texto: Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo.
 
+// ---- S11 «Los pavos de Castelar» (Badajoz grande, 15-12; MISIONES/S11_los_pavos_de_castelar.txt). Como las ovejas de
+// Anselmo: el jardinero es la prueba (no tapa el paso); al empezar salen tres pavos por el casco antiguo (pavos_buscados),
+// al tocarlos te siguen y al llevarle los tres quedan en el parque (pavos_castelar). Textos PROVISIONALES.
+COSA 61,44
+tipo: prueba
+sprite: personas/hortelano
+id: jardinero_castelar
+nombre: el jardinero de Castelar
+si_no_bandera: hecha_jardinero_castelar
+pide: pavo_castelar x3
+texto: Jardinero: Tres, criatura, son tres. Y no les grites, que gritan ellos más.
+
+COSA 61,44
+tipo: npc
+sprite: personas/hortelano
+id: jardinero_castelar_despues
+nombre: el jardinero de Castelar
+si_bandera: hecha_jardinero_castelar
+texto: Jardinero: Ahí los tienes, tan anchos. Y la cancela, cerrada. Hoy, por lo menos.
+
+COSA 26,34
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real de Castelar, paseando por la Plaza Alta como un marqués. Te mira, lo piensa y te sigue.
+
+COSA 37,47
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real en mitad de la Plaza de España, con la cola abierta delante de la Catedral. Te sigue sin cerrarla.
+
+COSA 14,24
+tipo: recoger
+sprite: personas/pavo_real
+objeto_mision: pavo_castelar
+sigue: si
+si_bandera: pavos_buscados
+texto: Un pavo real camino del río. Iba para Portugal, pero se lo piensa mejor y te sigue.
+
+// Los tres pavos, ya de vuelta en el parque.
+COSA 63,45
+tipo: cosa
+sprite: personas/pavo_real
+si_bandera: pavos_castelar
+texto: Uno de los tres escapados. Hace como que no te conoce.
+
+COSA 65,45
+tipo: cosa
+sprite: personas/pavo_real
+si_bandera: pavos_castelar
+texto: Un pavo real, de vuelta en su parque. Abre la cola: eso, en pavo, es dar las gracias.
+
+COSA 64,46
+tipo: cosa
+sprite: personas/pavo_real
+si_bandera: pavos_castelar
+texto: El que iba para Portugal. Mira hacia el río de vez en cuando.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.

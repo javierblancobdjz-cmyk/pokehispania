@@ -267,7 +267,14 @@ func guia_activa() -> bool:
 func bandera(nombre: String) -> bool:
 	return bool(datos["banderas"].get(nombre, false))
 
+## Leyendas del cuaderno recién conseguidas y todavía sin avisar (no se guarda: el mapa las avisa en cuanto queda libre).
+var leyendas_nuevas: Array = []
+
 func poner_bandera(nombre: String) -> void:
+	if not bool(datos["banderas"].get(nombre, false)):
+		for l in Datos.leyendas:
+			if str(l.get("bandera", "")) == nombre:
+				leyendas_nuevas.append(str(l.get("id", "")))
 	datos["banderas"][nombre] = true
 	if nombre == "cuaderno":
 		# Al recibir el Cuaderno se apuntan las alimañas que ya se llevan.

@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.13": [
+		{"que": "Los pavos de Castelar", "donde": "Parque de Castelar, en Badajoz. Te llevo junto al jardinero: háblale.", "mirar": "Recado nuevo: se le han escapado tres pavos reales al casco antiguo. Los textos son míos.", "mapa": "badajoz 61,45"},
+		{"que": "Pavos que te siguen", "donde": "Plaza Alta, Plaza de España y camino del río. Te llevo al de la Plaza Alta.", "mirar": "Que al tocarlos vayan detrás de ti por las calles, como las ovejas de Anselmo.", "mapa": "badajoz 26,35"},
+		{"que": "Los pavos, de vuelta", "donde": "Otra vez en Castelar, con los tres detrás.", "mirar": "Que el jardinero dé 40 perras y un caldo y los tres se queden en el parque.", "mapa": "badajoz 61,45"}
+	],
 	"0.6.12": [
 		{"que": "Puertas suaves", "donde": "Cualquier casa. Te llevo a la puerta de la tienda de Badajoz: entra y sal.", "mirar": "El fundido corto a negro y si el sonido de abrir y de cerrar te suena a puerta. No lo he oído.", "mapa": "badajoz 19,46"},
 		{"que": "Cuevas, también suaves", "donde": "La boca de una cueva (la de la Sierra de San Pedro, tras el rastro del lince).", "mirar": "Que funda igual pero sin sonido de puerta, y que no te quedes parado al entrar.", "mapa": "sierra_san_pedro 2,12"},

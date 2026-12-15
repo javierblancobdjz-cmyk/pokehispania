@@ -4821,6 +4821,101 @@
 				"Un azulejo roto, con media estrella dibujada. Lo envuelves en el pañuelo."
 			],
 			"bandera": "cogido_badajoz_38_22"
+		},
+		{
+			"x": 61,
+			"y": 44,
+			"tipo": "prueba",
+			"sprite": "personas/hortelano",
+			"id": "jardinero_castelar",
+			"nombre": "el jardinero de Castelar",
+			"si_no_bandera": "hecha_jardinero_castelar",
+			"pide": "pavo_castelar x3",
+			"texto": [
+				"Jardinero: Tres, criatura, son tres. Y no les grites, que gritan ellos más."
+			],
+			"bandera": "hecha_jardinero_castelar"
+		},
+		{
+			"x": 61,
+			"y": 44,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "jardinero_castelar_despues",
+			"nombre": "el jardinero de Castelar",
+			"si_bandera": "hecha_jardinero_castelar",
+			"texto": [
+				"Jardinero: Ahí los tienes, tan anchos. Y la cancela, cerrada. Hoy, por lo menos."
+			]
+		},
+		{
+			"x": 26,
+			"y": 34,
+			"tipo": "recoger",
+			"sprite": "personas/pavo_real",
+			"objeto_mision": "pavo_castelar",
+			"sigue": "si",
+			"si_bandera": "pavos_buscados",
+			"texto": [
+				"Un pavo real de Castelar, paseando por la Plaza Alta como un marqués. Te mira, lo piensa y te sigue."
+			],
+			"bandera": "cogido_badajoz_26_34"
+		},
+		{
+			"x": 37,
+			"y": 47,
+			"tipo": "recoger",
+			"sprite": "personas/pavo_real",
+			"objeto_mision": "pavo_castelar",
+			"sigue": "si",
+			"si_bandera": "pavos_buscados",
+			"texto": [
+				"Un pavo real en mitad de la Plaza de España, con la cola abierta delante de la Catedral. Te sigue sin cerrarla."
+			],
+			"bandera": "cogido_badajoz_37_47"
+		},
+		{
+			"x": 14,
+			"y": 24,
+			"tipo": "recoger",
+			"sprite": "personas/pavo_real",
+			"objeto_mision": "pavo_castelar",
+			"sigue": "si",
+			"si_bandera": "pavos_buscados",
+			"texto": [
+				"Un pavo real camino del río. Iba para Portugal, pero se lo piensa mejor y te sigue."
+			],
+			"bandera": "cogido_badajoz_14_24"
+		},
+		{
+			"x": 63,
+			"y": 45,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"Uno de los tres escapados. Hace como que no te conoce."
+			]
+		},
+		{
+			"x": 65,
+			"y": 45,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"Un pavo real, de vuelta en su parque. Abre la cola: eso, en pavo, es dar las gracias."
+			]
+		},
+		{
+			"x": 64,
+			"y": 46,
+			"tipo": "cosa",
+			"sprite": "personas/pavo_real",
+			"si_bandera": "pavos_castelar",
+			"texto": [
+				"El que iba para Portugal. Mira hacia el río de vez en cuando."
+			]
 		}
 	],
 	"mirar": [

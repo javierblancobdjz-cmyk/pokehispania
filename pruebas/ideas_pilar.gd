@@ -157,6 +157,7 @@ func _correr() -> void:
 	Datos._noche_forzada = 0
 	M.sin_encuentros = 99999
 	var B: Dictionary = Partida.datos["banderas"]
+	Partida.leyendas_nuevas.clear()
 	for b in ["hecha_salto_leyenda", "visto_guardia_piedra", "cuenta_guardia_piedra", "vencido_vieja_cerezo", "leyenda_avisada_salto_gitano", "leyenda_avisada_vieja_cerezo", "cogido_salto_gitano_22_13", "cuenta_anilla", "hecha_ulpiano"]:
 		B.erase(b)
 	Partida.poner_bandera("cuaderno")
@@ -262,7 +263,7 @@ func _correr() -> void:
 		await cuadros(2)
 		if M.aviso_corto == "Nueva leyenda en el cuaderno":
 			break
-	ok(M.aviso_corto == "Nueva leyenda en el cuaderno" and M.aviso_corto_t > 0.0 and Partida.bandera("leyenda_avisada_salto_gitano"), "sale el aviso «Nueva leyenda en el cuaderno»")
+	ok(M.aviso_corto == "Nueva leyenda en el cuaderno" and M.aviso_corto_t > 0.0 and Partida.leyendas_nuevas.is_empty(), "sale el aviso «Nueva leyenda en el cuaderno»")
 	await foto("pilar_5_aviso_leyenda")
 	M.aviso_corto = ""
 	await cuadros(30)
