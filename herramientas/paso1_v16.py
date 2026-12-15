@@ -249,6 +249,17 @@ for y in range(31, 65):
         if F[y][x] in 'AKm' or (38 <= y <= 40 and 15 <= x <= 17): F[y][x] = 'ǎ'
 for x in range(14, 71):
     if F[63][x] in 'AKHmR': F[63][x] = 'ǎ'
+# Puerta de Palmas: arranca donde acaba el puente; las torres no se pisan y solo se pasa por el arco
+for y in range(16, 26):
+    for x in range(7, 18):
+        if F[y][x] in '§ǒ': F[y][x] = 'ǧ'
+for y in range(16, 20):
+    for x in list(range(7, 11)) + list(range(14, 18)): F[y][x] = '§'
+for o in obj:
+    if o.get('sprite') == 'casillas/puerta_palmas_grande2': o['y'] = 19
+    elif (o['x'], o['y']) == (8, 18): o['y'] = 21
+    elif (o['x'], o['y']) == (9, 19): o['y'] = 22
+    elif o.get('id') == 'obrero_puente': o['x'], o['y'] = 16, 21
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
