@@ -1,11 +1,11 @@
-# Corzuelo · Corzo
+# Corzuelo · Corzo (joven)
 # Dibujo: dibujos/corzuelo.png (se pinta en arte/alimanas/corzuelo.txt)
 # Sale en: siberia_jaras (niveles 3 a 5); jaral (niveles 5 a 7); sierra_san_pedro (niveles 10 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: corzuelo
 nombre: Corzuelo
-nombre_comun: Corzo
+nombre_comun: Corzo (joven)
 nombre_latin: Capreolus capreolus
 
 # tipo: uno de datos/tipos.json
@@ -13,11 +13,11 @@ tipo: planta
 # rareza: comun, muy_rara, rara
 rareza: rara
 # etapa: adulto, cría, joven
-etapa: adulto
+etapa: joven
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
-evoluciona_a: 
+evoluciona_a: ladracorzo
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 0
+nivel_evolucion: 22
 
 vida: 58
 ataque: 56

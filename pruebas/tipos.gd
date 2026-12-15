@@ -238,7 +238,7 @@ func _correr() -> void:
 			var niv: int = int(par["nivel"])
 			if atq.is_empty() or (int(atq["potencia"]) >= 70 and niv < 16):
 				mal.append("%s (%s al nivel %d)" % [id, str(par), niv])
-	ok(mal.is_empty() and Datos.orden_alimanas.size() == 55, "las diez alimañas nuevas tienen tipo, dibujo, ficha con fuente y ataques, y ninguno de fuerza 70 o más antes del nivel 16 %s" % str(mal))
+	ok(mal.is_empty() and Datos.orden_alimanas.size() == 64, "las diez alimañas nuevas tienen tipo, dibujo, ficha con fuente y ataques, y ninguno de fuerza 70 o más antes del nivel 16 %s" % str(mal))
 	var at_bien := true
 	for par in [["picadura", "bicho", 45, ""], ["chirrido", "bicho", 0, "baja_precision"], ["bola_estiercol", "bicho", 60, ""], ["rezo_mantis", "bicho", 0, "sube_ataque"], ["pelos_urticantes", "bicho", 55, "baja_defensa"], ["pinzas", "bicho", 75, ""], ["aguijon_alacran", "bicho", 80, "aturde"], ["plumas_fuego", "fuego", 60, "primero"], ["piel_salamandra", "fuego", 0, "sube_defensa"]]:
 		var q: Dictionary = Datos.ataques.get(par[0], {})
@@ -265,7 +265,11 @@ func _correr() -> void:
 		for en in Datos.encuentros[z]:
 			if nuevas.has(en["id"]):
 				donde[en["id"]] = donde.get(en["id"], []) + [z]
-	ok(donde.size() == 9 and not donde.has("alacranzo") and (donde["chispero"] as Array).has("vegas_rio") and (donde["fuegandra"] as Array) == ["sierra_san_pedro"] and (donde["bolotero"] as Array).has("dehesa") and (donde["cornudin"] as Array).has("sierra_san_pedro"), "nueve salen ya por el campo (el Alacranzo espera a Monfragüe): %s" % str(donde))
+	# Desde la revisión biológica (15-12) la salamandra y el ciervo volante salen en su forma joven (Salamandrín, Gusarrón).
+	var sierra_ids: Array = []
+	for en in Datos.encuentros["sierra_san_pedro"]:
+		sierra_ids.append(str(en["id"]))
+	ok(donde.size() == 7 and not donde.has("alacranzo") and not donde.has("fuegandra") and not donde.has("cornudin") and sierra_ids.has("salamandrin") and sierra_ids.has("gusarron") and (donde["chispero"] as Array).has("vegas_rio") and (donde["bolotero"] as Array).has("dehesa"), "siete salen ya por el campo; la salamandra y el ciervo volante, en su forma joven; el Alacranzo espera a Monfragüe: %s" % str(donde))
 
 	# ---------------- 3 ter. El rótulo del mapa dice el tipo de la zona
 	await en("sierra_san_pedro", 2, 27, "arriba")

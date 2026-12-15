@@ -1,5 +1,12 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.49": [
+		{"que": "Nueve formas nuevas", "donde": "En el Cuaderno, de la 56 a la 64: rana, corzo, salamandra, procesionaria y ciervo volante.", "mirar": "Cada familia tiene ya tres formas. Nombres y dibujos provisionales: di cuáles cambias."},
+		{"que": "La rana crece en tres pasos", "donde": "Río de Badajoz y Vegas: captura una Cuchareta y súbela al nivel 5, y luego al 10.", "mirar": "Renacuajo, Saltacola (con patas y cola) y Charquera. El Lengüetazo lo aprende al ser Saltacola."},
+		{"que": "Con la caña, solo peces", "donde": "Pesca en el río de Badajoz, las Vegas, el Tajo o el Jerte.", "mirar": "Ya no pican galápagos ni martín pescador: solo barbos. Los galápagos siguen en las orillas."},
+		{"que": "Crías donde tocan", "donde": "Siberia y jaral: corcino. Sierra de San Pedro: Salamandrín de noche y Gusarrón. Charca de la dehesa.", "mirar": "En la charca ya no hay barbo: salen Saltacola y, rara, la larva de salamandra."},
+		{"que": "Textos de la revisión", "donde": "Cuaderno: fichas de Fuegandra, Orejarroja y la procesionaria.", "mirar": "La salamandra ya no habla de fuego ni de leyendas. La Orejarroja: invasora, nunca se suelta."}
+	],
 	"0.6.48": [
 		{"que": "Menos retos al verte", "donde": "En todas las rutas queda uno por mapa (tres en el laberinto de cerezos). Mira la dehesa del norte.", "mirar": "Los demás no te paran: llevan un bocadillo pequeño de combate y pelean solo si les hablas.", "mapa": "dehesa_norte 18,13"},
 		{"que": "Menos encuentros en la hierba", "donde": "En cualquier hierba alta. La mata que se mueve sigue dando encuentro seguro.", "mirar": "Saltan casi la mitad de alimañas que antes al andar por la hierba."},

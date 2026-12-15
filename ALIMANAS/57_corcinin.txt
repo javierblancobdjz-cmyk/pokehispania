@@ -1,0 +1,37 @@
+# Corcinín · Corzo (cría)
+# Dibujo: dibujos/corcinin.png (se pinta en arte/alimanas/corcinin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: corcinin
+nombre: Corcinín
+nombre_comun: Corzo (cría)
+nombre_latin: Capreolus capreolus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: corzuelo
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 10
+
+vida: 42
+ataque: 40
+defensa: 36
+velocidad: 58
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hojarasca:3 | carrera:6 | bellotazo:10 | ramoneo:13 | topetazo:17 | cuerna_nueva:26
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bosques y matorrales con claros; pasa sus primeros días tumbado y quieto entre la hierba alta
+comportamiento: La madre lo deja escondido y vuelve a darle de mamar; su pelo moteado de blanco lo disimula
+dato: Si encuentras un corcino solo, no lo toques: no está abandonado, su madre anda cerca
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), ficha del corzo (Mateos-Quesada, 2017): grupos de madre y crías. Revisión biológica de la probadora (14-12-2026): «corcino moteado». Lo de no tocarlo, sin contrastar hoy en fuente

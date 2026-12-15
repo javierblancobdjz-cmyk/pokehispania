@@ -31,7 +31,7 @@ capturable: si
 # salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
 salvaje: si
 
-habitat: Bosques húmedos y sombríos, cerca de arroyos o charcas donde deja sus larvas
+habitat: Umbrías húmedas y bosques sombríos, cerca de arroyos o charcas donde deja sus larvas
 comportamiento: Sale de noche, sobre todo si llueve; de día se esconde bajo piedras y troncos; come lombrices, arañas y escarabajos
-dato: Sus colores negro y amarillo avisan de que es tóxica. No pone huevos: pare larvas vivas, normalmente 30 o 40. Los antiguos creían que el fuego no la quemaba
-fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha salsal), abierta el 15-12-2026. La creencia del fuego: solo Wikipedia, sin contrastar en otra fuente
+dato: Sus colores negro y amarillo avisan de que es tóxica. No pone huevos: pare larvas vivas, normalmente 30 o 40
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha salsal), abierta el 15-12-2026

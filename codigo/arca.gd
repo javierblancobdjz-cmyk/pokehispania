@@ -35,6 +35,7 @@ var azar := RandomNumberGenerator.new()
 var creador := false
 var bichos: Array = []       ## uno por alimaña del arca: {ind, x, y (0..1 dentro del prado), tx, ty, estado, t, mira, fase}
 var prado := 0
+var hoja := 0  ## hoja de la vista ordenada que se está viendo
 var ordenadas := false
 var ficha: Dictionary = {}   ## {de: "arca" | "equipo", ind}; vacío = cerrada
 var boton := 0
@@ -304,32 +305,58 @@ func de_especie(especie: String) -> Dictionary:
 
 ## Las casillas de «Ordenadas»: [{esp, r, flecha (lleva flecha delante), fam (caja de su familia, solo la primera)}].
 func celdas() -> Array:
+	var todas: Array = celdas_todas()
+	var n := 1
+	for c in todas:
+		n = maxi(n, int(c["hoja"]) + 1)
+	hoja = clampi(hoja, 0, n - 1)
+	return todas.filter(func(c): return int(c["hoja"]) == hoja)
+
+## Cuántas hojas ocupa la vista ordenada (una si todo cabe a buen tamaño).
+func hojas() -> int:
+	var n := 1
+	for c in celdas_todas():
+		n = maxi(n, int(c["hoja"]) + 1)
+	return n
+
+func cambia_hoja(paso: int) -> void:
+	var n := hojas()
+	hoja = (hoja + paso + n) % n
+	cursor = clampi(cursor, 0, maxi(0, lista().size() - 1))
+
+## Todas las casillas de la vista ordenada, cada una con su «hoja». La casilla encoge de 52 hasta 30 para que quepa todo
+## en una hoja; si ni así cabe (desde las 64 alimañas del 15-12), se queda en 30 y lo que no cabe pasa a la hoja siguiente.
+func celdas_todas() -> Array:
 	var pr: Rect2 = plan()["prado"]
 	var dentro := pr.grow(-7.0)
 	dentro.size.y -= 14.0  # el renglón de abajo
 	var fams: Array = familias()
 	var res: Array = []
 	var c := 52.0
-	while c >= 24.0:
+	while true:
 		res = []
 		var fl := c * 0.24
 		var alto := c + 13.0 + 6.0
 		var x := dentro.position.x
 		var y := dentro.position.y
+		var h := 0
 		for fam in fams:
 			var n: int = (fam as Array).size()
 			var an := n * c + (n - 1) * fl + 6.0
 			if x > dentro.position.x and x + an > dentro.end.x + 0.5:
 				x = dentro.position.x
 				y += alto + 5.0
+				if y + alto > dentro.end.y + 0.5:
+					h += 1
+					y = dentro.position.y
 			for k in n:
 				var r := Rect2(x + 3.0 + k * (c + fl), y + 3.0, c, c)
-				var celda := {"esp": str(fam[k]), "r": r, "flecha": k > 0}
+				var celda := {"esp": str(fam[k]), "r": r, "flecha": k > 0, "hoja": h}
 				if k == 0:
 					celda["fam"] = Rect2(x, y, an, alto)
 				res.append(celda)
 			x += an + 5.0
-		if y + alto <= dentro.end.y + 0.5:
+		if h == 0 or c <= 30.0:
 			break
 		c -= 2.0
 	return res
@@ -562,6 +589,13 @@ func toque(p: Vector2) -> void:
 		if (pl["sig"] as Rect2).grow(5.0).has_point(p):
 			cambia_prado(1)
 			return
+	if ordenadas and hojas() > 1:
+		if (pl["ant"] as Rect2).grow(5.0).has_point(p):
+			cambia_hoja(-1)
+			return
+		if (pl["sig"] as Rect2).grow(5.0).has_point(p):
+			cambia_hoja(1)
+			return
 	if not (pl["prado"] as Rect2).has_point(p):
 		return
 	if ordenadas:
@@ -685,6 +719,10 @@ func _draw() -> void:
 	if not ordenadas and prados() > 1:
 		pildora(pl["ant"], "◀", 10.0, UI.TARJETA, UI.T_TINTA)
 		pildora(pl["pag"], "Prado %d de %d" % [prado + 1, prados()], 10.0, UI.TARJETA, UI.T_TINTA)
+		pildora(pl["sig"], "▶", 10.0, UI.TARJETA, UI.T_TINTA)
+	elif ordenadas and hojas() > 1:
+		pildora(pl["ant"], "◀", 10.0, UI.TARJETA, UI.T_TINTA)
+		pildora(pl["pag"], "Hoja %d de %d" % [hoja + 1, hojas()], 10.0, UI.TARJETA, UI.T_TINTA)
 		pildora(pl["sig"], "▶", 10.0, UI.TARJETA, UI.T_TINTA)
 	elif not ordenadas:
 		var f: Rect2 = pl["fila"]

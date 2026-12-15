@@ -1,0 +1,37 @@
+# Saltacola · Rana común (con patas y cola)
+# Dibujo: dibujos/saltacola.png (se pinta en arte/alimanas/saltacola.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: saltacola
+nombre: Saltacola
+nombre_comun: Rana común (con patas y cola)
+nombre_latin: Pelophylax perezi
+
+# tipo: uno de datos/tipos.json
+tipo: agua
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: charquera
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 10
+
+vida: 37
+ataque: 36
+defensa: 36
+velocidad: 52
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: chapuzon:1 | embestida:3 | lenguetazo:5 | croar:10 | coletazo:13 | remolino:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Charcas, arroyos y orillas tranquilas; todavía dentro del agua o en el mismo borde
+comportamiento: Ya tiene las cuatro patas pero conserva la cola, que se le irá encogiendo; empieza a asomarse a la orilla
+dato: Es la misma rana a medio camino: al renacuajo le salen primero las patas de atrás, luego las de delante, y al final pierde la cola
+fuente: Revisión biológica de la probadora (14-12-2026): «metamórfico con patas y cola». El orden en que salen las patas, sin contrastar hoy en otra fuente

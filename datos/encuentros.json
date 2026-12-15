@@ -71,7 +71,7 @@
 			"nivel_max": 4
 		},
 		{
-			"id": "corzuelo",
+			"id": "corcinin",
 			"peso": 6,
 			"nivel_min": 3,
 			"nivel_max": 5
@@ -117,7 +117,7 @@
 	],
 	"badajoz_pesca": [
 		{
-			"id": "galapozo",
+			"id": "barbillo",
 			"peso": 100,
 			"nivel_min": 3,
 			"nivel_max": 6
@@ -205,7 +205,7 @@
 			"nivel_max": 6
 		},
 		{
-			"id": "corzuelo",
+			"id": "corcinin",
 			"peso": 6,
 			"nivel_min": 5,
 			"nivel_max": 7
@@ -239,19 +239,7 @@
 	"vegas_pesca": [
 		{
 			"id": "barbillo",
-			"peso": 60,
-			"nivel_min": 3,
-			"nivel_max": 6
-		},
-		{
-			"id": "galapozo",
-			"peso": 22,
-			"nivel_min": 3,
-			"nivel_max": 6
-		},
-		{
-			"id": "orejarroja",
-			"peso": 18,
+			"peso": 100,
 			"nivel_min": 3,
 			"nivel_max": 6
 		}
@@ -396,22 +384,28 @@
 	],
 	"dehesa_charca": [
 		{
-			"id": "charquera",
-			"peso": 45,
+			"id": "saltacola",
+			"peso": 32,
 			"nivel_min": 8,
+			"nivel_max": 9
+		},
+		{
+			"id": "charquera",
+			"peso": 28,
+			"nivel_min": 10,
 			"nivel_max": 10
 		},
 		{
 			"id": "galapozo",
-			"peso": 30,
+			"peso": 32,
 			"nivel_min": 8,
 			"nivel_max": 10
 		},
 		{
-			"id": "barbillo",
-			"peso": 25,
+			"id": "branquilla",
+			"peso": 8,
 			"nivel_min": 8,
-			"nivel_max": 11
+			"nivel_max": 9
 		}
 	],
 	"sierra_san_pedro": [
@@ -466,11 +460,11 @@
 		{
 			"id": "procesiona",
 			"peso": 6,
-			"nivel_min": 9,
-			"nivel_max": 10
+			"nivel_min": 7,
+			"nivel_max": 7
 		},
 		{
-			"id": "cornudin",
+			"id": "gusarron",
 			"peso": 3,
 			"nivel_min": 10,
 			"nivel_max": 11
@@ -490,7 +484,7 @@
 			"solo_noche": true
 		},
 		{
-			"id": "fuegandra",
+			"id": "salamandrin",
 			"peso": 4,
 			"nivel_min": 10,
 			"nivel_max": 12,
@@ -520,13 +514,7 @@
 	"tajo_pesca": [
 		{
 			"id": "barbillo",
-			"peso": 60,
-			"nivel_min": 9,
-			"nivel_max": 11
-		},
-		{
-			"id": "galapozo",
-			"peso": 28,
+			"peso": 100,
 			"nivel_min": 9,
 			"nivel_max": 11
 		}
@@ -847,19 +835,7 @@
 	"jerte_pesca": [
 		{
 			"id": "barbillo",
-			"peso": 60,
-			"nivel_min": 16,
-			"nivel_max": 18
-		},
-		{
-			"id": "pescadin",
-			"peso": 25,
-			"nivel_min": 16,
-			"nivel_max": 18
-		},
-		{
-			"id": "galapozo",
-			"peso": 15,
+			"peso": 100,
 			"nivel_min": 16,
 			"nivel_max": 18
 		}
@@ -1049,8 +1025,8 @@
 		{
 			"id": "procesiona",
 			"peso": 4,
-			"nivel_min": 9,
-			"nivel_max": 10
+			"nivel_min": 7,
+			"nivel_max": 7
 		},
 		{
 			"id": "granduque",

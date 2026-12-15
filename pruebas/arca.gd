@@ -431,16 +431,20 @@ func _correr() -> void:
 	for f in fams:
 		n_esp += (f as Array).size()
 	ok(fams.size() == 38 and n_esp == total and fams[0] == ["raposin", "rabascua", "rabolumbre"] and fams[1][0] == "chapotin" and fams[2][0] == "ocelin" and (fams[3] as Array).size() == 3 and (fams.back() as Array).size() == 1, "38 familias (28 y las diez sueltas del 15-12): primero las tres iniciales, luego las que evolucionan y al final las sueltas")
-	var cs: Array = a.celdas()
+	var cs: Array = a.celdas_todas()  # desde las 64 alimañas (15-12) la vista ordenada va por hojas
 	var pr2: Rect2 = a.plan()["prado"]
-	var bien := cs.size() == total
+	var bien: bool = cs.size() == total and a.hojas() >= 1 and a.hojas() <= 3 and a.celdas().size() < total + 1
 	for i in cs.size():
 		if not pr2.encloses(cs[i]["r"]):
 			bien = false
 		for j in range(i + 1, cs.size()):
-			if (cs[i]["r"] as Rect2).intersects(cs[j]["r"]):
+			if int(cs[i]["hoja"]) == int(cs[j]["hoja"]) and (cs[i]["r"] as Rect2).intersects(cs[j]["r"]):
 				bien = false
-	ok(a.ordenadas and bien and str(cs[0]["esp"]) == "raposin" and str(cs[1]["esp"]) == "rabascua" and bool(cs[1]["flecha"]) and not bool(cs[0]["flecha"]) and float(cs[0]["r"].size.x) >= 30.0, "se abre en «Ordenadas»: las %d caben en el prado sin pisarse, cada familia en fila con su flecha (casilla de %d)" % [total, int(cs[0]["r"].size.x)])
+	var h0: int = a.hoja
+	a.cambia_hoja(1)
+	bien = bien and (a.hojas() == 1 or (a.hoja != h0 and str(a.celdas()[0]["esp"]) != "raposin"))
+	a.hoja = 0
+	ok(a.ordenadas and bien and str(cs[0]["esp"]) == "raposin" and str(cs[1]["esp"]) == "rabascua" and bool(cs[1]["flecha"]) and not bool(cs[0]["flecha"]) and float(cs[0]["r"].size.x) >= 30.0, "se abre en «Ordenadas»: las %d caben en el prado (por hojas) sin pisarse, cada familia en fila con su flecha (casilla de %d)" % [total, int(cs[0]["r"].size.x)])
 	await foto("6_creador_ordenadas")
 	var c_hozon: Rect2
 	for c in cs:
@@ -474,7 +478,7 @@ func _correr() -> void:
 		a.H = forma[1]
 		a.apaisado = forma[2]
 		var p2: Dictionary = a.plan()
-		var c2: Array = a.celdas()
+		var c2: Array = a.celdas_todas()
 		for c in c2:
 			if not (p2["prado"] as Rect2).encloses(c["r"]) or float(c["r"].size.x) < 26.0:
 				formas_bien = false

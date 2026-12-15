@@ -1,6 +1,6 @@
 # Varetón · Ciervo ibérico (joven)
 # Dibujo: dibujos/vareton.png (se pinta en arte/alimanas/vareton.txt)
-# Sale en: sierra_san_pedro (niveles 10 a 11)
+# Sale en: sierra_san_pedro (niveles 10 a 11); claro_conejos (niveles 10 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: vareton

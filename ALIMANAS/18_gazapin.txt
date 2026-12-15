@@ -1,6 +1,6 @@
 # Gazapín · Conejo
 # Dibujo: dibujos/gazapin.png (se pinta en arte/alimanas/gazapin.txt)
-# Sale en: badajoz_rio (niveles 2 a 4); dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11); riberos_tajo (niveles 11 a 12); garrovillas_dehesa (niveles 11 a 12); jaral_tajo (niveles 12 a 13); salto_gitano (niveles 13 a 14); via_plata (niveles 15 a 16); jerte_cerezos (niveles 16 a 17); murallas_huecos (niveles 3 a 5); alcazaba_jardines (niveles 3 a 5); valdepasillas_parque (niveles 3 a 5); dehesa_olivenza (niveles 4 a 6); cerezal (niveles 17 a 19)
+# Sale en: badajoz_rio (niveles 2 a 4); dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11); riberos_tajo (niveles 11 a 12); garrovillas_dehesa (niveles 11 a 12); jaral_tajo (niveles 12 a 13); salto_gitano (niveles 13 a 14); via_plata (niveles 15 a 16); jerte_cerezos (niveles 16 a 17); murallas_huecos (niveles 3 a 5); alcazaba_jardines (niveles 3 a 5); valdepasillas_parque (niveles 3 a 5); dehesa_olivenza (niveles 4 a 6); cerezal (niveles 17 a 19); claro_conejos (niveles 9 a 11)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: gazapin

@@ -1,0 +1,37 @@
+# Branquilla · Salamandra común (larva)
+# Dibujo: dibujos/branquilla.png (se pinta en arte/alimanas/branquilla.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: branquilla
+nombre: Branquilla
+nombre_comun: Salamandra común (larva)
+nombre_latin: Salamandra salamandra
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: salamandrin
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 10
+
+vida: 30
+ataque: 30
+defensa: 34
+velocidad: 30
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | chispa:4 | piel_salamandra:8 | mordisco:12 | bufido:15 | salto_candela:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Arroyos, fuentes y charcas de agua limpia y fresca, donde la madre deja las larvas
+comportamiento: Vive dentro del agua y respira por unas branquias con forma de plumero que le salen a los lados de la cabeza; caza bichos pequeños del fondo
+dato: No nace de un huevo: la salamandra pare las larvas ya formadas, normalmente 30 o 40. Al crecer pierde las branquias y sale a tierra
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha salsal): pare larvas vivas. Revisión biológica de la probadora (14-12-2026): «larva con branquias externas»

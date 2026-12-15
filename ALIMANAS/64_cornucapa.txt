@@ -1,0 +1,37 @@
+# Cornucapa · Ciervo volante (pupa)
+# Dibujo: dibujos/cornucapa.png (se pinta en arte/alimanas/cornucapa.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: cornucapa
+nombre: Cornucapa
+nombre_comun: Ciervo volante (pupa)
+nombre_latin: Lucanus cervus
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: cornudin
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 24
+
+vida: 48
+ataque: 30
+defensa: 74
+velocidad: 8
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | picadura:4 | bufido:7 | cornada:12 | pinzas:16 | topetazo:21
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bajo tierra, junto a la madera donde creció, dentro de una cámara que ella misma se fabrica
+comportamiento: No come ni se mueve: dentro se está formando el escarabajo, y ya se le notan las mandíbulas
+dato: El escarabajo termina de formarse meses antes de salir, y espera bajo tierra hasta el verano
+fuente: Revisión biológica de la probadora (14-12-2026): fase de pupa. La cámara bajo tierra y la espera hasta el verano, sin contrastar hoy en fuente

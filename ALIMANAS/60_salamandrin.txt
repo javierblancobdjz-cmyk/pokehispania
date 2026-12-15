@@ -1,0 +1,37 @@
+# Salamandrín · Salamandra común (juvenil)
+# Dibujo: dibujos/salamandrin.png (se pinta en arte/alimanas/salamandrin.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: salamandrin
+nombre: Salamandrín
+nombre_comun: Salamandra común (juvenil)
+nombre_latin: Salamandra salamandra
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: joven
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: fuegandra
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 22
+
+vida: 40
+ataque: 42
+defensa: 48
+velocidad: 32
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | chispa:4 | piel_salamandra:8 | mordisco:12 | bufido:15 | salto_candela:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Umbrías húmedas: bajo piedras, troncos y hojarasca, cerca del agua donde nació
+comportamiento: Ya respira fuera del agua y lleva los colores de la adulta en pequeño; sale de noche, sobre todo si llueve
+dato: El negro y el amarillo avisan de que su piel es tóxica. Se mira sin cogerla
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha salsal): hábitos y toxicidad de la especie. Revisión biológica de la probadora (14-12-2026): fase juvenil

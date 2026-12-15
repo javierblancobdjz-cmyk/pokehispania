@@ -33,5 +33,5 @@ salvaje: si
 
 habitat: Aguas tranquilas con plantas, sobre todo cerca de las ciudades: estanques, charcas, embalses y ríos
 comportamiento: Toma el sol en orillas y troncos y echa de los mejores sitios a los galápagos de aquí; come de todo
-dato: ES INVASORA. Vino de América como mascota y la gente la soltó. Crece más, cría más y come de todo, así que les quita el sitio al galápago leproso y al europeo. Soltarla está prohibido: las mascotas no se sueltan
+dato: ES INVASORA. Vino de América como mascota y la gente la soltó. Crece más, cría más y come de todo, así que les quita el sitio al galápago leproso y al europeo. Soltarla está prohibido: las mascotas no se sueltan. Si capturas una, nunca la sueltes en el campo
 fuente: Catálogo Español de Especies Exóticas Invasoras (Real Decreto 630/2013), ficha de MITECO; Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha trascr), abiertas el 13-12-2026

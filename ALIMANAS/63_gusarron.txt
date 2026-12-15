@@ -1,0 +1,37 @@
+# Gusarrón · Ciervo volante (larva)
+# Dibujo: dibujos/gusarron.png (se pinta en arte/alimanas/gusarron.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: gusarron
+nombre: Gusarrón
+nombre_comun: Ciervo volante (larva)
+nombre_latin: Lucanus cervus
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: cría
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: cornucapa
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 12
+
+vida: 46
+ataque: 36
+defensa: 42
+velocidad: 14
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | picadura:4 | bufido:7 | cornada:12 | pinzas:16 | topetazo:21
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Dentro de tocones y raíces de roble y otros árboles de hoja ancha, en madera muerta y podrida
+comportamiento: Come madera podrida y crece muy despacio, enroscada
+dato: Pasa así de uno a siete años antes de hacerse escarabajo. Por eso la madera muerta del bosque no es basura: es su casa
+fuente: MITECO, Bases ecológicas preliminares para la conservación: Invertebrados, ficha de Lucanus cervus, abierta el 15-12-2026

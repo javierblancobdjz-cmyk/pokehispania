@@ -226,6 +226,42 @@
 		"cornudin": {
 			"gesto": "ladeo",
 			"frase": "{n} abre las mandíbulas despacio y las vuelve a cerrar."
+		},
+		"saltacola": {
+			"gesto": "salto",
+			"frase": "{n} da un saltito torpe. La cola todavía le estorba."
+		},
+		"corcinin": {
+			"gesto": "ladeo",
+			"frase": "{n} se queda muy quieto, como si no estuviera."
+		},
+		"ladracorzo": {
+			"gesto": "salto",
+			"frase": "{n} suelta un ladrido ronco. Parece un perro, pero no lo es."
+		},
+		"branquilla": {
+			"gesto": "sacudida",
+			"frase": "{n} mueve sus branquias de plumero. Necesita agua limpia."
+		},
+		"salamandrin": {
+			"gesto": "ladeo",
+			"frase": "{n} busca la sombra húmeda. El sol no le gusta."
+		},
+		"capullona": {
+			"gesto": "sacudida",
+			"frase": "{n} no se mueve. Por dentro está cambiando entera."
+		},
+		"pinomota": {
+			"gesto": "salto",
+			"frase": "{n} revolotea hacia la luz. Tiene pocos días y mucha prisa."
+		},
+		"gusarron": {
+			"gesto": "sacudida",
+			"frase": "{n} se enrosca. Lleva años comiendo madera podrida."
+		},
+		"cornucapa": {
+			"gesto": "ladeo",
+			"frase": "{n} está quieta. Ya se le adivinan las mandíbulas."
 		}
 	}
 }

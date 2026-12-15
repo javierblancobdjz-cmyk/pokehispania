@@ -1,6 +1,6 @@
 # Procesiona · Procesionaria del pino (oruga)
 # Dibujo: dibujos/procesiona.png (se pinta en arte/alimanas/procesiona.txt)
-# Sale en: sierra_san_pedro (niveles 9 a 10)
+# Sale en: sierra_san_pedro (niveles 9 a 10); claro_conejos (niveles 9 a 10)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: procesiona
@@ -13,11 +13,11 @@ tipo: bicho
 # rareza: comun, muy_rara, rara
 rareza: comun
 # etapa: adulto, cría, joven
-etapa: adulto
+etapa: cría
 # evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
-evoluciona_a: 
+evoluciona_a: capullona
 # nivel_evolucion: nivel al que cambia; 0 si no cambia
-nivel_evolucion: 0
+nivel_evolucion: 8
 
 vida: 36
 ataque: 40

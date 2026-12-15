@@ -1,6 +1,6 @@
 # Gabatín · Ciervo ibérico (cría)
 # Dibujo: dibujos/gabatin.png (se pinta en arte/alimanas/gabatin.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6); sierra_san_pedro (niveles 9 a 9)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6); sierra_san_pedro (niveles 9 a 9); claro_conejos (niveles 9 a 9)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: gabatin

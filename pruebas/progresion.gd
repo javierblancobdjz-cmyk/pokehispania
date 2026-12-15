@@ -209,7 +209,7 @@ func _datos() -> void:
 		if int(Datos.ataques[id]["potencia"]) == 0 and not Alimana.CAMBIOS.has(e):
 			raros.append(id)
 	ok(raros.is_empty() and por_efecto.size() == 8, "los ocho efectos están en uso y no hay ninguno desconocido: %s %s" % [str(por_efecto), str(raros)])
-	ok(Datos.orden_alimanas.size() == 55 and not Datos.alimanas.has("barbazon"), "hay 55 alimañas (con las diez del 15-12; antes 45: (las 38, las tres del zorro y las cuatro aves de Tajo arriba) y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
+	ok(Datos.orden_alimanas.size() == 64 and not Datos.alimanas.has("barbazon"), "hay 64 alimañas (con las diez del 15-12 y las nueve formas de la revisión biológica; antes 45: (las 38, las tres del zorro y las cuatro aves de Tajo arriba) y Barbazón sigue fuera (%d)" % Datos.orden_alimanas.size())
 	var sin_dibujo: Array = []
 	for id in ["navajero", "gabatin", "vareton", "crotorin", "perdigon", "rastrojin", "cuchareta", "ululin"]:
 		var txt := FileAccess.get_file_as_string("res://arte/alimanas/%s.txt" % id)
@@ -391,7 +391,7 @@ func _maquina() -> void:
 
 func _evoluciones() -> void:
 	var cadenas := [["pincelin", "pardillama", 14], ["pardillama", "lincandela", 28], ["chapotin", "nutrio", 14], ["nutrio", "lutragua", 28], ["ocelin", "jaralagarto", 14], ["jaralagarto", "dragojara", 28],
-		["rayon", "hozon", 14], ["hozon", "navajero", 28], ["gabatin", "vareton", 10], ["vareton", "berreon", 22], ["crotorin", "crotora", 12], ["perdigon", "patirroja", 9], ["rastrojin", "barbona", 18], ["cuchareta", "charquera", 7], ["ululin", "granduque", 18]]
+		["rayon", "hozon", 14], ["hozon", "navajero", 28], ["gabatin", "vareton", 10], ["vareton", "berreon", 22], ["crotorin", "crotora", 12], ["perdigon", "patirroja", 9], ["rastrojin", "barbona", 18], ["cuchareta", "saltacola", 5], ["saltacola", "charquera", 10], ["corcinin", "corzuelo", 10], ["corzuelo", "ladracorzo", 22], ["branquilla", "salamandrin", 10], ["salamandrin", "fuegandra", 22], ["procesiona", "capullona", 8], ["capullona", "pinomota", 16], ["gusarron", "cornucapa", 12], ["cornucapa", "cornudin", 24], ["ululin", "granduque", 18]]
 	var mal: Array = []
 	for c in cadenas:
 		var antes := Alimana.crear(c[0], c[2] - 2)
@@ -400,15 +400,15 @@ func _evoluciones() -> void:
 		var ev: Array = Alimana.ganar_exp(justo, Alimana.exp_para_subir(c[2] - 1))
 		if antes["especie"] != c[0] or justo["especie"] != c[1] or justo["nivel"] != c[2] or not ev.any(func(e): return e["tipo"] == "etapa") or justo["vida"] != Alimana.vida_max(justo):
 			mal.append(c)
-	ok(mal.is_empty(), "las 15 evoluciones cambian justo a su nivel (iniciales 14 y 28; Rayón 14, Hozón 28; Gabatín 10, Varetón 22; Crotorín 12; Perdigón 9; Rastrojín 18; Cuchareta 7; Ululín 18) %s" % str(mal))
+	ok(mal.is_empty(), "las 24 evoluciones cambian justo a su nivel (iniciales 14 y 28; Rayón 14, Hozón 28; Gabatín 10, Varetón 22; Crotorín 12; Perdigón 9; Rastrojín 18; Ululín 18; y las cinco familias de tres formas de la revisión biológica) %s" % str(mal))
 	var finales: Array = []
 	for id in ["lincandela", "lutragua", "dragojara", "navajero", "berreon", "crotora", "patirroja", "barbona", "charquera", "granduque"]:
 		if str(Datos.alimanas[id]["evoluciona_a"]) != "":
 			finales.append(id)
 	ok(finales.is_empty(), "las formas finales no cambian más")
-	var c7 := Alimana.crear("cuchareta", 6)
-	Alimana.ganar_exp(c7, Alimana.exp_para_subir(6))
-	ok(c7["especie"] == "charquera" and c7["ataques"] == ["chapuzon", "embestida", "lenguetazo"], "Cuchareta aprende Lengüetazo justo al hacerse Charquera")
+	var c7 := Alimana.crear("cuchareta", 4)
+	Alimana.ganar_exp(c7, Alimana.exp_para_subir(4))
+	ok(c7["especie"] == "saltacola" and c7["ataques"] == ["chapuzon", "embestida", "lenguetazo"], "Cuchareta aprende Lengüetazo justo al hacerse Saltacola (nivel 5)")
 	# Sin elegir (rivales y llamadas de siempre): el quinto echa al más antiguo, como antes.
 	var gz := Alimana.crear("gazapin", 14)
 	var ev2: Array = Alimana.ganar_exp(gz, Alimana.exp_para_subir(14))
@@ -668,12 +668,12 @@ func _quinto_ataque() -> void:
 
 func _evolucion_en_combate() -> void:
 	var marca := vistos.size()
-	var c := solo("cuchareta", 6)
-	c["exp"] = Alimana.exp_para_subir(6) - 1
+	var c := solo("cuchareta", 4)
+	c["exp"] = Alimana.exp_para_subir(4) - 1
 	Partida.poner_bandera("cuaderno")
 	var rival := Alimana.crear("gabatin", 3)
 	fotos["¡Ha salido Gabatín!"] = "5_nueva_en_combate"
-	fotos["Ahora es Charquera."] = "3_evolucion_nueva"
+	fotos["Ahora es Saltacola."] = "3_evolucion_nueva"
 	var bajo := {"hecho": false}
 	var decide := func(cc, t) -> int:
 		if str(t.opciones[0]) == "Luchar" and not bajo["hecho"]:
@@ -681,7 +681,7 @@ func _evolucion_en_combate() -> void:
 			cc.rival["vida"] = 1
 		return 0
 	var res: String = await combate(rival, true, decide)
-	ok(res == "victoria" and c["especie"] == "charquera" and dicho("¡Cuchareta ha crecido!", marca) and dicho("Ahora es Charquera.", marca) and dicho("¡Cuchareta aprende Lengüetazo!", marca) and str(Partida.datos["cuaderno"].get("charquera", "")) == "capturada", "una Cuchareta que llega al 7 en combate crece a Charquera, aprende Lengüetazo y queda en el Cuaderno")
+	ok(res == "victoria" and c["especie"] == "saltacola" and dicho("¡Cuchareta ha crecido!", marca) and dicho("Ahora es Saltacola.", marca) and dicho("¡Cuchareta aprende Lengüetazo!", marca) and str(Partida.datos["cuaderno"].get("saltacola", "")) == "capturada", "una Cuchareta que llega al 5 en combate crece a Saltacola, aprende Lengüetazo y queda en el Cuaderno")
 	# Inicial al 14, con el quinto ataque por medio: primero se pregunta (con su nombre de entonces) y después crece.
 	marca = vistos.size()
 	var p := solo("pincelin", 14, ["zarpazo", "chispa", "acecho", "mirada_ambar"])

@@ -1,0 +1,37 @@
+# Ladracorzo · Corzo (macho adulto)
+# Dibujo: dibujos/ladracorzo.png (se pinta en arte/alimanas/ladracorzo.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: ladracorzo
+nombre: Ladracorzo
+nombre_comun: Corzo (macho adulto)
+nombre_latin: Capreolus capreolus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 68
+ataque: 66
+defensa: 54
+velocidad: 78
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hojarasca:3 | carrera:6 | bellotazo:10 | ramoneo:13 | topetazo:17 | cuerna_nueva:26
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bosques de todo tipo, matorrales y dehesas; en Extremadura, sobre todo en el norte y el este
+comportamiento: El macho defiende su territorio y va solo buena parte del año; muda la cuerna en invierno
+dato: Cuando se asusta suelta un ladrido ronco, parecido al de un perro. Tiene la cuerna corta, de tres puntas, y un escudo blanco en la grupa
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), ficha del corzo (Mateos-Quesada, 2017): muda de la cuerna. Revisión biológica de la probadora (14-12-2026): escudo blanco y cuerna corta. El ladrido viene del encargo de Javier del 14-12; sin contrastar hoy en fuente
