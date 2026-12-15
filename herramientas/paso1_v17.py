@@ -350,6 +350,10 @@ for (x, y) in [(6, 4), (19, 12), (36, 3), (40, 13), (58, 3), (66, 6), (76, 12), 
     if F[y][x] == 'ẅ' and not any((p['x'], p['y']) == (x, y) for p in obj):
         obj.append({'x': x, 'y': y, 'tipo': 'cosa', 'sprite': 'casillas/pato', 'nada': True,
                     'texto': ['Un pato azulón río abajo. Va a lo suyo.']})
+# v17d: los caminos de esta zona, de losa clara como las plazas (Javier 21:25)
+for y in range(20, 33):
+    for x in range(44, 70):
+        if F[y][x] == ',': F[y][x] = 'ǧ'
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
