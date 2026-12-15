@@ -50,6 +50,10 @@ class Servidor:
 			"pkh_panel_nota_foto": r = panel_nota_foto(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"))
 			"pkh_instancia_entregar": r = instancia_entregar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_asunto"), cuerpo.get("p_texto"), cuerpo.get("p_mapa"), cuerpo.get("p_sello"))
 			"pkh_sugerencia_enviar": r = sugerencia_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"))
+			"pkh_charla_nuevos": r = charla_nuevos(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_desde"))
+			"pkh_charla_leer": r = charla_leer(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_desde"))
+			"pkh_charla_enviar": r = charla_enviar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_datos"))
+			"pkh_charla_moderar": r = charla_moderar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
 			"pkh_panel_instancias": r = panel_instancias(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
 			"pkh_panel_instancia_marcar": r = panel_instancia_marcar(cuerpo.get("p_nombre"), cuerpo.get("p_pin"), cuerpo.get("p_id"), cuerpo.get("p_accion"))
 			"pkh_panel_obras": r = panel_obras(cuerpo.get("p_nombre"), cuerpo.get("p_pin"))
@@ -234,6 +238,100 @@ class Servidor:
 			"mapa": str(datos.get("mapa", "")).substr(0, 60), "sello_version": str(datos.get("sello", "")).substr(0, 40),
 			"sitio": str(datos.get("sitio", "")).substr(0, 60), "x": int(datos.get("x", 0)), "y": int(datos.get("y", 0)), "canal": "adelantado",
 			"creada": ahora(), "leida": false, "al_mac_nota": null})
+		return {"estado": "ok"}
+
+	# ---- charla del acceso adelantado (migración pkh_charla_adelantado: tabla pkh_charla y partidas.callado_hasta)
+	var charla: Array = []       ## filas de pkh_charla: {id, autor, autor_visible, texto, mapa, sitio, aviso, borrada, creada}
+	var _id_charla := 0
+	var callados := {}           ## clave de la partida -> hasta cuándo (partidas.callado_hasta, en el futuro)
+	var visibles := {}           ## clave -> nombre tal como se escribió (partidas.nombre_visible)
+	var charla_espera := false   ## true = hace como si el anterior de esa partida fuera de hace menos de 10 segundos
+
+	## pkh_charla_acceso: lo de pkh_comprobar, o 'creador', 'ok' (marcada) o 'no_adelantado'.
+	func charla_acceso(nombre, pin) -> String:
+		var e := comprobar(nombre, pin)
+		if e != "ok":
+			return e
+		if cuentas[_clave(nombre)]["creador"]:
+			return "creador"
+		return "ok" if adelantadas.has(_clave(nombre)) else "no_adelantado"
+
+	func charla_enviar(nombre, pin, datos) -> Dictionary:
+		var acc := charla_acceso(nombre, pin)
+		if not (acc in ["ok", "creador"]):
+			return {"estado": acc}
+		var d: Dictionary = datos if typeof(datos) == TYPE_DICTIONARY else {}
+		var v_texto := str(d.get("texto", "") if d.get("texto") != null else "").strip_edges()
+		if v_texto.length() < 1:
+			return {"estado": "corto"}
+		if v_texto.length() > 200:
+			return {"estado": "largo"}
+		var quien := _clave(nombre)
+		var v_aviso: bool = d.get("aviso") == true and acc == "creador"
+		if callados.has(quien):
+			return {"estado": "callado", "hasta": callados[quien]}
+		if acc != "creador":
+			var mios: Array = charla.filter(func(m): return m["autor"] == quien)
+			if charla_espera and not mios.is_empty():
+				return {"estado": "espera"}
+			if mios.size() >= 60:
+				return {"estado": "cupo"}
+		_id_charla += 1
+		charla.append({"id": _id_charla, "autor": quien, "autor_visible": str(visibles.get(quien, quien)), "texto": v_texto,
+			"mapa": str(d.get("mapa", "") if d.get("mapa") != null else "").substr(0, 60), "sitio": str(d.get("sitio", "") if d.get("sitio") != null else "").substr(0, 60),
+			"aviso": v_aviso, "borrada": false, "creada": ahora()})
+		return {"estado": "ok", "id": _id_charla}
+
+	func charla_leer(nombre, pin, desde) -> Dictionary:
+		var acc := charla_acceso(nombre, pin)
+		if not (acc in ["ok", "creador"]):
+			return {"estado": acc}
+		var d := int(desde) if typeof(desde) in [TYPE_INT, TYPE_FLOAT] else 0
+		var mensajes: Array = []
+		for m in charla:
+			if not m["borrada"] and int(m["id"]) > d:
+				mensajes.append({"id": m["id"], "autor": m["autor_visible"], "texto": m["texto"], "mapa": m["mapa"], "sitio": m["sitio"], "aviso": m["aviso"], "creada": m["creada"]})
+		var avisos: Array = []
+		for i in range(charla.size() - 1, -1, -1):
+			var m: Dictionary = charla[i]
+			if m["aviso"] and not m["borrada"] and avisos.size() < 3:
+				avisos.append({"id": m["id"], "autor": m["autor_visible"], "texto": m["texto"], "creada": m["creada"]})
+		return {"estado": "ok", "creador": acc == "creador", "ultimo_id": _id_charla, "mensajes": mensajes.slice(maxi(0, mensajes.size() - 100)), "avisos": avisos}
+
+	func charla_nuevos(nombre, pin, desde) -> Dictionary:
+		var acc := charla_acceso(nombre, pin)
+		if not (acc in ["ok", "creador"]):
+			return {"estado": acc}
+		var d := int(desde) if typeof(desde) in [TYPE_INT, TYPE_FLOAT] else 0
+		var n := 0
+		var aviso = null
+		for m in charla:
+			if not m["borrada"] and int(m["id"]) > d:
+				n += 1
+				if m["aviso"]:
+					aviso = {"id": m["id"], "texto": m["texto"]}
+		return {"estado": "ok", "nuevos": n, "aviso": aviso}
+
+	func charla_moderar(nombre, pin, id, accion) -> Dictionary:
+		var acc := charla_acceso(nombre, pin)
+		if acc != "creador":
+			return {"estado": "no_creador" if acc == "ok" else acc}
+		var m := {}
+		for una in charla:
+			if typeof(id) in [TYPE_INT, TYPE_FLOAT] and int(una["id"]) == int(id):
+				m = una
+		if m.is_empty():
+			return {"estado": "no_existe"}
+		match str(accion):
+			"borrar": m["borrada"] = true
+			"desfijar": m["aviso"] = false
+			"callar": callados[m["autor"]] = "2026-12-16T00:50:00+00:00"
+			"descallar": callados.erase(m["autor"])
+			"a_sugerencias":
+				_id_inst += 1
+				instancias.append({"id": _id_inst, "asunto": "idea", "texto": str(m["texto"]).substr(0, 500), "firma": m["autor"], "firma_visible": m["autor_visible"],
+					"mapa": m["mapa"], "sello_version": "", "sitio": m["sitio"], "x": null, "y": null, "canal": "charla", "creada": ahora(), "leida": false, "al_mac_nota": null})
+			_: return {"estado": "accion"}
 		return {"estado": "ok"}
 
 	func panel_instancias(nombre, pin) -> Dictionary:

@@ -8,23 +8,48 @@ extends Control
 ## sugerencia, con el mapa, el sitio y la casilla puestos solos; Javier las lee en el Panel de la beta > Jugadores.
 ## Las cuentas de creador no llevan interruptor (siguen siempre en la versión de pruebas): solo «Sugerir aquí».
 ## Va en los dos paquetes: el de todos tiene que saber enseñar el interruptor para poder entrar.
+## CHARLA (D-POKEHISPANIA-CHARLA-ADELANTADO, 15-12): debajo, el botón «Charla» (codigo/charla.gd) para las partidas
+## marcadas y la de creador, en la versión que tengan puesta, con un globito teja con los mensajes nuevos. Se pregunta
+## al servidor (pkh_charla_nuevos) al entrar y cada CHARLA_CADA segundos mientras se juega, no más. Si hay un aviso
+## nuevo de Javier, sale una tira corta abajo unos segundos; tocarla abre la charla.
 
 const UI = preload("res://codigo/ui.gd")
 const PanelBeta = preload("res://codigo/panel_beta.gd")
 const Instancia = preload("res://codigo/instancia.gd")
 const Titulo = preload("res://codigo/titulo.gd")
+const Charla = preload("res://codigo/charla.gd")
 
-const TEXTOS := {"rotulo": "Acceso adelantado", "si": "Activado", "no": "Desactivado", "cambiando": "Cambiando…", "sugerir": "Sugerir aquí"}
+const CHARLA_CADA := 60.0   ## segundos entre pregunta y pregunta de «¿hay mensajes nuevos?»
+const TIRA_DURA := 9.0      ## segundos que se queda la tira del aviso
+
+const TEXTOS := {"rotulo": "Acceso adelantado", "si": "Activado", "no": "Desactivado", "cambiando": "Cambiando…", "sugerir": "Sugerir aquí", "charla": "Charla", "tira": "Javier: %s"}
 
 var P
 var ocupado := false      ## se está guardando y cambiando de versión
-var _apretado := ""       ## "interruptor" | "sugerir" | ""
+var _apretado := ""       ## "interruptor" | "sugerir" | "charla" | ""
+var charla_nuevos := 0    ## mensajes de la charla que esta partida no ha leído
+var charla_aviso := ""    ## el último aviso de Javier sin leer (texto de la tira)
+var charla_preguntas := 0 ## cuántas veces se ha preguntado al servidor (para las pruebas)
+var tira: Control         ## la tira del aviso, abajo (nodo aparte: no tapa el mapa)
+var _charla_reloj := 0.0  ## segundos que faltan para volver a preguntar
+var _charla_pidiendo := false
+var _charla_quien := ""   ## de qué partida son esos números
+var _aviso_visto := 0     ## id del último aviso ya enseñado en la tira
+var _tira_queda := 0.0
 
 static func instalar(P_) -> Control:
 	var a: Control = (load("res://codigo/acceso.gd") as GDScript).new()
 	a.P = P_
 	a.name = "AccesoAdelantado"
 	P_.marco.add_child(a)
+	a.tira = Control.new()
+	a.tira.name = "TiraCharla"
+	a.tira.visible = false
+	a.tira.mouse_filter = Control.MOUSE_FILTER_STOP
+	a.tira.focus_mode = Control.FOCUS_NONE
+	a.tira.draw.connect(a._pintar_tira)
+	a.tira.gui_input.connect(a._toque_tira)
+	P_.marco.add_child(a.tira)
 	return a
 
 func _ready() -> void:
@@ -49,6 +74,14 @@ func con_interruptor() -> bool:
 func con_sugerir() -> bool:
 	return _jugando() and Nube.adelantado and Nube.en_beta() and not ocupado
 
+## ¿Esta partida puede usar la charla? Solo las marcadas y la de creador, y con cuenta (nombre y PIN).
+func charla_permitida() -> bool:
+	return (Nube.adelantado or Nube.creador == true) and not PanelBeta.credenciales().is_empty()
+
+## ¿Se enseña el botón «Charla»? Jugando, en la versión que sea.
+func con_charla() -> bool:
+	return _jugando() and charla_permitida() and not ocupado
+
 func activado() -> bool:
 	return Nube.canal() == "adelantado"
 
@@ -70,9 +103,106 @@ func zonas() -> Dictionary:
 		var w2 := roundf(UI.ancho_texto(TEXTOS["sugerir"], tam) + 30 * kk)
 		var h2 := roundf(tam * 1.3 + 14 * kk) + PanelBeta._m("sombra_boton", kk)
 		z["sugerir"] = Rect2(derecha - w2, y, w2, h2)
+		y += h2 + roundf(8 * kk)
+	if con_charla():
+		var tam3 := PanelBeta._l("menudo", kk)
+		var w3 := roundf(UI.ancho_texto(TEXTOS["charla"], tam3) + tam3 * 1.5 + 30 * kk)
+		var h3 := roundf(tam3 * 1.3 + 14 * kk) + PanelBeta._m("sombra_boton", kk)
+		z["charla"] = Rect2(derecha - w3, y, w3, h3)
 	return z
 
-func _process(_d: float) -> void:
+## Dónde va la tira del aviso: abajo del todo de la parte del juego, a lo ancho.
+func zona_tira() -> Rect2:
+	if _tira_queda <= 0.0 or charla_aviso == "" or not con_charla():
+		return Rect2()
+	var kk := k()
+	var tam := PanelBeta._l("menudo", kk)
+	var w: float = P.marco.size.x - 32.0
+	var dentro := w - roundf(24 * kk) - tam * 1.6
+	var h := roundf(20 * kk) + minf(PanelBeta._alto(TEXTOS["tira"] % charla_aviso, dentro, tam), UI.fuente().get_height(tam) * 2.0)
+	return Rect2(16.0, P.marco.size.y - float(P.solape) - h - roundf(14 * kk), w, h)
+
+## Pregunta al servidor cuántos mensajes hay sin leer y si hay un aviso nuevo de Javier.
+func preguntar_charla() -> void:
+	if _charla_pidiendo or not charla_permitida():
+		return
+	var c := PanelBeta.credenciales()
+	_charla_pidiendo = true
+	_charla_reloj = CHARLA_CADA
+	charla_preguntas += 1
+	var r = await PanelBeta._transporte("pkh_charla_nuevos", {"p_nombre": c["nombre"], "p_pin": c["pin"], "p_desde": int(Partida.datos.get("charla_visto", 0))})
+	_charla_pidiendo = false
+	if typeof(r) != TYPE_DICTIONARY or str(r.get("estado", "")) != "ok":
+		return   # sin conexión o sin permiso: no se enseña nada y se vuelve a preguntar a su hora
+	charla_nuevos = int(r["nuevos"]) if typeof(r.get("nuevos")) in [TYPE_INT, TYPE_FLOAT] else 0
+	var a = r.get("aviso")
+	if typeof(a) == TYPE_DICTIONARY and typeof(a.get("id")) in [TYPE_INT, TYPE_FLOAT] and int(a["id"]) > _aviso_visto:
+		_aviso_visto = int(a["id"])
+		charla_aviso = PanelBeta._linea(a.get("texto", "") if a.get("texto") != null else "").substr(0, 200)
+		_tira_queda = TIRA_DURA if charla_aviso != "" else 0.0
+
+## Abre la charla con el sitio donde está el jugador; al cerrarla, lo leído ya no cuenta como nuevo.
+func abrir_charla() -> void:
+	var M = P.mundo
+	for i in 60:
+		if not M.moviendo:
+			break
+		await get_tree().process_frame
+	M.bloqueado = true
+	_tira_queda = 0.0
+	await Charla.abrir(P, str(M.mapa_id), sitio_de(M))
+	M.bloqueado = false
+	charla_nuevos = 0
+	charla_aviso = ""
+	_charla_reloj = CHARLA_CADA
+
+func _llevar_charla(d: float) -> void:
+	var quien := str(PanelBeta.credenciales().get("nombre", "")) if charla_permitida() else ""
+	if quien != _charla_quien:   # otra partida (o ninguna): lo de la anterior no vale
+		_charla_quien = quien
+		charla_nuevos = 0
+		charla_aviso = ""
+		_aviso_visto = 0
+		_tira_queda = 0.0
+		_charla_reloj = 0.0
+	if quien != "" and P.mundo.visible:
+		_charla_reloj -= d
+		if _charla_reloj <= 0.0 and P.pila.is_empty():
+			preguntar_charla()
+	if _tira_queda > 0.0 and _jugando():
+		_tira_queda -= d
+	var rt := zona_tira()
+	if rt.size == Vector2.ZERO:
+		if tira.visible:
+			tira.visible = false
+	else:
+		tira.visible = true
+		if tira.position != rt.position or tira.size != rt.size:
+			tira.position = rt.position
+			tira.size = rt.size
+		tira.queue_redraw()
+
+func _pintar_tira() -> void:
+	var kk := k()
+	var T: Dictionary = PanelBeta.TEMA
+	var tam := PanelBeta._l("menudo", kk)
+	var sombra := roundf(3 * kk)
+	var r := Rect2(Vector2.ZERO, tira.size - Vector2(0, sombra))
+	PanelBeta._redonda(tira, Rect2(Vector2(0, sombra), r.size), T["tinta"], roundf(14 * kk))
+	PanelBeta._redonda(tira, r, T["blanco"], roundf(14 * kk), PanelBeta._m("borde", kk), T["tinta"])
+	Charla.pintar_globo(tira, Vector2(roundf(12 * kk), roundf(10 * kk)), tam, T["tinta"])
+	var x := roundf(12 * kk) + tam * 1.6
+	var s := PanelBeta._linea_corta(TEXTOS["tira"] % charla_aviso, (r.size.x - x - roundf(12 * kk)) * 1.9, tam)
+	PanelBeta._parrafo(tira, Vector2(x, roundf(8 * kk)), s, r.size.x - x - roundf(12 * kk), tam, T["tinta"], true)
+
+func _toque_tira(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		tira.accept_event()
+		if not ev.pressed:
+			pulsar("charla")
+
+func _process(d: float) -> void:
+	_llevar_charla(d)
 	var z := zonas()
 	if z.is_empty():
 		if visible:
@@ -123,6 +253,33 @@ func _draw() -> void:
 		PanelBeta._redonda(self, cara, T["oliva"], PanelBeta.PILDORA, PanelBeta._m("borde", kk), T["tinta"])
 		var tam := PanelBeta._l("menudo", kk)
 		PanelBeta._parrafo(self, Vector2(cara.position.x, cara.position.y + (cara.size.y - UI.fuente().get_height(tam)) / 2.0), TEXTOS["sugerir"], cara.size.x, tam, T["texto_boton"], true, HORIZONTAL_ALIGNMENT_CENTER)
+	if z.has("charla"):
+		var r3: Rect2 = z["charla"]
+		r3.position -= position
+		_pintar_charla(r3, kk)
+
+func _pintar_charla(r3: Rect2, kk: float) -> void:
+	var T: Dictionary = PanelBeta.TEMA
+	var sombra := PanelBeta._m("sombra_boton", kk)
+	var hundido := sombra * 0.5 if _apretado == "charla" else 0.0
+	var cara := Rect2(r3.position + Vector2(0, hundido), r3.size - Vector2(0, sombra))
+	if _apretado != "charla":
+		PanelBeta._redonda(self, Rect2(r3.position + Vector2(0, sombra), cara.size), T["tinta"], PanelBeta.PILDORA)
+	PanelBeta._redonda(self, cara, T["blanco"], PanelBeta.PILDORA, PanelBeta._m("borde", kk), T["tinta"])
+	var tam := PanelBeta._l("menudo", kk)
+	var ancho := UI.ancho_texto(TEXTOS["charla"], tam) + tam * 1.5
+	var x := cara.position.x + (cara.size.x - ancho) / 2.0
+	var y := cara.position.y + (cara.size.y - UI.fuente().get_height(tam)) / 2.0
+	Charla.pintar_globo(self, Vector2(x, y + tam * 0.2), tam * 0.95, T["tinta"])
+	PanelBeta._parrafo(self, Vector2(x + tam * 1.5, y), TEXTOS["charla"], -1, tam, T["tinta"], true)
+	if charla_nuevos > 0:   # el globito teja con cuántos hay sin leer
+		var n := "99+" if charla_nuevos > 99 else str(charla_nuevos)
+		var tn := int(tam * 0.8)
+		var rad := maxf(tn * 0.75, (UI.ancho_texto(n, tn) + tn * 0.7) / 2.0)
+		var c := Vector2(cara.end.x - rad * 0.7, cara.position.y + rad * 0.45)
+		draw_circle(c, rad + maxf(2.0, kk), T["tinta"])
+		draw_circle(c, rad, T["teja"])
+		PanelBeta._parrafo(self, Vector2(c.x - rad, c.y - UI.fuente().get_height(tn) / 2.0), n, rad * 2.0, tn, T["tinta"], true, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _zona_en(p: Vector2) -> String:
 	var z := zonas()
@@ -154,6 +311,8 @@ func pulsar(cual: String) -> void:
 		ocupado = false
 	elif cual == "sugerir" and con_sugerir():
 		await sugerir()
+	elif cual == "charla" and con_charla():
+		await abrir_charla()
 
 ## Abre la hoja «Sugerir aquí» con el sitio donde está el jugador. Devuelve "ok" si se ha enviado.
 func sugerir() -> String:

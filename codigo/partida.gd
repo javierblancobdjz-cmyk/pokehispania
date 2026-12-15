@@ -51,6 +51,7 @@ func nueva() -> void:
 		"corriendo": false,
 		"guia": true,
 		"pasos": 0,
+		"charla_visto": 0,   # charla del acceso adelantado: id del último mensaje leído
 	}
 
 func hay_partida() -> bool:
@@ -146,7 +147,7 @@ func aplicar(d: Variant) -> bool:
 	for k in ["nombre", "mapa", "dir", "ultima_sala"]:
 		if typeof(d.get(k)) == TYPE_STRING:
 			datos[k] = d[k]
-	for k in ["x", "y", "pasos"]:
+	for k in ["x", "y", "pasos", "charla_visto"]:
 		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
 			datos[k] = int(d[k])
 	for k in ["cuaderno", "banderas"]:
