@@ -18,6 +18,12 @@ extends Node
 ## del jugador, ni una casilla que sea paso obligado (la que al taparla corta el camino), ni hierba alta si no vive en
 ## ella; y se quedan quietos mientras el jugador está al lado. Al cargar el mapa todos vuelven a su sitio (se mueven con
 ## _mover_cosa de mundo.gd, que apunta el puesto en «_x0»).
+## Coches (15-12, Javier: «alguno que se mueva, y otros aparcados que no parezcan abandonados»): una cosa con
+## «circula: derecha|izquierda|arriba|abajo» avanza casilla a casilla por la calzada de su carril, sin salirse de
+## «tramo: a-b» (columnas si va de lado, filas si va de arriba abajo). Al llegar al final del tramo sale del mapa y vuelve
+## a entrar por el otro extremo. Se para si tiene delante al jugador, a otro coche o cualquier cosa, y con «para: N» se
+## detiene unos segundos en esa casilla (el autobús en su parada). «ocupa: 2» = tapa dos casillas (el autobús). Los
+## coches aparcados no llevan «circula»: son cosas quietas, en su sitio de aparcar.
 ## Mundo la llama en cuatro sitios: al_cargar() en cargar_mapa(), pinta() al dibujar cada cosa, y mira_de() en
 ## quien_me_ve() y _vigilancia(). El editor de mapas la para mientras está abierto (pausada).
 ## Tiene su propio azar (sale de --semilla). En las pruebas (--prueba) está parada salvo que la prueba ponga activa = true
@@ -31,6 +37,9 @@ const VUELO_DUR := 0.7      ## segundos que tarda un pájaro en alzar el vuelo, 
 const ALETEO_DUR := 0.6     ## segundos que aletea posado
 const ALETEO_PASO := 0.12   ## segundos por dibujo al aletear
 const PASEO_DUR := 0.45     ## segundos que tarda un paso de paseo (poco más de dos casillas por segundo)
+const COCHE_DUR := 0.32     ## segundos que tarda un coche en pasar de una casilla a la siguiente
+const COCHE_PARADA := 6.0   ## segundos que se queda el autobús en su parada
+const DIRS := {"derecha": Vector2i(1, 0), "izquierda": Vector2i(-1, 0), "abajo": Vector2i(0, 1), "arriba": Vector2i(0, -1)}
 const ANILLO := [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 const CUATRO := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
 
@@ -60,6 +69,8 @@ func _mundo():
 
 ## Qué es esa cosa del mapa: "persona", "animal", "pajaro" o "" (no tiene vida: un cartel, un miliario, una estatua).
 func clase(o: Dictionary) -> String:
+	if o.has("circula") and DIRS.has(str(o["circula"])):
+		return "coche"
 	if not (str(o.get("tipo", "")) in VIVOS) or str(o.get("vida", "")) == "no":
 		return ""
 	var s := str(o.get("sprite", ""))
@@ -223,6 +234,63 @@ func _pasear(M, o: Dictionary, e: Dictionary, delta: float) -> void:
 			pasos += 1
 			return
 
+## Un coche avanza por su carril: una casilla cada COCHE_DUR segundos si la de delante está libre.
+func _circular(M, o: Dictionary, e: Dictionary, delta: float) -> void:
+	if float(e["anda"]) >= 0.0:
+		e["anda"] = float(e["anda"]) + delta / COCHE_DUR
+		if float(e["anda"]) >= 1.0:
+			e["anda"] = -1.0
+		else:
+			return
+	if float(e.get("parado", 0.0)) > 0.0:
+		e["parado"] = float(e["parado"]) - delta
+		return
+	if M.bloqueado or not M.objeto_visible(o):
+		return
+	var v: Vector2i = DIRS[str(o["circula"])]
+	var aqui := Vector2i(int(o["x"]), int(o["y"]))
+	var largo := int(str(o.get("ocupa", "1"))) if str(o.get("ocupa", "1")).is_valid_int() else 1
+	var lim := _tramo(M, o, v)
+	var pos := aqui.x if v.x != 0 else aqui.y
+	var sig := pos + (v.x if v.x != 0 else v.y)
+	if sig < lim.x or sig > lim.y:
+		# Final del tramo: sale del mapa y entra otra vez por el otro extremo, si allí está libre.
+		var ini := lim.x if (v.x > 0 or v.y > 0) else lim.y
+		var q := Vector2i(ini, aqui.y) if v.x != 0 else Vector2i(aqui.x, ini)
+		if _hueco_coche(M, o, q, largo):
+			M._mover_cosa(o, q)
+			e["parado"] = rng.randf_range(0.5, 3.0)
+		return
+	var q2: Vector2i = aqui + v
+	var delante: Vector2i = q2 + (Vector2i(largo - 1, 0) if v.x > 0 else Vector2i.ZERO)
+	if not _hueco_coche(M, o, delante, 1):
+		return  # delante hay alguien: espera
+	M._mover_cosa(o, q2)
+	e["de"] = aqui
+	e["anda"] = 0.0
+	if o.has("para") and str(o["para"]).is_valid_int() and int(str(o["para"])) == (q2.x if v.x != 0 else q2.y):
+		e["parado"] = COCHE_PARADA
+
+## Columnas (o filas) entre las que va un coche: «tramo: a-b»; sin él, todo el mapa.
+func _tramo(M, o: Dictionary, v: Vector2i) -> Vector2i:
+	var t := str(o.get("tramo", "")).split("-")
+	if t.size() == 2 and t[0].strip_edges().is_valid_int() and t[1].strip_edges().is_valid_int():
+		return Vector2i(int(t[0]), int(t[1]))
+	return Vector2i(0, (int(M.ancho) if v.x != 0 else int(M.alto)) - 1)
+
+## ¿Cabe un coche en q (y las «largo» casillas siguientes hacia la derecha)? Ni el jugador ni otra cosa.
+func _hueco_coche(M, o: Dictionary, q: Vector2i, largo: int) -> bool:
+	for k in largo:
+		var c := q + Vector2i(k, 0)
+		if not _dentro(M, c) or c == Vector2i(int(M.jx), int(M.jy)):
+			return false
+		if M.casilla(c.x, c.y).get("solido", false):
+			return false
+		var otro = M.objeto_en(c.x, c.y)
+		if otro != null and not is_same(otro, o):
+			return false
+	return true
+
 func _indice(M, o: Dictionary) -> int:
 	var objetos: Array = M.mapa.get("objetos", [])
 	for i in objetos.size():
@@ -299,6 +367,9 @@ func avanzar(M, delta: float) -> bool:
 		if c == "":
 			continue
 		var e := _estado(i, o)
+		if c == "coche":
+			_circular(M, o, e, delta)
+			continue  # un coche no se gira ni respira
 		if c == "pajaro":
 			_pajaro(M, o, e, delta)
 		else:
@@ -363,6 +434,14 @@ func pinta(M, i: int, o: Dictionary) -> Dictionary:
 	if _mapa_visto != str(M.mapa_id) or not _est.has(i) or is_same(o, M._anda_cosa):
 		return {}
 	var e: Dictionary = _est[i]
+	if o.has("circula"):
+		# Un coche: va de la casilla que deja a la suya, sin respirar; de lado mira hacia donde va (su dibujo mira a la derecha).
+		var rc := {"fuera": false, "mueve": Vector2.ZERO, "espejo": str(o["circula"]) == "izquierda", "b": false, "alfa": 1.0, "paso": 0}
+		if float(e["anda"]) >= 0.0:
+			var fc := clampf(float(e["anda"]), 0.0, 1.0)
+			var dc: Vector2i = e["de"]
+			rc["mueve"] = Vector2(dc.x - int(o["x"]), dc.y - int(o["y"])) * T * (1.0 - fc)
+		return rc
 	var r := {"fuera": false, "mueve": Vector2(0, -sube(e)), "espejo": _en_espejo(o, e), "b": false, "alfa": 1.0, "paso": 0}
 	if float(e["anda"]) >= 0.0:
 		# De paseo: va de la casilla que deja a la suya, con sus dos pasos alternando (como quien anda por guion).

@@ -1346,5 +1346,10 @@
 		"base": "_",
 		"color": "a5896e",
 		"nombre": "hueco de un mueble grande (no se pisa) (sobre suelo_madera)"
+	},
+	"ȩ": {
+		"sprite": "casillas/aparcamiento_d",
+		"color": "45524f",
+		"nombre": "aparcamiento (raya a la derecha, para el carril de la izquierda)"
 	}
 }

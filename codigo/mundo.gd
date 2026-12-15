@@ -219,8 +219,8 @@ func objeto_visible(o: Dictionary) -> bool:
 
 func objeto_en(x: int, y: int) -> Variant:
 	for o in mapa.get("objetos", []):
-		if o["x"] == x and o["y"] == y and objeto_visible(o):
-			return o
+		if o["y"] == y and objeto_visible(o) and (o["x"] == x or (o.has("ocupa") and x > int(o["x"]) and x < int(o["x"]) + int(str(o["ocupa"])))):
+			return o  # «ocupa: N»: la cosa tapa N casillas hacia la derecha (un autobús)
 	return null
 
 func transitable(x: int, y: int) -> bool:

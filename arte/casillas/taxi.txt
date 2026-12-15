@@ -1,0 +1,17 @@
+// Taxi (blanco, con su letrero verde encima)
+......kkkk......
+.....kDDDDk.....
+....kkkkkkkk....
+....kkkkkkkk....
+kkkkkmmmmmmkkkkk
+kwwwkmmmmmmkwwwk
+kwwwkmmmmmmkwwwk
+kwwwkkkkkkkkwwwk
+kywwwwwwwwwwwwrk
+kywwwwwwwwwwwwrk
+kwwwwwwwwwwwwwwk
+kaaaaaaaaaaaaaak
+kakkkaaaaaakkkak
+kkkkkkkkkkkkkkkk
+..kkk......kkk..
+..kkk......kkk..

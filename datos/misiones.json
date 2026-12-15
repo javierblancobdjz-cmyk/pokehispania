@@ -2071,14 +2071,14 @@
 		"a11_madre_22": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 12,
-			"y": 18
+			"x": 5,
+			"y": 17
 		},
 		"a11_mozo_25": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 8,
-			"y": 19
+			"x": 9,
+			"y": 25
 		},
 		"obrero_puente": {
 			"nombre": "el obrero del puente",
@@ -2095,13 +2095,13 @@
 		"a11_madre_31": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 53,
-			"y": 23
+			"x": 54,
+			"y": 22
 		},
 		"a11_turista_32": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 83,
+			"x": 84,
 			"y": 23
 		},
 		"remigio": {
@@ -2113,20 +2113,20 @@
 		"a11_nino_34": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 61,
-			"y": 24
+			"x": 72,
+			"y": 115
 		},
 		"a11_turista_35": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 13,
-			"y": 25
+			"x": 12,
+			"y": 26
 		},
 		"a11_profesora_39": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 81,
-			"y": 25
+			"x": 79,
+			"y": 26
 		},
 		"a11_madre_46": {
 			"nombre": "una vecina",
@@ -2143,7 +2143,7 @@
 		"a11_frutera_54": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 20,
+			"x": 19,
 			"y": 34
 		},
 		"vecina_lince": {
@@ -2155,38 +2155,38 @@
 		"a11_tia_paca_55": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 32,
-			"y": 34
+			"x": 31,
+			"y": 37
 		},
 		"a11_senora_migas_56": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 36,
-			"y": 34
+			"x": 37,
+			"y": 35
 		},
 		"a11_abuelo_58": {
 			"nombre": "un abuelo",
 			"mapa": "badajoz",
-			"x": 78,
-			"y": 35
+			"x": 74,
+			"y": 34
 		},
 		"a11_abuelo_59": {
 			"nombre": "un abuelo",
 			"mapa": "badajoz",
-			"x": 22,
-			"y": 36
+			"x": 26,
+			"y": 39
 		},
 		"a11_profesora_60": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 27,
-			"y": 36
+			"x": 23,
+			"y": 37
 		},
 		"a11_mozo_62": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 19,
-			"y": 37
+			"x": 16,
+			"y": 35
 		},
 		"a11_madre_68": {
 			"nombre": "una vecina",
@@ -2203,38 +2203,38 @@
 		"a11_mozo_70": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 34,
-			"y": 38
+			"x": 44,
+			"y": 27
 		},
 		"a11_posadera_72": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 41,
-			"y": 38
+			"x": 44,
+			"y": 24
 		},
 		"a11_mozo_73": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 56,
+			"x": 61,
 			"y": 38
 		},
 		"a11_senora_migas_76": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 17,
-			"y": 39
+			"x": 16,
+			"y": 38
 		},
 		"a11_madre_77": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 56,
-			"y": 39
+			"y": 29
 		},
 		"a11_turista_82": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 35,
-			"y": 40
+			"x": 36,
+			"y": 39
 		},
 		"a11_tia_paca_83": {
 			"nombre": "una vecina",
@@ -2245,50 +2245,50 @@
 		"a11_madre_84": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 17,
+			"x": 15,
 			"y": 41
 		},
 		"a11_posadera_85": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 18,
-			"y": 41
+			"x": 16,
+			"y": 44
 		},
 		"a11_profesora_86": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 20,
+			"x": 18,
 			"y": 41
 		},
 		"a11_tia_paca_93": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 64,
-			"y": 41
+			"x": 65,
+			"y": 42
 		},
 		"a11_posadera_94": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 34,
+			"x": 32,
 			"y": 42
 		},
 		"a11_frutera_95": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 38,
-			"y": 42
+			"x": 54,
+			"y": 26
 		},
 		"a11_profesora_97": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 49,
-			"y": 43
+			"x": 62,
+			"y": 41
 		},
 		"a11_profesora_98": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 50,
-			"y": 44
+			"x": 68,
+			"y": 24
 		},
 		"juani_san_juan": {
 			"nombre": "la Juani",
@@ -2299,8 +2299,8 @@
 		"a11_posadera_106": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 35,
-			"y": 46
+			"x": 51,
+			"y": 44
 		},
 		"a11_abuelo_111": {
 			"nombre": "un abuelo",
@@ -2311,19 +2311,19 @@
 		"a11_nino_114": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 38,
-			"y": 48
+			"x": 12,
+			"y": 119
 		},
 		"a11_senora_migas_115": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 43,
-			"y": 48
+			"x": 41,
+			"y": 64
 		},
 		"a11_senora_migas_116": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 56,
+			"x": 63,
 			"y": 48
 		},
 		"a11_profesora_119": {
@@ -2341,14 +2341,14 @@
 		"a11_mozo_127": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 34,
-			"y": 50
+			"x": 32,
+			"y": 64
 		},
 		"a11_nino_128": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 35,
-			"y": 50
+			"x": 29,
+			"y": 64
 		},
 		"a11_turista_129": {
 			"nombre": "un turista",
@@ -2359,50 +2359,50 @@
 		"a11_profesora_132": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 85,
-			"y": 50
+			"x": 82,
+			"y": 51
 		},
 		"a11_tia_paca_133": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 24,
-			"y": 51
+			"x": 16,
+			"y": 50
 		},
 		"a11_frutera_136": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 53,
+			"x": 51,
 			"y": 51
 		},
 		"a11_senora_migas_138": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 24,
-			"y": 52
+			"x": 16,
+			"y": 53
 		},
 		"a11_nino_139": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
 			"x": 43,
-			"y": 52
+			"y": 68
 		},
 		"a11_senora_migas_140": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 48,
+			"x": 44,
 			"y": 52
 		},
 		"a11_nino_149": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 47,
-			"y": 53
+			"x": 48,
+			"y": 50
 		},
 		"a11_posadera_151": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 47,
-			"y": 54
+			"x": 55,
+			"y": 64
 		},
 		"a11_frutera_152": {
 			"nombre": "una frutera",
@@ -2420,13 +2420,13 @@
 			"nombre": "un abuelo",
 			"mapa": "badajoz",
 			"x": 10,
-			"y": 55
+			"y": 53
 		},
 		"a11_nino_158": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 25,
-			"y": 55
+			"x": 16,
+			"y": 56
 		},
 		"a11_abuelo_160": {
 			"nombre": "un abuelo",
@@ -2437,32 +2437,32 @@
 		"a11_turista_162": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 25,
-			"y": 56
+			"x": 16,
+			"y": 59
 		},
 		"a11_posadera_174": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 53,
+			"x": 60,
 			"y": 58
 		},
 		"a11_frutera_179": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 66,
-			"y": 59
+			"x": 65,
+			"y": 58
 		},
 		"a11_mozo_183": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 43,
-			"y": 60
+			"x": 42,
+			"y": 58
 		},
 		"a11_madre_186": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 78,
-			"y": 60
+			"y": 62
 		},
 		"a11_madre_197": {
 			"nombre": "una vecina",
@@ -2473,8 +2473,8 @@
 		"a11_profesora_198": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 44,
-			"y": 62
+			"x": 43,
+			"y": 61
 		},
 		"a11_senora_migas_199": {
 			"nombre": "una señora",
@@ -2497,14 +2497,14 @@
 		"a11_turista_203": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 52,
-			"y": 64
+			"x": 51,
+			"y": 68
 		},
 		"a11_obrero_204": {
 			"nombre": "un obrero",
 			"mapa": "badajoz",
-			"x": 84,
-			"y": 64
+			"x": 83,
+			"y": 63
 		},
 		"vecino_salida": {
 			"nombre": "el vecino del camino",
@@ -2539,8 +2539,8 @@
 		"a11_frutera_242": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 63,
-			"y": 73
+			"x": 59,
+			"y": 74
 		},
 		"a11_tia_paca_243": {
 			"nombre": "una vecina",
@@ -2563,26 +2563,26 @@
 		"a11_profesora_249": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
-			"x": 37,
-			"y": 76
+			"x": 38,
+			"y": 75
 		},
 		"a11_frutera_250": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 45,
-			"y": 76
+			"x": 47,
+			"y": 77
 		},
 		"a11_mozo_251": {
 			"nombre": "un mozo",
 			"mapa": "badajoz",
-			"x": 56,
+			"x": 54,
 			"y": 76
 		},
 		"a11_posadera_252": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 63,
-			"y": 76
+			"x": 65,
+			"y": 74
 		},
 		"a11_mozo_253": {
 			"nombre": "un mozo",
@@ -2593,44 +2593,44 @@
 		"a11_turista_265": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
-			"x": 28,
+			"x": 32,
 			"y": 81
 		},
 		"a11_madre_266": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 45,
-			"y": 81
+			"y": 83
 		},
 		"a11_hortelano_267": {
 			"nombre": "un hortelano",
 			"mapa": "badajoz",
-			"x": 79,
+			"x": 74,
 			"y": 81
 		},
 		"a11_hortelano_268": {
 			"nombre": "un hortelano",
 			"mapa": "badajoz",
-			"x": 84,
-			"y": 81
+			"x": 74,
+			"y": 78
 		},
 		"a11_posadera_271": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 37,
-			"y": 82
+			"x": 35,
+			"y": 83
 		},
 		"a11_nino_272": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 53,
-			"y": 82
+			"x": 74,
+			"y": 96
 		},
 		"a11_posadera_273": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 58,
-			"y": 82
+			"x": 57,
+			"y": 83
 		},
 		"a11_frutera_274": {
 			"nombre": "una frutera",
@@ -2647,20 +2647,20 @@
 		"a11_hortelano_284": {
 			"nombre": "un hortelano",
 			"mapa": "badajoz",
-			"x": 84,
-			"y": 88
+			"x": 74,
+			"y": 87
 		},
 		"a11_nino_285": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 20,
-			"y": 89
+			"x": 21,
+			"y": 90
 		},
 		"a11_posadera_288": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 48,
-			"y": 92
+			"y": 90
 		},
 		"a11_profesora_289": {
 			"nombre": "una señora",
@@ -2671,7 +2671,7 @@
 		"a11_tia_paca_299": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
-			"x": 63,
+			"x": 64,
 			"y": 95
 		},
 		"vecina_zapatillas": {
@@ -2683,26 +2683,26 @@
 		"a11_nino_301": {
 			"nombre": "un niño",
 			"mapa": "badajoz",
-			"x": 20,
-			"y": 95
+			"x": 21,
+			"y": 94
 		},
 		"a11_abuelo_302": {
 			"nombre": "un abuelo",
 			"mapa": "badajoz",
-			"x": 54,
+			"x": 52,
 			"y": 95
 		},
 		"a11_hortelano_304": {
 			"nombre": "un hortelano",
 			"mapa": "badajoz",
-			"x": 84,
-			"y": 95
+			"x": 85,
+			"y": 89
 		},
 		"a11_turista_305": {
 			"nombre": "un turista",
 			"mapa": "badajoz",
 			"x": 61,
-			"y": 96
+			"y": 97
 		},
 		"a11_frutera_312": {
 			"nombre": "una frutera",
@@ -2714,7 +2714,7 @@
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 20,
-			"y": 101
+			"y": 103
 		},
 		"a11_frutera_321": {
 			"nombre": "una frutera",
@@ -2725,7 +2725,7 @@
 		"a11_frutera_322": {
 			"nombre": "una frutera",
 			"mapa": "badajoz",
-			"x": 43,
+			"x": 46,
 			"y": 102
 		},
 		"a11_abuelo_323": {
@@ -2743,25 +2743,25 @@
 		"a11_hortelano_326": {
 			"nombre": "un hortelano",
 			"mapa": "badajoz",
-			"x": 84,
-			"y": 102
+			"x": 85,
+			"y": 109
 		},
 		"a11_profesora_330": {
 			"nombre": "una señora",
 			"mapa": "badajoz",
 			"x": 37,
-			"y": 103
+			"y": 107
 		},
 		"a11_tia_paca_335": {
 			"nombre": "una vecina",
 			"mapa": "badajoz",
 			"x": 38,
-			"y": 124
+			"y": 120
 		},
 		"a11_abuelo_336": {
 			"nombre": "un abuelo",
 			"mapa": "badajoz",
-			"x": 49,
+			"x": 51,
 			"y": 125
 		},
 		"tio_ceferino": {
