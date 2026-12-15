@@ -337,6 +337,16 @@ func _correr() -> void:
 	Partida.poner_bandera("vencido_cetrera_aldonza")
 	await en("llanos", 16, 1, "derecha")
 	ok(M.objeto_en(17, 1) != null and str(M.objeto_en(17, 1).get("id", "")) == "revancha_aldonza", "ganada la cetrera, en el mismo sitio esperan las de la revancha")
+	# Una partida con la S3 empezada antes de este cambio (sin la bandera nueva) también ve a las alimañas del campeón.
+	B.erase("campeon_retado")
+	var mis_antes = Partida.datos["misiones"].get("campeon_del_barrio", "")
+	Partida.datos["misiones"]["campeon_del_barrio"] = "activa"
+	await en("llanos", 10, 9, "arriba")
+	ok(Partida.bandera("campeon_retado") and M.objeto_en(10, 8) != null, "quien tenía a medias la secundaria del campeón encuentra sus alimañas en los Llanos")
+	if str(mis_antes) == "":
+		Partida.datos["misiones"].erase("campeon_del_barrio")
+	else:
+		Partida.datos["misiones"]["campeon_del_barrio"] = mis_antes
 	# 8. Las misiones tocadas dicen el sitio nuevo.
 	var dicen := true
 	for par in [["nino_del_tirachinas", "Llanos"], ["cetrera_de_la_muralla", "Llanos"], ["la_revancha", "Llanos"], ["campeon_del_barrio", "Llanos"], ["el_que_suelta_tortugas", "Vegas"]]:

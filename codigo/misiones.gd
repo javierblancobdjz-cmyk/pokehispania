@@ -199,6 +199,15 @@ func _texto_recompensa(m: Dictionary) -> String:
 		return trozos[0]
 	return ", ".join(trozos.slice(0, trozos.size() - 1)) + " y " + trozos.back()
 
+## Partidas que empezaron una misión ANTES de que su ficha tuviera «bandera_inicio» (la S3 del campeón, 15-12): se
+## les pone ahora, para que lo que esa bandera hace salir (sus alimañas en los Llanos) esté también para ellas.
+## Lo llama mundo.gd al cargar un mapa. No cambia nada a quien ya la tenía.
+func reponer_banderas_inicio() -> void:
+	for m in todas():
+		var b := str(m.get("bandera_inicio", ""))
+		if b != "" and estado(str(m["id"])) != "" and not Partida.bandera(b):
+			Partida.poner_bandera(b)
+
 func _empezar(P, m: Dictionary) -> void:
 	_poner(m["id"], "activa")
 	if str(m.get("bandera_inicio", "")) != "":

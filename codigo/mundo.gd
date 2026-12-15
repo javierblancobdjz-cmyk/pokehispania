@@ -96,6 +96,7 @@ func cargar_mapa(id: String, x: int, y: int, d: String = "") -> void:
 	# La cuerda de huida vuelve a la entrada de la zona: se apunta al pasar de sitio seguro a zona salvaje.
 	if mapa_id != "" and mapa_id != id and es_salvaje(id) and not es_salvaje(mapa_id):
 		Partida.datos["entrada_salvaje"] = "%s %d,%d %s" % [id, x, y, d if d != "" else "abajo"]
+	Misiones.reponer_banderas_inicio()  # partidas con una misión empezada antes de que tuviera bandera de inicio
 	mapa_id = id
 	mapa = Datos.mapa(id)
 	filas = mapa.get("filas", [])
