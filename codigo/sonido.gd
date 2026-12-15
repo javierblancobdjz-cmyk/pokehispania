@@ -59,6 +59,17 @@ const EFECTOS := {
 		{"dur": 0.04, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
 		{"dur": 0.09, "f0": 7500, "f1": 3000, "onda": "ruido", "vol": 0.18, "cae": 1.0},
 	],
+	# Puertas de los edificios (15-12, sonidos propios): al entrar, el pestillo y la bisagra que sube; al salir, la
+	# bisagra que baja y el golpe sordo de la hoja al cerrarse.
+	"puerta_abre": [
+		{"dur": 0.02, "f0": 4200, "f1": 2200, "onda": "ruido", "vol": 0.26, "cae": 0.7},
+		{"dur": 0.16, "f0": 210, "f1": 330, "onda": "triangular", "vol": 0.4, "cae": 0.5, "vib": 22, "hondo": 0.06},
+	],
+	"puerta_cierra": [
+		{"dur": 0.1, "f0": 300, "f1": 200, "onda": "triangular", "vol": 0.34, "cae": 0.4, "vib": 22, "hondo": 0.06},
+		{"dur": 0.03, "f0": 3000, "f1": 900, "onda": "ruido", "vol": 0.4, "cae": 0.5},
+		{"dur": 0.09, "f0": 120, "f1": 60, "onda": "cuadrada", "ciclo": 0.5, "vol": 0.4, "cae": 0.9},
+	],
 	"revancha": [
 		{"dur": 0.08, "f0": 659, "f1": 659, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.3, "cae": 0.2},
 		{"dur": 0.02, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},

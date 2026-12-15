@@ -349,3 +349,7 @@ MIRAR
 - **Farolona** es el búho real de la Vieja del Cerezo (`laberinto_cerezos.txt`): el combate y la bandera siguen siendo `vieja_cerezo`; a la Vieja no se la ve, solo se le oye la voz desde lo alto del árbol al ganar.
 - **Pendiente de estas ideas** (no se puede hacer todavía): el dato de Monfragüe en la ficha de Capuchón (el buitre negro aún no existe como alimaña: «Monfragüe tiene una de las colonias de buitre negro más grandes del mundo: 327 parejas en el último censo. Anida en lo alto de encinas y alcornoques.», fuente elDiario.es, censo SEO/BirdLife) y el recado del censo de nidos de buitre negro («Si el buitre se levanta del nido, estás demasiado cerca.»), que es del encargo TAJO-ARRIBA-TEXTOS, sin hacer. El «Refugio de Umbraal» es solo una idea: no se hace.
 
+## Puertas suaves (15-12, solo beta)
+
+Al pisar una salida que lleva de la calle a un mapa `interior: si`, o al revés, la pantalla se va a negro y vuelve (`PUERTA_FUNDE` = 0,17 s cada mitad, en `codigo/mundo.gd`, `_al_llegar`) y suena `puerta_abre` al entrar o `puerta_cierra` al salir (recetas propias en `codigo/sonido.gd`, `EFECTOS`). Si la casilla de fuera es una boca de cueva (`o`), funde sin sonido. De un interior a otro (plantas, escaleras) no cambia nada. Si además se cambia de sitio (cartel de presentación), manda el fundido del cartel. No hay que escribir nada en los mapas. Prueba: `pruebas/puertas_suaves.gd` (con `--ritmo=1` mide el tiempo de verdad).
+

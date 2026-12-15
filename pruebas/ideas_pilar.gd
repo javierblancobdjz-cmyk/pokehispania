@@ -284,6 +284,12 @@ func _correr() -> void:
 	P.pulsar("derecha")
 	await cuadros(1)
 	await foto("pilar_7_leyenda_por_conseguir")
+	P.pulsar("aceptar")
+	await cuadros(1)
+	var vuelta: int = cua.pag_leyenda
+	P.pulsar("aceptar")
+	await cuadros(1)
+	ok(vuelta == 0 and cua.pag_leyenda == 1, "con Aceptar también se pasa de leyenda y da la vuelta (en el móvil no hay izquierda ni derecha en el cuaderno)")
 	P.cerrar(cua)
 	await cuadros(3)
 

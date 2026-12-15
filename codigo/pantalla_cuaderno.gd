@@ -48,6 +48,10 @@ func entrada(a: String) -> void:
 		"derecha":
 			if _en_leyendas():
 				pag_leyenda = min(Leyendas.todas().size() - 1, pag_leyenda + 1)
+		"aceptar":
+			# En el móvil el cuaderno solo tiene arriba, abajo, Volver y Aceptar: Aceptar pasa a la leyenda siguiente (y da la vuelta).
+			if _en_leyendas() and Leyendas.todas().size() > 1:
+				pag_leyenda = (pag_leyenda + 1) % Leyendas.todas().size()
 		"cancelar", "menu":
 			cerrado.emit(-1)
 	if sel < desde:
@@ -174,4 +178,4 @@ func _pintar_leyenda() -> void:
 	else:
 		UI.parrafo_t(self, Vector2(346, 344), "Todavía no conoces esta leyenda. Por allí hay quien la cuenta.", 576, 24, UI.T_GRIS)
 	if todas.size() > 1:
-		UI.texto_t(self, Vector2(324, 664), "Izquierda y derecha: otra leyenda", 18, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
+		UI.texto_t(self, Vector2(324, 664), "Aceptar: la leyenda siguiente", 18, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)

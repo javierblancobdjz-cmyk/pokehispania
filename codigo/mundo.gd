@@ -390,6 +390,13 @@ func paso(d: String) -> bool:
 	await _al_llegar()
 	return true
 
+const PUERTA_FUNDE := 0.17   ## lo que tarda en irse a negro al cruzar una puerta, y otro tanto en volver (0,34 s en total)
+
+## La letra de una casilla de otro mapa ("" si se sale).
+func _letra_de(id: String, x: int, y: int) -> String:
+	var f: Array = Datos.mapa(id).get("filas", [])
+	return str(f[y]).substr(x, 1) if y >= 0 and y < f.size() and x >= 0 and x < str(f[y]).length() else ""
+
 func _al_llegar() -> void:
 	Partida.datos["pasos"] += 1
 	_anotar()
@@ -398,13 +405,26 @@ func _al_llegar() -> void:
 			# De un sitio a otro (no al entrar o salir de una casa, un jaral o una cueva del mismo): fundido y cartel.
 			var sitio_nuevo := CartelSitio.de_mapa(str(s["a"]))
 			var presenta: bool = sitio_nuevo != "" and sitio_nuevo != str(Partida.datos.get("sitio", "")) and CartelSitio.activos()
+			# Puerta de un edificio (15-12): de la calle a un interior o al revés, fundido corto a negro y vuelta, con
+			# el sonido de la puerta que se abre (al entrar) o se cierra (al salir). Las cuevas funden igual, sin puerta.
+			var entra: bool = bool(Datos.mapa(str(s["a"])).get("interior", false))
+			var puerta: bool = not presenta and entra != bool(mapa.get("interior", false))
 			if presenta:
 				bloqueado = true
 				await funde(1.0, 0.22)
+			elif puerta:
+				bloqueado = true
+				var fuera: String = letra(jx, jy) if entra else _letra_de(str(s["a"]), int(s["ax"]), int(s["ay"]))
+				if fuera != "o":  # «o» = boca de cueva
+					Sonido.efecto("puerta_abre" if entra else "puerta_cierra")
+				await funde(1.0, PUERTA_FUNDE)
 			cargar_mapa(s["a"], s["ax"], s["ay"], str(s.get("dir", dir)))
 			Partida.guardar_solo()
 			if presenta:
 				await CartelSitio.presentar(self, sitio_nuevo)
+				bloqueado = false
+			elif puerta:
+				await funde(0.0, PUERTA_FUNDE)
 				bloqueado = false
 			await _al_entrar()
 			await _misiones_al_pisar()
