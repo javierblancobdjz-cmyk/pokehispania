@@ -112,7 +112,7 @@ nombre: Ulpiano, el anillador
 si_no_bandera: hecha_ulpiano
 pide: anilla x1
 premio: red_fina:1
-texto: Ulpiano: ¡Hombre! Mira aquel buitre negro de la peña. Lleva anilla: léemela con los prismáticos desde la orilla.
+texto: Ulpiano: ¡Hombre! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla.
 texto_cumple: Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas.
 
 COSA 23,16
@@ -131,12 +131,59 @@ texto: Ulpiano: ¿Tienes buen ojo? A ver si también tienes buena mano.
 texto_gana: Ulpiano: Toma, que estos prismáticos ven más lejos que los tuyos.
 texto_despues: Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda.
 
+// La anilla se lee desde la orilla, con los prismáticos de Ulpiano en su trípode (se quedan ahí: van dos veces).
+// El buitre anillado es el del nido de enfrente (25,3): Pilar lo movió allí en su versión del mapa (era la cosa número 8).
 COSA 22,13
 tipo: recoger
-sprite: casillas/buitre
+sprite: casillas/catalejo
 objeto_mision: anilla
 si_bandera: visto_salto
-texto: Con los prismáticos, en la Peña Falcón: un buitre negro con una anilla en la pata. Lees el código y lo apuntas.
+texto: Con los prismáticos, en el alcornoque de enfrente: un buitre negro con una anilla en la pata. Lees el código y lo apuntas.
+
+COSA 22,13
+tipo: cosa
+sprite: casillas/catalejo
+si_bandera: cogido_salto_gitano_22_13
+texto: Los prismáticos de Ulpiano, apuntando al alcornoque de enfrente. El buitre de la anilla sigue junto a su nido.
+
+COSA 25,3
+tipo: cosa
+sprite: casillas/buitre
+adorno: si
+texto: Un buitre negro, posado junto a su nido. Lleva una anilla en la pata.
+
+// ---- IDEAS DE PILAR (15-12, solo beta): el nido de buitre negro. El buitre negro cría en lo alto de los árboles (encinas y
+// alcornoques), no en las peñas: por eso va sobre la copa de un alcornoque. No se pisa. Dos fotogramas: el adulto agacha la
+// cabeza para dar de comer al pollo. (La frase del peso del nido se ha quitado: no hay fuente a mano.)
+COSA 24,2
+tipo: cosa
+sprite: casillas/nido_buitre_negro
+fotogramas: 2
+adorno: si
+texto: Un nido de buitre negro en lo alto de un alcornoque. Lo usan año tras año.
+
+// ---- IDEAS DE PILAR: el tío Juanillo, el del Salto (secundaria «Un salto de leyenda», MISIONES/S17). Donde lo puso Pilar:
+// casilla 10,10, que en este plano es el Tajo: está metido en el río, donde él dice que saltó. Se le habla desde la orilla (10,9).
+COSA 10,10
+tipo: npc
+sprite: personas/vecino
+id: tio_juanillo
+nombre: el tío Juanillo, el del Salto
+texto: Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos.
+
+// El catalejo del mirador, junto al cartel: se mira (cuenta para la misión del tío Juanillo) y se queda. Va dos veces.
+COSA 31,15
+tipo: recoger
+sprite: casillas/catalejo
+objeto_mision: guardia_piedra
+bandera: visto_guardia_piedra
+texto: Por el catalejo: buitres, más buitres... y en lo alto de la Peña Falcón, una roca con la forma de un guardia civil con su tricornio. | Más abajo, en la copa de un alcornoque, un nido enorme hecho de palos. Un buitre negro le da de comer a su pollo.
+
+COSA 31,15
+tipo: cosa
+sprite: casillas/catalejo
+si_bandera: visto_guardia_piedra
+texto: Por el catalejo: buitres, más buitres... y en lo alto de la Peña Falcón, una roca con la forma de un guardia civil con su tricornio. | Más abajo, en la copa de un alcornoque, un nido enorme hecho de palos. Un buitre negro le da de comer a su pollo.
 
 // el ayudante de Herminia tapa el paso al mirador
 COSA 27,14

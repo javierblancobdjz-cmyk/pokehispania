@@ -300,10 +300,10 @@ func _correr() -> void:
 	P.pulsar("aceptar")
 	await pasar_textos()
 	var c = el_combate()
-	ok(c != null and not c.salvaje and c.rival["especie"] == "granduque" and c.rival["mote"] == "la Vieja del Cerezo" and c.rival["ataques"] == ["ululato", "vuelo_silencioso", "garra_sigilosa", "presa_nocturna"], "combate con la Vieja del Cerezo, búho real, con sus cuatro ataques")
+	ok(c != null and not c.salvaje and c.rival["especie"] == "granduque" and c.rival["mote"] == "Farolona" and c.rival["ataques"] == ["ululato", "vuelo_silencioso", "garra_sigilosa", "presa_nocturna"], "combate con Farolona, el búho real de la Vieja del Cerezo, con sus cuatro ataques")
 	var nivel_vieja: int = int(c.rival["nivel"]) if c != null else 0
 	var res: String = await combatir([1])
-	ok(dicho("A la Vieja del Cerezo no se la captura", marca) and Partida.cuantos("red") + Partida.cuantos("red_fina") == redes0, "la red no se lanza: no se la captura")
+	ok(dicho("A Farolona no se la captura", marca) and Partida.cuantos("red") + Partida.cuantos("red_fina") == redes0, "la red no se lanza: no se la captura")
 	ok(res == "victoria" and Partida.bandera("vencido_vieja_cerezo"), "ganando queda «vencido_vieja_cerezo» (%s)" % res)
 	ok(Partida.cuantos("pluma_vieja_cerezo") == 1 and str(Datos.objetos["pluma_vieja_cerezo"]["clase"]) == "recuerdo", "te llevas el recuerdo: la pluma de la Vieja del Cerezo")
 	ok(str(Partida.datos["cuaderno"].get("granduque", "")) in ["vista", "capturada"], "en el Cuaderno queda vista")
@@ -320,7 +320,7 @@ func _correr() -> void:
 	M.jx = 22
 	M.jy = 17
 	await hablar("arriba")
-	ok(el_combate() == null and dicho("duerme la Vieja", marca), "y al mirar el hueco se dice que duerme")
+	ok(el_combate() == null and dicho("duerme Farolona", marca), "y al mirar el hueco se dice que duerme")
 
 	# ---------------- 7. El pasadizo abierto
 	var quedan := 0

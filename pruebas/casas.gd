@@ -253,7 +253,7 @@ func _correr() -> void:
 	var sec: Array = []
 	for m in Misiones.secundarias():
 		sec.append(str(m["id"]))
-	ok(sec.slice(0, 5) == SECUNDARIAS and sec.size() == 13 and Misiones.todas().size() == n_historia + 13, "hay 13 misiones secundarias: las cinco de Cáceres, las siete de Badajoz y el balón del Nuevo Vivero (%s), aparte de las %d de la historia" % [str(sec), n_historia])
+	ok(sec.slice(0, 5) == SECUNDARIAS and sec.size() == 14 and Misiones.todas().size() == n_historia + 14, "hay 14 misiones secundarias: las cinco de Cáceres, las siete de Badajoz, el balón del Nuevo Vivero y el salto de leyenda de Monfragüe (%s), aparte de las %d de la historia" % [str(sec), n_historia])
 	var limpias := true
 	for m in Misiones.lista():
 		if bool(m.get("secundaria", false)) or sec.has(str(m.get("despues_de", ""))):
@@ -502,7 +502,7 @@ func _correr() -> void:
 	var sel_ap: int = cua.sel
 	P.cerrar(cua)
 	await cuadros(2)
-	ok(ap.size() == 1 and str(ap[0]).begins_with("Visita al palacio de Cáceres") and n_ap == 1 and sel_ini == 1 and sel_ap == 0, "y deja una línea en el Cuaderno de campo: la fila «Apuntes», encima de la primera alimaña (%s)" % str(ap))
+	ok(ap.size() == 1 and str(ap[0]).begins_with("Visita al palacio de Cáceres") and n_ap == 1 and sel_ini == 2 and sel_ap == 1, "y deja una línea en el Cuaderno de campo: la fila «Apuntes», encima de la primera alimaña y debajo de «Leyendas» (%s)" % str(ap))
 	ok(not M.transitable(2, 3) and not M.transitable(7, 5), "las vitrinas no se atraviesan")
 	await salir("palacio", 16, 14)
 
@@ -546,7 +546,7 @@ func _correr() -> void:
 	# El diario va por páginas que caben en la caja: las secundarias cumplidas delante y, al final, las de la historia.
 	var sec_txt := ""
 	for pag in d:
-		if str(pag).begins_with("Secundarias cumplidas (5 de 13)"):
+		if str(pag).begins_with("Secundarias cumplidas (5 de 14)"):
 			sec_txt += str(pag)
 	var sec_bien := true
 	for t in ["El melón del campanero", "Por San Blas", "El campeón del barrio", "Visita guiada", "La revancha"]:

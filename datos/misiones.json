@@ -1087,6 +1087,31 @@
 			"cosa": "balon_vivero",
 			"cuantas": 1,
 			"secundaria": true
+		},
+		{
+			"id": "un_salto_de_leyenda",
+			"titulo": "Un salto de leyenda",
+			"tipo": "recoger",
+			"la_da": "tio_juanillo",
+			"despues_de": "",
+			"resumen": "Sube al mirador del Salto del Gitano, mira por el catalejo a la Peña Falcón y vuelve con el tío Juanillo.",
+			"texto_inicio": "Tío Juanillo: ¡Yo crucé el Tajo de un salto, sin alimañas legendarias ni poderes raros! ¿A que no lo superas? | Tío Juanillo: ¿No me crees? Sube al mirador y mira por el catalejo a la Peña Falcón. Busca un guardia civil con su tricornio. Ahí sigue, de piedra, esperando a que vuelva.",
+			"texto_pendiente": "Tío Juanillo: El catalejo está en el mirador, chiquinino. El guardia no se va a mover, eso te lo firmo yo.",
+			"texto_persona": "",
+			"texto_fin": "Tío Juanillo: ¿Lo has visto? Ahí lleva el pobre más de cien años sin quitarse el tricornio. | Tío Juanillo: Cuentan que un gitano venía huyendo por la cañada, pegó un brinco donde el río se estrecha y cayó en la otra orilla. | Tío Juanillo: Y el guardia que lo seguía se quedó de piedra. Pero de piedra de verdad. | Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 10
+				}
+			],
+			"bandera": "hecha_salto_leyenda",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "guardia_piedra",
+			"cuantas": 1,
+			"secundaria": true,
+			"necesita_bandera": "inicial_elegido"
 		}
 	],
 	"personas": {
@@ -2914,6 +2939,12 @@
 			"x": 23,
 			"y": 16
 		},
+		"tio_juanillo": {
+			"nombre": "el tío Juanillo, el del Salto",
+			"mapa": "salto_gitano",
+			"x": 10,
+			"y": 10
+		},
 		"ayudante_herminia": {
 			"nombre": "el ayudante de Herminia",
 			"mapa": "salto_gitano",
@@ -3537,6 +3568,12 @@
 			"mapa": "villarreal",
 			"x": 10,
 			"y": 12
+		},
+		"vecina_villarreal": {
+			"nombre": "una vecina",
+			"mapa": "villarreal",
+			"x": 9,
+			"y": 7
 		},
 		"tio_paco_vivero": {
 			"nombre": "el tío Paco",

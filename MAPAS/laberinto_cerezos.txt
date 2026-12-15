@@ -254,7 +254,7 @@ texto: Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vací
 texto_cumple: Tía Remedios: ¡Cuatro panales! Miel de flor de cerezo, clarita como el sol. Anda, pasa. Y no hagas ruido en el claro, que en el hueco del Cerezo Abuelo vive la Vieja.
 texto_despues: Tía Remedios: Las colmenas se ponen en los cerezos cuando florecen. Las abejas se llevan la miel y los cerezos se llevan las cerezas: todos contentos.
 
-// ---- JEFE LEGENDARIO: la Vieja del Cerezo, un búho real (granduque) muy viejo que vive en el hueco del Cerezo Abuelo. Uno contra uno, sin red (como el Viejo del Risco). Nivel 22, MEDIDO el 15-12 con pruebas/medir_jefes.gd (casos vieja_cerezo): a 24, con ocelín se ganaban 4 de 15 hasta con equipo mejor; a 22, 13 de 15 (5 con equipo justo); con chapotín 12-14; con las iniciales de fuego, 15 de 15 a los dos niveles. Al ganarle: recuerdo pluma_vieja_cerezo (objeto nuevo, clase recuerdo) y se abre el pasadizo. Después queda dormida en el hueco (invisible). PROVISIONAL
+// ---- JEFE LEGENDARIO: Farolona, el búho real (granduque) de la Vieja del Cerezo, muy viejo, que vive en el hueco del Cerezo Abuelo. (Ideas de Pilar, 15-12: el búho se llama Farolona; a la Vieja nadie la ha visto bajar del árbol: solo se le oye la voz al ganar.) Uno contra uno, sin red (como el Viejo del Risco). Nivel 22, MEDIDO el 15-12 con pruebas/medir_jefes.gd (casos vieja_cerezo): a 24, con ocelín se ganaban 4 de 15 hasta con equipo mejor; a 22, 13 de 15 (5 con equipo justo); con chapotín 12-14; con las iniciales de fuego, 15 de 15 a los dos niveles. Al ganarle: recuerdo pluma_vieja_cerezo (objeto nuevo, clase recuerdo) y se abre el pasadizo. Después queda dormida en el hueco (invisible). PROVISIONAL
 COSA 22,16
 tipo: npc
 sprite: alimanas/granduque
@@ -265,19 +265,19 @@ entrada: jefe
 si_no_bandera: vencido_vieja_cerezo
 especie: granduque
 nivel: 22
-mote: la Vieja del Cerezo
+mote: Farolona
 ataques: ululato | vuelo_silencioso | garra_sigilosa | presa_nocturna
-aviso_red: A la Vieja del Cerezo no se la captura: es la dueña del claro.
+aviso_red: A Farolona no se la captura: es la dueña del claro.
 cuaderno: visto
 recuerdo: pluma_vieja_cerezo
-texto: En el hueco del Cerezo Abuelo se abren dos ojos naranjas, grandes como cerezas maduras. | Es la Vieja del Cerezo, un búho real tan viejo que, cuentan, ya anidaba aquí cuando plantaron el árbol. | Despliega las alas. No piensa dejarte quedarte en su claro sin más.
-texto_gana: La Vieja del Cerezo se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada. | Ulula una vez, grave, y todo el cerezal se queda en silencio. | Al oeste del claro, dos cerezos viejos crujen y se apartan: detrás se abre un pasadizo bajo las copas. | En la hierba, a tus pies, ha caído una pluma parda con rayas negras.
-texto_pierde: Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. La Vieja sigue ahí dentro, esperando.
+texto: En el hueco del Cerezo Abuelo se abren dos ojos naranjas, grandes como cerezas maduras. | Es Farolona, el búho real de la Vieja del Cerezo: tan viejo que, cuentan, ya anidaba aquí cuando plantaron el árbol. | Despliega las alas. No piensa dejarte quedarte en su claro sin más.
+texto_gana: Farolona se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada. | Ulula una vez, grave, y todo el cerezal se queda en silencio. | Desde lo más alto del árbol, donde no se ve a nadie, baja una voz cascada. | «Muchos años llevaba Farolona sin perder una pluma. Anda, pasa, que el pasadizo ya es tuyo.» | «Y apúntalo bien en tu cuaderno, que esto no lo cuenta cualquiera.» | Al oeste del claro, dos cerezos viejos crujen y se apartan: detrás se abre un pasadizo bajo las copas. | En la hierba, a tus pies, ha caído una pluma parda con rayas negras.
+texto_pierde: Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. Farolona sigue ahí dentro, esperando.
 
 COSA 22,16
 tipo: invisible
 si_bandera: vencido_vieja_cerezo
-texto: En el hueco del Cerezo Abuelo duerme la Vieja. De vez en cuando abre un ojo, te mira y lo vuelve a cerrar.
+texto: En el hueco del Cerezo Abuelo duerme Farolona. De vez en cuando abre un ojo, te mira y lo vuelve a cerrar. Arriba, entre las ramas, alguien tararea.
 
 // ---- el Cerezo Abuelo (dibujo grande 88x77, apoyado en las 5x3 casillas ø de 20,12-24,14)
 COSA 22,14

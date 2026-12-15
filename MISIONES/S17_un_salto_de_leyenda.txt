@@ -1,0 +1,24 @@
+# Secundaria S17 (ideas de Pilar, 15-12, solo beta). Tipo RECOGER: mirar por el catalejo del mirador del Salto del Gitano
+# (MAPAS/salto_gitano.txt, 31,15) y volver con el tío Juanillo. El catalejo no se va. Al cumplirla deja la bandera
+# hecha_salto_leyenda, que da la leyenda «El Salto del Gitano» del cuaderno de campo (datos/leyendas.json).
+# La leyenda, siempre como «cuentan que». No cierra ningún camino.
+
+id: un_salto_de_leyenda
+titulo: Un salto de leyenda
+secundaria: si
+
+tipo: recoger
+la_da: tio_juanillo
+despues_de: 
+necesita_bandera: inicial_elegido
+
+cosa: guardia_piedra
+cuantas: 1
+
+resumen: Sube al mirador del Salto del Gitano, mira por el catalejo a la Peña Falcón y vuelve con el tío Juanillo.
+texto_inicio: Tío Juanillo: ¡Yo crucé el Tajo de un salto, sin alimañas legendarias ni poderes raros! ¿A que no lo superas? | Tío Juanillo: ¿No me crees? Sube al mirador y mira por el catalejo a la Peña Falcón. Busca un guardia civil con su tricornio. Ahí sigue, de piedra, esperando a que vuelva.
+texto_pendiente: Tío Juanillo: El catalejo está en el mirador, chiquinino. El guardia no se va a mover, eso te lo firmo yo.
+texto_fin: Tío Juanillo: ¿Lo has visto? Ahí lleva el pobre más de cien años sin quitarse el tricornio. | Tío Juanillo: Cuentan que un gitano venía huyendo por la cañada, pegó un brinco donde el río se estrecha y cayó en la otra orilla. | Tío Juanillo: Y el guardia que lo seguía se quedó de piedra. Pero de piedra de verdad. | Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos.
+
+recompensa: perras:10
+bandera: hecha_salto_leyenda

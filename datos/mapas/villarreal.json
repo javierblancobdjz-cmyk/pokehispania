@@ -258,6 +258,17 @@
 			"texto": [
 				"Vecino: Aquí hay más buitres que vecinos. Y los buitres no protestan."
 			]
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "npc",
+			"sprite": "personas/senora_migas",
+			"id": "vecina_villarreal",
+			"nombre": "una vecina",
+			"texto": [
+				"Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia."
+			]
 		}
 	],
 	"mirar": [

@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.11": [
+		{"que": "El tío Juanillo y su salto", "donde": "Salto del Gitano, en el Tajo, al oeste del puente. Háblale desde la orilla.", "mirar": "Su misión: catalejo del mirador y volver. Está metido en el río, como en el plano de Pilar.", "mapa": "salto_gitano 10,9"},
+		{"que": "Leyendas en el cuaderno", "donde": "Cuaderno de campo, primera fila. Izquierda y derecha pasan de leyenda.", "mirar": "El aviso «Nueva leyenda» al acabar con Juanillo y al ganar a Farolona en el laberinto.", "mapa": "salto_gitano 31,14"},
+		{"que": "Nido de buitre negro", "donde": "Salto del Gitano, en la peña de enfrente. Se ve desde el camino del norte.", "mirar": "Que el buitre agache la cabeza hacia el pollo y que el nido se entienda entre las peñas.", "mapa": "salto_gitano 21,4"}
+	],
 	"0.6.10": [
 		{"que": "Canelo ya no se pierde", "donde": "El claro del monte de las jaras. Suéltalo del lazo y sal por el norte hacia Villarreal.", "mirar": "Que el perro vaya detrás de ti también en Villarreal, hasta dárselo a Eusebio.", "mapa": "jaraltajo_centro 8,4"},
 		{"que": "Canelo, de mapa en mapa", "donde": "Con Canelo detrás, entra y sal de otros sitios antes de ir a Villarreal.", "mirar": "Que siga contigo en todos y que desaparezca al entregarlo.", "mapa": "villarreal 13,17"},

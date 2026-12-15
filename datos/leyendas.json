@@ -1,0 +1,21 @@
+{
+	"_leeme": "Leyendas del cuaderno de campo (fila «Leyendas»). Cada una sale al ponerse su bandera (al acabar una misión, al ganar a alguien o al mirar algo); antes se ve como «???» con su sitio. dibujo: un dibujo de arte/ (sin .txt). Siempre contadas como «cuentan que».",
+	"leyendas": [
+		{
+			"id": "salto_gitano",
+			"titulo": "El Salto del Gitano",
+			"sitio": "Monfragüe",
+			"bandera": "hecha_salto_leyenda",
+			"dibujo": "casillas/guardia_piedra",
+			"texto": "Cuentan que un gitano, perseguido por la cañada, cruzó el Tajo de un salto donde el río se estrecha entre las peñas. El guardia civil que lo seguía se quedó de piedra, y ahí sigue en la Peña Falcón, con su tricornio, vigilando por si vuelve."
+		},
+		{
+			"id": "vieja_cerezo",
+			"titulo": "La Vieja del Cerezo",
+			"sitio": "El Jerte, laberinto de los cerezos",
+			"bandera": "vencido_vieja_cerezo",
+			"dibujo": "alimanas/granduque",
+			"texto": "Cuentan que en el cerezo más viejo del valle vive una vieja a la que nadie ha visto bajar, con un búho real de ojos como farolillos. Dicen que entre los cerezos hay un pasadizo que solo se abre a quien les gana, y que en primavera, cuando nieva flor, se oye al búho reírse."
+		}
+	]
+}

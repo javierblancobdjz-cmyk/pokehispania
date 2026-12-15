@@ -17,6 +17,7 @@ var objetos := {}
 var misiones: Array = []
 var tienda := {}
 var region := {}
+var leyendas: Array = []   ## leyendas del cuaderno de campo (datos/leyendas.json)
 var personas := {}   ## id de persona -> {nombre, mapa, x, y}; sale de los mapas (herramientas/misiones.py aplicar)
 var _mapas := {}
 
@@ -79,6 +80,7 @@ func cargar() -> void:
 	objetos = leer_json("objetos.json")
 	tienda = leer_json("tienda.json")
 	region = leer_json("region.json")
+	leyendas = leer_json("leyendas.json").get("leyendas", []) if FileAccess.file_exists(ruta("leyendas.json")) else []
 	carteles = leer_json("carteles.json").get("sitios", {}) if FileAccess.file_exists(ruta("carteles.json")) else {}
 	var mis = leer_json("misiones.json")
 	misiones = mis.get("misiones", []) if typeof(mis) == TYPE_DICTIONARY else []

@@ -337,3 +337,15 @@ MIRAR
 **Pasadizo**: 20 cosas `paso_oculto` con el dibujo del cerezo y `pide: vencido_vieja_cerezo` tapan x7-16, filas 17-18. Al ganar a la Vieja del Cerezo desaparecen a la vez (`pide` admite una bandera).
 
 **La Vieja del Cerezo** (granduque, `entrada: jefe`, sin red, recuerdo `pluma_vieja_cerezo`): nivel 22, salido de `pruebas/medir_jefes.gd` (casos `vieja_cerezo`; el encargo traía 24 como provisional). Los textos del mapa son PROVISIONALES. Prueba: `pruebas/laberinto_cerezos.gd`.
+
+## Ideas de Pilar: nido, catalejo, Leyendas y Farolona (15-12, solo beta)
+
+- **`fotogramas: 2`** en una cosa: alterna su dibujo con `<sprite>_b` cada 0,9 s (`FOTOGRAMA_MS` en `codigo/mundo.gd`). Lo usa el nido de buitre negro de `salto_gitano.txt` (24,2): el adulto agacha la cabeza hacia el pollo.
+- **`adorno: si`** vale para lo que se ve y no se toca (el nido y el buitre anillado de la peña): `mapas.py` no exige poder llegar.
+- **`sigue_hasta: <bandera>`** junto a `sigue: si` (Canelo): el acompañante sigue al jugador de mapa en mapa hasta que se pone esa bandera.
+- **Leyendas del cuaderno**: `datos/leyendas.json` (`id`, `titulo`, `sitio`, `bandera`, `texto`, `dibujo`). Cada leyenda sale al ponerse su bandera, venga de donde venga (la `bandera:` de una misión, el `vencido_<id>` de un combate, la `bandera:` de una cosa `recoger`). El cuaderno las enseña en la primera fila, «Leyendas (n de N)», una página por leyenda (izquierda y derecha); la que falta sale como «???» con su sitio. El mapa avisa una vez, «Nueva leyenda en el cuaderno» (bandera `leyenda_avisada_<id>`). Para añadir una leyenda basta una entrada más en el fichero y que algo ponga su bandera. Siempre contadas como «cuentan que».
+- **El tío Juanillo** (`salto_gitano.txt`, 10,10; secundaria `MISIONES/S17_un_salto_de_leyenda.txt`): está donde lo puso Pilar, que en este plano es el Tajo; se le habla desde la orilla (10,9). El catalejo del mirador (31,15) va dos veces (`recoger` con `bandera: visto_guardia_piedra` y `cosa`), para que se quede.
+- **La anilla de Ulpiano** se lee ahora en los prismáticos de la orilla (22,13, también dos veces); el buitre anillado está junto al nido (25,3), como en la versión de Pilar.
+- **Farolona** es el búho real de la Vieja del Cerezo (`laberinto_cerezos.txt`): el combate y la bandera siguen siendo `vieja_cerezo`; a la Vieja no se la ve, solo se le oye la voz desde lo alto del árbol al ganar.
+- **Pendiente de estas ideas** (no se puede hacer todavía): el dato de Monfragüe en la ficha de Capuchón (el buitre negro aún no existe como alimaña: «Monfragüe tiene una de las colonias de buitre negro más grandes del mundo: 327 parejas en el último censo. Anida en lo alto de encinas y alcornoques.», fuente elDiario.es, censo SEO/BirdLife) y el recado del censo de nidos de buitre negro («Si el buitre se levanta del nido, estás demasiado cerca.»), que es del encargo TAJO-ARRIBA-TEXTOS, sin hacer. El «Refugio de Umbraal» es solo una idea: no se hace.
+

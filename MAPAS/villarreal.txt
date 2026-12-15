@@ -129,6 +129,14 @@ id: vecino_villarreal
 nombre: el vecino
 texto: Vecino: Aquí hay más buitres que vecinos. Y los buitres no protestan.
 
+// Ideas de Pilar (15-12): lo que dicen en el pueblo del tío Juanillo, el del Salto
+COSA 9,7
+tipo: npc
+sprite: personas/senora_migas
+id: vecina_villarreal
+nombre: una vecina
+texto: Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia.
+
 // cerrado de obras hasta que se recoge a Canelo: así el monte de las jaras es obligatorio a la ida
 
 MIRAR

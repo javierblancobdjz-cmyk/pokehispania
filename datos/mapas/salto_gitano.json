@@ -191,7 +191,7 @@
 			"pide": "anilla x1",
 			"premio": "red_fina:1",
 			"texto": [
-				"Ulpiano: ¡Hombre! Mira aquel buitre negro de la peña. Lleva anilla: léemela con los prismáticos desde la orilla."
+				"Ulpiano: ¡Hombre! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla."
 			],
 			"texto_cumple": [
 				"Ulpiano: ¡Es uno de los míos! Nació aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. Los buitres no saben de rayas."
@@ -226,13 +226,78 @@
 			"x": 22,
 			"y": 13,
 			"tipo": "recoger",
-			"sprite": "casillas/buitre",
+			"sprite": "casillas/catalejo",
 			"objeto_mision": "anilla",
 			"si_bandera": "visto_salto",
 			"texto": [
-				"Con los prismáticos, en la Peña Falcón: un buitre negro con una anilla en la pata. Lees el código y lo apuntas."
+				"Con los prismáticos, en el alcornoque de enfrente: un buitre negro con una anilla en la pata. Lees el código y lo apuntas."
 			],
 			"bandera": "cogido_salto_gitano_22_13"
+		},
+		{
+			"x": 22,
+			"y": 13,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_salto_gitano_22_13",
+			"texto": [
+				"Los prismáticos de Ulpiano, apuntando al alcornoque de enfrente. El buitre de la anilla sigue junto a su nido."
+			]
+		},
+		{
+			"x": 25,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/buitre",
+			"adorno": "si",
+			"texto": [
+				"Un buitre negro, posado junto a su nido. Lleva una anilla en la pata."
+			]
+		},
+		{
+			"x": 24,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/nido_buitre_negro",
+			"fotogramas": "2",
+			"adorno": "si",
+			"texto": [
+				"Un nido de buitre negro en lo alto de un alcornoque. Lo usan año tras año."
+			]
+		},
+		{
+			"x": 10,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/vecino",
+			"id": "tio_juanillo",
+			"nombre": "el tío Juanillo, el del Salto",
+			"texto": [
+				"Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos."
+			]
+		},
+		{
+			"x": 31,
+			"y": 15,
+			"tipo": "recoger",
+			"sprite": "casillas/catalejo",
+			"objeto_mision": "guardia_piedra",
+			"bandera": "visto_guardia_piedra",
+			"texto": [
+				"Por el catalejo: buitres, más buitres... y en lo alto de la Peña Falcón, una roca con la forma de un guardia civil con su tricornio.",
+				"Más abajo, en la copa de un alcornoque, un nido enorme hecho de palos. Un buitre negro le da de comer a su pollo."
+			]
+		},
+		{
+			"x": 31,
+			"y": 15,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "visto_guardia_piedra",
+			"texto": [
+				"Por el catalejo: buitres, más buitres... y en lo alto de la Peña Falcón, una roca con la forma de un guardia civil con su tricornio.",
+				"Más abajo, en la copa de un alcornoque, un nido enorme hecho de palos. Un buitre negro le da de comer a su pollo."
+			]
 		},
 		{
 			"x": 27,

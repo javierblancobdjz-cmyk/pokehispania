@@ -4,6 +4,7 @@ extends Control
 signal cerrado(valor)
 
 const UI = preload("res://codigo/ui.gd")
+const Leyendas = preload("res://codigo/leyendas.gd")
 
 const VISIBLES := 13
 
@@ -11,15 +12,28 @@ var sel := 0
 var desde := 0
 var apuntes: Array = []   ## líneas que han dejado las misiones cumplidas («apunte:» en la ficha); si hay, van en la primera fila
 
-## Cuántas filas de la lista van delante de las alimañas (la de «Apuntes», si hay alguno).
+var pag_leyenda := 0      ## qué leyenda se está mirando (fila «Leyendas»; se pasa con izquierda y derecha)
+
+## La fila «Leyendas» va la primera, siempre que el juego traiga alguna (aunque no se haya conseguido ninguna).
+func _hay_leyendas() -> bool:
+	return not Leyendas.todas().is_empty()
+
+## Cuántas filas de la lista van delante de las alimañas («Leyendas» y, si hay algún apunte, «Apuntes»).
 func _extra() -> int:
-	return 0 if apuntes.is_empty() else 1
+	return (1 if _hay_leyendas() else 0) + (0 if apuntes.is_empty() else 1)
+
+func _en_leyendas() -> bool:
+	return _hay_leyendas() and sel == 0
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	apuntes = Misiones.apuntes()
-	sel = _extra()   # se abre, como siempre, en la primera alimaña; los apuntes quedan una fila más arriba
+	sel = _extra()   # se abre, como siempre, en la primera alimaña; las leyendas y los apuntes quedan más arriba
+	# Las leyendas se abren por la última conseguida.
+	for i in Leyendas.todas().size():
+		if Leyendas.conseguida(Leyendas.todas()[i]):
+			pag_leyenda = i
 
 func entrada(a: String) -> void:
 	var n: int = Datos.orden_alimanas.size() + _extra()
@@ -28,6 +42,12 @@ func entrada(a: String) -> void:
 			sel = max(0, sel - 1)
 		"abajo":
 			sel = min(n - 1, sel + 1)
+		"izquierda":
+			if _en_leyendas():
+				pag_leyenda = max(0, pag_leyenda - 1)
+		"derecha":
+			if _en_leyendas():
+				pag_leyenda = min(Leyendas.todas().size() - 1, pag_leyenda + 1)
 		"cancelar", "menu":
 			cerrado.emit(-1)
 	if sel < desde:
@@ -68,7 +88,10 @@ func _draw() -> void:
 		if i + _extra() == sel:
 			UI.fila(self, Rect2(26, y - 2, 280, 44), UI.MIEL, 12.0)
 		if i < 0:
-			UI.texto_t(self, Vector2(34, y + 2), "Apuntes (%d)" % apuntes.size(), 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			if _hay_leyendas() and desde + k == 0:
+				UI.texto_t(self, Vector2(34, y + 2), "Leyendas (%d de %d)" % [Leyendas.cuantas(), Leyendas.todas().size()], 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			else:
+				UI.texto_t(self, Vector2(34, y + 2), "Apuntes (%d)" % apuntes.size(), 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			continue
 		var id: String = Datos.orden_alimanas[i]
 		var est := _estado(id)
@@ -81,6 +104,9 @@ func _draw() -> void:
 			draw_arc(Vector2(290, y + 20), 7, 0, TAU, 20, UI.T_GRIS, 3, true)
 	# Ficha
 	UI.caja_p(self, Rect2(324, 80, 620, 622))
+	if _en_leyendas():
+		_pintar_leyenda()
+		return
 	if sel < _extra():
 		# Apuntes: lo que se ha ido anotando al cumplir misiones (una línea por apunte).
 		UI.texto_t(self, Vector2(346, 98), "Apuntes", 36, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
@@ -124,3 +150,28 @@ func _draw() -> void:
 	var fuente := str(f.get("fuente", ""))
 	if fuente != "":
 		UI.parrafo_t(self, Vector2(346, max(y - 4, 656.0)), "Datos: " + fuente, 576, 16, UI.T_GRIS)
+
+## Una página por leyenda: dibujito, título, sitio y texto. La que no se tiene sale como «???» con su sitio.
+func _pintar_leyenda() -> void:
+	var todas: Array = Leyendas.todas()
+	var l: Dictionary = todas[clampi(pag_leyenda, 0, todas.size() - 1)]
+	var tengo := Leyendas.conseguida(l)
+	UI.texto_t(self, Vector2(346, 98), "Leyendas", 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	var cuenta := "%s  %d de %d  %s" % ["‹" if pag_leyenda > 0 else " ", pag_leyenda + 1, todas.size(), "›" if pag_leyenda < todas.size() - 1 else " "]
+	UI.texto_t(self, Vector2(324, 100), cuenta, 22, UI.T_GRIS, 596, HORIZONTAL_ALIGNMENT_RIGHT)
+	UI.fila(self, Rect2(344, 140, 176, 176), Color("efe6cf") if tengo else Color("e6e6e0"), 16.0)
+	var tex: Texture2D = Arte.textura(str(l.get("dibujo", ""))) if tengo else null
+	if tex != null:
+		var k: float = 144.0 / max(tex.get_width(), tex.get_height())
+		var tam := Vector2(tex.get_width(), tex.get_height()) * k
+		draw_texture_rect(tex, Rect2(Vector2(344 + 88, 140 + 88) - tam / 2.0, tam), false)
+	else:
+		UI.texto_t(self, Vector2(344, 196), "?", 64, UI.T_GRIS, 176, HORIZONTAL_ALIGNMENT_CENTER, 900)
+	UI.texto_t(self, Vector2(540, 150), str(l.get("titulo", "")) if tengo else "???", 34, UI.T_TINTA if tengo else UI.T_GRIS, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.parrafo_t(self, Vector2(540, 204), str(l.get("sitio", "")), 380, 22, UI.T_GRIS)
+	if tengo:
+		UI.parrafo_t(self, Vector2(346, 344), str(l.get("texto", "")), 576, 24)
+	else:
+		UI.parrafo_t(self, Vector2(346, 344), "Todavía no conoces esta leyenda. Por allí hay quien la cuenta.", 576, 24, UI.T_GRIS)
+	if todas.size() > 1:
+		UI.texto_t(self, Vector2(324, 664), "Izquierda y derecha: otra leyenda", 18, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)

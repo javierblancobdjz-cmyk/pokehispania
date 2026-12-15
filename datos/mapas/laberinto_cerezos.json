@@ -374,24 +374,27 @@
 			"si_no_bandera": "vencido_vieja_cerezo",
 			"especie": "granduque",
 			"nivel": 22,
-			"mote": "la Vieja del Cerezo",
+			"mote": "Farolona",
 			"ataques": "ululato | vuelo_silencioso | garra_sigilosa | presa_nocturna",
-			"aviso_red": "A la Vieja del Cerezo no se la captura: es la dueña del claro.",
+			"aviso_red": "A Farolona no se la captura: es la dueña del claro.",
 			"cuaderno": "visto",
 			"recuerdo": "pluma_vieja_cerezo",
 			"texto": [
 				"En el hueco del Cerezo Abuelo se abren dos ojos naranjas, grandes como cerezas maduras.",
-				"Es la Vieja del Cerezo, un búho real tan viejo que, cuentan, ya anidaba aquí cuando plantaron el árbol.",
+				"Es Farolona, el búho real de la Vieja del Cerezo: tan viejo que, cuentan, ya anidaba aquí cuando plantaron el árbol.",
 				"Despliega las alas. No piensa dejarte quedarte en su claro sin más."
 			],
 			"texto_gana": [
-				"La Vieja del Cerezo se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada.",
+				"Farolona se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada.",
 				"Ulula una vez, grave, y todo el cerezal se queda en silencio.",
+				"Desde lo más alto del árbol, donde no se ve a nadie, baja una voz cascada.",
+				"«Muchos años llevaba Farolona sin perder una pluma. Anda, pasa, que el pasadizo ya es tuyo.»",
+				"«Y apúntalo bien en tu cuaderno, que esto no lo cuenta cualquiera.»",
 				"Al oeste del claro, dos cerezos viejos crujen y se apartan: detrás se abre un pasadizo bajo las copas.",
 				"En la hierba, a tus pies, ha caído una pluma parda con rayas negras."
 			],
 			"texto_pierde": [
-				"Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. La Vieja sigue ahí dentro, esperando."
+				"Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. Farolona sigue ahí dentro, esperando."
 			]
 		},
 		{
@@ -400,7 +403,7 @@
 			"tipo": "invisible",
 			"si_bandera": "vencido_vieja_cerezo",
 			"texto": [
-				"En el hueco del Cerezo Abuelo duerme la Vieja. De vez en cuando abre un ojo, te mira y lo vuelve a cerrar."
+				"En el hueco del Cerezo Abuelo duerme Farolona. De vez en cuando abre un ojo, te mira y lo vuelve a cerrar. Arriba, entre las ramas, alguien tararea."
 			]
 		},
 		{

@@ -6,6 +6,7 @@ const Alimana = preload("res://codigo/alimana.gd")
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
+const Leyendas = preload("res://codigo/leyendas.gd")          ## leyendas del cuaderno de campo
 const CartelSitio = preload("res://codigo/cartel_sitio.gd")    ## cartel de presentación al entrar en cada sitio
 const Version = preload("res://codigo/version.gd")
 const Instancia = preload("res://codigo/instancia.gd")       ## la instancia de la ventanilla del Ayuntamiento
@@ -230,6 +231,7 @@ func _process(delta: float) -> void:
 	_aviso_t += delta
 	if _aviso_t > 0.16:
 		_aviso_t = 0.0
+		_avisar_leyenda()
 		queue_redraw()  # el vaivén del aviso de misión
 	if _polvo_t >= 0.0:
 		_polvo_t += delta
@@ -1319,6 +1321,16 @@ func fundido(texto: String) -> void:
 	bloqueado = antes
 	queue_redraw()
 
+const FOTOGRAMA_MS := 900   ## lo que dura cada dibujo de una cosa con «fotogramas: 2»
+
+## Aviso «Nueva leyenda en el cuaderno»: una vez por leyenda, con el mapa libre (sin textos ni combates delante).
+func _avisar_leyenda() -> void:
+	if principal == null or not principal.pila.is_empty() or bloqueado or not Partida.tiene_cuaderno():
+		return
+	if Leyendas.sin_avisar() != "":
+		aviso_corto = "Nueva leyenda en el cuaderno"
+		aviso_corto_t = 3.5
+
 ## Las cosas recogidas que siguen al jugador («sigue: si» en una cosa de tipo «recoger»: las ovejas), hasta que se
 ## cumple la prueba de este mapa que las pide.
 ## Si la cosa trae además «sigue_hasta: <bandera>» (Canelo, que se recoge en un mapa y se entrega en otro), sigue al
@@ -1898,6 +1910,8 @@ func _draw() -> void:
 			p = _anda_pos - cam  # va de una casilla a otra
 		var ruta := str(o.get("sprite", "casillas/cartel" if tipo == "cartel" else ("casillas/bolsa" if tipo == "objeto" else "")))
 		var tex := Arte.textura(ruta)
+		if int(o.get("fotogramas", 1)) == 2 and (Time.get_ticks_msec() / FOTOGRAMA_MS) % 2 == 1 and Arte.textura(ruta + "_b") != null:
+			tex = Arte.textura(ruta + "_b")  # «fotogramas: 2»: alterna con el dibujo <sprite>_b (el buitre del nido da de comer al pollo)
 		if is_same(o, _anda_cosa) and tex != null:
 			# Anda: sus dos pasos alternando (piernas o patas) y, entre uno y otro, un punto más arriba.
 			var n_paso := _fase(1.0 - _anda_f, _anda_n)
