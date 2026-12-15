@@ -63,6 +63,12 @@ func andar(d: String, n: int) -> void:
 	for i in n:
 		M.paso(d)  # sin esperar: si salta un combate, lo lleva la prueba
 		await cuadros(1)
+		# Al cruzar una puerta el mapa funde a negro y vuelve (15-12): mientras dura, el mando no responde. La prueba
+		# mueve al jugador sin pasar por el mando, así que espera aquí lo que esperaría un jugador.
+		for k in 120:
+			if not M.bloqueado or arriba_pila() != null:
+				break
+			await cuadros(1)
 		if arriba_pila() != null:
 			return
 
