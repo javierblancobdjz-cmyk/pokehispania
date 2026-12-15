@@ -447,7 +447,7 @@ func _correr() -> void:
 	M.cargar_mapa("badajoz", 21, 42, "abajo")
 	await cuadros(4)
 	await pasar_textos()
-	var vecinos := {"casa_campeon": "casera_campeon", "casa_tono": "tono_amigo", "casa_pilar": "maestra_pilar", "casa_anselmo": "anselmo_pescador", "casa_matilde": "matilde_costurera",
+	var vecinos := {"casa_campeon": "mama", "casa_tono": "tono_amigo", "casa_pilar": "maestra_pilar", "casa_anselmo": "anselmo_pescador", "casa_matilde": "matilde_costurera",
 		"casa_gomez": "senora_gomez", "casa_rocio": "rocio_amiga", "valdepasillas_bloque": "tia_remedios_vecina", "bar_ribera": "camarera_ribera"}
 	var faltan: Array = []
 	for casa in vecinos:

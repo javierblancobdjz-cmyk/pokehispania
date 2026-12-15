@@ -236,11 +236,11 @@ func _correr() -> void:
 	ok(se_dijo("Tus alimañas no pueden más…"), "primero el texto: «Tus alimañas no pueden más…»")
 	ok(negro >= 0.99 and letrero == "Un rato después…", "la pantalla se va a negro con «%s»" % letrero)
 	ok(M.mapa_id == "casa", "despierta en el sitio de descanso más cercano (%s)" % M.mapa_id)
-	ok(M.transitable(M.jx, M.jy) and absi(M.jx - 6) + absi(M.jy - 4) == 1, "al lado de quien lo cuida (%d,%d; Mamá está en 6,4)" % [M.jx, M.jy])
+	ok(M.transitable(M.jx, M.jy) and absi(M.jx - 6) + absi(M.jy - 4) == 1, "al lado de quien lo cuida (%d,%d; la abuela Engracia está en 6,4)" % [M.jx, M.jy])
 	var frases: Array = Tiempo.cfg.get("frases_despertar", [])
 	var una := false
 	for f in frases:
-		if se_dijo("Mamá: " + str(f).split("|")[0].strip_edges()):
+		if se_dijo("Abuela Engracia: " + str(f).split("|")[0].strip_edges()):
 			una = true
 	ok(frases.size() >= 3 and una, "y le dice una de las %d frases de despertar: %s" % [frases.size(), str(dicho[1]).substr(0, 60) if dicho.size() > 1 else "nada"])
 	var curado := true

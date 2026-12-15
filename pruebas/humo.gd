@@ -118,14 +118,14 @@ func _fase1() -> void:
 	await foto("01_titulo")
 	await pulsar("aceptar")  # Partida nueva (no hay guardado)
 	await pasar_textos()
-	comprobar(M.mapa_id == "casa" and M.visible, "la partida nueva empieza en casa, en Badajoz")
+	comprobar(M.mapa_id == "casa_campeon" and M.visible, "la partida nueva empieza en tu casa, en la Plaza de los Vecinos de Badajoz")
 	await foto("02_casa")
 	await andar("abajo", 3)
 	comprobar(M.mapa_id == "badajoz", "al salir de casa se llega a Badajoz (mapa: %s)" % M.mapa_id)
 	await foto("03_badajoz")
 	# Badajoz del plano A11 (14-12): la ciudad es grande, así que los trechos largos se saltan colocando al
 	# jugador; lo que se comprueba se anda. Tu casa da a la calle de la Puerta de Palmas (21,42).
-	comprobar(M.jx == 21 and M.jy == 42, "y se sale delante de tu puerta, junto a la Puerta de Palmas (%d,%d)" % [M.jx, M.jy])
+	comprobar(M.jx == 43 and M.jy == 73, "y se sale delante de tu puerta, en la Plaza de los Vecinos (%d,%d)" % [M.jx, M.jy])
 	await andar("abajo", 1)
 	await andar("derecha", 3)
 	# La Fermina regala las zapatillas en la plaza de La Alimaña Inglesa (lo prueba velocidades.gd). Aquí nadie para al jugador.

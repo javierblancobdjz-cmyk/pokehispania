@@ -226,10 +226,10 @@ func _correr() -> void:
 		if str(q["nombre"]) == "" or mapas_p.has(q["mapa"]) or not (sitios["badajoz"]["mapas"] as Array).has(q["mapa"]) or float(q["x"]) < 0.0 or float(q["x"]) > float(d["ancho"]) or float(q["y"]) > float(d["alto"]):
 			nombres_bien = false
 		mapas_p[q["mapa"]] = true
-	ok(pts.size() >= 8 and nombres_bien and str(pts[0]["mapa"]) == "casa" and str(pts[0]["nombre"]) == "Tu casa" and str(pts[1]["mapa"]) == "laboratorio", "un punto por interior, con su nombre y sin repetir; primero tu casa y el laboratorio (%d puntos: %s, %s, %s…)" % [pts.size(), str(pts[0]["nombre"]), str(pts[1]["nombre"]), str(pts[2]["nombre"])])
+	ok(pts.size() >= 8 and nombres_bien and str(pts[0]["mapa"]) == "casa_campeon" and str(pts[0]["nombre"]) == "Tu casa" and str(pts[1]["mapa"]) == "laboratorio", "un punto por interior, con su nombre y sin repetir; primero tu casa y el laboratorio (%d puntos: %s, %s, %s…)" % [pts.size(), str(pts[0]["nombre"]), str(pts[1]["nombre"]), str(pts[2]["nombre"])])
 	var puerta_casa := false
 	for s in Datos.mapa("badajoz")["salidas"]:
-		if str(s["a"]) == "casa" and is_equal_approx(float(s["x"]) + 0.5, float(pts[0]["x"])) and is_equal_approx(float(s["y"]) + 0.5, float(pts[0]["y"])):
+		if str(s["a"]) == "casa_campeon" and is_equal_approx(float(s["x"]) + 0.5, float(pts[0]["x"])) and is_equal_approx(float(s["y"]) + 0.5, float(pts[0]["y"])):
 			puerta_casa = true
 	ok(puerta_casa, "el punto de tu casa está en su puerta")
 	var sal: Array = d["salidas"]
@@ -249,7 +249,7 @@ func _correr() -> void:
 		en_agua = bool(Datos.casillas.get(str(filas[int(g.y)])[int(g.x)], {}).get("agua", false))
 	ok(etq.has("Guadiana") and en_agua and etq.has("Pte. de Palmas"), "rótulos: «Guadiana» sobre el agua y «Pte. de Palmas» sobre el puente (%s)" % str(etq.keys()))
 	ok(d["aqui"] == Vector2(M.jx + 0.5, M.jy + 0.5), "«Estás aquí» donde está el jugador")
-	var d_casa: Dictionary = Plano.datos_plano("badajoz", "casa", 4, 4)
+	var d_casa: Dictionary = Plano.datos_plano("badajoz", "casa_campeon", 4, 4)
 	ok(d_casa["aqui"] == Vector2(float(pts[0]["x"]), float(pts[0]["y"])), "y si está dentro de su casa, en la puerta de su casa")
 	var d_fuera: Dictionary = Plano.datos_plano("badajoz", "vegas", 5, 5)
 	ok(d_fuera["aqui"] == null, "desde otro sitio no hay «Estás aquí»")

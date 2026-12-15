@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.44": [
+		{"que": "Calle Menacho, con tiendas", "donde": "Badajoz, la calle de abajo, frente a Santa Marina: ocho puertas con rótulo y toldo.", "mirar": "Librería, costura, bar, ultramarinos, ferretería, taxis, herbolario y farmacia; placas de la calle.", "mapa": "badajoz 30,81"},
+		{"que": "Tu casa, en la plaza", "donde": "Badajoz, Plaza de los Vecinos. Una partida nueva empieza dentro.", "mirar": "Mamá cura; hay consola, vitrina de copas y corcho. La casa del casco es de la abuela Engracia.", "mapa": "badajoz 43,72"},
+		{"que": "Catedral de Badajoz por dentro", "donde": "Badajoz, la catedral: cartel fuera y, dentro, tres naves, coro, órganos y sacristía.", "mirar": "Se nota que es catedral y lo pone. Desde dentro se pasa al claustro, mapa nuevo.", "mapa": "badajoz 36,46"}
+	],
 	"0.6.43": [
 		{"que": "Tabla de tipos en el Cuaderno", "donde": "Menú, Cuaderno de campo: sube hasta la fila «Tabla de tipos», debajo de «Leyendas».", "mirar": "Siete tipos, con a quién pega mucho y a quién pega poco cada uno. Ya está el tipo Bicho."},
 		{"que": "Flechas en los ataques", "donde": "En un combate, Luchar: mira la esquina de arriba de cada botón de ataque.", "mirar": "Flecha arriba si pega mucho al rival de delante; flecha abajo si pega poco; nada si es normal."},
