@@ -71,6 +71,8 @@ func esperar(que: String, tope: int = 600) -> bool:
 			"opciones":
 				if t is Dialogo and not t.opciones.is_empty() and t._ultima():
 					return true
+				if t != null and t.has_method("botones") and t.get("acciones") != null:
+					return true  # la ficha de la alimaña, con sus botones (desde el 15-12)
 			"equipo":
 				if t is PantallaEquipo:
 					return true
@@ -86,9 +88,22 @@ func esperar(que: String, tope: int = 600) -> bool:
 
 func opciones() -> Array:
 	var t = arriba()
+	if t != null and t.has_method("botones") and t.get("acciones") != null:
+		var l: Array = []  # la ficha de la alimaña (desde el 15-12): sus botones de acción
+		for b in t.acciones:
+			l.append(str(b["txt"]))
+		return l
 	return t.opciones if t is Dialogo else []
 
 func elegir(texto: String) -> bool:
+	var ficha = arriba()
+	if ficha != null and ficha.has_method("botones") and ficha.get("acciones") != null:
+		for b in ficha.botones():
+			if str(b.get("txt", "")).begins_with(texto):
+				ficha.pulsa(b)
+				await cuadros(3)
+				return true
+		return false
 	var ops := opciones()
 	for k in ops.size():
 		if str(ops[k]).begins_with(texto):

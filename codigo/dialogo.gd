@@ -68,6 +68,14 @@ func entrada(a: String) -> void:
 		return
 	if not opciones.is_empty() and _ultima():
 		var n := opciones.size()
+		if str(extra.get("estilo", "")) == "ataques" and a == "menu":
+			# «?» con teclado (D-POKEHISPANIA-MENU-ATAQUES): cuenta el ataque marcado, sin elegirlo ni gastar el turno
+			if extra.has("_ayuda_txt"):
+				extra.erase("_ayuda_txt")
+			else:
+				_pon_ayuda_ataque()
+			queue_redraw()
+			return
 		match a:
 			"arriba":
 				sel = (sel - 1 + n) % n
@@ -84,6 +92,8 @@ func entrada(a: String) -> void:
 			"cancelar":
 				if cancelable:
 					cerrado.emit(-1)
+		if extra.has("_ayuda_txt"):
+			_pon_ayuda_ataque()  # al mover la marca, cuenta el nuevo
 	elif a == "aceptar" or a == "cancelar":
 		if _ultima():
 			if escena != null and opciones.is_empty() and escena.hay_final():
@@ -94,6 +104,13 @@ func entrada(a: String) -> void:
 			i += 1
 			_pagina_nueva()
 	queue_redraw()
+
+func _pon_ayuda_ataque() -> void:
+	var ids: Array = extra.get("ids", [])
+	if sel >= 0 and sel < ids.size():
+		extra["_ayuda_txt"] = load("res://codigo/alimana.gd").frase_ataque(str(ids[sel]))
+	else:
+		extra.erase("_ayuda_txt")
 
 func _rect_lista() -> Rect2:
 	if _viejo():
@@ -269,6 +286,9 @@ func _draw_viejo() -> void:
 			if k == sel:
 				UI.cursor(self, p + Vector2(0, 7))
 			UI.texto(self, p + Vector2(30, 0), str(opciones[k]), 28)
+		if str(extra.get("_ayuda_txt", "")) != "":
+			UI.panel(self, Rect2(20, 392, 920, 150))  # lo que hace el ataque marcado (tecla del menú)
+			UI.parrafo(self, Vector2(44, 404), str(extra["_ayuda_txt"]), 872, 24)
 		return
 	if hay_texto:
 		UI.panel(self, Rect2(20, 548, 920, 152))

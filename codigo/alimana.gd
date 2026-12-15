@@ -223,6 +223,19 @@ static func texto_efecto(id_ataque: String) -> String:
 		"sube_ataque": "sube su ataque", "sube_defensa": "sube su defensa", "primero": "golpea antes que el rival",
 		"cura_mitad": "se cura la mitad del daño", "aturde": "a veces deja al rival sin turno"}.get(efecto_de(id_ataque), ""))
 
+## Un ataque contado en un renglón: «Jara pringosa · Planta · fuerza 50. La jara suelta… El rival falla más.»
+static func frase_ataque(id_ataque: String) -> String:
+	var a: Dictionary = Datos.ataques.get(id_ataque, {})
+	var pot := int(a.get("potencia", 0))
+	var s := "%s · %s · %s." % [str(a.get("nombre", id_ataque)), Datos.nombre_tipo(str(a.get("tipo", "neutro"))), ("fuerza %d" % pot) if pot > 0 else "sin daño"]
+	var que := str(a.get("descripcion", ""))
+	if que != "":
+		s += " " + que
+	var ef := texto_efecto(id_ataque)
+	if ef != "":
+		s += " %s%s." % [ef.substr(0, 1).to_upper(), ef.substr(1)]
+	return s
+
 static func prob_captura(ind: Dictionary) -> float:
 	var f := ficha(ind)
 	if not f["capturable"]:

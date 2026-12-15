@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.28": [
+		{"que": "Ficha de la alimaña con ataques", "donde": "Menú > Equipo: toca una alimaña.", "mirar": "Sus cuatro ataques con tipo y fuerza, el próximo que aprende, y abajo el ungüento y volar."},
+		{"que": "Qué hace cada ataque", "donde": "En la ficha de una alimaña del Equipo: toca uno de sus ataques.", "mirar": "Fuerza, puntería, qué más hace y una explicación. «Volver» regresa a la ficha."},
+		{"que": "Ayuda de ataque con teclado", "donde": "En un combate, en el ordenador: al elegir ataque, pulsa la tecla del menú.", "mirar": "Escribe qué hace el ataque marcado, sin gastar el turno. En el móvil ya estaba el «?»."},
+		{"que": "Ataques también en el arca", "donde": "En el arca, con la ficha de una alimaña abierta: toca uno de sus ataques.", "mirar": "Se abre el mismo detalle del ataque; «Volver» deja otra vez la ficha del arca."}
+	],
 	"0.6.27": [
 		{"que": "El arca, a pantalla completa", "donde": "Vegas del Guadiana: habla con la Dra. Blanco. También en el laboratorio, el parque y Alburquerque.", "mirar": "Tu equipo arriba y un prado donde pasean las del arca. Se toca con el dedo, sin cruceta.", "mapa": "vegas 12,7"},
 		{"que": "Ficha de cada alimaña", "donde": "En el arca: toca una alimaña, del prado o de tu equipo.", "mirar": "Dibujo, tipo, nivel, ataques, cómo crece y su dato. Botones: llevar, cambiar por otra, dejar."},

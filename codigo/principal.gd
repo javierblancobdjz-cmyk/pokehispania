@@ -622,19 +622,24 @@ func gestionar_equipo() -> bool:
 			return false
 		sel = i
 		var ind: Dictionary = equipo[i]
-		var ops: Array = ["Poner la primera", "Darle ungüento (%d)" % Partida.cuantos("unguento"), "Atrás"]
+		# Desde el 15-12 se abre su ficha (codigo/ficha_alimana.gd): sus ataques y qué hace cada uno. Lo que antes
+		# era un menú (ponerla la primera, el ungüento, volar) son los botones de abajo de la ficha.
+		var acc: Array = []
+		if i != 0:
+			acc.append({"id": "primera", "txt": "Poner la primera"})
+		acc.append({"id": "unguento", "txt": "Ungüento (%d)" % Partida.cuantos("unguento")})
 		if Vuelo.sabe_volar(ind):
-			ops.insert(2, "Volar")  # codigo/vuelo.gd: a un sitio ya visitado del mapa de la región
-		var op: int = await elegir(Alimana.nombre(ind), ops, true)
-		if op >= 0 and op < ops.size() and ops[op] == "Volar":
+			acc.append({"id": "volar", "txt": "Volar"})  # codigo/vuelo.gd: a un sitio ya visitado del mapa de la región
+		var op: String = await load("res://codigo/ficha_alimana.gd").usar(self, ind, {"acciones": acc})
+		if op == "volar":
 			if await Vuelo.volar(self, ind):
 				return true
 			continue
-		if op == 0 and i != 0:
+		if op == "primera" and i != 0:
 			equipo[i] = equipo[0]
 			equipo[0] = ind
 			sel = 0
-		elif op == 1:
+		elif op == "unguento":
 			await usar_unguento(ind)
 	return false
 

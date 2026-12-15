@@ -352,6 +352,15 @@ func lista() -> Array:
 func rect_ficha() -> Rect2:
 	return Rect2((W - 336.0) / 2.0, (H - 496.0) / 2.0, 336.0, 496.0)
 
+## Las cuatro tarjetas de ataque de la ficha abierta.
+func celdas_ataque() -> Array:
+	var rf := rect_ficha()
+	var an_a := (rf.size.x - 24.0 - 6.0) / 2.0
+	var l: Array = []
+	for i in 4:
+		l.append(Rect2(rf.position.x + 12.0 + (i % 2) * (an_a + 6.0), rf.position.y + 177.0 + floorf(i / 2.0) * 36.0, an_a, 31.0))
+	return l
+
 ## Los botones de la ficha abierta: [{id, txt, r, color, activo}].
 func botones() -> Array:
 	if ficha.is_empty():
@@ -511,6 +520,13 @@ func toque(p: Vector2) -> void:
 					pulsa_boton(str(b["id"]))
 				else:
 					avisar("No puedes quedarte sin equipo.")
+				return
+		var cas: Array = celdas_ataque()
+		var sabe: Array = ficha["ind"].get("ataques", [])
+		for i in cas.size():
+			if i < sabe.size() and Datos.ataques.has(sabe[i]) and (cas[i] as Rect2).has_point(p):
+				# el detalle del ataque (codigo/ficha_alimana.gd), encima del arca; al volver se sigue en la ficha
+				load("res://codigo/ficha_alimana.gd").abrir(P, ficha["ind"], {"ataque": str(sabe[i])})
 				return
 		if not rect_ficha().has_point(p):
 			cerrar_ficha()
@@ -807,10 +823,11 @@ func _pinta_ficha() -> void:
 		fila_y += 14.0
 	# --- sus ataques
 	tx("Ataques", x + 12.0, y + 158.0, 12.0, UI.T_TINTA, -1.0, IZQ, 900)
+	tx("toca uno para ver qué hace", x + 66.0, y + 161.0, 8.5, UI.T_GRIS, -1.0, IZQ, 700)
 	var ataques: Array = ind.get("ataques", [])
 	var an_a := (rf.size.x - 24.0 - 6.0) / 2.0
 	for i in 4:
-		var ra := Rect2(x + 12.0 + (i % 2) * (an_a + 6.0), y + 177.0 + floorf(i / 2.0) * 36.0, an_a, 31.0)
+		var ra: Rect2 = celdas_ataque()[i]
 		if i >= ataques.size() or not Datos.ataques.has(ataques[i]):
 			cj(ra, UI.FONDO.darkened(0.03), 7.0, 0.0, 1.0, Color("d0d0c8"))
 			continue
