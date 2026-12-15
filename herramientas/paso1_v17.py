@@ -350,10 +350,28 @@ for (x, y) in [(6, 4), (19, 12), (36, 3), (40, 13), (58, 3), (66, 6), (76, 12), 
     if F[y][x] == 'ẅ' and not any((p['x'], p['y']) == (x, y) for p in obj):
         obj.append({'x': x, 'y': y, 'tipo': 'cosa', 'sprite': 'casillas/pato', 'nada': True,
                     'texto': ['Un pato azulón río abajo. Va a lo suyo.']})
-# v17d: los caminos de esta zona, de losa clara como las plazas (Javier 21:25)
-for y in range(20, 33):
+# v17e: caminos de tierra naturales, que serpentean (Javier 21:26: «muy rígidos y rectos»)
+for y in range(21, 29):
     for x in range(44, 70):
-        if F[y][x] == ',': F[y][x] = 'ǧ'
+        if F[y][x] in ',ǧ': F[y][x] = 'ǒ'
+SENDA = [(51,21),(52,21),(52,22),(53,22),(54,22),(55,22),(56,22),(56,23),(57,23),(57,24),(57,25),(58,25),(58,26),(58,27),(59,27),(59,28),(60,28),(61,28),(62,28),(63,28),(64,28),
+         (57,22),(58,22),(59,21),(60,21),(61,21),(62,21),(63,21),(64,21),(65,21),(66,22),(67,22),(68,22),(69,21),
+         (58,21),(56,21),
+         (57,28),(58,28),(56,27),(55,28),(54,28),(53,27),(52,27),(51,28),(50,28),(49,27),(48,27),(47,28),(46,28),(45,28),(44,28),
+         (64,29),(64,30),(64,31),(64,32)]
+for (x, y) in SENDA:
+    if F[y][x] not in '§~ǥ': F[y][x] = ','
+# v17f: Espantaperros con su mismo dibujo, más grande (43x96), y la Puerta de Palmas con el suyo, más pequeña (128x96):
+# así una torre de cada una es más o menos igual (Javier 21:27-21:28: «me gustan ambos dibujos, no me los cambies demasiado»)
+for o in obj:
+    if o.get('sprite') == 'casillas/torre_espantaperros': o['sprite'] = 'casillas/torre_espantaperros_grande'; o['x'], o['y'] = 42, 30
+    if o.get('sprite') == 'casillas/puerta_palmas_grande2': o['sprite'] = 'casillas/puerta_palmas_media'; o['x'], o['y'] = 8, 19
+for y in range(26, 31):
+    for x in range(42, 45): F[y][x] = '§'
+for y in range(16, 20):
+    for x in range(7, 18):
+        F[y][x] = '§' if x in (8, 9, 10, 13, 14, 15) else 'ǧ'
+F[16][16] = ','; F[16][17] = ','
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21
