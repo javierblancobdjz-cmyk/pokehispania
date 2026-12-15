@@ -953,8 +953,10 @@ func _correr() -> void:
 	await tocar("arriba")
 	await tocar("arriba")
 	ok(aqui("sierra_san_pedro", 26, 19), "y por el paso de Ramiro se anda sin que diga nada")
+	# Desde el 15-12 Ramiro, apartado, reta a la prueba de planta (pruebas/tipos.gd la pasa); ganada, dice su frase de siempre.
+	Partida.poner_bandera("vencido_ramiro_reto")
 	await ir_y_hablar(27, 18, "abajo")
-	ok(dicho("Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez.", marca), "Ramiro, apartado, dice su frase de después")
+	ok(dicho("Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez.", marca) and el_combate() == null, "Ramiro, apartado y con su prueba de planta ganada, dice su frase de después")
 
 	# ---- el mapa de la región
 	var reg := PantallaRegion.new()

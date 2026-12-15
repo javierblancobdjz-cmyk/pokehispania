@@ -110,6 +110,28 @@ bloquea: si
 se_aparta: 27,19
 texto: Ramiro: El hacha, sin tocar la capa de abajo, que es la que vive.
 texto_despues: Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez.
+si_no_bandera: descorche
+
+// La PRUEBA DE PLANTA (15-12, D-POKEHISPANIA-TIPOS-POR-ZONA): cuando ya se ha apartado (misión 24 cumplida), Ramiro reta
+// a tres combates seguidos contra alimañas de planta, sin curarse entre medias. Es el mismo Ramiro, en el sitio al que
+// se apartó: el de arriba deja de verse con «descorche» y sale este. Textos PROVISIONALES (no vienen de ningún guion).
+COSA 27,19
+tipo: npc
+sprite: personas/corchero
+id: ramiro_reto
+nombre: Ramiro, el corchero
+si_bandera: descorche
+guion: combate
+especie: juncalina
+nivel: 10
+mote: Junquillo
+equipo: vareton:11:Vareta | corzuelo:11:Corcho
+perras: 80
+premio: red_fina:1
+texto: Ramiro: Mientras se seca el corcho, ¿echamos la prueba del alcornocal? | Tres de las mías, todas de planta, una detrás de otra y sin parar a curarse.
+texto_entre: Ramiro: Va la segunda. Aquí no se cura nadie hasta el final. | Ramiro: Y la tercera. Este corzo es más listo que yo.
+texto_gana: Ramiro: ¡Tres de tres! Ya lo has visto: a la planta, el fuego le va sobrado. | Y el aire y los bichos tampoco le hacen gracia. Apúntalo en el Cuaderno.
+texto_despues: Ramiro: No se tala el árbol: el corcho vuelve a crecer y dentro de nueve años lo saco otra vez. | Y acuérdate: contra la planta, fuego.
 
 // Las tres panas, al pie de tres alcornoques distintos. Salen al empezar la misión 24 (descorche_pedido).
 COSA 9,22

@@ -164,7 +164,7 @@ texto_entre: Rayitas da un brinco y se esconde detrás de su madre. Sale Trufa, 
 perras: 150
 entrada: jefe
 al_perder: parque 23,7 arriba
-texto: Bajo los pinos, tres jabalíes levantan la cabeza a la vez. La grande se pone delante de los pequeños. | ¡La matriarca y su piara no piensan moverse del parque!
+texto: Bajo los pinos, tres jabalíes levantan la cabeza a la vez. La grande se pone delante de los pequeños. | ¡La matriarca y su piara no piensan moverse del parque! | Son jabalíes, de tipo Tierra: el agua y la planta les pegan fuerte.
 texto_gana: La matriarca retrocede paso a paso, sin dejar de mirarte. Los rayones van pegados a ella. | Uno, dos, tres. Entran en el capturadero. ¡Clac! La Dra. Blanco cierra la puerta.
 
 COSA 20,13

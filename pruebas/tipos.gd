@@ -219,7 +219,7 @@ func _correr() -> void:
 	P.pulsar("arriba")
 	await cuadros(1)
 	ok(cua.sel == max(0, fila - 1), "y encima sigue «Leyendas»")
-	P.pulsar("cancelar")
+	P.cerrar(cua)
 	await cuadros(3)
 
 	# ---------------- 3 bis. Las diez alimañas nuevas, sus ataques y el reparto por zonas
@@ -275,6 +275,47 @@ func _correr() -> void:
 	var t_llanos: String = M.tipo_de_zona()
 	await en("badajoz", 30, 54, "arriba")
 	ok(t_sierra == "planta" and t_llanos == "aire" and M.tipo_de_zona() == "" and Datos.tipos["zonas"].size() == 8, "la Sierra de San Pedro es zona de planta y los Llanos de aire; Badajoz, que es ciudad, no lleva tipo (%s, %s, %s)" % [t_sierra, t_llanos, M.tipo_de_zona()])
+
+	# ---------------- 3 quater. La prueba de planta de Ramiro y el tipo de los jefes
+	Partida.poner_bandera("conejos_sanos")
+	Partida.poner_bandera("descorche")
+	await en("sierra_san_pedro", 27, 20, "arriba")
+	var ram: Dictionary = {}
+	var cuantos_ramiros := 0
+	for o in M.mapa["objetos"]:
+		if str(o.get("id", "")) in ["ramiro", "ramiro_reto"] and M.objeto_visible(o):
+			cuantos_ramiros += 1
+			ram = o
+	var res_r: Array = M._reserva_de(ram) if not ram.is_empty() else []
+	var todas_planta: bool = not ram.is_empty() and str(Datos.alimanas[str(ram.get("especie", "gazapin"))]["tipo"]) == "planta"
+	for ind in res_r:
+		todas_planta = todas_planta and str(Alimana.ficha(ind)["tipo"]) == "planta"
+	ok(cuantos_ramiros == 1 and str(ram.get("id", "")) == "ramiro_reto" and int(ram["x"]) == 27 and int(ram["y"]) == 19 and M.transitable(26, 20) and res_r.size() == 2 and todas_planta, "cumplido el descorche hay un solo Ramiro, apartado, que reta con tres alimañas de planta seguidas (%d a la vista)" % cuantos_ramiros)
+	var marca_r: int = vistos.size()
+	var equipo_r: Array = Partida.datos["equipo"].duplicate(true)
+	var fuerte: Dictionary = Alimana.crear("rabolumbre", 30)
+	Partida.datos["equipo"] = [fuerte]
+	var finas: int = Partida.cuantos("red_fina")
+	await hablar("arriba")
+	await pasar_textos()
+	var ganado := ""
+	if el_combate() != null:
+		ganado = await combatir()
+	await pasar_textos()
+	ok(ganado == "victoria" and Partida.bandera("vencido_ramiro_reto") and Partida.cuantos("red_fina") == finas + 1 and dicho("a la planta, el fuego le va sobrado", marca_r) and dicho("sin parar a curarse", marca_r), "al ganarle las tres, da una red fina y dice que a la planta el fuego le va sobrado (%s; %s)" % [ganado, str(vistos.slice(marca_r))])
+	Partida.datos["equipo"] = equipo_r
+	var jefes := ""
+	for mi in Datos.misiones:
+		if str(mi.get("id", "")) in ["cetrera_de_la_muralla", "el_barquero_del_tajo", "cetrera_muralla", "barquero_del_tajo"] or str(mi.get("rival", "")) == "cetrera_aldonza":
+			jefes += str(mi.get("texto_inicio", "")) + " "
+	for mi in Datos.misiones:
+		if str(mi.get("texto_inicio", "")).contains("lo mío es el agua") and not jefes.contains("lo mío es el agua"):
+			jefes += str(mi.get("texto_inicio", ""))
+	var mat := ""
+	for o in Datos.mapa("parque").get("objetos", []):
+		if str(o.get("id", "")) == "matriarca_parque":
+			mat = str(o.get("texto", ""))
+	ok(jefes.contains("son de tipo Aire") and jefes.contains("son de tipo Agua") and mat.contains("de tipo Tierra"), "la cetrera, el barquero y la matriarca nombran su tipo antes del combate")
 
 	# ---------------- 4. La Profesora Encina lo explica
 	var junto := ""

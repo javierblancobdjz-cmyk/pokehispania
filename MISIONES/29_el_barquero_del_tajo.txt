@@ -13,7 +13,7 @@ despues_de: ovejas_de_anselmo
 rival: barquero_lucio
 
 resumen: Gana al tío Lucio, el barquero, para cruzar el puente de Alcántara.
-texto_inicio: Tío Lucio: Este puente lo hicieron los romanos en tiempos del emperador Trajano, y aún aguanta las crecidas del Tajo. | Yo llevaba gente en barca antes de que hubiera carretera. | Tío Lucio: Para cruzar, o me ganas o me ganas.
+texto_inicio: Tío Lucio: Este puente lo hicieron los romanos en tiempos del emperador Trajano, y aún aguanta las crecidas del Tajo. | Yo llevaba gente en barca antes de que hubiera carretera. | Tío Lucio: Para cruzar, o me ganas o me ganas. | Tío Lucio: Y te aviso: lo mío es el agua. La nutria y el barbo son de tipo Agua.
 texto_fin: Tío Lucio: Cruza, anda. Río arriba, siguiendo el Tajo, está Monfragüe, y allí sí que vas a ver buitres.
 
 recompensa: perras:200 | red_fina:3 | caldo:2
