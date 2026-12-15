@@ -49,6 +49,20 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
+// ---- una piedra junto al puente romano, para sellar el cuaderno (S22, «Los tres puentes romanos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 8,11
+tipo: recoger
+objeto_mision: sello_puente
+sprite: casillas/piedras
+texto: Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno.
+
+COSA 8,11
+tipo: cosa
+sprite: casillas/piedras
+si_bandera: cogido_merida_8_11
+texto: Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno.
+
 COSA 14,5
 tipo: cosa
 sprite: personas/oveja

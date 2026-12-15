@@ -131,6 +131,27 @@
 	],
 	"objetos": [
 		{
+			"x": 23,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "avistamiento",
+			"sprite": "casillas/percha_ave",
+			"texto": [
+				"Una percha junto al alcornoque. Una nota atada: «El de la anilla amarilla durmió en este árbol». Lo apuntas."
+			],
+			"bandera": "cogido_sierra_san_pedro_23_6"
+		},
+		{
+			"x": 23,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_ave",
+			"si_bandera": "cogido_sierra_san_pedro_23_6",
+			"texto": [
+				"Una percha junto al alcornoque. Una nota atada: «El de la anilla amarilla durmió en este árbol». Lo apuntas."
+			]
+		},
+		{
 			"x": 4,
 			"y": 28,
 			"tipo": "cartel",

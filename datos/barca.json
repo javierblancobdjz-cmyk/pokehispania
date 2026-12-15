@@ -1,0 +1,27 @@
+{
+	"_leeme": "Embarcaderos de la barca del tío Lucio (codigo/barca.gd): un atajo por el Tajo entre Alcántara, Garrovillas y el Salto del Gitano (Villarreal). Se abre al cumplir «El correo de Herminia» (bandera). Cada embarcadero: nombre que sale en la pregunta y casilla donde se baja. En los mapas, la cosa o persona que lleva «barca: <id>» es ese embarcadero. Propuesta de la máquina (15-12).",
+	"bandera": "hecha_correo_herminia",
+	"embarcaderos": {
+		"alcantara": {
+			"nombre": "Alcántara (los Riberos)",
+			"mapa": "riberos_tajo",
+			"x": 4,
+			"y": 19,
+			"dir": "abajo"
+		},
+		"garrovillas": {
+			"nombre": "Garrovillas (el puente de Alconétar)",
+			"mapa": "garrovillas",
+			"x": 19,
+			"y": 7,
+			"dir": "arriba"
+		},
+		"salto": {
+			"nombre": "Villarreal (el Salto del Gitano)",
+			"mapa": "salto_gitano",
+			"x": 13,
+			"y": 8,
+			"dir": "abajo"
+		}
+	}
+}

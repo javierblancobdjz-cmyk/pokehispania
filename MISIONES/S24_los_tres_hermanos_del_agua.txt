@@ -1,0 +1,25 @@
+# S24. SECUNDARIA, tipo LLEVAR con vuelta: Herminia, cuando ya has traído la respuesta de Lucio, manda recado al tercer hermano,
+# Remigio, el barquero del Guadiana en Badajoz: que suba a Alcántara a comer perrunillas. Tajo arriba, pieza 8 (15-12).
+# La propuesta pedía llevar recados entre los tres y una fiesta en Alcántara; aquí es un viaje de ida y vuelta. Textos de la máquina.
+
+id: los_tres_hermanos_del_agua
+titulo: Los tres hermanos del agua
+secundaria: si
+
+tipo: llevar
+la_da: herminia_buitrera
+despues_de:
+necesita_bandera: hecha_correo_herminia
+
+persona: remigio
+objeto: el recado de Herminia
+vuelve: si
+
+resumen: Lleva el recado de Herminia a Remigio, el barquero de Badajoz, y vuelve.
+texto_inicio: Herminia: Somos tres hermanos y los tres de agua: Lucio en el Tajo, yo en el Tiétar y Remigio en el Guadiana. | Herminia: Llevamos años sin juntarnos. Dile a Remigio que suba a Alcántara, que hay perrunillas.
+texto_pendiente: Herminia: Remigio está en Badajoz, junto al Guadiana, con su barca. Dile que suba.
+texto_persona: Remigio: ¿Mi hermana, la de los buitres? ¿Y Lucio sigue tan tozudo? | Remigio: Dile que voy. Que el Guadiana se queda solo un domingo y no pasa nada.
+texto_fin: Herminia: ¿Que viene? Pues el domingo, los tres en Alcántara. | Herminia: Toma, de parte de los tres hermanos del agua.
+
+recompensa: perras:200 | miel:1
+bandera: hermanos_juntos

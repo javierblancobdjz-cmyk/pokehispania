@@ -132,6 +132,59 @@
 	],
 	"objetos": [
 		{
+			"x": 25,
+			"y": 4,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras al alero de la casa. Una fila de nidos de barro, de avión común: entran y salen sin parar. Lo apuntas."
+			],
+			"bandera": "cogido_villarreal_25_4"
+		},
+		{
+			"x": 25,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_villarreal_25_4",
+			"texto": [
+				"Miras al alero de la casa. Una fila de nidos de barro, de avión común: entran y salen sin parar. Lo apuntas."
+			]
+		},
+		{
+			"x": 3,
+			"y": 11,
+			"tipo": "recoger",
+			"objeto_mision": "enjambre",
+			"sprite": "casillas/mata",
+			"texto": [
+				"Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja."
+			],
+			"bandera": "cogido_villarreal_3_11"
+		},
+		{
+			"x": 15,
+			"y": 3,
+			"tipo": "recoger",
+			"objeto_mision": "avistamiento",
+			"sprite": "casillas/percha_ave",
+			"texto": [
+				"Una percha a la salida del pueblo. Una nota: «El de la anilla amarilla volvió a Monfragüe: aquí nació». Lo apuntas."
+			],
+			"bandera": "cogido_villarreal_15_3"
+		},
+		{
+			"x": 15,
+			"y": 3,
+			"tipo": "cosa",
+			"sprite": "casillas/percha_ave",
+			"si_bandera": "cogido_villarreal_15_3",
+			"texto": [
+				"Una percha a la salida del pueblo. Una nota: «El de la anilla amarilla volvió a Monfragüe: aquí nació». Lo apuntas."
+			]
+		},
+		{
 			"x": 11,
 			"y": 1,
 			"tipo": "cartel",

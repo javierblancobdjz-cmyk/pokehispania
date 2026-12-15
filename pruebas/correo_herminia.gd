@@ -409,7 +409,8 @@ func _correr() -> void:
 	marca = vistos.size()
 	h = persona("herminia_buitrera")
 	await junto_y_habla(int(h["x"]), int(h["y"]))
-	ok(not h.is_empty() and dicho("El camino a Plasencia es tuyo.", marca) and not dicho("Hasta entonces, a Plasencia no pasas", marca) and el_combate() == null, "A: Herminia ya no pide la carta")
+	ok(not h.is_empty() and (dicho("El camino a Plasencia es tuyo.", marca) or dicho("Remigio está en Badajoz", marca)) and not dicho("Hasta entonces, a Plasencia no pasas", marca) and el_combate() == null, "A: Herminia ya no pide la carta (dice lo suyo o recuerda el recado de los tres hermanos, la secundaria S24 que da después)")
+	Partida.datos["misiones"].erase("los_tres_hermanos_del_agua")  # lo que sigue no va de ese recado
 	M.cargar_mapa("salto_gitano", 6, 5, "izquierda")   # el tramo de la valla (por el camino hay hierba y gente que reta: no es lo que se prueba)
 	await cuadros(3)
 	await pasar_textos()

@@ -1445,6 +1445,149 @@
 			"necesita_bandera": "nido_a_salvo"
 		},
 		{
+			"id": "el_censo_de_nidos",
+			"titulo": "El censo de nidos",
+			"tipo": "recoger",
+			"la_da": "ulpiano_reto",
+			"despues_de": "",
+			"resumen": "Apunta seis nidos con los catalejos: Riberos, Garrovillas, Villarreal y tres en el Salto.",
+			"texto_inicio": "Ulpiano: Con esos prismáticos me puedes hacer un favor: el censo de nidos. | Ulpiano: Son seis puestos con catalejo: en los Riberos, en Garrovillas, en Villarreal y tres aquí, en el Salto. Mira y apunta.",
+			"texto_pendiente": "Ulpiano: Seis nidos, seis puestos con catalejo. Sin prisa: los nidos no se mueven.",
+			"texto_persona": "",
+			"texto_fin": "Ulpiano: ¡Los seis! Cigüeña negra, cigüeña blanca, avión, leonado, alimoche y búho real. | Ulpiano: Cada una cría a su manera, y todas caben en el mismo río.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				},
+				{
+					"objeto": "perras",
+					"cuantos": 100
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "nido_censo",
+			"cuantas": 6,
+			"secundaria": true,
+			"necesita_bandera": "vencido_ulpiano_reto",
+			"apunte": "Censo de nidos de Tajo arriba: seis nidos apuntados con Ulpiano."
+		},
+		{
+			"id": "los_enjambres_de_la_maruja",
+			"titulo": "Los enjambres de la Maruja",
+			"tipo": "recoger",
+			"la_da": "maruja",
+			"despues_de": "",
+			"resumen": "Recoge los cuatro enjambres de la Maruja: Riberos, Garrovillas, Villarreal y el Salto.",
+			"texto_inicio": "La Maruja: Lo del perro, bien. Ahora lo mío: se me han ido cuatro enjambres, cada uno por su lado. | La Maruja: Toma un corcho. Los verás colgados de una mata, zumbando. Se cogen despacio.",
+			"texto_pendiente": "La Maruja: Cuatro enjambres: Riberos, Garrovillas, Villarreal y el Salto. Y despacio, que no pican si no las asustas.",
+			"texto_persona": "",
+			"texto_fin": "La Maruja: ¡Los cuatro, y enteros! Un enjambre es la colmena que se parte en dos: la reina vieja se va con la mitad. | La Maruja: Toma miel, que te la has ganado.",
+			"recompensa": [
+				{
+					"objeto": "miel",
+					"cuantos": 3
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "enjambre",
+			"cuantas": 4,
+			"secundaria": true,
+			"necesita_bandera": "canelo_encontrado"
+		},
+		{
+			"id": "los_tres_puentes_romanos",
+			"titulo": "Los tres puentes romanos",
+			"tipo": "recoger",
+			"la_da": "barquero_lucio",
+			"despues_de": "",
+			"resumen": "Sella el cuaderno en los puentes romanos de Mérida, Alconétar y Alcántara.",
+			"texto_inicio": "Tío Lucio: Ya que tienes barca, un recado de barquero: sella el cuaderno en los tres puentes romanos. | Tío Lucio: Mérida, Alconétar y Alcántara. Junto a cada uno hay una piedra labrada.",
+			"texto_pendiente": "Tío Lucio: Tres puentes: Mérida, Alconétar y Alcántara. La piedra labrada, al lado de cada uno.",
+			"texto_persona": "",
+			"texto_fin": "Tío Lucio: El que pisa los tres ya sabe por dónde iban los romanos. | Tío Lucio: Caminante de la Vía de la Plata, te llamo yo desde hoy.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 150
+				},
+				{
+					"objeto": "red_fina",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "sello_puente",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "hecha_correo_herminia",
+			"apunte": "Caminante de la Vía de la Plata: sellados los puentes romanos de Mérida, Alconétar y Alcántara."
+		},
+		{
+			"id": "la_anilla_viajera",
+			"titulo": "La anilla viajera",
+			"tipo": "recoger",
+			"la_da": "ulpiano_reto",
+			"despues_de": "el_censo_de_nidos",
+			"resumen": "Busca las perchas con nota en los Llanos, la Sierra de San Pedro y Villarreal.",
+			"texto_inicio": "Ulpiano: Hay un buitre con anilla amarilla que no para quieto. Me mandan notas de donde lo ven. | Ulpiano: Llanos de Cáceres, Sierra de San Pedro y aquí al lado, en Villarreal. Busca la percha con la nota.",
+			"texto_pendiente": "Ulpiano: Tres perchas con nota: los Llanos, la Sierra de San Pedro y Villarreal.",
+			"texto_persona": "",
+			"texto_fin": "Ulpiano: Comió en los Llanos, durmió en la Sierra y volvió a casa. | Ulpiano: Por eso anillamos: para saber lo lejos que va un buitre a por la comida.",
+			"recompensa": [
+				{
+					"objeto": "red_fina",
+					"cuantos": 2
+				},
+				{
+					"objeto": "caldo",
+					"cuantos": 1
+				}
+			],
+			"bandera": "",
+			"vuelve": false,
+			"pide": [],
+			"cosa": "avistamiento",
+			"cuantas": 3,
+			"secundaria": true,
+			"necesita_bandera": "vencido_ulpiano_reto",
+			"apunte": "La anilla viajera: un buitre de Monfragüe come en los Llanos de Cáceres y duerme en la Sierra de San Pedro."
+		},
+		{
+			"id": "los_tres_hermanos_del_agua",
+			"titulo": "Los tres hermanos del agua",
+			"tipo": "llevar",
+			"la_da": "herminia_buitrera",
+			"despues_de": "",
+			"resumen": "Lleva el recado de Herminia a Remigio, el barquero de Badajoz, y vuelve.",
+			"texto_inicio": "Herminia: Somos tres hermanos y los tres de agua: Lucio en el Tajo, yo en el Tiétar y Remigio en el Guadiana. | Herminia: Llevamos años sin juntarnos. Dile a Remigio que suba a Alcántara, que hay perrunillas.",
+			"texto_pendiente": "Herminia: Remigio está en Badajoz, junto al Guadiana, con su barca. Dile que suba.",
+			"texto_persona": "Remigio: ¿Mi hermana, la de los buitres? ¿Y Lucio sigue tan tozudo? | Remigio: Dile que voy. Que el Guadiana se queda solo un domingo y no pasa nada.",
+			"texto_fin": "Herminia: ¿Que viene? Pues el domingo, los tres en Alcántara. | Herminia: Toma, de parte de los tres hermanos del agua.",
+			"recompensa": [
+				{
+					"objeto": "perras",
+					"cuantos": 200
+				},
+				{
+					"objeto": "miel",
+					"cuantos": 1
+				}
+			],
+			"bandera": "hermanos_juntos",
+			"vuelve": true,
+			"persona": "remigio",
+			"objeto": "el recado de Herminia",
+			"secundaria": true,
+			"necesita_bandera": "hecha_correo_herminia"
+		},
+		{
 			"id": "garbanzo",
 			"titulo": "Garbanzo",
 			"tipo": "recoger",

@@ -1,0 +1,23 @@
+# S22. SECUNDARIA, tipo RECOGER (mirar): el tío Lucio, cuando ya te ha dejado la barca, te manda sellar el cuaderno en los tres
+# puentes romanos del juego: Mérida, Alconétar (Garrovillas) y Alcántara. Tajo arriba, pieza 8 (15-12). La frase de Lucio es de
+# la propuesta de Javier; el resto, de la máquina. El título «Caminante de la Vía de la Plata» queda como apunte del Cuaderno.
+
+id: los_tres_puentes_romanos
+titulo: Los tres puentes romanos
+secundaria: si
+
+tipo: recoger
+la_da: barquero_lucio
+despues_de:
+necesita_bandera: hecha_correo_herminia
+
+cosa: sello_puente
+cuantas: 3
+
+resumen: Sella el cuaderno en los puentes romanos de Mérida, Alconétar y Alcántara.
+texto_inicio: Tío Lucio: Ya que tienes barca, un recado de barquero: sella el cuaderno en los tres puentes romanos. | Tío Lucio: Mérida, Alconétar y Alcántara. Junto a cada uno hay una piedra labrada.
+texto_pendiente: Tío Lucio: Tres puentes: Mérida, Alconétar y Alcántara. La piedra labrada, al lado de cada uno.
+texto_fin: Tío Lucio: El que pisa los tres ya sabe por dónde iban los romanos. | Tío Lucio: Caminante de la Vía de la Plata, te llamo yo desde hoy.
+
+recompensa: perras:150 | red_fina:1
+apunte: Caminante de la Vía de la Plata: sellados los puentes romanos de Mérida, Alconétar y Alcántara.

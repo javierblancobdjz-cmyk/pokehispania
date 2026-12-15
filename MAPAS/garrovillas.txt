@@ -52,6 +52,50 @@ SALIDAS
 30,23 -> iglesia_garrovillas 4,6 arriba
 
 COSAS
+// ---- un puesto para mirar un nido (S20, «El censo de nidos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 9,7
+tipo: recoger
+objeto_mision: nido_censo
+sprite: casillas/catalejo
+texto: Miras a la torre de la iglesia. Arriba, un nido de cigüeña blanca del tamaño de una rueda de carro. Lo apuntas.
+
+COSA 9,7
+tipo: cosa
+sprite: casillas/catalejo
+si_bandera: cogido_garrovillas_9_7
+texto: Miras a la torre de la iglesia. Arriba, un nido de cigüeña blanca del tamaño de una rueda de carro. Lo apuntas.
+
+// ---- un enjambre escapado de la Maruja (S21, «Los enjambres de la Maruja») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Se recoge y desaparece.
+COSA 2,13
+tipo: recoger
+objeto_mision: enjambre
+sprite: casillas/mata
+texto: Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja.
+
+// ---- una piedra junto al puente romano, para sellar el cuaderno (S22, «Los tres puentes romanos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 23,6
+tipo: recoger
+objeto_mision: sello_puente
+sprite: casillas/piedras
+texto: Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno.
+
+COSA 23,6
+tipo: cosa
+sprite: casillas/piedras
+si_bandera: cogido_garrovillas_23_6
+texto: Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno.
+
+// ---- la barca del tío Lucio, amarrada (15-12, pieza 8): aparece al cumplir «El correo de Herminia». «barca: <embarcadero>»
+// (datos/barca.json, codigo/barca.gd): al mirarla pregunta adónde ir por el río. Texto de la máquina.
+COSA 19,6
+tipo: cosa
+sprite: casillas/barca
+si_bandera: hecha_correo_herminia
+barca: garrovillas
+texto: La barca del tío Lucio, amarrada a la orilla. Huele a brea y a barbo.
+
 COSA 1,17
 tipo: cartel
 sprite: casillas/cartel_izquierda

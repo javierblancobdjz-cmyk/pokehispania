@@ -1,0 +1,23 @@
+# S23. SECUNDARIA, tipo RECOGER (mirar): después del censo, Ulpiano te pide seguir a un buitre con anilla amarilla por la región:
+# los Llanos de Cáceres, la Sierra de San Pedro y la vuelta a Monfragüe (Villarreal). Tajo arriba, pieza 8 (15-12).
+# La propuesta daba «anillas de oro»; aquí, redes finas y un apunte. Textos de la máquina.
+
+id: la_anilla_viajera
+titulo: La anilla viajera
+secundaria: si
+
+tipo: recoger
+la_da: ulpiano_reto
+despues_de: el_censo_de_nidos
+necesita_bandera: vencido_ulpiano_reto
+
+cosa: avistamiento
+cuantas: 3
+
+resumen: Busca las perchas con nota en los Llanos, la Sierra de San Pedro y Villarreal.
+texto_inicio: Ulpiano: Hay un buitre con anilla amarilla que no para quieto. Me mandan notas de donde lo ven. | Ulpiano: Llanos de Cáceres, Sierra de San Pedro y aquí al lado, en Villarreal. Busca la percha con la nota.
+texto_pendiente: Ulpiano: Tres perchas con nota: los Llanos, la Sierra de San Pedro y Villarreal.
+texto_fin: Ulpiano: Comió en los Llanos, durmió en la Sierra y volvió a casa. | Ulpiano: Por eso anillamos: para saber lo lejos que va un buitre a por la comida.
+
+recompensa: red_fina:2 | caldo:1
+apunte: La anilla viajera: un buitre de Monfragüe come en los Llanos de Cáceres y duerme en la Sierra de San Pedro.

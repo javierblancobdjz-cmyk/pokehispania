@@ -61,6 +61,20 @@ SALIDAS
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+// ---- una percha donde se vio al ave anillada (S23, «La anilla viajera») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 23,6
+tipo: recoger
+objeto_mision: avistamiento
+sprite: casillas/percha_ave
+texto: Una percha junto al alcornoque. Una nota atada: «El de la anilla amarilla durmió en este árbol». Lo apuntas.
+
+COSA 23,6
+tipo: cosa
+sprite: casillas/percha_ave
+si_bandera: cogido_sierra_san_pedro_23_6
+texto: Una percha junto al alcornoque. Una nota atada: «El de la anilla amarilla durmió en este árbol». Lo apuntas.
+
 COSA 4,28
 tipo: cartel
 sprite: casillas/cartel_abajo

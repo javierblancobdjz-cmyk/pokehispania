@@ -51,6 +51,20 @@ COSAS
 
 // ---- la calzada y la entrada
 
+// ---- una percha donde se vio al ave anillada (S23, «La anilla viajera») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 18,11
+tipo: recoger
+objeto_mision: avistamiento
+sprite: casillas/percha_ave
+texto: Una percha en mitad del llano. Debajo, una pluma y una nota: «Buitre con anilla amarilla, visto aquí comiendo». Lo apuntas.
+
+COSA 18,11
+tipo: cosa
+sprite: casillas/percha_ave
+si_bandera: cogido_llanos_18_11
+texto: Una percha en mitad del llano. Debajo, una pluma y una nota: «Buitre con anilla amarilla, visto aquí comiendo». Lo apuntas.
+
 COSA 15,18
 tipo: cartel
 texto: LLANOS DE CÁCERES. Zona de especial protección para las aves. | Aquí viven aves que no quieren árboles: avutardas, sisones, gangas. | Si pisas el nido de una, no lo verás; ella a ti sí.

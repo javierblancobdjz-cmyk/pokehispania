@@ -128,6 +128,70 @@
 	],
 	"objetos": [
 		{
+			"x": 9,
+			"y": 7,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras a la torre de la iglesia. Arriba, un nido de cigüeña blanca del tamaño de una rueda de carro. Lo apuntas."
+			],
+			"bandera": "cogido_garrovillas_9_7"
+		},
+		{
+			"x": 9,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_garrovillas_9_7",
+			"texto": [
+				"Miras a la torre de la iglesia. Arriba, un nido de cigüeña blanca del tamaño de una rueda de carro. Lo apuntas."
+			]
+		},
+		{
+			"x": 2,
+			"y": 13,
+			"tipo": "recoger",
+			"objeto_mision": "enjambre",
+			"sprite": "casillas/mata",
+			"texto": [
+				"Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja."
+			],
+			"bandera": "cogido_garrovillas_2_13"
+		},
+		{
+			"x": 23,
+			"y": 6,
+			"tipo": "recoger",
+			"objeto_mision": "sello_puente",
+			"sprite": "casillas/piedras",
+			"texto": [
+				"Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno."
+			],
+			"bandera": "cogido_garrovillas_23_6"
+		},
+		{
+			"x": 23,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/piedras",
+			"si_bandera": "cogido_garrovillas_23_6",
+			"texto": [
+				"Una piedra labrada junto al puente de Alconétar: los romanos lo hicieron para la Vía de la Plata. Sellas el cuaderno."
+			]
+		},
+		{
+			"x": 19,
+			"y": 6,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_bandera": "hecha_correo_herminia",
+			"barca": "garrovillas",
+			"texto": [
+				"La barca del tío Lucio, amarrada a la orilla. Huele a brea y a barbo."
+			]
+		},
+		{
 			"x": 1,
 			"y": 17,
 			"tipo": "cartel",

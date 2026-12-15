@@ -119,6 +119,11 @@ Una ficha con `secundaria: si` es una misión **aparte de la historia**: no bloq
 | `S13_lo_que_guarda_la_tierra.txt` | Lo que guarda la tierra (`recoger`: cerámica, moneda y azulejo en la Alcazaba) | La arqueóloga de la Alcazaba | 1 red fina, 30 perras y un apunte |
 | `S18_el_buho_de_aldonza.txt` | El búho de Aldonza (`prueba` de frente, `sola: si`; la 36 del guion de Tajo arriba) | Aldonza, en el castillo de Monfragüe | 2 caldos |
 | `S19_la_zancanegra_sana.txt` | Una Zancanegra sana (`capturar` y soltar; tras `nido_a_salvo`) | La ornitóloga de los Riberos | 2 redes finas |
+| `S20_el_censo_de_nidos.txt` | El censo de nidos (`recoger`: mirar seis nidos por los mapas de Tajo arriba; tras ganarle su pelea amistosa) | Ulpiano, en el Salto del Gitano | 2 redes finas, 100 perras y un apunte |
+| `S21_los_enjambres_de_la_maruja.txt` | Los enjambres de la Maruja (`recoger` cuatro enjambres; tras encontrar a Canelo) | La Maruja, a la entrada del monte de las jaras | 3 tarros de miel |
+| `S22_los_tres_puentes_romanos.txt` | Los tres puentes romanos (`recoger`: sellar en Mérida, Alconétar y Alcántara; tras el correo de Herminia) | El tío Lucio, en los Riberos | 150 perras, 1 red fina y un apunte |
+| `S23_la_anilla_viajera.txt` | La anilla viajera (`recoger`: tres perchas en los Llanos, la Sierra de San Pedro y Villarreal; después de la S20) | Ulpiano | 2 redes finas, 1 caldo y un apunte |
+| `S24_los_tres_hermanos_del_agua.txt` | Los tres hermanos del agua (`llevar`, con vuelta, a Remigio en Badajoz; tras el correo de Herminia) | Herminia la Buitrera | 200 perras y 1 tarro de miel |
 
 Las S6 a S8 son «La riada del Puente de Palmas» (diseño aprobado por Javier el 14-12). Una secundaria puede ir `despues_de` otra secundaria (nunca de una de la historia, ni al revés) y poner una `bandera` que solo usen los mapas. Una secundaria de `vencer` solo se cumple sola al ganar si su ficha dice `sola: si`; las demás siguen volviendo a quien las dio. Quien da varias seguidas (Remigio) ofrece la siguiente en la misma conversación en que se cumple la anterior.
 

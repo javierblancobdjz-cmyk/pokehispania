@@ -117,6 +117,27 @@
 	],
 	"objetos": [
 		{
+			"x": 8,
+			"y": 11,
+			"tipo": "recoger",
+			"objeto_mision": "sello_puente",
+			"sprite": "casillas/piedras",
+			"texto": [
+				"Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno."
+			],
+			"bandera": "cogido_merida_8_11"
+		},
+		{
+			"x": 8,
+			"y": 11,
+			"tipo": "cosa",
+			"sprite": "casillas/piedras",
+			"si_bandera": "cogido_merida_8_11",
+			"texto": [
+				"Una piedra labrada junto al puente romano de Mérida, sobre el Guadiana: de los más largos que quedan en pie. Sellas el cuaderno."
+			]
+		},
+		{
 			"x": 14,
 			"y": 5,
 			"tipo": "cosa",

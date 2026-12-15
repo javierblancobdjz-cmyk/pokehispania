@@ -106,6 +106,91 @@
 	],
 	"objetos": [
 		{
+			"x": 10,
+			"y": 2,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras a la peña. En cada repisa, un nido de buitre leonado: crían juntos, pared con pared. Lo apuntas."
+			],
+			"bandera": "cogido_salto_gitano_10_2"
+		},
+		{
+			"x": 10,
+			"y": 2,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_salto_gitano_10_2",
+			"texto": [
+				"Miras a la peña. En cada repisa, un nido de buitre leonado: crían juntos, pared con pared. Lo apuntas."
+			]
+		},
+		{
+			"x": 19,
+			"y": 4,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras a un agujero de la roca. Dentro, un nido de alimoche, forrado de lana y trapos. Lo apuntas."
+			],
+			"bandera": "cogido_salto_gitano_19_4"
+		},
+		{
+			"x": 19,
+			"y": 4,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_salto_gitano_19_4",
+			"texto": [
+				"Miras a un agujero de la roca. Dentro, un nido de alimoche, forrado de lana y trapos. Lo apuntas."
+			]
+		},
+		{
+			"x": 15,
+			"y": 15,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras a una repisa en sombra. Un búho real echado sobre la roca pelada: no hace nido, cría en el suelo de la repisa. Lo apuntas."
+			],
+			"bandera": "cogido_salto_gitano_15_15"
+		},
+		{
+			"x": 15,
+			"y": 15,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_salto_gitano_15_15",
+			"texto": [
+				"Miras a una repisa en sombra. Un búho real echado sobre la roca pelada: no hace nido, cría en el suelo de la repisa. Lo apuntas."
+			]
+		},
+		{
+			"x": 12,
+			"y": 16,
+			"tipo": "recoger",
+			"objeto_mision": "enjambre",
+			"sprite": "casillas/mata",
+			"texto": [
+				"Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja."
+			],
+			"bandera": "cogido_salto_gitano_12_16"
+		},
+		{
+			"x": 13,
+			"y": 9,
+			"tipo": "cosa",
+			"sprite": "casillas/barca",
+			"si_bandera": "hecha_correo_herminia",
+			"barca": "salto",
+			"texto": [
+				"La barca del tío Lucio, amarrada a la orilla. Huele a brea y a barbo."
+			]
+		},
+		{
 			"x": 15,
 			"y": 1,
 			"tipo": "cartel",

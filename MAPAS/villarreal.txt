@@ -47,6 +47,41 @@ SALIDAS
 19,14 -> casa_hospedera 4,6 arriba
 
 COSAS
+// ---- un puesto para mirar un nido (S20, «El censo de nidos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 25,4
+tipo: recoger
+objeto_mision: nido_censo
+sprite: casillas/catalejo
+texto: Miras al alero de la casa. Una fila de nidos de barro, de avión común: entran y salen sin parar. Lo apuntas.
+
+COSA 25,4
+tipo: cosa
+sprite: casillas/catalejo
+si_bandera: cogido_villarreal_25_4
+texto: Miras al alero de la casa. Una fila de nidos de barro, de avión común: entran y salen sin parar. Lo apuntas.
+
+// ---- un enjambre escapado de la Maruja (S21, «Los enjambres de la Maruja») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Se recoge y desaparece.
+COSA 3,11
+tipo: recoger
+objeto_mision: enjambre
+sprite: casillas/mata
+texto: Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja.
+
+// ---- una percha donde se vio al ave anillada (S23, «La anilla viajera») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 15,3
+tipo: recoger
+objeto_mision: avistamiento
+sprite: casillas/percha_ave
+texto: Una percha a la salida del pueblo. Una nota: «El de la anilla amarilla volvió a Monfragüe: aquí nació». Lo apuntas.
+
+COSA 15,3
+tipo: cosa
+sprite: casillas/percha_ave
+si_bandera: cogido_villarreal_15_3
+texto: Una percha a la salida del pueblo. Una nota: «El de la anilla amarilla volvió a Monfragüe: aquí nació». Lo apuntas.
+
 COSA 11,1
 tipo: cartel
 sprite: casillas/cartel_arriba

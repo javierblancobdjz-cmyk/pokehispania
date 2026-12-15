@@ -1,0 +1,22 @@
+# S21. SECUNDARIA, tipo RECOGER: a la Maruja, la colmenera de la entrada del monte de las jaras, se le han ido cuatro enjambres,
+# uno a cada mapa de fuera del jaral (Riberos, Garrovillas, Villarreal y el Salto del Gitano). Tajo arriba, pieza 8 (15-12).
+# La propuesta decía cinco (la Visi es ahora la Maruja). Textos de la máquina.
+
+id: los_enjambres_de_la_maruja
+titulo: Los enjambres de la Maruja
+secundaria: si
+
+tipo: recoger
+la_da: maruja
+despues_de:
+necesita_bandera: canelo_encontrado
+
+cosa: enjambre
+cuantas: 4
+
+resumen: Recoge los cuatro enjambres de la Maruja: Riberos, Garrovillas, Villarreal y el Salto.
+texto_inicio: La Maruja: Lo del perro, bien. Ahora lo mío: se me han ido cuatro enjambres, cada uno por su lado. | La Maruja: Toma un corcho. Los verás colgados de una mata, zumbando. Se cogen despacio.
+texto_pendiente: La Maruja: Cuatro enjambres: Riberos, Garrovillas, Villarreal y el Salto. Y despacio, que no pican si no las asustas.
+texto_fin: La Maruja: ¡Los cuatro, y enteros! Un enjambre es la colmena que se parte en dos: la reina vieja se va con la mitad. | La Maruja: Toma miel, que te la has ganado.
+
+recompensa: miel:3

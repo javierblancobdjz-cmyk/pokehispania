@@ -93,6 +93,38 @@
 	],
 	"objetos": [
 		{
+			"x": 10,
+			"y": 14,
+			"tipo": "recoger",
+			"objeto_mision": "nido_censo",
+			"sprite": "casillas/catalejo",
+			"texto": [
+				"Miras al cortado de enfrente. En una repisa, sobre el río, un nido de cigüeña negra: palos gruesos y dos pollos blancos. Lo apuntas."
+			],
+			"bandera": "cogido_riberos_tajo_10_14"
+		},
+		{
+			"x": 10,
+			"y": 14,
+			"tipo": "cosa",
+			"sprite": "casillas/catalejo",
+			"si_bandera": "cogido_riberos_tajo_10_14",
+			"texto": [
+				"Miras al cortado de enfrente. En una repisa, sobre el río, un nido de cigüeña negra: palos gruesos y dos pollos blancos. Lo apuntas."
+			]
+		},
+		{
+			"x": 30,
+			"y": 18,
+			"tipo": "recoger",
+			"objeto_mision": "enjambre",
+			"sprite": "casillas/mata",
+			"texto": [
+				"Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja."
+			],
+			"bandera": "cogido_riberos_tajo_30_18"
+		},
+		{
 			"x": 6,
 			"y": 22,
 			"tipo": "cartel",
@@ -295,6 +327,7 @@
 			"tipo": "npc",
 			"sprite": "personas/barquero",
 			"id": "barquero_lucio",
+			"barca": "alcantara",
 			"nombre": "el tío Lucio, el barquero",
 			"guion": "combate",
 			"bloquea": "si",

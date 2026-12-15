@@ -121,6 +121,27 @@
 	],
 	"objetos": [
 		{
+			"x": 10,
+			"y": 7,
+			"tipo": "recoger",
+			"objeto_mision": "sello_puente",
+			"sprite": "casillas/piedras",
+			"texto": [
+				"Una piedra labrada junto al puente de Alcántara: lo levantaron en tiempos del emperador Trajano y sigue en uso. Sellas el cuaderno."
+			],
+			"bandera": "cogido_alcantara_10_7"
+		},
+		{
+			"x": 10,
+			"y": 7,
+			"tipo": "cosa",
+			"sprite": "casillas/piedras",
+			"si_bandera": "cogido_alcantara_10_7",
+			"texto": [
+				"Una piedra labrada junto al puente de Alcántara: lo levantaron en tiempos del emperador Trajano y sigue en uso. Sellas el cuaderno."
+			]
+		},
+		{
 			"x": 15,
 			"y": 20,
 			"tipo": "cartel",

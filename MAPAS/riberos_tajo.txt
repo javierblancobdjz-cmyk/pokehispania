@@ -47,6 +47,27 @@ SALIDAS
 35,6 -> garrovillas 1,20 derecha
 
 COSAS
+// ---- un puesto para mirar un nido (S20, «El censo de nidos») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Va dos veces: la primera vez que se mira cuenta
+// para la misión; después es una cosa normal.
+COSA 10,14
+tipo: recoger
+objeto_mision: nido_censo
+sprite: casillas/catalejo
+texto: Miras al cortado de enfrente. En una repisa, sobre el río, un nido de cigüeña negra: palos gruesos y dos pollos blancos. Lo apuntas.
+
+COSA 10,14
+tipo: cosa
+sprite: casillas/catalejo
+si_bandera: cogido_riberos_tajo_10_14
+texto: Miras al cortado de enfrente. En una repisa, sobre el río, un nido de cigüeña negra: palos gruesos y dos pollos blancos. Lo apuntas.
+
+// ---- un enjambre escapado de la Maruja (S21, «Los enjambres de la Maruja») (15-12, pieza 8 de Tajo arriba; texto de la máquina). Se recoge y desaparece.
+COSA 30,18
+tipo: recoger
+objeto_mision: enjambre
+sprite: casillas/mata
+texto: Un enjambre colgado de una mata, zumbando bajito. Lo metes despacio en el corcho de la Maruja.
+
 COSA 6,22
 tipo: cartel
 sprite: casillas/cartel_abajo
@@ -193,6 +214,7 @@ COSA 4,21
 tipo: npc
 sprite: personas/barquero
 id: barquero_lucio
+barca: alcantara
 nombre: el tío Lucio, el barquero
 guion: combate
 bloquea: si

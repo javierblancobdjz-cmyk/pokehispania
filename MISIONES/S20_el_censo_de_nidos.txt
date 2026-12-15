@@ -1,0 +1,23 @@
+# S20. SECUNDARIA, tipo RECOGER (mirar): Ulpiano, el anillador del Salto del Gitano, tras perder su pelea amistosa, te deja sus
+# prismáticos buenos y te pide apuntar seis nidos: uno en los Riberos, uno en Garrovillas, uno en Villarreal y tres en el Salto.
+# Tajo arriba, pieza 8 (15-12). La propuesta pedía ocho nidos y de premio unas anillas; aquí son seis y redes finas. Textos de la máquina.
+
+id: el_censo_de_nidos
+titulo: El censo de nidos
+secundaria: si
+
+tipo: recoger
+la_da: ulpiano_reto
+despues_de:
+necesita_bandera: vencido_ulpiano_reto
+
+cosa: nido_censo
+cuantas: 6
+
+resumen: Apunta seis nidos con los catalejos: Riberos, Garrovillas, Villarreal y tres en el Salto.
+texto_inicio: Ulpiano: Con esos prismáticos me puedes hacer un favor: el censo de nidos. | Ulpiano: Son seis puestos con catalejo: en los Riberos, en Garrovillas, en Villarreal y tres aquí, en el Salto. Mira y apunta.
+texto_pendiente: Ulpiano: Seis nidos, seis puestos con catalejo. Sin prisa: los nidos no se mueven.
+texto_fin: Ulpiano: ¡Los seis! Cigüeña negra, cigüeña blanca, avión, leonado, alimoche y búho real. | Ulpiano: Cada una cría a su manera, y todas caben en el mismo río.
+
+recompensa: red_fina:2 | perras:100
+apunte: Censo de nidos de Tajo arriba: seis nidos apuntados con Ulpiano.
