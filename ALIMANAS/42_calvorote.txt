@@ -1,5 +1,6 @@
 # Calvorote · Buitre leonado
 # Dibujo: dibujos/calvorote.png (se pinta en arte/alimanas/calvorote.txt)
+# Sale en: salto_gitano (niveles 13 a 15)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: calvorote

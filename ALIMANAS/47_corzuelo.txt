@@ -1,0 +1,37 @@
+# Corzuelo · Corzo
+# Dibujo: dibujos/corzuelo.png (se pinta en arte/alimanas/corzuelo.txt)
+# Sale en: siberia_jaras (niveles 3 a 5); jaral (niveles 5 a 7); sierra_san_pedro (niveles 10 a 11)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: corzuelo
+nombre: Corzuelo
+nombre_comun: Corzo
+nombre_latin: Capreolus capreolus
+
+# tipo: uno de datos/tipos.json
+tipo: planta
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 58
+ataque: 56
+defensa: 48
+velocidad: 70
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | hojarasca:3 | carrera:6 | bellotazo:10 | ramoneo:13 | topetazo:17 | cuerna_nueva:26
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bosques de todo tipo, y también matorrales y dehesas
+comportamiento: Come hierbas, hojas y brotes; va solo o en grupos pequeños de madre y crías; el macho muda la cuerna en invierno
+dato: Tras el celo, la cría casi deja de crecer dentro de la madre varios meses: así nace en primavera y no en invierno
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha capcap), abierta el 15-12-2026

@@ -1,6 +1,6 @@
 # Anillona · Gineta
 # Dibujo: dibujos/anillona.png (se pinta en arte/alimanas/anillona.txt)
-# Sale en: sierra_san_pedro (niveles 10 a 12, solo de noche); cueva_san_pedro (niveles 10 a 12)
+# Sale en: sierra_san_pedro (niveles 10 a 12, solo de noche); cueva_san_pedro (niveles 10 a 12); jaral_tajo (niveles 13 a 14, solo de noche); garganta (niveles 17 a 18, solo de noche)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: anillona

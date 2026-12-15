@@ -1,0 +1,37 @@
+# Alacranzo · Alacrán amarillo
+# Dibujo: dibujos/alacranzo.png (se pinta en arte/alimanas/alacranzo.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: alacranzo
+nombre: Alacranzo
+nombre_comun: Alacrán amarillo
+nombre_latin: Buthus sp.
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 44
+ataque: 58
+defensa: 52
+velocidad: 46
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: picadura:1 | embestida:3 | bufido:6 | pinzas:16 | aguijon_alacran:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Sitios secos y pedregosos, matorrales, encinares y alcornocales; se esconde bajo las piedras
+comportamiento: Excava galerías poco profundas para refugiarse; caza otros bichos pequeños, incluso alacranes de su especie
+dato: Mide unos 6 o 7 centímetros. La bolsa de veneno de la punta de la cola es más larga que el propio aguijón
+fuente: MITECO, Inventario Español de los Conocimientos Tradicionales, ficha Buthus, abierta el 15-12-2026. La especie no está clara: MITECO dice Buthus ibericus y GBIF, casi todo Buthus halius

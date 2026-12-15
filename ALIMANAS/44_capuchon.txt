@@ -1,5 +1,6 @@
 # Capuchón · Buitre negro
 # Dibujo: dibujos/capuchon.png (se pinta en arte/alimanas/capuchon.txt)
+# Sale en: salto_gitano (niveles 14 a 15)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: capuchon

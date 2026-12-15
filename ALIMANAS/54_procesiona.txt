@@ -1,0 +1,37 @@
+# Procesiona · Procesionaria del pino (oruga)
+# Dibujo: dibujos/procesiona.png (se pinta en arte/alimanas/procesiona.txt)
+# Sale en: sierra_san_pedro (niveles 9 a 10)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: procesiona
+nombre: Procesiona
+nombre_comun: Procesionaria del pino (oruga)
+nombre_latin: Thaumetopoea pityocampa
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 36
+ataque: 40
+defensa: 44
+velocidad: 28
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | picadura:4 | pelos_urticantes:9 | hojarasca:13 | bola_puas:17
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Pinares; las orugas pasan el invierno juntas en un bolsón de seda en las ramas del pino
+comportamiento: Las orugas salen de noche a comer hojas de pino; al final bajan en fila y se entierran para hacerse mariposa
+dato: Sus pelos dan picor y alergia. No hay que tocarlas, ni dejar que lo hagan los perros
+fuente: MITECO, 9.º Congreso Forestal Español (ponencia 9cfe-1606) y tríptico del Gobierno de Aragón, abiertos el 15-12-2026

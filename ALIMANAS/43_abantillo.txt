@@ -1,5 +1,6 @@
 # Abantillo · Alimoche común
 # Dibujo: dibujos/abantillo.png (se pinta en arte/alimanas/abantillo.txt)
+# Sale en: salto_gitano (niveles 13 a 14)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: abantillo

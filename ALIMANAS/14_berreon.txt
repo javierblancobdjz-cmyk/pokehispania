@@ -1,6 +1,6 @@
 # Berreón · Ciervo ibérico
 # Dibujo: dibujos/berreon.png (se pinta en arte/alimanas/berreon.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7); sierra_san_pedro (niveles 9 a 10)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 5 a 7); sierra_san_pedro (niveles 9 a 10); salto_gitano (niveles 13 a 14); via_plata (niveles 15 a 17); garganta (niveles 17 a 18)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: berreon

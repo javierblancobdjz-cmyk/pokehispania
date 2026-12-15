@@ -1,6 +1,6 @@
 # Barbillo · Barbo comizo
 # Dibujo: dibujos/barbillo.png (se pinta en arte/alimanas/barbillo.txt)
-# Sale en: vegas_pesca (niveles 3 a 6); dehesa_charca (niveles 8 a 11); tajo_pesca (niveles 9 a 11)
+# Sale en: vegas_pesca (niveles 3 a 6); dehesa_charca (niveles 8 a 11); tajo_pesca (niveles 9 a 11); jerte_pesca (niveles 16 a 18)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: barbillo

@@ -1,6 +1,6 @@
 # Zancanegra · Cigüeña negra
 # Dibujo: dibujos/zancanegra.png (se pinta en arte/alimanas/zancanegra.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: riberos_tajo (niveles 12 a 13); salto_gitano (niveles 13 a 14)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: zancanegra

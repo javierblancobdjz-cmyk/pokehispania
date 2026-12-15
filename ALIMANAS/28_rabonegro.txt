@@ -1,6 +1,6 @@
 # Rabonegro · Meloncillo
 # Dibujo: dibujos/rabonegro.png (se pinta en arte/alimanas/rabonegro.txt)
-# Sale en: dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11)
+# Sale en: dehesa (niveles 8 a 10); sierra_san_pedro (niveles 9 a 11); jaral_tajo (niveles 12 a 14); salto_gitano (niveles 13 a 14); via_plata (niveles 15 a 16); dehesa_olivenza (niveles 5 a 6)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: rabonegro

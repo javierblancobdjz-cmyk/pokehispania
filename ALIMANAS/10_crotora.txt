@@ -1,6 +1,6 @@
 # Crotora · Cigüeña blanca
 # Dibujo: dibujos/crotora.png (se pinta en arte/alimanas/crotora.txt)
-# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4); dehesa (niveles 8 a 10)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4); dehesa (niveles 8 a 10); riberos_tajo (niveles 11 a 13); garrovillas_dehesa (niveles 11 a 12); via_plata (niveles 15 a 16); plasencia_isla (niveles 15 a 16); jerte_cerezos (niveles 16 a 17); murallas_huecos (niveles 3 a 5); alcazaba_jardines (niveles 3 a 5); valdepasillas_parque (niveles 3 a 5); dehesa_olivenza (niveles 4 a 6); cerezal (niveles 17 a 19)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: crotora

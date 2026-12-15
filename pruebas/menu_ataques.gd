@@ -228,7 +228,7 @@ func _correr() -> void:
 		var e: String = Alimana.efecto_de(str(id))
 		if e != "" and (Ficha.marca(str(id)) == "" or Alimana.texto_efecto(str(id)) == ""):
 			sin_marca.append(id)
-	ok(Datos.ataques.size() == 68 and sin_texto.is_empty() and sin_marca.is_empty(), "los 68 ataques tienen su descripción, y cada efecto su marca y su frase (%s %s)" % [str(sin_texto), str(sin_marca)])
+	ok(Datos.ataques.size() == 77 and sin_texto.is_empty() and sin_marca.is_empty(), "los 77 ataques tienen su descripción, y cada efecto su marca y su frase (%s %s)" % [str(sin_texto), str(sin_marca)])
 
 	# ---------------- 1. Equipo -> tocar una alimaña -> su ficha
 	var fin := [false]

@@ -1,6 +1,6 @@
 # Pescadín · Martín pescador
 # Dibujo: dibujos/pescadin.png (se pinta en arte/alimanas/pescadin.txt)
-# Sale en: vegas_rio (niveles 3 a 5)
+# Sale en: vegas_rio (niveles 3 a 5); jerte_pesca (niveles 16 a 18)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: pescadin

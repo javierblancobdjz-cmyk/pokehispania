@@ -1,6 +1,6 @@
 # Uñiblanca · Cernícalo primilla
 # Dibujo: dibujos/uniblanca.png (se pinta en arte/alimanas/uniblanca.txt)
-# Sale en: llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9)
+# Sale en: llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9); riberos_tajo (niveles 11 a 13); plasencia_isla (niveles 15 a 17)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: uniblanca

@@ -222,6 +222,60 @@ func _correr() -> void:
 	P.pulsar("cancelar")
 	await cuadros(3)
 
+	# ---------------- 3 bis. Las diez alimañas nuevas, sus ataques y el reparto por zonas
+	var nuevas := {"juncalina": "planta", "corzuelo": "planta", "fuegandra": "fuego", "chispero": "fuego", "alacranzo": "bicho", "bolotero": "bicho", "santateresa": "bicho", "chicharrona": "bicho", "procesiona": "bicho", "cornudin": "bicho"}
+	var mal: Array = []
+	for id in nuevas:
+		var fa: Dictionary = Datos.alimanas.get(id, {})
+		if fa.is_empty() or str(fa["tipo"]) != nuevas[id] or Arte.textura("alimanas/" + id) == null or str(fa.get("dato", "")).length() < 20 or str(fa.get("fuente", "")).length() < 10:
+			mal.append(id)
+			continue
+		var ind: Dictionary = Alimana.crear(id, 15)
+		if (ind["ataques"] as Array).is_empty() or (ind["ataques"] as Array).size() > 4:
+			mal.append(id + " (ataques)")
+		for par in fa["aprende"]:
+			var atq: Dictionary = Datos.ataques.get(str(par["id"]), {})
+			var niv: int = int(par["nivel"])
+			if atq.is_empty() or (int(atq["potencia"]) >= 70 and niv < 16):
+				mal.append("%s (%s al nivel %d)" % [id, str(par), niv])
+	ok(mal.is_empty() and Datos.orden_alimanas.size() == 55, "las diez alimañas nuevas tienen tipo, dibujo, ficha con fuente y ataques, y ninguno de fuerza 70 o más antes del nivel 16 %s" % str(mal))
+	var at_bien := true
+	for par in [["picadura", "bicho", 45, ""], ["chirrido", "bicho", 0, "baja_precision"], ["bola_estiercol", "bicho", 60, ""], ["rezo_mantis", "bicho", 0, "sube_ataque"], ["pelos_urticantes", "bicho", 55, "baja_defensa"], ["pinzas", "bicho", 75, ""], ["aguijon_alacran", "bicho", 80, "aturde"], ["plumas_fuego", "fuego", 60, "primero"], ["piel_salamandra", "fuego", 0, "sube_defensa"]]:
+		var q: Dictionary = Datos.ataques.get(par[0], {})
+		at_bien = at_bien and not q.is_empty() and str(q["tipo"]) == par[1] and int(q["potencia"]) == par[2] and Alimana.efecto_de(par[0]) == par[3] and str(q.get("descripcion", "")).length() > 10
+	ok(at_bien and Datos.ataques.size() == 77, "los nueve ataques nuevos, con su tipo, su fuerza, su efecto y su texto")
+	var partes: Array = []
+	var reparto := true
+	for par in [["badajoz_rio", "agua"], ["vegas_rio", "agua"], ["siberia_jaras", "planta"], ["jaral", "planta"], ["sierra_san_pedro", "planta"], ["llanos", "aire"], ["dehesa", "tierra"]]:
+		var del_tipo := 0.0
+		var todo := 0.0
+		for en in Datos.encuentros[par[0]]:
+			if en.get("solo_noche", false):
+				continue
+			todo += float(en["peso"])
+			if str(Datos.alimanas[en["id"]]["tipo"]) == par[1]:
+				del_tipo += float(en["peso"])
+		partes.append("%s %d %%" % [par[0], int(round(100.0 * del_tipo / todo))])
+		reparto = reparto and del_tipo / todo >= 0.58 and del_tipo / todo <= 0.72
+	ok(reparto, "de día, unas 6 de cada 10 alimañas de cada zona son de su tipo %s" % str(partes))
+	var donde := {}
+	for z in Datos.encuentros:
+		if typeof(Datos.encuentros[z]) != TYPE_ARRAY:
+			continue
+		for en in Datos.encuentros[z]:
+			if nuevas.has(en["id"]):
+				donde[en["id"]] = donde.get(en["id"], []) + [z]
+	ok(donde.size() == 9 and not donde.has("alacranzo") and (donde["chispero"] as Array).has("vegas_rio") and (donde["fuegandra"] as Array) == ["sierra_san_pedro"] and (donde["bolotero"] as Array).has("dehesa") and (donde["cornudin"] as Array).has("sierra_san_pedro"), "nueve salen ya por el campo (el Alacranzo espera a Monfragüe): %s" % str(donde))
+
+	# ---------------- 3 ter. El rótulo del mapa dice el tipo de la zona
+	await en("sierra_san_pedro", 2, 27, "arriba")
+	var t_sierra: String = M.tipo_de_zona()
+	await foto("tipos_2_rotulo_sierra")
+	await en("llanos", 26, 28, "arriba")
+	var t_llanos: String = M.tipo_de_zona()
+	await en("badajoz", 30, 54, "arriba")
+	ok(t_sierra == "planta" and t_llanos == "aire" and M.tipo_de_zona() == "" and Datos.tipos["zonas"].size() == 8, "la Sierra de San Pedro es zona de planta y los Llanos de aire; Badajoz, que es ciudad, no lleva tipo (%s, %s, %s)" % [t_sierra, t_llanos, M.tipo_de_zona()])
+
 	# ---------------- 4. La Profesora Encina lo explica
 	var junto := ""
 	for mi in Datos.misiones:

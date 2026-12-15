@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.45": [
+		{"que": "Diez alimañas nuevas", "donde": "Vegas, Siberia, jaral, dehesa del norte y Sierra de San Pedro. En el Cuaderno, de la 46 a la 55.", "mirar": "Ranita, corzo, salamandra, abejaruco y seis bichos. Nombres y dibujos provisionales: di cuáles."},
+		{"que": "Seis alimañas de tipo Bicho", "donde": "Dehesa del norte: pelotero, cigarra y mantis. Sierra de San Pedro: procesionaria y ciervo volante.", "mirar": "El fuego y el aire les pegan el doble. El alacrán está fichado, pero no sale hasta Monfragüe."},
+		{"que": "Cada zona, su tipo", "donde": "Al entrar en Vegas, Siberia, jaral, Llanos, dehesa, parque, sierra o cueva: mira el rótulo.", "mirar": "Pone el tipo detrás del nombre, y unas 6 de cada 10 alimañas que saltan son de ese tipo.", "mapa": "sierra_san_pedro 2,27"},
+		{"que": "Nueve ataques nuevos", "donde": "Los aprenden las alimañas nuevas al subir de nivel: Picadura, Pinzas, Chirrido y otros.", "mirar": "En su ficha, cada uno con su texto. Ninguno fuerte antes del nivel 16."}
+	],
 	"0.6.44": [
 		{"que": "Calle Menacho, con tiendas", "donde": "Badajoz, la calle de abajo, frente a Santa Marina: ocho puertas con rótulo y toldo.", "mirar": "Librería, costura, bar, ultramarinos, ferretería, taxis, herbolario y farmacia; placas de la calle.", "mapa": "badajoz 30,81"},
 		{"que": "Tu casa, en la plaza", "donde": "Badajoz, Plaza de los Vecinos. Una partida nueva empieza dentro.", "mirar": "Mamá cura; hay consola, vitrina de copas y corcho. La casa del casco es de la abuela Engracia.", "mapa": "badajoz 43,72"},

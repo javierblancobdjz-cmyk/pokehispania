@@ -186,6 +186,46 @@
 		"rabolumbre": {
 			"gesto": "ladeo",
 			"frase": "{n} suelta un ladrido ronco y corto. Sí: los zorros ladran."
+		},
+		"juncalina": {
+			"gesto": "salto",
+			"frase": "{n} da un saltito y se queda pegada a tu bota con los dedos."
+		},
+		"corzuelo": {
+			"gesto": "ladeo",
+			"frase": "{n} levanta las orejas y mira al monte. Algo ha oído."
+		},
+		"fuegandra": {
+			"gesto": "ladeo",
+			"frase": "{n} te mira despacio. No tiene ninguna prisa."
+		},
+		"chispero": {
+			"gesto": "salto",
+			"frase": "{n} da una pasada corta y vuelve con algo en el pico."
+		},
+		"alacranzo": {
+			"gesto": "sacudida",
+			"frase": "{n} levanta la cola y las pinzas. Solo está saludando. Creo."
+		},
+		"bolotero": {
+			"gesto": "sacudida",
+			"frase": "{n} mira su bola, te mira a ti y vuelve a mirar su bola."
+		},
+		"santateresa": {
+			"gesto": "ladeo",
+			"frase": "{n} gira la cabeza del todo para mirarte, sin mover el cuerpo."
+		},
+		"chicharrona": {
+			"gesto": "sacudida",
+			"frase": "{n} arranca a cantar. No hay quien la pare."
+		},
+		"procesiona": {
+			"gesto": "sacudida",
+			"frase": "{n} se encoge. Mejor no la toques: los pelos pican."
+		},
+		"cornudin": {
+			"gesto": "ladeo",
+			"frase": "{n} abre las mandíbulas despacio y las vuelve a cerrar."
 		}
 	}
 }

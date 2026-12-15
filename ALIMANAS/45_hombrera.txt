@@ -1,5 +1,6 @@
 # Hombrera · Águila imperial ibérica
 # Dibujo: dibujos/hombrera.png (se pinta en arte/alimanas/hombrera.txt)
+# Sale en: ninguna zona (datos/encuentros.json)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: hombrera

@@ -2,53 +2,53 @@
 	"_leeme": "Qué alimañas saltan en cada zona. peso = cuánto sale respecto a las demás. solo_noche: solo entre hora_noche y hora_dia de config.json.",
 	"badajoz_rio": [
 		{
-			"id": "crotora",
-			"peso": 28,
-			"nivel_min": 2,
-			"nivel_max": 4
-		},
-		{
-			"id": "gazapin",
-			"peso": 28,
-			"nivel_min": 2,
-			"nivel_max": 4
-		},
-		{
 			"id": "charquera",
-			"peso": 28,
+			"peso": 34,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "cuchareta",
+			"peso": 20,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "galapozo",
-			"peso": 10,
-			"nivel_min": 3,
-			"nivel_max": 5
-		},
-		{
-			"id": "pinchurro",
-			"peso": 7,
-			"nivel_min": 3,
-			"nivel_max": 5
-		},
-		{
-			"id": "hozon",
-			"peso": 8,
-			"nivel_min": 3,
-			"nivel_max": 5,
-			"solo_noche": true
-		},
-		{
-			"id": "cuchareta",
 			"peso": 14,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "gazapin",
+			"peso": 16,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "crotorin",
-			"peso": 12,
+			"peso": 8,
 			"nivel_min": 2,
 			"nivel_max": 4
+		},
+		{
+			"id": "pinchurro",
+			"peso": 5,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "hozon",
+			"peso": 6,
+			"nivel_min": 3,
+			"nivel_max": 5,
+			"solo_noche": true
 		}
 	],
 	"siberia_jaras": [
@@ -59,23 +59,40 @@
 			"nivel_max": 4
 		},
 		{
+			"id": "gabatin",
+			"peso": 24,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "juncalina",
+			"peso": 22,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "corzuelo",
+			"peso": 6,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
 			"id": "hozon",
-			"peso": 30,
+			"peso": 18,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "patirroja",
-			"peso": 30,
+			"peso": 18,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
-			"id": "granduque",
-			"peso": 25,
-			"nivel_min": 3,
-			"nivel_max": 5,
-			"solo_noche": true
+			"id": "perdigon",
+			"peso": 10,
+			"nivel_min": 2,
+			"nivel_max": 4
 		},
 		{
 			"id": "barbona",
@@ -84,16 +101,11 @@
 			"nivel_max": 6
 		},
 		{
-			"id": "gabatin",
-			"peso": 16,
-			"nivel_min": 2,
-			"nivel_max": 4
-		},
-		{
-			"id": "perdigon",
-			"peso": 16,
-			"nivel_min": 2,
-			"nivel_max": 4
+			"id": "granduque",
+			"peso": 25,
+			"nivel_min": 3,
+			"nivel_max": 5,
+			"solo_noche": true
 		},
 		{
 			"id": "ululin",
@@ -113,52 +125,64 @@
 	],
 	"vegas_rio": [
 		{
-			"id": "bueyerita",
-			"peso": 28,
-			"nivel_min": 2,
-			"nivel_max": 4
-		},
-		{
-			"id": "garzona",
-			"peso": 24,
-			"nivel_min": 3,
-			"nivel_max": 5
-		},
-		{
 			"id": "orejarroja",
-			"peso": 18,
-			"nivel_min": 3,
-			"nivel_max": 5
-		},
-		{
-			"id": "crotora",
-			"peso": 14,
-			"nivel_min": 2,
-			"nivel_max": 4
-		},
-		{
-			"id": "galapozo",
-			"peso": 10,
-			"nivel_min": 3,
-			"nivel_max": 4
-		},
-		{
-			"id": "pescadin",
-			"peso": 7,
+			"peso": 22,
 			"nivel_min": 3,
 			"nivel_max": 5
 		},
 		{
 			"id": "cuchareta",
+			"peso": 18,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "galapozo",
+			"peso": 14,
+			"nivel_min": 3,
+			"nivel_max": 4
+		},
+		{
+			"id": "charquera",
+			"peso": 12,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "pescadin",
 			"peso": 10,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "bueyerita",
+			"peso": 16,
+			"nivel_min": 2,
+			"nivel_max": 4
+		},
+		{
+			"id": "garzona",
+			"peso": 14,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotora",
+			"peso": 8,
 			"nivel_min": 2,
 			"nivel_max": 4
 		},
 		{
 			"id": "crotorin",
-			"peso": 10,
+			"peso": 6,
 			"nivel_min": 2,
 			"nivel_max": 4
+		},
+		{
+			"id": "chispero",
+			"peso": 6,
+			"nivel_min": 3,
+			"nivel_max": 5
 		}
 	],
 	"jaral": [
@@ -169,14 +193,38 @@
 			"nivel_max": 7
 		},
 		{
+			"id": "gabatin",
+			"peso": 22,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "juncalina",
+			"peso": 14,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "corzuelo",
+			"peso": 6,
+			"nivel_min": 5,
+			"nivel_max": 7
+		},
+		{
 			"id": "hozon",
-			"peso": 35,
+			"peso": 20,
 			"nivel_min": 5,
 			"nivel_max": 7
 		},
 		{
 			"id": "patirroja",
-			"peso": 25,
+			"peso": 16,
+			"nivel_min": 4,
+			"nivel_max": 6
+		},
+		{
+			"id": "perdigon",
+			"peso": 10,
 			"nivel_min": 4,
 			"nivel_max": 6
 		},
@@ -186,18 +234,6 @@
 			"nivel_min": 6,
 			"nivel_max": 8,
 			"solo_noche": true
-		},
-		{
-			"id": "gabatin",
-			"peso": 14,
-			"nivel_min": 4,
-			"nivel_max": 6
-		},
-		{
-			"id": "perdigon",
-			"peso": 12,
-			"nivel_min": 4,
-			"nivel_max": 6
 		}
 	],
 	"vegas_pesca": [
@@ -326,6 +362,24 @@
 			"nivel_max": 10
 		},
 		{
+			"id": "bolotero",
+			"peso": 8,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "chicharrona",
+			"peso": 8,
+			"nivel_min": 8,
+			"nivel_max": 10
+		},
+		{
+			"id": "santateresa",
+			"peso": 5,
+			"nivel_min": 9,
+			"nivel_max": 10
+		},
+		{
 			"id": "hozon",
 			"peso": 14,
 			"nivel_min": 9,
@@ -362,48 +416,85 @@
 	],
 	"sierra_san_pedro": [
 		{
+			"id": "gabatin",
+			"peso": 22,
+			"nivel_min": 9,
+			"nivel_max": 9
+		},
+		{
+			"id": "juncalina",
+			"peso": 20,
+			"nivel_min": 9,
+			"nivel_max": 10
+		},
+		{
+			"id": "vareton",
+			"peso": 16,
+			"nivel_min": 10,
+			"nivel_max": 11
+		},
+		{
 			"id": "berreon",
 			"peso": 14,
 			"nivel_min": 9,
 			"nivel_max": 10
 		},
 		{
+			"id": "corzuelo",
+			"peso": 8,
+			"nivel_min": 10,
+			"nivel_max": 11
+		},
+		{
+			"id": "gazapin",
+			"peso": 16,
+			"nivel_min": 9,
+			"nivel_max": 11
+		},
+		{
 			"id": "hozon",
-			"peso": 22,
+			"peso": 10,
 			"nivel_min": 9,
 			"nivel_max": 11
 		},
 		{
 			"id": "rabonegro",
-			"peso": 18,
+			"peso": 8,
 			"nivel_min": 9,
 			"nivel_max": 11
 		},
 		{
-			"id": "gazapin",
-			"peso": 28,
+			"id": "procesiona",
+			"peso": 6,
 			"nivel_min": 9,
+			"nivel_max": 10
+		},
+		{
+			"id": "cornudin",
+			"peso": 3,
+			"nivel_min": 10,
 			"nivel_max": 11
 		},
 		{
 			"id": "anillona",
-			"peso": 16,
+			"peso": 8,
 			"nivel_min": 10,
 			"nivel_max": 12,
 			"solo_noche": true
 		},
 		{
 			"id": "granduque",
-			"peso": 12,
+			"peso": 6,
 			"nivel_min": 10,
 			"nivel_max": 12,
 			"solo_noche": true
 		},
 		{
-			"id": "vareton",
-			"peso": 14,
+			"id": "fuegandra",
+			"peso": 4,
 			"nivel_min": 10,
-			"nivel_max": 11
+			"nivel_max": 12,
+			"solo_noche": true
 		}
 	],
 	"cueva_san_pedro": [

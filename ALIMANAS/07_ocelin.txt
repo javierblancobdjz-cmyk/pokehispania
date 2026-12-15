@@ -1,6 +1,6 @@
 # Ocelín · Lagarto ocelado (cría)
 # Dibujo: dibujos/ocelin.png (se pinta en arte/alimanas/ocelin.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: riberos_tajo (niveles 11 a 12); jaral_tajo (niveles 12 a 13)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: ocelin

@@ -1,6 +1,6 @@
 # Rayón · Jabalí (cría)
 # Dibujo: dibujos/rayon.png (se pinta en arte/alimanas/rayon.txt)
-# Sale en: parque (niveles 11 a 13, solo de noche)
+# Sale en: parque (niveles 11 a 13, solo de noche); garrovillas_dehesa (niveles 11 a 12); valdepasillas_parque (niveles 4 a 6, solo de noche)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: rayon

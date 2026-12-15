@@ -1,6 +1,6 @@
 # Ululín · Búho real (pollo)
 # Dibujo: dibujos/ululin.png (se pinta en arte/alimanas/ululin.txt)
-# Sale en: siberia_jaras (niveles 3 a 5, solo de noche)
+# Sale en: siberia_jaras (niveles 3 a 5, solo de noche); plasencia_isla (niveles 15 a 16, solo de noche)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: ululin

@@ -1,6 +1,6 @@
 # Patirroja · Perdiz roja
 # Dibujo: dibujos/patirroja.png (se pinta en arte/alimanas/patirroja.txt)
-# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6); llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9); dehesa (niveles 8 a 10)
+# Sale en: siberia_jaras (niveles 2 a 4); jaral (niveles 4 a 6); llanos (niveles 7 a 9); llanos_charca (niveles 7 a 9); dehesa (niveles 8 a 10); riberos_tajo (niveles 11 a 13); garrovillas_dehesa (niveles 11 a 13); jaral_tajo (niveles 12 a 13); via_plata (niveles 15 a 16); plasencia_isla (niveles 15 a 16); jerte_cerezos (niveles 16 a 17); dehesa_olivenza (niveles 4 a 6); cerezal (niveles 17 a 19)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: patirroja

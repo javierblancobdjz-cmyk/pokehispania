@@ -1,0 +1,37 @@
+# Fuegandra · Salamandra común
+# Dibujo: dibujos/fuegandra.png (se pinta en arte/alimanas/fuegandra.txt)
+# Sale en: sierra_san_pedro (niveles 10 a 12, solo de noche)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: fuegandra
+nombre: Fuegandra
+nombre_comun: Salamandra común
+nombre_latin: Salamandra salamandra
+
+# tipo: uno de datos/tipos.json
+tipo: fuego
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 50
+ataque: 52
+defensa: 60
+velocidad: 34
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | chispa:4 | piel_salamandra:8 | mordisco:12 | bufido:15 | salto_candela:22
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bosques húmedos y sombríos, cerca de arroyos o charcas donde deja sus larvas
+comportamiento: Sale de noche, sobre todo si llueve; de día se esconde bajo piedras y troncos; come lombrices, arañas y escarabajos
+dato: Sus colores negro y amarillo avisan de que es tóxica. No pone huevos: pare larvas vivas, normalmente 30 o 40. Los antiguos creían que el fuego no la quemaba
+fuente: Enciclopedia Virtual de los Vertebrados Españoles (MNCN-CSIC), vertebradosibericos.org (ficha salsal), abierta el 15-12-2026. La creencia del fuego: solo Wikipedia, sin contrastar en otra fuente

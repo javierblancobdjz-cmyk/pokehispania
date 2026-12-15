@@ -1846,6 +1846,15 @@ func _rect_cosa(o: Dictionary, ruta: String, tex: Texture2D, p: Vector2) -> Rect
 		return Rect2(p + Vector2(0, T - tam.y), tam)
 	return Rect2(p + Vector2((T - tam.x) / 2.0, T - tam.y), tam)
 
+## El tipo de las alimañas de este mapa (15-12): el de su zona de encuentros, si datos/tipos.json le da uno
+## («zonas»). Los mapas sin hierba alta, o con zonas sin tipo, no tienen.
+func tipo_de_zona() -> String:
+	var zonas: Dictionary = Datos.tipos.get("zonas", {})
+	for z in (mapa.get("encuentros", {}) as Dictionary).values():
+		if zonas.has(str(z)):
+			return str(zonas[str(z)])
+	return ""
+
 func _es_puente(x: int, y: int) -> bool:
 	return casilla(x, y).get("puente", false)
 
@@ -2160,6 +2169,9 @@ func _draw() -> void:
 	Vida.pintar_avisos(self, cam)  # mundo vivo: el «!» de la alimaña que te acaba de ver
 	Juegos.pintar_encima(self, cam)
 	var rot := str(mapa.get("rotulo", ""))
+	var tz := tipo_de_zona()
+	if rot != "" and tz != "":
+		rot += " · " + Datos.nombre_tipo(tz).to_upper()  # «SIERRA DE SAN PEDRO · PLANTA»
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / scale)  # el rótulo no crece con el acercamiento del mapa
 	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
 	if _beta == "":

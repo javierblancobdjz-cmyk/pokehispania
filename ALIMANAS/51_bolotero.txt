@@ -1,0 +1,37 @@
+# Bolotero · Escarabajo pelotero
+# Dibujo: dibujos/bolotero.png (se pinta en arte/alimanas/bolotero.txt)
+# Sale en: dehesa (niveles 8 a 10)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: bolotero
+nombre: Bolotero
+nombre_comun: Escarabajo pelotero
+nombre_latin: Scarabaeus laticollis
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: comun
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 50
+ataque: 44
+defensa: 62
+velocidad: 30
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | picadura:4 | revolcadero:7 | bola_estiercol:10 | escarbar:14 | pinzas:20
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Pastizales y matorrales abiertos, de suelo duro, donde hay ganado
+comportamiento: Vuela y mueve el estiércol en las horas centrales del día; usa sobre todo el de vacas, caballos y ovejas
+dato: Es el único pelotero ibérico de su género con rayas hondas en las alas duras. Sus parientes eran sagrados en Egipto
+fuente: Pérez Fernández, López-Colón y Bahillo (2017), Arquivos Entomolóxicos 18: 75-78, abierta el 15-12-2026. Que haga rodar la bola: sin contrastar en esa fuente

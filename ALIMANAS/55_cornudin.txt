@@ -1,0 +1,37 @@
+# Cornudín · Ciervo volante
+# Dibujo: dibujos/cornudin.png (se pinta en arte/alimanas/cornudin.txt)
+# Sale en: sierra_san_pedro (niveles 10 a 11)
+# Las líneas que empiezan por # son notas: el juego no las lee.
+
+id: cornudin
+nombre: Cornudín
+nombre_comun: Ciervo volante
+nombre_latin: Lucanus cervus
+
+# tipo: uno de datos/tipos.json
+tipo: bicho
+# rareza: comun, muy_rara, rara
+rareza: rara
+# etapa: adulto, cría, joven
+etapa: adulto
+# evoluciona_a: id de la alimaña en la que se convierte; vacío si no cambia
+evoluciona_a: 
+# nivel_evolucion: nivel al que cambia; 0 si no cambia
+nivel_evolucion: 0
+
+vida: 60
+ataque: 64
+defensa: 66
+velocidad: 34
+
+# ataques: ataque:nivel al que lo aprende, separados por |
+ataques: embestida:1 | picadura:4 | bufido:7 | cornada:12 | pinzas:16 | topetazo:21
+# capturable: si o no
+capturable: si
+# salvaje: si = sale por el campo; no = solo la da la Profesora o por crecimiento
+salvaje: si
+
+habitat: Bosques de robles y otros árboles de hoja ancha donde queda madera muerta
+comportamiento: El adulto sale al atardecer y de noche, de junio a agosto; lame la savia dulce de las heridas de los árboles
+dato: La larva come madera podrida durante años, de uno a siete, antes de hacerse escarabajo
+fuente: MITECO, Bases ecológicas preliminares: Invertebrados, ficha Lucanus cervus (Méndez, 2012), abierta el 15-12-2026. En Extremadura, sobre todo en el norte de Cáceres

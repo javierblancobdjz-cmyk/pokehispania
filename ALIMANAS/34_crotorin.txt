@@ -1,6 +1,6 @@
 # Crotorín · Cigüeña blanca (pollo)
 # Dibujo: dibujos/crotorin.png (se pinta en arte/alimanas/crotorin.txt)
-# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4)
+# Sale en: badajoz_rio (niveles 2 a 4); vegas_rio (niveles 2 a 4); murallas_huecos (niveles 3 a 4)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: crotorin

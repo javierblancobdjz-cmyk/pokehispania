@@ -1,6 +1,6 @@
 # Jaralagarto · Lagarto ocelado (joven)
 # Dibujo: dibujos/jaralagarto.png (se pinta en arte/alimanas/jaralagarto.txt)
-# Sale en: ninguna zona (datos/encuentros.json)
+# Sale en: jerte_cerezos (niveles 16 a 18); garganta (niveles 17 a 18); cerezal (niveles 18 a 19)
 # Las líneas que empiezan por # son notas: el juego no las lee.
 
 id: jaralagarto

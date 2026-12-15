@@ -325,7 +325,7 @@ func _correr() -> void:
 	await cuadros(3)
 	Vida.soltar(M)
 	ok(Vida.sueltas.is_empty(), "en Badajoz (mapa sin apuntar) no sale ninguna")
-	ok(Datos.encuentros.get("sierra_san_pedro", []).size() == 7 and str(Datos.mapa("sierra_san_pedro").get("encuentros", {}).get("j", "")) == "sierra_san_pedro", "los encuentros de la hierba de la sierra siguen como estaban")
+	ok(Datos.encuentros.get("sierra_san_pedro", []).size() == 13 and str(Datos.mapa("sierra_san_pedro").get("encuentros", {}).get("j", "")) == "sierra_san_pedro", "los encuentros de la hierba de la sierra siguen en su zona (13 especies desde el reparto por tipos del 15-12)")
 
 	# ---------------- 5. Al entrar con el mundo vivo encendido salen solas, y al volver a entrar salen otras
 	Vida.activa = true
