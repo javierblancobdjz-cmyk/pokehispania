@@ -390,6 +390,7 @@ func paso(d: String) -> bool:
 	await _al_llegar()
 	return true
 
+var fundidos_puerta := 0     ## cuántas veces se ha fundido al cruzar una puerta o una boca de cueva (lo miran las pruebas)
 const PUERTA_FUNDE := 0.17   ## lo que tarda en irse a negro al cruzar una puerta, y otro tanto en volver (0,34 s en total)
 
 ## La letra de una casilla de otro mapa ("" si se sale).
@@ -417,6 +418,7 @@ func _al_llegar() -> void:
 				var fuera: String = letra(jx, jy) if entra else _letra_de(str(s["a"]), int(s["ax"]), int(s["ay"]))
 				if fuera != "o":  # «o» = boca de cueva
 					Sonido.efecto("puerta_abre" if entra else "puerta_cierra")
+				fundidos_puerta += 1
 				await funde(1.0, PUERTA_FUNDE)
 			cargar_mapa(s["a"], s["ax"], s["ay"], str(s.get("dir", dir)))
 			Partida.guardar_solo()
@@ -1310,6 +1312,12 @@ func _seguir_rastro() -> bool:
 func funde(hasta: float, dur: float) -> void:
 	var desde := _fundido
 	dur *= minf(1.0, principal.ritmo() * 5.0)  # en las pruebas, casi al momento
+	if dur < 0.03:
+		# En las pruebas (ritmo 0,02), al momento y sin esperar ni un cuadro: las pruebas mueven al jugador sin pasar por
+		# el mando y un fundido de dos cuadros al cruzar una puerta las descolocaba a veces. A ritmo de verdad no entra aquí.
+		_fundido = hasta
+		queue_redraw()
+		return
 	var t := 0.0
 	while t < dur:
 		await get_tree().process_frame

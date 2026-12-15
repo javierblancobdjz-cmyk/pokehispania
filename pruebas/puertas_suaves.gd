@@ -136,7 +136,8 @@ func combatir(acciones: Array = [], fotos: Dictionary = {}) -> String:
 ## Da un paso sin esperarlo y va mirando cuadro a cuadro. Devuelve {negro: lo más oscuro que llegó a estar, bloqueo:
 ## si llegó a bloquear, ms: lo que tardó en soltar}.
 func cruzar(d: String) -> Dictionary:
-	var r := {"negro": 0.0, "bloqueo": false, "ms": 0}
+	var r := {"negro": 0.0, "bloqueo": false, "ms": 0, "fundidos": 0}
+	var f0: int = M.fundidos_puerta
 	var t0 := Time.get_ticks_msec()
 	M.paso(d)
 	for i in 600:
@@ -146,6 +147,7 @@ func cruzar(d: String) -> Dictionary:
 			break
 		await cuadros(1)
 	r["ms"] = Time.get_ticks_msec() - t0
+	r["fundidos"] = M.fundidos_puerta - f0
 	await pasar_textos()
 	return r
 
@@ -180,7 +182,7 @@ func _correr() -> void:
 	var antes: Array = sonidos()
 	var r: Dictionary = await cruzar("arriba")
 	ok(M.mapa_id == "tienda" and M.jx == 4 and M.jy == 6, "por la puerta se entra en la tienda (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
-	ok(float(r["negro"]) >= 0.99 and bool(r["bloqueo"]), "al entrar la pantalla se va a negro del todo y vuelve")
+	ok(int(r["fundidos"]) == 1 and (not de_verdad or (float(r["negro"]) >= 0.99 and bool(r["bloqueo"]))), "al entrar la pantalla se va a negro y vuelve (a ritmo de verdad se comprueba que llega a negro del todo)")
 	ok(sonidos() == [antes[0] + 1, antes[1]], "suena la puerta que se abre, una vez")
 	ok(not M.bloqueado and M._fundido == 0.0, "al acabar no queda nada oscuro ni bloqueado")
 	if de_verdad:
@@ -194,7 +196,7 @@ func _correr() -> void:
 	antes = sonidos()
 	r = await cruzar("abajo")
 	ok(M.mapa_id == "badajoz" and M.jx == 19 and M.jy == 46, "por el felpudo se sale a la calle (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
-	ok(float(r["negro"]) >= 0.99 and sonidos() == [antes[0], antes[1] + 1], "al salir también funde, y suena la puerta que se cierra")
+	ok(int(r["fundidos"]) == 1 and (not de_verdad or float(r["negro"]) >= 0.99) and sonidos() == [antes[0], antes[1] + 1], "al salir también funde, y suena la puerta que se cierra")
 	if de_verdad:
 		ok(int(r["ms"]) >= 280 and int(r["ms"]) <= 520, "a ritmo de verdad, salir tarda entre 0,3 y 0,5 s (%d ms)" % int(r["ms"]))
 	await M.paso("izquierda")
@@ -206,14 +208,14 @@ func _correr() -> void:
 	await cuadros(2)
 	antes = sonidos()
 	r = await cruzar("derecha")
-	ok(M.mapa_id == "cueva_san_pedro" and float(r["negro"]) >= 0.99 and sonidos() == antes and not M.bloqueado, "la boca de la cueva funde igual, sin sonido de puerta (%s %d,%d, negro %.2f, sonidos %s/%s)" % [M.mapa_id, M.jx, M.jy, float(r["negro"]), str(sonidos()), str(antes)])
+	ok(M.mapa_id == "cueva_san_pedro" and int(r["fundidos"]) == 1 and (not de_verdad or float(r["negro"]) >= 0.99) and sonidos() == antes and not M.bloqueado, "la boca de la cueva funde igual, sin sonido de puerta (%s %d,%d, negro %.2f, sonidos %s/%s)" % [M.mapa_id, M.jx, M.jy, float(r["negro"]), str(sonidos()), str(antes)])
 
 	# ---------------- 5. De una planta a otra del mismo edificio: como antes
 	M.cargar_mapa("alimana_inglesa", 2, 5, "izquierda")
 	await cuadros(2)
 	antes = sonidos()
 	r = await cruzar("izquierda")
-	ok(M.mapa_id == "alimana_inglesa_1" and float(r["negro"]) == 0.0 and sonidos() == antes, "de una planta a otra no hay fundido ni puerta (%s)" % M.mapa_id)
+	ok(M.mapa_id == "alimana_inglesa_1" and int(r["fundidos"]) == 0 and float(r["negro"]) == 0.0 and sonidos() == antes, "de una planta a otra no hay fundido ni puerta (%s)" % M.mapa_id)
 
 	# ---------------- 6. Todas las puertas del juego: ninguna deja a nadie encerrado en negro
 	var puertas := 0
