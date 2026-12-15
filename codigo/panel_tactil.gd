@@ -569,13 +569,12 @@ func _pinta_combate(t) -> void:
 		for j in ids.size():
 			var a: Dictionary = Datos.ataques[ids[j]]
 			var sub := Datos.nombre_tipo(a["tipo"])
-			if tipo_rival != "" and int(a["potencia"]) > 0:
-				var ef := Datos.eficacia(a["tipo"], tipo_rival)
-				if ef > 1.0:
-					sub += " · muy eficaz"
-				elif ef < 1.0:
-					sub += " · poco eficaz"
-			cartas.append({"t": str(a["nombre"]), "sub": sub, "color": UI.color_carta(Datos.color_tipo(a["tipo"])), "f": _elige.bind(t, j), "id": "atq%d" % j, "ayuda": j})
+			var flecha := flecha_de(str(ids[j]), tipo_rival)  # 1 = ▲ muy eficaz contra el rival de delante; -1 = ▼ poco eficaz
+			if flecha > 0:
+				sub += " · muy eficaz"
+			elif flecha < 0:
+				sub += " · poco eficaz"
+			cartas.append({"t": str(a["nombre"]), "sub": sub, "color": UI.color_carta(Datos.color_tipo(a["tipo"])), "f": _elige.bind(t, j), "id": "atq%d" % j, "ayuda": j, "flecha": flecha})
 		volver = func(): t.cerrado.emit(-1)
 	else:
 		var n: int = t.opciones.size()
@@ -605,6 +604,8 @@ func _pinta_combate(t) -> void:
 		_carta_c(r, q["color"], q["t"], q["sub"], q["f"], q["id"], k, cols == 1 and q["sub"] == "")
 		if q.has("ayuda"):
 			_interrogacion(r, t, int(q["ayuda"]), k)
+		if int(q.get("flecha", 0)) != 0:
+			_flecha_eficaz(r, int(q["flecha"]), k)
 	if volver.is_valid():
 		var yv := resto.position.y + filas * (alto + hueco)
 		_carta_c(Rect2(resto.position.x, yv, resto.size.x, 44.0 * k), MIEL, "Volver", "", volver, "volver", k, true)
@@ -658,6 +659,25 @@ func _carta_c(r: Rect2, color: Color, titulo: String, sub: String, f: Callable, 
 		var c2 := tinta
 		c2.a = 0.92
 		UI.texto_t(self, Vector2(x, y + tam * 1.25), UI.recorta_t(sub, tam_s, ancho, 800), tam_s, c2, -1, HORIZONTAL_ALIGNMENT_LEFT, 800)
+
+## Qué flecha lleva un ataque contra un rival de ese tipo: 1 (▲, pega mucho), -1 (▼, pega poco) o 0 (ninguna:
+## pega normal, no hace daño o no hay rival delante).
+static func flecha_de(ataque: String, tipo_rival: String) -> int:
+	var a: Dictionary = Datos.ataques.get(ataque, {})
+	if a.is_empty() or tipo_rival == "" or int(a.get("potencia", 0)) <= 0:
+		return 0
+	var ef := Datos.eficacia(str(a["tipo"]), tipo_rival)
+	return 1 if ef > 1.0 else (-1 if ef < 1.0 else 0)
+
+## La flechita de un ataque: ▲ si es muy eficaz contra el rival de delante, ▼ si es poco eficaz. Arriba a la
+## derecha de su tarjeta, dibujada (no es una letra: así sale igual en todos los teléfonos). No se toca.
+func _flecha_eficaz(r: Rect2, sentido: int, k: float) -> void:
+	var c := Vector2(r.end.x - 20.0 * k, r.position.y + 18.0 * k)
+	var a := 9.0 * k
+	var s := -1.0 if sentido > 0 else 1.0
+	var pts := PackedVector2Array([c + Vector2(0, s * a), c + Vector2(-a, -s * a * 0.7), c + Vector2(a, -s * a * 0.7)])
+	draw_colored_polygon(pts, UI.BLANCO if sentido > 0 else Color("d6dcde"))
+	draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), TINTA, maxf(2.0, 2.2 * k), true)
 
 ## El «?» de un ataque: redondo, abajo a la derecha de su tarjeta. Se toca más ancho de lo que se ve.
 func _interrogacion(r: Rect2, t, cual: int, k: float) -> void:

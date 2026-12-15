@@ -1,0 +1,234 @@
+extends Node
+## Prueba de los TIPOS, pieza 1 (15-12, solo beta; D-POKEHISPANIA-TIPOS-POR-ZONA): tipo Bicho en la tabla, flechas ▲▼ en los
+## botones de ataque, «Tabla de tipos» en el Cuaderno y la explicación de la Profesora Encina.
+## Uso: godot --headless --path . -- --prueba=res://pruebas/tipos.gd --guardado=<copia de la partida de humo> [--cap=carpeta]
+
+const UI = preload("res://codigo/ui.gd")
+const Dialogo = preload("res://codigo/dialogo.gd")
+const Combate = preload("res://codigo/combate.gd")
+const Alimana = preload("res://codigo/alimana.gd")
+
+var P
+var M
+var fallos := 0
+var vistos: Array = []
+var _apuntadas := {}
+
+func ok(c: bool, t: String) -> void:
+	print(("OK     " if c else "FALLO  ") + t)
+	if not c:
+		fallos += 1
+
+func _ready() -> void:
+	P = get_parent()
+	_correr.call_deferred()
+
+func cuadros(n: int = 2) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func foto(nombre: String) -> void:
+	if not Partida.args.has("cap") or DisplayServer.get_name() == "headless":
+		return
+	await cuadros(6)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(str(Partida.args["cap"]).path_join(nombre + ".png"))
+
+func arriba():
+	return P.pila.back() if not P.pila.is_empty() else null
+
+func con_opciones() -> bool:
+	var t = arriba()
+	return t is Dialogo and not t.opciones.is_empty() and t._ultima()
+
+func _apuntar() -> void:
+	var t = arriba()
+	if t is Dialogo and not t.paginas.is_empty():
+		var clave := "%d:%d" % [t.get_instance_id(), t.i]
+		if not _apuntadas.has(clave):
+			_apuntadas[clave] = true
+			vistos.append(str(t.paginas[t.i]))
+
+func dicho(trozo: String, desde: int = 0) -> bool:
+	for k in range(desde, vistos.size()):
+		if str(vistos[k]).contains(trozo):
+			return true
+	return false
+
+func el_combate():
+	for n in P.pila:
+		if n is Combate:
+			return n
+	return null
+
+## Pasa textos hasta que no quede nada, haya que elegir o se abra un combate. foto_en: trozo de texto ante el que sacar foto.
+func pasar_textos(foto_en: String = "", nombre_foto: String = "") -> void:
+	for i in 900:
+		await cuadros(2)
+		_apuntar()
+		if foto_en != "" and not vistos.is_empty() and str(vistos.back()).contains(foto_en):
+			await foto(nombre_foto)
+			foto_en = ""
+		if con_opciones() or el_combate() != null:
+			return
+		if P.pila.is_empty() and not M.bloqueado and not M.moviendo:
+			return
+		if not P.pila.is_empty():
+			P.pulsar("aceptar")
+
+func elige(k: int) -> void:
+	var t = arriba()
+	t.sel = k
+	t.cerrado.emit(k)
+	await cuadros(3)
+
+## Habla hacia d desde donde está.
+func hablar(d: String) -> void:
+	M.dir = d
+	await cuadros(1)
+	P.pulsar("aceptar")
+	await pasar_textos()
+
+## Lleva el combate abierto hasta el final. acciones: opciones del menú del combate que se prueban antes de luchar
+## (1 = red, 4 = huir); después siempre Luchar con el primer ataque. Devuelve el resultado.
+func combatir(acciones: Array = [], fotos: Dictionary = {}) -> String:
+	var c = el_combate()
+	if c == null:
+		return "sin_combate"
+	var res := [""]
+	c.terminado.connect(func(r): res[0] = r)
+	var pendientes := acciones.duplicate()
+	for i in 8000:
+		if res[0] != "":
+			break
+		_apuntar()
+		for trozo in fotos.keys():
+			if not vistos.is_empty() and str(vistos.back()).contains(trozo):
+				await foto(fotos[trozo])
+				fotos.erase(trozo)
+		if c.intro != "":
+			c.saltar_entrada()
+			await cuadros(1)
+			continue
+		if con_opciones():
+			var t = arriba()
+			if str(t.opciones[0]) == "Luchar" and not pendientes.is_empty():
+				await elige(int(pendientes.pop_front()))
+			else:
+				await elige(0)
+		else:
+			P.pulsar("aceptar")
+			await cuadros(2)
+	for i in 900:
+		await cuadros(2)
+		_apuntar()
+		for trozo in fotos.keys():
+			if not vistos.is_empty() and str(vistos.back()).contains(trozo):
+				await foto(fotos[trozo])
+				fotos.erase(trozo)
+		if P.pila.is_empty() and not M.bloqueado and not M.moviendo:
+			break
+		if not P.pila.is_empty():
+			P.pulsar("aceptar")
+	return res[0]
+
+func andar(d: String, n: int = 1) -> void:
+	for i in n:
+		var mapa_antes: String = M.mapa_id
+		M.mover(d)
+		for k in 60:
+			await cuadros(1)
+			if not M.moviendo:
+				break
+		await pasar_textos()
+		if M.mapa_id != mapa_antes:
+			await cuadros(3)
+			return
+
+func cerrar_todo() -> void:
+	for i in 40:
+		if P.pila.is_empty() and not M.bloqueado:
+			break
+		P.pulsar("aceptar")
+		await cuadros(3)
+
+func en(mapa: String, x: int, y: int, d: String) -> void:
+	M.cargar_mapa(mapa, x, y, d)
+	await cuadros(3)
+	await cerrar_todo()
+
+func habla(d: String) -> int:
+	var marca := vistos.size()
+	await hablar(d)
+	await cerrar_todo()
+	return marca
+
+func aqui(mapa: String, x: int, y: int) -> bool:
+	return M.mapa_id == mapa and M.jx == x and M.jy == y
+
+func donde() -> String:
+	return "%s %d,%d" % [M.mapa_id, M.jx, M.jy]
+
+
+const PantallaCuaderno = preload("res://codigo/pantalla_cuaderno.gd")
+const PanelT = preload("res://codigo/panel_tactil.gd")
+
+func _correr() -> void:
+	await cuadros(5)
+	P.pulsar("aceptar")  # Continuar
+	await cuadros(5)
+	M = P.mundo
+	Datos._noche_forzada = 0
+	M.sin_encuentros = 99999
+
+	# ---------------- 1. La tabla, con el tipo Bicho
+	var T: Dictionary = Datos.tipos
+	ok(Datos.nombre_tipo("bicho") == "Bicho" and Datos.color_tipo("bicho") == Color("9aa83a") and T["orden"] == ["fuego", "agua", "planta", "tierra", "aire", "noche", "bicho"], "hay tipo Bicho, con su nombre y su color")
+	ok(Datos.eficacia("bicho", "planta") == 2.0 and Datos.eficacia("bicho", "noche") == 2.0 and Datos.eficacia("bicho", "fuego") == 0.5 and Datos.eficacia("bicho", "aire") == 0.5 and Datos.eficacia("bicho", "bicho") == 0.5 and Datos.eficacia("bicho", "agua") == 1.0, "el bicho pega el doble a planta y noche y la mitad a fuego, aire y bicho")
+	ok(Datos.eficacia("fuego", "bicho") == 2.0 and Datos.eficacia("aire", "bicho") == 2.0 and Datos.eficacia("planta", "bicho") == 0.5 and Datos.eficacia("agua", "bicho") == 1.0, "fuego y aire pegan el doble al bicho; la planta, la mitad")
+	ok(Datos.eficacia("agua", "fuego") == 2.0 and Datos.eficacia("fuego", "planta") == 2.0 and Datos.eficacia("planta", "agua") == 2.0 and Datos.eficacia("noche", "aire") == 2.0 and Datos.eficacia("tierra", "fuego") == 2.0, "lo que ya había no cambia")
+	ok(not str(T["_leeme"]).contains("no la ha confirmado"), "la tabla ya no dice que está sin confirmar")
+
+	# ---------------- 2. Las flechas de los botones de ataque
+	var fuego := ""
+	var agua := ""
+	var sin_danio := ""
+	for id in Datos.ataques:
+		var a: Dictionary = Datos.ataques[id]
+		if int(a["potencia"]) > 0 and str(a["tipo"]) == "fuego" and fuego == "":
+			fuego = str(id)
+		if int(a["potencia"]) > 0 and str(a["tipo"]) == "agua" and agua == "":
+			agua = str(id)
+		if int(a["potencia"]) <= 0 and sin_danio == "":
+			sin_danio = str(id)
+	ok(fuego != "" and PanelT.flecha_de(fuego, "planta") == 1 and PanelT.flecha_de(fuego, "bicho") == 1 and PanelT.flecha_de(fuego, "agua") == -1 and PanelT.flecha_de(fuego, "aire") == 0, "un ataque de fuego lleva ▲ contra planta y bicho, ▼ contra agua y nada contra aire (%s)" % fuego)
+	ok(agua != "" and PanelT.flecha_de(agua, "fuego") == 1 and PanelT.flecha_de(agua, "planta") == -1 and PanelT.flecha_de(agua, "") == 0 and PanelT.flecha_de(sin_danio, "fuego") == 0, "sin rival delante o sin daño, no hay flecha (%s, %s)" % [agua, sin_danio])
+
+	# ---------------- 3. El Cuaderno: «Tabla de tipos»
+	var cua := PantallaCuaderno.new()
+	P.abrir(cua)
+	await cuadros(2)
+	var fila: int = cua._fila_tipos()
+	ok(cua.sel == cua._extra() and fila == (1 if cua._hay_leyendas() else 0) and fila < cua._extra(), "el Cuaderno se abre en la primera alimaña y la «Tabla de tipos» queda arriba, debajo de «Leyendas»")
+	while cua.sel > fila:
+		P.pulsar("arriba")
+		await cuadros(1)
+	ok(cua._en_tipos() and not cua._en_leyendas(), "subiendo se llega a la «Tabla de tipos»")
+	ok(PantallaCuaderno.tipos_que("fuego", true) == ["Planta", "Noche", "Bicho"] and PantallaCuaderno.tipos_que("fuego", false) == ["Fuego", "Agua", "Tierra"] and PantallaCuaderno.tipos_que("bicho", true) == ["Planta", "Noche"] and PantallaCuaderno.tipos_que("tierra", true) == ["Fuego"], "la tabla dice a quién pega mucho y a quién pega poco cada tipo")
+	await foto("tipos_1_tabla_cuaderno")
+	P.pulsar("arriba")
+	await cuadros(1)
+	ok(cua.sel == max(0, fila - 1), "y encima sigue «Leyendas»")
+	P.pulsar("cancelar")
+	await cuadros(3)
+
+	# ---------------- 4. La Profesora Encina lo explica
+	var junto := ""
+	for mi in Datos.misiones:
+		if str(mi.get("id", "")) == "cuaderno_dra_blanco":
+			junto = str(mi.get("texto_inicio", ""))
+	ok(junto.contains("el agua apaga el fuego, el fuego quema la planta y la planta se bebe el agua") and junto.contains("«Tabla de tipos»"), "la Profesora Encina explica los tipos al dar la primera misión")
+	M.sin_encuentros = 0
+	Datos._noche_forzada = -1
+	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])
+	get_tree().quit(1 if fallos > 0 else 0)

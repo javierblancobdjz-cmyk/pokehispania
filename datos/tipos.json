@@ -1,14 +1,16 @@
 {
-	"_leeme": "Cuanto pega un ataque de un tipo (clave de fuera) a una alimaña de otro tipo (clave de dentro). Lo que no aparece vale 1. Propuesta de la máquina: Javier no la ha confirmado.",
-	"nombres": {"fuego": "Fuego", "agua": "Agua", "planta": "Planta", "tierra": "Tierra", "aire": "Aire", "noche": "Noche", "neutro": "Neutro"},
-	"colores": {"fuego": "d9772b", "agua": "3f8fc0", "planta": "5a9a52", "tierra": "9a6a3c", "aire": "8fc7e8", "noche": "8a5a9a", "neutro": "a8b5b2"},
+	"_leeme": "Cuanto pega un ataque de un tipo (clave de fuera) a una alimaña de otro tipo (clave de dentro). Lo que no aparece vale 1. Tabla dada por buena por Javier el 14-12-2026, con el tipo Bicho (D-POKEHISPANIA-TIPOS-POR-ZONA). «orden»: como salen en la «Tabla de tipos» del Cuaderno.",
+	"nombres": {"fuego": "Fuego", "agua": "Agua", "planta": "Planta", "tierra": "Tierra", "aire": "Aire", "noche": "Noche", "bicho": "Bicho", "neutro": "Neutro"},
+	"colores": {"fuego": "d9772b", "agua": "3f8fc0", "planta": "5a9a52", "tierra": "9a6a3c", "aire": "8fc7e8", "noche": "8a5a9a", "bicho": "9aa83a", "neutro": "a8b5b2"},
+	"orden": ["fuego", "agua", "planta", "tierra", "aire", "noche", "bicho"],
 	"eficacia": {
-		"fuego": {"planta": 2, "noche": 2, "agua": 0.5, "fuego": 0.5, "tierra": 0.5},
+		"fuego": {"planta": 2, "noche": 2, "bicho": 2, "agua": 0.5, "fuego": 0.5, "tierra": 0.5},
 		"agua": {"fuego": 2, "tierra": 2, "planta": 0.5, "agua": 0.5},
-		"planta": {"agua": 2, "tierra": 2, "fuego": 0.5, "planta": 0.5, "aire": 0.5},
+		"planta": {"agua": 2, "tierra": 2, "fuego": 0.5, "planta": 0.5, "aire": 0.5, "bicho": 0.5},
 		"tierra": {"fuego": 2, "aire": 0.5, "planta": 0.5, "agua": 0.5},
-		"aire": {"planta": 2, "tierra": 0.5, "aire": 0.5},
+		"aire": {"planta": 2, "bicho": 2, "tierra": 0.5, "aire": 0.5},
 		"noche": {"aire": 2, "noche": 0.5, "fuego": 0.5},
+		"bicho": {"planta": 2, "noche": 2, "fuego": 0.5, "aire": 0.5, "bicho": 0.5},
 		"neutro": {}
 	}
 }

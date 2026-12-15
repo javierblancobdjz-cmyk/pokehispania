@@ -20,7 +20,14 @@ func _hay_leyendas() -> bool:
 
 ## Cuántas filas de la lista van delante de las alimañas («Leyendas» y, si hay algún apunte, «Apuntes»).
 func _extra() -> int:
-	return (1 if _hay_leyendas() else 0) + (0 if apuntes.is_empty() else 1)
+	return (1 if _hay_leyendas() else 0) + 1 + (0 if apuntes.is_empty() else 1)
+
+## La fila «Tabla de tipos» (15-12): debajo de «Leyendas» y encima de «Apuntes». Está siempre.
+func _fila_tipos() -> int:
+	return 1 if _hay_leyendas() else 0
+
+func _en_tipos() -> bool:
+	return sel == _fila_tipos()
 
 func _en_leyendas() -> bool:
 	return _hay_leyendas() and sel == 0
@@ -94,6 +101,8 @@ func _draw() -> void:
 		if i < 0:
 			if _hay_leyendas() and desde + k == 0:
 				UI.texto_t(self, Vector2(34, y + 2), "Leyendas (%d de %d)" % [Leyendas.cuantas(), Leyendas.todas().size()], 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+			elif desde + k == _fila_tipos():
+				UI.texto_t(self, Vector2(34, y + 2), "Tabla de tipos", 24, UI.PIZARRA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			else:
 				UI.texto_t(self, Vector2(34, y + 2), "Apuntes (%d)" % apuntes.size(), 24, UI.OLIVA.darkened(0.2), -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
 			continue
@@ -110,6 +119,9 @@ func _draw() -> void:
 	UI.caja_p(self, Rect2(324, 80, 620, 622))
 	if _en_leyendas():
 		_pintar_leyenda()
+		return
+	if _en_tipos():
+		_pintar_tipos()
 		return
 	if sel < _extra():
 		# Apuntes: lo que se ha ido anotando al cumplir misiones (una línea por apunte).
@@ -154,6 +166,32 @@ func _draw() -> void:
 	var fuente := str(f.get("fuente", ""))
 	if fuente != "":
 		UI.parrafo_t(self, Vector2(346, max(y - 4, 656.0)), "Datos: " + fuente, 576, 16, UI.T_GRIS)
+
+## Los nombres de los tipos a los que «tipo» pega mucho (mas = true) o poco (mas = false), en el orden de la tabla.
+static func tipos_que(tipo: String, mas: bool) -> Array:
+	var r: Array = []
+	var fila: Dictionary = Datos.tipos.get("eficacia", {}).get(tipo, {})
+	for t in Datos.tipos.get("orden", []):
+		var v := float(fila.get(t, 1.0))
+		if (mas and v > 1.0) or (not mas and v < 1.0):
+			r.append(Datos.nombre_tipo(str(t)))
+	return r
+
+## «Tabla de tipos»: una línea por tipo con a quién pega mucho y a quién pega poco. Sale de datos/tipos.json.
+func _pintar_tipos() -> void:
+	UI.texto_t(self, Vector2(346, 98), "Tabla de tipos", 30, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	UI.parrafo_t(self, Vector2(346, 138), "Cada ataque tiene un tipo. Si pega mucho al tipo del rival, hace el doble; si pega poco, la mitad.", 576, 18, UI.T_GRIS)
+	var y := 196.0
+	for t in Datos.tipos.get("orden", []):
+		var nombre := Datos.nombre_tipo(str(t))
+		UI.fila(self, Rect2(344, y, 124, 34), Datos.color_tipo(str(t)), 10.0)
+		UI.texto_t(self, Vector2(344, y + 5), nombre, 20, UI.BLANCO if Datos.color_tipo(str(t)).get_luminance() < 0.62 else UI.T_TINTA, 124, HORIZONTAL_ALIGNMENT_CENTER, 900)
+		var mas: Array = tipos_que(str(t), true)
+		var menos: Array = tipos_que(str(t), false)
+		UI.texto_t(self, Vector2(482, y - 6), "Pega mucho a: " + (", ".join(mas) if not mas.is_empty() else "nadie"), 18, UI.T_TINTA)
+		UI.texto_t(self, Vector2(482, y + 18), "Pega poco a: " + (", ".join(menos) if not menos.is_empty() else "nadie"), 18, UI.T_GRIS)
+		y += 66.0
+	UI.texto_t(self, Vector2(324, 664), "En el combate: flecha arriba, pega mucho; flecha abajo, pega poco", 16, UI.T_GRIS, 620, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## Una página por leyenda: dibujito, título, sitio y texto. La que no se tiene sale como «???» con su sitio.
 func _pintar_leyenda() -> void:
