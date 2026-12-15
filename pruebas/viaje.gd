@@ -120,6 +120,11 @@ func _correr() -> void:
 	r2.sel = r2.orden.find("badajoz")
 	r2.entrada("aceptar")
 	await cuadros(4)
+	# desde el 15-12 (PLANO-CIUDADES) elegir el sitio abre su plano, y se viaja con «Viajar aquí»
+	var su_plano = P.pila.back() if not P.pila.is_empty() else null
+	if su_plano != null and su_plano.has_method("rect_mapa"):
+		su_plano.pulsa("viajar")
+	await cuadros(4)
 	ok(M.mapa_id == "badajoz" and M.jx == 19 and M.jy == 42, "región: viajar a Badajoz deja al jugador en su entrada (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 
 	# ---- tienda

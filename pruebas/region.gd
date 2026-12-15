@@ -307,6 +307,11 @@ func _correr() -> void:
 	r2.sel = r2.orden.find("alcantara")
 	r2.entrada("aceptar")
 	await cuadros(4)
+	# desde el 15-12 (PLANO-CIUDADES) elegir el sitio abre su plano, y se viaja con «Viajar aquí»
+	var su_plano = P.pila.back() if not P.pila.is_empty() else null
+	if su_plano != null and su_plano.has_method("rect_mapa"):
+		su_plano.pulsa("viajar")
+	await cuadros(4)
 	var e: Dictionary = sitios["alcantara"]["entrada"]
 	ok(M.mapa_id == "alcantara" and M.jx == int(e["x"]) and M.jy == int(e["y"]) and P.pila.is_empty(), "viajar desde el mapa deja al jugador en la entrada del sitio (%s %d,%d); de Cáceres a la izquierda, sin ruta, el cursor fue a %s" % [M.mapa_id, M.jx, M.jy, al_oeste])
 	print("RESULTADO: %s (%d fallos)" % ["BIEN" if fallos == 0 else "MAL", fallos])

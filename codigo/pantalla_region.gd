@@ -40,6 +40,7 @@ var rutas: Array = []     ## [{"a", "b" ("" en una salida), "puntos": [Vector2i,
 var vecinos := {}         ## id -> {"arriba": id, …}: a qué sitio lleva la ruta que sale por ese lado
 var recorrido: Array = [] ## los sitios en el orden en que se recorren siguiendo las rutas
 var zona_forzada := Rect2()  ## para las pruebas: pinta como si la pantalla midiera esto
+var con_plano := false     ## Menú > Mapa (no el vuelo): elegir un sitio visitado abre su plano (codigo/plano.gd)
 var marca_pintada := ""   ## sitio sobre el que se pintó la marca «!» la última vez
 var _reloj := 0.0
 var _fase := true
@@ -134,6 +135,13 @@ func entrada(a: String) -> void:
 			aviso = ""
 		"aceptar":
 			var id: String = orden[sel]
+			if con_plano:
+				if visitado(id) and tiene_mapa(id):
+					cerrado.emit("plano:" + id)  # su plano; desde allí se viaja
+					return
+				aviso = "Ese sitio todavía no está dibujado." if not tiene_mapa(id) else "Todavía no has llegado andando: su plano se abre cuando lo conozcas."
+				queue_redraw()
+				return
 			if se_puede_viajar(id):
 				cerrado.emit(id)
 				return
@@ -481,7 +489,12 @@ func textos(id: String) -> Dictionary:
 	var aqui := sitio_actual()
 	var titulo := "%s  ·  %s" % [str(Datos.region.get("nombre", "")), str(ns["nombre"]) if visitado(id) or not tiene_mapa(id) else "¿?"]
 	var linea := aviso
-	if linea == "" and id == sitio_de_mision() and id != aqui:
+	if linea == "" and con_plano and visitado(id) and tiene_mapa(id):
+		# Menú > Mapa: lo que hay en el sitio y que se puede abrir su plano (desde el plano se viaja)
+		linea = ("Aquí sigue tu misión. " if id == sitio_de_mision() and id != aqui else "") + ("Estás aquí. " if id == aqui else "")
+		var nota := str(ns.get("nota", ""))
+		linea += (nota + " " if nota != "" else "") + "Toca otra vez para ver su plano."
+	elif linea == "" and id == sitio_de_mision() and id != aqui:
 		linea = "Aquí sigue tu misión. " + ("Aceptar: viajar.  " if se_puede_viajar(id) else ("Hay que llegar andando.  " if tiene_mapa(id) else ""))
 		if not tiene_mapa(id) or visitado(id):
 			linea += str(ns.get("nota", ""))

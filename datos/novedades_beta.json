@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.29": [
+		{"que": "Plano de cada sitio", "donde": "Menú > Mapa: toca un sitio que ya conozcas y vuelve a tocarlo.", "mirar": "Se abre su plano: río, puentes, puertas numeradas con su lista, salidas y «Estás aquí»."},
+		{"que": "Viajar, ahora desde el plano", "donde": "Menú > Mapa > plano de un sitio visitado: botón «Viajar aquí».", "mirar": "Antes se viajaba al elegir el sitio en el mapa; ahora primero se ve su plano."},
+		{"que": "Sitios sin visitar", "donde": "Menú > Mapa: elige un sitio al que todavía no has llegado andando.", "mirar": "No se abre su plano ni dice su nombre. El mapa del vuelo sigue como estaba."}
+	],
 	"0.6.28": [
 		{"que": "Ficha de la alimaña con ataques", "donde": "Menú > Equipo: toca una alimaña.", "mirar": "Sus cuatro ataques con tipo y fuerza, el próximo que aprende, y abajo el ungüento y volar."},
 		{"que": "Qué hace cada ataque", "donde": "En la ficha de una alimaña del Equipo: toca uno de sus ataques.", "mirar": "Fuerza, puntería, qué más hace y una explicación. «Volver» regresa a la ficha."},

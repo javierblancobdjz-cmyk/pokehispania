@@ -588,12 +588,25 @@ func usar_cuerda() -> bool:
 
 ## Mapa de la región. Devuelve true si el jugador ha viajado a otro sitio.
 func ver_region() -> bool:
-	var p := PantallaRegion.new()
-	abrir(p)
-	var destino: String = await p.cerrado
-	cerrar(p)
-	if destino == "":
-		return false
+	# Desde el 15-12 (PLANO-CIUDADES): elegir un sitio visitado abre su plano (codigo/plano.gd), y se viaja desde él.
+	var destino := ""
+	var marcado := ""
+	while true:
+		var p := PantallaRegion.new()
+		p.con_plano = true
+		abrir(p)
+		if marcado != "" and p.orden.has(marcado):
+			p.sel = p.orden.find(marcado)
+		destino = await p.cerrado
+		cerrar(p)
+		if destino == "":
+			return false
+		if not destino.begins_with("plano:"):
+			break
+		marcado = destino.substr(6)
+		if await load("res://codigo/plano.gd").usar(self, marcado) == "viajar":
+			destino = marcado
+			break
 	var n: Dictionary = Datos.region.get("sitios", {}).get(destino, {})
 	var e: Dictionary = n.get("entrada", {})
 	mundo.cargar_mapa(str(n.get("mapa", "")), int(e.get("x", 1)), int(e.get("y", 1)), str(e.get("dir", "abajo")))
