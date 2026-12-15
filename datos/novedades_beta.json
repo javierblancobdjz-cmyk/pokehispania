@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.57": [
+		{"que": "Charla de la cuadrilla", "donde": "Botón «Charla». Ocupa toda la pantalla, con quién está jugando y quién está escribiendo.", "mirar": "Los mensajes llegan en 1 o 2 segundos. Sube del todo para traer los de antes."},
+		{"que": "Mantén pulsado un mensaje", "donde": "Seis reacciones, «Responder», «Ver dónde está» y «Retar» (solo si está jugando).", "mirar": "Con tu cuenta de creador no sale «Retar». Pruébalo con dos partidas normales."},
+		{"que": "Enseñar alimaña y mi sitio", "donde": "Botón «+», junto a «Enviar».", "mirar": "Lo que tengas escrito va con la alimaña. Se elige del equipo o de la caja."},
+		{"que": "Sonidito y «Silenciar charla»", "donde": "Suena cuando llega algo mientras juegas. Se quita en el Menú.", "mirar": "Silenciada no suena ni sale el globito, pero los avisos de Javier sí."}
+	],
 	"0.6.56": [
 		{"que": "Teclado del juego en la charla", "donde": "En el móvil: abre la charla y toca la caja de escribir. Ya no sale la ventana del navegador.", "mirar": "Mantén una vocal para la tilde y la de borrar para borrar seguido. Dime si alguna tecla no responde."},
 		{"que": "Frases rápidas y emojis", "donde": "Fila de arriba del teclado (se arrastra de lado) y tecla de la carita.", "mirar": "«Aquí estoy» escribe tu sitio. Un emoji de fuera que el juego no conozca no se ve."}

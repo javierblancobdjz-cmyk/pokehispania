@@ -392,6 +392,8 @@ func abrir_menu() -> void:
 	var Palabras = load("res://codigo/palabras.gd")
 	if Palabras.cuantas() > 0:
 		opciones.insert(opciones.find("Salir al título"), "Palabras de aquí")  # el cuaderno de palabras (Tajo arriba): sale al apuntar la primera
+	if acceso.charla_permitida():
+		opciones.insert(opciones.find("Salir al título"), "Silenciar charla")
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(opciones.find("Salir al título"), "Creador")
@@ -402,6 +404,9 @@ func abrir_menu() -> void:
 		for i in opciones.size():
 			if str(opciones[i]).begins_with("Alimaña detrás"):
 				opciones[i] = "Alimaña detrás: sí" if Companera.puesta() else "Alimaña detrás: no"
+		for i in opciones.size():
+			if str(opciones[i]).begins_with("Silenciar charla"):
+				opciones[i] = "Silenciar charla: sí" if acceso.muda() else "Silenciar charla: no"
 		if tactil != null:
 			for i in opciones.size():
 				if str(opciones[i]).begins_with("Vibración"):
@@ -461,6 +466,10 @@ func abrir_menu() -> void:
 			Partida.datos["vibracion"] = not panel.vibracion_activa()
 			Partida.guardar_solo()
 			panel.vibrar()  # al encenderla, se nota en el momento
+		elif que.begins_with("Silenciar charla"):
+			# Sin sonidito ni globito cuando llega algo a la charla (codigo/acceso.gd); queda guardado con la partida.
+			Partida.datos["charla_muda"] = not acceso.muda()
+			Partida.guardar_solo()
 		elif que.begins_with("Novedades"):
 			await Version.ver(self)
 		elif que == "Colocar mandos":

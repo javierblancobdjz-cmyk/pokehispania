@@ -18,6 +18,7 @@ var creador := false  ## el servidor ha dicho «creador: true» para la partida 
 var adelantado := false
 var _recordado := -1          ## lo apuntado en el aparato (-1 = sin mirar)
 var simular_web := false      ## solo para las pruebas: hace como si hubiera navegador (claves en memoria, sin recargar)
+var simulado := Callable()    ## solo para las pruebas: contesta en lugar de la red (salas de amigos)
 var _claves_falsas := {}      ## fuera del navegador: hace de localStorage
 signal recarga_pedida         ## fuera del navegador, en lugar de recargar la página (para las pruebas)
 
@@ -32,6 +33,8 @@ func con_cuenta() -> bool:
 
 ## Llama a una función del servidor. Devuelve lo que conteste, o null si no hay conexión.
 func llamar(funcion: String, cuerpo: Dictionary) -> Variant:
+	if simulado.is_valid():
+		return await simulado.call(funcion, cuerpo)
 	var h := HTTPRequest.new()
 	h.timeout = 12.0
 	# En el navegador las respuestas ya llegan descomprimidas: si Godot intenta descomprimirlas otra vez, falla

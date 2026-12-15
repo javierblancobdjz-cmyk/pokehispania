@@ -41,6 +41,8 @@ var vecinos := {}         ## id -> {"arriba": id, …}: a qué sitio lleva la ru
 var recorrido: Array = [] ## los sitios en el orden en que se recorren siguiendo las rutas
 var zona_forzada := Rect2()  ## para las pruebas: pinta como si la pantalla midiera esto
 var con_plano := false     ## Menú > Mapa (no el vuelo): elegir un sitio visitado abre su plano (codigo/plano.gd)
+var marcado := ""          ## desde la charla («Ver dónde está»): sitio señalado; con él, el mapa solo se mira, no se viaja
+var marcado_linea := ""    ## lo que dice la banda en ese sitio
 var marca_pintada := ""   ## sitio sobre el que se pintó la marca «!» la última vez
 var _reloj := 0.0
 var _fase := true
@@ -62,7 +64,7 @@ func _ready() -> void:
 	_colocar()
 	_trazar()
 	var aqui := sitio_actual()
-	sel = max(0, orden.find(aqui))
+	sel = max(0, orden.find(marcado if marcado != "" else aqui))
 	fondo = _pintar_fondo()
 
 func _process(d: float) -> void:
@@ -134,6 +136,9 @@ func entrada(a: String) -> void:
 				sel = orden.find(id)
 			aviso = ""
 		"aceptar":
+			if marcado != "":
+				cerrado.emit("")
+				return
 			var id: String = orden[sel]
 			if con_plano:
 				if visitado(id) and tiene_mapa(id):
@@ -489,6 +494,8 @@ func textos(id: String) -> Dictionary:
 	var aqui := sitio_actual()
 	var titulo := "%s  ·  %s" % [str(Datos.region.get("nombre", "")), str(ns["nombre"]) if visitado(id) or not tiene_mapa(id) else "¿?"]
 	var linea := aviso
+	if marcado != "":
+		return {"titulo": titulo, "linea": marcado_linea if id == marcado else str(ns.get("nota", "")) if visitado(id) else "Sin descubrir.", "color": UI.GRIS}
 	if linea == "" and con_plano and visitado(id) and tiene_mapa(id):
 		# Menú > Mapa: lo que hay en el sitio y que se puede abrir su plano (desde el plano se viaja)
 		linea = ("Aquí sigue tu misión. " if id == sitio_de_mision() and id != aqui else "") + ("Estás aquí. " if id == aqui else "")
@@ -622,6 +629,13 @@ func _draw() -> void:
 		var c := centro(p, mision)
 		draw_texture_rect(aviso_tex, Rect2(c + Vector2(3, -12) * u, Vector2(7, 9) * u), false)
 		marca_pintada = mision
+	if marcado != "" and celdas.has(marcado):
+		# La persona de la charla: una chincheta sobre su sitio.
+		var cm := centro(p, marcado) + Vector2(0, -7) * u
+		draw_colored_polygon(PackedVector2Array([cm + Vector2(-4, -5) * u, cm + Vector2(4, -5) * u, cm + Vector2(0, 5) * u]), UI.TINTA)
+		draw_circle(cm + Vector2(0, -6) * u, 5.5 * u, UI.TINTA)
+		draw_circle(cm + Vector2(0, -6) * u, 4.2 * u, UI.ROJO)
+		draw_circle(cm + Vector2(0, -6) * u, 1.6 * u, UI.PAPEL)
 	# ---- banda con el nombre y la línea del sitio señalado
 	var banda: Rect2 = p["banda"]
 	UI.panel(self, banda)
@@ -678,6 +692,8 @@ func _pintar_leyenda(p: Dictionary, mision: String) -> void:
 	UI.parrafo(self, Vector2(caja.position.x + 20.0, y), texto_m, ancho, tam)
 	y += UI.alto_parrafo(texto_m, ancho, tam) + 8.0
 	var ayuda := "Toca un sitio para señalarlo; tócalo otra vez para viajar." if Partida.manejo == "panel" else "Flechas: saltar de sitio en sitio por las rutas. Aceptar: viajar. Atrás: cerrar. Más allá de Extremadura: próximamente."
+	if marcado != "":
+		ayuda = "Solo para mirar: la chincheta es su sitio."
 	var tam_a := tam - 2
 	while tam_a > 12 and y + UI.alto_parrafo(ayuda, ancho, tam_a) > caja.end.y - 12.0:
 		tam_a -= 2

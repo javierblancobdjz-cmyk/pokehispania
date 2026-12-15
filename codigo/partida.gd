@@ -201,6 +201,8 @@ func aplicar(d: Variant) -> bool:
 		datos["mandos"] = {"x": clampf(float(d["mandos"]["x"]), 0.0, 1.0), "y": clampf(float(d["mandos"]["y"]), 0.0, 1.0)}  # «Colocar mandos»: dónde cae la cruceta
 	if typeof(d.get("vibracion")) == TYPE_BOOL:
 		datos["vibracion"] = d["vibracion"]  # botones del móvil: vibran si no se dice otra cosa
+	if typeof(d.get("charla_muda")) == TYPE_BOOL:
+		datos["charla_muda"] = d["charla_muda"]  # «Silenciar charla»: ni sonidito ni globito
 	if bandera("inicial_elegido"):
 		dar_especiales()  # partidas guardadas antes de que existieran
 	if _antigua and not datos["objetos"].has("perras"):

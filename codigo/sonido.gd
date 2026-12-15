@@ -29,6 +29,10 @@ const EFECTOS := {
 		{"dur": 0.16, "f0": 2350, "f1": 2300, "onda": "triangular", "vol": 0.5, "cae": 0.95},
 	],
 	"menu": [{"dur": 0.035, "f0": 990, "f1": 990, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.22, "cae": 0.8}],
+	"charla": [  # ha llegado algo a la charla: dos notitas hacia arriba
+		{"dur": 0.07, "f0": 784, "f1": 784, "onda": "triangular", "vol": 0.34, "cae": 0.6},
+		{"dur": 0.13, "f0": 1175, "f1": 1175, "onda": "triangular", "vol": 0.34, "cae": 0.95},
+	],
 	"clic": [
 		{"dur": 0.012, "f0": 6000, "f1": 3000, "onda": "ruido", "vol": 0.22, "cae": 0.6},
 		{"dur": 0.03, "f0": 660, "f1": 520, "onda": "triangular", "vol": 0.5, "cae": 0.9},
