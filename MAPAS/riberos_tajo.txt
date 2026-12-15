@@ -255,6 +255,28 @@ si_bandera: vencido_barquero_lucio
 // PROVISIONAL
 texto: Junto a la rueda del camión hay un termo de caldo con una nota: «Por las molestias». Te lo guardas.
 
+// ---- CAMBIO de alimañas (codigo/cambios.gd, 15-12): la mujer del tío Lucio, la de las perrunillas, junto a la barca de su marido (Riberos del Tajo). Da un
+// Barbillo «Perrunilla» por una Zancanegra. Textos de la máquina: la propuesta solo dice quién, qué da y qué pide.
+COSA 7,20
+tipo: npc
+sprite: personas/posadera
+id: mujer_lucio
+nombre: la mujer de Lucio
+si_no_bandera: cambio_mujer_lucio
+cambia_pide: zancanegra
+cambia_da: barbillo
+cambia_mote: Perrunilla
+texto: La mujer de Lucio: Las perrunillas las hago yo; Lucio solo las cuenta. | La mujer de Lucio: Tengo un barbo en el cubo que se llama Perrunilla, de tanto verme amasar. Si me traes una Zancanegra, te lo cambio: siempre quise ver una de cerca.
+texto_cambio: La mujer de Lucio: ¡Una cigüeña negra! Mira qué pico más colorado. | La mujer de Lucio: Toma a Perrunilla. Le gusta el agua fresca, y que le hablen.
+
+COSA 7,20
+tipo: npc
+sprite: personas/posadera
+id: mujer_lucio_hecho
+nombre: la mujer de Lucio
+si_bandera: cambio_mujer_lucio
+texto: La mujer de Lucio: La cigüeña baja al río por las mañanas y vuelve sola. ¿Perrunilla come bien?
+
 MIRAR
 0,0-35,3 ~: El Tajo, embalsado. Bajo el agua quedaron caminos y huertas.
 0,3-35,3 Z: Un cortado de pizarra. En sus repisas crían las aves más tímidas del río.

@@ -382,6 +382,35 @@
 				"Junto a la rueda del camión hay un termo de caldo con una nota: «Por las molestias». Te lo guardas."
 			],
 			"bandera": "cogido_riberos_tajo_6_18"
+		},
+		{
+			"x": 7,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "mujer_lucio",
+			"nombre": "la mujer de Lucio",
+			"si_no_bandera": "cambio_mujer_lucio",
+			"cambia_pide": "zancanegra",
+			"cambia_da": "barbillo",
+			"cambia_mote": "Perrunilla",
+			"texto": [
+				"La mujer de Lucio: Las perrunillas las hago yo; Lucio solo las cuenta.",
+				"La mujer de Lucio: Tengo un barbo en el cubo que se llama Perrunilla, de tanto verme amasar. Si me traes una Zancanegra, te lo cambio: siempre quise ver una de cerca."
+			],
+			"texto_cambio": "La mujer de Lucio: ¡Una cigüeña negra! Mira qué pico más colorado. | La mujer de Lucio: Toma a Perrunilla. Le gusta el agua fresca, y que le hablen."
+		},
+		{
+			"x": 7,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/posadera",
+			"id": "mujer_lucio_hecho",
+			"nombre": "la mujer de Lucio",
+			"si_bandera": "cambio_mujer_lucio",
+			"texto": [
+				"La mujer de Lucio: La cigüeña baja al río por las mañanas y vuelve sola. ¿Perrunilla come bien?"
+			]
 		}
 	],
 	"mirar": [

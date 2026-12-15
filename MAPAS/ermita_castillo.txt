@@ -22,10 +22,24 @@ SALIDAS
 5,7 -> salto_gitano 6,23 abajo
 
 COSAS
-// CAMBIO: da granduque «Silencio» por una anillona. PROVISIONAL
+// CAMBIO de alimañas (codigo/cambios.gd): da un Granduque «Silencio» por una Anillona.
 COSA 5,2
 tipo: npc
 sprite: personas/vigilante
 id: ermitano_cambio
 nombre: el ermitaño
 texto: Ermitaño: Aquí arriba solo se oye al viento y al búho. El búho se llama Silencio, y no por casualidad. | Ermitaño: Si me traes una gineta, te lo cambio. De noche se dejan ver por el castillo.
+si_no_bandera: cambio_ermitano_cambio
+cambia_pide: anillona
+cambia_da: granduque
+cambia_mote: Silencio
+texto_cambio: Ermitaño: Una gineta. Qué ojos. Me hará compañía de noche, que es cuando se mueve. | Ermitaño: Llévate a Silencio. Vuela sin que se le oiga: por eso el nombre.
+
+// la misma persona, con el cambio hecho
+COSA 5,2
+tipo: npc
+sprite: personas/vigilante
+id: ermitano_cambio_hecho
+nombre: el ermitaño
+si_bandera: cambio_ermitano_cambio
+texto: Ermitaño: La gineta duerme de día en la viga. De noche sale, y vuelve. ¿Silencio caza bien contigo?

@@ -50,6 +50,8 @@ static func ataques_a_nivel(especie: String, nivel: int) -> Array:
 ## nueva lo traen a 0: al subir de nivel repasan también los ataques de niveles que ya habían pasado.
 static func ganar_exp(ind: Dictionary, cantidad: int, elegir: bool = false) -> Array:
 	var eventos: Array = []
+	if bool(ind.get("criada", false)):
+		cantidad = int(ceil(cantidad * 1.5))  # la que llega por un cambio ya viene criada: aprende la mitad más deprisa (codigo/cambios.gd)
 	ind["exp"] += cantidad
 	while ind["nivel"] < 100 and ind["exp"] >= exp_para_subir(ind["nivel"]):
 		ind["exp"] -= exp_para_subir(ind["nivel"])

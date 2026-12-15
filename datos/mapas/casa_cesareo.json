@@ -42,6 +42,23 @@
 			"texto": [
 				"Abuelo Cesáreo: Fui guía del parque cuarenta años. Ahora solo guío a la perdiz, que se llama Calcetín.",
 				"Abuelo Cesáreo: Tráeme un meloncillo, que nunca he tenido uno, y te la cambio."
+			],
+			"si_no_bandera": "cambio_cesareo_cambio",
+			"cambia_pide": "rabonegro",
+			"cambia_da": "perdigon",
+			"cambia_mote": "Calcetín",
+			"texto_cambio": "Abuelo Cesáreo: ¡Un meloncillo! Cuarenta años de guía y nunca había tenido uno tan cerca. | Abuelo Cesáreo: Llévate a Calcetín. Anda siempre detrás de uno, ya lo verás."
+		},
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "cesareo_cambio_hecho",
+			"nombre": "el abuelo Cesáreo",
+			"si_bandera": "cambio_cesareo_cambio",
+			"texto": [
+				"Abuelo Cesáreo: El meloncillo ya me ha limpiado el corral de culebras. ¿Y Calcetín? ¿Te sigue a todas partes?"
 			]
 		},
 		{

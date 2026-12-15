@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.36": [
+		{"que": "Gente que cambia alimañas", "donde": "Los Riberos (junto a la barca), Garrovillas (Lucía), Villarreal (Cesáreo) y la ermita.", "mirar": "Dicen qué tienen y qué quieren. Si llevas la que piden, preguntan si la cambias."},
+		{"que": "Lucía cambia a Don Pacho", "donde": "Garrovillas, casa de Lucía: llévale un Gazapín (en el equipo o en el arca).", "mirar": "Eliges cuál dar o «Ahora no». Llega un Galapozo con mote y el nivel del que diste."},
+		{"que": "La cambiada aprende más deprisa", "donde": "En los combates, con la alimaña recibida en un cambio.", "mirar": "Gana la mitad más de experiencia. Cada persona cambia una sola vez."},
+		{"que": "La mujer de Lucio", "donde": "Riberos del Tajo, pasado el puente, junto a la barca del tío Lucio.", "mapa": "riberos_tajo 7,21", "mirar": "Da un Barbillo «Perrunilla» por una Zancanegra. Sus frases son mías: revísalas."}
+	],
 	"0.6.35": [
 		{"que": "Cuatro aves nuevas", "donde": "Menú > Cuaderno de campo, al verlas: Calvorote, Abantillo, Capuchón y Hombrera.", "mirar": "Cada una con su dibujo, su ficha, un dato contrastado y sus ataques de aire."},
 		{"que": "Buitres en el Salto del Gitano", "donde": "Salto del Gitano: la hierba alta junto al río y bajo el mirador.", "mirar": "Salen Calvorotes y, muy de tarde en tarde, un Capuchón. El Abantillo solo de junio a septiembre.", "mapa": "salto_gitano 5,8"},

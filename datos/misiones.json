@@ -2781,6 +2781,12 @@
 			"x": 6,
 			"y": 3
 		},
+		"cesareo_cambio_hecho": {
+			"nombre": "el abuelo Cesáreo",
+			"mapa": "casa_cesareo",
+			"x": 6,
+			"y": 3
+		},
 		"tio_fabian": {
 			"nombre": "el tío Fabián, el corchero",
 			"mapa": "casa_corchero",
@@ -2824,6 +2830,12 @@
 			"y": 3
 		},
 		"lucia_cambio": {
+			"nombre": "Lucía",
+			"mapa": "casa_lucia",
+			"x": 6,
+			"y": 3
+		},
+		"lucia_cambio_hecho": {
 			"nombre": "Lucía",
 			"mapa": "casa_lucia",
 			"x": 6,
@@ -3028,6 +3040,12 @@
 			"y": 5
 		},
 		"ermitano_cambio": {
+			"nombre": "el ermitaño",
+			"mapa": "ermita_castillo",
+			"x": 5,
+			"y": 2
+		},
+		"ermitano_cambio_hecho": {
 			"nombre": "el ermitaño",
 			"mapa": "ermita_castillo",
 			"x": 5,
@@ -3590,6 +3608,18 @@
 			"mapa": "riberos_tajo",
 			"x": 10,
 			"y": 18
+		},
+		"mujer_lucio": {
+			"nombre": "la mujer de Lucio",
+			"mapa": "riberos_tajo",
+			"x": 7,
+			"y": 20
+		},
+		"mujer_lucio_hecho": {
+			"nombre": "la mujer de Lucio",
+			"mapa": "riberos_tajo",
+			"x": 7,
+			"y": 20
 		},
 		"guarda_salto": {
 			"nombre": "el guarda del parque",

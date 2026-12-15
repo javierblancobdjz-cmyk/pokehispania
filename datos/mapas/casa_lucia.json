@@ -42,6 +42,23 @@
 			"texto": [
 				"Lucía: Este galápago se llama Don Pacho y es muy tranquilo.",
 				"Lucía: Yo lo que quiero es un conejino. Si me traes un Gazapín, te lo cambio."
+			],
+			"si_no_bandera": "cambio_lucia_cambio",
+			"cambia_pide": "gazapin",
+			"cambia_da": "galapozo",
+			"cambia_mote": "Don Pacho",
+			"texto_cambio": "Lucía: ¡Un conejino! ¡Qué orejas! | Lucía: Toma a Don Pacho. Come lechuga y no tiene prisa para nada."
+		},
+		{
+			"x": 6,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "lucia_cambio_hecho",
+			"nombre": "Lucía",
+			"si_bandera": "cambio_lucia_cambio",
+			"texto": [
+				"Lucía: Mi conejino ya sabe subirse a la cama. ¿Don Pacho está bien? Dale lechuga."
 			]
 		},
 		{

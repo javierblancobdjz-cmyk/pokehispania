@@ -684,6 +684,7 @@ func interactuar() -> void:
 	await _guion(o)
 	await load("res://codigo/lata.gd").pedir(self, o)  # después de lo suyo, hay vecinos que piden una perrunilla de la lata
 	await load("res://codigo/palabras.gd").al_hablar(self, o)  # y quien enseña una palabra de aquí: se apunta en el cuaderno
+	await load("res://codigo/cambios.gd").al_hablar(self, o)  # y quien cambia alimañas: «si me traes tal, te la cambio»
 	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()
