@@ -362,4 +362,5 @@ Al pisar una salida que lleva de la calle a un mapa `interior: si`, o al revés,
 - **Jardines:** hierba `y` con la zona `alcazaba_jardines` (gazapín, pinchurro y crotora, niveles 3 a 5).
 - **Textos:** los de monumentos son los aprobados por Javier el 14-12; los del campanero, el guarda, la conserje, las torres y los catalejos son provisionales.
 - **Mercadillo de la Plaza Alta (15-12):** tres puestos en `badajoz` (fila 34) con dibujo propio (`casillas/puesto_plantas`, `puesto_cacharros`, `puesto_pesca`) y tendero con `guion: tienda`; surtidos `mercadillo_*` en `datos/tienda.json`. No hay aparejos de pesca en el juego: el de pesca vende la red fina.
-- **Sin hacer de Badajoz grande:** paseo de murallas, teatro López de Ayala por dentro, y el partido de los domingos (pide tres combates en la grada: choca con «en ciudades y casas no se pelea»).
+- **Paseo de murallas (15-12):** mapa `murallas` (46×11), al que se sube por la escalera de `badajoz` 52,63. Dos baluartes en punta con hierba `y` (zona `murallas_huecos`: gazapín, pinchurro, crotorín y crotora, niveles 3 a 5), dos cestas con un ungüento y una red, y nadie que pelee.
+- **Sin hacer de Badajoz grande:** teatro López de Ayala por dentro, y el partido de los domingos (pide tres combates en la grada: choca con «en ciudades y casas no se pelea»).

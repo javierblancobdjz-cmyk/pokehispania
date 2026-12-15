@@ -84,7 +84,7 @@ MAPA
 60 ^^~~~~~~~ĺǧǧǧǧǧűǒAR5552212R212221551ºªºªºǒRRR12151ǒ§§§§§§ǒRǐǒǒǒǒ,ǒǒǒǒǐǎāīāǎ~ǎRRRRRRRRRR
 61 E9~~~~~~~ǧǧǧǧǧǧǒǒAR1326242R312264226ªªª«ªűñRñ622P2ű§§§§§§ǒRǐǐǐǐǐ,ǐǐǐǐǐǎāāāǎ~ǎ,,,,,,,,,,
 62 ^E~~~~~~~ķǧǧǧǧǧǒǒARRĥRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRçççççççR...........ǹāīāǹ~ǎǒǒǒǒǒǒǒǒǒE
-63 ^^~~~~~~~ǧǧǧǧǧǧűǒKAAAAAKAAAAAKAAAAAKAAAAAKRRRAAKAAAAAKAAAARKAAAAAKAAAAǎāāāǎ~ǎǒǒǒǒǒǒǒǒǒ^
+63 ^^~~~~~~~ǧǧǧǧǧǧűǒKAAAAAKAAAAAKAAAAAKAAAAAKRRRAAKAAAAHKAAAARKAAAAAKAAAAǎāāāǎ~ǎǒǒǒǒǒǒǒǒǒ^
 64 E^~~~~~~~ĺǧǧǧǧǧǒǒAǹǎǎǎAKAǎǎǎǹǎǎǎǎAKAǎǎǹǎǎǎRRRǎǎȁȁKAǎǎǹǎǎǎǎǹẽẽǎAKAǎǎǎǹǎǎāīāǎ~ǎǒǒǒǒǒǒǒǒǒ^
 65 i^ụụụụụụụǧǧǧǧǧǧǒǒāāāāāāāāāāāāāāāāāāāāāāāāāāōāāāāāāǅāāāāāāāōāāāāāāāāāāāāāāāāBBāāāāāāāāāā
 66 ,,ụụụụụụụāāāāāāāāēāēāēāāǅāāēāēāēāēāēāēāēāēāōāēāēāēāēāēāēāēōēāēāēāēāēāēāāǅāāBBēāēāēāēāāā
@@ -168,6 +168,7 @@ SALIDAS
 31,57 -> v6_c52 5,7 arriba
 38,27 -> alcazaba 19,27 arriba
 31,18 -> alcazaba 19,2 abajo
+52,63 -> murallas 22,2 abajo
 32,61 -> v6_c62 5,7 arriba
 33,71 -> valdepasillas_bloque 5,7 arriba
 34,53 -> v6_c44 5,7 arriba
@@ -2661,6 +2662,7 @@ MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver. Los textos de los monumentos son los aprobados por Javier el 14-12.
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.
 38,30: Puerta del Capitel, almohade, del siglo XII. Mira encima del arco: tiene incrustado un capitel romano.
+52,63 H: Una escalera sube a lo alto de la muralla: el paseo de murallas.
 31,17-31,18 H: Puerta del Alpéndiz, la del norte. Baja por la ladera del cerro de la Muela hacia el río.
 18,17-43,18: Alcazaba de Badajoz. Ibn Marwan fundó aquí la ciudad en el año 875. | Las murallas que ves son almohades, del siglo XII. Es de las alcazabas más grandes de Europa: unas 8 hectáreas y unos 1.300 metros de muralla.
 18,30-37,32: Plaza Alta, la plaza mayor del Badajoz antiguo: mercado, fiestas y toros. | Fíjate en las fachadas coloradas y en los soportales.

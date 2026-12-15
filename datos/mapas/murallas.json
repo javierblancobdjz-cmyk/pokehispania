@@ -1,0 +1,144 @@
+{
+	"nombre": "Murallas de Badajoz",
+	"rotulo": "PASEO DE MURALLAS",
+	"interior": false,
+	"region": "badajoz",
+	"encuentros": {
+		"y": "murallas_huecos"
+	},
+	"filas": [
+		"KAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAA",
+		"KAAAAAKAAAAAKAAAAAKAAAHAKAAAAAKAAAAAKAAAAAKAAA",
+		"KççççççççççççççççççççççççççççççççççççççççççççK",
+		"KççççççççççççççççççççççççççççççççççççççççççççK",
+		"AAAAAAAçççççççççAAAAAAAAAAAAAAçççççççççAAAAAAA",
+		"ǒǒǒǒǒǒAçyçççççyçAǒǒǒǒǒǒǒǒǒǒǒǒAçyçççççyçAǒǒǒǒǒǒ",
+		"ǒǒǒǒǒǒǒAçyyçyyçAǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçyyçyyçAǒǒǒǒǒǒǒ",
+		"ǒǒǒǒǒǒǒǒAçyyyçAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçyyyçAǒǒǒǒǒǒǒǒ",
+		"ǒǒǒǒǒǒǒǒǒAçççAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçççAǒǒǒǒǒǒǒǒǒ",
+		"ǒǒǒǒǒǒǒǒǒǒAKAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAKAǒǒǒǒǒǒǒǒǒǒ",
+		"ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ"
+	],
+	"salidas": [
+		{
+			"x": 22,
+			"y": 1,
+			"a": "badajoz",
+			"ax": 52,
+			"ay": 62,
+			"dir": "arriba"
+		}
+	],
+	"objetos": [
+		{
+			"x": 27,
+			"y": 2,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "abuelo_murallas",
+			"nombre": "un abuelo",
+			"texto": [
+				"Abuelo: Yo doy la vuelta entera cada tarde. Bueno, la media vuelta: el resto de la muralla ya no está."
+			]
+		},
+		{
+			"x": 34,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/turista",
+			"id": "pintora_murallas",
+			"nombre": "una pintora",
+			"texto": [
+				"Pintora: Desde aquí arriba se entiende el dibujo: cada baluarte es una punta de la estrella.",
+				"Pintora: Y en los huecos, hierba, erizos y gazapos. La muralla ya no guarda soldados."
+			]
+		},
+		{
+			"x": 14,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "nino_murallas",
+			"nombre": "un niño",
+			"texto": [
+				"Niño: ¡En la punta del baluarte hay una cesta! Yo no la he tocado. Bueno, un poco."
+			]
+		},
+		{
+			"x": 11,
+			"y": 8,
+			"tipo": "objeto",
+			"sprite": "casillas/cesta",
+			"objeto": "unguento",
+			"cantidad": 1,
+			"texto": [
+				"Una cesta olvidada en la punta del baluarte. Dentro queda algo."
+			],
+			"bandera": "cogido_murallas_11_8"
+		},
+		{
+			"x": 34,
+			"y": 8,
+			"tipo": "objeto",
+			"sprite": "casillas/cesta",
+			"objeto": "red",
+			"cantidad": 1,
+			"texto": [
+				"Otra cesta, enganchada entre dos almenas. Alguien vino a coger gazapos y se fue con prisa."
+			],
+			"bandera": "cogido_murallas_34_8"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 22,
+			"y1": 1,
+			"x2": 22,
+			"y2": 1,
+			"solo": "H",
+			"texto": [
+				"La escalera baja al casco, junto a la muralla."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 45,
+			"y2": 1,
+			"solo": "AK",
+			"texto": [
+				"Muralla abaluartada, del siglo XVII. A este lado, el casco antiguo; al otro, la ronda."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 4,
+			"x2": 45,
+			"y2": 10,
+			"solo": "AK",
+			"texto": [
+				"Un baluarte: acaba en punta para que desde él se vean los dos lienzos de al lado y no quede rincón ciego."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 2,
+			"x2": 0,
+			"y2": 3,
+			"solo": "K",
+			"texto": [
+				"Aquí se acaba el paseo: el lienzo que seguía ya no está."
+			]
+		},
+		{
+			"x1": 45,
+			"y1": 2,
+			"x2": 45,
+			"y2": 3,
+			"solo": "K",
+			"texto": [
+				"Aquí se acaba el paseo: el lienzo que seguía ya no está."
+			]
+		}
+	]
+}

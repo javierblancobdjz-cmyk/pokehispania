@@ -2815,6 +2815,24 @@
 			"x": 20,
 			"y": 8
 		},
+		"abuelo_murallas": {
+			"nombre": "un abuelo",
+			"mapa": "murallas",
+			"x": 27,
+			"y": 2
+		},
+		"pintora_murallas": {
+			"nombre": "una pintora",
+			"mapa": "murallas",
+			"x": 34,
+			"y": 6
+		},
+		"nino_murallas": {
+			"nombre": "un niño",
+			"mapa": "murallas",
+			"x": 14,
+			"y": 3
+		},
 		"guia_museo": {
 			"nombre": "la guía del museo",
 			"mapa": "museo",

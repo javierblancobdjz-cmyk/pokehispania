@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.16": [
+		{"que": "Paseo de murallas", "donde": "Badajoz, muralla del sur, junto al museo redondo. Te llevo al pie de la escalera: sube.", "mirar": "Mapa nuevo: camino de ronda con dos baluartes en punta, hierba con alimañas y dos cestas.", "mapa": "badajoz 52,62"},
+		{"que": "Baluartes en punta", "donde": "Arriba, en el paseo de murallas. Te llevo dentro del primer baluarte.", "mirar": "¿Se entiende la forma de punta? En la hierba salen gazapines, pinchurros y crotoras.", "mapa": "murallas 11,5"}
+	],
 	"0.6.15": [
 		{"que": "Mercadillo de la Plaza Alta", "donde": "Plaza Alta de Badajoz, bajo los soportales. Te llevo delante del puesto de plantas.", "mirar": "Tres puestos con tendero: plantas, cacharros y pesca. Háblales para comprar. Textos míos.", "mapa": "badajoz 22,35"},
 		{"que": "El puesto de pesca", "donde": "Plaza Alta, el puesto del toldo azul. Te llevo delante del pescador.", "mirar": "Solo vende red fina: en el juego no hay más aparejos. ¿Quieres cebo u otro objeto nuevo?", "mapa": "badajoz 34,35"}

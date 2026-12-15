@@ -754,6 +754,32 @@
 			"nivel_max": 18
 		}
 	],
+	"murallas_huecos": [
+		{
+			"id": "gazapin",
+			"peso": 34,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "pinchurro",
+			"peso": 30,
+			"nivel_min": 3,
+			"nivel_max": 5
+		},
+		{
+			"id": "crotorin",
+			"peso": 20,
+			"nivel_min": 3,
+			"nivel_max": 4
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 3,
+			"nivel_max": 5
+		}
+	],
 	"alcazaba_jardines": [
 		{
 			"id": "gazapin",

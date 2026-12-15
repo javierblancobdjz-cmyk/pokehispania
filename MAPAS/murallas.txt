@@ -1,0 +1,77 @@
+// Mapa «murallas». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+// Paseo por las murallas de Badajoz (Badajoz grande, 15-12): el camino de lo alto de la muralla abaluartada del siglo XVII,
+// al sur del casco, con dos baluartes en punta. Se sube por la escalera de la ciudad (badajoz 52,63). En los huecos de los
+// baluartes crece la hierba y hay alimañas (zona murallas_huecos); nadie pelea. Dos cosas olvidadas: un ungüento y una red.
+// Textos MÍOS, provisionales; el único dato es el aprobado: muralla abaluartada del XVII, con baluartes en punta.
+
+nombre: Murallas de Badajoz
+rotulo: PASEO DE MURALLAS
+interior: no
+region: badajoz
+hierba y: murallas_huecos
+MAPA
+   0         1         2         3         4 
+   0123456789012345678901234567890123456789012345
+00 KAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAAAAKAAA
+01 KAAAAAKAAAAAKAAAAAKAAAHAKAAAAAKAAAAAKAAAAAKAAA
+02 KççççççççççççççççççççççççççççççççççççççççççççK
+03 KççççççççççççççççççççççççççççççççççççççççççççK
+04 AAAAAAAçççççççççAAAAAAAAAAAAAAçççççççççAAAAAAA
+05 ǒǒǒǒǒǒAçyçççççyçAǒǒǒǒǒǒǒǒǒǒǒǒAçyçççççyçAǒǒǒǒǒǒ
+06 ǒǒǒǒǒǒǒAçyyçyyçAǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçyyçyyçAǒǒǒǒǒǒǒ
+07 ǒǒǒǒǒǒǒǒAçyyyçAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçyyyçAǒǒǒǒǒǒǒǒ
+08 ǒǒǒǒǒǒǒǒǒAçççAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAçççAǒǒǒǒǒǒǒǒǒ
+09 ǒǒǒǒǒǒǒǒǒǒAKAǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒAKAǒǒǒǒǒǒǒǒǒǒ
+10 ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+22,1 -> badajoz 52,62 arriba
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 27,2
+tipo: npc
+sprite: personas/abuelo
+id: abuelo_murallas
+nombre: un abuelo
+texto: Abuelo: Yo doy la vuelta entera cada tarde. Bueno, la media vuelta: el resto de la muralla ya no está.
+
+COSA 34,6
+tipo: npc
+sprite: personas/turista
+id: pintora_murallas
+nombre: una pintora
+texto: Pintora: Desde aquí arriba se entiende el dibujo: cada baluarte es una punta de la estrella. | Pintora: Y en los huecos, hierba, erizos y gazapos. La muralla ya no guarda soldados.
+
+COSA 14,3
+tipo: npc
+sprite: personas/nino
+id: nino_murallas
+nombre: un niño
+texto: Niño: ¡En la punta del baluarte hay una cesta! Yo no la he tocado. Bueno, un poco.
+
+COSA 11,8
+tipo: objeto
+sprite: casillas/cesta
+objeto: unguento
+cantidad: 1
+texto: Una cesta olvidada en la punta del baluarte. Dentro queda algo.
+
+COSA 34,8
+tipo: objeto
+sprite: casillas/cesta
+objeto: red
+cantidad: 1
+texto: Otra cesta, enganchada entre dos almenas. Alguien vino a coger gazapos y se fue con prisa.
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+22,1 H: La escalera baja al casco, junto a la muralla.
+0,0-45,1 AK: Muralla abaluartada, del siglo XVII. A este lado, el casco antiguo; al otro, la ronda.
+0,4-45,10 AK: Un baluarte: acaba en punta para que desde él se vean los dos lienzos de al lado y no quede rincón ciego.
+0,2-0,3 K: Aquí se acaba el paseo: el lienzo que seguía ya no está.
+45,2-45,3 K: Aquí se acaba el paseo: el lienzo que seguía ya no está.
