@@ -119,7 +119,8 @@ tipo: npc
 sprite: personas/senora_migas
 id: vecina_villarreal
 nombre: una vecina
-texto: Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia.
+texto: Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia. | Vecina: Y tú, con esas botas llenas de barro, vas hecho un farraguas. Un desastre, vamos.
+palabra: farraguas
 
 // Combates solo en zona salvaje (15-12, decisión de Javier del 14-12): Eusebio, ya sin pelea, de vuelta en casa.
 COSA 16,15
@@ -128,7 +129,8 @@ sprite: personas/cazador
 id: eusebio_en_casa
 nombre: Eusebio, el cazador
 si_bandera: vencido_eusebio_reto
-texto: Eusebio: Canelo te ha cogido cariño. Mírale el rabo.
+texto: Eusebio: Canelo te ha cogido cariño. Mírale el rabo. | Eusebio: Siempre me trae un chinato en la boca. Una piedrecilla, que no sé de dónde las saca.
+palabra: chinato
 
 
 // cerrado de obras hasta que se recoge a Canelo: así el monte de las jaras es obligatorio a la ida

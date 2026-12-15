@@ -132,6 +132,7 @@ id: posadera_garrovillas
 nombre: la posadera
 guion: curar
 texto: Posadera: Siéntate en el poyete, que vienes arrecío.
+palabra: arrecio
 
 COSA 30,12
 tipo: npc
@@ -139,6 +140,7 @@ sprite: personas/nino
 id: nino_lagarto
 nombre: el niño de la plaza
 texto: Niño: Mi abuelo dice que los lagartos ocelados son como cocodrilos chiquininos. ¿Me enseñas uno?
+palabra: chiquinino
 
 // plantas escondidas (hoy ungüento/caldo; serán ROMERO y BELLOTA)
 COSA 13,24
@@ -162,6 +164,7 @@ si_no_bandera: hecha_vecina_soportales
 pide: cesta_colada x3
 premio: perras:80
 texto: Vecina: ¡Cucha, un forastero! Hazme un recado, anda: el aire me ha volado tres cestas de la colada por la plaza. | Vecina: Tráemelas, que yo con estas rodillas no me agacho.
+palabra: cucha
 texto_cumple: Vecina: ¡Las tres! Pues sí que tienes buenas piernas. Toma, para unas perrunillas.
 // pide una perrunilla de la lata, con el recado hecho (codigo/lata.gd)
 pide_una: perrunilla
@@ -178,6 +181,7 @@ id: vecina_soportales_despues
 nombre: la vecina de los soportales
 si_bandera: hecha_vecina_soportales
 texto: Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día.
+palabra: cucha
 pide_una: perrunilla
 pide_una_si: hecha_vecina_soportales
 texto_pide_una: Vecina: Cucha, esa lata huele a perrunillas. Dame una, anda, que con las cestas se me ha abierto el apetito.

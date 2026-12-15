@@ -1,0 +1,16 @@
+{
+	"_nota": "El cuaderno de palabras de Tajo arriba (15-12). Cada palabra se apunta al hablar con quien la enseña: en su COSA del mapa lleva «palabra: <id>». Las diez son de la propuesta de Javier (14-12); el significado está PENDIENTE de que Javier diga si son de su tierra.",
+	"titulo": "Ya hablas como uno de aquí",
+	"palabras": [
+		{"id": "chacho", "palabra": "chacho", "significado": "muchacho; se dice para llamar a alguien o de asombro"},
+		{"id": "jopo", "palabra": "jopo", "significado": "lo que se le dice al gato para que se vaya"},
+		{"id": "cucha", "palabra": "cucha", "significado": "mira, escucha"},
+		{"id": "arrecio", "palabra": "arrecío", "significado": "muerto de frío"},
+		{"id": "chiquinino", "palabra": "chiquinino", "significado": "muy pequeño"},
+		{"id": "farraguas", "palabra": "farraguas", "significado": "el que va mal vestido, hecho un desastre"},
+		{"id": "bujero", "palabra": "bujero", "significado": "agujero"},
+		{"id": "repion", "palabra": "repión", "significado": "peonza"},
+		{"id": "esmorecerse", "palabra": "esmorecerse", "significado": "llorar tanto que te quedas sin aire"},
+		{"id": "chinato", "palabra": "chinato", "significado": "piedra pequeña, china"}
+	]
+}

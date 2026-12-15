@@ -242,8 +242,10 @@
 			"id": "vecina_villarreal",
 			"nombre": "una vecina",
 			"texto": [
-				"Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia."
-			]
+				"Vecina: ¿El tío Juanillo dice que saltó el Tajo? Y yo soy la obispa de Plasencia.",
+				"Vecina: Y tú, con esas botas llenas de barro, vas hecho un farraguas. Un desastre, vamos."
+			],
+			"palabra": "farraguas"
 		},
 		{
 			"x": 16,
@@ -254,8 +256,10 @@
 			"nombre": "Eusebio, el cazador",
 			"si_bandera": "vencido_eusebio_reto",
 			"texto": [
-				"Eusebio: Canelo te ha cogido cariño. Mírale el rabo."
-			]
+				"Eusebio: Canelo te ha cogido cariño. Mírale el rabo.",
+				"Eusebio: Siempre me trae un chinato en la boca. Una piedrecilla, que no sé de dónde las saca."
+			],
+			"palabra": "chinato"
 		}
 	],
 	"mirar": [

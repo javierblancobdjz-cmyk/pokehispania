@@ -29,6 +29,7 @@ sprite: personas/senora_migas
 id: tia_felisa
 nombre: la tía Felisa
 texto: Tía Felisa: Esmorecerse es llorar tanto que te quedas sin aire. Así me puse yo cuando cerraron la panadería.
+palabra: esmorecerse
 pide_una: perrunilla
 texto_pide_una: Tía Felisa: ¿Eso que huele son perrunillas? Dame una, anda, que no se lo digo a nadie.
 texto_da_una: Tía Felisa: ¡Ay, qué rica! Como las de antes. Tú no has visto nada.

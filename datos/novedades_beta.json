@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.34": [
+		{"que": "Cuaderno de palabras", "donde": "De los Riberos a Monfragüe: habla con los vecinos. Diez enseñan una palabra de aquí.", "mirar": "Sale «Palabra nueva: …», con lo que quiere decir y cuántas llevas de diez."},
+		{"que": "Palabras de aquí, en el menú", "donde": "Menú > Palabras de aquí. Aparece al apuntar la primera palabra.", "mirar": "Lista las apuntadas con su significado y dice cuántas faltan."},
+		{"que": "Título por las diez palabras", "donde": "Villarreal o el mirador: habla con Herminia con las diez apuntadas.", "mirar": "Da el título «Ya hablas como uno de aquí». Sale en el cuaderno."},
+		{"que": "Significados por revisar", "donde": "Repión, chinato, bujero y farraguas los dicen vecinos nuevos de frase.", "mirar": "Los significados son míos: di si son de tu tierra o cambia alguno."}
+	],
 	"0.6.33": [
 		{"que": "La lata cuenta sus perrunillas", "donde": "Riberos del Tajo: Lucio te da doce. En Menú > Mochila sale la lata con las que quedan.", "mirar": "Empieza en doce y baja una cada vez que das una.", "mapa": "riberos_tajo 6,20"},
 		{"que": "Vecinos que piden una perrunilla", "donde": "Fulgencio y la vecina de los soportales (Garrovillas) y la tía Felisa (Villarreal).", "mirar": "Después de lo suyo piden una: «Darle una» o «No, son de Herminia». Piden una sola vez."},

@@ -226,6 +226,7 @@
 			"texto": [
 				"Pescador: ¡Chacho, que me espantas los barbos!"
 			],
+			"palabra": "chacho",
 			"texto_gana": [
 				"Pescador: Pues nada, hoy cenamos tortilla."
 			],
@@ -284,7 +285,9 @@
 			],
 			"texto_despues": [
 				"Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo."
-			]
+			],
+			"palabra": "jopo",
+			"palabra_si": "vencido_porquerillo"
 		},
 		{
 			"x": 4,

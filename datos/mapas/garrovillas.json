@@ -246,7 +246,8 @@
 			"guion": "curar",
 			"texto": [
 				"Posadera: Siéntate en el poyete, que vienes arrecío."
-			]
+			],
+			"palabra": "arrecio"
 		},
 		{
 			"x": 30,
@@ -257,7 +258,8 @@
 			"nombre": "el niño de la plaza",
 			"texto": [
 				"Niño: Mi abuelo dice que los lagartos ocelados son como cocodrilos chiquininos. ¿Me enseñas uno?"
-			]
+			],
+			"palabra": "chiquinino"
 		},
 		{
 			"x": 13,
@@ -289,6 +291,7 @@
 				"Vecina: ¡Cucha, un forastero! Hazme un recado, anda: el aire me ha volado tres cestas de la colada por la plaza.",
 				"Vecina: Tráemelas, que yo con estas rodillas no me agacho."
 			],
+			"palabra": "cucha",
 			"texto_cumple": [
 				"Vecina: ¡Las tres! Pues sí que tienes buenas piernas. Toma, para unas perrunillas."
 			],
@@ -310,6 +313,7 @@
 			"texto": [
 				"Vecina: Cucha quiere decir mira. Apúntalo, que aquí lo decimos todo el día."
 			],
+			"palabra": "cucha",
 			"pide_una": "perrunilla",
 			"pide_una_si": "hecha_vecina_soportales",
 			"texto_pide_una": "Vecina: Cucha, esa lata huele a perrunillas. Dame una, anda, que con las cestas se me ha abierto el apetito.",

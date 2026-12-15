@@ -168,7 +168,8 @@ tipo: npc
 sprite: personas/vecino
 id: tio_juanillo
 nombre: el tío Juanillo, el del Salto
-texto: Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos.
+texto: Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos. | Tío Juanillo: Lo que sí hacía era bailar el repión mejor que nadie. La peonza, hombre.
+palabra: repion
 
 // El catalejo del mirador, junto al cartel: se mira (cuenta para la misión del tío Juanillo) y se queda. Va dos veces.
 COSA 31,15

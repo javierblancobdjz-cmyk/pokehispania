@@ -389,6 +389,9 @@ func abrir_menu() -> void:
 		opciones.insert(10, "Colocar mandos")
 	if Version.numero() != "":
 		opciones.insert(opciones.find("Salir al título"), "Novedades · " + Version.corta())
+	var Palabras = load("res://codigo/palabras.gd")
+	if Palabras.cuantas() > 0:
+		opciones.insert(opciones.find("Salir al título"), "Palabras de aquí")  # el cuaderno de palabras (Tajo arriba): sale al apuntar la primera
 	if Nube.creador:
 		Creador.preparar()
 		opciones.insert(opciones.find("Salir al título"), "Creador")
@@ -435,6 +438,8 @@ func abrir_menu() -> void:
 		elif que == "Misiones":
 			var diario: Array = Misiones.diario()
 			await decir(diario, {}, {"hoja": hoja_misiones(diario)})
+		elif que == "Palabras de aquí":
+			await decir(Palabras.paginas())
 		elif que == "Mapa":
 			if await ver_region():
 				break  # ha viajado: el menú se cierra

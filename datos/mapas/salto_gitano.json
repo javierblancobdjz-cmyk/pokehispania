@@ -269,8 +269,10 @@
 			"id": "tio_juanillo",
 			"nombre": "el tío Juanillo, el del Salto",
 			"texto": [
-				"Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos."
-			]
+				"Tío Juanillo: Yo de mozo saltaba igual. Bueno, parecido. Bueno, saltaba charcos.",
+				"Tío Juanillo: Lo que sí hacía era bailar el repión mejor que nadie. La peonza, hombre."
+			],
+			"palabra": "repion"
 		},
 		{
 			"x": 31,

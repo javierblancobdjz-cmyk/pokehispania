@@ -87,8 +87,11 @@
 				"Carbonero: Y cuando hay un fuego, la jara es la primera en volver: sus semillas esperan el calor."
 			],
 			"texto_despues": [
+				"Carbonero: El carbón se hace tapando la leña con tierra y dejándole un bujero para que respire. Bujero, sí: un agujero.",
 				"Carbonero: Desde aquí ya no hay abejas. Escucha: ¿no oyes un perro?"
-			]
+			],
+			"palabra": "bujero",
+			"palabra_si": "vencido_carbonero"
 		},
 		{
 			"x": 9,

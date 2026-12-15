@@ -679,6 +679,7 @@ func interactuar() -> void:
 	var antes := CambiarFrase.hablar_con(self, o)
 	await _guion(o)
 	await load("res://codigo/lata.gd").pedir(self, o)  # después de lo suyo, hay vecinos que piden una perrunilla de la lata
+	await load("res://codigo/palabras.gd").al_hablar(self, o)  # y quien enseña una palabra de aquí: se apunta en el cuaderno
 	CambiarFrase.callar(antes)
 	bloqueado = false
 	queue_redraw()
@@ -1213,6 +1214,7 @@ func _vigilancia() -> bool:
 	var aqui := mapa_id
 	var hablaba := CambiarFrase.hablar_con(self, o)
 	await _guion(o)  # como al hablarle: si el combate es de una misión, la misión dice lo suyo antes
+	await load("res://codigo/palabras.gd").al_hablar(self, o)  # si al verte (o al perder) enseña una palabra, se apunta
 	CambiarFrase.callar(hablaba)
 	if o.has("se_aparta") and _apartado(o):
 		pass  # tapaba el paso y ha perdido: ya se ha ido a su casilla de «se_aparta»

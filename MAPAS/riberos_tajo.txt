@@ -142,6 +142,7 @@ mote: Bigotes
 equipo: galapozo:12:Concha
 perras: 80
 texto: Pescador: ¡Chacho, que me espantas los barbos!
+palabra: chacho
 texto_gana: Pescador: Pues nada, hoy cenamos tortilla.
 texto_despues: Pescador: Los barbos suben el río a frezar. Los pantanos les cortan el camino.
 
@@ -180,6 +181,8 @@ perras: 100
 texto: Porquerillo: ¡A ver si sabes de bichos, forastero!
 texto_gana: Porquerillo: ¡Jopo! Mi padre no se lo va a creer.
 texto_despues: Porquerillo: Jopo es lo que se le dice al gato para que se vaya. Apúntalo.
+palabra: jopo
+palabra_si: vencido_porquerillo
 
 // ---- 15-12: el jefe del tramo (misión 29), el tío Lucio, el barquero. Estaba en la cabecera del puente, en Alcántara; en
 // el pueblo no se pelea (decisión de Javier del 14-12), así que espera aquí, nada más cruzar el puente, y sigue tapando el

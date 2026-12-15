@@ -50,7 +50,9 @@ equipo: gazapin:13:Ceniza
 perras: 100
 texto: Carbonero: ¡Quieto, que me pisas la leña!
 texto_gana: Carbonero: Con jara se calentaban los hornos del pan, que arde vivo. | Carbonero: Y cuando hay un fuego, la jara es la primera en volver: sus semillas esperan el calor.
-texto_despues: Carbonero: Desde aquí ya no hay abejas. Escucha: ¿no oyes un perro?
+texto_despues: Carbonero: El carbón se hace tapando la leña con tierra y dejándole un bujero para que respire. Bujero, sí: un agujero. | Carbonero: Desde aquí ya no hay abejas. Escucha: ¿no oyes un perro?
+palabra: bujero
+palabra_si: vencido_carbonero
 
 COSA 9,7
 tipo: objeto
