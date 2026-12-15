@@ -146,6 +146,9 @@ func paso_obligado(M, c: Vector2i, libre: Vector2i = Vector2i(-99, -99)) -> bool
 func radio(M, o: Dictionary, e: Dictionary) -> int:
 	if int(e["radio"]) >= 0:
 		return int(e["radio"])
+	if bool(o.get("nada", false)):
+		e["radio"] = 99  # los patos del río: nadan por todo el agua
+		return 99
 	var r := 0
 	var c := clase(o)
 	var casa: Vector2i = e["casa"]
@@ -165,6 +168,8 @@ func _vale_paso(M, o: Dictionary, e: Dictionary, q: Vector2i) -> bool:
 	var aqui := Vector2i(int(o["x"]), int(o["y"]))
 	if not _dentro(M, q) or maxi(absi(q.x - casa.x), absi(q.y - casa.y)) > int(e["radio"]):
 		return false
+	if bool(o.get("nada", false)):  # un pato nada solo por agua libre
+		return bool(M.casilla(q.x, q.y).get("agua", false)) and q != Vector2i(int(M.jx), int(M.jy)) and _cosas_en(M, q) == 0
 	if q == Vector2i(int(M.jx), int(M.jy)) or not M.transitable(q.x, q.y) or _cosas_en(M, q) > 0:
 		return false
 	if M._en_salida.has(q) or M.salto_de(q.x, q.y) != "":
@@ -211,9 +216,13 @@ func _pasear(M, o: Dictionary, e: Dictionary, delta: float) -> void:
 		var tmp: int = orden[k]
 		orden[k] = orden[j]
 		orden[j] = tmp
+	if bool(o.get("nada", false)) and e.has("rumbo") and rng.randf() < 0.85:
+		orden.erase(int(e["rumbo"]))
+		orden.push_front(int(e["rumbo"]))  # el pato sigue río arriba o río abajo casi siempre
 	for k in orden:
 		var q: Vector2i = aqui + CUATRO[k]
 		if _vale_paso(M, o, e, q):
+			e["rumbo"] = k
 			M._mover_cosa(o, q)
 			e["de"] = aqui
 			e["anda"] = 0.0

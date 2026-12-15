@@ -320,6 +320,36 @@ for y in range(15, 69):
         if F[y][x] in 'āēīō': F[y][x] = ','
     for x in (70, 74):
         if F[y][x] == 'ǎ' and not 60 <= y <= 62: F[y][x] = 'ǒ'
+# v17b: tu casa y el estanque, simples y elegantes (Javier 21:16): césped limpio, dos caminos rectos y un estanque centrado con tu casa
+for y in range(16, 28):
+    for x in range(44, 70):
+        if F[y][x] in 'ṫḷĊf,~ň': F[y][x] = 'ǒ'
+for x in range(45, 70): F[21][x] = ','
+F[20][51] = ','; F[20][63] = 'P' if F[20][63] == 'P' else F[20][63]
+for y in range(21, 28): F[y][57] = ','
+for y in range(23, 27):
+    for x in range(48, 55):
+        if not (x in (48, 54) and y in (23, 26)): F[y][x] = '~'
+F[27][64] = ','
+# v17c: el Guadiana con islas grandes y agua lisa, y patos que nadan por todo el río (Javier 21:17)
+for y in range(2, 15):
+    for x in range(2, 78):
+        if F[y][x] in '~ň&' and not (10 <= x <= 14) and not (71 <= x <= 73): F[y][x] = 'ẅ'
+for y in range(2, 16):
+    for x in range(2, 78):
+        if F[y][x] == '~': F[y][x] = 'ẅ'
+ISLAS = [(27, 8, 7.5, 2.6), (49, 7, 8.5, 2.8), (63, 10, 4.5, 1.8)]
+rnd2 = random.Random(5)
+for (cx, cy, rx, ry) in ISLAS:
+    for y in range(2, 15):
+        for x in range(16, 70):
+            d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+            if d <= 1: F[y][x] = '&' if d > 0.55 else ('^' if rnd2.random() < 0.35 else '.')
+obj[:] = [o for o in obj if not (o.get('sprite') == 'casillas/pato' and o['y'] < 16)]
+for (x, y) in [(6, 4), (19, 12), (36, 3), (40, 13), (58, 3), (66, 6), (76, 12), (33, 12)]:
+    if F[y][x] == 'ẅ' and not any((p['x'], p['y']) == (x, y) for p in obj):
+        obj.append({'x': x, 'y': y, 'tipo': 'cosa', 'sprite': 'casillas/pato', 'nada': True,
+                    'texto': ['Un pato azulón río abajo. Va a lo suyo.']})
 # ---------- objetos: carteles y puertas a su sitio; nadie dentro de una pared ----------
 for o in obj:
     if o.get('tipo') == 'cartel' and o.get('texto', [''])[0].startswith('Tu casa'): o['x'], o['y'] = 50, 21

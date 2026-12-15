@@ -1346,5 +1346,18 @@
 		"base": "_",
 		"color": "a5896e",
 		"nombre": "hueco de un mueble grande (no se pisa) (sobre suelo_madera)"
+	},
+	"ẅ": {
+		"sprite": "casillas/agua",
+		"color": "3f8fc0",
+		"solido": true,
+		"agua": true,
+		"juncos_de_cada_100": 30,
+		"mirar": [
+			"Agua. Con una caña, y mirando hacia aquí, igual pica algo.",
+			"El agua baja tranquila. Un galápago asoma la cabeza y la vuelve a esconder.",
+			"Agua clara. En el fondo se ven piedras y algo que se mueve."
+		],
+		"nombre": "agua lisa (sin nenúfares ni piedras sueltas)"
 	}
 }
