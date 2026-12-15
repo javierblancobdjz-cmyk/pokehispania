@@ -72,7 +72,7 @@
 			"y": 0,
 			"a": "alburquerque",
 			"ax": 10,
-			"ay": 14,
+			"ay": 24,
 			"dir": "arriba"
 		},
 		{
@@ -80,7 +80,7 @@
 			"y": 0,
 			"a": "alburquerque",
 			"ax": 11,
-			"ay": 14,
+			"ay": 24,
 			"dir": "arriba"
 		},
 		{
@@ -88,7 +88,7 @@
 			"y": 0,
 			"a": "alburquerque",
 			"ax": 12,
-			"ay": 14,
+			"ay": 24,
 			"dir": "arriba"
 		},
 		{

@@ -52,9 +52,9 @@ SALIDAS
 21,31 -> badajoz 71,1 abajo
 22,31 -> badajoz 72,1 abajo
 23,31 -> badajoz 73,1 abajo
-3,0 -> alburquerque 10,14 arriba
-4,0 -> alburquerque 11,14 arriba
-5,0 -> alburquerque 12,14 arriba
+3,0 -> alburquerque 10,24 arriba
+4,0 -> alburquerque 11,24 arriba
+5,0 -> alburquerque 12,24 arriba
 // Las casas: cada puerta lleva a su interior (14-12: casa que se ve, casa en la que se entra).
 3,14 -> cortijo 4,6 arriba
 // El encinar de la montanera (15-12): juego de bellotas y jabalíes; no lleva a ningún otro sitio.

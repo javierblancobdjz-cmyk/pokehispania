@@ -1843,20 +1843,20 @@
 		"tendera_alburquerque": {
 			"nombre": "la tendera del puesto",
 			"mapa": "alburquerque",
-			"x": 9,
-			"y": 8
+			"x": 8,
+			"y": 10
 		},
 		"abuelo_alburquerque": {
 			"nombre": "el abuelo de la cuesta",
 			"mapa": "alburquerque",
-			"x": 15,
-			"y": 8
+			"x": 16,
+			"y": 9
 		},
 		"nino_alburquerque": {
 			"nombre": "el niño de la plaza",
 			"mapa": "alburquerque",
-			"x": 20,
-			"y": 12
+			"x": 12,
+			"y": 15
 		},
 		"guardia_puente": {
 			"nombre": "el guardia civil del puente",

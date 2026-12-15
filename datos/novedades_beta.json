@@ -1,5 +1,11 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.41": [
+		{"que": "Alburquerque, rehecho en cuesta", "donde": "Alburquerque entero: entra desde la dehesa, por abajo.", "mirar": "Tres terrazas con dos bancales de piedra, el castillo en su peña, plaza con fuente y naranjos.", "mapa": "alburquerque 11,23"},
+		{"que": "Bancales y cuestas", "donde": "Los dos muros de piedra que cruzan el pueblo; cada uno tiene dos cuestas de escalones.", "mirar": "El bancal se baja de un salto; para subir hay que ir por la cuesta. Se llega a todo.", "mapa": "alburquerque 11,19"},
+		{"que": "El castillo, donde estaba", "donde": "Arriba a la izquierda: escalera de piedra, cartel, patio con la guardesa.", "mirar": "Se sigue descansando en el patio y se despierta ahí al perder en la dehesa o la sierra.", "mapa": "alburquerque 4,6"},
+		{"que": "Cuatro casas blancas", "donde": "Corchero y la cuesta arriba; pastores y Sabina en la terraza de en medio.", "mirar": "De dos plantas, con rejas, balcón y puerta verde. Sus interiores son los de antes."}
+	],
 	"0.6.40": [
 		{"que": "Cáceres, con otro aspecto", "donde": "Cáceres entera, sin mover nada de sitio: mismas calles, puertas y gente.", "mirar": "Casas de granito de dos plantas, con rejas, balcones y chimenea. El palacio, con portada.", "mapa": "caceres 12,28"},
 		{"que": "Mercadillo en la plaza", "donde": "Plaza de Cáceres: dos puestos, cada uno delante de un vecino, y una farola.", "mirar": "Los puestos no se atraviesan y se sigue cruzando la plaza. Al mirarlos dicen qué venden.", "mapa": "caceres 11,13"},

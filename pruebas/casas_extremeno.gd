@@ -199,7 +199,7 @@ func cuantos(id: String) -> int:
 	return Partida.cuantos(id)
 
 const NUEVAS := [
-	["casa_corchero", "alburquerque", 15, 3], ["casa_cuesta", "alburquerque", 12, 7], ["casa_sabina", "alburquerque", 22, 10], ["casa_pastores", "alburquerque", 2, 11],
+	["casa_corchero", "alburquerque", 15, 3], ["casa_cuesta", "alburquerque", 12, 7], ["casa_sabina", "alburquerque", 25, 16], ["casa_pastores", "alburquerque", 2, 16],
 	["casa_cantero", "alcantara", 6, 10], ["casa_benita", "alcantara", 22, 10], ["casa_nicasio", "alcantara", 25, 15], ["casa_lucrecia", "alcantara", 4, 17],
 	["casa_marcial", "merida", 22, 20], ["casa_maestra", "merida", 34, 12], ["cortijo", "dehesa_norte", 3, 14]]
 ## Castúo ligero (fichas de personajes, 14-12): nada de las formas fuertes que Javier quitó. Giros sueltos sí valen
