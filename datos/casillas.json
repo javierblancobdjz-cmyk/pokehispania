@@ -503,6 +503,18 @@
 			"Un torreón redondo, con sus almenas. Por este lado no tiene puerta."
 		]
 	},
+	"ǻ": {
+		"sprite": "casillas/alamo",
+		"base": ".",
+		"color": "6fae5a",
+		"solido": true,
+		"alto": true,
+		"nombre": "álamo de ribera",
+		"mirar": [
+			"Un álamo blanco. Las hojas son verdes por arriba y blancas por debajo: con el aire, el árbol entero parpadea.",
+			"Un álamo de la ribera. Crece deprisa y con los pies cerca del agua."
+		]
+	},
 	"&": {
 		"sprite": "casillas/carrizo",
 		"base": ".",
@@ -682,7 +694,9 @@
 	"á": {
 		"sprite": "casillas/calzada",
 		"color": "b6bfc0",
-		"nombre": "calzada"
+		"puente": true,
+		"pretil_lados": true,
+		"nombre": "calzada de puente (con pretil a los lados)"
 	},
 	"ŋ": {
 		"sprite": "casillas/valla_obras",
@@ -1088,7 +1102,9 @@
 	"ŕ": {
 		"sprite": "casillas/calzada",
 		"color": "b6bfc0",
-		"nombre": "calzada"
+		"puente": true,
+		"pretil_lados": true,
+		"nombre": "calzada de puente (con pretil a los lados)"
 	},
 	"ð": {
 		"sprite": "casillas/fachada_bar",

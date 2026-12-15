@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.42": [
+		{"que": "Pretil en el Puente de Palmas", "donde": "Badajoz, el puente largo del oeste. Crúzalo andando.", "mirar": "Un pretil de piedra a cada lado, de punta a punta. Se cruza igual que antes.", "mapa": "badajoz 12,9"},
+		{"que": "Álamos en la ribera", "donde": "Orilla del Guadiana al pie de la Alcazaba, y las dos orillas del río.", "mirar": "Árboles altos y estrechos de tronco blanco entre el carrizal. Dibujo nuevo; no se atraviesan.", "mapa": "badajoz 28,16"}
+	],
 	"0.6.41": [
 		{"que": "Alburquerque, rehecho en cuesta", "donde": "Alburquerque entero: entra desde la dehesa, por abajo.", "mirar": "Tres terrazas con dos bancales de piedra, el castillo en su peña, plaza con fuente y naranjos.", "mapa": "alburquerque 11,23"},
 		{"que": "Bancales y cuestas", "donde": "Los dos muros de piedra que cruzan el pueblo; cada uno tiene dos cuestas de escalones.", "mirar": "El bancal se baja de un salto; para subir hay que ir por la cuesta. Se llega a todo.", "mapa": "alburquerque 11,19"},
