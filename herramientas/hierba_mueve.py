@@ -6,7 +6,7 @@ Son ficheros de texto como los demás: después se pueden retocar a mano (si se 
 Uso: python3 herramientas/hierba_mueve.py      Solo biblioteca estándar."""
 import os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MATAS = {"jara": "G", "carrizo": "Y", "cesped_alto": "v"}   # nombre -> color de la brizna que salta
+MATAS = {"jara": "G", "carrizo": "Y", "cesped_alto": "v", "hierba_petalos": "v"}   # nombre -> color de la brizna que salta
 PIEDRAS = ["cueva_pedregal"]
 
 def leer(nombre):

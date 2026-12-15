@@ -1,0 +1,434 @@
+// Mapa nuevo del Valle del Jerte: el Laberinto de los cerezos (propuesta de Claude, 14-12-2026, pedido de Javier: «un mapa lleno de cerezos con pruebas,
+// con entrenadores que casi ni te veas, una especie de laberinto en el que los cerezos te tapen y solo te dejen ver un poquito»). APROBADO POR JAVIER (solo beta).
+// Textos PROVISIONALES. Casillas nuevas: Ć cerezo en flor (alto, no se pisa), ć copa de cerezo que SE PISA y tapa al jugador, č hierba alta con pétalos (saltan alimañas),
+// ø hierba que no se pisa (debajo del Cerezo Abuelo). Sin niebla (Javier, 23:32). El cerezo es el diseño de Javier (34x30; Cerezo Abuelo 88x77). v6: mezcla (pasillos de 2 con tramos de 1), claro grande y jefe legendario (la Vieja del Cerezo, búho real); al ganarle se abre un pasadizo de cerezos.
+// DECISIÓN DE JAVIER 14-12 23:55: «La mezcla pero ponle un pasadizo que está cerrado y no se puede pasar con cerezos que se abre y se revela cuando ya se ha pasado al jefe. Mételo en la beta con cualquier jefe. Un legendario cualquiera». Solo beta.
+nombre: Laberinto de los cerezos
+rotulo: LABERINTO DE LOS CEREZOS
+interior: no
+region: jerte
+al_perder: cabezuela 14,15 abajo
+hierba č: cerezal
+al_entrar: El cerezal se cierra a tu alrededor. Huele a flor y a miel, y entre las ramas no se ve el final.
+al_entrar_bandera: visto_laberinto_cerezos
+
+MAPA
+   0         1         2         3         4 
+   012345678901234567890123456789012345678901
+00 099099990909990999999909999909909900099909
+01 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ0
+02 9Ć......Ćč.čč...Ćčč.ččĆćć.čč.čč....čč.ččĆ0
+03 9Ć......čč.čč...Ćčč.ččĆćć.čč.Ćč....čč.ččĆ9
+04 9ĆĆĆĆ..ĆĆĆĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆĆĆĆ..Ć0
+05 0Ć...Ć.Ćčč.čĆ...ĆččĆ..Ćčč...ĆččĆćć.Ćč...Ć9
+06 9Ć.Ć...Ćčč.čč...ĆččĆ..Ćčč.Ć.ĆččĆćć.čč...Ć9
+07 9Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆ..Ć..Ć..Ć..ĆĆĆĆććĆĆĆĆ..Ć9
+08 0Ć...čč.ččĆčč.čč....čč.ččĆčč.ćććććĆ...ĆčĆ9
+09 9Ć...Ćč.ĆčĆčč.čč....čč.čĆĆčč.ćććććĆ...ččĆ9
+10 9Ć..Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆ9
+11 9Ć...ččĆ...ččĆččĆĆĆ.......ĆĆĆčč.ččĆčč...Ć0
+12 9Ć...čĆĆ...ččĆĆčĆĆ..øøøøø..ĆĆčč.ččĆčč...Ć0
+13 0Ć,,ĆĆĆĆĆĆĆ..Ć..Ć...øøøøø...Ć..ĆĆĆĆ..Ć..Ć9
+14 ,,,,...Ć...čč.ččĆ...øøøøø..........ĆčĆččĆ9
+15 ,,.....Ć...čč.ččĆ...........Ć......ččĆččĆ9
+16 ,,.....ĆĆĆĆĆĆĆĆĆĆ...........Ć..ĆĆĆĆĆĆĆ..Ć9
+17 9Ć..........................ĆĆ.Ćčč.čč.čĆĆ9
+18 9ĆĆ.........................Ć..Ćčč.čč.ččĆ9
+19 9ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆ...........Ć..Ć..ĆĆĆĆ..Ć9
+20 0Ćčč....ććććć...Ć..........ĆĆćććććĆččĆččĆ0
+21 9Ćčč....ććććć...ĆĆĆ.......ĆĆĆćććććĆččĆččĆ9
+22 0Ć..ĆĆĆĆ..ĆććĆ..ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆććĆ..Ć..Ć9
+23 9Ćčč.ččĆ...ććĆĆ.Ć...čč.čč.ččĆććććć.čč.ččĆ9
+24 9ĆčĆ.ĆčĆ...ććĆ..Ć...čč.čĆ.ččĆććććć.čĆ.ččĆ0
+25 9Ć..ĆĆĆĆĆĆĆććĆ..Ć..ĆĆĆĆĆĆĆ..ĆććĆĆĆĆĆĆĆĆĆĆ9
+26 0ĆččĆććććććććĆĆčĆččĆćććććććććććĆćć.čč..ĆĆ9
+27 9ĆččĆććććććććĆččĆčĆĆćććććććććććĆćć.čč...Ć0
+28 9Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆććĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć0
+29 9Ć..Ć...ććććććććććććććććć.čč.ćććććććććććĆ9
+30 9Ć..ĆĆ..ććććććććććććććććć.čĆ.ćććććććććććĆ9
+31 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+32 999909900990990999009909099999999999999090
+FIN
+
+SALIDAS
+0,14 -> cabezuela 30,14 izquierda
+0,15 -> cabezuela 30,15 izquierda
+0,16 -> cabezuela 30,16 izquierda
+
+COSAS
+// ---- los escondidos: seis entrenadores en el camino bueno, cada uno DEBAJO del techo de copas (no se les ve hasta el «!»). PROVISIONAL
+COSA 12,24
+tipo: npc
+sprite: personas/hortelano
+id: cuadrillero_flor
+nombre: el cuadrillero escondido
+guion: combate
+vista: 3
+mira: arriba
+especie: gazapin
+nivel: 17
+mote: Pétalo
+equipo: patirroja:17:Rabito
+perras: 150
+texto: Cuadrillero: ¡Te he visto yo antes que tú a mí! Debajo de un cerezo en flor no te encuentra ni tu madre.
+texto_gana: Cuadrillero: En marzo el valle entero se pone blanco. Dicen que parece que ha nevado... pero huele a miel.
+
+COSA 5,27
+tipo: npc
+sprite: personas/pastora
+id: cuadrillera_ambrunes
+nombre: la cuadrillera de las ambrunesas
+guion: combate
+vista: 3
+mira: derecha
+especie: crotora
+nivel: 17
+mote: Ambrunesa
+equipo: perdigon:17:Rabona
+perras: 160
+texto: Cuadrillera: Chsss. Aquí se viene callao, que las abejas trabajan.
+texto_gana: Cuadrillera: La ambrunesa es la picota de aquí de toda la vida: se coge sin rabito, por eso le dicen picota.
+
+COSA 15,30
+tipo: npc
+sprite: personas/mozo
+id: mozo_ramas
+nombre: el mozo de las ramas
+guion: combate
+vista: 3
+mira: izquierda
+especie: jaralagarto
+nivel: 18
+mote: Verdín
+equipo: hozon:18:Hocicón
+perras: 170
+texto: Mozo: Llevo tres días aquí dentro. ¿Tú sabes salir? Pues primero me ganas.
+texto_gana: Mozo: Un truco: los cerezos de las esquinas tienen la corteza más gastada. Por ahí pasa la gente.
+
+COSA 24,30
+tipo: npc
+sprite: personas/nino
+id: nino_escondite
+nombre: el niño del escondite
+guion: combate
+vista: 3
+mira: izquierda
+especie: gazapin
+nivel: 18
+mote: Saltacerezas
+equipo: patirroja:18:Pío
+perras: 180
+texto: Niño: ¡Te pillé! Aquí jugamos al escondite y siempre gano yo.
+texto_gana: Niño: Mi abuela dice que el Cerezo Abuelo ya daba cerezas cuando ella era chica como yo.
+
+COSA 30,23
+tipo: npc
+sprite: personas/tomasa
+id: injertadora
+nombre: la injertadora
+guion: combate
+vista: 3
+mira: abajo
+especie: perdigon
+nivel: 18
+mote: Púa
+equipo: crotora:18:Yema | jaralagarto:18:Corteza
+perras: 190
+texto: Injertadora: Un cerezo bueno se hace pegando una ramita buena a un tronco fuerte. Eso es injertar. Y esto es pelear.
+texto_gana: Injertadora: Todos los cerezos del valle llevan injerto. Si no, darían cerezas pequeñas y amargas, como las silvestres.
+
+COSA 29,21
+tipo: npc
+sprite: personas/vecino
+id: capataz_flor
+nombre: el capataz del cerezal
+guion: combate
+vista: 3
+mira: derecha
+especie: hozon
+nivel: 19
+mote: Escardao
+equipo: crotora:19:Urraca | gazapin:19:Brinco
+perras: 200
+texto: Capataz: Hasta el Cerezo Abuelo no llega cualquiera. Enséñame lo que traes.
+texto_gana: Capataz: Sigue. La tía Remedios guarda la entrada del claro y no deja pasar sin miel.
+
+// ---- las cuatro colmenas de corcho, en los callejones más lejanos (dos, además, debajo de una copa). PROVISIONAL
+COSA 24,2
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+texto: Una colmena de corcho, de las de antes. Dentro zumba todo. Te llevas un panal para la tía Remedios: 1 de 4.
+
+COSA 33,11
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+texto: Otra colmena de corcho. Las abejas ni te miran: están ocupadas con la flor. Otro panal: 2 de 4.
+
+COSA 32,27
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+texto: Colmena de corcho escondida bajo las ramas. Huele a miel de cerezo. Otro panal: 3 de 4.
+
+COSA 21,26
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+texto: La última colmena. Sin abejas no habría cerezas: son ellas las que llevan el polen de flor en flor. Panal: 4 de 4.
+
+// ---- dos que guardan colmenas (en callejones; se pueden evitar). PROVISIONAL
+COSA 23,2
+tipo: npc
+sprite: personas/botanica
+id: apicultora
+nombre: la apicultora del velo
+guion: combate
+vista: 2
+mira: derecha
+especie: patirroja
+nivel: 18
+mote: Zángano
+equipo: gazapin:18:Obrera
+perras: 150
+texto: Apicultora: ¡Quieto! Que me espantas las abejas. ¿Vienes a por miel? Pues se gana.
+texto_gana: Apicultora: Una abeja visita cientos de flores al día. Sin ellas, los cerezos darían cuatro cerezas mal contadas.
+
+COSA 33,26
+tipo: npc
+sprite: personas/nino_tirachinas
+id: nieto_remedios
+nombre: el nieto de la tía Remedios
+guion: combate
+vista: 2
+mira: derecha
+especie: perdigon
+nivel: 18
+mote: Zumbón
+equipo: crotora:18:Melero
+perras: 150
+texto: Nieto: Esta colmena la vigilo yo. Mi abuela me da una perra por cada intruso.
+texto_gana: Nieto: Vale, llévate el panal. Pero no le digas a mi abuela que me has ganao.
+
+// ---- premios en otros callejones (dos ocultos)
+COSA 30,5
+tipo: objeto
+objeto: caldo
+
+COSA 36,20
+tipo: objeto
+objeto: unguento
+oculto: si
+
+COSA 12,9
+tipo: objeto
+objeto: red_fina
+oculto: si
+
+COSA 5,15
+tipo: cartel
+sprite: casillas/cartel
+rotulo: Laberinto de los cerezos
+texto: LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna.
+
+// ---- entrada
+COSA 5,17
+tipo: npc
+sprite: personas/guarda
+id: guarda_cerezal
+nombre: el guarda del cerezal
+texto: Guarda: Ahí dentro los cerezos se cierran tanto que no ves más allá de tus narices. Y hay gente escondida debajo de las copas, ojo.|Guarda: Si te pierdes, sigue la pared con una mano y no la sueltes. Tarde o temprano, sales.
+
+// ---- prueba: los cuatro panales de las colmenas de corcho. La tía Remedios tapa la entrada del claro hasta que se los llevas. PROVISIONAL
+COSA 28,14
+tipo: prueba
+sprite: personas/abuela_petra
+id: tia_remedios
+nombre: la tía Remedios, la colmenera
+bloquea: si
+se_aparta: 26,15
+pide: panal x4
+premio: caldo:2
+texto: Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vacías. Tráeme cuatro panales de mis colmenas de corcho, que las tengo desperdigás por todo el cerezal.
+texto_cumple: Tía Remedios: ¡Cuatro panales! Miel de flor de cerezo, clarita como el sol. Anda, pasa. Y no hagas ruido en el claro, que en el hueco del Cerezo Abuelo vive la Vieja.
+texto_despues: Tía Remedios: Las colmenas se ponen en los cerezos cuando florecen. Las abejas se llevan la miel y los cerezos se llevan las cerezas: todos contentos.
+
+// ---- JEFE LEGENDARIO: la Vieja del Cerezo, un búho real (granduque) muy viejo que vive en el hueco del Cerezo Abuelo. Uno contra uno, sin red (como el Viejo del Risco). Nivel 22, MEDIDO el 15-12 con pruebas/medir_jefes.gd (casos vieja_cerezo): a 24, con ocelín se ganaban 4 de 15 hasta con equipo mejor; a 22, 13 de 15 (5 con equipo justo); con chapotín 12-14; con las iniciales de fuego, 15 de 15 a los dos niveles. Al ganarle: recuerdo pluma_vieja_cerezo (objeto nuevo, clase recuerdo) y se abre el pasadizo. Después queda dormida en el hueco (invisible). PROVISIONAL
+COSA 22,16
+tipo: npc
+sprite: alimanas/granduque
+id: vieja_cerezo
+nombre: la Vieja del Cerezo
+guion: combate
+entrada: jefe
+si_no_bandera: vencido_vieja_cerezo
+especie: granduque
+nivel: 22
+mote: la Vieja del Cerezo
+ataques: ululato | vuelo_silencioso | garra_sigilosa | presa_nocturna
+aviso_red: A la Vieja del Cerezo no se la captura: es la dueña del claro.
+cuaderno: visto
+recuerdo: pluma_vieja_cerezo
+texto: En el hueco del Cerezo Abuelo se abren dos ojos naranjas, grandes como cerezas maduras. | Es la Vieja del Cerezo, un búho real tan viejo que, cuentan, ya anidaba aquí cuando plantaron el árbol. | Despliega las alas. No piensa dejarte quedarte en su claro sin más.
+texto_gana: La Vieja del Cerezo se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada. | Ulula una vez, grave, y todo el cerezal se queda en silencio. | Al oeste del claro, dos cerezos viejos crujen y se apartan: detrás se abre un pasadizo bajo las copas. | En la hierba, a tus pies, ha caído una pluma parda con rayas negras.
+texto_pierde: Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. La Vieja sigue ahí dentro, esperando.
+
+COSA 22,16
+tipo: invisible
+si_bandera: vencido_vieja_cerezo
+texto: En el hueco del Cerezo Abuelo duerme la Vieja. De vez en cuando abre un ojo, te mira y lo vuelve a cerrar.
+
+// ---- el Cerezo Abuelo (dibujo grande 88x77, apoyado en las 5x3 casillas ø de 20,12-24,14)
+COSA 22,14
+tipo: cartel
+sprite: casillas/cerezo_abuelo
+rotulo: 
+texto: El Cerezo Abuelo. Más de cien años, dicen. El tronco no lo abrazan ni tres niños de la mano.
+
+// ---- EL PASADIZO DE LOS CEREZOS VIEJOS (pedido de Javier): x7-16, filas 17-18, hierba.
+// Lo tapan entero 20 cerezos que son paso_oculto con el dibujo del cerezo (uno en cada casilla): parece cerezal cerrado. Al vencer a la Vieja (vencido_vieja_cerezo) desaparecen todos a la vez y aparece el pasadizo: atajo del claro a la entrada. Si el motor no muestra texto_abre con una bandera, el aviso ya va en texto_gana.
+COSA 16,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 16,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 15,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 15,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 14,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 14,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 13,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 13,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 12,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 12,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 11,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 11,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 10,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 10,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 9,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 9,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 8,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 8,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 7,17
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+COSA 7,18
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vencido_vieja_cerezo
+texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
+texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+MIRAR
+1,1-40,31 Ć: Un cerezo en flor. Las ramas de uno se enredan con las del de al lado: por aquí no se pasa.|Cerezo injertado. Abajo, en el tronco, se ve el bulto donde le pegaron la rama buena.
+1,1-40,31 ć: Ramas de cerezo, bajas y cerradas. Por debajo se puede pasar agachado.
+20,12-24,14 ø: El Cerezo Abuelo. Más de cien años, dicen.

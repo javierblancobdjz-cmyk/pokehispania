@@ -1,0 +1,14 @@
+// Copa de cerezo que SE PISA: el jugador pasa por debajo y la copa le tapa (se pinta encima de él, un poco más grande que la casilla, como las copas de los árboles altos). Propuesta 14-12-2026.
+....kkkkkkkk....
+..kklllllfffkk..
+.kllllwlffwfwpk.
+klllwllwfffffppk
+kllffwffflffpppk
+klffflwwffffpppk
+kffffffffffppppk
+kwflffffpffppppk
+kfwfffpffpVppVVk
+kffpffwppppppppk
+.kffpfpppppVppk.
+..kkppppppppkk..
+....kkkkkkkk....

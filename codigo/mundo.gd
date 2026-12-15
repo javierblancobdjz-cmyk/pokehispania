@@ -1373,6 +1373,109 @@ func _pintar_casilla(l: String, p: Vector2) -> void:
 	else:
 		draw_rect(Rect2(p, Vector2(T, T)), Color(str(c.get("color", "ff00ff"))))
 
+## El dibujo de una casilla alta: el suyo o, si la casilla trae «variantes» (datos/casillas.json), uno de ellos,
+## siempre el mismo en cada sitio (los cerezos del Jerte: tres dibujos mezclados).
+func _textura_alta(c: Dictionary, x: int, y: int) -> Texture2D:
+	var v: Array = c.get("variantes", [])
+	if not v.is_empty():
+		var n := _azar(x, y, 7) % (v.size() + 1)
+		if n > 0:
+			var tv := Arte.textura(str(v[n - 1]))
+			if tv != null:
+				return tv
+	return Arte.textura(str(c.get("sprite", "")))
+
+# ---------------------------------------------------------------- techo de copas (Laberinto de los cerezos)
+## Las casillas con «techo» (la copa de cerezo «ć») SE PISAN, pero su copa y la parte de arriba de los árboles altos
+## de al lado se pintan ENCIMA del jugador y de la gente, como un techo seguido. A quien va debajo se le adivina,
+## medio transparente; a los que están escondidos debajo no se les ve hasta que saltan con su «!».
+const TECHO_VELADO := 0.45   ## cuánto se ve a quien va debajo del techo (0 = nada, 1 = entero)
+const PARTE_COPA := 0.6      ## qué parte de arriba del dibujo de un árbol alto es copa (el resto es tronco)
+var _techo_de := ""          ## mapa del que se sabe si tiene techo
+var _techo_hay := false
+
+func mapa_con_techo() -> bool:
+	if _techo_de != mapa_id:
+		_techo_de = mapa_id
+		_techo_hay = false
+		var letras := {}
+		for l in Datos.casillas:
+			if typeof(Datos.casillas[l]) == TYPE_DICTIONARY and Datos.casillas[l].get("techo", false):
+				letras[l] = true
+		if not letras.is_empty():
+			for f in mapa.get("filas", []):
+				for l in letras:
+					if str(f).contains(l):
+						_techo_hay = true
+	return _techo_hay
+
+func hay_techo(x: int, y: int) -> bool:
+	return casilla(x, y).get("techo", false)
+
+## ¿Va el jugador debajo del techo? (donde está o la casilla de la que viene, mientras anda)
+func bajo_techo() -> bool:
+	return mapa_con_techo() and (hay_techo(jx, jy) or hay_techo(int(round(pos_visual.x / T)), int(round(pos_visual.y / T))))
+
+## Las piezas del techo que caen en ese trozo de mapa: [{"x", "y", "copa": bool, "r": Rect2 en el mapa (sin cámara)}].
+## «copa» = casilla de techo; si no, es un árbol alto vecino, del que solo se pinta la copa (su parte de arriba).
+func piezas_techo(x0: int, y0: int, x1: int, y1: int) -> Array:
+	var res: Array = []
+	if not mapa_con_techo():
+		return res
+	var px := T / 16.0
+	for y in range(y0 - 1, y1 + 3):
+		for x in range(x0 - 2, x1 + 3):
+			var c: Dictionary = casilla(x, y)
+			if c.get("techo", false):
+				# La copa es la del árbol que diga la casilla («copa_de»: la letra de un árbol alto), a su tamaño y
+				# centrada encima: con las de al lado hace un techo seguido. Sin «copa_de», su propio dibujo, ampliado.
+				var arbol: Dictionary = Datos.casillas.get(str(c.get("copa_de", "")), {})
+				var tex := _textura_alta(arbol, x, y) if not arbol.is_empty() else Arte.textura(str(c.get("sprite", "")))
+				if tex == null:
+					continue
+				if arbol.is_empty():
+					var tam := Vector2(tex.get_width(), tex.get_height()) * px * 1.75
+					res.append({"x": x, "y": y, "copa": true, "tex": tex, "parte": 1.0, "r": Rect2(Vector2(x, y) * T + Vector2(T / 2.0, T * 0.42) - tam / 2.0, tam)})
+				else:
+					var tam := Vector2(tex.get_width(), tex.get_height() * PARTE_COPA) * px
+					res.append({"x": x, "y": y, "copa": true, "tex": tex, "parte": PARTE_COPA, "r": Rect2(Vector2(x, y) * T + Vector2(T / 2.0, T * 0.4) - tam / 2.0, tam)})
+			elif c.get("alto", false):
+				var vecina := false
+				for v in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]:
+					if hay_techo(x + v.x, y + v.y):
+						vecina = true
+						break
+				var ta := _textura_alta(c, x, y)
+				if not vecina or ta == null or ta.get_width() == ta.get_height():
+					continue
+				var tam2 := Vector2(ta.get_width(), ta.get_height()) * px
+				res.append({"x": x, "y": y, "copa": false, "tex": ta, "parte": PARTE_COPA, "r": Rect2(Vector2(x, y) * T + Vector2(T / 2.0 - tam2.x / 2.0, T - tam2.y), Vector2(tam2.x, tam2.y * PARTE_COPA))})
+	return res
+
+func _pintar_techo(cam: Vector2, x0: int, y0: int, x1: int, y1: int, pj: Vector2) -> void:
+	if not mapa_con_techo():
+		return
+	for pz in piezas_techo(x0, y0, x1, y1):
+		var r: Rect2 = pz["r"]
+		var tex: Texture2D = pz["tex"]
+		draw_texture_rect_region(tex, Rect2(r.position - cam, r.size), Rect2(0, 0, tex.get_width(), roundf(tex.get_height() * float(pz["parte"]))))
+	var velo := Color(1, 1, 1, TECHO_VELADO)
+	# El entrenador que acaba de ver al jugador (o que viene andando hacia él) también se adivina.
+	for o in [_alerta, _anda_cosa]:
+		if o == null:
+			continue
+		if not hay_techo(int(o["x"]), int(o["y"])) and not is_same(o, _anda_cosa):
+			continue
+		var ruta := str(o.get("sprite", ""))
+		var to := Arte.textura(ruta)
+		if to != null:
+			var po: Vector2 = (_anda_pos if is_same(o, _anda_cosa) else Vector2(o["x"], o["y"]) * T) - cam
+			draw_texture_rect(to, _rect_cosa(o, ruta, to, po), false, velo)
+		if is_same(_alerta, _anda_cosa):
+			break
+	if bajo_techo():
+		_pintar_jugador(pj, velo)
+
 ## Número fijo para cada casilla: el mismo adorno sale siempre en el mismo sitio.
 func _azar(x: int, y: int, sal: int = 0) -> int:
 	return abs((x * 73856093) ^ (y * 19349663) ^ ((sal + mapa_id.hash()) * 83492791)) % 100
@@ -1429,18 +1532,21 @@ func _pintar_polvo(cam: Vector2) -> void:
 		draw_rect(Rect2(base + Vector2(cx - px, arriba), Vector2(2.0 * px, 2.0 * px)), claro)
 		draw_rect(Rect2(base + Vector2(cx + lado * 3.0 * px - 0.5 * px, arriba - k * px * 0.5), Vector2(px, px)), claro)
 
-func _pintar_jugador(pj: Vector2) -> void:
+func _pintar_jugador(pj: Vector2, tinte: Color = Color.WHITE) -> void:
 	if bool(_vuelo.get("sin_jugador", false)):
 		return  # va subido en el ave: lo pinta Vuelo.pintar
 	var px := T / 16.0
 	if _saltando:
-		_pintar_sombra(pj, altura_salto())
+		if tinte == Color.WHITE:
+			_pintar_sombra(pj, altura_salto())
 		pj.y -= roundf(altura_salto() / px) * px
 	elif moviendo and fase_paso() == 0:
 		pj.y -= px  # balanceo: con los pies juntos, entre paso y paso, el cuerpo sube un punto
 	var tj := Arte.textura(dibujo_jugador())
 	if tj != null:
-		UI.sprite(self, tj, pj, float(T) / tj.get_width(), dir == "derecha")
+		UI.sprite(self, tj, pj, float(T) / tj.get_width(), dir == "derecha", tinte)
+	elif tinte != Color.WHITE:
+		draw_rect(Rect2(pj + Vector2(10, 4), Vector2(T - 20, T - 8)), Color(0.25, 0.56, 0.75, tinte.a))
 	else:
 		draw_rect(Rect2(pj + Vector2(10, 4), Vector2(T - 20, T - 8)), Color("3f8fc0"))
 		draw_rect(Rect2(pj + Vector2(8, 0), Vector2(T - 16, 12)), Color("e0a030"))
@@ -1746,8 +1852,8 @@ func _draw() -> void:
 		for x in range(x0, x1 + 1):
 			var l := _letra_vista(x, y)
 			var p := Vector2(x, y) * T - cam
-			if exterior and Datos.casillas.get(l, {}).get("alto", false):
-				_pintar_casilla(str(Datos.casillas[l].get("base", ".")), p)  # el árbol se pinta luego, por filas
+			if exterior and (Datos.casillas.get(l, {}).get("alto", false) or Datos.casillas.get(l, {}).get("techo", false)):
+				_pintar_casilla(str(Datos.casillas[l].get("base", ".")), p)  # el árbol se pinta luego, por filas; la copa que se pisa, al final (techo)
 			else:
 				_pintar_casilla(l, p)
 			if exterior:
@@ -1813,7 +1919,7 @@ func _draw() -> void:
 				var c: Dictionary = Datos.casillas.get(_letra_vista(x, y), {})
 				if not c.get("alto", false):
 					continue
-				var tex := Arte.textura(str(c.get("sprite", "")))
+				var tex := _textura_alta(c, x, y)
 				if tex == null:
 					continue
 				var grande: float = T * (1.3 + 0.12 * (_azar(x, y, 5) % 3))
@@ -1842,6 +1948,7 @@ func _draw() -> void:
 		if th != null:
 			var tw := th.get_size()
 			draw_texture_rect_region(th, Rect2(pj + Vector2(0, T * 0.62), Vector2(T, T * 0.38)), Rect2(0, tw.y * 0.62, tw.x, tw.y * 0.38))
+	_pintar_techo(cam, x0, y0, x1, y1, pj)
 	if not mapa.get("interior", false) and Datos.es_de_noche():
 		draw_rect(Rect2(Vector2.ZERO, pantalla), Color(0.04, 0.07, 0.28, 0.42))
 	if bool(mapa.get("oscuro", false)):

@@ -29,9 +29,9 @@
 		"Ehhhbh,,,hhhhhhhhhhhWWPWWW,,,jjE",
 		"Ehhhhh,,,hhhhhhhhhh,,,,,,,,,,jjE",
 		"Ehhhhh,,,,,,RkRRRRk,,,,,,,,,,jjE",
-		"Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,hhE",
-		"Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,..E",
-		"Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,..E",
+		"Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,,,,",
+		"Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,,,,",
+		"Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,,,,",
 		"Ehhhhhhhhh,,RRRRRRRRhhjjjjjjjjjE",
 		"EhTTTTTTTh,,RRRRRRRRhhjjjjjjjjjE",
 		"EhTTTTTTTh,,hhhhhhhhhhjjjjjjjjjE",
@@ -43,6 +43,30 @@
 		"EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 	],
 	"salidas": [
+		{
+			"x": 31,
+			"y": 14,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 14,
+			"dir": "derecha"
+		},
+		{
+			"x": 31,
+			"y": 15,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 15,
+			"dir": "derecha"
+		},
+		{
+			"x": 31,
+			"y": 16,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 16,
+			"dir": "derecha"
+		},
 		{
 			"x": 0,
 			"y": 3,

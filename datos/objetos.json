@@ -26,5 +26,10 @@
 		"nombre": "Pincel del lince",
 		"clase": "recuerdo",
 		"descripcion": "Un mechón negro de la oreja del Viejo del Risco, enganchado en una jara. Al lince no se le tiene: se le deja vivir."
+	},
+	"pluma_vieja_cerezo": {
+		"nombre": "Pluma de la Vieja del Cerezo",
+		"clase": "recuerdo",
+		"descripcion": "Una pluma parda con rayas negras, suave como la flor del cerezo. La soltó la Vieja del Cerezo, el búho real que vive en el hueco del Cerezo Abuelo."
 	}
 }

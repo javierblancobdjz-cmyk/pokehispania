@@ -27,9 +27,9 @@ MAPA
 11 Ehhhbh,,,hhhhhhhhhhhWWPWWW,,,jjE
 12 Ehhhhh,,,hhhhhhhhhh,,,,,,,,,,jjE
 13 Ehhhhh,,,,,,RkRRRRk,,,,,,,,,,jjE
-14 Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,hhE
-15 Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,..E
-16 Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,..E
+14 Ehhbhh,,,,,,RRRRRRRRhhhhhh,,,,,,
+15 Ehhhhh,,,,,,RRRRRRRR,,,,,,,,,,,,
+16 Ehhhhhhhhh,,RRRFRRRR,,,,,,,,,,,,
 17 Ehhhhhhhhh,,RRRRRRRRhhjjjjjjjjjE
 18 EhTTTTTTTh,,RRRRRRRRhhjjjjjjjjjE
 19 EhTTTTTTTh,,hhhhhhhhhhjjjjjjjjjE
@@ -42,6 +42,9 @@ MAPA
 FIN
 
 SALIDAS
+31,14 -> laberinto_cerezos 1,14 derecha
+31,15 -> laberinto_cerezos 1,15 derecha
+31,16 -> laberinto_cerezos 1,16 derecha
 0,3 -> valle_jerte 38,1 izquierda
 0,4 -> valle_jerte 38,2 izquierda
 0,5 -> valle_jerte 38,3 izquierda

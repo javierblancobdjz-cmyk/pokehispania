@@ -819,5 +819,38 @@
 			"nivel_min": 5,
 			"nivel_max": 6
 		}
+	],
+	"cerezal": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "patirroja",
+			"peso": 32,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 18,
+			"nivel_max": 19
+		},
+		{
+			"id": "granduque",
+			"peso": 4,
+			"nivel_min": 18,
+			"nivel_max": 19,
+			"solo_noche": true
+		}
 	]
 }

@@ -1,5 +1,10 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.6.9": [
+		{"que": "Laberinto de los cerezos", "donde": "Mapa nuevo al este de Cabezuela del Valle. Te llevo a la entrada.", "mirar": "Que debajo de las copas se te adivine y que los escondidos te salten con su «!».", "mapa": "laberinto_cerezos 4,15"},
+		{"que": "La Vieja del Cerezo", "donde": "En el claro del Cerezo Abuelo, pasada la tía Remedios (pide cuatro panales).", "mirar": "Si el búho, a nivel 22, te parece fácil o difícil. No se le puede lanzar la red.", "mapa": "laberinto_cerezos 22,18"},
+		{"que": "Pasadizo de los cerezos viejos", "donde": "Al oeste del claro, filas de cerezos cerradas. Se abren al ganar a la Vieja.", "mirar": "Que antes no se pase y que después quede un atajo hasta la entrada.", "mapa": "laberinto_cerezos 17,17"}
+	],
 	"0.6.8": [
 		{"que": "Charla del acceso adelantado", "donde": "Botón «Charla» arriba a la derecha, jugando. La ven las partidas marcadas y tú.", "mirar": "Que se lean bien los mensajes, con su sitio, y los tuyos a la derecha.", "mapa": "badajoz 33,49"},
 		{"que": "Avisos fijados", "donde": "En la Charla, pulsa «Aviso fijado» y envía. Les sale arriba en amarillo y en una tira al entrar.", "mirar": "Que el aviso quede arriba y que el mensaje normal no se fije.", "mapa": "badajoz 33,49"},

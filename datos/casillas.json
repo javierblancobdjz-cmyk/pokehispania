@@ -1210,5 +1210,35 @@
 		"base": "ǡ",
 		"color": "5f4833",
 		"nombre": "estante extremadura (sobre suelo tienda)"
+	},
+	"Ć": {
+		"sprite": "casillas/cerezo",
+		"base": ".",
+		"color": "f29bb0",
+		"solido": true,
+		"alto": true,
+		"nombre": "cerezo en flor",
+		"mirar": [
+			"Un cerezo en flor."
+		],
+		"variantes": [
+			"casillas/cerezo_b",
+			"casillas/cerezo_c"
+		]
+	},
+	"ć": {
+		"sprite": "casillas/copa_cerezo",
+		"base": ".",
+		"color": "f29bb0",
+		"nombre": "copa de cerezo que se pisa (tapa)",
+		"techo": true,
+		"copa_de": "Ć"
+	},
+	"č": {
+		"sprite": "casillas/hierba_petalos",
+		"base": ".",
+		"color": "58ad4e",
+		"encuentro": true,
+		"nombre": "hierba alta con pétalos"
 	}
 }

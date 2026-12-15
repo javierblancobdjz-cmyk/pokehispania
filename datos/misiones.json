@@ -2554,6 +2554,72 @@
 			"x": 6,
 			"y": 1
 		},
+		"cuadrillero_flor": {
+			"nombre": "el cuadrillero escondido",
+			"mapa": "laberinto_cerezos",
+			"x": 12,
+			"y": 24
+		},
+		"cuadrillera_ambrunes": {
+			"nombre": "la cuadrillera de las ambrunesas",
+			"mapa": "laberinto_cerezos",
+			"x": 5,
+			"y": 27
+		},
+		"mozo_ramas": {
+			"nombre": "el mozo de las ramas",
+			"mapa": "laberinto_cerezos",
+			"x": 15,
+			"y": 30
+		},
+		"nino_escondite": {
+			"nombre": "el niño del escondite",
+			"mapa": "laberinto_cerezos",
+			"x": 24,
+			"y": 30
+		},
+		"injertadora": {
+			"nombre": "la injertadora",
+			"mapa": "laberinto_cerezos",
+			"x": 30,
+			"y": 23
+		},
+		"capataz_flor": {
+			"nombre": "el capataz del cerezal",
+			"mapa": "laberinto_cerezos",
+			"x": 29,
+			"y": 21
+		},
+		"apicultora": {
+			"nombre": "la apicultora del velo",
+			"mapa": "laberinto_cerezos",
+			"x": 23,
+			"y": 2
+		},
+		"nieto_remedios": {
+			"nombre": "el nieto de la tía Remedios",
+			"mapa": "laberinto_cerezos",
+			"x": 33,
+			"y": 26
+		},
+		"guarda_cerezal": {
+			"nombre": "el guarda del cerezal",
+			"mapa": "laberinto_cerezos",
+			"x": 5,
+			"y": 17
+		},
+		"tia_remedios": {
+			"nombre": "la tía Remedios",
+			"mapa": "valdepasillas_bloque",
+			"x": 6,
+			"y": 3
+		},
+		"vieja_cerezo": {
+			"nombre": "la Vieja del Cerezo",
+			"mapa": "laberinto_cerezos",
+			"x": 22,
+			"y": 16
+		},
 		"profesora": {
 			"nombre": "la Profesora Encina",
 			"mapa": "laboratorio",
@@ -3355,12 +3421,6 @@
 		"v6_c72_vecino": {
 			"nombre": "la Conchi",
 			"mapa": "v6_c72",
-			"x": 6,
-			"y": 3
-		},
-		"tia_remedios": {
-			"nombre": "la tía Remedios",
-			"mapa": "valdepasillas_bloque",
 			"x": 6,
 			"y": 3
 		},

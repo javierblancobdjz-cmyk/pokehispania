@@ -1,0 +1,17 @@
+// hierba_petalos agitándose hacia la derecha (dibujo 2 de 2 de la hierba que se mueve; sale de herramientas/hierba_mueve.py)
+......v......v..
+.....v....v.....
+.....lf..vvu...v
+....vvu.vvvu..vv
+....vuf.wvuu.lvu
+..vvuuvvuuuvvull
+..vluuvvuuwvuuuv
+..vuuuvvuuvuuuvv
+..vuuvfuuuvfuvuf
+.vuwvuuDuvuuuvwu
+.wuDfuuDuuuDuvuD
+.fuDuuDDuuDDwuuD
+.uDDDlDDDwDDDuDD
+.DDD.DDD.DDD.DD.
+................
+................
