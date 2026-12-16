@@ -3778,12 +3778,6 @@
 			"x": 8,
 			"y": 3
 		},
-		"v6_c50_vecino": {
-			"nombre": "el Toñín",
-			"mapa": "v6_c50",
-			"x": 6,
-			"y": 3
-		},
 		"v6_c51_vecino": {
 			"nombre": "el Paquito",
 			"mapa": "v6_c51",
