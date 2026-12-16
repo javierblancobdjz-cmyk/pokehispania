@@ -206,7 +206,6 @@ SALIDAS
 93,46 -> v6_c47 5,7 arriba
 95,46 -> v6_c48 5,7 arriba
 34,49 -> v6_c49 5,7 arriba
-35,49 -> v6_c50 5,7 arriba
 40,49 -> v6_c51 5,7 arriba
 44,49 -> v6_c52 5,7 arriba
 51,49 -> v6_c53 5,7 arriba
@@ -514,11 +513,6 @@ id: v6_senora_migas_38
 nombre: una señora
 texto: Señora: Aquí se hacía el mercado. Los martes sigue viniendo gente a vender, y los demás días a mirar los soportales.
 
-COSA 42,27
-tipo: cosa
-sprite: personas/cabezudo_alcalde
-texto: Cabezudo: ¡Que te pillo! | … | Es broma, hombre. Hasta Carnaval no salimos a correr. Estamos ensayando.
-
 COSA 43,27
 tipo: npc
 sprite: personas/tia_paca
@@ -575,11 +569,6 @@ sprite: personas/profesora
 id: v6_profesora_46
 nombre: una señora
 texto: Señora: La torre de ahí arriba es la de Espantaperros. Cuentan que su campana sonaba tan fuerte que los perros salían corriendo.
-
-COSA 47,28
-tipo: cosa
-sprite: personas/cabezuda_abuela
-texto: Cabezuda: Soy la abuela de los cabezudos. Debajo va mi nieto, que es el único que aguanta el peso. | En Carnaval corremos detrás de los chiquininos. Hoy no: hoy se pasea.
 
 COSA 75,28
 tipo: cosa

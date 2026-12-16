@@ -156,7 +156,6 @@ SALIDAS
 21,41 -> casa 4,6 arriba
 21,57 -> v6_c49 5,7 arriba
 22,49 -> v6_c33 5,7 arriba
-22,57 -> v6_c50 5,7 arriba
 23,53 -> v6_c42 5,7 arriba
 24,61 -> churreria 5,7 arriba
 27,49 -> v6_c34 5,7 arriba

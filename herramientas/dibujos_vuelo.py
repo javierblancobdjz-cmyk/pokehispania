@@ -84,7 +84,7 @@ def buho(k):
     elipse(g, 23, 18, 9, 5, 'b')
     elipse(g, 23, 18, 9, 5, 't', lambda x, y: y >= 20)
     linea(g, 12, 17, 15, 18, 'B', 2)                           # cola corta
-    elipse(g, 33, 14, 5, 5, 'b')                               # cabezón
+    elipse(g, 33, 14, 5, 5, 'b')                               # cabeza
     linea(g, 30, 9, 31, 7, 'B'); linea(g, 35, 9, 36, 7, 'B')   # penachos
     elipse(g, 35, 13, 1.6, 1.6, 'Y'); pon(g, 35, 13, 'k')      # ojo
     pon(g, 38, 15, 'A'); pon(g, 38, 16, 'A')                   # pico
@@ -96,7 +96,7 @@ def buho(k):
 AVES = {
     'ciguena': (lambda k: ciguena(k, 'w', 'w', 'w', 'w', 'e'), 'cigüeña blanca: cuerpo blanco, plumas largas negras, pico y patas rojos'),
     'ciguena_negra': (lambda k: ciguena(k, 'e', 'w', 'e', 'e', 'A'), 'cigüeña negra: cuerpo oscuro, tripa blanca, pico y patas rojos'),
-    'buho': (lambda k: buho(k), 'búho real: pardo, cabezón, con penachos'),
+    'buho': (lambda k: buho(k), 'búho real: pardo, de cabeza grande, con penachos'),
 }
 
 if __name__ == '__main__':
