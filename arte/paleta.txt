@@ -44,3 +44,7 @@ x fcdbe8
 X d6588f
 z f7b3cf
 Z 4a2a22
+// Piel oscura (Jorge, 16-12): tono, sombra y pelo
+N 8a5636
+O 5e3822
+E 241812

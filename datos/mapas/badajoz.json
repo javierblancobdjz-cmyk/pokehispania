@@ -26,11 +26,11 @@
 		"90ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ",
 		"iǻẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ&&&&ǻ&&&&ẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ.&&&ǻ&&.&ẅẅẅẅẅẅ,,,rňẅ&",
 		"^E~~ǒǒǒǧ§§§ǧǧǧ§§§,,,,,,,,,,,,,,,,,,,,,,,,,,,ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒňǎE",
-		"0^~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒ8TTT8ǒǒǒǒǒ,,,ǒ~ǎE",
-		"^ǻ~ňǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒTTTTTǒǒǒǒǒ,,,ǒ~ǎE",
-		"iE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRAƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒŶŷŶŷŶǒǒǒǒǒ,,,ǒ~ǎE",
-		"Ei~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmmmmmmmmmmHmmmmmmmmRAƯƯǒǒǒǒǒ§§,§§ǒǒǒǒǒǒǒŷŷPŷŷǒǒǒǒǒ,,,ǒňǎE",
-		"Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmi§§§§..8TTTT8.Yi§mRAƯƯǒǒǒǒǒǒǒ,,ǒǒǒ,ǒ,,,,,,,,ǒǒǒ,ǒ,,,ǒ~ǎE",
+		"0^~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒǒǒǒ§§§§§ǒ§§§§§ǒ8TTT8ǒǒǒǒǒ,,,ǒ~ǎE",
+		"^ǻ~ňǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒǒǒǒ§§§§§ǒ§§§§§ǒTTTTTǒǒǒǒǒ,,,ǒ~ǎE",
+		"iE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRAƯƯǒǒǒǒǒ§§§§§ǒ§§§§§ǒŶŷŶŷŶǒǒǒǒǒ,,,ǒ~ǎE",
+		"Ei~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmmmmmmmmmmHmmmmmmmmRAƯƯǒǒǒǒǒ§§,§§ǒ§§,§§ǒŷŷPŷŷǒǒǒǒǒ,,,ǒňǎE",
+		"Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmi§§§§..8TTTT8.Yi§mRAƯƯǒǒǒǒǒǒǒ,,ǒǒǒ,,,,,,,,,,ǒǒǒ,ǒ,,,ǒ~ǎE",
 		"EE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKRm§§iY§..TTTTTT.YYYmRKƯƯǒǒǒǒǒǒǒǒ,,,,,,,ǒǒǒǒǒǒǒ,,,ǒǒ,,,ǒ~ǎE",
 		"E9~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARHY§YYi..ŶŷŶŷŶŷ.YYYHRAƯƯǒǒǒǒǒ~~~~~ǒǒ,,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE",
 		"Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARm§§§Y§..ŷ6đ6ŷŷ.§iimRAƯƯǒǒǒǒ~~~~~~~ǒǒ,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE",
@@ -175,6 +175,14 @@
 			"a": "ayuntamiento",
 			"ax": 5,
 			"ay": 7,
+			"dir": "arriba"
+		},
+		{
+			"x": 57,
+			"y": 20,
+			"a": "zapateria_jorge",
+			"ax": 4,
+			"ay": 6,
 			"dir": "arriba"
 		}
 	],
@@ -1168,7 +1176,7 @@
 			"si_no_bandera": "zapatillas_regaladas",
 			"texto": [
 				"La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura?",
-				"Baja por la Plaza de España hasta la calle de abajo, la ancha. Por allí anda la Fermina con unas zapatillas que le quedan chicas."
+				"Vete a la zapatería de Jorge, en la Plaza de los Vecinos, al lado de tu casa. La del toldo a rayas, que no tiene pérdida."
 			]
 		},
 		{
@@ -1180,30 +1188,7 @@
 			"nombre": "la Juani",
 			"si_bandera": "zapatillas_regaladas",
 			"texto": [
-				"La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas."
-			]
-		},
-		{
-			"x": 36,
-			"y": 63,
-			"tipo": "npc",
-			"sprite": "personas/vecino",
-			"id": "vecina_zapatillas",
-			"nombre": "la Fermina",
-			"guion": "regalo",
-			"objeto": "zapatillas",
-			"bandera": "zapatillas_regaladas",
-			"vista": 3,
-			"mira": "izquierda",
-			"texto": [
-				"La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas.",
-				"Para ti, chacho, que tienes pinta de andar mucho."
-			],
-			"texto_como": [
-				"Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio."
-			],
-			"texto_despues": [
-				"La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante."
+				"La Juani: ¡Anda, zapatillas nuevas! Esas son de las de Jorge, que se le nota la mano en el nudo."
 			]
 		},
 		{
@@ -1398,6 +1383,17 @@
 			"si_no_bandera": "riada_palmas",
 			"texto": [
 				"Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme."
+			]
+		},
+		{
+			"x": 55,
+			"y": 20,
+			"tipo": "cosa",
+			"sprite": "casillas/zapateria_jorge",
+			"ancla": "esquina",
+			"texto": [
+				"Zapatería de Jorge. En el escaparate, zapatillas de todos los colores.",
+				"Un cartelito en el cristal: «Se ponen, se atan y se sale andando. Arreglos de suelas»."
 			]
 		}
 	],

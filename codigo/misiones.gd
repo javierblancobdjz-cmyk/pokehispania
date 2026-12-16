@@ -241,6 +241,8 @@ func completar(P, m: Dictionary) -> void:
 		Partida.poner_bandera(str(m["bandera"]))
 	for r in m.get("recompensa", []):
 		Partida.sumar(str(r["objeto"]), int(r["cuantos"]))
+		if str(Datos.objetos.get(str(r["objeto"]), {}).get("clase", "")) == "calzado":
+			Partida.datos["corriendo"] = true  # las zapatillas de Jorge (16-12): te las pone él, sales con ellas puestas
 	if m["tipo"] == "capturar" and bool(m.get("suelta", false)):
 		# Capturar para marcar y soltar: la alimaña se va, pero queda en el Cuaderno con su marca.
 		Partida.soltar(str(m.get("alimana", "")))

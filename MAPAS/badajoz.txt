@@ -32,11 +32,11 @@ MAPA
 14 90ẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅẅáááẅẅẅẅ
 15 iǻẅẅẅẅẅẅẅẅŕŕŕŕŕẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ&&&&ǻ&&&&ẅẅẅẅẅẅẅẅ&&ǻ&&&&ǻ.&&&ǻ&&.&ẅẅẅẅẅẅ,,,rňẅ&
 16 ^E~~ǒǒǒǧ§§§ǧǧǧ§§§,,,,,,,,,,,,,,,,,,,,,,,,,,,ǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒňǎE
-17 0^~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒ8TTT8ǒǒǒǒǒ,,,ǒ~ǎE
-18 ^ǻ~ňǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒTTTTTǒǒǒǒǒ,,,ǒ~ǎE
-19 iE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRAƯƯǒǒǒǒǒ§§§§§ǒǒǒǒǒǒǒŶŷŶŷŶǒǒǒǒǒ,,,ǒ~ǎE
-20 Ei~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmmmmmmmmmmHmmmmmmmmRAƯƯǒǒǒǒǒ§§,§§ǒǒǒǒǒǒǒŷŷPŷŷǒǒǒǒǒ,,,ǒňǎE
-21 Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmi§§§§..8TTTT8.Yi§mRAƯƯǒǒǒǒǒǒǒ,,ǒǒǒ,ǒ,,,,,,,,ǒǒǒ,ǒ,,,ǒ~ǎE
+17 0^~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧưưưưưưưưưưưưưHưưưưưưưưưưưưǒǒǒǒǒ§§§§§ǒ§§§§§ǒ8TTT8ǒǒǒǒǒ,,,ǒ~ǎE
+18 ^ǻ~ňǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAHAAKAAAAKAKƯƯǒǒǒǒǒ§§§§§ǒ§§§§§ǒTTTTTǒǒǒǒǒ,,,ǒ~ǎE
+19 iE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRAƯƯǒǒǒǒǒ§§§§§ǒ§§§§§ǒŶŷŶŷŶǒǒǒǒǒ,,,ǒ~ǎE
+20 Ei~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmmmmmmmmmmHmmmmmmmmRAƯƯǒǒǒǒǒ§§,§§ǒ§§,§§ǒŷŷPŷŷǒǒǒǒǒ,,,ǒňǎE
+21 Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARmi§§§§..8TTTT8.Yi§mRAƯƯǒǒǒǒǒǒǒ,,ǒǒǒ,,,,,,,,,,ǒǒǒ,ǒ,,,ǒ~ǎE
 22 EE~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮKRm§§iY§..TTTTTT.YYYmRKƯƯǒǒǒǒǒǒǒǒ,,,,,,,ǒǒǒǒǒǒǒ,,,ǒǒ,,,ǒ~ǎE
 23 E9~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARHY§YYi..ŶŷŶŷŶŷ.YYYHRAƯƯǒǒǒǒǒ~~~~~ǒǒ,,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
 24 Eǻ~~ǒǧǧǧǧǧǧǧǧǧǧǧǧǧƮARm§§§Y§..ŷ6đ6ŷŷ.§iimRAƯƯǒǒǒǒ~~~~~~~ǒǒ,ǒǒ§§§§§§§§ǒǒǒ,,,ǒ~ǎE
@@ -101,6 +101,7 @@ SALIDAS
 31,24 -> museo 4,6 arriba
 39,49 -> catedral 4,7 arriba
 30,49 -> ayuntamiento 5,7 arriba
+57,20 -> zapateria_jorge 4,6 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -691,7 +692,7 @@ sprite: personas/frutera
 id: juani_san_juan
 nombre: la Juani
 si_no_bandera: zapatillas_regaladas
-texto: La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura? | Baja por la Plaza de España hasta la calle de abajo, la ancha. Por allí anda la Fermina con unas zapatillas que le quedan chicas.
+texto: La Juani: ¿Con esas alpargatas vas a recorrer Extremadura, criatura? | Vete a la zapatería de Jorge, en la Plaza de los Vecinos, al lado de tu casa. La del toldo a rayas, que no tiene pérdida.
 
 COSA 34,51
 tipo: npc
@@ -699,21 +700,7 @@ sprite: personas/frutera
 id: juani_san_juan
 nombre: la Juani
 si_bandera: zapatillas_regaladas
-texto: La Juani: ¡Anda, las zapatillas de la Fermina! Te quedan mejor que a ella, pero no se lo digas.
-
-COSA 36,63
-tipo: npc
-sprite: personas/vecino
-id: vecina_zapatillas
-nombre: la Fermina
-guion: regalo
-objeto: zapatillas
-bandera: zapatillas_regaladas
-vista: 3
-mira: izquierda
-texto: La Fermina: ¡Oye, tú! Me he comprado estas zapatillas y me quedan chicas. | Para ti, chacho, que tienes pinta de andar mucho.
-texto_como: Para ponértelas o quitártelas, toca el botón de las Zapatillas. Puestas vas al trote; quitadas, despacio.
-texto_despues: La Fermina: ¿Qué tal las zapatillas? A mí me hacían rozadura; a ti te van como un guante.
+texto: La Juani: ¡Anda, zapatillas nuevas! Esas son de las de Jorge, que se le nota la mano en el nudo.
 
 COSA 32,53
 tipo: npc
@@ -844,6 +831,12 @@ id: remigio
 nombre: Remigio, el barquero
 si_no_bandera: riada_palmas
 texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
+
+COSA 55,20
+tipo: cosa
+sprite: casillas/zapateria_jorge
+ancla: esquina
+texto: Zapatería de Jorge. En el escaparate, zapatillas de todos los colores. | Un cartelito en el cristal: «Se ponen, se atan y se sale andando. Arreglos de suelas».
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

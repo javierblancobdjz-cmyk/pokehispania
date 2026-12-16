@@ -1364,5 +1364,14 @@
 			"Agua clara. En el fondo se ven piedras y algo que se mueve."
 		],
 		"nombre": "agua lisa (sin nenúfares ni piedras sueltas)"
+	},
+	"ẑ": {
+		"sprite": "casillas/estanteria_zapatillas",
+		"color": "5e3d20",
+		"solido": true,
+		"nombre": "estantería de zapatillas",
+		"mirar": [
+			"Zapatillas de todos los colores, por números. Las del 38 se acaban las primeras."
+		]
 	}
 }
