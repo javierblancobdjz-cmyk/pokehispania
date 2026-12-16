@@ -1373,5 +1373,14 @@
 		"mirar": [
 			"Una capilla lateral, con su retablito y su reja. Huele a cera y a siglos."
 		]
+	},
+	"ẑ": {
+		"sprite": "casillas/estanteria_zapatillas",
+		"color": "5e3d20",
+		"solido": true,
+		"nombre": "estantería de zapatillas",
+		"mirar": [
+			"Zapatillas de todos los colores, por números. Las del 38 se acaban las primeras."
+		]
 	}
 }
