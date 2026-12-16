@@ -1,0 +1,52 @@
+// Zapatería de Jorge (16-12, Javier): en la Plaza de los Vecinos, entre tu casa y la espartería. Jorge te pone las zapatillas.
+// Mapa «zapateria_jorge». Una letra por casilla. Qué es cada letra: python3 herramientas/mapas.py leyenda (o MAPAS/LEEME.md).
+// Las líneas que empiezan por // son notas. Las casillas se cuentan desde 0: columna, fila.
+
+nombre: Zapatería de Jorge
+rotulo: ZAPATERÍA DE JORGE
+interior: si
+region: badajoz
+
+MAPA
+   0123456789
+00 xxxxxxxxxx
+01 xẑẑẑssẑẑẑx
+02 xssssssssx
+03 xMMsssssẑx
+04 xssssssssx
+05 xsssssssẑx
+06 xssssssssx
+07 xxxxaaxxxx
+FIN
+
+SALIDAS
+// columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
+4,7 -> badajoz 57,21 abajo
+5,7 -> badajoz 57,21 abajo
+
+COSAS
+// Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
+
+COSA 4,2
+tipo: npc
+sprite: personas/jorge
+id: jorge
+nombre: Jorge
+guion: regalo
+objeto: zapatillas
+bandera: zapatillas_regaladas
+texto: Jorge: ¡Buenas! Tú vives en la casa nueva, ¿no? Siéntate ahí, que esas alpargatas están pidiendo jubilación. | A ver ese pie… Un 38, clavado. Toma: de suela gorda, para piedra y para barro. | Jorge: Ya está. Doble nudo, que en la dehesa las zarzas tiran de los cordones.
+texto_como: Con las zapatillas puestas vas al trote. Para quitártelas o ponértelas, toca el botón de las Zapatillas (o la tecla C).
+texto_despues: Jorge: ¿Qué tal van? Si se te abre la suela, me las traes y te las coso. Aquí no se tira nada.
+
+COSA 1,1
+tipo: invisible
+texto: Zapatillas para correr, para el monte y para el colegio. Todas atadas por pares, para que no se pierda ninguna.
+
+COSA 2,3
+tipo: invisible
+texto: El mostrador. Una caja de cordones de colores, un calzador largo y una libreta de arreglos.
+
+COSA 8,5
+tipo: invisible
+texto: Un espejo bajito, a la altura de los pies. Te miras las zapatillas un buen rato.

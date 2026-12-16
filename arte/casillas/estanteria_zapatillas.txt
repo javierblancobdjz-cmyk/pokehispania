@@ -1,0 +1,17 @@
+// Estantería de zapatillas de la tienda de Jorge (16x16)
+kkkkkkkkkkkkkkkk
+kBBBBBBBBBBBBBBk
+kbbkkbbkkkbbbkkb
+kbkjjkkoowkkCCwb
+kbkwwwkwwwkwwwkb
+kBBBBBBBBBBBBBBk
+kbbkkbbbkkbbkkbb
+kbkXXwkkggkkyywb
+kbkwwwkwwwkwwwkb
+kBBBBBBBBBBBBBBk
+kbbbkkbbbkkbbbkb
+kbkkCCkkkjjwkbbb
+kbkwwwkkwwwwkbbb
+kBBBBBBBBBBBBBBk
+kBbbbbbbbbbbbbBk
+kkkkkkkkkkkkkkkk
