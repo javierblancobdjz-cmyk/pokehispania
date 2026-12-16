@@ -209,8 +209,6 @@ SUELTOS = {
  'pavo_real': ['Un pavo real. Abre la cola como si te hiciera un favor.', 'Un pavo real. Te mira de arriba abajo y sigue a lo suyo.', 'Un pavo real. Suelta un grito que se oye en Portugal.',
                'Una pava. Más discreta que el pavo, y por eso vive más tranquila.', 'Un pavo real subido donde no debe. Nadie se atreve a decírselo.'],
  'toro': ['Un toro bravo. Está lejos, detrás de la cerca, y aun así impone.'],
- 'cabezudo_alcalde': ['Cabezudo: ¡Que te pillo! | … | Es broma, hombre. Hasta Carnaval no salimos a correr. Estamos ensayando.', 'Cabezudo: Con esta cabeza no veo por dónde piso. Si me caigo, me levantas, ¿eh?'],
- 'cabezuda_abuela': ['Cabezuda: Soy la abuela de los cabezudos. Debajo va mi nieto, que es el único que aguanta el peso. | En Carnaval corremos detrás de los chiquininos. Hoy no: hoy se pasea.'],
 }
 COSAS_TXT = {
  'farola': ['Una farola. De noche tiene salamanquesas alrededor de la luz, cazando mosquitos.', 'Una farola de hierro. Alguien ha atado en ella una bicicleta hace mucho.', 'Una farola. Todavía está apagada.'],
