@@ -69,6 +69,16 @@ func zona(a: Array) -> Rect2:
 func tocar(p: Vector2) -> void:
 	F.dedo_baja(p)
 	F.dedo_sube(p)
+## Un toque como los del móvil: entra por la ventana y pasa por _input.
+func toque_real(p: Vector2) -> void:
+	var q: Vector2 = F.get_global_transform_with_canvas() * Vector2(F.ox + p.x * F.S, p.y * F.S)
+	for b in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.index = 0
+		e.pressed = b
+		e.position = q
+		get_viewport().push_input(e, true)
+		await cuadros(2)
 func pasa(seg: float) -> void:
 	for i in int(seg / 0.02):
 		if F.vista == "juego" and F.estado == "jugando": F.avanzar(0.02)
@@ -118,7 +128,8 @@ func _correr() -> void:
 	F = Feria.montar(P, "badajoz", false, 7)
 	F.manual = true
 	await cuadros(2)
-	tocar(zona(["jugar", "puente"]).get_center())
+	await toque_real(zona(["jugar", "puente"]).get_center())
+	ok(F.vista == "juego" and F.id == "puente" and F.estado == "jugando", "con un toque de pantalla de verdad se empieza a jugar")
 	for i in 16:
 		var top: Dictionary = F.g["pila"].back()
 		F.g["mov"]["x"] = top["x"] + (2.0 if i % 4 != 3 else 12.0)
