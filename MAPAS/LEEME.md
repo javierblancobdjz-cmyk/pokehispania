@@ -156,6 +156,7 @@ texto: Puesto de campo. | No tocar las muestras.
 | `texto` | Lo que dice. La barra `|` pasa de pantalla. |
 | `si_bandera` / `si_no_bandera` | Solo está si se ha cumplido (o si no se ha cumplido) algo. Las banderas las ponen las misiones. |
 | `guion` | Algo especial: `tienda`, `arca`, `combate`… |
+| `escena: abre_paso`, `escena_posa`, `texto_escena`, `escena_fin` | Con `guion: combate`: al ganar, una escena con cartelitos en la que se apartan los `paso_oculto` que piden `vencido_<id>` (la del Laberinto de los cerezos). `escena_posa: 22,10` es la casilla a la que vuela quien ha perdido; `texto_escena`, los cinco cartelitos separados con `|`; `escena_fin`, el último. Sirve para cualquier otro atajo: `codigo/abre_paso.gd`. |
 | `especie`, `nivel`, `mote`, `perras`, `texto_gana`, `texto_despues`, `aviso_red` | Con `guion: combate`: contra qué alimaña, a qué nivel, cuántas perras da y qué se dice. |
 | `ataques` | Con `guion: combate`: los ataques que usan todas las del combate (también las de `equipo`), separados por `|` (si no se pone, los de su ficha a ese nivel). |
 | `al_perder` | Con `guion: combate`: dónde despierta el jugador si pierde, `mapa columna,fila dirección` (si no se pone, en casa). |

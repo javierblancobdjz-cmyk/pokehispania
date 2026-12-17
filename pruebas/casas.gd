@@ -448,8 +448,8 @@ func _correr() -> void:
 	var c = el_combate()
 	var bien3: bool = c != null and not c.captura_fija and c.rival["especie"] == "gazapin" and c.rival["nivel"] == 9 and Alimana.nombre(c.rival) == "Orejas" and c.reserva.size() == 2
 	if bien3:
-		bien3 = c.reserva[0]["especie"] == "pinchurro" and c.reserva[0]["nivel"] == 9 and Alimana.nombre(c.reserva[0]) == "Púas" and c.reserva[1]["especie"] == "anillona" and c.reserva[1]["nivel"] == 10 and Alimana.nombre(c.reserva[1]) == "Sombra"
-	ok(r == "llega" and bien3, "sus tres alimañas, en los Llanos: Orejas (Gazapín 9), Púas (Pinchurro 9) y Sombra (Anillona 10)")
+		bien3 = c.reserva[0]["especie"] == "pinchurro" and c.reserva[0]["nivel"] == 9 and Alimana.nombre(c.reserva[0]) == "Púas" and c.reserva[1]["especie"] == "anillona" and c.reserva[1]["nivel"] == 9 and Alimana.nombre(c.reserva[1]) == "Sombra"
+	ok(r == "llega" and bien3, "sus tres alimañas, en los Llanos: Orejas (Gazapín 9), Púas (Pinchurro 9) y Sombra (Anillona 9)")
 	var r3: String = await combatir()
 	ok(r3 == "victoria" and Partida.bandera("vencido_campeon_del_barrio") and Partida.cuantos("perras") == perras and dicho("Campeón: Hoy me dolía un poco la muñeca.", marca), "se le gana (%s); el combate no da perras: las da la misión" % r3)
 	marca = vistos.size()

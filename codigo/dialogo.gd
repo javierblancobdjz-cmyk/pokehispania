@@ -302,6 +302,8 @@ func _viejo() -> bool:
 ## «Una foto de boda: …»): hasta tres palabras, sin «. », sin ¡ ¿ ( «, y que no empiece por Un/Una/No. "" si no.
 static func quien(t: String) -> String:
 	var dos := t.find(": ")
+	if t.begins_with("Una voz ") and dos > 0 and dos <= 34:
+		return t.substr(0, dos)  # «Una voz desde lo alto del árbol: …»: de quien habla y no se ve, sí es un nombre
 	if dos <= 0 or dos > 28:
 		return ""
 	var n := t.substr(0, dos)
@@ -312,7 +314,7 @@ static func quien(t: String) -> String:
 	for j in palabras.size() - 1:
 		if palabras[j].ends_with(".") and palabras[j].length() > 4:
 			return ""  # «Parque del Príncipe. Horario»: frase, no nombre (vale «Dra.», «Sr.»)
-	if n.ends_with(".") or palabras.size() > 3 or palabras[0] in ["Un", "Una", "No"]:
+	if n.ends_with(".") or palabras.size() > 3 or palabras[0] in ["Un", "Una", "No", "Atajo"]:
 		return ""
 	return n
 

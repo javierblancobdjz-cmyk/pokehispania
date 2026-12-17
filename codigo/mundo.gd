@@ -4,6 +4,7 @@ extends Node2D
 const Diario = preload("res://codigo/diario.gd")  ## las misiones, en claro: qué, dónde y cuántas llevas
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
+const AbrePaso = preload("res://codigo/abre_paso.gd")  ## la escena de un atajo que se abre al ganar («escena: abre_paso»)
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
@@ -1073,6 +1074,8 @@ func _guion_combate(o: Dictionary) -> void:
 		if res == "derrota" and o.has("texto_pierde"):
 			await P.decir(o["texto_pierde"])  # el Viejo del Risco: «vuelve otra tarde»
 		return
+	var con_escena: bool = AbrePaso.pide(o)
+	var tapaban: Array = AbrePaso.pasos(self, o) if con_escena else []
 	Partida.poner_bandera(b)
 	print("COMBATE vencido ", o.get("id", ""))
 	var texto: Array = (o.get("texto_gana", []) as Array).duplicate()
@@ -1088,7 +1091,8 @@ func _guion_combate(o: Dictionary) -> void:
 	var rec := str(o.get("recuerdo", ""))
 	if rec != "" and Datos.objetos.has(rec) and Partida.cuantos(rec) <= 0:
 		Partida.datos["objetos"][rec] = 1
-		texto.append("Te llevas un recuerdo: %s." % str(Datos.objetos[rec].get("nombre", rec)).to_lower())
+		if not con_escena:  # con escena, lo dice su último cartelito
+			texto.append("Te llevas un recuerdo: %s." % str(Datos.objetos[rec].get("nombre", rec)).to_lower())
 	# «premio: objeto:n» en un combate (15-12): además de las perras, quien pierde da un objeto, una sola vez.
 	var pr := str(o.get("premio", "")).split(":")
 	if pr.size() == 2 and pr[1].strip_edges().is_valid_int():
@@ -1097,8 +1101,13 @@ func _guion_combate(o: Dictionary) -> void:
 	if o.has("texto_cierre"):
 		texto.append_array(o["texto_cierre"])
 	texto.append_array(load("res://codigo/guardianes.gd").al_vencer(o))  # un guardián: lo que se dice y su poder
+	if con_escena:
+		Partida.guardar_solo()  # antes de la escena: si se cierra a mitad, al volver el paso ya está abierto
+		fantasmas = tapaban.map(func(q): return {"o": q, "alfa": 1.0, "mueve": Vector2.ZERO})
 	if not texto.is_empty():
 		await P.decir(texto)
+	if con_escena:
+		await AbrePaso.correr(self, o, tapaban)
 	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)
 	# Si quien pierde tiene una misión que dar en cuanto se le gana (Herminia y su carta), la da ya, sin tener que volver a hablarle.
 	await Misiones._ofrecer(P, str(o.get("id", "")))
@@ -1161,6 +1170,8 @@ func _recolocar_cosas() -> void:
 	_alerta = null
 	_anda_cosa = null
 	Escena.limpiar(self)
+	fantasmas = []
+	mira_a = null
 	for o in mapa.get("objetos", []):
 		if o.has("_x0"):
 			o["x"] = o["_x0"]
@@ -1573,10 +1584,16 @@ func _pintar_oscuridad(pj: Vector2) -> void:
 
 # ---------------------------------------------------------------- pintar
 
+var fantasmas: Array = []    ## cosas que ya no están y aún se ven irse: [{o, alfa, mueve}] (codigo/abre_paso.gd)
+var mira_a: Variant = null   ## centro de la cámara durante una escena (en unidades del mapa); null = el jugador
+func centro_camara() -> Vector2:
+	var vista := pantalla - Vector2(0, tapa)
+	return camara() - desplazo_editor + vista / 2.0
+
 func camara() -> Vector2:
 	var tam := Vector2(ancho, alto) * T
 	var vista := pantalla - Vector2(0, tapa)  # lo que queda a la vista encima del panel táctil
-	var c := pos_visual + Vector2(T, T) / 2.0 - vista / 2.0
+	var c: Vector2 = (mira_a if mira_a != null else pos_visual + Vector2(T, T) / 2.0) - vista / 2.0
 	for eje in 2:
 		if tam[eje] <= vista[eje]:
 			c[eje] = (tam[eje] - vista[eje]) / 2.0
@@ -1902,6 +1919,9 @@ func _adornar(l: String, x: int, y: int, p: Vector2) -> void:
 ## Dónde se pinta el dibujo de una cosa. Los de una casilla (16 × 16) y los de alimañas, en su casilla. Los más grandes
 ## (maqueta v6 de Badajoz), a su tamaño —16 puntos, una casilla— y apoyados en su casilla: centrados, o desde su esquina
 ## inferior izquierda si la cosa dice «ancla: esquina» (los edificios).
+func _pintar_grande(g: Array) -> void:
+	draw_texture_rect(g[1], g[2], false, Color(1.0, 1.0, 1.0, float(g[3]) if g.size() > 3 else 1.0))
+
 func _rect_cosa(o: Dictionary, ruta: String, tex: Texture2D, p: Vector2) -> Rect2:
 	if ruta.begins_with("alimanas/") or (tex.get_width() == 16 and tex.get_height() == 16):
 		return Rect2(p, Vector2(T, T))
@@ -2024,7 +2044,7 @@ var _toca := ""
 var _toca_t := 0
 var _toca_mapa := ""
 func linea_ahora_toca() -> String:
-	if not Partida.ahora_toca_activa() or Juegos.en_juego or Juegos.en_canada(self):
+	if not Partida.ahora_toca_activa() or mira_a != null or Juegos.en_juego or Juegos.en_canada(self):
 		return ""
 	var ahora := Time.get_ticks_msec()
 	if ahora >= _toca_t or _toca_mapa != mapa_id:
@@ -2204,6 +2224,11 @@ func _draw() -> void:
 			draw_circle(c, T * 0.2, UI.OCRE)
 			draw_rect(Rect2(c + Vector2(-T * 0.04, -T * 0.13), Vector2(T * 0.08, T * 0.15)), UI.TINTA)
 			draw_rect(Rect2(c + Vector2(-T * 0.04, T * 0.06), Vector2(T * 0.08, T * 0.07)), UI.TINTA)
+	for f in fantasmas:
+		var rf := str(f["o"].get("sprite", ""))
+		var tf := Arte.textura(rf)
+		if tf != null:
+			grandes.append([int(f["o"]["y"]), tf, _rect_cosa(f["o"], rf, tf, Vector2(f["o"]["x"], f["o"]["y"]) * T - cam + f["mueve"]), float(f["alfa"])])
 	# Las ovejas recogidas van detrás del jugador, por donde ha pasado.
 	_pintar_seguidores(cam)
 	Vida.pintar_sueltas(self, cam)  # mundo vivo: alimañas salvajes a la vista
@@ -2216,11 +2241,11 @@ func _draw() -> void:
 	grandes.sort_custom(func(a, b): return a[0] < b[0])
 	var ig := 0
 	while ig < grandes.size() and grandes[ig][0] < y0:
-		draw_texture_rect(grandes[ig][1], grandes[ig][2], false)  # se apoyan por encima de la pantalla y asoman
+		_pintar_grande(grandes[ig])  # se apoyan por encima de la pantalla y asoman
 		ig += 1
 	for y in range(y0, y1 + 2):
 		while ig < grandes.size() and grandes[ig][0] <= y:
-			draw_texture_rect(grandes[ig][1], grandes[ig][2], false)
+			_pintar_grande(grandes[ig])
 			ig += 1
 		if exterior:
 			for x in range(x0 - 1, x1 + 2):
@@ -2247,7 +2272,7 @@ func _draw() -> void:
 	if not pintado:
 		_pintar_jugador(pj)
 	while ig < grandes.size():
-		draw_texture_rect(grandes[ig][1], grandes[ig][2], false)  # se apoyan por debajo de la pantalla: tapan lo que haya
+		_pintar_grande(grandes[ig])  # se apoyan por debajo de la pantalla: tapan lo que haya
 		ig += 1
 	_pintar_polvo(cam)
 	# La hierba alta tapa los pies

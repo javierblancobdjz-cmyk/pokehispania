@@ -307,7 +307,11 @@ func _correr() -> void:
 	ok(res == "victoria" and Partida.bandera("vencido_vieja_cerezo"), "ganando queda «vencido_vieja_cerezo» (%s)" % res)
 	ok(Partida.cuantos("pluma_vieja_cerezo") == 1 and str(Datos.objetos["pluma_vieja_cerezo"]["clase"]) == "recuerdo", "te llevas el recuerdo: la pluma de la Vieja del Cerezo")
 	ok(str(Partida.datos["cuaderno"].get("granduque", "")) in ["vista", "capturada"], "en el Cuaderno queda vista")
-	ok(dicho("dos cerezos viejos crujen y se apartan", marca), "y se cuenta que al oeste del claro se abre un pasadizo")
+	var seis := ["Farolona se posa en lo alto", "que el pasadizo ya es tuyo", "los cerezos viejos crujen...", "...y se apartan, uno tras otro", "Se ha abierto la vereda", "Atajo abierto: del claro a la salida. Has conseguido: Pluma de la Vieja del Cerezo."]
+	ok(seis.all(func(t): return dicho(t, marca)), "y la escena cuenta en seis cartelitos cómo se abre la vereda")
+	var Dial = load("res://codigo/dialogo.gd")
+	ok(Dial.quien("Una voz desde lo alto del árbol: «Anda»") == "Una voz desde lo alto del árbol" and Dial.quien("Atajo abierto: del claro") == "", "la voz lleva su nombre en la pestaña; «Atajo abierto» no es nadie")
+	ok(M.fantasmas.is_empty() and M.mira_a == null and not M.sin_escena and not M.bloqueado, "al acabar, la cámara vuelve y se puede andar")
 	var en_equipo := false
 	for ind in Partida.datos["equipo"] + Partida.datos["caja"]:
 		if str(ind.get("mote", "")) == "la Vieja del Cerezo":

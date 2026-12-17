@@ -385,14 +385,20 @@
 				"Despliega las alas. No piensa dejarte quedarte en su claro sin más."
 			],
 			"texto_gana": [
-				"Farolona se posa en lo alto del Cerezo Abuelo y te mira con la cabeza ladeada.",
-				"Ulula una vez, grave, y todo el cerezal se queda en silencio.",
 				"Desde lo más alto del árbol, donde no se ve a nadie, baja una voz cascada.",
-				"«Muchos años llevaba Farolona sin perder una pluma. Anda, pasa, que el pasadizo ya es tuyo.»",
-				"«Y apúntalo bien en tu cuaderno, que esto no lo cuenta cualquiera.»",
-				"Al oeste del claro, dos cerezos viejos crujen y se apartan: detrás se abre un pasadizo bajo las copas.",
+				"«Muchos años llevaba Farolona sin perder una pluma. Apúntalo bien en tu cuaderno, que esto no lo cuenta cualquiera.»",
 				"En la hierba, a tus pies, ha caído una pluma parda con rayas negras."
 			],
+			"escena": "abre_paso",
+			"escena_posa": "22,10",
+			"texto_escena": [
+				"Farolona se posa en lo alto del Cerezo Abuelo y ulula una vez, grave. Todo el cerezal calla.",
+				"Una voz desde lo alto del árbol: «Anda, pasa, que el pasadizo ya es tuyo.»",
+				"Al oeste del claro, los cerezos viejos crujen...",
+				"...y se apartan, uno tras otro, como si alguien les hubiera dado permiso.",
+				"Se ha abierto la vereda de los cerezos viejos. Lleva derecha a la entrada del laberinto."
+			],
+			"escena_fin": "Atajo abierto: del claro a la salida.",
 			"texto_pierde": [
 				"Cuando vuelves a mirar, el hueco del Cerezo Abuelo está oscuro. Farolona sigue ahí dentro, esperando."
 			]
