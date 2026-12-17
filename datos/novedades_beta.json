@@ -1,5 +1,13 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.7.3": [
+		{"que": "La zapatería de Jorge", "donde": "Empieza una partida nueva y elige alimaña: Encina te manda a la tienda del toldo, junto a tu casa.", "mirar": "¿Se distingue la tienda en el barrio? ¿Sales al trote?", "mapa": "badajoz 57,21"},
+		{"que": "Texto que se escribe poco a poco", "donde": "Habla con cualquiera. Se cambia en Menú, Ajustes, Velocidad del texto.", "mirar": "¿Va a buen ritmo? Tocar una vez enseña la página entera."},
+		{"que": "La Catedral, sin tropiezos", "donde": "Plaza de España, puerta de la Catedral. Busca a Rosario.", "mirar": "Que no choques con nada que no se vea, y la visita de los seis rincones.", "mapa": "badajoz 39,50"},
+		{"que": "25 puertas en el casco", "donde": "Calle Menacho y alrededores, y la torre de Espantaperros.", "mirar": "Entra y sal de unas cuantas. Vuelven ocho recados que estaban cerrados.", "mapa": "badajoz 35,59"},
+		{"que": "El jaral ya no te echa al bajar", "donde": "Siberia, entrada del sur. Mira las huellas y escucha el cencerro.", "mirar": "Entra sin soltar la flecha de bajar. No he podido oír el cencerro: dime cómo suena.", "mapa": "siberia 10,20"},
+		{"que": "La flecha ya no manda mal", "donde": "Llanos de Cáceres, misión de Ulpiano.", "mirar": "Antes mandaba al Salto del Gitano, adonde aún no se llega."}
+	],
 	"0.7.2": [
 		{"que": "El Badajoz nuevo, primer paso", "donde": "Sal de tu casa, al norte de la ciudad, y date una vuelta entera.", "mirar": "¿Te orientas? ¿Hay algo que no se pueda pisar y lo parezca, o al revés?"},
 		{"que": "La espartería, junto a tu casa", "donde": "La casa amarilla de al lado de la tuya.", "mirar": "Entra, compra algo y sal."},
