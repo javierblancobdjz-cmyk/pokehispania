@@ -479,11 +479,53 @@ func _de_paso(m: Dictionary) -> bool:
 			return false
 	return true
 
+## Dónde está esa persona AHORA. El mismo id puede estar en dos mapas (Ulpiano, en los Llanos y en el Salto del Gitano): la
+## ficha de Datos.personas solo guarda uno, y señalaba un sitio al que aún no se llega (16-12, PRUEBA-PUNTA-A-PUNTA). Se
+## queda con el más cercano andando en el que de verdad está con las marcas de la partida.
+var _sitios := {}      ## id -> [[mapa, cosa], ...]
+var _sitios_de = null
 func _de_persona(id: String) -> Dictionary:
+	if not is_same(_sitios_de, Datos.personas):
+		_sitios_de = Datos.personas
+		_sitios = {}
+		for par in _todos_los_mapas():
+			for o in Datos.mapa(par).get("objetos", []):
+				var de := str(o.get("id", ""))
+				if Datos.personas.has(de):
+					if not _sitios.has(de):
+						_sitios[de] = []
+					_sitios[de].append([par, o])
+	var mapas := {}
+	for s in _sitios.get(id, []):
+		mapas[s[0]] = true
+	if mapas.size() > 1:
+		var cerca := {}
+		var k := 0
+		for par in _mapas_desde(str(Partida.datos.get("mapa", ""))):
+			cerca[par[0]] = k
+			k += 1
+		var mejor := {}
+		var orden := 1 << 30
+		for s in _sitios[id]:
+			var o: Dictionary = s[1]
+			if (o.has("si_bandera") and not Partida.bandera(str(o["si_bandera"]))) or (o.has("si_no_bandera") and Partida.bandera(str(o["si_no_bandera"]))):
+				continue
+			if int(cerca.get(s[0], 1 << 29)) < orden:
+				orden = int(cerca.get(s[0], 1 << 29))
+				mejor = {"mapa": str(s[0]), "x": int(o["x"]), "y": int(o["y"])}
+		if not mejor.is_empty():
+			return mejor
 	var p: Dictionary = Datos.personas.get(id, {})
 	if not p.has("mapa"):
 		return {}
 	return {"mapa": str(p["mapa"]), "x": int(p["x"]), "y": int(p["y"])}
+
+func _todos_los_mapas() -> Array:
+	var r: Array = []
+	for f in DirAccess.get_files_at("res://datos/mapas"):
+		if f.ends_with(".json"):
+			r.append(f.get_basename())
+	return r
 
 func _de_lugar(l: Dictionary) -> Dictionary:
 	if str(l.get("mapa", "")) == "":
@@ -594,6 +636,8 @@ func paso_siguiente(origen: String = "") -> Dictionary:
 				elif not en_marcha and disponible(m):
 					if str(m.get("la_da", "")) != "":
 						d = _de_persona(str(m["la_da"]))
+					elif (m.get("empieza_en", {}) as Dictionary).is_empty():
+						d = _paso_de(m, "activa", origen)  # empieza sola al dar un paso: se señala ya su sitio (el castillo)
 					else:
 						d = _de_lugar(m.get("empieza_en", {}))
 				if not d.is_empty():

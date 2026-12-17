@@ -192,7 +192,7 @@ static func de_mision(m: Dictionary) -> Dictionary:
 	return _cierra(f)
 
 static func _de_quien(id: String) -> Array:
-	var d: Dictionary = Datos.personas.get(id, {})
+	var d: Dictionary = Misiones._de_persona(id)  # donde está ahora, aunque ese id esté en dos mapas (Ulpiano)
 	if d.has("mapa"):
 		return [str(d["mapa"])]
 	var p := _prueba(id)

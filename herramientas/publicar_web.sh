@@ -22,6 +22,8 @@ if [ -z "$ESTABLE_NUEVO" ]; then
   BETA=$((BETA + 1))
   python3 -I herramientas/novedades_beta.py comprobar "${NUM#v}.$BETA" || { echo "No se publica: escribe antes las líneas de la v${NUM#v}.$BETA en datos/novedades_beta.json."; exit 1; }
 fi
+# La historia tiene que poder hacerse entera, en la beta y en la de todos (D-POKEHISPANIA-PRUEBA-PUNTA-A-PUNTA). Si no, no se publica.
+bash herramientas/punta_a_punta.sh || { echo "No se publica: la historia no se puede terminar (mira arriba dónde se corta)."; exit 1; }
 { TZ=Europe/Madrid date '+%d-%m %H:%M'; echo "$NUM"; echo "$BETA"; } > datos/version.txt
 git config user.name "$U"; git config user.email "$ID+$U@users.noreply.github.com"
 git add -A

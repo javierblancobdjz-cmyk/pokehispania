@@ -129,9 +129,9 @@ func _fase1() -> void:
 	comprobar(M.jx == 51 and M.jy == 22, "y se sale delante de tu puerta, al norte de la ciudad (%d,%d)" % [M.jx, M.jy])
 	await andar("abajo", 1)
 	await andar("derecha", 3)
-	# La Fermina regala las zapatillas en la plaza de La Alimaña Inglesa (lo prueba velocidades.gd). Aquí nadie para al jugador.
+	# Las zapatillas las pone Jorge en su tienda, más abajo. Aquí nadie para al jugador.
 	await pasar_textos()
-	comprobar(arriba_pila() == null and not M.bloqueado and Partida.cuantos("zapatillas") == 0, "por las calles del casco nadie para al jugador (las zapatillas se regalan en la plaza de La Alimaña Inglesa)")
+	comprobar(arriba_pila() == null and not M.bloqueado and Partida.cuantos("zapatillas") == 0, "por las calles del casco nadie para al jugador (las zapatillas las pone Jorge en su tienda)")
 	# Sin alimaña no se puede salir por el este: el vecino y las vallas cierran la plazuela de la salida a las Vegas
 	M.cargar_mapa("badajoz", 72, 61, "derecha")
 	await cuadros(4)
@@ -150,9 +150,24 @@ func _fase1() -> void:
 	var eq: Array = Partida.datos["equipo"]
 	comprobar(eq.size() == 1 and eq[0]["especie"] == "ocelin", "se elige una de las tres iniciales y entra en el equipo")
 	comprobar(Partida.cuantos("red") == 0 and Partida.cuantos("perras") == 30 and not Partida.tiene_cuaderno(), "la profesora ya no da redes: da ungüentos y 30 perras, y todavía no hay Cuaderno")
-	comprobar(Misiones.estado("cuaderno_dra_blanco") == "activa", "la profesora da la misión del cuaderno al entregar la inicial")
+	# Desde el 16-12 (D-POKEHISPANIA-ZAPATERIA-JORGE) la profesora manda primero a por las zapatillas y luego da la del cuaderno
+	comprobar(Misiones.estado("las_zapatillas_de_jorge") == "activa" and Misiones.estado("cuaderno_dra_blanco") == "", "la profesora manda a la zapatería de Jorge al entregar la inicial")
 	await andar("abajo", 4)
 	comprobar(M.mapa_id == "badajoz" and M.jx == 64 and M.jy == 28, "se sale del laboratorio")
+	M.cargar_mapa("badajoz", 57, 22, "arriba")
+	await cuadros(4)
+	await andar("arriba", 2)
+	comprobar(M.mapa_id == "zapateria_jorge", "se entra a la zapatería de Jorge (mapa: %s)" % M.mapa_id)
+	await andar("arriba", 4)
+	await pulsar("aceptar")
+	await pasar_textos()
+	comprobar(Partida.tiene_calzado() and Misiones.estado("las_zapatillas_de_jorge") == "hecha", "Jorge te pone las zapatillas")
+	var prof: Dictionary = Datos.personas["profesora"]
+	M.cargar_mapa("laboratorio", int(prof["x"]), int(prof["y"]) + 1, "arriba")
+	await cuadros(4)
+	await pulsar("aceptar")
+	await pasar_textos()
+	comprobar(Misiones.estado("cuaderno_dra_blanco") == "activa", "de vuelta, la profesora da la misión del cuaderno")
 	M.cargar_mapa("badajoz", 72, 60, "derecha")  # por el carril de arriba se llega a la fila de la Dra. Blanco
 	await cuadros(4)
 	await andar("derecha", 5)

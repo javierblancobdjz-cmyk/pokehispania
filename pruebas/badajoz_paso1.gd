@@ -120,7 +120,7 @@ func _correr() -> void:
 			n[que] = int(n.get(que, 0)) + 1
 			if not junto(v, int(o["x"]), int(o["y"])): mal.append([que, o["x"], o["y"]])
 	ok(mal.is_empty(), "a toda la gente y a todo lo que se recoge se llega %s" % str(mal))
-	ok(n.get("cagada_paloma") == 3 and n.get("pavo_castelar") == 3 and n.get("florida") == 3 and n.get("camalote") == 4 and n.get("galapago_varado") == 3 and n.has("vecina_zapatillas") and n.has("jardinero_castelar"), "está todo lo de las misiones de la calle: %s" % str(n))
+	ok(n.get("cagada_paloma") == 3 and n.get("pavo_castelar") == 3 and n.get("florida") == 3 and n.get("camalote") == 4 and n.get("galapago_varado") == 3 and not n.has("vecina_zapatillas") and n.has("jardinero_castelar"), "está todo lo de las misiones de la calle: %s" % str(n))
 	# lo cerrado se dice
 	var dice := []
 	for id in Datos.cfg("misiones_cerradas"):
