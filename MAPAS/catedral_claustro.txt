@@ -38,18 +38,14 @@ tipo: cosa
 sprite: casillas/sepulcro_menacho
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 7,2
-tipo: invisible
-texto: El mausoleo del general Rafael Menacho. Defendió Badajoz en el sitio de los franceses y murió en la muralla en marzo de 1811. | Está aquí, en el claustro, desde 1911. La calle de las tiendas lleva su nombre.
+texto: El mausoleo del general Rafael Menacho. Defendió Badajoz en el primer sitio de los franceses y murió en la muralla en marzo de 1811. | Primero lo enterraron en la cripta de la Catedral; aquí, en el claustro, está desde 1911. La calle de las tiendas lleva su nombre.
 
 COSA 10,1
 tipo: cosa
 sprite: casillas/lapida_figueroa
 ancla: esquina
 adorno: si
-texto: x
+texto: La lápida de bronce de Lorenzo Suárez de Figueroa e Isabel de Aguilar. La hicieron en Venecia hacia 1503.
 
 COSA 10,2
 tipo: invisible
@@ -60,7 +56,7 @@ tipo: npc
 sprite: personas/abuelo
 id: abuelo_claustro
 nombre: un abuelo
-texto: Abuelo: El claustro lo hicieron entre 1509 y 1520, con bóvedas góticas. Aquí se está fresco hasta en agosto. | Cuentan que los naranjos los plantó un obispo con prisa. Por eso dan naranjas amargas.
+texto: Abuelo: El claustro lo hicieron entre 1509 y 1520, con bóvedas góticas; las vidrieras son del siglo XIX. | En las esquinas hay cuatro altares pintados: tres de Alonso García Mures y uno de Antonio Lucenqui, de 1804. | Cuentan que los naranjos los plantó un obispo con prisa. Por eso dan naranjas amargas.
 
 COSA 12,12
 tipo: npc
@@ -72,3 +68,16 @@ texto: Niño: He contado las columnas tres veces y me salen tres números distin
 COSA 7,6
 tipo: invisible
 texto: Un pozo en medio del claustro. Echas una moneda imaginaria.
+
+COSA 7,1
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: Te quedas un momento delante de Menacho. «El general de la calle», como dice la Conchi. Lo apuntas en tu visita.
+bandera: cogido_catedral_claustro_7_1
+sprite: casillas/nada
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+6,1-8,1: El mausoleo del general Menacho, aquí desde 1911.
+0,1-0,5: La capilla de San Benito, que también llaman de la Soledad. Es de mediados del siglo XVI y guarda una Soledad del XVIII.
+15,1-15,12: La capilla del Santísimo Cristo, del siglo XVII: retablo dorado y un Cristo crucificado del XVI.

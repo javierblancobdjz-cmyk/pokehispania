@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 24,59 abajo
+6,8 -> badajoz 24,59 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/tia_paca
 id: v6_c72_vecino
 nombre: la Conchi
-texto: Conchi: Librería y papelería Conchi, la primera de la calle Menacho. Antes me pasaba la tarde mirando escaparates; ahora me miran a mí. | Libros de Extremadura, cuadernos de campo y lápices que no se rompen al primer jabalí. | Leer aquí es gratis. Llevárselo, ya veremos.
+texto: Conchi: Librería y papelería Conchi, la primera de la calle Menacho. Antes me pasaba la tarde mirando escaparates; ahora me miran a mí. | Libros de Extremadura, cuadernos de campo y lápices que no se rompen al primer jabalí. | Leer aquí es gratis. Llevárselo, ya veremos. | Si te gusta Morales, el pintor de la estatua, sus tablas están en el museo de la Catedral. Y el Museo de la Ciudad lleva su nombre desde 2003.
 
 COSA 3,1
 tipo: invisible

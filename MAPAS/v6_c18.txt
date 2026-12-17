@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 54,50 abajo
+6,8 -> badajoz 54,50 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/vecino
 id: v6_c18_vecino
 nombre: don Anselmo, el practicante
-texto: Don Anselmo: Fui practicante cuarenta años. He puesto inyecciones a medio Badajoz. | Todavía hay quien cruza de acera al verme.
+texto: Don Anselmo: Fui practicante cuarenta años. He puesto inyecciones a medio Badajoz. | Todavía hay quien cruza de acera al verme. | Si se te pone mala una alimaña, la Pensión La Giralda tiene buenas camas. Lo digo yo, que he dormido en todas las del barrio.
 
 COSA 9,6
 tipo: objeto

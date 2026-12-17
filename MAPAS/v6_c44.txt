@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 49,45 abajo
+6,8 -> badajoz 49,45 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -35,7 +35,7 @@ sprite: personas/abuela_petra
 id: v6_c44_vecino
 nombre: la tía Milagros
 guion: curar
-texto: Tía Milagros: Tengo seis nietos y ninguno viene a verme. Bueno, vienen los domingos. | Bueno, y los jueves. Pero hoy no ha venido ninguno.
+texto: Tía Milagros: Tengo seis nietos y ninguno viene a verme. Bueno, vienen los domingos. | Bueno, y los jueves. Pero hoy no ha venido ninguno. | Ah, y el bombo ese que tengo de mesilla es de la murga. Si lo quiere el Chano, que venga a por él. O tú, que tienes mejores piernas.
 texto_despues: Tía Milagros: Ea, caldo para todos. Y ahora os quedáis un rato, que no tenéis prisa.
 
 COSA 3,1

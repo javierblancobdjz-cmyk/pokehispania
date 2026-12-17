@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 45,
+			"ay": 59,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 45,
+			"ay": 59,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"guion": "tienda",
 			"puesto": "menacho_ultramarinos",
 			"texto": [
-				"Tía Montaña: Me pusieron Montaña por la Virgen de Cáceres, y aquí en el llano me tienes."
+				"Tía Montaña: Me pusieron Montaña por la Virgen de Cáceres, y aquí en el llano me tienes.",
+				"Lo que no encuentres en la calle Menacho, no lo busques más: no existe."
 			]
 		},
 		{
@@ -64,7 +65,7 @@
 		},
 		{
 			"x": 9,
-			"y": 6,
+			"y": 5,
 			"tipo": "invisible",
 			"texto": [
 				"Una estampa de la Virgen de la Montaña, con su vela, junto a la caja registradora."

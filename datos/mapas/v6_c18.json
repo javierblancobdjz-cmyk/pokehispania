@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 54,
+			"ay": 50,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 54,
+			"ay": 50,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "don Anselmo, el practicante",
 			"texto": [
 				"Don Anselmo: Fui practicante cuarenta años. He puesto inyecciones a medio Badajoz.",
-				"Todavía hay quien cruza de acera al verme."
+				"Todavía hay quien cruza de acera al verme.",
+				"Si se te pone mala una alimaña, la Pensión La Giralda tiene buenas camas. Lo digo yo, que he dormido en todas las del barrio."
 			]
 		},
 		{

@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 20,59 abajo
+6,8 -> badajoz 20,59 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -49,6 +49,6 @@ COSA 10,1
 tipo: invisible
 texto: Una caja de zapatos con agujeros. Dentro, algo pequeño respira deprisa.
 
-COSA 5,1
+COSA 5,0
 tipo: invisible
 texto: Una lista en la pared: «Vencejo: suelto el martes. Gorrión: suelto el jueves. Cigüeño: ese no cabe».

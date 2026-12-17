@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 35,
+			"ay": 62,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 35,
+			"ay": 62,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el Ildefonso",
 			"texto": [
 				"Ildefonso: Zapatero remendón, para servirte. Esas botas tuyas han andado lo suyo: se les nota el campo.",
-				"Cuando se rindan, tráemelas. Antes no, que todavía aguantan."
+				"Cuando se rindan, tráemelas. Antes no, que todavía aguantan.",
+				"Por aquí pasa medio Badajoz: unos a por medias suelas y otros a contarme la vida. Las dos cosas las arreglo."
 			]
 		},
 		{

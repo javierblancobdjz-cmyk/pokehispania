@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 49,55 abajo
+6,8 -> badajoz 49,55 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/mozo
 id: v6_c42_vecino
 nombre: el Germán
-texto: Germán: Soy el cartero. Me sé todos los portales, todos los perros y todos los motes. | Si buscas a alguien en Badajoz, pregúntame. Si es para cobrarle, no sé nada.
+texto: Germán: Soy el cartero. Me sé todos los portales, todos los perros y todos los motes. | Si buscas a alguien en Badajoz, pregúntame. Si es para cobrarle, no sé nada. | ¿Te pierdes? Las tiendas, en la calle Menacho, cada una con su rótulo. Las casas, por el casco. Y la Catedral, que no se pierde nadie: se ve desde todas partes.
 
 COSA 1,6
 tipo: objeto

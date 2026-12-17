@@ -16,18 +16,18 @@
 		{
 			"x": 3,
 			"y": 6,
-			"a": "alcazaba",
-			"ax": 2,
-			"ay": 28,
-			"dir": "abajo"
+			"a": "badajoz",
+			"ax": 45,
+			"ay": 30,
+			"dir": "derecha"
 		},
 		{
 			"x": 4,
 			"y": 6,
-			"a": "alcazaba",
-			"ax": 3,
-			"ay": 28,
-			"dir": "abajo"
+			"a": "badajoz",
+			"ax": 45,
+			"ay": 30,
+			"dir": "derecha"
 		},
 		{
 			"x": 5,
@@ -40,11 +40,20 @@
 	],
 	"objetos": [
 		{
-			"x": 1,
+			"x": 0,
 			"y": 3,
 			"tipo": "invisible",
 			"texto": [
 				"El muro tiene más de dos pasos de grueso. Dentro, la torre es más chica de lo que parece por fuera."
+			]
+		},
+		{
+			"x": 6,
+			"y": 2,
+			"tipo": "invisible",
+			"texto": [
+				"La torre la levantaron los almohades en el siglo XII: ocho lados, unos 20 metros y apartada de la muralla. Es una torre albarrana.",
+				"La campana vieja está en el Museo Arqueológico; la de arriba es nueva, de 2021."
 			]
 		}
 	],

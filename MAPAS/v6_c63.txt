@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 41,62 abajo
+6,8 -> badajoz 41,62 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/vecino
 id: v6_c63_vecino
 nombre: el Aurelio
-texto: Aurelio: Aquí se imprimen los programas de la feria, las esquelas y las coplas de Carnaval. | Todo con las mismas letras. Hay que saber colocarlas.
+texto: Aurelio: Aquí se imprimen los programas de la feria, las esquelas y las coplas de Carnaval. | Todo con las mismas letras. Hay que saber colocarlas. | El concurso de murgas es en el López de Ayala, aquí en la calle. Las coplas salen de esta imprenta todavía calentitas.
 
 COSA 3,1
 tipo: invisible

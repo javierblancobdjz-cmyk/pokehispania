@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 22,49 abajo
+6,8 -> badajoz 22,49 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/profesora
 id: maestra_pilar
 nombre: la maestra Pilar
-texto: Maestra Pilar: El Cuaderno no es para llevarlo: es para mirarlo. | Alimaña que ves, alimaña que queda apuntada. La que coges, con su ficha entera. | Antes de meterte en una hierba, mira qué te falta por apuntar. Así no das palos de ciego.
+texto: Maestra Pilar: El Cuaderno no es para llevarlo: es para mirarlo. | Alimaña que ves, alimaña que queda apuntada. La que coges, con su ficha entera. | Antes de meterte en una hierba, mira qué te falta por apuntar. Así no das palos de ciego. | Cuando abran la hierba de las murallas, te pongo deberes. Mientras, apunta esto: la torre de Espantaperros la hicieron los almohades en el siglo XII, y tiene ocho lados.
 
 COSA 3,1
 tipo: invisible

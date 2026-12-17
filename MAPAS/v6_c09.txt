@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 55,33 abajo
+6,8 -> badajoz 55,33 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/abuelo
 id: v6_c09_vecino
 nombre: el maestro Evaristo
-texto: Maestro Evaristo: Una guitarra son seis cuerdas y mucha paciencia. Llevo cuarenta años con las dos cosas. | En Carnaval me las devuelven todas rotas. Es mi temporada alta.
+texto: Maestro Evaristo: Una guitarra son seis cuerdas y mucha paciencia. Llevo cuarenta años con las dos cosas. | En Carnaval me las devuelven todas rotas. Es mi temporada alta. | Desde 2022 el Carnaval de Badajoz es Fiesta de Interés Turístico Internacional. Y las guitarras, igual de rotas que antes.
 
 COSA 3,1
 tipo: invisible

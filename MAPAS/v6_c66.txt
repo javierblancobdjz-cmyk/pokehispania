@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 45,59 abajo
+6,8 -> badajoz 45,59 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -36,7 +36,7 @@ id: v6_c66_vecino
 nombre: la tía Montaña
 guion: tienda
 puesto: menacho_ultramarinos
-texto: Tía Montaña: Me pusieron Montaña por la Virgen de Cáceres, y aquí en el llano me tienes.
+texto: Tía Montaña: Me pusieron Montaña por la Virgen de Cáceres, y aquí en el llano me tienes. | Lo que no encuentres en la calle Menacho, no lo busques más: no existe.
 
 COSA 3,1
 tipo: invisible
@@ -46,6 +46,6 @@ COSA 10,1
 tipo: invisible
 texto: Pimentón de La Vera, dulce y picante. Huele hasta en la calle.
 
-COSA 9,6
+COSA 9,5
 tipo: invisible
 texto: Una estampa de la Virgen de la Montaña, con su vela, junto a la caja registradora.

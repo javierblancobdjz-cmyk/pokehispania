@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 35,62 abajo
+6,8 -> badajoz 35,62 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/vecino
 id: v6_c12_vecino
 nombre: el Ildefonso
-texto: Ildefonso: Zapatero remendón, para servirte. Esas botas tuyas han andado lo suyo: se les nota el campo. | Cuando se rindan, tráemelas. Antes no, que todavía aguantan.
+texto: Ildefonso: Zapatero remendón, para servirte. Esas botas tuyas han andado lo suyo: se les nota el campo. | Cuando se rindan, tráemelas. Antes no, que todavía aguantan. | Por aquí pasa medio Badajoz: unos a por medias suelas y otros a contarme la vida. Las dos cosas las arreglo.
 
 COSA 3,1
 tipo: invisible

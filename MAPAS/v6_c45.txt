@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 55,55 abajo
+6,8 -> badajoz 55,55 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/pescador
 id: v6_c45_vecino
 nombre: el Salmonete
-texto: Salmonete: Me llaman Salmonete y soy pescador. No es broma, es el mote. | En el Guadiana hay barbos como mi brazo. El que diga que exagero, que venga conmigo a las seis.
+texto: Salmonete: Me llaman Salmonete y soy pescador. No es broma, es el mote. | En el Guadiana hay barbos como mi brazo. El que diga que exagero, que venga conmigo a las seis. | El Puente de Palmas lo hicieron a principios del siglo XVI. Era alomado, más alto en medio que en las puntas; luego las riadas lo fueron cambiando.
 
 COSA 5,1
 tipo: invisible

@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 49,62 abajo
+6,8 -> badajoz 49,62 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/posadera
 id: v6_c46_vecino
 nombre: la Petronila
-texto: Petronila: Aquí se ha cocido el pan de esta calle desde antes de mi abuela. | Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo.
+texto: Petronila: Aquí se ha cocido el pan de esta calle desde antes de mi abuela. | Las vecinas traen también sus dulces a hornear. Yo cobro en dulces. No me quejo. | Y el pito de caña que hay en el saco es de la murga. Se lo dejaron aquí «para que no se perdiera». Pues ahí sigue.
 
 COSA 5,1
 tipo: invisible

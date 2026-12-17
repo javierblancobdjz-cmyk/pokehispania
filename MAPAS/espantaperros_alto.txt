@@ -33,7 +33,7 @@ tipo: npc
 sprite: personas/campanero
 id: campanero_espantaperros
 nombre: el campanero
-texto: Campanero: Desde aquí se avisaba a toda la ciudad. Ahora aviso yo, cuando me dejan.
+texto: Campanero: Desde aquí se avisaba a toda la ciudad. Ahora aviso yo, cuando me dejan. | Ocho lados, unos veinte metros y en pie desde el siglo XII. A esta torre no le hace falta ir al gimnasio.
 
 COSA 4,3
 tipo: cosa

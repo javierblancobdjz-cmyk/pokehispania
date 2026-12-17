@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 28,
+			"ay": 62,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 28,
+			"ay": 62,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el Paquito",
 			"texto": [
 				"Paquito: Corte, afeitado y noticias. Las noticias son gratis.",
-				"A ti te hacía falta un repaso, pero con ese sombrero no se nota."
+				"A ti te hacía falta un repaso, pero con ese sombrero no se nota.",
+				"Noticia del día: los cubos de la Puerta de Palmas sirvieron de cárcel militar. Eso es verdad. Lo que no sé es si daban de comer."
 			]
 		},
 		{

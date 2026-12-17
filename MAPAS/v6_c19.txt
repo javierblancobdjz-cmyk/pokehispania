@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 49,40 abajo
+6,8 -> badajoz 49,40 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/mozo
 id: v6_c19_vecino
 nombre: el Chispa
-texto: Chispa: ¡Chsss! Estamos ensayando la murga para Carnaval. La letra es secreta. | Va de un alcalde, de una rotonda y de un pavo real. No puedo decir más.
+texto: Chispa: ¡Chsss! Estamos ensayando la murga para Carnaval. La letra es secreta. | Va de un alcalde, de una rotonda y de un pavo real. No puedo decir más. | Y encima el Chano ha perdido el bombo. Anda por la Plaza de España, junto al tío Ceferino, con cara de funeral.
 
 COSA 3,1
 tipo: invisible

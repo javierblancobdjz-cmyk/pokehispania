@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 45,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 45,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"guion": "curar",
 			"texto": [
 				"Tía Milagros: Tengo seis nietos y ninguno viene a verme. Bueno, vienen los domingos.",
-				"Bueno, y los jueves. Pero hoy no ha venido ninguno."
+				"Bueno, y los jueves. Pero hoy no ha venido ninguno.",
+				"Ah, y el bombo ese que tengo de mesilla es de la murga. Si lo quiere el Chano, que venga a por él. O tú, que tienes mejores piernas."
 			],
 			"texto_despues": [
 				"Tía Milagros: Ea, caldo para todos. Y ahora os quedáis un rato, que no tenéis prisa."

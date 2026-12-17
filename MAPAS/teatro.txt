@@ -27,8 +27,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-6,10 -> badajoz 51,21 abajo
-7,10 -> badajoz 51,21 abajo
+6,10 -> badajoz 33,59 abajo
+7,10 -> badajoz 33,59 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -38,7 +38,7 @@ tipo: npc
 sprite: personas/vigilante
 id: acomodador_teatro
 nombre: el acomodador
-texto: Acomodador: Hoy hay ensayo y se puede mirar. En Carnaval aquí no cabe un alfiler: es el concurso de murgas.
+texto: Acomodador: Hoy hay ensayo y se puede mirar. En Carnaval aquí no cabe un alfiler: es el concurso de murgas. | Este teatro se inauguró el 30 de octubre de 1886. Se quemó en 1936, lo levantaron otra vez y volvió a abrir en 1993 después de una reforma muy grande.
 
 COSA 6,2
 tipo: npc

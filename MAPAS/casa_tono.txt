@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 55,40 abajo
+6,8 -> badajoz 55,40 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/corredor
 id: tono_amigo
 nombre: Toño
-texto: Toño: ¡Chacho! ¿A que no me ganas de aquí a la fuente? | Para correr, lo primero son las zapatillas. Sin ellas ni lo intentes. | Y el truco: se aprieta en lo llano. En las calles estrechas del casco, despacito, que te comes una maceta.
+texto: Toño: ¡Chacho! ¿A que no me ganas de aquí a la fuente? | Para correr, lo primero son las zapatillas. Sin ellas ni lo intentes. | Y el truco: se aprieta en lo llano. En las calles estrechas del casco, despacito, que te comes una maceta. | Te dejo puestos tres banderines entre la Plaza Alta y la Plaza de España. Cuando quieras, me buscas y te digo.
 
 COSA 3,1
 tipo: invisible

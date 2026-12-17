@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 24,
+			"ay": 59,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 24,
+			"ay": 59,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"texto": [
 				"Conchi: Librería y papelería Conchi, la primera de la calle Menacho. Antes me pasaba la tarde mirando escaparates; ahora me miran a mí.",
 				"Libros de Extremadura, cuadernos de campo y lápices que no se rompen al primer jabalí.",
-				"Leer aquí es gratis. Llevárselo, ya veremos."
+				"Leer aquí es gratis. Llevárselo, ya veremos.",
+				"Si te gusta Morales, el pintor de la estatua, sus tablas están en el museo de la Catedral. Y el Museo de la Ciudad lleva su nombre desde 2003."
 			]
 		},
 		{

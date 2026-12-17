@@ -13,21 +13,21 @@
 		"mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧa",
 		"mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm",
+		"ǽǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm",
+		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
+		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧǽ",
 		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
+		"ǽǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
+		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧǽ",
 		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
+		"ǽǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
-		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
+		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧǽ",
 		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm",
 		"mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm",
@@ -62,6 +62,28 @@
 	],
 	"objetos": [
 		{
+			"x": 12,
+			"y": 7,
+			"tipo": "prueba",
+			"sprite": "personas/profesora",
+			"id": "guia_visita_catedral",
+			"nombre": "Rosario, la guía",
+			"si_no_bandera": "hecha_visita_catedral",
+			"pide": "rincon_catedral x6",
+			"premio": "perras:40",
+			"texto": [
+				"Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista.",
+				"La empezaron a mediados del siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso.",
+				"Te propongo una visita a tu aire: hay seis rincones que casi nadie mira. El retablo, el Aguilón del coro, la capilla de Santa Ana, los tapices de la sacristía, la escalera de la torre y, en el claustro, el general Menacho.",
+				"Ve mirándolos con calma y vuelve, que algo te tengo guardado."
+			],
+			"texto_cumple": [
+				"Rosario: ¡Los seis! Ya sabes más de la Catedral que medio Badajoz, y no se lo digas a nadie, que se pican.",
+				"Toma, para el camino. Y vuelve cuando quieras, que la Catedral cambia con la luz."
+			],
+			"bandera": "hecha_visita_catedral"
+		},
+		{
 			"x": 9,
 			"y": 3,
 			"tipo": "cosa",
@@ -69,16 +91,8 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 8,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
 				"El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717.",
-				"En medio, San Juan Bautista, el patrón de la Catedral, con su piel de camello y su corderito. La talla es de Juan Alonso Villabrille, de 1718."
+				"En medio, San Juan Bautista, el patrón de la Catedral. La talla es de Juan Alonso Villabrille y Ron, de 1718."
 			]
 		},
 		{
@@ -89,15 +103,7 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 11,
-			"y": 4,
-			"tipo": "invisible",
-			"texto": [
-				"El altar mayor. Detrás, el retablo brilla como si tuviera el sol dentro."
+				"El altar mayor, detrás de su reja de finales del siglo XVII. La capilla mayor la reformó el obispo Marín de Rodezno entre 1681 y 1706."
 			]
 		},
 		{
@@ -108,17 +114,10 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 10,
-			"y": 6,
-			"tipo": "invisible",
-			"texto": [
-				"Miras arriba: la lámpara del crucero. Seis metros y medio, 102 brazos y 3.750 kilos.",
+				"Miras arriba: la lámpara del crucero. Seis metros y medio de alta, 102 brazos y unos 3.750 kilos.",
 				"La trajeron en 1878 del Palacio del Congreso, en Madrid. Nadie se queda debajo mucho rato."
-			]
+			],
+			"pisable": "si"
 		},
 		{
 			"x": 8,
@@ -128,24 +127,8 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 10,
-			"y": 15,
-			"tipo": "invisible",
-			"texto": [
 				"El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España.",
-				"La sillería la talló Jerónimo de Valencia entre 1555 y 1559. En el centro, el facistol de bronce que llaman «el Aguilón»."
-			]
-		},
-		{
-			"x": 10,
-			"y": 9,
-			"tipo": "invisible",
-			"texto": [
-				"La reja del coro. Dentro, las sillas de madera tallada y el Aguilón con un libro de coro tan grande que hacen falta dos para pasar la hoja."
+				"Detrás del coro está la bajada a la cripta, que se hizo en 1693. Hoy está cerrada."
 			]
 		},
 		{
@@ -156,7 +139,8 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
+				"Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco.",
+				"Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España."
 			]
 		},
 		{
@@ -167,7 +151,8 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
+				"Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco.",
+				"Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España."
 			]
 		},
 		{
@@ -179,8 +164,8 @@
 			"nombre": "don Eusebio, el organista",
 			"texto": [
 				"Don Eusebio: Chist, que estoy afinando.",
-				"El coro tiene tres órganos: dos del Renacimiento y uno barroco. Esas trompetas que salen para fuera son cosa de los órganos de España: suenan como una banda entera.",
-				"El barroco tiene más genio que yo. Y ya es decir."
+				"El coro tiene tres órganos: dos del Renacimiento y uno barroco. El barroco tiene más genio que yo. Y ya es decir.",
+				"Si te asomas a la reja, verás el Aguilón: un atril de bronce con un águila. Cuentan que el monaguillo que lo abrillanta sin que se lo pidan aprueba los exámenes. Yo no lo he visto nunca."
 			]
 		},
 		{
@@ -191,7 +176,8 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
+				"La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología.",
+				"Hay gente en ellos de cuando la ropa pesaba más que la persona."
 			]
 		},
 		{
@@ -202,15 +188,7 @@
 			"ancla": "esquina",
 			"adorno": "si",
 			"texto": [
-				"x"
-			]
-		},
-		{
-			"x": 2,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
-				"La sacristía, de 1697. En las paredes, tapices flamencos del siglo XVI: guarda ocho.",
+				"La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología.",
 				"Hay gente en ellos de cuando la ropa pesaba más que la persona."
 			]
 		},
@@ -223,15 +201,8 @@
 			"nombre": "el sacristán",
 			"texto": [
 				"Sacristán: Habla bajito, que aquí todo retumba.",
-				"La torre mide 41 metros y los relojes los pusieron en 1715. Arriba mandan las cigüeñas: cuando crotoran no se oye ni el órgano."
-			]
-		},
-		{
-			"x": 18,
-			"y": 2,
-			"tipo": "invisible",
-			"texto": [
-				"La escalera de la torre. Hoy está cerrada: las cigüeñas están criando y no quieren visitas."
+				"En 1811 los franceses le pusieron a la ciudad una multa de tres millones de reales, y el cabildo tuvo que fundir parte de la plata.",
+				"Y en 1812, después del asalto de los ingleses, la Catedral se llenó de heridos. Luego hubo que limpiarla y volver a bendecirla. Lo pone en las actas, que aquí se apunta todo."
 			]
 		},
 		{
@@ -242,7 +213,8 @@
 			"id": "turista_catedral",
 			"nombre": "un turista",
 			"texto": [
-				"Turista: Desde fuera parece un castillo y dentro es todo luz y oro. Me han dicho que no me vaya sin ver el claustro."
+				"Turista: Desde fuera parece un castillo y dentro es todo luz y oro.",
+				"Me han dicho que la torre tiene unos 41 metros y que arriba mandan las cigüeñas. Me lo creo: oigo el crotoreo desde aquí."
 			]
 		},
 		{
@@ -253,10 +225,10 @@
 			"id": "guia_catedral",
 			"nombre": "Rosario, la guía",
 			"texto": [
-				"Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista.",
-				"La empezaron en el siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso.",
-				"Tres naves, el crucero y la capilla mayor. Mira la lámpara, el coro y el retablo, y no te vayas sin pasar al claustro por esa puerta: ahí descansa el general Menacho."
-			]
+				"Rosario: ¡Ya eres de la casa! Ahora, cuando vengan tus amigos, la visita se la haces tú.",
+				"Y si te preguntan por las bodas, que no se te olvide: Juan I de Castilla con Beatriz de Portugal, en 1383, y Fernando VI con Bárbara de Braganza, en 1729. Aquí, en esta Catedral."
+			],
+			"si_bandera": "hecha_visita_catedral"
 		},
 		{
 			"x": 8,
@@ -266,7 +238,8 @@
 			"id": "vecina_catedral",
 			"nombre": "la vecina del banco",
 			"texto": [
-				"Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria."
+				"Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria.",
+				"Mi abuela decía que aquí se casaron un rey y una reina, y que la boda dio que hablar en Badajoz más que un Carnaval. Eso fue en 1729, criatura: Fernando VI y Bárbara de Braganza."
 			]
 		},
 		{
@@ -282,18 +255,233 @@
 		},
 		{
 			"x": 1,
-			"y": 18,
-			"tipo": "invisible",
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "monaguillo_catedral",
+			"nombre": "el monaguillo",
 			"texto": [
-				"Una capilla lateral con su reja y sus velas. Huele a cera y a siglos."
+				"Monaguillo: ¿Buscas la capilla de Santa Ana? Esa de ahí, la del retablo viejo.",
+				"Yo me sé todas las capillas: la Antigua, San Juan de Ribera, Santa Ana… y al otro lado Santa Bárbara, la Magdalena y el Sagrario.",
+				"Cuando truena, mi abuela reza a Santa Bárbara. Yo, por si acaso, también."
 			]
 		},
 		{
-			"x": 20,
-			"y": 18,
-			"tipo": "invisible",
+			"x": 12,
+			"y": 2,
+			"tipo": "recoger",
+			"objeto_mision": "rincon_catedral",
 			"texto": [
-				"Una capilla lateral. Una placa dice que la Catedral es catedral metropolitana desde 1994."
+				"Te fijas en el retablo de abajo arriba. Ginés López lo talló entre 1715 y 1717. Lo apuntas en tu visita."
+			],
+			"bandera": "cogido_catedral_12_2",
+			"sprite": "casillas/nada"
+		},
+		{
+			"x": 11,
+			"y": 10,
+			"tipo": "recoger",
+			"objeto_mision": "rincon_catedral",
+			"texto": [
+				"Por la reja ves el Aguilón: un águila de bronce que sostiene el libro del coro. Lo apuntas."
+			],
+			"bandera": "cogido_catedral_11_10",
+			"sprite": "casillas/nada"
+		},
+		{
+			"x": 0,
+			"y": 21,
+			"tipo": "recoger",
+			"objeto_mision": "rincon_catedral",
+			"texto": [
+				"La capilla de Santa Ana, con su retablo gótico. Lo apuntas: de lo más viejo de la casa."
+			],
+			"bandera": "cogido_catedral_0_21",
+			"sprite": "casillas/capilla"
+		},
+		{
+			"x": 2,
+			"y": 1,
+			"tipo": "recoger",
+			"objeto_mision": "rincon_catedral",
+			"texto": [
+				"Los tapices flamencos de la sacristía: dioses, caballos y nubes, todo en lana. Lo apuntas."
+			],
+			"bandera": "cogido_catedral_2_1",
+			"sprite": "casillas/nada"
+		},
+		{
+			"x": 19,
+			"y": 0,
+			"tipo": "recoger",
+			"objeto_mision": "rincon_catedral",
+			"texto": [
+				"La escalera de la torre, cerrada con una cadena. Desde abajo se oye a las cigüeñas. Lo apuntas."
+			],
+			"bandera": "cogido_catedral_19_0",
+			"sprite": "casillas/muralla"
+		}
+	],
+	"mirar": [
+		{
+			"x1": 9,
+			"y1": 1,
+			"x2": 12,
+			"y2": 3,
+			"texto": [
+				"El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717.",
+				"En medio, San Juan Bautista, el patrón de la Catedral. La talla es de Juan Alonso Villabrille y Ron, de 1718."
+			]
+		},
+		{
+			"x1": 10,
+			"y1": 4,
+			"x2": 11,
+			"y2": 4,
+			"texto": [
+				"El altar mayor, detrás de su reja de finales del siglo XVII. La capilla mayor la reformó el obispo Marín de Rodezno entre 1681 y 1706."
+			]
+		},
+		{
+			"x1": 8,
+			"y1": 10,
+			"x2": 13,
+			"y2": 10,
+			"texto": [
+				"La reja del coro. Dentro, la sillería de Jerónimo de Valencia (1555-1559): 43 sillas altas y 36 bajas.",
+				"En el centro, el facistol de bronce del siglo XVIII que llaman «el Aguilón», con un libro de coro que hacen falta dos para pasar la hoja."
+			]
+		},
+		{
+			"x1": 8,
+			"y1": 11,
+			"x2": 13,
+			"y2": 14,
+			"texto": [
+				"El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España.",
+				"Detrás del coro está la bajada a la cripta, que se hizo en 1693. Hoy está cerrada."
+			]
+		},
+		{
+			"x1": 7,
+			"y1": 10,
+			"x2": 7,
+			"y2": 14,
+			"texto": [
+				"Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco.",
+				"Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España."
+			]
+		},
+		{
+			"x1": 14,
+			"y1": 10,
+			"x2": 14,
+			"y2": 14,
+			"texto": [
+				"Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco.",
+				"Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España."
+			]
+		},
+		{
+			"x1": 1,
+			"y1": 1,
+			"x2": 4,
+			"y2": 1,
+			"texto": [
+				"La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología.",
+				"Hay gente en ellos de cuando la ropa pesaba más que la persona."
+			]
+		},
+		{
+			"x1": 16,
+			"y1": 0,
+			"x2": 20,
+			"y2": 0,
+			"texto": [
+				"La escalera de la torre. Mide unos 41 metros; el campanario lo terminó Gaspar Méndez en 1542 y los relojes se pusieron en 1715.",
+				"Hoy está cerrada: arriba están criando las cigüeñas y no quieren visitas."
+			]
+		},
+		{
+			"x1": 9,
+			"y1": 28,
+			"x2": 12,
+			"y2": 28,
+			"texto": [
+				"La puerta de San Juan, la principal. La mandó hacer el obispo Pedro Fernández Zorrilla en 1619; el San Juan de la hornacina se puso en 1692."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 24,
+			"x2": 0,
+			"y2": 27,
+			"texto": [
+				"Por fuera, en este muro, está la puerta de San Blas, de 1546, obra de Gaspar Méndez. Es la más antigua que queda abierta a la calle."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 9,
+			"x2": 0,
+			"y2": 9,
+			"texto": [
+				"Capilla de Nuestra Señora de la Antigua. Una de las capillas que se abren a las naves de la Catedral."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 14,
+			"x2": 0,
+			"y2": 14,
+			"texto": [
+				"Capilla de San Juan de Ribera. Lleva el nombre del obispo que tuvo Badajoz en el siglo XVI y que luego fue arzobispo de Valencia."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 21,
+			"x2": 0,
+			"y2": 21,
+			"texto": [
+				"Capilla de Santa Ana. Su retablo es gótico: de lo más antiguo que queda dentro de la Catedral."
+			]
+		},
+		{
+			"x1": 21,
+			"y1": 11,
+			"x2": 21,
+			"y2": 11,
+			"texto": [
+				"Capilla de Santa Bárbara, la patrona de los artilleros. En una ciudad de murallas y cañones, no podía faltar."
+			]
+		},
+		{
+			"x1": 21,
+			"y1": 17,
+			"x2": 21,
+			"y2": 17,
+			"texto": [
+				"Capilla de la Magdalena. Una placa dice que la Catedral es metropolitana desde 1994, cuando se creó la archidiócesis de Mérida-Badajoz."
+			]
+		},
+		{
+			"x1": 21,
+			"y1": 23,
+			"x2": 21,
+			"y2": 23,
+			"texto": [
+				"Capilla del Sagrario. Aquí se guarda el Santísimo: se pasa en silencio."
+			]
+		},
+		{
+			"x1": 0,
+			"y1": 0,
+			"x2": 21,
+			"y2": 28,
+			"solo": "m",
+			"texto": [
+				"Muros gruesos, almenas y torre de castillo: la Catedral se levantó en tierra de frontera."
 			]
 		}
 	]

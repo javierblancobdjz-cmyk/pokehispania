@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 33,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 49,
+			"ay": 33,
 			"dir": "abajo"
 		}
 	],
@@ -50,7 +50,8 @@
 			"nombre": "la Mari Carmen",
 			"texto": [
 				"Mari Carmen: ¿Qué va a ser? …Ah, que vienes con alimañas. Pues agua para todos y aquí no ha pasado nada.",
-				"Si quieres curarlas de verdad, a la casa del jardín, aquí mismo en la plaza."
+				"Si quieres curarlas de verdad, a la casa del jardín, aquí mismo en la plaza.",
+				"Y si te aburres, aquí al lado tienes la Plaza Alta. Esos soportales colorados han visto más mercados que yo cafés."
 			]
 		},
 		{
@@ -62,7 +63,8 @@
 			"nombre": "el Sebas",
 			"texto": [
 				"El Sebas: Antes se bajaba al río a pescar barbos. Ahora bajo a mirar el camalote, que crece más que mi sobrino.",
-				"Cuentan que un año tapó el río de orilla a orilla. Yo lo vi. Bueno, me lo contaron."
+				"Cuentan que un año tapó el río de orilla a orilla. Yo lo vi. Bueno, me lo contaron.",
+				"Esta ciudad la fundó Ibn Marwán en el año 875. Lo pone en su estatua, aquí al lado. Yo no estaba, pero me fío."
 			]
 		},
 		{

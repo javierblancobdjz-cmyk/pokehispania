@@ -45,38 +45,38 @@ MAPA
 27 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧƮARRRRRRRRRRRRRRRRRRRRRA§§§ǒǒǒ,,ǒǒ,,ǒǒ,ǒ,,§§§§ǒ§§§ǒǒǒ,,,ǒ~ǎE
 28 E^~~~~~~~ǧǧǧǧǧǧǧǧǧƮKAAAAKAAAAKAAAAKAAAHKAK§§§,,,ǒǒ,,ǒǒ,,ǒ,,,,,,,,ǒǒǒǒǒǒ,,,ǒ~ǎE
 29 0^~~~~~~~ǧǧǧǧǧǧǧǧǧƮƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬ§§§ǎǎ88888RT7TTRRǒfffǒ,ǒfffǒǒ,,,ǒ~ǎE
-30 0ǻ~~~~~~~ǧǧǧǧǧǧǧǧǧƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬ§§§ǎǎ88888RTTTTRRǒfǒǒǒ,ǒǒǒfǒǒ,,,ǒňǎE
+30 0ǻ~~~~~~~ǧǧǧǧǧǧǧǧǧƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬƬHƬƬƬ§§ǧǎǎ88888RTTTTRRǒfǒǒǒ,ǒǒǒfǒǒ,,,ǒňǎE
 31 0E~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧT7TTTT7TT7TT7TT7T§ǧ§T7TTT7T15151R1551RRǐǐǐǐǐ,ǐǒǒǒþǒ,,,ǒ~ǎE
-32 ^0~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧªºªºªªºªªºªªºªªºª§ǧ§ªºªºªºª12ƥ21R12ƈ1RRǐȅȅȅǐ,ǐǐǐǐǐǒ,,,ǒ~ǎE
+32 ^0~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧªºªºªªºªªºªªºªªºª§ǧ§ªºªºªºª12321R1241RRǐȅȅȅǐ,ǐǐǐǐǐǒ,,,ǒ~ǎE
 33 iǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǒǧªIIIªªIIIIªªIIIIª§ǧ§ªIIIIIªǎǎǎǎǎǎǎǎǎǎRRǐȅȅȅf,fyyyRǒ,,,ǒ~ǎE
 34 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǎǎRRǐȅǒȅ,,,ǒyyRǒ,,,ǒ~ǎE
 35 iE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǎǎRRǐǒ,,ǒǒy,.yRǒ,,,ǒ~ǎE
 36 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§T7TTTRT7TTRRǐyy,ǒyǒ,ǒyǐǒ,,,ǒňǎE
 37 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§TTTTTRTTTTRRǐǒ,,ȅȅȅ,,ǒǐǒ,,,ǒ~ǎE
 38 EE~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§15151R1551RR,,,ǒȅȅȅǒ,ǒǐǒ,,,ǒBBE
-39 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§12ƈ21R12ƥ1RRǐű,ǒȅȅȅy,ǒǐǒ,,,ǒ~ǎE
+39 Eǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ§12421R1231RRǐű,ǒȅȅȅy,ǒǐǒ,,,ǒ~ǎE
 40 E0~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧT7TTT888888ǧǧǧǧǧǧǧǧǧǧǧT7TTTǎǎǎǎǎǎǎǎǎǎRRǐǒ,yyyyǒ,ǒǐǒ,,,ǒ~ǎE
 41 ^^~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧªºªºªªºªªºªǧǧǧǧǧǧǧǧǧǧǧªºªºªT7TTRT7TTTRRǐyǔyyyyyǔyǐǒ,,,ǒ~ǎE
 42 ^ǻ~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧªIIIªªIIIIªǧǧǧǧǧǧǧǧǧǧǧªIIIªTTTTRTTTTTRRǐǒ,yyyyǒ,ǒǐǒ,,,ǒ~ǎE
 43 ^E~~~~~~~ǧǧǧǧǧǧǧǧǧǧǧǎǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎŷŶŶŷRŝŜŝŜŝRRǐ,.yyyyy.,ǐǒ,,,ǒ~ǎE
-44 9^~~~~~~~ǧǧǧǧǧǧǒǒǧǧǧǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǥǥǥǥǥǥǥǧǧǎŷWƥŷRŝWƈWŝRRǐ,ǒyy.yyǒ,ǐǒ,,,ǒňǎE
+44 9^~~~~~~~ǧǧǧǧǧǧǒǒǧǧǧǎǎǎǎǎǎǎǧǧǧǧǧǧǧǧǧǧǥǥǥǥǥǥǥǧǧǎŷW3ŷRŝW4WŝRRǐ,ǒyy.yyǒ,ǐǒ,,,ǒňǎE
 45 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTTT7TǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧRRRRRRRRRRRRǐ,yyyyyyǒ,ǐǒ,,,ǒ~ǎE
 46 99~~~~~~~ǧǧǧǧǧǧǒǒǎTTTTTTTTǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧT7TTRT7TTTRRǐ,ǒyyyyyǒ,ǐǒ,,,ǒ~ǎE
 47 ^E~~~~~~~ǧǧǧǧǧǧǒǒǎŵŴŵŴŴŵŴŵǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧTTTTRTTTTTRRǐ,yyyyyyǒ,ǐǒ,,,ǒ~ǎE
-48 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎŵWŵWƤŵWŵǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧŷŶŶŷR15151RRǐ,ǒyyyyyǒ,ǐǒ,,,ǒ~ǎE
-49 ^^~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǧǥǥǥǧǥǥǥǧǧǧǥǥǧǥǥǥǥǧǧǧŷWƥŷR12ƥ21RRǐ,,y~ňňǒ,,ǐǒ,,,ǒ~ǎE
+48 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎŵWŵWPŵWŵǧǥǥǥǥǥǥǥǧǧǧǥǥǥǥǥǥǥǧǧǧŷŶŶŷR15151RRǐ,ǒyyyyyǒ,ǐǒ,,,ǒ~ǎE
+49 ^^~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǧǥǥǥǧǥǥǥǧǧǧǥǥǧǥǥǥǥǧǧǧŷW3ŷR12321RRǐ,,y~ňňǒ,,ǐǒ,,,ǒ~ǎE
 50 ^i~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTTT7TǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧRRRRRRRRRRRRǧy,ň~~~~,ǒǐǒ,,,ǒ~ǎE
 51 ^ǻ~ň~~~~~ǧǧǧǧǧǧǒǒǎTTTTTTTTǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧT7TTTRT7TTRRǧǒ,~~~~~,ǒǐǒ,,,ǒ~ǎE
 52 i^~~~~~~~ǧǧǧǧǧǧǒǒǎ15155151ǧǧǧǧŧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧTTTTTRTTTTRRǧ,,~~~~ň,ǒǐǒ,,,ǒ~ǎE
-53 iE~~~~~~~ǧǧǧǧǧǧǒǒǎ1212ƈ121ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ15151R1551RRǧǒ,~~~~~,ǒǐǒ,,,ǒňǎE
-54 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎ12ƥ21R12ƈ1RRǧy,ǒ~~~ǒ,ǒǐǒ,,,ǒ~ǎE
+53 iE~~~~~~~ǧǧǧǧǧǧǒǒǎ12124121ǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧ15151R1551RRǧǒ,~~~~~,ǒǐǒ,,,ǒňǎE
+54 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎRRRRRRRRǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎ12321R1241RRǧy,ǒ~~~ǒ,ǒǐǒ,,,ǒ~ǎE
 55 ^^~~~~~~~ǧǧǧǧǧǧǒǒǎT7TTR888ǎǎǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǎǎRRRRRRRRRRRRǧǒ,,ǒyy,,ǒǐǒ,,,ǒ~ǎE
 56 EE~~~~~~~ǧǧǧǧǧǧǒǒǎTTTTR8888888RT7TTTRT7TT7TRTTT888888R888RRǧyy,ǒyǒ,ǒyǐǒ,,,ǒ~ǎE
 57 0ǻ~ň~~~~~ǧǧǧǧǧǧǒǒǎŷŶŶŷRŵŴŵŷŶŶŷRŵŴŵŴŵRŷŶŷŷŶŷR151151151RŝŜŝRRǧyy,ǒǒǒfyyǐǒ,,,ǒ~ǎE
-58 09~~~~~~~ǧǧǧǧǧǧǒǒǎŷWƥŷRŵƤŵŷWƥŷRŵWƤWŵRŷWŷƥWŷR1ƈ1121ƈ21RŝƈŝRRǐy.ǒ,,,ǒ.yǐǒ,,,ǒ~ǎE
+58 09~~~~~~~ǧǧǧǧǧǧǒǒǎŷW3ŷRŵPŵŷW3ŷRŵWPWŵRŷWŷ3WŷR141121121RŝŝŝRRǐy.ǒ,,,ǒ.yǐǒ,,,ǒ~ǎE
 59 ^^~~~~~~~ǧǧǧǧǧRRRRǎRRRRRRRRRRRRRRRRRRRRRRRRRRRR88888RT7TTRRǐyyyǒyǒyyyǐǒ,,,ǒ~ǎE
 60 ^ǻ~~~~~~~ǧǧǧǧǧRRRRǎ7TTTT7TT7TTTR888888RT7TTRTTT15151RŝŜŜŝRRǐyyyǒ,ǒRRRRǎ,,,çB,,
-61 E9~~~~~~~ǧǧǧǧǧRRRRǎWŷWƥŷWŷ12ƈ21RŷWŷƥWŷR12ƥ1Rªƙª12ƈ21RŝWƈŝRRǐǐǐǐǐ,ǐRRRRǎ,,,çB,,
+61 E9~~~~~~~ǧǧǧǧǧRRRRǎWŷW3ŷWŷ12421RŷWŷ3WŷR1231Rª«ª12421RŝW4ŝRRǐǐǐǐǐ,ǐRRRRǎ,,,çB,,
 62 ^E~~~~~~~ǧǧǧǧǧǧRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRǎ,,,çB,,
 63 ^ǻ~~~~~~~ǧǧǧǧǧǧǒǒǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǎǒ,,,ǒ~ǎE
 64 E^~~~~~~~ǧǧǧǧǧǧǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒǒ,,,ǒ~ǎE
@@ -99,8 +99,34 @@ SALIDAS
 64,27 -> laboratorio 5,7 arriba
 63,20 -> tienda 4,6 arriba
 31,24 -> museo 4,6 arriba
-39,49 -> catedral 4,7 arriba
+39,49 -> catedral 10,27 arriba
 30,49 -> ayuntamiento 5,7 arriba
+49,32 -> bar_ribera 5,7 arriba
+55,32 -> v6_c09 5,7 arriba
+49,39 -> v6_c19 5,7 arriba
+55,39 -> casa_tono 5,7 arriba
+49,44 -> v6_c44 5,7 arriba
+54,44 -> v6_c61 5,7 arriba
+49,49 -> valdepasillas_bloque 5,7 arriba
+54,49 -> v6_c18 5,7 arriba
+49,54 -> v6_c42 5,7 arriba
+55,54 -> v6_c45 5,7 arriba
+22,48 -> casa_pilar 5,7 arriba
+22,53 -> casa_anselmo 5,7 arriba
+20,58 -> casa_rocio 5,7 arriba
+24,58 -> v6_c72 5,7 arriba
+28,58 -> casa_gomez 5,7 arriba
+33,58 -> teatro 6,9 arriba
+40,58 -> v6_c69 5,7 arriba
+45,58 -> v6_c66 5,7 arriba
+22,61 -> casa_matilde 5,7 arriba
+28,61 -> v6_c51 5,7 arriba
+35,61 -> v6_c12 5,7 arriba
+41,61 -> v6_c63 5,7 arriba
+45,61 -> v6_c50 5,7 arriba
+49,61 -> v6_c46 5,7 arriba
+55,61 -> v6_c49 5,7 arriba
+44,30 -> espantaperros_bajo 3,5 arriba
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -844,6 +870,170 @@ id: remigio
 nombre: Remigio, el barquero
 si_no_bandera: riada_palmas
 texto: Remigio: El cielo viene muy negro por la parte de Portugal. Cuando lleves una alimaña contigo, ven a verme.
+
+COSA 42,54
+tipo: npc
+sprite: personas/mozo
+id: murguista_chano
+nombre: el Chano, el del bombo
+texto: Chano: Soy el del bombo de la murga. Bueno: era. Ahora soy el de las palmas.
+
+COSA 50,32
+rotulo: Bar La Plaza
+tipo: cartel
+texto: Bar La Plaza.
+
+COSA 56,32
+rotulo: Guitarrería
+tipo: cartel
+texto: Guitarrería.
+
+COSA 21,58
+rotulo: Herbolario La Jara
+tipo: cartel
+texto: Herbolario La Jara.
+
+COSA 25,58
+rotulo: Librería Conchi
+tipo: cartel
+texto: Librería Conchi.
+
+COSA 29,58
+rotulo: Ferretería Gómez
+tipo: cartel
+texto: Ferretería Gómez.
+
+COSA 34,58
+rotulo: Teatro López de Ayala
+tipo: cartel
+texto: Teatro López de Ayala.
+
+COSA 41,58
+rotulo: Farmacia
+tipo: cartel
+texto: Farmacia.
+
+COSA 46,58
+rotulo: Ultramarinos La Montaña
+tipo: cartel
+texto: Ultramarinos La Montaña.
+
+COSA 23,61
+rotulo: Arreglos y disfraces Matilde
+tipo: cartel
+texto: Arreglos y disfraces Matilde.
+
+COSA 29,61
+rotulo: Barbería
+tipo: cartel
+texto: Barbería.
+
+COSA 36,61
+rotulo: Zapatería
+tipo: cartel
+texto: Zapatería.
+
+COSA 42,61
+rotulo: Imprenta
+tipo: cartel
+texto: Imprenta.
+
+COSA 50,61
+rotulo: Horno
+tipo: cartel
+texto: Horno.
+
+COSA 56,61
+rotulo: Pensión La Giralda
+tipo: cartel
+texto: Pensión La Giralda.
+
+COSA 4,25
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+bandera: cogido_badajoz_4_25
+
+COSA 9,28
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+bandera: cogido_badajoz_9_28
+
+COSA 9,36
+tipo: recoger
+sprite: casillas/corcho_pesca
+objeto_mision: corcho_anselmo
+si_bandera: corchos_buscados
+texto: Un corcho de pesca, varado en la arena. Te lo guardas.
+bandera: cogido_badajoz_9_36
+
+COSA 44,16
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+bandera: cogido_badajoz_44_16
+
+COSA 66,16
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+bandera: cogido_badajoz_66_16
+
+COSA 74,16
+tipo: recoger
+sprite: casillas/mata_poleo
+objeto_mision: mata_poleo
+si_bandera: poleo_buscado
+texto: Una mata de poleo, con sus florecillas moradas. Huele a menta. Coges un manojo.
+bandera: cogido_badajoz_74_16
+
+COSA 31,16
+tipo: recoger
+sprite: personas/gato
+objeto_mision: gato_garbanzo
+sigue: si
+sigue_hasta: garbanzo_en_casa
+si_bandera: garbanzo_buscado
+texto: Un gato pardo con una oreja mellada, agazapado en la orilla. Te mira un rato largo. Luego se levanta y te sigue.
+bandera: cogido_badajoz_31_16
+
+COSA 24,36
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+bandera: cogido_badajoz_24_36
+
+COSA 44,37
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+bandera: cogido_badajoz_44_37
+
+COSA 36,54
+tipo: recoger
+sprite: casillas/banderin
+objeto_mision: banderin_tono
+si_bandera: banderines_tono
+texto: Un banderín de Toño, clavado en el suelo. Lo tocas y a por el siguiente.
+bandera: cogido_badajoz_36_54
+
+COSA 18,58
+tipo: cartel
+rotulo: Calle Menacho
+texto: Calle Menacho: las tiendas de toda la vida. Lleva el nombre del general que defendió Badajoz en 1811.
 
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla

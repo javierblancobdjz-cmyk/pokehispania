@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 22,
+			"ay": 54,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 22,
+			"ay": 54,
 			"dir": "abajo"
 		}
 	],
@@ -43,7 +43,8 @@
 			"texto": [
 				"Señor Anselmo: El Guadiana pasa por Mérida, pasa por Badajoz y luego hace de raya con Portugal hasta llegar al mar.",
 				"Los romanos lo llamaban Anas. Los moros le pusieron delante «wadi», que es río. Así que «río Guadiana» es decir río dos veces.",
-				"Cuentan que allá arriba, en La Mancha, se esconde bajo tierra y vuelve a salir. Yo de aquí no lo he visto esconderse nunca."
+				"Cuentan que allá arriba, en La Mancha, se esconde bajo tierra y vuelve a salir. Yo de aquí no lo he visto esconderse nunca.",
+				"Los corchos se me escaparon por el paseo de la orilla, al lado de la Puerta de Palmas. Si los ves en la arena, son míos."
 			]
 		},
 		{

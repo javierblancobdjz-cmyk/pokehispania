@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 54,45 abajo
+6,8 -> badajoz 54,45 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/abuelo
 id: v6_c61_vecino
 nombre: el Wenceslao
-texto: Wenceslao: Soy el que toca las campanas de la Catedral. A las doce, doce. A la una, una. | El día que me equivoqué y di trece, medio Badajoz miró el reloj.
+texto: Wenceslao: Soy el que toca las campanas de la Catedral. A las doce, doce. A la una, una. | El día que me equivoqué y di trece, medio Badajoz miró el reloj. | El campanario de la Catedral lo terminó Gaspar Méndez en 1542, y los relojes los pusieron en 1715. Desde entonces, a la hora en punto, ni un minuto antes.
 
 COSA 3,1
 tipo: invisible

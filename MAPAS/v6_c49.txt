@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 55,62 abajo
+6,8 -> badajoz 55,62 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -35,7 +35,7 @@ sprite: personas/posadera
 id: v6_c49_vecino
 nombre: la Custodia
 guion: curar
-texto: Custodia: Pensión completa, agua caliente y nada de bichos en las habitaciones. | Los tuyos, si no ladran ni muerden, pueden pasar al recibidor.
+texto: Custodia: Pensión completa, agua caliente y nada de bichos en las habitaciones. | Los tuyos, si no ladran ni muerden, pueden pasar al recibidor. | Aquí descansa todo el que llega a Badajoz con las alimañas rendidas. Cama limpia y nada de preguntas.
 texto_despues: Custodia: Han descansado en el recibidor como benditos. Ya están listos.
 
 COSA 6,1

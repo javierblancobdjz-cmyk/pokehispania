@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 20,
+			"ay": 59,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 20,
+			"ay": 59,
 			"dir": "abajo"
 		}
 	],
@@ -69,7 +69,7 @@
 		},
 		{
 			"x": 5,
-			"y": 1,
+			"y": 0,
 			"tipo": "invisible",
 			"texto": [
 				"Una lista en la pared: «Vencejo: suelto el martes. Gorrión: suelto el jueves. Cigüeño: ese no cabe»."

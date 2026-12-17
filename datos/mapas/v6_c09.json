@@ -19,16 +19,16 @@
 			"x": 5,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 33,
 			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 8,
 			"a": "badajoz",
-			"ax": 51,
-			"ay": 21,
+			"ax": 55,
+			"ay": 33,
 			"dir": "abajo"
 		}
 	],
@@ -42,7 +42,8 @@
 			"nombre": "el maestro Evaristo",
 			"texto": [
 				"Maestro Evaristo: Una guitarra son seis cuerdas y mucha paciencia. Llevo cuarenta años con las dos cosas.",
-				"En Carnaval me las devuelven todas rotas. Es mi temporada alta."
+				"En Carnaval me las devuelven todas rotas. Es mi temporada alta.",
+				"Desde 2022 el Carnaval de Badajoz es Fiesta de Interés Turístico Internacional. Y las guitarras, igual de rotas que antes."
 			]
 		},
 		{

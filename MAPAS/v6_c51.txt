@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 28,62 abajo
+6,8 -> badajoz 28,62 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/vecino
 id: v6_c51_vecino
 nombre: el Paquito
-texto: Paquito: Corte, afeitado y noticias. Las noticias son gratis. | A ti te hacía falta un repaso, pero con ese sombrero no se nota.
+texto: Paquito: Corte, afeitado y noticias. Las noticias son gratis. | A ti te hacía falta un repaso, pero con ese sombrero no se nota. | Noticia del día: los cubos de la Puerta de Palmas sirvieron de cárcel militar. Eso es verdad. Lo que no sé es si daban de comer.
 
 COSA 3,1
 tipo: invisible

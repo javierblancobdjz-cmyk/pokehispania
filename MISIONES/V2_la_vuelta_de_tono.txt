@@ -9,9 +9,9 @@ la_da: tono_amigo
 despues_de: 
 cosa: banderin_tono
 cuantas: 3
-resumen: Toca los tres banderines que Toño ha clavado por la Plaza de los Vecinos y vuelve a su casa.
-texto_inicio: Toño: ¡Chacho! Te he clavado tres banderines por la plaza. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.
-texto_pendiente: Toño: Tres banderines, que te los he contado. Todos en la plaza: no te me vayas a Portugal.
+resumen: Toca los tres banderines que Toño ha clavado por la Plaza Alta y la Plaza de España y vuelve a su casa.
+texto_inicio: Toño: ¡Chacho! Te he clavado tres banderines entre la Plaza Alta y la Plaza de España. Los tocas los tres y vuelves. | Con las zapatillas puestas vas al trote. En lo llano se aprieta; entre la gente, despacito.
+texto_pendiente: Toño: Tres banderines, que te los he contado. Todos entre las dos plazas: no te me vayas a Portugal.
 texto_fin: Toño: ¡Los tres! Yo tardo menos, pero yo llevo entrenando desde chico. | Lo dicho: zapatillas para lo llano, y al paso donde haya gente o macetas. Toma, te lo has ganao.
 recompensa: perras:30
 bandera_inicio: banderines_tono

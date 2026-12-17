@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 40,59 abajo
+6,8 -> badajoz 40,59 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -36,7 +36,7 @@ id: v6_c69_vecino
 nombre: la Maite
 guion: tienda
 puesto: menacho_farmacia
-texto: Maite: Farmacia. Por la mañana despacho aquí y por la noche hago guardia de enfermera en el hospital. | Si me ves bostezar no es por ti.
+texto: Maite: Farmacia. Por la mañana despacho aquí y por la noche hago guardia de enfermera en el hospital. | Si me ves bostezar no es por ti. | En la calle Menacho nos conocemos todos: la Conchi me guarda el periódico y yo le guardo las tiritas.
 
 COSA 1,6
 tipo: objeto

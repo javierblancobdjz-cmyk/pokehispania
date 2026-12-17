@@ -19,21 +19,21 @@ MAPA
 06 mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm
 07 mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧa
 08 mǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧǧm
-09 mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm
+09 ǽǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm
 10 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-11 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
+11 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧǽ
 12 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
 13 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
-14 mǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
+14 ǽǧǧǧǧǧǧcǥǥǥǥǥǥcǧǧǧǧǧǧm
 15 mǧǧǧǧǧǧcǧǧǧǧǧǧcǧǧǧǧǧǧm
 16 mǧǧǧǧǧǧǧǧǧȓȓǧǧǧǧǧǧǧǧǧm
-17 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
+17 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧǽ
 18 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
 19 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
 20 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-21 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
+21 ǽǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
 22 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
-23 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
+23 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧǽ
 24 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
 25 mǧǧǧǧǧǧǧķķȓȓķķǧǧǧǧǧǧǧm
 26 mǧǧǧǧǧǧcǧǧȓȓǧǧcǧǧǧǧǧǧm
@@ -50,124 +50,110 @@ SALIDAS
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
 
+COSA 12,7
+tipo: prueba
+sprite: personas/profesora
+id: guia_visita_catedral
+nombre: Rosario, la guía
+si_no_bandera: hecha_visita_catedral
+pide: rincon_catedral x6
+premio: perras:40
+texto: Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista. | La empezaron a mediados del siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso. | Te propongo una visita a tu aire: hay seis rincones que casi nadie mira. El retablo, el Aguilón del coro, la capilla de Santa Ana, los tapices de la sacristía, la escalera de la torre y, en el claustro, el general Menacho. | Ve mirándolos con calma y vuelve, que algo te tengo guardado.
+texto_cumple: Rosario: ¡Los seis! Ya sabes más de la Catedral que medio Badajoz, y no se lo digas a nadie, que se pican. | Toma, para el camino. Y vuelve cuando quieras, que la Catedral cambia con la luz.
+bandera: hecha_visita_catedral
+
 COSA 9,3
 tipo: cosa
 sprite: casillas/retablo_mayor
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 8,2
-tipo: invisible
-texto: El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717. | En medio, San Juan Bautista, el patrón de la Catedral, con su piel de camello y su corderito. La talla es de Juan Alonso Villabrille, de 1718.
+texto: El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717. | En medio, San Juan Bautista, el patrón de la Catedral. La talla es de Juan Alonso Villabrille y Ron, de 1718.
 
 COSA 10,4
 tipo: cosa
 sprite: casillas/altar_mayor
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 11,4
-tipo: invisible
-texto: El altar mayor. Detrás, el retablo brilla como si tuviera el sol dentro.
+texto: El altar mayor, detrás de su reja de finales del siglo XVII. La capilla mayor la reformó el obispo Marín de Rodezno entre 1681 y 1706.
 
 COSA 9,8
 tipo: cosa
 sprite: casillas/lampara_crucero
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 10,6
-tipo: invisible
-texto: Miras arriba: la lámpara del crucero. Seis metros y medio, 102 brazos y 3.750 kilos. | La trajeron en 1878 del Palacio del Congreso, en Madrid. Nadie se queda debajo mucho rato.
+texto: Miras arriba: la lámpara del crucero. Seis metros y medio de alta, 102 brazos y unos 3.750 kilos. | La trajeron en 1878 del Palacio del Congreso, en Madrid. Nadie se queda debajo mucho rato.
+pisable: si
 
 COSA 8,14
 tipo: cosa
 sprite: casillas/coro_catedral
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 10,15
-tipo: invisible
-texto: El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España. | La sillería la talló Jerónimo de Valencia entre 1555 y 1559. En el centro, el facistol de bronce que llaman «el Aguilón».
-
-COSA 10,9
-tipo: invisible
-texto: La reja del coro. Dentro, las sillas de madera tallada y el Aguilón con un libro de coro tan grande que hacen falta dos para pasar la hoja.
+texto: El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España. | Detrás del coro está la bajada a la cripta, que se hizo en 1693. Hoy está cerrada.
 
 COSA 7,13
 tipo: cosa
 sprite: casillas/organo
 ancla: esquina
 adorno: si
-texto: x
+texto: Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco. | Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España.
 
 COSA 13,13
 tipo: cosa
 sprite: casillas/organo
 ancla: esquina
 adorno: si
-texto: x
+texto: Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco. | Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España.
 
 COSA 15,12
 tipo: npc
 sprite: personas/abuelo
 id: organista_catedral
 nombre: don Eusebio, el organista
-texto: Don Eusebio: Chist, que estoy afinando. | El coro tiene tres órganos: dos del Renacimiento y uno barroco. Esas trompetas que salen para fuera son cosa de los órganos de España: suenan como una banda entera. | El barroco tiene más genio que yo. Y ya es decir.
+texto: Don Eusebio: Chist, que estoy afinando. | El coro tiene tres órganos: dos del Renacimiento y uno barroco. El barroco tiene más genio que yo. Y ya es decir. | Si te asomas a la reja, verás el Aguilón: un atril de bronce con un águila. Cuentan que el monaguillo que lo abrillanta sin que se lo pidan aprueba los exámenes. Yo no lo he visto nunca.
 
 COSA 1,1
 tipo: cosa
 sprite: casillas/tapiz
 ancla: esquina
 adorno: si
-texto: x
+texto: La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología. | Hay gente en ellos de cuando la ropa pesaba más que la persona.
 
 COSA 3,1
 tipo: cosa
 sprite: casillas/tapiz
 ancla: esquina
 adorno: si
-texto: x
-
-COSA 2,2
-tipo: invisible
-texto: La sacristía, de 1697. En las paredes, tapices flamencos del siglo XVI: guarda ocho. | Hay gente en ellos de cuando la ropa pesaba más que la persona.
+texto: La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología. | Hay gente en ellos de cuando la ropa pesaba más que la persona.
 
 COSA 4,3
 tipo: npc
 sprite: personas/campanero
 id: sacristan_catedral
 nombre: el sacristán
-texto: Sacristán: Habla bajito, que aquí todo retumba. | La torre mide 41 metros y los relojes los pusieron en 1715. Arriba mandan las cigüeñas: cuando crotoran no se oye ni el órgano.
-
-COSA 18,2
-tipo: invisible
-texto: La escalera de la torre. Hoy está cerrada: las cigüeñas están criando y no quieren visitas.
+texto: Sacristán: Habla bajito, que aquí todo retumba. | En 1811 los franceses le pusieron a la ciudad una multa de tres millones de reales, y el cabildo tuvo que fundir parte de la plata. | Y en 1812, después del asalto de los ingleses, la Catedral se llenó de heridos. Luego hubo que limpiarla y volver a bendecirla. Lo pone en las actas, que aquí se apunta todo.
 
 COSA 17,3
 tipo: npc
 sprite: personas/turista
 id: turista_catedral
 nombre: un turista
-texto: Turista: Desde fuera parece un castillo y dentro es todo luz y oro. Me han dicho que no me vaya sin ver el claustro.
+texto: Turista: Desde fuera parece un castillo y dentro es todo luz y oro. | Me han dicho que la torre tiene unos 41 metros y que arriba mandan las cigüeñas. Me lo creo: oigo el crotoreo desde aquí.
 
 COSA 12,7
 tipo: npc
 sprite: personas/profesora
 id: guia_catedral
 nombre: Rosario, la guía
-texto: Rosario: Bienvenido a la Catedral de Badajoz, la de San Juan Bautista. | La empezaron en el siglo XIII, después de que Alfonso IX tomara la ciudad en 1230. Por eso parece un castillo: la frontera estaba a un paso. | Tres naves, el crucero y la capilla mayor. Mira la lámpara, el coro y el retablo, y no te vayas sin pasar al claustro por esa puerta: ahí descansa el general Menacho.
+texto: Rosario: ¡Ya eres de la casa! Ahora, cuando vengan tus amigos, la visita se la haces tú. | Y si te preguntan por las bodas, que no se te olvide: Juan I de Castilla con Beatriz de Portugal, en 1383, y Fernando VI con Bárbara de Braganza, en 1729. Aquí, en esta Catedral.
+si_bandera: hecha_visita_catedral
 
 COSA 8,21
 tipo: npc
 sprite: personas/madre
 id: vecina_catedral
 nombre: la vecina del banco
-texto: Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria.
+texto: Vecina: Vengo a sentarme un rato. Con la calor que hace fuera, aquí dentro se está en la gloria. | Mi abuela decía que aquí se casaron un rey y una reina, y que la boda dio que hablar en Badajoz más que un Carnaval. Eso fue en 1729, criatura: Fernando VI y Bárbara de Braganza.
 
 COSA 20,24
 tipo: objeto
@@ -175,10 +161,64 @@ objeto: unguento
 cantidad: 1
 texto: Detrás de la última columna hay un tarro de ungüento olvidado. Te lo guardas.
 
-COSA 1,18
-tipo: invisible
-texto: Una capilla lateral con su reja y sus velas. Huele a cera y a siglos.
+COSA 1,20
+tipo: npc
+sprite: personas/nino
+id: monaguillo_catedral
+nombre: el monaguillo
+texto: Monaguillo: ¿Buscas la capilla de Santa Ana? Esa de ahí, la del retablo viejo. | Yo me sé todas las capillas: la Antigua, San Juan de Ribera, Santa Ana… y al otro lado Santa Bárbara, la Magdalena y el Sagrario. | Cuando truena, mi abuela reza a Santa Bárbara. Yo, por si acaso, también.
 
-COSA 20,18
-tipo: invisible
-texto: Una capilla lateral. Una placa dice que la Catedral es catedral metropolitana desde 1994.
+COSA 12,2
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: Te fijas en el retablo de abajo arriba. Ginés López lo talló entre 1715 y 1717. Lo apuntas en tu visita.
+bandera: cogido_catedral_12_2
+sprite: casillas/nada
+
+COSA 11,10
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: Por la reja ves el Aguilón: un águila de bronce que sostiene el libro del coro. Lo apuntas.
+bandera: cogido_catedral_11_10
+sprite: casillas/nada
+
+COSA 0,21
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: La capilla de Santa Ana, con su retablo gótico. Lo apuntas: de lo más viejo de la casa.
+bandera: cogido_catedral_0_21
+sprite: casillas/capilla
+
+COSA 2,1
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: Los tapices flamencos de la sacristía: dioses, caballos y nubes, todo en lana. Lo apuntas.
+bandera: cogido_catedral_2_1
+sprite: casillas/nada
+
+COSA 19,0
+tipo: recoger
+objeto_mision: rincon_catedral
+texto: La escalera de la torre, cerrada con una cadena. Desde abajo se oye a las cigüeñas. Lo apuntas.
+bandera: cogido_catedral_19_0
+sprite: casillas/muralla
+
+MIRAR
+// Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
+9,1-12,3: El retablo mayor: madera dorada de arriba abajo. Lo hizo Ginés López entre 1715 y 1717. | En medio, San Juan Bautista, el patrón de la Catedral. La talla es de Juan Alonso Villabrille y Ron, de 1718.
+10,4-11,4: El altar mayor, detrás de su reja de finales del siglo XVII. La capilla mayor la reformó el obispo Marín de Rodezno entre 1681 y 1706.
+8,10-13,10: La reja del coro. Dentro, la sillería de Jerónimo de Valencia (1555-1559): 43 sillas altas y 36 bajas. | En el centro, el facistol de bronce del siglo XVIII que llaman «el Aguilón», con un libro de coro que hacen falta dos para pasar la hoja.
+8,11-13,14: El trascoro. Al otro lado está el coro, en medio de la nave, como en tantas catedrales de España. | Detrás del coro está la bajada a la cripta, que se hizo en 1693. Hoy está cerrada.
+7,10-7,14: Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco. | Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España.
+14,10-14,14: Uno de los tres órganos del coro: dos son del Renacimiento y uno barroco. | Las trompetas que salen hacia fuera, en horizontal, son cosa de los órganos de España.
+1,1-4,1: La sacristía, de 1697: cúpula, cajoneras de nogal, espejos y ocho tapices flamencos del siglo XVI con escenas de la mitología. | Hay gente en ellos de cuando la ropa pesaba más que la persona.
+16,0-20,0: La escalera de la torre. Mide unos 41 metros; el campanario lo terminó Gaspar Méndez en 1542 y los relojes se pusieron en 1715. | Hoy está cerrada: arriba están criando las cigüeñas y no quieren visitas.
+9,28-12,28: La puerta de San Juan, la principal. La mandó hacer el obispo Pedro Fernández Zorrilla en 1619; el San Juan de la hornacina se puso en 1692.
+0,24-0,27: Por fuera, en este muro, está la puerta de San Blas, de 1546, obra de Gaspar Méndez. Es la más antigua que queda abierta a la calle.
+0,9: Capilla de Nuestra Señora de la Antigua. Una de las capillas que se abren a las naves de la Catedral.
+0,14: Capilla de San Juan de Ribera. Lleva el nombre del obispo que tuvo Badajoz en el siglo XVI y que luego fue arzobispo de Valencia.
+0,21: Capilla de Santa Ana. Su retablo es gótico: de lo más antiguo que queda dentro de la Catedral.
+21,11: Capilla de Santa Bárbara, la patrona de los artilleros. En una ciudad de murallas y cañones, no podía faltar.
+21,17: Capilla de la Magdalena. Una placa dice que la Catedral es metropolitana desde 1994, cuando se creó la archidiócesis de Mérida-Badajoz.
+21,23: Capilla del Sagrario. Aquí se guarda el Santísimo: se pasa en silencio.
+0,0-21,28 m: Muros gruesos, almenas y torre de castillo: la Catedral se levantó en tierra de frontera.

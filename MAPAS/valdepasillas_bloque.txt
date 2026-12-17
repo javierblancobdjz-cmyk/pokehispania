@@ -23,8 +23,8 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-5,8 -> badajoz 51,21 abajo
-6,8 -> badajoz 51,21 abajo
+5,8 -> badajoz 49,50 abajo
+6,8 -> badajoz 49,50 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
@@ -34,7 +34,7 @@ tipo: npc
 sprite: personas/senora_migas
 id: tia_remedios_vecina
 nombre: la tía Remedios
-texto: Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas. | El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come. | Y si te da el catarro en el campo: tomillo y poleo en infusión, bien caliente. Remedios de la tía Remedios.
+texto: Tía Remedios: Tengo siete canarios y los siete cantan a la vez. Los vecinos dicen que es ruido. Yo digo que es una murga con plumas. | El gordo se llama Sinforiano, por la avenida. Es el que peor canta y el que más come. | Y si te da el catarro en el campo: tomillo y poleo en infusión, bien caliente. Remedios de la tía Remedios. | El poleo crece en la orilla del río, pasada la Alcazaba, donde la tierra está mojada. Si me traes, te lo agradezco con una infusión.
 
 COSA 1,1
 tipo: invisible

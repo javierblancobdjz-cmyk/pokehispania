@@ -1,0 +1,17 @@
+// Una capilla lateral de la Catedral: su retablito dorado en el muro, con la imagen, dos velas y la reja delante.
+AAAAAAAAAAAAAAAA
+AkYYYYYYYYYYYYkA
+AkYyyyyyyyyyyYkA
+AkYyBBBBBBBByYkA
+AkYyBrrPPrrByYkA
+AkYyBrlPPlrByYkA
+AkYyBrrPPrrByYkA
+AkYyBBBBBBBByYkA
+AkYYYYYYYYYYYYkA
+AkkkkkkkkkkkkkkA
+AlSkSkSkSkSkSlkA
+AyBkBkBkBkBkByBA
+AwBkBkBkBkBkBwBA
+AwkkkkkkkkkkkwkA
+AkBkBkBkBkBkBkkA
+AAAAAAAAAAAAAAAA
