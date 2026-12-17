@@ -159,7 +159,7 @@ func _correr() -> void:
 		ok(mal.is_empty(), "%s: cada casilla llega a la de enfrente (pisable, una más adentro, mirando hacia dentro) y la vuelta devuelve a la misma %s" % [nombre, str(mal)])
 	# ---- de verdad: ida y vuelta por cada casilla (con las cancelas, cadenas y vallas de las salidas ya abiertas,
 	# para que no estorben en las casillas de llegada; que cierran todo el ancho lo mira mapas.py por etapas)
-	for b in ["inicial_elegido", "cancela_norte", "llave_parque", "jaral_abierto", "calzada_abierta", "sison_anillado"]:
+	for b in ["inicial_elegido", "cancela_norte", "llave_parque", "jaral_abierto", "calzada_abierta", "sison_anillado", "vereda_sin_fin"]:
 		Partida.poner_bandera(b)
 	var andadas := 0
 	var mal_andar: Array = []
