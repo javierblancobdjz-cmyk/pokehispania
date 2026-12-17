@@ -100,7 +100,7 @@ func _correr() -> void:
 		var f: Dictionary = Diario.de_recado(p)
 		print("RECADO ", f["id"], " | ", f["titulo"], " | ", f["que"], " | ", f["donde"], " | ", f["de"], " | ", f["premio"])
 		if not Diario.textos()["recados"].has(str(p["o"]["id"])) or f["donde"] == "": mal.append(f["id"])
-	ok(mal.is_empty() and Diario.recados_de_mapa().size() == 9, "los %d recados de mapa sin ficha tienen su texto %s" % [Diario.recados_de_mapa().size(), str(mal)])
+	ok(mal.is_empty() and Diario.recados_de_mapa().size() == 10, "los %d recados de mapa sin ficha tienen su texto %s" % [Diario.recados_de_mapa().size(), str(mal)])
 	mal = []
 	for c in Diario._cosas:
 		if not Diario.textos()["cosas"].has(str(c["o"]["objeto_mision"])): mal.append(c["o"]["objeto_mision"])

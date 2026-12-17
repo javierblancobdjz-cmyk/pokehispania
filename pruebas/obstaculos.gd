@@ -82,6 +82,8 @@ func _correr() -> void:
 				mal.append("%s %d,%d no se puede hacer aparecer" % [id, o["x"], o["y"]])
 				continue
 			cosas += 1
+			if str(o.get("pisable", "")) == "si":
+				continue  # cuelga del techo y se pasa por debajo (la lámpara de la Catedral, 16-12)
 			if M.transitable(int(o["x"]), int(o["y"])):
 				mal.append("%s %d,%d (%s) se atraviesa" % [id, o["x"], o["y"], str(o.get("sprite", o.get("tipo", "")))])
 	Partida.datos["banderas"] = guardadas

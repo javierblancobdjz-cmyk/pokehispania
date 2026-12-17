@@ -210,7 +210,7 @@ func _correr() -> void:
 	var ids := ["lata_de_lucio", "los_del_selfi", "la_montanera", "el_puente_que_se_mudo", "canelo_en_el_jaral", "la_guia_herminia", "la_anilla_del_buitre", "herminia_la_buitrera", "correo_herminia"]
 
 	# ---------------- 0. Las fichas: nueve seguidas, en su orden, y dos secundarias
-	var lista: Array = Misiones.lista()
+	var lista: Array = Misiones.lista().filter(func(m): return str(m["id"]) != "las_zapatillas_de_jorge")  # sin contar la 0, «Las zapatillas de Jorge» (16-12): los números de misión siguen igual
 	var orden: Array = []
 	for m in lista.slice(29, 38):
 		orden.append(str(m["id"]))

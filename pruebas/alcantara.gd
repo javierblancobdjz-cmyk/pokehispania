@@ -344,7 +344,8 @@ func _correr() -> void:
 	ok(Datos.encuentros.has("dehesa") and Datos.encuentros.has("sierra_san_pedro") and Datos.encuentros.has("cueva_san_pedro"), "hay zonas de alimañas para la dehesa, la sierra y la cueva")
 	var sitios: Dictionary = Datos.region["sitios"]
 	ok(sitios.has("dehesa_norte") and sitios["alburquerque"]["tipo"] == "ciudad" and sitios["sierra_san_pedro"]["tipo"] == "sierra" and (sitios["sierra_san_pedro"]["mapas"] as Array).has("cueva_san_pedro") and sitios["alcantara"]["tipo"] == "ciudad" and Arte.textura("iconos/sitio_sierra") != null, "el mapa de la región tiene la dehesa, Alburquerque, la sierra (con su cueva) y Alcántara, cada uno con su tipo")
-	var lista: Array = Misiones.lista()
+	Partida.datos["misiones"]["las_zapatillas_de_jorge"] = "hecha"
+	var lista: Array = Misiones.lista().filter(func(m): return str(m["id"]) != "las_zapatillas_de_jorge")  # sin contar la 0, «Las zapatillas de Jorge» (16-12): los números de misión siguen igual
 	var ids: Array = []
 	for m in lista.slice(19, 29):
 		ids.append(m["id"])
@@ -941,7 +942,7 @@ func _correr() -> void:
 	await cuadros(2)
 	var todas := true
 	for m in Misiones.lista():
-		if Misiones.estado(m["id"]) != "hecha" and Misiones.lista().find(m) < 30:   # de la 31 en adelante es Tajo arriba: aún no se ha ido
+		if Misiones.estado(m["id"]) != "hecha" and Misiones.lista().find(m) < 31:   # de la 31 en adelante es Tajo arriba: aún no se ha ido
 			todas = false
 	var sigue: Dictionary = Misiones.paso_siguiente("alcantara")
 	print("       (siguiente paso: %s)" % str(sigue).substr(0, 160))

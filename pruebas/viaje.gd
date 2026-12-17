@@ -273,7 +273,7 @@ func _correr() -> void:
 
 	# ---- diario, guardar y volver a abrir
 	var diario: Array = Misiones.diario()
-	ok(str(diario.back()).contains("Cumplidas (4 de %d)" % Misiones.lista().size()), "el diario enseña las cumplidas: %s" % str(diario.back()))
+	ok(str(diario.back()).contains("Cumplidas (5 de %d)" % Misiones.lista().size()), "el diario enseña las cumplidas: %s" % str(diario.back()))
 	Partida.datos["misiones"].erase("perro_del_cazador")
 	await hablar_con("cazador")
 	ok(str(Misiones.diario()[0]).contains("En marcha (1 de 1): «El perro del cazador»"), "el diario enseña la que está abierta: %s" % str(Misiones.diario()[0]))

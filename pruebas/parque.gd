@@ -184,9 +184,9 @@ func _correr() -> void:
 	Partida.datos["objetos"]["red_fina"] = 90
 	Datos._noche_forzada = 0
 	print("       (la prueba da por hechas las misiones 2 a 11, deja la 12 a falta de volver con la cetrera, sube el equipo a nivel 30 y lleva 90 redes finas)")
-	ok(Misiones.lista().size() == 38, "hay 38 misiones (%d)" % Misiones.lista().size())
+	ok(Misiones.lista().size() == 39, "hay 39 misiones (%d)" % Misiones.lista().size())
 	var orden: Array = []
-	for m in Misiones.lista():
+	for m in Misiones.lista().filter(func(m): return str(m["id"]) != "las_zapatillas_de_jorge"):
 		orden.append(str(m["id"]))
 	ok(orden.slice(12, 19) == ["camino_cortado", "plan_periurbano", "senora_de_las_migas", "mesa_puesta", "rayones_en_el_tobogan", "barrigon_otra_vez", "matriarca_del_parque"], "las misiones 13 a 19 están en su orden: %s" % str(orden.slice(12)))
 

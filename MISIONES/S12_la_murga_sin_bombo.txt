@@ -16,7 +16,7 @@ cosa: instrumento_murga
 cuantas: 3
 bandera_inicio: murga_busca
 
-resumen: Busca el bombo, la caja y el pito en tres casas del casco (la Milagros, el Salmonete y el horno de la calle Menacho) y llévaselos al Chano.
+resumen: Busca el bombo, la caja y el pito en casa de la Milagros, del Salmonete y en el horno, y llévaselos al Chano.
 texto_inicio: Chano: Chacho, una desgracia. Después del último ensayo cada uno se llevó un instrumento a casa «para que no se perdiera». | Chano: Y ya nadie se acuerda de quién tiene qué. El bombo, la caja y el pito andan por las casas del casco. | Chano: Tráemelos y te cantamos una. Sin bombo no hay murga: hay tres señores dando palmas.
 texto_pendiente: Chano: Faltan instrumentos. Mira en las casas del casco: la Milagros, el Salmonete y el horno.
 texto_fin: Chano: ¡El bombo! ¡La caja! ¡Y el pito, que es el que manda! Atento, que va por ti: | «Badajoz tiene un río que no cabe en un puente, / una torre que espanta y una plaza colorá… | …y un forastero nuevo, que ha venido con su bicho, / ha encontrado en tres casas lo que no encontró nadie más.» | Chano: En febrero, al López de Ayala. Tú, en primera fila.
