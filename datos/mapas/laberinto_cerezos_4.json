@@ -1,0 +1,189 @@
+{
+	"nombre": "Laberinto de los cerezos, nivel 4",
+	"rotulo": "CEREZOS, NIVEL 4",
+	"interior": false,
+	"region": "jerte",
+	"al_perder": "cabezuela 14,15 abajo",
+	"encuentros": {
+		"č": "cerezal_bajo_4"
+	},
+	"filas": [
+		"099999999009099999909990999999009999999",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"9Ć.........ćć...ĆĆć.ććĆ......ćć....ćĆĆ0",
+		"0Ć.........Ćć...Ććć.ććĆčč....ćć..Ć.ććĆ0",
+		"9Ć..ĆĆĆĆ..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆććĆ0",
+		"9ĆććĆ.....ĆččĆ.....Ć...ććĆ......ććĆććĆ9",
+		"0ĆćĆĆĆ...ĆĆ.čĆ.....Ć...ććĆ......ććĆĆćĆ0",
+		"9Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆĆĆĆ..ĆććĆ0",
+		"9Ć..Ć.....Ć.....ĆččĆ.....Ć.Ć..Ć...ĆććĆ0",
+		"9ĆĆ.Ć.....Ć.....ĆĆ.Ć.....Ć........ĆććĆ0",
+		",,,.ĆĆĆĆ..Ć..Ć..Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆ.,,,",
+		",,,.Ććć...Ć..Ć.Ć...ĆĆ.Ć...ććĆčč.Ć...,,,",
+		",,,.Ććć...Ć..Ć.....Ć..Ć...ććĆčč.....,,,",
+		"9Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆ..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆ9",
+		"9Ć.....Ć.....Ć...Ć.ĆććĆćć.Ć....Ć..Ć.čĆ9",
+		"0Ć...Ć.Ć.....Ć.....ĆĆćĆćć......Ć..ĆččĆ9",
+		"9ĆĆĆĆĆĆĆ..Ć..Ć..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..Ć9",
+		"9Ćčč......Ć.....Ććć.ćć.......ććĆ.....Ć9",
+		"9Ćčč....Ć.Ć...Ć.Ććć.ćć.......ććĆ.....Ć9",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"999999099990090909099999999990999999990"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 10,
+			"a": "laberinto_cerezos_3",
+			"ax": 34,
+			"ay": 10,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 11,
+			"a": "laberinto_cerezos_3",
+			"ax": 34,
+			"ay": 11,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 12,
+			"a": "laberinto_cerezos_3",
+			"ax": 34,
+			"ay": 12,
+			"dir": "izquierda"
+		},
+		{
+			"x": 38,
+			"y": 10,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 14,
+			"dir": "derecha"
+		},
+		{
+			"x": 38,
+			"y": 11,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 15,
+			"dir": "derecha"
+		},
+		{
+			"x": 38,
+			"y": 12,
+			"a": "laberinto_cerezos",
+			"ax": 1,
+			"ay": 16,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 10,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel",
+			"texto": [
+				"NIVEL 4. LABERINTO DE LOS CEREZOS. Vas bien. O no."
+			]
+		},
+		{
+			"x": 17,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/corchero",
+			"id": "cerezal_n4_1",
+			"nombre": "el corchero de la siesta",
+			"guion": "combate",
+			"reta": "hablando",
+			"mira": "derecha",
+			"especie": "hozon",
+			"nivel": 18,
+			"mote": "Ronquío",
+			"perras": 140,
+			"texto": [
+				"Corchero: Estaba en lo mejor de la siesta. Esto lo arreglamos peleando."
+			],
+			"texto_gana": [
+				"Corchero: Pues me vuelvo a dormir. No hagas ruido."
+			]
+		},
+		{
+			"x": 24,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "cerezal_n4_2",
+			"nombre": "la niña de las trenzas",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "crotora",
+			"nivel": 18,
+			"mote": "Trenza",
+			"perras": 140,
+			"texto": [
+				"Niño: Mi abuela es la Remedios. ¿Tú le llevas los panales? A ver si eres de fiar."
+			],
+			"texto_gana": [
+				"Niño: Vale, eres de fiar. Está en el nivel que viene, a la puerta del claro."
+			]
+		},
+		{
+			"x": 21,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "cerezal_n4_3",
+			"nombre": "la pastora del cayado",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "jaralagarto",
+			"nivel": 18,
+			"mote": "Cayado",
+			"perras": 140,
+			"texto": [
+				"Pastora: Las ovejas, fuera. Las alimañas, dentro. Y tú, por en medio."
+			],
+			"texto_gana": [
+				"Pastora: Anda, tira. Que se te hace de noche."
+			]
+		},
+		{
+			"x": 24,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "cerezal_n4_4",
+			"nombre": "el mozo veterano",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "perdigon",
+			"nivel": 18,
+			"mote": "Veterano",
+			"perras": 140,
+			"texto": [
+				"Mozo: Después de mí viene el claro de Farolona. Si no me ganas a mí, ni lo intentes."
+			],
+			"texto_gana": [
+				"Mozo: Bien. Cura a las tuyas antes de entrar. Hazme caso."
+			]
+		},
+		{
+			"x": 35,
+			"y": 14,
+			"tipo": "recoger",
+			"sprite": "casillas/colmena_corcho",
+			"objeto_mision": "panal",
+			"bandera": "cogido_laberinto_cerezos_21_26",
+			"texto": [
+				"Otra colmena. Sin abejas no habría cerezas: son ellas las que llevan el polen de flor en flor. Te llevas el panal."
+			]
+		}
+	]
+}

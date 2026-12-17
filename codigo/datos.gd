@@ -119,6 +119,8 @@ func cargar() -> void:
 	_mapas.clear()
 
 func mapa(id: String) -> Dictionary:
+	if not _mapas.has(id) and id.begins_with("cerezal_"):
+		_mapas[id] = load("res://codigo/cerezal.gd").genera(maxi(6, int(id.trim_prefix("cerezal_"))))  # niveles sin fin: sin fichero
 	if not _mapas.has(id):
 		var m = leer_json("mapas/%s.json" % id)
 		for o in m.get("objetos", []):

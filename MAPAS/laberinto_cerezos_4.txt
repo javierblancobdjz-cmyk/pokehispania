@@ -1,0 +1,115 @@
+// Laberinto de los cerezos, NIVEL 4 de 5 (D-POKEHISPANIA-LABERINTO-NIVELES, Javier 16-12). Hecho con herramientas/cerezal_niveles.py; se retoca a mano.
+// Textos PROVISIONALES. Un panal de la tía Remedios en el callejón más lejano (su bandera es la de los que antes estaban en el nivel 5: quien ya los cogió no los repite).
+nombre: Laberinto de los cerezos, nivel 4
+rotulo: CEREZOS, NIVEL 4
+interior: no
+region: jerte
+al_perder: cabezuela 14,15 abajo
+hierba č: cerezal_bajo_4
+
+MAPA
+   0         1         2         3        
+   012345678901234567890123456789012345678
+00 099999999009099999909990999999009999999
+01 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+02 9Ć.........ćć...ĆĆć.ććĆ......ćć....ćĆĆ0
+03 0Ć.........Ćć...Ććć.ććĆčč....ćć..Ć.ććĆ0
+04 9Ć..ĆĆĆĆ..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆććĆ0
+05 9ĆććĆ.....ĆččĆ.....Ć...ććĆ......ććĆććĆ9
+06 0ĆćĆĆĆ...ĆĆ.čĆ.....Ć...ććĆ......ććĆĆćĆ0
+07 9Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆĆĆĆ..ĆććĆ0
+08 9Ć..Ć.....Ć.....ĆččĆ.....Ć.Ć..Ć...ĆććĆ0
+09 9ĆĆ.Ć.....Ć.....ĆĆ.Ć.....Ć........ĆććĆ0
+10 ,,,.ĆĆĆĆ..Ć..Ć..Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆ.,,,
+11 ,,,.Ććć...Ć..Ć.Ć...ĆĆ.Ć...ććĆčč.Ć...,,,
+12 ,,,.Ććć...Ć..Ć.....Ć..Ć...ććĆčč.....,,,
+13 9Ć..Ć..ĆĆĆĆ..ĆĆĆĆĆĆĆ..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆ9
+14 9Ć.....Ć.....Ć...Ć.ĆććĆćć.Ć....Ć..Ć.čĆ9
+15 0Ć...Ć.Ć.....Ć.....ĆĆćĆćć......Ć..ĆččĆ9
+16 9ĆĆĆĆĆĆĆ..Ć..Ć..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..Ć9
+17 9Ćčč......Ć.....Ććć.ćć.......ććĆ.....Ć9
+18 9Ćčč....Ć.Ć...Ć.Ććć.ćć.......ććĆ.....Ć9
+19 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+20 999999099990090909099999999990999999990
+FIN
+
+SALIDAS
+0,10 -> laberinto_cerezos_3 34,10 izquierda
+0,11 -> laberinto_cerezos_3 34,11 izquierda
+0,12 -> laberinto_cerezos_3 34,12 izquierda
+38,10 -> laberinto_cerezos 1,14 derecha
+38,11 -> laberinto_cerezos 1,15 derecha
+38,12 -> laberinto_cerezos 1,16 derecha
+
+COSAS
+COSA 3,10
+tipo: cartel
+sprite: casillas/cartel
+texto: NIVEL 4. LABERINTO DE LOS CEREZOS. Vas bien. O no.
+
+COSA 17,3
+tipo: npc
+sprite: personas/corchero
+id: cerezal_n4_1
+nombre: el corchero de la siesta
+guion: combate
+reta: hablando
+mira: derecha
+especie: hozon
+nivel: 18
+mote: Ronquío
+perras: 140
+texto: Corchero: Estaba en lo mejor de la siesta. Esto lo arreglamos peleando.
+texto_gana: Corchero: Pues me vuelvo a dormir. No hagas ruido.
+
+COSA 24,6
+tipo: npc
+sprite: personas/nino
+id: cerezal_n4_2
+nombre: la niña de las trenzas
+guion: combate
+vista: 2
+mira: izquierda
+especie: crotora
+nivel: 18
+mote: Trenza
+perras: 140
+texto: Niño: Mi abuela es la Remedios. ¿Tú le llevas los panales? A ver si eres de fiar.
+texto_gana: Niño: Vale, eres de fiar. Está en el nivel que viene, a la puerta del claro.
+
+COSA 21,18
+tipo: npc
+sprite: personas/pastora
+id: cerezal_n4_3
+nombre: la pastora del cayado
+guion: combate
+vista: 2
+mira: izquierda
+especie: jaralagarto
+nivel: 18
+mote: Cayado
+perras: 140
+texto: Pastora: Las ovejas, fuera. Las alimañas, dentro. Y tú, por en medio.
+texto_gana: Pastora: Anda, tira. Que se te hace de noche.
+
+COSA 24,15
+tipo: npc
+sprite: personas/mozo
+id: cerezal_n4_4
+nombre: el mozo veterano
+guion: combate
+vista: 2
+mira: izquierda
+especie: perdigon
+nivel: 18
+mote: Veterano
+perras: 140
+texto: Mozo: Después de mí viene el claro de Farolona. Si no me ganas a mí, ni lo intentes.
+texto_gana: Mozo: Bien. Cura a las tuyas antes de entrar. Hazme caso.
+
+COSA 35,14
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+bandera: cogido_laberinto_cerezos_21_26
+texto: Otra colmena. Sin abejas no habría cerezas: son ellas las que llevan el polen de flor en flor. Te llevas el panal.

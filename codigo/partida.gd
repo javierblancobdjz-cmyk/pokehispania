@@ -220,7 +220,7 @@ func aplicar(d: Variant) -> bool:
 	for k in ["ahora_toca", "companera", "en_bici", "bellotas_deuda", "fantasma", "sin_retos", "amuleto", "rapido"]:
 		if typeof(d.get(k)) == TYPE_BOOL:
 			datos[k] = d[k]
-	for k in ["lince_combates", "montanera_mejor"]:
+	for k in ["lince_combates", "montanera_mejor", "nivel_cerezal_max", "nivel_cerezal_actual", "nivel_cerezal_claro"]:
 		if typeof(d.get(k)) in [TYPE_FLOAT, TYPE_INT]:
 			datos[k] = maxi(0, int(d[k]))
 	for k in ["reputacion_dia", "maceta_dia", "entrada_salvaje"]:

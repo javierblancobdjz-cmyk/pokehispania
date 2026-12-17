@@ -129,6 +129,8 @@ static func mapas() -> Array:
 		ids.append(id)
 		for sal in m.get("salidas", []):
 			var a := str(sal.get("a", ""))
+			if a.begins_with("cerezal_"):
+				continue  # niveles sin fin: no se acabaría nunca
 			if a != "" and not entrada.has(a):
 				entrada[a] = [int(sal.get("ax", 1)), int(sal.get("ay", 1)), str(sal.get("dir", "abajo"))]
 				cola.append(a)

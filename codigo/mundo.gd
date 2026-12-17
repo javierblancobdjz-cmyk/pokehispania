@@ -5,6 +5,7 @@ const Diario = preload("res://codigo/diario.gd")  ## las misiones, en claro: qu�
 const UI = preload("res://codigo/ui.gd")
 const Alimana = preload("res://codigo/alimana.gd")
 const AbrePaso = preload("res://codigo/abre_paso.gd")  ## la escena de un atajo que se abre al ganar («escena: abre_paso»)
+const Cerezal = preload("res://codigo/cerezal.gd")  ## el Laberinto de los cerezos por niveles, y los que no se acaban
 const Escena = preload("res://codigo/escena.gd")  ## personajes que entran y salen de escena (se limpia al cargar un mapa)
 const Vuelo = preload("res://codigo/vuelo.gd")    ## animación de echar a volar y aterrizar
 const CambiarFrase = preload("res://codigo/cambiar_frase.gd")  ## sabe con quién se habla, para la chapa «Cambiar frase»
@@ -184,7 +185,8 @@ func _anotar() -> void:
 	Partida.anotar_paquete()  # de qué paquete es este mapa y su huella (partida segura al cambiar de versión)
 	if typeof(Partida.datos.get("visitados")) != TYPE_DICTIONARY:
 		Partida.datos["visitados"] = {}
-	Partida.datos["visitados"][mapa_id] = true
+	if not Cerezal.sin_fin(mapa_id):  # los niveles sin fin no se apuntan uno a uno
+		Partida.datos["visitados"][mapa_id] = true
 
 func letra(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= ancho or y >= alto:
@@ -457,11 +459,13 @@ func _al_llegar() -> void:
 			elif puerta:
 				await funde(0.0, PUERTA_FUNDE)
 				bloqueado = false
+			Cerezal.al_entrar(self, de_mapa)  # niveles sin fin: récord y banda
 			await load("res://codigo/laberinto.gd").al_cambiar(self, de_mapa, s)  # jaral: «te has perdido», cencerro (16-12)
 			await _al_entrar()
 			await _misiones_al_pisar()
 			await _vigilancia()
 			return
+	Cerezal.al_pisar(self)
 	if await _misiones_al_pisar():
 		return
 	if await _pisar_escondido() or await _vigilancia() or await _seguir_rastro():
@@ -808,6 +812,8 @@ func _guion_de_siempre(o: Dictionary) -> void:
 			await load("res://codigo/estudio.gd").guion_dra(self, o)
 		"lince_dra", "lince_senal":  # la segunda cámara trampa y las señales de los tres pasos (codigo/lince.gd)
 			await load("res://codigo/lince.gd").guion(self, o)
+		"cereceno", "colmena_cura":  # los claros de los niveles del cerezal (codigo/cerezal.gd)
+			await Cerezal.guion(self, o)
 		"minijuego":  # un minijuego a pantalla completa (codigo/minijuegos.gd): la línea «juego: tajo» dice cuál
 			await load("res://codigo/minijuegos.gd").guion(self, o)
 		_:
@@ -1108,6 +1114,8 @@ func _guion_combate(o: Dictionary) -> void:
 		await P.decir(texto)
 	if con_escena:
 		await AbrePaso.correr(self, o, tapaban)
+		if str(o.get("id", "")) == "vieja_cerezo":
+			await Cerezal.tras_farolona(self)
 	await Misiones.al_lograr(P)  # la misión de este combate, si se cumple sola (lo que se dice al ganar está en su ficha)
 	# Si quien pierde tiene una misión que dar en cuanto se le gana (Herminia y su carta), la da ya, sin tener que volver a hablarle.
 	await Misiones._ofrecer(P, str(o.get("id", "")))
@@ -1119,6 +1127,8 @@ func _guion_combate(o: Dictionary) -> void:
 ## Dónde se despierta quien pierde en este mapa («al_perder:» en la cabecera): solo vale si ya se ha estado en ese sitio
 ## (si no, perder a propósito serviría para saltarse el camino); "" = en casa.
 func al_perder_del_mapa() -> String:
+	if Cerezal.sin_fin(mapa_id):
+		return Cerezal.al_perder()  # el último claro pisado
 	var sitio := str(mapa.get("al_perder", ""))
 	var v = Partida.datos.get("visitados", {})
 	if sitio == "" or typeof(v) != TYPE_DICTIONARY or not v.has(sitio.split(" ")[0]):
@@ -1172,6 +1182,7 @@ func _recolocar_cosas() -> void:
 	Escena.limpiar(self)
 	fantasmas = []
 	mira_a = null
+	Cerezal.al_cargar(self)
 	for o in mapa.get("objetos", []):
 		if o.has("_x0"):
 			o["x"] = o["_x0"]

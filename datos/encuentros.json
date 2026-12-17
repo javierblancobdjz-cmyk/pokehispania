@@ -1068,5 +1068,109 @@
 			"nivel_max": 6,
 			"solo_noche": true
 		}
+	],
+	"cerezal_bajo_1": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "patirroja",
+			"peso": 32,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 11,
+			"nivel_max": 13
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 11,
+			"nivel_max": 13
+		}
+	],
+	"cerezal_bajo_2": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 13,
+			"nivel_max": 15
+		},
+		{
+			"id": "patirroja",
+			"peso": 32,
+			"nivel_min": 13,
+			"nivel_max": 15
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 13,
+			"nivel_max": 15
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 13,
+			"nivel_max": 15
+		}
+	],
+	"cerezal_bajo_3": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 15,
+			"nivel_max": 17
+		},
+		{
+			"id": "patirroja",
+			"peso": 32,
+			"nivel_min": 15,
+			"nivel_max": 17
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 15,
+			"nivel_max": 17
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 15,
+			"nivel_max": 17
+		}
+	],
+	"cerezal_bajo_4": [
+		{
+			"id": "gazapin",
+			"peso": 20,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "patirroja",
+			"peso": 32,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "crotora",
+			"peso": 16,
+			"nivel_min": 17,
+			"nivel_max": 19
+		},
+		{
+			"id": "jaralagarto",
+			"peso": 10,
+			"nivel_min": 17,
+			"nivel_max": 19
+		}
 	]
 }

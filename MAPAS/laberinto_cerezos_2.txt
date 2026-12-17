@@ -1,0 +1,97 @@
+// Laberinto de los cerezos, NIVEL 2 de 5 (D-POKEHISPANIA-LABERINTO-NIVELES, Javier 16-12). Hecho con herramientas/cerezal_niveles.py; se retoca a mano.
+// Textos PROVISIONALES. Un panal de la tía Remedios en el callejón más lejano (su bandera es la de los que antes estaban en el nivel 5: quien ya los cogió no los repite).
+nombre: Laberinto de los cerezos, nivel 2
+rotulo: CEREZOS, NIVEL 2
+interior: no
+region: jerte
+al_perder: cabezuela 14,15 abajo
+hierba č: cerezal_bajo_2
+
+MAPA
+   0         1         2         3  
+   012345678901234567890123456789012
+00 999099990999999909909009099090099
+01 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+02 9Ć.č....ććĆĆ........ćććććĆćć...Ć9
+03 9ĆĆč....ććĆ.........ćććććĆćć...Ć9
+04 9ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆ..Ć9
+05 9Ććć.ććĆ..Ć...ćć......Ć......Ć.Ć9
+06 9Ććć.ććĆ..Ć...ćć......Ć.Ć.Ć....Ć9
+07 ,,,.ĆĆĆĆ..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆĆĆĆ.,,,
+08 ,,,.ĆĆčĆ..Ć.Ć....ččĆ...ććĆččĆ.,,,
+09 ,,,.ĆččĆĆ.Ć......č.Ć...ćĆĆč.Ć.,,,
+10 9ĆĆĆĆ..Ć..ĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć..Ć..Ć9
+11 9Ć.čĆ.....ĆćĆ...Ć......Ć.Ććć...Ć0
+12 9Ć.čĆ.....Ććć...Ć........Ććć...Ć0
+13 9Ć..Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆ9
+14 0Ć...ćĆ......Ććć...Ćčč.......ććĆ9
+15 9Ć...ćć......Ććć...Ćčč.......ććĆ9
+16 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+17 909909909909909999999099900099999
+FIN
+
+SALIDAS
+0,7 -> laberinto_cerezos_1 28,7 izquierda
+0,8 -> laberinto_cerezos_1 28,8 izquierda
+0,9 -> laberinto_cerezos_1 28,9 izquierda
+32,7 -> laberinto_cerezos_3 1,10 derecha
+32,8 -> laberinto_cerezos_3 1,11 derecha
+32,9 -> laberinto_cerezos_3 1,12 derecha
+
+COSAS
+COSA 3,7
+tipo: cartel
+sprite: casillas/cartel
+texto: NIVEL 2. LABERINTO DE LOS CEREZOS. Vas bien. O no.
+
+COSA 6,6
+tipo: npc
+sprite: personas/hortelano
+id: cerezal_n2_1
+nombre: el hortelano del cesto
+guion: combate
+vista: 2
+mira: izquierda
+especie: crotora
+nivel: 14
+mote: Zancuda
+perras: 100
+texto: Hortelano: Las cerezas, en mayo. Ahora flores. Y combates, todo el año.
+texto_gana: Hortelano: En mayo vuelves y te doy un puñao.
+
+COSA 9,3
+tipo: npc
+sprite: personas/nino
+id: cerezal_n2_2
+nombre: el niño de la gorra
+guion: combate
+vista: 2
+mira: izquierda
+especie: gazapin
+nivel: 14
+mote: Turbo
+perras: 100
+texto: Niño: ¡Alto! Contraseña. ¿No la sabes? Pues combate.
+texto_gana: Niño: La contraseña era «picota». Pero ya da igual.
+
+COSA 15,6
+tipo: npc
+sprite: personas/corchero
+id: cerezal_n2_3
+nombre: el corchero de paso
+guion: combate
+vista: 2
+mira: izquierda
+especie: hozon
+nivel: 14
+mote: Corcho
+perras: 100
+texto: Corchero: Yo venía a por corcho. Aquí no hay ni un alcornoque. Estoy de un humor...
+texto_gana: Corchero: Pues me vuelvo a la dehesa, que allí por lo menos hay sombra buena.
+
+COSA 20,14
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+bandera: cogido_laberinto_cerezos_33_11
+texto: Otra colmena de corcho. Las abejas ni te miran: están ocupadas con la flor. Te llevas el panal.

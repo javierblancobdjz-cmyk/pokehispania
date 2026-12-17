@@ -42,9 +42,9 @@ MAPA
 FIN
 
 SALIDAS
-31,14 -> laberinto_cerezos 1,14 derecha
-31,15 -> laberinto_cerezos 1,15 derecha
-31,16 -> laberinto_cerezos 1,16 derecha
+31,14 -> laberinto_cerezos_1 1,7 derecha
+31,15 -> laberinto_cerezos_1 1,8 derecha
+31,16 -> laberinto_cerezos_1 1,9 derecha
 0,3 -> valle_jerte 38,1 izquierda
 0,4 -> valle_jerte 38,2 izquierda
 0,5 -> valle_jerte 38,3 izquierda

@@ -1,0 +1,92 @@
+// Laberinto de los cerezos, NIVEL 1 de 5 (D-POKEHISPANIA-LABERINTO-NIVELES, Javier 16-12). Hecho con herramientas/cerezal_niveles.py; se retoca a mano.
+// Textos PROVISIONALES. Un panal de la tía Remedios en el callejón más lejano (su bandera es la de los que antes estaban en el nivel 5: quien ya los cogió no los repite).
+nombre: Laberinto de los cerezos, nivel 1
+rotulo: CEREZOS, NIVEL 1
+interior: no
+region: jerte
+al_perder: cabezuela 14,15 abajo
+hierba č: cerezal_bajo_1
+al_entrar: El cerezal se cierra a tu alrededor. Huele a flor y a miel, y entre las ramas no se ve el final.
+al_entrar_bandera: visto_laberinto_cerezos
+
+MAPA
+   0         1         2         
+   012345678901234567890123456789
+00 099099909999999999999000909990
+01 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+02 9Ć.Ć.ćć......Ć.čĆ...........Ć9
+03 9Ć...ćć.....ĆĆ.ĆĆ.Ć.........Ć9
+04 9Ć..Ć..ĆĆĆĆ..Ć..Ć..Ć..ĆĆĆĆ..Ć0
+05 9Ćč.Ć..Ćčč...Ć.....Ććć...Ć..Ć9
+06 9ĆččĆ..Ćčč...ĆĆ....Ććć...Ć..Ć0
+07 ,,,.Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..Ć.,,,
+08 ,,,.Ć.....ĆćĆĆ......ččĆ..Ć.,,,
+09 ,,,.Ć.....ĆććĆ.......čĆ..Ć.,,,
+10 9Ć..Ć..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆ9
+11 0ĆććĆ...ććĆććććć....Ć.Ć.....Ć9
+12 9ĆććĆ...ćĆĆććććć......Ć...Ć.Ć9
+13 9Ć..Ć..ĆĆĆĆććĆ..ĆĆĆĆ..ĆĆĆĆ..Ć0
+14 0Ć...ćĆĆč..ćć...ĆčĆ....ćććććĆ9
+15 9Ć...ććĆčč.ćć...Ć......ĆććććĆ0
+16 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+17 999990099999090999090999999009
+FIN
+
+SALIDAS
+0,7 -> cabezuela 30,14 izquierda
+0,8 -> cabezuela 30,15 izquierda
+0,9 -> cabezuela 30,16 izquierda
+29,7 -> laberinto_cerezos_2 1,7 derecha
+29,8 -> laberinto_cerezos_2 1,8 derecha
+29,9 -> laberinto_cerezos_2 1,9 derecha
+
+COSAS
+COSA 3,7
+tipo: cartel
+sprite: casillas/cartel
+texto: NIVEL 1. LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna.
+
+COSA 12,9
+tipo: npc
+sprite: personas/mozo
+id: cerezal_n1_1
+nombre: el mozo novato
+guion: combate
+vista: 2
+mira: izquierda
+especie: gazapin
+nivel: 12
+mote: Blanquito
+perras: 80
+texto: Mozo: Es mi primer día y ya me he perdío tres veces. ¡Combate, a ver si me centro!
+texto_gana: Mozo: Nada. Sigo perdío, y ahora encima he perdío.
+
+COSA 21,6
+tipo: npc
+sprite: personas/pastora
+id: cerezal_n1_2
+nombre: la pastora de la linde
+guion: combate
+vista: 2
+mira: izquierda
+especie: patirroja
+nivel: 12
+mote: Amapola
+perras: 80
+texto: Pastora: ¿Has visto una cabra blanca? Entre tanta flor no la distingo. Vamos a pelear mientras sale.
+texto_gana: Pastora: Era un cerezo. Llevo media hora llamando a un cerezo.
+
+COSA 15,2
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+bandera: cogido_laberinto_cerezos_24_2
+texto: Una colmena de corcho, de las de antes. Dentro zumba todo. Te llevas un panal de miel.
+
+COSA 3,10
+tipo: npc
+sprite: personas/abuelo
+id: cereceno_entrada
+nombre: el tío Cereceño
+si_bandera: vereda_sin_fin
+guion: cereceno

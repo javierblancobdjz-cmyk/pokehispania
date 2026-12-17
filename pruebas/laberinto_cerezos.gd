@@ -187,14 +187,18 @@ func _correr() -> void:
 			break
 	await pasar_textos()
 	await cuadros(4)
-	ok(M.mapa_id == "laberinto_cerezos" and M.jx == 1 and M.jy == 15, "por ahí se llega al Laberinto de los cerezos (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "laberinto_cerezos_1" and M.jx == 1 and M.jy == 8, "por ahí se llega al nivel 1 del Laberinto de los cerezos (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
 	ok(dicho("El cerezal se cierra a tu alrededor") and Partida.bandera("visto_laberinto_cerezos"), "y la primera vez se dice que el cerezal se cierra alrededor")
+	var vuelta: Array = M.mapa["salidas"].filter(func(s): return str(s["a"]) == "cabezuela" and int(s["ax"]) == 30 and int(s["ay"]) == 15)
+	ok(vuelta.size() == 1, "y del nivel 1 se vuelve a Cabezuela por el mismo sitio")
+	M.cargar_mapa("laberinto_cerezos", 1, 15, "derecha")  # el nivel 5, el de Farolona (los de antes: cerezal_niveles.gd)
+	await cuadros(3)
 	ok(M.ancho == 42 and M.alto == 33 and (Datos.region["sitios"]["jerte"]["mapas"] as Array).has("laberinto_cerezos"), "el mapa mide 42x33 y está en el Valle del Jerte")
 	var sal: Dictionary = {}
 	for s in M.mapa.get("salidas", []):
 		if int(s["x"]) == 0 and int(s["y"]) == 15:
 			sal = s
-	ok(str(sal.get("a", "")) == "cabezuela" and int(sal.get("ax", 0)) == 30 and int(sal.get("ay", 0)) == 15, "y del laberinto se vuelve a Cabezuela por el mismo sitio")
+	ok(str(sal.get("a", "")) == "laberinto_cerezos_4" and int(sal.get("ax", 0)) == 37 and int(sal.get("ay", 0)) == 11, "y del nivel 5 se vuelve al 4")
 
 	# ---------------- 2. Las casillas nuevas
 	var cz: Dictionary = Datos.casillas["Ć"]
@@ -244,11 +248,12 @@ func _correr() -> void:
 
 	# ---------------- 4. La tía Remedios y los cuatro panales
 	var colmenas := 0
-	for o in M.mapa.get("objetos", []):
-		if str(o.get("tipo", "")) == "recoger" and str(o.get("objeto_mision", "")) == "panal":
-			colmenas += 1
+	for nv in [1, 2, 3, 4]:
+		for o in Datos.mapa("laberinto_cerezos_%d" % nv).get("objetos", []):
+			if str(o.get("tipo", "")) == "recoger" and str(o.get("objeto_mision", "")) == "panal":
+				colmenas += 1
 	var tia := cosa("tia_remedios")
-	ok(colmenas == 4 and str(tia.get("pide", "")) == "panal x4" and int(tia["x"]) == 28 and int(tia["y"]) == 14, "hay cuatro colmenas de corcho y la tía Remedios pide cuatro panales")
+	ok(colmenas == 4 and str(tia.get("pide", "")) == "panal x4" and int(tia["x"]) == 28 and int(tia["y"]) == 14, "hay cuatro panales, uno en cada nivel de antes, y la tía Remedios pide cuatro panales")
 	ok(not se_llega(Vector2i(30, 14), Vector2i(22, 17)), "sin los panales no se entra al claro del Cerezo Abuelo")
 	ok(se_llega(Vector2i(2, 15), Vector2i(29, 14)), "pero sí se llega andando desde la entrada hasta la tía Remedios")
 	for o in M.mapa.get("objetos", []):

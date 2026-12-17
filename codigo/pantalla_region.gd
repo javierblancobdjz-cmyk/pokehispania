@@ -79,6 +79,8 @@ func _process(d: float) -> void:
 ## El sitio de la región al que pertenece el mapa donde está el jugador ("" si ninguno).
 func sitio_actual() -> String:
 	var mapa := str(Partida.datos.get("mapa", ""))
+	if mapa.begins_with("cerezal_"):
+		mapa = "laberinto_cerezos"
 	for id in sitios:
 		if (sitios[id].get("mapas", []) as Array).has(mapa):
 			return id

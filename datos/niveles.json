@@ -37,7 +37,11 @@
 		"valle_jerte": 19,
 		"cabezuela": 19,
 		"garganta_infiernos": 20,
-		"laberinto_cerezos": 20
+		"laberinto_cerezos": 20,
+		"laberinto_cerezos_1": 19,
+		"laberinto_cerezos_2": 19,
+		"laberinto_cerezos_3": 19,
+		"laberinto_cerezos_4": 19
 	},
 	"estimado": [
 		"salto_gitano",
@@ -49,7 +53,11 @@
 		"valle_jerte",
 		"cabezuela",
 		"garganta_infiernos",
-		"laberinto_cerezos"
+		"laberinto_cerezos",
+		"laberinto_cerezos_1",
+		"laberinto_cerezos_2",
+		"laberinto_cerezos_3",
+		"laberinto_cerezos_4"
 	],
 	"personas": {
 		"barrigon": 8,

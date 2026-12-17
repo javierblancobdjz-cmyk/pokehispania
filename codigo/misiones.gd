@@ -545,6 +545,12 @@ func _mapas_desde(origen: String) -> Array:
 		var id: String = cola.pop_front()
 		for s in Datos.mapa(id).get("salidas", []):
 			var a := str(s.get("a", ""))
+			if a.begins_with("cerezal_"):
+				if id == origen and origen.begins_with("cerezal_") and int(a.trim_prefix("cerezal_")) < int(origen.trim_prefix("cerezal_")) and not vistos.has("laberinto_cerezos"):
+					vistos["laberinto_cerezos"] = a  # niveles sin fin: se sale hacia atrás, sin recorrerlos todos
+					cola.append("laberinto_cerezos")
+					r.append(["laberinto_cerezos", a])
+				continue
 			if a == "" or vistos.has(a):
 				continue
 			vistos[a] = a if id == origen else vistos[id]

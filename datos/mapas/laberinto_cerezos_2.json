@@ -1,0 +1,165 @@
+{
+	"nombre": "Laberinto de los cerezos, nivel 2",
+	"rotulo": "CEREZOS, NIVEL 2",
+	"interior": false,
+	"region": "jerte",
+	"al_perder": "cabezuela 14,15 abajo",
+	"encuentros": {
+		"č": "cerezal_bajo_2"
+	},
+	"filas": [
+		"999099990999999909909009099090099",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"9Ć.č....ććĆĆ........ćććććĆćć...Ć9",
+		"9ĆĆč....ććĆ.........ćććććĆćć...Ć9",
+		"9ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆ..Ć9",
+		"9Ććć.ććĆ..Ć...ćć......Ć......Ć.Ć9",
+		"9Ććć.ććĆ..Ć...ćć......Ć.Ć.Ć....Ć9",
+		",,,.ĆĆĆĆ..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆĆĆĆ.,,,",
+		",,,.ĆĆčĆ..Ć.Ć....ččĆ...ććĆččĆ.,,,",
+		",,,.ĆččĆĆ.Ć......č.Ć...ćĆĆč.Ć.,,,",
+		"9ĆĆĆĆ..Ć..ĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć..Ć..Ć9",
+		"9Ć.čĆ.....ĆćĆ...Ć......Ć.Ććć...Ć0",
+		"9Ć.čĆ.....Ććć...Ć........Ććć...Ć0",
+		"9Ć..Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆ..ĆĆĆĆ9",
+		"0Ć...ćĆ......Ććć...Ćčč.......ććĆ9",
+		"9Ć...ćć......Ććć...Ćčč.......ććĆ9",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"909909909909909999999099900099999"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 7,
+			"a": "laberinto_cerezos_1",
+			"ax": 28,
+			"ay": 7,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 8,
+			"a": "laberinto_cerezos_1",
+			"ax": 28,
+			"ay": 8,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 9,
+			"a": "laberinto_cerezos_1",
+			"ax": 28,
+			"ay": 9,
+			"dir": "izquierda"
+		},
+		{
+			"x": 32,
+			"y": 7,
+			"a": "laberinto_cerezos_3",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		},
+		{
+			"x": 32,
+			"y": 8,
+			"a": "laberinto_cerezos_3",
+			"ax": 1,
+			"ay": 11,
+			"dir": "derecha"
+		},
+		{
+			"x": 32,
+			"y": 9,
+			"a": "laberinto_cerezos_3",
+			"ax": 1,
+			"ay": 12,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 7,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel",
+			"texto": [
+				"NIVEL 2. LABERINTO DE LOS CEREZOS. Vas bien. O no."
+			]
+		},
+		{
+			"x": 6,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "cerezal_n2_1",
+			"nombre": "el hortelano del cesto",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "crotora",
+			"nivel": 14,
+			"mote": "Zancuda",
+			"perras": 100,
+			"texto": [
+				"Hortelano: Las cerezas, en mayo. Ahora flores. Y combates, todo el año."
+			],
+			"texto_gana": [
+				"Hortelano: En mayo vuelves y te doy un puñao."
+			]
+		},
+		{
+			"x": 9,
+			"y": 3,
+			"tipo": "npc",
+			"sprite": "personas/nino",
+			"id": "cerezal_n2_2",
+			"nombre": "el niño de la gorra",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "gazapin",
+			"nivel": 14,
+			"mote": "Turbo",
+			"perras": 100,
+			"texto": [
+				"Niño: ¡Alto! Contraseña. ¿No la sabes? Pues combate."
+			],
+			"texto_gana": [
+				"Niño: La contraseña era «picota». Pero ya da igual."
+			]
+		},
+		{
+			"x": 15,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/corchero",
+			"id": "cerezal_n2_3",
+			"nombre": "el corchero de paso",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "hozon",
+			"nivel": 14,
+			"mote": "Corcho",
+			"perras": 100,
+			"texto": [
+				"Corchero: Yo venía a por corcho. Aquí no hay ni un alcornoque. Estoy de un humor..."
+			],
+			"texto_gana": [
+				"Corchero: Pues me vuelvo a la dehesa, que allí por lo menos hay sombra buena."
+			]
+		},
+		{
+			"x": 20,
+			"y": 14,
+			"tipo": "recoger",
+			"sprite": "casillas/colmena_corcho",
+			"objeto_mision": "panal",
+			"bandera": "cogido_laberinto_cerezos_33_11",
+			"texto": [
+				"Otra colmena de corcho. Las abejas ni te miran: están ocupadas con la flor. Te llevas el panal."
+			]
+		}
+	]
+}

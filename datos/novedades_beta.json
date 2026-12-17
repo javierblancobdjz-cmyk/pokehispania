@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.7.5": [
+		{"que": "Los cerezos, por niveles", "donde": "Cabezuela, salida del este: nivel 1. Farolona espera en el 5.", "mirar": "Cuatro laberintos antes, con un panal en cada uno. ¿Difíciles, largos?", "mapa": "cabezuela 30,15"},
+		{"que": "El cerezal que no se acaba", "donde": "Habla con el tío Cereceño en el claro del Cerezo Abuelo.", "mirar": "Se abre la vereda al nivel 6. ¿Hasta qué nivel llegas? Cada cinco, un claro.", "mapa": "laberinto_cerezos 24,20"}
+	],
 	"0.7.4": [
 		{"que": "El atajo de los cerezos se abre", "donde": "Laberinto de los cerezos, al ganar a Farolona, en el claro.", "mirar": "La escena: se posa, habla la voz y los cerezos se apartan. ¿Larga, corta?", "mapa": "laberinto_cerezos 22,17"},
 		{"que": "«Ahora toca», arriba del mapa", "donde": "Siempre a la vista; se quita en Menú, Ajustes. También arriba de Misiones.", "mirar": "¿Se entiende qué hacer y dónde? ¿Estorba?"},

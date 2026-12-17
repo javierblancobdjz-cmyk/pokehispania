@@ -46,25 +46,25 @@
 		{
 			"x": 31,
 			"y": 14,
-			"a": "laberinto_cerezos",
+			"a": "laberinto_cerezos_1",
 			"ax": 1,
-			"ay": 14,
+			"ay": 7,
 			"dir": "derecha"
 		},
 		{
 			"x": 31,
 			"y": 15,
-			"a": "laberinto_cerezos",
+			"a": "laberinto_cerezos_1",
 			"ax": 1,
-			"ay": 15,
+			"ay": 8,
 			"dir": "derecha"
 		},
 		{
 			"x": 31,
 			"y": 16,
-			"a": "laberinto_cerezos",
+			"a": "laberinto_cerezos_1",
 			"ax": 1,
-			"ay": 16,
+			"ay": 9,
 			"dir": "derecha"
 		},
 		{

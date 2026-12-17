@@ -200,10 +200,10 @@ func _correr() -> void:
 				if str(o.get("entrada", "")) == "jefe" or int(o.get("vista", 0)) > 0:
 					jefes_con_reta += 1
 		con_vista += aqui_vista
-		var tope: int = 3 if id == "laberinto_cerezos" else 1
+		var tope: int = 3 if id.begins_with("laberinto_cerezos") else 1
 		if aqui_vista > tope or (aqui_vista > 0 and (bool(mp.get("interior", false)) or mp.get("encuentros", {}).is_empty())):
 			mal.append("%s %d" % [id, aqui_vista])
-	ok(mal.is_empty() and con_vista == 14 and hablando == 22 and jefes_con_reta == 0, "un entrenador que reta al verte por mapa como mucho (3 en el laberinto) y ninguno en pueblos: quedan %d, y %d pelean solo si les hablas %s" % [con_vista, hablando, str(mal)])
+	ok(mal.is_empty() and con_vista == 25 and hablando == 23 and jefes_con_reta == 0, "un entrenador que reta al verte por mapa como mucho (3 en cada nivel del laberinto) y ninguno en pueblos: quedan %d, y %d pelean solo si les hablas %s" % [con_vista, hablando, str(mal)])
 	ok(is_equal_approx(float(Datos.cfg("prob_encuentro", 0.0)), 0.08), "la hierba salta menos: 0,08 por paso (antes 0,14)")
 
 	# ---------------- 2. El pescador de la charca (dehesa del norte): ya no llama; bocadillo; pelea si le hablas

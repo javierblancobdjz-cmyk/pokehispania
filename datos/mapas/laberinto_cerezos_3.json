@@ -1,0 +1,168 @@
+{
+	"nombre": "Laberinto de los cerezos, nivel 3",
+	"rotulo": "CEREZOS, NIVEL 3",
+	"interior": false,
+	"region": "jerte",
+	"al_perder": "cabezuela 14,15 abajo",
+	"encuentros": {
+		"č": "cerezal_bajo_3"
+	},
+	"filas": [
+		"090990909999990909999900990909999999",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"9Ć............ććĆ...ććĆ.č....Ć.ĆččĆ9",
+		"9Ć............ććĆ...ććĆč.......ĆččĆ0",
+		"9Ć..ĆĆĆĆĆĆĆ..ĆććĆ..Ć..ĆĆĆĆ..Ć..Ć..Ć9",
+		"9ĆćĆĆč.Ć.....Ććć...ĆĆ.Ć.Ć...Ć..Ć..Ć9",
+		"9ĆććĆččĆ.....Ććć...Ć..Ć.....Ć..Ć..Ć9",
+		"0Ć..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..Ć..ĆĆĆĆ..Ć..Ć0",
+		"9Ć.....Ć..Ććć......Ć..ĆćććććĆ.....Ć9",
+		"9ĆĆ....Ć..Ććć......Ć..ĆćććććĆ.....Ć9",
+		",,,.ĆĆĆĆ..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..ĆĆĆĆ.,,,",
+		",,,...ĆĆ...ććĆ.....ĆćććććĆ..Ć....,,,",
+		",,,....ĆĆ..ćĆĆ.Ć...ĆćććććĆ..Ć....,,,",
+		"9ĆĆĆĆ..Ć..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..ĆĆĆĆ9",
+		"9Ć.čĆ..ĆććĆ..ĆććĆććććć...ĆĆ.Ć..ĆććĆ9",
+		"9Ćč.Ć..ĆćĆĆ.ĆĆććĆććććć..ĆĆ..Ć..ĆććĆ9",
+		"9Ć..Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..Ć9",
+		"9ĆĆ......Ć...Ć......Ć..Ć....Ććć...Ć0",
+		"9Ć..........ĆĆ............Ć.ĆćĆ...Ć9",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"099999990009900909999999999900999099"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 10,
+			"a": "laberinto_cerezos_2",
+			"ax": 31,
+			"ay": 7,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 11,
+			"a": "laberinto_cerezos_2",
+			"ax": 31,
+			"ay": 8,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 12,
+			"a": "laberinto_cerezos_2",
+			"ax": 31,
+			"ay": 9,
+			"dir": "izquierda"
+		},
+		{
+			"x": 35,
+			"y": 10,
+			"a": "laberinto_cerezos_4",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 11,
+			"a": "laberinto_cerezos_4",
+			"ax": 1,
+			"ay": 11,
+			"dir": "derecha"
+		},
+		{
+			"x": 35,
+			"y": 12,
+			"a": "laberinto_cerezos_4",
+			"ax": 1,
+			"ay": 12,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 10,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel",
+			"texto": [
+				"NIVEL 3. LABERINTO DE LOS CEREZOS. Vas bien. O no."
+			]
+		},
+		{
+			"x": 15,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "cerezal_n3_1",
+			"nombre": "la pastora callada",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "perdigon",
+			"nivel": 16,
+			"mote": "Pintado",
+			"perras": 120,
+			"texto": [
+				"Pastora: Chsss. Escucha. ¿Oyes las abejas? Pues cuando paren, peleamos. Ya."
+			],
+			"texto_gana": [
+				"Pastora: Han vuelto a empezar. Pasa, pasa."
+			]
+		},
+		{
+			"x": 27,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "cerezal_n3_2",
+			"nombre": "el mozo de la escalera",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "jaralagarto",
+			"nivel": 16,
+			"mote": "Peldaño",
+			"perras": 120,
+			"texto": [
+				"Mozo: Me quitaron la escalera y aquí me quedé. Anda, entretenme un rato."
+			],
+			"texto_gana": [
+				"Mozo: Si ves una escalera, es mía."
+			]
+		},
+		{
+			"x": 24,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/hortelano",
+			"id": "cerezal_n3_3",
+			"nombre": "el hortelano del sombrero",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "patirroja",
+			"nivel": 16,
+			"mote": "Sombrilla",
+			"perras": 120,
+			"texto": [
+				"Hortelano: Debajo de esta copa no da el sol ni a las doce. Ni te vi venir... ni tú a mí."
+			],
+			"texto_gana": [
+				"Hortelano: Más adentro hay gente más seria. Avisao quedas."
+			]
+		},
+		{
+			"x": 32,
+			"y": 14,
+			"tipo": "recoger",
+			"sprite": "casillas/colmena_corcho",
+			"objeto_mision": "panal",
+			"bandera": "cogido_laberinto_cerezos_32_27",
+			"texto": [
+				"Una colmena de corcho escondida bajo las ramas. Huele a miel de cerezo. Te llevas el panal."
+			]
+		}
+	]
+}

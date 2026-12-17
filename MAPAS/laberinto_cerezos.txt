@@ -3,14 +3,12 @@
 // Textos PROVISIONALES. Casillas nuevas: Ć cerezo en flor (alto, no se pisa), ć copa de cerezo que SE PISA y tapa al jugador, č hierba alta con pétalos (saltan alimañas),
 // ø hierba que no se pisa (debajo del Cerezo Abuelo). Sin niebla (Javier, 23:32). El cerezo es el diseño de Javier (34x30; Cerezo Abuelo 88x77). v6: mezcla (pasillos de 2 con tramos de 1), claro grande y jefe legendario (la Vieja del Cerezo, búho real); al ganarle se abre un pasadizo de cerezos.
 // DECISIÓN DE JAVIER 14-12 23:55: «La mezcla pero ponle un pasadizo que está cerrado y no se puede pasar con cerezos que se abre y se revela cuando ya se ha pasado al jefe. Mételo en la beta con cualquier jefe. Un legendario cualquiera». Solo beta.
-nombre: Laberinto de los cerezos
-rotulo: LABERINTO DE LOS CEREZOS
+nombre: Laberinto de los cerezos, nivel 5
+rotulo: CEREZOS, NIVEL 5
 interior: no
 region: jerte
 al_perder: cabezuela 14,15 abajo
 hierba č: cerezal
-al_entrar: El cerezal se cierra a tu alrededor. Huele a flor y a miel, y entre las ramas no se ve el final.
-al_entrar_bandera: visto_laberinto_cerezos
 
 MAPA
    0         1         2         3         4 
@@ -37,23 +35,26 @@ MAPA
 19 9ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆ...........Ć..Ć..ĆĆĆĆ..Ć9
 20 0Ćčč....ććććć...Ć..........ĆĆćććććĆččĆččĆ0
 21 9Ćčč....ććććć...ĆĆĆ.......ĆĆĆćććććĆččĆččĆ9
-22 0Ć..ĆĆĆĆ..ĆććĆ..ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆććĆ..Ć..Ć9
+22 0Ć..ĆĆĆĆ..ĆććĆ..ĆĆĆĆ...ĆĆĆĆĆĆĆĆĆććĆ..Ć..Ć9
 23 9Ćčč.ččĆ...ććĆĆ.Ć...čč.čč.ččĆććććć.čč.ččĆ9
 24 9ĆčĆ.ĆčĆ...ććĆ..Ć...čč.čĆ.ččĆććććć.čĆ.ččĆ0
-25 9Ć..ĆĆĆĆĆĆĆććĆ..Ć..ĆĆĆĆĆĆĆ..ĆććĆĆĆĆĆĆĆĆĆĆ9
+25 9Ć..ĆĆĆĆĆĆĆććĆ..Ć..Ć...ĆĆĆ..ĆććĆĆĆĆĆĆĆĆĆĆ9
 26 0ĆččĆććććććććĆĆčĆččĆćććććććććććĆćć.čč..ĆĆ9
 27 9ĆččĆććććććććĆččĆčĆĆćććććććććććĆćć.čč...Ć0
-28 9Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆććĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć0
+28 9Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..Ć...ććĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć0
 29 9Ć..Ć...ććććććććććććććććć.čč.ćććććććććććĆ9
 30 9Ć..ĆĆ..ććććććććććććććććć.čĆ.ćććććććććććĆ9
-31 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
-32 999909900990990999009909099999999999999090
+31 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ...ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+32 99990990099099099900,,,9099999999999999090
 FIN
 
 SALIDAS
-0,14 -> cabezuela 30,14 izquierda
-0,15 -> cabezuela 30,15 izquierda
-0,16 -> cabezuela 30,16 izquierda
+20,32 -> cerezal_6 1,10 derecha
+21,32 -> cerezal_6 1,11 derecha
+22,32 -> cerezal_6 1,12 derecha
+0,14 -> laberinto_cerezos_4 37,10 izquierda
+0,15 -> laberinto_cerezos_4 37,11 izquierda
+0,16 -> laberinto_cerezos_4 37,12 izquierda
 
 COSAS
 // ---- los escondidos: seis entrenadores en el camino bueno, cada uno DEBAJO del techo de copas (no se les ve hasta el «!»). PROVISIONAL
@@ -155,28 +156,28 @@ texto_gana: Capataz: Sigue. La tía Remedios guarda la entrada del claro y no de
 
 // ---- las cuatro colmenas de corcho, en los callejones más lejanos (dos, además, debajo de una copa). PROVISIONAL
 COSA 24,2
-tipo: recoger
+tipo: cartel
 sprite: casillas/colmena_corcho
-objeto_mision: panal
-texto: Una colmena de corcho, de las de antes. Dentro zumba todo. Te llevas un panal para la tía Remedios: 1 de 4.
+rotulo: 
+texto: Una colmena de corcho. Zumba, pero el panal ya se lo han llevao.
 
 COSA 33,11
-tipo: recoger
+tipo: cartel
 sprite: casillas/colmena_corcho
-objeto_mision: panal
-texto: Otra colmena de corcho. Las abejas ni te miran: están ocupadas con la flor. Otro panal: 2 de 4.
+rotulo: 
+texto: Una colmena de corcho. Zumba, pero el panal ya se lo han llevao.
 
 COSA 32,27
-tipo: recoger
+tipo: cartel
 sprite: casillas/colmena_corcho
-objeto_mision: panal
-texto: Colmena de corcho escondida bajo las ramas. Huele a miel de cerezo. Otro panal: 3 de 4.
+rotulo: 
+texto: Una colmena de corcho. Zumba, pero el panal ya se lo han llevao.
 
-COSA 21,26
-tipo: recoger
+COSA 23,26
+tipo: cartel
 sprite: casillas/colmena_corcho
-objeto_mision: panal
-texto: La última colmena. Sin abejas no habría cerezas: son ellas las que llevan el polen de flor en flor. Panal: 4 de 4.
+rotulo: 
+texto: Una colmena de corcho. Zumba, pero el panal ya se lo han llevao.
 
 // ---- dos que guardan colmenas (en callejones; se pueden evitar). PROVISIONAL
 COSA 23,2
@@ -209,7 +210,7 @@ mote: Zumbón
 equipo: crotora:18:Melero
 perras: 150
 texto: Nieto: Esta colmena la vigilo yo. Mi abuela me da una perra por cada intruso.
-texto_gana: Nieto: Vale, llévate el panal. Pero no le digas a mi abuela que me has ganao.
+texto_gana: Nieto: Vale. Pero el panal de aquí ya no está. Los que quedan, en los cuatro laberintos de antes.
 
 // ---- premios en otros callejones (dos ocultos)
 COSA 30,5
@@ -230,7 +231,7 @@ COSA 5,15
 tipo: cartel
 sprite: casillas/cartel
 rotulo: Laberinto de los cerezos
-texto: LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna.
+texto: NIVEL 5. LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna.
 
 // ---- entrada
 COSA 5,17
@@ -250,7 +251,7 @@ bloquea: si
 se_aparta: 26,15
 pide: panal x4
 premio: caldo:2
-texto: Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vacías. Tráeme cuatro panales de mis colmenas de corcho, que las tengo desperdigás por todo el cerezal.
+texto: Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vacías. Tráeme cuatro panales de mis colmenas de corcho, que las tengo desperdigás por los cuatro laberintos de antes, una en cada uno.
 texto_cumple: Tía Remedios: ¡Cuatro panales! Miel de flor de cerezo, clarita como el sol. Anda, pasa. Y no hagas ruido en el claro, que en el hueco del Cerezo Abuelo vive la Vieja.
 texto_despues: Tía Remedios: Las colmenas se ponen en los cerezos cuando florecen. Las abejas se llevan la miel y los cerezos se llevan las cerezas: todos contentos.
 
@@ -431,6 +432,106 @@ sprite: casillas/cerezo
 pide: vencido_vieja_cerezo
 texto: Un cerezo más, de los muchos. Las ramas se meten unas en otras con las de al lado.
 texto_abre: Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos.
+
+// ---- LA VEREDA SIN FIN (D-POKEHISPANIA-LABERINTO-NIVELES, 16-12): al ganar a Farolona llega el tío Cereceño y se abre, del claro hacia el sur, el camino al nivel 6
+// (mapas «cerezal_<n>», que hace el juego: codigo/cerezal.gd). La tapan cerezos hasta que él lo cuenta (vereda_sin_fin).
+COSA 25,19
+tipo: npc
+sprite: personas/abuelo
+id: cereceno
+nombre: el tío Cereceño
+si_bandera: cereceno_llega
+guion: cereceno
+
+COSA 20,22
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 21,22
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 22,22
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 20,25
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 21,25
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 22,25
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 20,28
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 21,28
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 22,28
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 20,31
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 21,31
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 22,31
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 20,32
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 21,32
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
+
+COSA 22,32
+tipo: paso_oculto
+sprite: casillas/cerezo
+pide: vereda_sin_fin
+texto: Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio.
 
 MIRAR
 1,1-40,31 Ć: Un cerezo en flor. Las ramas de uno se enredan con las del de al lado: por aquí no se pasa.|Cerezo injertado. Abajo, en el tronco, se ve el bulto donde le pegaron la rama buena.

@@ -1,17 +1,11 @@
 {
-	"nombre": "Laberinto de los cerezos",
-	"rotulo": "LABERINTO DE LOS CEREZOS",
+	"nombre": "Laberinto de los cerezos, nivel 5",
+	"rotulo": "CEREZOS, NIVEL 5",
 	"interior": false,
 	"region": "jerte",
 	"al_perder": "cabezuela 14,15 abajo",
 	"encuentros": {
 		"č": "cerezal"
-	},
-	"al_entrar": {
-		"texto": [
-			"El cerezal se cierra a tu alrededor. Huele a flor y a miel, y entre las ramas no se ve el final."
-		],
-		"bandera": "visto_laberinto_cerezos"
 	},
 	"filas": [
 		"099099990909990999999909999909909900099909",
@@ -36,41 +30,65 @@
 		"9ĆĆĆĆ..ĆĆĆĆĆĆĆĆĆĆ...........Ć..Ć..ĆĆĆĆ..Ć9",
 		"0Ćčč....ććććć...Ć..........ĆĆćććććĆččĆččĆ0",
 		"9Ćčč....ććććć...ĆĆĆ.......ĆĆĆćććććĆččĆččĆ9",
-		"0Ć..ĆĆĆĆ..ĆććĆ..ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆććĆ..Ć..Ć9",
+		"0Ć..ĆĆĆĆ..ĆććĆ..ĆĆĆĆ...ĆĆĆĆĆĆĆĆĆććĆ..Ć..Ć9",
 		"9Ćčč.ččĆ...ććĆĆ.Ć...čč.čč.ččĆććććć.čč.ččĆ9",
 		"9ĆčĆ.ĆčĆ...ććĆ..Ć...čč.čĆ.ččĆććććć.čĆ.ččĆ0",
-		"9Ć..ĆĆĆĆĆĆĆććĆ..Ć..ĆĆĆĆĆĆĆ..ĆććĆĆĆĆĆĆĆĆĆĆ9",
+		"9Ć..ĆĆĆĆĆĆĆććĆ..Ć..Ć...ĆĆĆ..ĆććĆĆĆĆĆĆĆĆĆĆ9",
 		"0ĆččĆććććććććĆĆčĆččĆćććććććććććĆćć.čč..ĆĆ9",
 		"9ĆččĆććććććććĆččĆčĆĆćććććććććććĆćć.čč...Ć0",
-		"9Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆććĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć0",
+		"9Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..Ć...ććĆĆĆĆĆĆĆĆĆĆĆĆĆ..Ć0",
 		"9Ć..Ć...ććććććććććććććććć.čč.ćććććććććććĆ9",
 		"9Ć..ĆĆ..ććććććććććććććććć.čĆ.ćććććććććććĆ9",
-		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
-		"999909900990990999009909099999999999999090"
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ...ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"99990990099099099900,,,9099999999999999090"
 	],
 	"salidas": [
 		{
+			"x": 20,
+			"y": 32,
+			"a": "cerezal_6",
+			"ax": 1,
+			"ay": 10,
+			"dir": "derecha"
+		},
+		{
+			"x": 21,
+			"y": 32,
+			"a": "cerezal_6",
+			"ax": 1,
+			"ay": 11,
+			"dir": "derecha"
+		},
+		{
+			"x": 22,
+			"y": 32,
+			"a": "cerezal_6",
+			"ax": 1,
+			"ay": 12,
+			"dir": "derecha"
+		},
+		{
 			"x": 0,
 			"y": 14,
-			"a": "cabezuela",
-			"ax": 30,
-			"ay": 14,
+			"a": "laberinto_cerezos_4",
+			"ax": 37,
+			"ay": 10,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 15,
-			"a": "cabezuela",
-			"ax": 30,
-			"ay": 15,
+			"a": "laberinto_cerezos_4",
+			"ax": 37,
+			"ay": 11,
 			"dir": "izquierda"
 		},
 		{
 			"x": 0,
 			"y": 16,
-			"a": "cabezuela",
-			"ax": 30,
-			"ay": 16,
+			"a": "laberinto_cerezos_4",
+			"ax": 37,
+			"ay": 12,
 			"dir": "izquierda"
 		}
 	],
@@ -210,46 +228,42 @@
 		{
 			"x": 24,
 			"y": 2,
-			"tipo": "recoger",
+			"tipo": "cartel",
 			"sprite": "casillas/colmena_corcho",
-			"objeto_mision": "panal",
+			"rotulo": "",
 			"texto": [
-				"Una colmena de corcho, de las de antes. Dentro zumba todo. Te llevas un panal para la tía Remedios: 1 de 4."
-			],
-			"bandera": "cogido_laberinto_cerezos_24_2"
+				"Una colmena de corcho. Zumba, pero el panal ya se lo han llevao."
+			]
 		},
 		{
 			"x": 33,
 			"y": 11,
-			"tipo": "recoger",
+			"tipo": "cartel",
 			"sprite": "casillas/colmena_corcho",
-			"objeto_mision": "panal",
+			"rotulo": "",
 			"texto": [
-				"Otra colmena de corcho. Las abejas ni te miran: están ocupadas con la flor. Otro panal: 2 de 4."
-			],
-			"bandera": "cogido_laberinto_cerezos_33_11"
+				"Una colmena de corcho. Zumba, pero el panal ya se lo han llevao."
+			]
 		},
 		{
 			"x": 32,
 			"y": 27,
-			"tipo": "recoger",
+			"tipo": "cartel",
 			"sprite": "casillas/colmena_corcho",
-			"objeto_mision": "panal",
+			"rotulo": "",
 			"texto": [
-				"Colmena de corcho escondida bajo las ramas. Huele a miel de cerezo. Otro panal: 3 de 4."
-			],
-			"bandera": "cogido_laberinto_cerezos_32_27"
+				"Una colmena de corcho. Zumba, pero el panal ya se lo han llevao."
+			]
 		},
 		{
-			"x": 21,
+			"x": 23,
 			"y": 26,
-			"tipo": "recoger",
+			"tipo": "cartel",
 			"sprite": "casillas/colmena_corcho",
-			"objeto_mision": "panal",
+			"rotulo": "",
 			"texto": [
-				"La última colmena. Sin abejas no habría cerezas: son ellas las que llevan el polen de flor en flor. Panal: 4 de 4."
-			],
-			"bandera": "cogido_laberinto_cerezos_21_26"
+				"Una colmena de corcho. Zumba, pero el panal ya se lo han llevao."
+			]
 		},
 		{
 			"x": 23,
@@ -292,7 +306,7 @@
 				"Nieto: Esta colmena la vigilo yo. Mi abuela me da una perra por cada intruso."
 			],
 			"texto_gana": [
-				"Nieto: Vale, llévate el panal. Pero no le digas a mi abuela que me has ganao."
+				"Nieto: Vale. Pero el panal de aquí ya no está. Los que quedan, en los cuatro laberintos de antes."
 			]
 		},
 		{
@@ -325,7 +339,7 @@
 			"sprite": "casillas/cartel",
 			"rotulo": "Laberinto de los cerezos",
 			"texto": [
-				"LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna."
+				"NIVEL 5. LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna."
 			]
 		},
 		{
@@ -352,7 +366,7 @@
 			"pide": "panal x4",
 			"premio": "caldo:2",
 			"texto": [
-				"Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vacías. Tráeme cuatro panales de mis colmenas de corcho, que las tengo desperdigás por todo el cerezal."
+				"Tía Remedios: Al claro del Cerezo Abuelo no se entra con las manos vacías. Tráeme cuatro panales de mis colmenas de corcho, que las tengo desperdigás por los cuatro laberintos de antes, una en cada uno."
 			],
 			"texto_cumple": [
 				"Tía Remedios: ¡Cuatro panales! Miel de flor de cerezo, clarita como el sol. Anda, pasa. Y no hagas ruido en el claro, que en el hueco del Cerezo Abuelo vive la Vieja."
@@ -680,6 +694,166 @@
 			],
 			"texto_abre": [
 				"Los dos cerezos viejos que cerraban el paso se apartan crujiendo, como si alguien les hubiera dado permiso. Detrás hay un pasadizo bajo las copas: la vereda de los cerezos viejos."
+			]
+		},
+		{
+			"x": 25,
+			"y": 19,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "cereceno",
+			"nombre": "el tío Cereceño",
+			"si_bandera": "cereceno_llega",
+			"guion": "cereceno"
+		},
+		{
+			"x": 20,
+			"y": 22,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 21,
+			"y": 22,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 22,
+			"y": 22,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 20,
+			"y": 25,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 21,
+			"y": 25,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 22,
+			"y": 25,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 20,
+			"y": 28,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 21,
+			"y": 28,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 22,
+			"y": 28,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 20,
+			"y": 31,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 21,
+			"y": 31,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 22,
+			"y": 31,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 20,
+			"y": 32,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 21,
+			"y": 32,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
+			]
+		},
+		{
+			"x": 22,
+			"y": 32,
+			"tipo": "paso_oculto",
+			"sprite": "casillas/cerezo",
+			"pide": "vereda_sin_fin",
+			"texto": [
+				"Un cerezo más, de los muchos. Al otro lado se oye el aire, como si hubiera sitio."
 			]
 		}
 	],

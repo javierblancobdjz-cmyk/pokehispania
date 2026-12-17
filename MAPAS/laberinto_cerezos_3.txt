@@ -1,0 +1,100 @@
+// Laberinto de los cerezos, NIVEL 3 de 5 (D-POKEHISPANIA-LABERINTO-NIVELES, Javier 16-12). Hecho con herramientas/cerezal_niveles.py; se retoca a mano.
+// Textos PROVISIONALES. Un panal de la tía Remedios en el callejón más lejano (su bandera es la de los que antes estaban en el nivel 5: quien ya los cogió no los repite).
+nombre: Laberinto de los cerezos, nivel 3
+rotulo: CEREZOS, NIVEL 3
+interior: no
+region: jerte
+al_perder: cabezuela 14,15 abajo
+hierba č: cerezal_bajo_3
+
+MAPA
+   0         1         2         3     
+   012345678901234567890123456789012345
+00 090990909999990909999900990909999999
+01 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+02 9Ć............ććĆ...ććĆ.č....Ć.ĆččĆ9
+03 9Ć............ććĆ...ććĆč.......ĆččĆ0
+04 9Ć..ĆĆĆĆĆĆĆ..ĆććĆ..Ć..ĆĆĆĆ..Ć..Ć..Ć9
+05 9ĆćĆĆč.Ć.....Ććć...ĆĆ.Ć.Ć...Ć..Ć..Ć9
+06 9ĆććĆččĆ.....Ććć...Ć..Ć.....Ć..Ć..Ć9
+07 0Ć..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..Ć..ĆĆĆĆ..Ć..Ć0
+08 9Ć.....Ć..Ććć......Ć..ĆćććććĆ.....Ć9
+09 9ĆĆ....Ć..Ććć......Ć..ĆćććććĆ.....Ć9
+10 ,,,.ĆĆĆĆ..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..ĆĆĆĆ.,,,
+11 ,,,...ĆĆ...ććĆ.....ĆćććććĆ..Ć....,,,
+12 ,,,....ĆĆ..ćĆĆ.Ć...ĆćććććĆ..Ć....,,,
+13 9ĆĆĆĆ..Ć..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..ĆĆĆĆ9
+14 9Ć.čĆ..ĆććĆ..ĆććĆććććć...ĆĆ.Ć..ĆććĆ9
+15 9Ćč.Ć..ĆćĆĆ.ĆĆććĆććććć..ĆĆ..Ć..ĆććĆ9
+16 9Ć..Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆĆĆĆ..Ć..Ć..Ć9
+17 9ĆĆ......Ć...Ć......Ć..Ć....Ććć...Ć0
+18 9Ć..........ĆĆ............Ć.ĆćĆ...Ć9
+19 9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9
+20 099999990009900909999999999900999099
+FIN
+
+SALIDAS
+0,10 -> laberinto_cerezos_2 31,7 izquierda
+0,11 -> laberinto_cerezos_2 31,8 izquierda
+0,12 -> laberinto_cerezos_2 31,9 izquierda
+35,10 -> laberinto_cerezos_4 1,10 derecha
+35,11 -> laberinto_cerezos_4 1,11 derecha
+35,12 -> laberinto_cerezos_4 1,12 derecha
+
+COSAS
+COSA 3,10
+tipo: cartel
+sprite: casillas/cartel
+texto: NIVEL 3. LABERINTO DE LOS CEREZOS. Vas bien. O no.
+
+COSA 15,6
+tipo: npc
+sprite: personas/pastora
+id: cerezal_n3_1
+nombre: la pastora callada
+guion: combate
+vista: 2
+mira: izquierda
+especie: perdigon
+nivel: 16
+mote: Pintado
+perras: 120
+texto: Pastora: Chsss. Escucha. ¿Oyes las abejas? Pues cuando paren, peleamos. Ya.
+texto_gana: Pastora: Han vuelto a empezar. Pasa, pasa.
+
+COSA 27,9
+tipo: npc
+sprite: personas/mozo
+id: cerezal_n3_2
+nombre: el mozo de la escalera
+guion: combate
+vista: 2
+mira: izquierda
+especie: jaralagarto
+nivel: 16
+mote: Peldaño
+perras: 120
+texto: Mozo: Me quitaron la escalera y aquí me quedé. Anda, entretenme un rato.
+texto_gana: Mozo: Si ves una escalera, es mía.
+
+COSA 24,9
+tipo: npc
+sprite: personas/hortelano
+id: cerezal_n3_3
+nombre: el hortelano del sombrero
+guion: combate
+vista: 2
+mira: izquierda
+especie: patirroja
+nivel: 16
+mote: Sombrilla
+perras: 120
+texto: Hortelano: Debajo de esta copa no da el sol ni a las doce. Ni te vi venir... ni tú a mí.
+texto_gana: Hortelano: Más adentro hay gente más seria. Avisao quedas.
+
+COSA 32,14
+tipo: recoger
+sprite: casillas/colmena_corcho
+objeto_mision: panal
+bandera: cogido_laberinto_cerezos_32_27
+texto: Una colmena de corcho escondida bajo las ramas. Huele a miel de cerezo. Te llevas el panal.

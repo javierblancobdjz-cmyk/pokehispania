@@ -1,0 +1,160 @@
+{
+	"nombre": "Laberinto de los cerezos, nivel 1",
+	"rotulo": "CEREZOS, NIVEL 1",
+	"interior": false,
+	"region": "jerte",
+	"al_perder": "cabezuela 14,15 abajo",
+	"encuentros": {
+		"č": "cerezal_bajo_1"
+	},
+	"al_entrar": {
+		"texto": [
+			"El cerezal se cierra a tu alrededor. Huele a flor y a miel, y entre las ramas no se ve el final."
+		],
+		"bandera": "visto_laberinto_cerezos"
+	},
+	"filas": [
+		"099099909999999999999000909990",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"9Ć.Ć.ćć......Ć.čĆ...........Ć9",
+		"9Ć...ćć.....ĆĆ.ĆĆ.Ć.........Ć9",
+		"9Ć..Ć..ĆĆĆĆ..Ć..Ć..Ć..ĆĆĆĆ..Ć0",
+		"9Ćč.Ć..Ćčč...Ć.....Ććć...Ć..Ć9",
+		"9ĆččĆ..Ćčč...ĆĆ....Ććć...Ć..Ć0",
+		",,,.Ć..ĆĆĆĆ..Ć..Ć..ĆĆĆĆ..Ć.,,,",
+		",,,.Ć.....ĆćĆĆ......ččĆ..Ć.,,,",
+		",,,.Ć.....ĆććĆ.......čĆ..Ć.,,,",
+		"9Ć..Ć..Ć..Ć..ĆĆĆĆĆĆĆĆĆĆ..ĆĆĆĆ9",
+		"0ĆććĆ...ććĆććććć....Ć.Ć.....Ć9",
+		"9ĆććĆ...ćĆĆććććć......Ć...Ć.Ć9",
+		"9Ć..Ć..ĆĆĆĆććĆ..ĆĆĆĆ..ĆĆĆĆ..Ć0",
+		"0Ć...ćĆĆč..ćć...ĆčĆ....ćććććĆ9",
+		"9Ć...ććĆčč.ćć...Ć......ĆććććĆ0",
+		"9ĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆĆ9",
+		"999990099999090999090999999009"
+	],
+	"salidas": [
+		{
+			"x": 0,
+			"y": 7,
+			"a": "cabezuela",
+			"ax": 30,
+			"ay": 14,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 8,
+			"a": "cabezuela",
+			"ax": 30,
+			"ay": 15,
+			"dir": "izquierda"
+		},
+		{
+			"x": 0,
+			"y": 9,
+			"a": "cabezuela",
+			"ax": 30,
+			"ay": 16,
+			"dir": "izquierda"
+		},
+		{
+			"x": 29,
+			"y": 7,
+			"a": "laberinto_cerezos_2",
+			"ax": 1,
+			"ay": 7,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 8,
+			"a": "laberinto_cerezos_2",
+			"ax": 1,
+			"ay": 8,
+			"dir": "derecha"
+		},
+		{
+			"x": 29,
+			"y": 9,
+			"a": "laberinto_cerezos_2",
+			"ax": 1,
+			"ay": 9,
+			"dir": "derecha"
+		}
+	],
+	"objetos": [
+		{
+			"x": 3,
+			"y": 7,
+			"tipo": "cartel",
+			"sprite": "casillas/cartel",
+			"texto": [
+				"NIVEL 1. LABERINTO DE LOS CEREZOS. Quien llegue al Cerezo Abuelo, que no arranque flor ninguna."
+			]
+		},
+		{
+			"x": 12,
+			"y": 9,
+			"tipo": "npc",
+			"sprite": "personas/mozo",
+			"id": "cerezal_n1_1",
+			"nombre": "el mozo novato",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "gazapin",
+			"nivel": 12,
+			"mote": "Blanquito",
+			"perras": 80,
+			"texto": [
+				"Mozo: Es mi primer día y ya me he perdío tres veces. ¡Combate, a ver si me centro!"
+			],
+			"texto_gana": [
+				"Mozo: Nada. Sigo perdío, y ahora encima he perdío."
+			]
+		},
+		{
+			"x": 21,
+			"y": 6,
+			"tipo": "npc",
+			"sprite": "personas/pastora",
+			"id": "cerezal_n1_2",
+			"nombre": "la pastora de la linde",
+			"guion": "combate",
+			"vista": 2,
+			"mira": "izquierda",
+			"especie": "patirroja",
+			"nivel": 12,
+			"mote": "Amapola",
+			"perras": 80,
+			"texto": [
+				"Pastora: ¿Has visto una cabra blanca? Entre tanta flor no la distingo. Vamos a pelear mientras sale."
+			],
+			"texto_gana": [
+				"Pastora: Era un cerezo. Llevo media hora llamando a un cerezo."
+			]
+		},
+		{
+			"x": 15,
+			"y": 2,
+			"tipo": "recoger",
+			"sprite": "casillas/colmena_corcho",
+			"objeto_mision": "panal",
+			"bandera": "cogido_laberinto_cerezos_24_2",
+			"texto": [
+				"Una colmena de corcho, de las de antes. Dentro zumba todo. Te llevas un panal de miel."
+			]
+		},
+		{
+			"x": 3,
+			"y": 10,
+			"tipo": "npc",
+			"sprite": "personas/abuelo",
+			"id": "cereceno_entrada",
+			"nombre": "el tío Cereceño",
+			"si_bandera": "vereda_sin_fin",
+			"guion": "cereceno"
+		}
+	]
+}

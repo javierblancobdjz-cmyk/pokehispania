@@ -2963,6 +2963,90 @@
 			"x": 22,
 			"y": 16
 		},
+		"cereceno": {
+			"nombre": "el tío Cereceño",
+			"mapa": "laberinto_cerezos",
+			"x": 25,
+			"y": 19
+		},
+		"cerezal_n1_1": {
+			"nombre": "el mozo novato",
+			"mapa": "laberinto_cerezos_1",
+			"x": 12,
+			"y": 9
+		},
+		"cerezal_n1_2": {
+			"nombre": "la pastora de la linde",
+			"mapa": "laberinto_cerezos_1",
+			"x": 21,
+			"y": 6
+		},
+		"cereceno_entrada": {
+			"nombre": "el tío Cereceño",
+			"mapa": "laberinto_cerezos_1",
+			"x": 3,
+			"y": 10
+		},
+		"cerezal_n2_1": {
+			"nombre": "el hortelano del cesto",
+			"mapa": "laberinto_cerezos_2",
+			"x": 6,
+			"y": 6
+		},
+		"cerezal_n2_2": {
+			"nombre": "el niño de la gorra",
+			"mapa": "laberinto_cerezos_2",
+			"x": 9,
+			"y": 3
+		},
+		"cerezal_n2_3": {
+			"nombre": "el corchero de paso",
+			"mapa": "laberinto_cerezos_2",
+			"x": 15,
+			"y": 6
+		},
+		"cerezal_n3_1": {
+			"nombre": "la pastora callada",
+			"mapa": "laberinto_cerezos_3",
+			"x": 15,
+			"y": 6
+		},
+		"cerezal_n3_2": {
+			"nombre": "el mozo de la escalera",
+			"mapa": "laberinto_cerezos_3",
+			"x": 27,
+			"y": 9
+		},
+		"cerezal_n3_3": {
+			"nombre": "el hortelano del sombrero",
+			"mapa": "laberinto_cerezos_3",
+			"x": 24,
+			"y": 9
+		},
+		"cerezal_n4_1": {
+			"nombre": "el corchero de la siesta",
+			"mapa": "laberinto_cerezos_4",
+			"x": 17,
+			"y": 3
+		},
+		"cerezal_n4_2": {
+			"nombre": "la niña de las trenzas",
+			"mapa": "laberinto_cerezos_4",
+			"x": 24,
+			"y": 6
+		},
+		"cerezal_n4_3": {
+			"nombre": "la pastora del cayado",
+			"mapa": "laberinto_cerezos_4",
+			"x": 21,
+			"y": 18
+		},
+		"cerezal_n4_4": {
+			"nombre": "el mozo veterano",
+			"mapa": "laberinto_cerezos_4",
+			"x": 24,
+			"y": 15
+		},
 		"profesora": {
 			"nombre": "la Profesora Encina",
 			"mapa": "laboratorio",

@@ -28,10 +28,12 @@ static func pide(de: Dictionary) -> bool:
 	return str(de.get("escena", "")) == "abre_paso"
 
 ## Los pasos que abre ese combate y que ahora mismo tapan. Se llama ANTES de poner la bandera.
-static func pasos(mundo, de: Dictionary) -> Array:
+static func pasos(mundo, de: Dictionary, bandera: String = "") -> Array:
+	if bandera == "":
+		bandera = "vencido_" + str(de.get("id", ""))
 	var r: Array = []
 	for q in mundo.mapa.get("objetos", []):
-		if str(q.get("tipo", "")) == "paso_oculto" and str(q.get("pide", "")) == "vencido_" + str(de.get("id", "")) and mundo.objeto_visible(q):
+		if str(q.get("tipo", "")) == "paso_oculto" and str(q.get("pide", "")) == bandera and mundo.objeto_visible(q):
 			r.append(q)
 	return r
 
@@ -43,6 +45,35 @@ static func correr(mundo, de: Dictionary, tapaban: Array) -> void:
 	mundo.add_child(e)
 	await e._escena(tapaban)
 	e.queue_free()
+
+## Solo los árboles que se apartan, sin nadie que vuele (la vereda sin fin, codigo/cerezal.gd). «de»: desde qué casilla se abre.
+static func vereda(mundo, de: Dictionary, tapaban: Array, durante: String, despues: String) -> void:
+	var e = (load("res://codigo/abre_paso.gd") as GDScript).new()
+	e.M = mundo
+	e.P = mundo.principal
+	e.o = de
+	mundo.add_child(e)
+	var sin := bool(mundo.sin_escena)
+	var bloq := bool(mundo.bloqueado)
+	mundo.sin_escena = true
+	mundo.bloqueado = true
+	e._agrupar(tapaban)
+	e._poner_fantasmas()
+	var origen: Vector2 = mundo.centro_camara()
+	mundo.mira_a = origen
+	await e._abrir("", durante, despues, origen)
+	mundo.mira_a = null
+	mundo.fantasmas = []
+	mundo.sin_escena = sin
+	mundo.bloqueado = bloq
+	mundo.queue_redraw()
+	e.queue_free()
+
+func _poner_fantasmas() -> void:
+	M.fantasmas = []
+	for g in _cosas:
+		for q in g:
+			M.fantasmas.append({"o": q, "alfa": 1.0, "mueve": Vector2.ZERO})
 
 func _centro(q: Dictionary) -> Vector2:
 	return Vector2(int(q["x"]) + 0.5, int(q["y"]) + 0.5) * T
@@ -77,10 +108,7 @@ func _escena(tapaban: Array) -> void:
 	M.sin_escena = true  # la voz no es de nadie del mapa: que no entre nadie andando
 	M.bloqueado = true
 	_agrupar(tapaban)
-	M.fantasmas = []
-	for g in _cosas:
-		for q in g:
-			M.fantasmas.append({"o": q, "alfa": 1.0, "mueve": Vector2.ZERO})
+	_poner_fantasmas()
 	# 1. Quien ha perdido vuela en arco a lo alto y se queda posado.
 	var donde := str(o.get("escena_posa", "")).split(",")
 	var origen: Vector2 = M.centro_camara()
@@ -103,29 +131,7 @@ func _escena(tapaban: Array) -> void:
 		_llueve = Rect2(_ave["p"] + Vector2(-2.0, 0.0) * T, Vector2(5.0, 1.5) * T)
 	await _cartel(textos[1])
 	_llueve = null
-	if not _cosas.is_empty():
-		# 3. La cámara va al paso; los árboles tiemblan.
-		var desde: Vector2 = M.centro_camara()
-		var medio := Vector2.ZERO
-		for c in _camino:
-			medio += c
-		medio /= _camino.size()
-		await _llevar(1.6, func(f): M.mira_a = desde.lerp(medio, smoothstep(0.0, 1.0, f)))
-		_tiembla = true
-		Sonido.efecto("choque")
-		await _cartel(textos[2])
-		# 4. Se apartan de dos en dos mientras se lee.
-		var fin := [false]
-		_apartar_todos(fin)
-		await _cartel(textos[3])
-		while not fin[0]:
-			await get_tree().process_frame
-		# 5. Un brillo recorre la vereda.
-		await _llevar(1.5, func(f): _brillo = f)
-		_brillo = -1.0
-		await _cartel(textos[4])
-		# 6. Y la cámara vuelve.
-		await _llevar(1.3, func(f): M.mira_a = medio.lerp(origen, smoothstep(0.0, 1.0, f)))
+	await _abrir(textos[2], textos[3], textos[4], origen)
 	M.mira_a = null
 	var ultimo := str(o.get("escena_fin", ""))
 	var rec := str(o.get("recuerdo", ""))
@@ -139,6 +145,32 @@ func _escena(tapaban: Array) -> void:
 	M.sin_escena = sin
 	M.bloqueado = bloq
 	M.queue_redraw()
+
+func _abrir(crujen: String, durante: String, despues: String, origen: Vector2) -> void:
+	if _cosas.is_empty():
+		return
+	# 3. La cámara va al paso; los árboles tiemblan.
+	var desde: Vector2 = M.centro_camara()
+	var medio := Vector2.ZERO
+	for c in _camino:
+		medio += c
+	medio /= _camino.size()
+	await _llevar(1.6, func(f): M.mira_a = desde.lerp(medio, smoothstep(0.0, 1.0, f)))
+	_tiembla = true
+	Sonido.efecto("choque")
+	await _cartel(crujen)
+	# 4. Se apartan de dos en dos mientras se lee.
+	var fin := [false]
+	_apartar_todos(fin)
+	await _cartel(durante)
+	while not fin[0]:
+		await get_tree().process_frame
+	# 5. Un brillo recorre la vereda.
+	await _llevar(1.5, func(f): _brillo = f)
+	_brillo = -1.0
+	await _cartel(despues)
+	# 6. Y la cámara vuelve.
+	await _llevar(1.3, func(f): M.mira_a = medio.lerp(origen, smoothstep(0.0, 1.0, f)))
 
 func _cartel(t: String) -> void:
 	if t.strip_edges() != "":

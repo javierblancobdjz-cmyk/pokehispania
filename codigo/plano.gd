@@ -63,6 +63,8 @@ static func planos() -> Dictionary:
 
 ## El sitio de la región al que pertenece un mapa ("" si a ninguno).
 static func sitio_de(mapa: String) -> String:
+	if mapa.begins_with("cerezal_"):
+		mapa = "laberinto_cerezos"
 	var sitios: Dictionary = Datos.region.get("sitios", {})
 	for id in sitios:
 		if str(sitios[id].get("mapa", "")) == mapa:

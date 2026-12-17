@@ -544,6 +544,8 @@ def comprobar(carpeta):
             vistas_sal.add((s['x'], s['y']))
             if d is not None and d.get('_roto'):
                 continue
+            if s['a'].startswith('cerezal_'):
+                continue                                      # nivel sin fin: lo hace el juego (codigo/cerezal.gd)
             if d is None:
                 errores.append('%s: la salida de %d,%d lleva al mapa «%s», que no existe (hay: %s)' % (L, s['x'], s['y'], s['a'], ', '.join(sorted(mapas))))
             elif d['filas'] and not pisable(d, s['ax'], s['ay']):
