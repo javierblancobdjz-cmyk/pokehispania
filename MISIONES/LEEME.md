@@ -51,6 +51,7 @@ python3 herramientas/misiones.py lista
 | `despues_de` | `id` de otra misión que tiene que estar cumplida antes. |
 | `vuelve` | `si` = en `hablar` y `llevar`, después hay que volver a quien dio la misión. |
 | `resumen` | Lo que sale en el diario (Menú → Misiones). Vacío = lo escribe el juego. |
+| `toca` | **Obligatorio en las de la historia.** Qué hay que hacer, en cuatro palabras y en minúscula («lleva la carta al tío Lucio»), para la línea «Ahora toca: …» de arriba del mapa y del diario. 38 letras como mucho. El sitio lo pone el juego solo; para decir otro (un laberinto), detrás de una barra: «busca el cencerro \| el jaral de la Siberia». Si solo se puede de noche, dilo. |
 | `texto_inicio` | Lo que dice quien la da. La barra `|` separa una pantalla de la siguiente. |
 | `texto_pendiente` | Lo que dice si vuelves sin haberla cumplido. |
 | `texto_persona` | Con `vuelve: si`: lo que pasa al encontrar a la persona. |

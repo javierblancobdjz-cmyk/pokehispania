@@ -13,6 +13,7 @@ alimana: gazapin
 suelta: si
 
 resumen: Captura un Gazapín en los claros de jara y enséñaselo a la Dra. Blanco, en el castillo.
+toca: captura un Gazapín
 texto_inicio: Dra. Blanco: Lo primero no es el lince, sino lo que come: casi solo conejos. Si no hay conejos no hay lince, por mucho monte que haya. | Captura uno en los claros, míralo y suéltalo.
 texto_fin: Dra. Blanco: ¡Gordo y sano! Y hay letrinas de conejo por todas partes, esos montoncitos de cagarrutas. | Hace años una enfermedad casi acaba con los conejos, y los linces lo pasaron fatal.
 

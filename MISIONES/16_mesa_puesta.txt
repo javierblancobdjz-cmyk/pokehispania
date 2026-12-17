@@ -12,6 +12,7 @@ persona: frutera
 vuelve: si
 
 resumen: La basura de la plaza es un bufé para los jabalíes. Habla con la frutera y vuelve con la Dra. Blanco.
+toca: habla con la frutera
 texto_inicio: Dra. Blanco: Paso dos: la basura. La frutera deja las cajas de fruta pasada en la calle por la noche y el contenedor no tiene tapa. | Para un jabalí, eso es un restaurante con estrella.
 texto_pendiente: Dra. Blanco: La frutería de los toldos verdes. Ya sabes, la de los melones que te debe el campanero.
 texto_persona: Frutera: ¡Me han comido tres melones! Y una sandía. Y la caja. Y el cartel de «ofertas». | Tú le explicas que, mientras haya fruta en la calle, volverán cada noche. | Frutera: ¿Y dónde pongo yo la fruta pasada? ¿En mi casa? ...Bueno, al compostador del patio, con tapa. | Y el ayuntamiento que me ponga un contenedor de los que se cierran. | Frutera: Y si el campanero me paga los melones, le invito al compost.

@@ -16,6 +16,7 @@ caduca_bandera: vencido_herminia_buitrera
 persona: herminia_villarreal
 
 resumen: Dale a Herminia, la guía de Villarreal de San Carlos, la lata de perrunillas de su hermano Lucio.
+toca: lleva la lata a la guía Herminia
 texto_inicio: Herminia: ¿Perrunillas de mi hermano Lucio? A ver, a ver...
 segun: perrunilla
 tramos: 12 > Herminia: ¡Doce! O eres de fiar o no te gustan las perrunillas. Toma, miel de la Maruja, que es de fiar como tú. > miel:1 || 8 > Herminia: Mi hermano siempre manda doce. Aquí hay [n]. ¿Te las has comido tú o el porquero? > caldo:2 || 0 > Herminia: ¿[N]? Esto no es una lata, es un rumor de lata. > unguento:1

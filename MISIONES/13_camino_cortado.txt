@@ -14,6 +14,7 @@ despues_de: cetrera_de_la_muralla
 persona: dra_blanco
 
 resumen: La Vía de la Plata está cortada por los jabalíes. Vuelve a las Vegas del Guadiana y avisa a la Dra. Blanco.
+toca: avisa a la Dra. Blanco
 texto_inicio: Agente municipal: ¡Alto! Camino del norte cerrado. | Agente municipal: ¿Obras? No. ¿Ovejas? Tampoco. Jabalíes. | Anoche se cruzó una piara entera por la carretera, y esta mañana había uno en el Parque del Príncipe columpiándose. | Bueno, columpiándose no. Comiéndose el columpio. | Agente municipal: El alcalde dice que hasta que no haya un plan, de aquí no sale nadie. Y para el plan hace falta alguien que sepa de jabalíes de verdad. | Agente municipal: Dicen que la doctora del collar se ha vuelto a las Vegas del Guadiana. ¿La conoces? Pues ya estás tardando.
 texto_fin: Dra. Blanco: ¡Tú otra vez! Mira, justo estaba mirando a Barrigón en el ordenador. | Dra. Blanco: Anoche su collar marcó el llano, la charca y... ¿el Parque del Príncipe? ¿Al lado del tobogán? | Dra. Blanco: Ya me lo temía. Los jabalíes no entran en una ciudad por gusto: entran porque allí alguien les pone la mesa. | Basura abierta, comida de gatos, gente que les tira pan. | Dra. Blanco: Y un jabalí que aprende que en la ciudad se come fácil, vuelve. Y trae a la familia. | Dra. Blanco: Recojo el barro y me vuelvo a Cáceres. Esto pide un Plan Periurbano: el jabalí de las afueras, gestionado con cabeza. Te espero en la puerta del parque.
 

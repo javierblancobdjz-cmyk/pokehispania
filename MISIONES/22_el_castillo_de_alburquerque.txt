@@ -13,6 +13,7 @@ despues_de: paso_canadiense
 lugar: alburquerque 4,3
 
 resumen: Sigue hasta Alburquerque y sube al patio del castillo: allí espera la Dra. Blanco.
+toca: sube al castillo
 texto_fin: Dra. Blanco: ¡Has llegado! Desde la torre se ve toda la Sierra de San Pedro. Ahí quiero buscar al lince. | Dra. Blanco: Yo de jabalíes lo sé todo, pero de linces también bastante, no te creas. El monte es todo uno. | Dra. Blanco: ¿Guardas que no dejan pasar? Qué raro. Los guardas que yo conozco te enseñan el camino. | Dra. Blanco: Si te cansas, vuelve al castillo: aquí se cura todo.
 
 recompensa: caldo:2

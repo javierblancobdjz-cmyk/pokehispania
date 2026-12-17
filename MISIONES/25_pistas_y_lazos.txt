@@ -12,6 +12,7 @@ despues_de: el_descorche
 pide: pista x3 | lazo x1
 
 resumen: Busca las tres pistas del lince, mira qué esconden los guardas y vuelve con la Dra. Blanco.
+toca: busca las pistas del lince
 texto_inicio: Dra. Blanco: Busca tres pistas: una huella redonda de cuatro dedos y sin uñas (el gato las esconde y el perro no), | un excremento en un cruce de caminos (el lince lo deja a la vista para marcar territorio) y pelos en una alambrada.
 texto_fin: Dra. Blanco: Huella de lince, sin duda. | Dra. Blanco: Y esto... esto es un lazo. Ningún guarda pone lazos. | Los lazos y los cepos mataron muchos linces hace años, igual que los atropellos. Esos no son guardas: son furtivos. | Dra. Blanco: Ya he avisado a la guarda de verdad. Tú sigue: necesito la foto antes de que asusten al lince.
 

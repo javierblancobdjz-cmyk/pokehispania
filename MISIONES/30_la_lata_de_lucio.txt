@@ -15,6 +15,7 @@ caduca_bandera: vencido_herminia_buitrera
 persona: barquero_lucio
 
 resumen: El tío Lucio te da una lata de perrunillas para su hermana Herminia, guía en Monfragüe.
+toca: recoge la lata del tío Lucio
 texto_inicio: Tío Lucio: Ya que vas río arriba, hazme un favor. | Tío Lucio: Mi hermana Herminia es guía en Monfragüe. Llévale esta lata de perrunillas, que las hace mi mujer. | Tío Lucio: Son doce. Las he contado. Y Herminia las va a contar también, que en mi familia nos fiamos poco.
 texto_fin: Te guardas la lata de perrunillas en la mochila. Doce, contadas. | Tío Lucio: Y toma este cuaderno. Río arriba hablan a su manera: apunta las palabras, que Herminia te las va a preguntar.
 

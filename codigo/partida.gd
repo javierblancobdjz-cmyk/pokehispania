@@ -217,7 +217,7 @@ func aplicar(d: Variant) -> bool:
 		datos["charla_muda"] = d["charla_muda"]  # «Silenciar charla»: ni sonidito ni globito
 	# Lo que se fue añadiendo después y no se leía al cargar: se perdía al volver a entrar (arreglado el 15-12). Solo se
 	# coge si es del tipo que toca; si falta, cada cosa tiene su valor de siempre.
-	for k in ["companera", "en_bici", "bellotas_deuda", "fantasma", "sin_retos", "amuleto", "rapido"]:
+	for k in ["ahora_toca", "companera", "en_bici", "bellotas_deuda", "fantasma", "sin_retos", "amuleto", "rapido"]:
 		if typeof(d.get(k)) == TYPE_BOOL:
 			datos[k] = d[k]
 	for k in ["lince_combates", "montanera_mejor"]:
@@ -292,6 +292,10 @@ func apartar_guardado() -> String:
 ## ¿Está encendida la flecha de la misión? (Menú > «Flecha de misión»; se guarda con la partida.)
 func guia_activa() -> bool:
 	return bool(datos.get("guia", true))
+
+## ¿Se ve la línea «Ahora toca» arriba del mapa? (Menú > Ajustes; se guarda con la partida; encendida si no se dice otra cosa.)
+func ahora_toca_activa() -> bool:
+	return bool(datos.get("ahora_toca", true))
 
 func bandera(nombre: String) -> bool:
 	return bool(datos["banderas"].get(nombre, false))

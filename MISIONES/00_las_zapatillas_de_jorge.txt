@@ -10,6 +10,7 @@ despues_de:
 caduca_bandera: zapatillas_regaladas
 persona: jorge
 resumen: Ve a la zapatería de Jorge, la del toldo a rayas entre tu casa y la espartería, y que te ponga unas zapatillas.
+toca: ponte las zapatillas de Jorge
 texto_inicio: Profesora Encina: Un momento. ¿Vas a ir al campo con esas alpargatas? | Pásate por la zapatería de Jorge, aquí al lado: la del toldo a rayas, entre tu casa y la espartería. Ya le he dicho que vas. | Con zapatillas irás mucho más rápido. Luego vuelve, que tengo un recado para ti.
 texto_pendiente: Profesora Encina: Primero las zapatillas. La zapatería de Jorge, la del toldo a rayas, entre tu casa y la espartería.
 texto_fin: Jorge: ¡Buenas! Tú vienes de parte de la Profesora Encina, ¿no? Siéntate ahí, que esas alpargatas están pidiendo jubilación. | A ver ese pie… Un 38, clavado. Toma: de suela gorda, para piedra y para barro. | Jorge: Ya está. Doble nudo, que en la dehesa las zarzas tiran de los cordones. | Con las zapatillas puestas vas al trote. Para quitártelas o ponértelas, toca el botón de las Zapatillas (o la tecla C). | Jorge: Y ahora vuelve con la Profesora, que esa mujer no te manda a por zapatillas por nada.

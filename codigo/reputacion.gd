@@ -90,7 +90,8 @@ static func pintar(M) -> void:
 	var s := str(_avisos[0][0])
 	var tam := int(round(22 * k))
 	var w: float = UI.ancho_t(s, tam, 900) + 78.0 * k
-	var r := Rect2((v.x - w) / 2.0, 104.0 * k, w, 44.0 * k)
+	var toca: Rect2 = M.rect_ahora_toca()  # debajo de «Ahora toca», si está puesta
+	var r := Rect2((v.x - w) / 2.0, maxf(104.0 * k, toca.end.y + 10.0), w, 44.0 * k)
 	UI.caja(M, r, UI.TARJETA, 22.0 * k)
 	var con_hoja: bool = (_avisos[0] as Array).size() < 3  # los avisos de los poderes van sin hojita
 	if con_hoja:

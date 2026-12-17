@@ -11,6 +11,7 @@ persona: abuelo_banco
 vuelve: si
 
 resumen: Pídele ramas al abuelo del banco de la plaza y vuelve con el campanero.
+toca: pide ramas al abuelo del banco
 texto_inicio: Campanero: Ahora el abuelo del banco. Lleva en ese banco desde que lo pusieron. Antes, en el de al lado.
 texto_pendiente: Campanero: El abuelo no se mueve de su banco. Es muy fácil de encontrar y muy difícil de convencer.
 texto_persona: Abuelo: ¿Ramas? Tengo un saco de sarmientos de la parra para hacer unas migas. | Abuelo: «Por San Blas, la cigüeña verás». Eso decía mi padre, porque llegaban de África a primeros de febrero. | Abuelo: Ahora muchas ni se van: se quedan todo el invierno comiendo en los vertederos. Más listas que nosotros. | Abuelo: Llévate los sarmientos. Las migas, mejor con leña de encina, y así no me riñe mi hija.

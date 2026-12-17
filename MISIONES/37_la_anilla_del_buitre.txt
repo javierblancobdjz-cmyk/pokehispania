@@ -13,6 +13,7 @@ necesita_bandera: vencido_barquero_lucio
 prueba: ulpiano
 
 resumen: Lee con los prismáticos, desde la orilla, la anilla del buitre negro que le interesa a Ulpiano.
+toca: lee la anilla del buitre
 texto_inicio: Ulpiano: ¡Hombre, el de los Llanos! Mira aquel buitre negro del alcornoque de enfrente. Lleva anilla: léemela con los prismáticos desde la orilla.
 texto_fin: Ulpiano: ¡Es uno de los míos! Lo anillé de pollo en un nido de por aquí, y lo vieron en la Sierra de San Pedro, la de la foto del lince. | Ulpiano: Los buitres no saben de rayas: vuelan cientos de kilómetros buscando comida. | Ulpiano: Cada anilla es una carta: te dice dónde nació y por dónde anda.
 

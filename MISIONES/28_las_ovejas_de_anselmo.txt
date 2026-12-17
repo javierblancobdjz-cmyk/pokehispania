@@ -13,6 +13,7 @@ despues_de: la_foto
 prueba: anselmo
 
 resumen: Busca las tres ovejas del tío Anselmo por la sierra y llévaselas hasta el corral.
+toca: lleva tres ovejas al corral
 texto_inicio: Tío Anselmo: Con tanto guarda falso dando voces se me espantaron las ovejas, y hasta que no las encierre no abro la cancela, que se me van al camino. | Son tres y andan por la sierra.
 texto_fin: Tío Anselmo: ¡Ahí están las tres! Las ovejas también hacen monte: comen la hierba y abonan la dehesa. | Tío Anselmo: Al norte está el Tajo. En Alcántara, el tío Lucio no deja cruzar a cualquiera.
 

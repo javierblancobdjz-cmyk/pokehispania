@@ -12,6 +12,7 @@ despues_de: camino_cortado
 lugar: parque
 
 resumen: Entra con la Dra. Blanco en el Parque del Príncipe.
+toca: entra con la Dra. Blanco
 texto_inicio: Dra. Blanco: Bienvenido al Plan Periurbano del Jabalí. De momento somos tú, yo y este cuaderno. | Dra. Blanco: Tiene cuatro pasos: que nadie les dé de comer, que la basura no sea un bufé, | saber cuántos hay y por dónde entran, y sacar a los que ya se han quedado a vivir aquí. | Dra. Blanco: El ayuntamiento me ha dado la llave del parque. Pasa, que tú tienes buena mano y yo tengo las botas.
 texto_fin: Huele a césped mojado y a cubo de basura. Por todas partes hay tierra levantada: los jabalíes han hozado el césped buscando lombrices y raíces.
 

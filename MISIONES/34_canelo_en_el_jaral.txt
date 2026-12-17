@@ -13,6 +13,7 @@ necesita_bandera: vencido_barquero_lucio
 lugar: jaraltajo_centro
 
 resumen: Un perro rubio ha entrado en el monte de las jaras detrás de un enjambre. Sigue el zumbido de las abejas hasta dar con él.
+toca: sigue el zumbido de las abejas
 texto_inicio: La Maruja: Se me ha ido un enjambre al monte, y un perro rubio ha entrao detrás ladrando. | La Maruja: Las abejas saben el camino: ve donde zumben. | La Maruja: La jara pega más que un chicle en la suela. Eso es el ládano, su resina.
 texto_pendiente: La Maruja: Las abejas saben el camino: ve donde zumben.
 texto_fin: Un claro entre las jaras. Se oye un gañido. | ¡Es Canelo! Y, al lado, el escondite del furtivo.

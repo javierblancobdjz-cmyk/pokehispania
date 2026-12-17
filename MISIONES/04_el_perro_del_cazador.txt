@@ -12,6 +12,7 @@ persona: perro_canelo
 vuelve: si
 
 resumen: Encuentra a Canelo, el perro de Eusebio, el cazador, en algún rincón del jaral, y vuelve con Eusebio.
+toca: busca a Canelo | el jaral de la Siberia
 texto_inicio: Eusebio: Llevo aquí tres días. ¿O tres horas? | Mira, si ves a mi perro, dile que la cena está en la mesa.
 texto_pendiente: Eusebio: ¿Has visto a Canelo? Es canela. De ahí el nombre. No le dimos muchas vueltas.
 # texto_persona: lo que pasa al encontrar a la persona (solo con vuelve: si)

@@ -2018,6 +2018,43 @@ func _pintar_salidas_interior(cam: Vector2) -> void:
 
 ## Flecha de la misión: en el borde de la pantalla, hacia la salida que lleva al siguiente paso; si el paso está
 ## a la vista (una persona, una puerta), encima de él. Se apaga en el menú. Se pinta sin el acercamiento del mapa.
+## «Ahora toca: …» (Javier, 16-12): la misión principal, siempre a la vista, debajo del rótulo del sitio. Se quita en Ajustes.
+## Se calcula dos veces por segundo, no en cada cuadro.
+var _toca := ""
+var _toca_t := 0
+var _toca_mapa := ""
+func linea_ahora_toca() -> String:
+	if not Partida.ahora_toca_activa() or Juegos.en_juego or Juegos.en_canada(self):
+		return ""
+	var ahora := Time.get_ticks_msec()
+	if ahora >= _toca_t or _toca_mapa != mapa_id:
+		_toca = Misiones.linea_ahora_toca(mapa_id)
+		_toca_t = ahora + 500
+		_toca_mapa = mapa_id
+	return _toca
+
+## Dónde va, en pantalla. Vacío si no se pinta.
+func rect_ahora_toca() -> Rect2:
+	var s := linea_ahora_toca()
+	if s == "":
+		return Rect2()
+	var fijo: bool = principal != null and principal.panel != null and principal.panel.visible
+	var k := UI.u()
+	var libre := pantalla.x * scale.x - 32.0
+	var tam := UI.cabe_t(s, int(round(13.0 * k)), libre - 22.0 * k, int(round(10.0 * k)), 800)
+	var y := 100.0 if str(mapa.get("rotulo", "")) != "" and (rotulo_t > 0.0 or fijo) else 16.0
+	return Rect2(16.0, y, minf(UI.ancho_t(s, tam, 800) + 22.0 * k, libre), 25.0 * k)
+
+func _pintar_ahora_toca() -> void:
+	var r := rect_ahora_toca()
+	if r.size.x <= 0.0:
+		return
+	var k := UI.u()
+	var s := linea_ahora_toca()
+	var tam := UI.cabe_t(s, int(round(13.0 * k)), r.size.x - 21.0 * k, int(round(10.0 * k)), 800)
+	UI.caja(self, r, UI.TARJETA, r.size.y / 2.0, 1.6 * k, 1.8 * k)
+	UI.texto_t(self, Vector2(r.position.x + 11.0 * k, r.get_center().y - tam * 0.68), UI.recorta_t(s, tam, r.size.x - 21.0 * k, 800), tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 800)
+
 func _pintar_guia(cam: Vector2, _margen_arriba: float) -> void:
 	# Aviso de misión: un bocadillo pequeño con «!» sobre la cabeza de la persona del siguiente paso,
 	# solo si está en pantalla. Sin flechas en el borde ni etiquetas.
@@ -2256,6 +2293,7 @@ func _draw() -> void:
 		UI.caja(self, Rect2(16, 16, w, 72), UI.TARJETA, 18.0, 5.0, 4.5)
 		UI.sprite(self, Arte.textura("iconos/bellota"), Vector2(34, 28), 4.0)
 		UI.texto_t(self, Vector2(88, 28), rot, tam, UI.T_TINTA, -1, HORIZONTAL_ALIGNMENT_LEFT, 900)
+	_pintar_ahora_toca()
 	Juegos.pintar_hud(self)  # juegos de moverse: «Intentos», el reloj y «Bellotas»
 	if not _vuelo.is_empty():
 		Vuelo.pintar(self, cam)

@@ -146,6 +146,7 @@ func ajustes_sonido() -> Array:
 
 func ajustes_juego() -> Array:
 	return [
+		_b("Ahora toca", "Ahora toca", {"inter": true, "icono": ["4a6f8c", "escudo"], "sub": "tu misión, arriba del mapa"}),
 		_b("Alimaña detrás", "Alimaña detrás", {"inter": true, "icono": ["c4573a", "huella"], "sub": "tu primera alimaña te sigue"}),
 		_b("Colocar mandos", "Colocar mandos", {"icono": ["4a6f8c", "mando"], "sub": "mover la cruceta a tu gusto"}),
 		_b("Velocidad del texto", "Velocidad del texto", {"icono": ["b98a35", "bocadillo"], "sub": "ahora: " + _vel_texto() + " · toca para cambiar"}),

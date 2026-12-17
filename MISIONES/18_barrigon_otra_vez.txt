@@ -12,6 +12,7 @@ despues_de: rayones_en_el_tobogan
 rival: barrigon_parque
 
 resumen: Sigue la señal del collar de Barrigón por la Ribera del Marco y cérrale el paso.
+toca: cierra el paso a Barrigón
 texto_inicio: Dra. Blanco: Paso cuatro, primera parte. El collar de Barrigón entra siempre por el mismo sitio: el arroyo de la Ribera del Marco. | Dra. Blanco: Los jabalíes usan los arroyos como pasillos: hay agua, hay zarzas para esconderse y llegan sin cruzar ni una calle. Barrigón abre camino y los demás le siguen. | Dra. Blanco: No te pido que lo captures: ya tiene collar. Te pido que le quites las ganas de entrar. Con respeto, que es un señor mayor.
 texto_pendiente: Dra. Blanco: El arroyo, al fondo del parque. Busca la roca con orejas. Ahora con collar.
 texto_fin: Dra. Blanco: Ya está en la charca otra vez. Mira: el punto del collar vuelve a su barro. | Dra. Blanco: Ahora el ayuntamiento limpiará de basura la orilla y pondrá una valla en la entrada del arroyo. | Sin pasillo y sin comida, el campo vuelve a ser más cómodo que la ciudad. | Dra. Blanco: Para eso sirven los collares: sin el de Barrigón habríamos puesto la valla en el sitio equivocado.

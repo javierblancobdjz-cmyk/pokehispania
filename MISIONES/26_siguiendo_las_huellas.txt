@@ -13,6 +13,7 @@ despues_de: pistas_y_lazos
 lugar: sierra_san_pedro 32,22
 
 resumen: En la Sierra de San Pedro, sigue las huellas del lince de una en una, sin salirte del rastro, y pon la cámara en el arroyo adonde te lleven.
+toca: sigue las huellas del lince
 texto_inicio: Dra. Blanco: La cámara hay que ponerla donde pase el lince. Sigue las huellas, sin pisarlas.
 texto_fin: Pones la cámara trampa en el arroyo.
 

@@ -12,6 +12,7 @@ despues_de:
 rival: selfi_iker
 
 resumen: Tres chavales buscan la foto de un nido en los Riberos. Gana a Iker, el que va a por ella.
+toca: gana a Iker y su selfi
 texto_inicio: Iker: Quita, que voy a por la foto del nido. Desde cerquita sale mejor.
 texto_fin: Iker: ¡Pues me voy al monte, y allí no me encuentra nadie! | Ornitóloga: Chis, que está empollando. | Ornitóloga: La cigüeña negra es tímida: si la molestas, puede dejar el nido y perder los huevos. | Ornitóloga: Se mira de lejos y con prismáticos. Tú lo has entendido; ojalá esos tres también.
 

@@ -15,6 +15,7 @@ suelta: si
 marca: anillado
 
 resumen: Captura un sisón (Pedorrín) en la hierba alta de los Llanos y llévaselo a Ulpiano para anillarlo.
+toca: captura un Pedorrín para Ulpiano
 texto_inicio: Ulpiano: ¡Chsss! Agáchate. Si oyes una pedorreta, no he sido yo. | Ulpiano: Ha sido un sisón. El macho, en primavera, se pone un collar negro y blanco, pega un saltito y hace «prrrt». Así enamora. A mí no me funcionó nunca. | Ulpiano: Llevo cuarenta años poniendo anillas a los pájaros. Cada anilla tiene un número; si alguien lo vuelve a ver, sabemos dónde ha estado, cuánto vive y si le va bien. | Ulpiano: Y al sisón no le va bien. Tráeme uno con la red, sin hacerle daño. Le pongo su anilla y lo soltamos.
 texto_pendiente: Ulpiano: ¿Nada? Busca en la hierba alta y escucha. Si suena a pedorreta, vas bien. Si suena a mí, también, pero es otra cosa.
 texto_fin: Ulpiano: ¡Precioso! Mira qué collar. Este es de los que hacen «prrrt» con orgullo. | Ulpiano le pone en la pata una anilla metálica con un número. Pedorrín la mira, ofendido. | Ulpiano: En diez años se ha quedado en la mitad de sisones en España. Faltan barbechos, sobran prisas y el campo es cada vez más de una sola cosa. | Ulpiano: Por eso hay que saber dónde están. ¡Venga, a vivir! Y que te vea alguien con prismáticos. | Pedorrín sale corriendo por la hierba, se para, te mira y suelta un «prrrt». Se entiende como un gracias. | Ulpiano: El camino a Cáceres es todo tuyo. Allí arriba las cigüeñas andan revueltas, que ha soplado mucho.

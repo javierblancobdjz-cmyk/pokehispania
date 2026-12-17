@@ -14,6 +14,7 @@ despues_de: cencerro_del_manso
 lugar: llanos
 
 resumen: Sigue la Vía de la Plata hacia el norte hasta los Llanos de Cáceres.
+toca: sigue la calzada al norte
 texto_inicio: La calzada está libre. Solo quedan unas cuantas cagarrutas, que es la manera que tienen las ovejas de firmar. | Al norte, la Vía de la Plata se pierde en el horizonte.
 texto_fin: LOS LLANOS DE CÁCERES. Aquí el cielo empieza en tus zapatillas.
 

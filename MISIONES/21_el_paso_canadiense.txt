@@ -12,6 +12,7 @@ despues_de: cancela_del_norte
 rival: vaquero_cipriano
 
 resumen: Gana a Cipriano, el vaquero, para cruzar el paso canadiense.
+toca: gana al vaquero Cipriano
 texto_inicio: Cipriano: ¡Eh, tú! Por mi paso no cruza nadie que no sepa tratar a los bichos.
 texto_fin: Cipriano: Vale, pasa. ¿Ves las barras del suelo? Las vacas no las cruzan, porque se les meten las patas, y así no hace falta puerta. | Cipriano: Y esto es una dehesa: ni bosque ni campo, las dos cosas. Encinas para la bellota y la sombra, hierba para el ganado y sitio para todos los bichos. | La hicimos las personas, y por eso hay que cuidarla. | Cipriano: Ojo en la sierra: hay unos guardas nuevos que no dejan pasar a nadie. Yo no los había visto nunca.
 

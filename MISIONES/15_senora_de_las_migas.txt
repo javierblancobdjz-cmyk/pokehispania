@@ -12,6 +12,7 @@ persona: senora_migas
 vuelve: si
 
 resumen: Alguien da de comer a los jabalíes en los bancos del parque. Convéncela de que no lo haga y vuelve con la Dra. Blanco.
+toca: habla con la señora de las migas
 texto_inicio: Dra. Blanco: Paso uno. Hay una señora que viene cada tarde con una bolsa de pan. Con la mejor intención del mundo está montando un comedor de jabalíes.
 texto_pendiente: Dra. Blanco: En los bancos, la que lleva la bolsa de pan. Las palomas la siguen; los jabalíes, también.
 texto_persona: Señora: ¡Pobrecitos! Con el hambre que tienen. Mira qué morritos. | Tú le cuentas lo que te ha dicho la doctora: si les das de comer pierden el miedo a la gente, se acostumbran y vuelven cada noche con toda la familia. | Tú: Y un jabalí sin miedo que espera pan, cuando no se lo das, empuja. Pesa como un armario. | Señora: ...Ya me pareció que el grande me miraba raro. Y además, ¿multan por esto? | Tú: En muchas ciudades, sí. | Señora: Pues las migas, a las palomas. ...Tampoco, ¿verdad? Vale. A mi nieto.

@@ -13,6 +13,7 @@ despues_de: ovejas_en_la_calzada
 rival: venado_viejo
 
 resumen: Encuentra el cencerro en el jaral de la Siberia (al este de Mérida) y llévaselo al tío Anselmo.
+toca: busca el cencerro | el jaral de la Siberia
 texto_inicio: Tío Anselmo: En el jaral lo perdí. No te digo por dónde porque si lo supiera habría ido yo. | La Siberia queda saliendo de Mérida por el este. El jaral, al sur del camino. Y ojo, que ahí dentro todo es igual.
 texto_pendiente: Tío Anselmo: ¿Y el campano? Las ovejas siguen ahí. Yo también. No tenemos prisa, pero tampoco otra cosa que hacer.
 texto_fin: Tío Anselmo: ¡Chacho! ¿Y dices que lo llevaba un venado en la cuerna? | Pues habrá estado llamando a mis ovejas todo el otoño, el sinvergüenza. | Anselmo le cuelga el cencerro al manso. Tolón. El carnero se pone en pie, y detrás, una a una, trescientas ovejas. | El rebaño echa a andar calzada arriba. La Vía de la Plata queda libre.

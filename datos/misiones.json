@@ -20,6 +20,7 @@
 			],
 			"bandera": "zapatillas_regaladas",
 			"vuelve": false,
+			"toca": "ponte las zapatillas de Jorge",
 			"persona": "jorge",
 			"caduca_bandera": "zapatillas_regaladas"
 		},
@@ -42,6 +43,7 @@
 			],
 			"bandera": "cuaderno",
 			"vuelve": false,
+			"toca": "busca a la Dra. Blanco",
 			"persona": "dra_blanco"
 		},
 		{
@@ -63,6 +65,7 @@
 			],
 			"bandera": "jaral_abierto",
 			"vuelve": false,
+			"toca": "pregunta al pastor por las ovejas",
 			"empieza_en": {
 				"mapa": "merida"
 			},
@@ -91,6 +94,7 @@
 			],
 			"bandera": "calzada_abierta",
 			"vuelve": false,
+			"toca": "busca el cencerro | el jaral de la Siberia",
 			"rival": "venado_viejo"
 		},
 		{
@@ -112,6 +116,7 @@
 			],
 			"bandera": "",
 			"vuelve": true,
+			"toca": "busca a Canelo | el jaral de la Siberia",
 			"persona": "perro_canelo"
 		},
 		{
@@ -133,6 +138,7 @@
 			],
 			"bandera": "llanos_visitados",
 			"vuelve": false,
+			"toca": "sigue la calzada al norte",
 			"empieza_en": {
 				"mapa": "merida",
 				"x": 26,
@@ -165,6 +171,7 @@
 			],
 			"bandera": "sison_anillado",
 			"vuelve": false,
+			"toca": "captura un Pedorrín para Ulpiano",
 			"suelta": true,
 			"marca": "anillado",
 			"alimana": "pedorrin"
@@ -183,6 +190,7 @@
 			"recompensa": [],
 			"bandera": "caceres_visitado",
 			"vuelve": false,
+			"toca": "pregunta al campanero por el nido",
 			"empieza_en": {
 				"mapa": "caceres"
 			},
@@ -207,6 +215,7 @@
 			],
 			"bandera": "",
 			"vuelve": true,
+			"toca": "pide ramas a la frutera",
 			"persona": "frutera"
 		},
 		{
@@ -228,6 +237,7 @@
 			],
 			"bandera": "",
 			"vuelve": true,
+			"toca": "pide ramas al abuelo del banco",
 			"persona": "abuelo_banco"
 		},
 		{
@@ -253,6 +263,7 @@
 			],
 			"bandera": "nido_puesto",
 			"vuelve": false,
+			"toca": "gana al niño del tirachinas",
 			"rival": "nino_tirachinas"
 		},
 		{
@@ -278,6 +289,7 @@
 			],
 			"bandera": "collar_puesto",
 			"vuelve": false,
+			"toca": "cansa a Barrigón y échale la red",
 			"rival": "barrigon"
 		},
 		{
@@ -303,6 +315,7 @@
 			],
 			"bandera": "muralla_ganada",
 			"vuelve": false,
+			"toca": "gana a las aves de Aldonza",
 			"rival": "cetrera_aldonza"
 		},
 		{
@@ -324,6 +337,7 @@
 			],
 			"bandera": "dra_en_caceres",
 			"vuelve": false,
+			"toca": "avisa a la Dra. Blanco",
 			"empieza_en": {
 				"mapa": "caceres",
 				"x": 12,
@@ -345,6 +359,7 @@
 			"recompensa": [],
 			"bandera": "parque_abierto",
 			"vuelve": false,
+			"toca": "entra con la Dra. Blanco",
 			"bandera_inicio": "llave_parque",
 			"lugar": {
 				"mapa": "parque"
@@ -369,6 +384,7 @@
 			],
 			"bandera": "migas_quitadas",
 			"vuelve": true,
+			"toca": "habla con la señora de las migas",
 			"persona": "senora_migas"
 		},
 		{
@@ -394,6 +410,7 @@
 			],
 			"bandera": "mesa_quitada",
 			"vuelve": true,
+			"toca": "habla con la frutera",
 			"persona": "frutera"
 		},
 		{
@@ -419,6 +436,7 @@
 			],
 			"bandera": "rayones_contados",
 			"vuelve": false,
+			"toca": "captura un Rayón de noche",
 			"alimana": "rayon"
 		},
 		{
@@ -444,6 +462,7 @@
 			],
 			"bandera": "arroyo_cerrado",
 			"vuelve": false,
+			"toca": "cierra el paso a Barrigón",
 			"rival": "barrigon_parque"
 		},
 		{
@@ -473,6 +492,7 @@
 			],
 			"bandera": "parque_limpio",
 			"vuelve": false,
+			"toca": "gana a la matriarca",
 			"rival": "matriarca_parque"
 		},
 		{
@@ -498,6 +518,7 @@
 			],
 			"bandera": "cancela_norte",
 			"vuelve": false,
+			"toca": "pide que abran la cancela",
 			"persona": "profesora"
 		},
 		{
@@ -519,6 +540,7 @@
 			],
 			"bandera": "vencido_vaquero_cipriano",
 			"vuelve": false,
+			"toca": "gana al vaquero Cipriano",
 			"rival": "vaquero_cipriano"
 		},
 		{
@@ -540,6 +562,7 @@
 			],
 			"bandera": "alburquerque",
 			"vuelve": false,
+			"toca": "sube al castillo",
 			"lugar": {
 				"mapa": "alburquerque",
 				"x": 4,
@@ -565,6 +588,7 @@
 			],
 			"bandera": "conejos_sanos",
 			"vuelve": false,
+			"toca": "captura un Gazapín",
 			"suelta": true,
 			"marca": "",
 			"alimana": "gazapin"
@@ -592,6 +616,7 @@
 			],
 			"bandera": "descorche",
 			"vuelve": false,
+			"toca": "baja tres panas de corcho a Ramiro",
 			"bandera_inicio": "descorche_pedido",
 			"prueba": "ramiro"
 		},
@@ -618,6 +643,7 @@
 			],
 			"bandera": "pistas_lince",
 			"vuelve": false,
+			"toca": "busca las pistas del lince",
 			"bandera_inicio": "pistas_buscadas",
 			"pide": [
 				{
@@ -651,6 +677,7 @@
 			],
 			"bandera": "camara_puesta",
 			"vuelve": false,
+			"toca": "sigue las huellas del lince",
 			"bandera_inicio": "rastro_lince",
 			"lugar": {
 				"mapa": "sierra_san_pedro",
@@ -685,6 +712,7 @@
 			],
 			"bandera": "foto_lince",
 			"vuelve": false,
+			"toca": "gana al cabecilla de los furtivos",
 			"bandera_inicio": "foto_vista",
 			"rival": "cabecilla_furtivos",
 			"sola": true,
@@ -713,6 +741,7 @@
 			],
 			"bandera": "ovejas_anselmo",
 			"vuelve": false,
+			"toca": "lleva tres ovejas al corral",
 			"bandera_inicio": "ovejas_buscadas",
 			"prueba": "anselmo"
 		},
@@ -743,6 +772,7 @@
 			],
 			"bandera": "vencido_barquero_lucio",
 			"vuelve": false,
+			"toca": "gana a Lucio el barquero",
 			"rival": "barquero_lucio"
 		},
 		{
@@ -764,6 +794,7 @@
 			],
 			"bandera": "lata_lucio",
 			"vuelve": false,
+			"toca": "recoge la lata del tío Lucio",
 			"persona": "barquero_lucio",
 			"necesita_bandera": "vencido_barquero_lucio",
 			"caduca_bandera": "vencido_herminia_buitrera"
@@ -791,6 +822,7 @@
 			],
 			"bandera": "nido_a_salvo",
 			"vuelve": false,
+			"toca": "gana a Iker y su selfi",
 			"rival": "selfi_iker"
 		},
 		{
@@ -816,6 +848,7 @@
 			],
 			"bandera": "montanera",
 			"vuelve": false,
+			"toca": "devuelve los tres cochinos",
 			"prueba": "fulgencio",
 			"necesita_bandera": "vencido_barquero_lucio"
 		},
@@ -842,6 +875,7 @@
 			],
 			"bandera": "vencido_pescador_alconetar",
 			"vuelve": false,
+			"toca": "gana al pescador del puente",
 			"rival": "pescador_alconetar",
 			"necesita_bandera": "vencido_barquero_lucio"
 		},
@@ -864,6 +898,7 @@
 			],
 			"bandera": "canelo_encontrado",
 			"vuelve": false,
+			"toca": "sigue el zumbido de las abejas",
 			"lugar": {
 				"mapa": "jaraltajo_centro"
 			},
@@ -883,6 +918,7 @@
 			"recompensa": [],
 			"bandera": "lata_entregada",
 			"vuelve": false,
+			"toca": "lleva la lata a la guía Herminia",
 			"persona": "herminia_villarreal",
 			"necesita_bandera": "lata_lucio",
 			"caduca_bandera": "vencido_herminia_buitrera",
@@ -943,6 +979,7 @@
 			],
 			"bandera": "anilla_leida",
 			"vuelve": false,
+			"toca": "lee la anilla del buitre",
 			"prueba": "ulpiano",
 			"necesita_bandera": "vencido_barquero_lucio"
 		},
@@ -969,6 +1006,7 @@
 			],
 			"bandera": "vencido_herminia_buitrera",
 			"vuelve": false,
+			"toca": "gana a Herminia la Buitrera",
 			"rival": "herminia_buitrera",
 			"necesita_bandera": "vencido_barquero_lucio"
 		},
@@ -986,6 +1024,7 @@
 			"recompensa": [],
 			"bandera": "hecha_correo_herminia",
 			"vuelve": true,
+			"toca": "lleva la carta al tío Lucio",
 			"persona": "barquero_lucio",
 			"objeto": "la carta de Herminia",
 			"necesita_bandera": "vencido_herminia_buitrera"

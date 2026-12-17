@@ -14,6 +14,7 @@ necesita_bandera: vencido_barquero_lucio
 rival: pescador_alconetar
 
 resumen: Gana al pescador del puente de Alconétar, que no deja entrar al monte de las jaras.
+toca: gana al pescador del puente
 texto_inicio: Pescador: Vengo del puente, de echar la caña, y por esta vereda no entra nadie sin pelear. Si quieres pasar, gáname.
 texto_fin: Pescador: Bueno, pasa. El puente de Alconétar lo hicieron los romanos, para que la Vía de la Plata cruzara el Tajo. | Pescador: Cuando hicieron el pantano iba a quedar debajo del agua, así que lo desmontaron piedra a piedra y lo volvieron a montar donde está. | Pescador: Esto es el monte de las jaras. El que entra sin saber, sale con barba.
 

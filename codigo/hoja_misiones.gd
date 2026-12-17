@@ -113,7 +113,7 @@ func _componer() -> void:
 		_alto = maxf(0.0, _alto - 14.0)
 	if _tarjetas.is_empty():
 		_alto = _parrafo_alto(VACIO[pest], w - 20.0, T_QUE) + 30.0
-	var arriba := 26.0 + 34.0 + 12.0 + 34.0 + 14.0
+	var arriba := 26.0 + 34.0 + 12.0 + _alto_toca() + 34.0 + 14.0
 	var abajo := 12.0 + 50.0 + 16.0
 	var alto := clampf(arriba + _alto + abajo, H * 0.66 if not ancha() else 300.0, H * (0.93 if not ancha() else 0.96))
 	hoja_r = Rect2((W - an) / 2.0, H - alto, an, alto)
@@ -135,7 +135,7 @@ func _poner_corre(v: float) -> void:
 
 func _rect_pest(i: int) -> Rect2:
 	var w := (hoja_r.size.x - 2.0 * M - 16.0) / 3.0
-	return Rect2(hoja_r.position.x + M + i * (w + 8.0), hoja_r.position.y + 72.0, w, 34.0)
+	return Rect2(hoja_r.position.x + M + i * (w + 8.0), hoja_r.position.y + 72.0 + _alto_toca(), w, 34.0)
 
 func ver_pestana(i: int) -> void:
 	pest = clampi(i, 0, 2)
@@ -265,6 +265,19 @@ func _alto_tarjeta(f: Dictionary, w: float) -> float:
 		h += _parrafo_alto(d[1], w - 28.0 - COL, T_DATO, 700) + 3.0
 	return h + 9.0
 
+## «Ahora toca: …», la misma línea que arriba del mapa, encima de las pestañas. Sale aunque se haya quitado del mapa.
+var _toca := ""
+func toca() -> String:
+	if _toca == "":
+		_toca = Misiones.linea_ahora_toca()
+	return _toca
+
+func _ancho_hoja() -> float:
+	return minf(W, 620.0 if ancha() else 372.0) - 2.0 * M
+
+func _alto_toca() -> float:
+	return _parrafo_alto(toca(), _ancho_hoja() - 24.0, T_QUE, 800) + 14.0 + 10.0
+
 func _draw() -> void:
 	if size.x <= 0.0:
 		return
@@ -275,6 +288,9 @@ func _draw() -> void:
 	var x := hoja_r.position.x + M
 	_tx(self, "Misiones", x, hoja_r.position.y + 43.0, 24.0)
 	_tx(self, "%d en marcha" % int(datos["n"]), x, hoja_r.position.y + 45.0, T_QUE, Color("6d675a"), hoja_r.size.x - 2.0 * M, HORIZONTAL_ALIGNMENT_RIGHT, 800)
+	var rt := Rect2(x, hoja_r.position.y + 70.0, _ancho_hoja(), _alto_toca() - 10.0)
+	UI.caja(self, _px(rt, S), ELEGIDA, 11.0 * S, 0.0, 2.0 * S)
+	UI.parrafo_t(self, (rt.position + Vector2(12.0, 6.0)) * S, toca(), (rt.size.x - 24.0) * S, _tam(T_QUE, S), UI.T_TINTA, 800)
 	for i in 3:
 		var r := _rect_pest(i)
 		UI.caja(self, _px(r, S), UI.T_TINTA if i == pest else CARA, 17.0 * S, 0.0, 2.2 * S)

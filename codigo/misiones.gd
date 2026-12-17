@@ -645,6 +645,37 @@ func paso_siguiente(origen: String = "") -> Dictionary:
 					return d
 	return {}
 
+## La línea «Ahora toca» (D-POKEHISPANIA-AHORA-TOCA, 16-12): qué y dónde, de la misión PRINCIPAL en marcha («toca:» en su ficha).
+## Sin ninguna abierta, «explora» y la principal más cercana que se puede empezar. Las secundarias no salen nunca.
+func ahora_toca(origen: String = "") -> Dictionary:
+	var p := paso_siguiente(origen)
+	if p.is_empty():
+		return {"que": "explora", "donde": ""}
+	if not ["activa", "vuelta"].has(estado(p["mision"]["id"])):
+		# Antes que la siguiente por empezar, la de paso que ya está en marcha (el perro del cazador).
+		for otra in lista():
+			if ["activa", "vuelta"].has(estado(otra["id"])):
+				var d := _paso_de(otra, estado(otra["id"]), origen if origen != "" else str(Partida.datos.get("mapa", "")))
+				if not d.is_empty():
+					d["mision"] = otra
+					p = d
+					break
+	var m: Dictionary = p["mision"]
+	var e := estado(m["id"])
+	var donde: String = load("res://codigo/diario.gd").pueblo(str(p["mapa"]))
+	if e == "vuelta" or (e == "activa" and str(m.get("la_da", "")) != "" and str(m["tipo"]) != "llegar" and str(m["tipo"]) != "hablar" and str(m["tipo"]) != "llevar" and cumplida(m)):
+		return {"que": "vuelve a ver " + _a(str(m["la_da"])), "donde": donde}
+	if e == "activa":
+		var par := str(m.get("toca", m["titulo"])).split("|")  # «qué | dónde»; sin dónde, el del siguiente paso
+		return {"que": par[0].strip_edges(), "donde": par[1].strip_edges() if par.size() > 1 else donde}
+	if str(m.get("la_da", "")) != "":
+		return {"que": "explora y habla con " + _persona(str(m["la_da"])), "donde": donde}
+	return {"que": "explora por " + donde, "donde": donde}
+
+func linea_ahora_toca(origen: String = "") -> String:
+	var t := ahora_toca(origen)
+	return "Ahora toca: " + str(t["que"]) + (", " + str(t["donde"]) if str(t["donde"]) != "" and not str(t["que"]).contains(str(t["donde"])) else "")
+
 ## Dentro de un laberinto (region.json, «laberintos») la flecha no dice por dónde se sigue hacia dentro: eso es el acertijo.
 func _es_acertijo(mapa: String, destino: String) -> bool:
 	for l in Datos.region.get("laberintos", []):

@@ -14,6 +14,7 @@ necesita_bandera: vencido_barquero_lucio
 rival: herminia_buitrera
 
 resumen: Gana a Herminia la Buitrera, la guía de Monfragüe, en el mirador del Salto del Gitano.
+toca: gana a Herminia la Buitrera
 texto_inicio: Herminia: Mi hermano Lucio te dejó pasar el Tajo. Yo no soy tan blanda. | Herminia: Aquí cría una de las colonias de buitre negro más grandes que hay. ¡Abajo, que vienen!
 texto_fin: Herminia: Ganas como mi hermano rema: sin parar.
 

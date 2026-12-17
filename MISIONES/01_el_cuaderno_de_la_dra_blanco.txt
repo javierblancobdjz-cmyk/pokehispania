@@ -17,6 +17,7 @@ persona: dra_blanco
 
 # resumen: lo que sale en el diario. Vacío = lo escribe el juego solo.
 resumen: Sal de Badajoz por el este y busca a la Dra. Blanco en las Vegas del Guadiana.
+toca: busca a la Dra. Blanco
 # Los textos: la barra | separa una pantalla de la siguiente.
 texto_inicio: Profesora Encina: Con una alimaña no vas a ningún lado si no apuntas lo que ves. | Busca a la doctora Blanco. Anda por las vegas del Guadiana, junto a las huertas, siguiéndoles el rastro a los jabalíes. Dile que vas de mi parte, y no le pises las huellas. | Y apunta esto: cada alimaña es de un tipo; el agua apaga el fuego, el fuego quema la planta y la planta se bebe el agua. | La tabla entera la llevas en el Cuaderno de campo, en «Tabla de tipos».
 texto_pendiente: Profesora Encina: ¿Todavía aquí? La doctora Blanco está en las vegas, saliendo por el camino del este. Y no le pises las huellas.

@@ -21,7 +21,7 @@ TIPOS = {
     'recoger': 'reunir o mirar cosas de misión de los mapas y volver a quien dio la misión (pide: «pista x3 | lazo x1»; o bien cosa y cuantas)',
 }
 CAMPOS = ['id', 'titulo', 'tipo', 'la_da', 'empieza_en', 'despues_de', 'alimana', 'rival', 'persona', 'objeto', 'lugar', 'vuelve', 'suelta', 'marca',
-          'resumen', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
+          'resumen', 'toca', 'texto_inicio', 'texto_pendiente', 'texto_persona', 'texto_fin', 'recompensa', 'bandera', 'bandera_inicio',
           'prueba', 'pide', 'sola', 'fundido', 'secundaria', 'necesita_bandera', 'caduca_bandera', 'segun', 'tramos', 'cosa', 'cuantas', 'apunte', 'espera_pasos', 'texto_espera']
 OBLIGATORIOS = {'capturar': ['alimana'], 'vencer': ['rival'], 'hablar': ['persona'], 'llevar': ['persona', 'objeto'], 'llegar': ['lugar'],
                 'prueba': ['prueba'], 'recoger': []}
@@ -313,6 +313,12 @@ def comprobar(carpeta):
              'resumen': f.get('resumen', ''), 'texto_inicio': f.get('texto_inicio', ''),
              'texto_pendiente': f.get('texto_pendiente', ''), 'texto_persona': f.get('texto_persona', ''),
              'texto_fin': f.get('texto_fin', ''), 'recompensa': recompensa, 'bandera': f.get('bandera', ''), 'vuelve': vuelve == 'si'}
+        if f.get('toca'):
+            if len(f['toca'].split('|')[0].strip()) > 38:
+                e('toca: 38 letras como mucho, que es la línea «Ahora toca» de arriba del mapa (tiene %d)' % len(f['toca']))
+            m['toca'] = f['toca']
+        elif f.get('secundaria') != 'si':
+            e('falta «toca»: qué hay que hacer, en cuatro palabras, para la línea «Ahora toca» (p. ej. «lleva la carta al tío Lucio»)')
         if tipo == 'capturar' and f.get('suelta', '') == 'si':
             m['suelta'] = True
             m['marca'] = f.get('marca', '')

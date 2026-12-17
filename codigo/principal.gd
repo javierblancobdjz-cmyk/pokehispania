@@ -385,6 +385,7 @@ func abrir_menu() -> void:
 		return
 	mundo.bloqueado = true
 	var opciones := ["Equipo", "Cuaderno de campo", "Mochila", "Guardar", "Cuenta y copia", "Conexión", "Misiones", "Mapa", "Aviso de misión", "Salir al título", "Cerrar"]
+	opciones.insert(9, "Ahora toca")  # la línea con la misión principal, arriba del mapa (codigo/mundo.gd)
 	opciones.insert(9, "Alimaña detrás")  # la primera del equipo te sigue (codigo/companera.gd): se puede quitar
 	opciones.insert(opciones.find("Salir al título"), Dialogo.texto_ajuste())  # lenta, normal o rápida (codigo/dialogo.gd)
 	if tactil != null:
@@ -407,6 +408,9 @@ func abrir_menu() -> void:
 	while true:
 		opciones[8] = "Aviso de misión: sí" if Partida.guia_activa() else "Aviso de misión: no"
 		Sonido.poner_en_menu(opciones)
+		for i in opciones.size():
+			if str(opciones[i]).begins_with("Ahora toca"):
+				opciones[i] = "Ahora toca: sí" if Partida.ahora_toca_activa() else "Ahora toca: no"
 		for i in opciones.size():
 			if str(opciones[i]).begins_with("Alimaña detrás"):
 				opciones[i] = "Alimaña detrás: sí" if Companera.puesta() else "Alimaña detrás: no"
@@ -469,6 +473,10 @@ func abrir_menu() -> void:
 		elif que.begins_with("Aviso de misión"):
 			# Se enciende o se apaga la flecha que señala el siguiente paso; queda guardado con la partida.
 			Partida.datos["guia"] = not Partida.guia_activa()
+			Partida.guardar_solo()
+			mundo.queue_redraw()
+		elif que.begins_with("Ahora toca"):
+			Partida.datos["ahora_toca"] = not Partida.ahora_toca_activa()
 			Partida.guardar_solo()
 			mundo.queue_redraw()
 		elif que.begins_with("Alimaña detrás"):
