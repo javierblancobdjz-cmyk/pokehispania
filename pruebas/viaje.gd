@@ -204,6 +204,11 @@ func _correr() -> void:
 	ok(M.objeto_en(10, 21) == null, "con la misión 2 cumplida, la cadena del jaral ya no está")
 	await paso_desde("siberia", 10, 21, "abajo")
 	ok(M.mapa_id == "jaral_1", "por el sur de la Siberia se entra al jaral (%s)" % M.mapa_id)
+	ok(M.jx == 6 and M.jy == 1 and M.dir == "abajo", "se entra al jaral por ARRIBA, mirando hacia dentro: seguir bajando no te saca (%d,%d %s)" % [M.jx, M.jy, M.dir])
+	ok(int(Partida.datos.get("lab_vueltas", -1)) == 0, "al entrar desde la Siberia, las vueltas del jaral empiezan en 0")
+	await paso_desde("jaral_1", 6, 1, "arriba")
+	ok(M.mapa_id == "siberia", "la senda del norte de la primera sala vuelve a la Siberia (%s)" % M.mapa_id)
+	await paso_desde("siberia", 10, 21, "abajo")
 	var camino := {"jaral_1": "izquierda", "jaral_2": "arriba", "jaral_3": "derecha", "jaral_4": "arriba"}
 	var bien := true
 	for sala in camino:
@@ -215,9 +220,10 @@ func _correr() -> void:
 	ok(Arte.textura("casillas/flor_manchada") != null and Arte.textura("casillas/flor_lisa") != null, "las dos flores tienen su dibujo")
 	var puerta := {"arriba": [6, 1], "izquierda": [1, 5], "derecha": [11, 5]}
 	await paso_desde("jaral_1", 11, 5, "derecha")
-	ok(M.mapa_id == "jaral_1" and M.jx == 6 and M.jy == 9, "un camino de flores lisas devuelve a la entrada del jaral (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(M.mapa_id == "jaral_1" and M.jx == 6 and M.jy == 1, "un camino de flores lisas devuelve a la entrada del jaral (%s %d,%d)" % [M.mapa_id, M.jx, M.jy])
+	ok(int(Partida.datos.get("lab_vueltas", 0)) == 1, "perderse cuenta una vuelta (sale la frase de «perdido»)")
 	await paso_desde("jaral_1", 1, 5, "izquierda")
-	ok(M.mapa_id == "jaral_2", "sala 1: flores con lunares → sala 2")
+	ok(M.mapa_id == "jaral_2" and M.jx == 11 and M.jy == 5 and M.dir == "izquierda", "sala 1: flores con lunares → sala 2, por el lado por el que se iba (%d,%d %s)" % [M.jx, M.jy, M.dir])
 	# el cazador
 	await hablar_con("cazador")
 	ok(Misiones.estado("perro_del_cazador") == "activa", "el cazador perdido da «El perro del cazador»")

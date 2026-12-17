@@ -33,24 +33,24 @@
 			"y": 5,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 12,
 			"y": 5,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 10,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

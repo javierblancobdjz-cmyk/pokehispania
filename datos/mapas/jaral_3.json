@@ -12,7 +12,7 @@
 		"JJJJ..,..JJJJ",
 		"JJJ.j.,...JJJ",
 		"JO....,...jXJ",
-		",,,,,,,,,,,,,",
+		",,,,,,,ȟȟȟȟȟ,",
 		"JO..j.,....XJ",
 		"JJJ...,.j.JJJ",
 		"JJJJ..,..JJJJ",
@@ -25,32 +25,32 @@
 			"y": 0,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 0,
 			"y": 5,
 			"a": "jaral_perro",
-			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ax": 11,
+			"ay": 5,
+			"dir": "izquierda"
 		},
 		{
 			"x": 12,
 			"y": 5,
 			"a": "jaral_4",
-			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ax": 1,
+			"ay": 5,
+			"dir": "derecha"
 		},
 		{
 			"x": 6,
 			"y": 10,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

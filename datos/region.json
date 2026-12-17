@@ -1,5 +1,5 @@
 {
-	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo, jaral o sierra (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo. DESDE EL MAPA ESQUEMÁTICO (pantalla_region.gd): rejilla: columnas y filas del mapa (una celda = 8 puntos de dibujo). celda [columna, fila] de cada sitio y de cada salida: dónde va su bloque (los sitios, a 3 celdas o más unos de otros); un sitio sin celda se coloca solo por su x, y. fondo: bloques rectos del dibujo, cada uno {tipo: rio, embalse, sierra, monte o fuera; nombre; celdas [columna, fila, ancho, alto]; rotulo [columna, fila] (valen decimales) si su nombre se escribe dentro}. caminos: cada uno une dos sitios con una tubería de tramos horizontales y verticales; si no están en línea hace una L sola, o pasa por los codos que se le den como tercer elemento: [a, b, [[columna, fila], …]]. El cursor salta por el lado por el que sale cada camino. Ya no se usan (se dejan por si acaso): silueta, rios, embalses, y en los sitios x, y (salvo si falta celda), rotulo y pequeno.",
+	"_leeme": "Mapa de la región (Menú > Mapa). Posiciones de 0 a 1 dentro del recuadro. silueta: contorno aproximado de Extremadura dibujado a mano por la máquina (arte propio). mapas: los mapas por los que se camina que cuentan como ese sitio; con uno visitado, el sitio queda descubierto. entrada: dónde aparece el jugador al viajar. Los sitios sin \"mapa\" todavía no tienen mapa para caminar. rotulo: \"arriba\" pone el nombre encima del punto (por defecto va debajo; \"derecha\" lo pone al lado). corto: nombre abreviado para el mapa. tipo: ciudad, campo, jaral o sierra (el icono del sitio). embalses: manchas de agua, cada una un óvalo {x, y, rx, ry}. laberintos: mapas en los que la flecha de la misión no señala por dónde se sigue hacia dentro (salas) ni hacia lo que hay al fondo (fondo): ese camino es el acertijo. En un laberinto (16-12, jaral): entrada {mapa, x, y} = adonde te devuelve una senda equivocada, y entonces sale una frase de «perdido» (por turno; hay que soltar la flecha para seguir); «pista»: tras tantas vueltas seguidas, se añade su texto; «camino»: salas en orden hacia el fondo; al avanzar por él suena el cencerro (efectos de lejos a cerca) mientras no esté la bandera «si_no_bandera»; «sin_perderse»: al llegar al fondo sin ninguna vuelta desde que entraste, texto y premio una sola vez (bandera). DESDE EL MAPA ESQUEMÁTICO (pantalla_region.gd): rejilla: columnas y filas del mapa (una celda = 8 puntos de dibujo). celda [columna, fila] de cada sitio y de cada salida: dónde va su bloque (los sitios, a 3 celdas o más unos de otros); un sitio sin celda se coloca solo por su x, y. fondo: bloques rectos del dibujo, cada uno {tipo: rio, embalse, sierra, monte o fuera; nombre; celdas [columna, fila, ancho, alto]; rotulo [columna, fila] (valen decimales) si su nombre se escribe dentro}. caminos: cada uno une dos sitios con una tubería de tramos horizontales y verticales; si no están en línea hace una L sola, o pasa por los codos que se le den como tercer elemento: [a, b, [[columna, fila], …]]. El cursor salta por el lado por el que sale cada camino. Ya no se usan (se dejan por si acaso): silueta, rios, embalses, y en los sitios x, y (salvo si falta celda), rotulo y pequeno.",
 	"nombre": "Extremadura",
 	"silueta": [
 		[
@@ -793,7 +793,41 @@
 			],
 			"fondo": [
 				"claro"
-			]
+			],
+			"entrada": {
+				"mapa": "jaral_1",
+				"x": 6,
+				"y": 1
+			},
+			"camino": [
+				"jaral_1",
+				"jaral_2",
+				"jaral_3",
+				"jaral_4",
+				"claro"
+			],
+			"perdido": [
+				"Das vueltas y más vueltas entre las jaras… y acabas otra vez en la entrada. | Todas las jaras son iguales. O casi todas.",
+				"¡Chacho! Otra vez aquí. Juraría que esa jara ya la has visto. | Huele a ládano y a despiste.",
+				"Las jaras te han devuelto a la entrada. Ellas no se mueven: el que se mueve eres tú."
+			],
+			"pista": {
+				"vueltas": 3,
+				"texto": "Botánica: ¡Eh! ¿Tú otra vez? Aquí se pierde to el mundo por no mirar las flores. | Botánica: Fíjate en las jaras de cinco lunares. Esas crecen a la orilla de la senda buena."
+			},
+			"cencerro": {
+				"si_no_bandera": "calzada_abierta",
+				"efectos": [
+					"cencerro_lejos",
+					"cencerro_medio",
+					"cencerro_cerca"
+				]
+			},
+			"sin_perderse": {
+				"bandera": "jaral_sin_perderse",
+				"premio": "red_fina:2",
+				"texto": "En el claro, un mirlo canta como si te aplaudiera. | Has cruzado el jaral sin perderte ni una vez. Eso no lo ha hecho ni el guarda del coto. | Entre la hierba brillan dos redes finas que alguien perdió."
+			}
 		},
 		{
 			"salas": [

@@ -97,6 +97,22 @@ const EFECTOS := {
 	],
 	# Puertas de los edificios (15-12, sonidos propios): al entrar, el pestillo y la bisagra que sube; al salir, la
 	# bisagra que baja y el golpe sordo de la hoja al cerrarse.
+	# El cencerro del manso en el jaral (16-12): «to-lón», de lejos a cerca según se avanza por la senda buena.
+	"cencerro_lejos": [
+		{"dur": 0.18, "f0": 784, "f1": 770, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.1, "cae": 0.85, "vib": 9, "hondo": 0.01},
+		{"dur": 0.06, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.3, "f0": 587, "f1": 575, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.1, "cae": 0.95, "vib": 9, "hondo": 0.01},
+	],
+	"cencerro_medio": [
+		{"dur": 0.18, "f0": 784, "f1": 770, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.2, "cae": 0.85, "vib": 9, "hondo": 0.01},
+		{"dur": 0.06, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.3, "f0": 587, "f1": 575, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.2, "cae": 0.95, "vib": 9, "hondo": 0.01},
+	],
+	"cencerro_cerca": [
+		{"dur": 0.18, "f0": 784, "f1": 770, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.34, "cae": 0.85, "vib": 9, "hondo": 0.01},
+		{"dur": 0.06, "f0": 0, "f1": 0, "onda": "silencio", "vol": 0.0, "cae": 0.0},
+		{"dur": 0.3, "f0": 587, "f1": 575, "onda": "cuadrada", "ciclo": 0.25, "vol": 0.34, "cae": 0.95, "vib": 9, "hondo": 0.01},
+	],
 	"puerta_abre": [
 		{"dur": 0.02, "f0": 4200, "f1": 2200, "onda": "ruido", "vol": 0.26, "cae": 0.7},
 		{"dur": 0.16, "f0": 210, "f1": 330, "onda": "triangular", "vol": 0.4, "cae": 0.5, "vib": 22, "hondo": 0.06},

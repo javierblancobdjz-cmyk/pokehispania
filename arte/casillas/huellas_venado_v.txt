@@ -1,0 +1,17 @@
+// Camino con huellas del venado viejo, en vertical (16-12, mejorar el jaral)
+qqqqqqqqqqqqqqqq
+qqqbqbqqqqqQqqqq
+qqbbqbbqqqqqqqqq
+qqbbqbbqqqqqqqqq
+qqqtqtqqqqqqqwqq
+qqqqqqqqqqqqqqqq
+qQqqqqqqqqqqqqqq
+qqqqqqqqqQqqqqqq
+qqqqqqqqqqbqbqqq
+qqqqwqqqqbbqbbQq
+qqqqqqqqqbbqbbqq
+qqqqqqqqqqtQtqqq
+qqQqqqqqqqqqqqqq
+qqqqqqqqwqqqqqqq
+qqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqq

@@ -25,32 +25,32 @@
 			"y": 0,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 0,
 			"y": 5,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 12,
 			"y": 5,
-			"a": "jaral_1",
-			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"a": "jaral_3",
+			"ax": 1,
+			"ay": 5,
+			"dir": "derecha"
 		},
 		{
 			"x": 6,
 			"y": 10,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

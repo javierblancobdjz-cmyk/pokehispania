@@ -40,9 +40,9 @@ SALIDAS
 0,10 -> merida 46,14 izquierda
 0,11 -> merida 46,15 izquierda
 0,12 -> merida 46,16 izquierda
-8,22 -> jaral_1 6,9 arriba
-9,22 -> jaral_1 6,9 arriba
-10,22 -> jaral_1 6,9 arriba
+8,22 -> jaral_1 6,1 abajo
+9,22 -> jaral_1 6,1 abajo
+10,22 -> jaral_1 6,1 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.

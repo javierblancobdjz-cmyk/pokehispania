@@ -447,6 +447,7 @@ func _al_llegar() -> void:
 					Sonido.efecto("puerta_abre" if entra else "puerta_cierra")
 				fundidos_puerta += 1
 				await funde(1.0, PUERTA_FUNDE)
+			var de_mapa := mapa_id
 			cargar_mapa(s["a"], s["ax"], s["ay"], str(s.get("dir", dir)))
 			Partida.guardar_solo()
 			if presenta:
@@ -455,6 +456,7 @@ func _al_llegar() -> void:
 			elif puerta:
 				await funde(0.0, PUERTA_FUNDE)
 				bloqueado = false
+			await load("res://codigo/laberinto.gd").al_cambiar(self, de_mapa, s)  # jaral: «te has perdido», cencerro (16-12)
 			await _al_entrar()
 			await _misiones_al_pisar()
 			await _vigilancia()

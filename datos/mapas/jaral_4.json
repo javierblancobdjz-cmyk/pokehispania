@@ -8,10 +8,10 @@
 	},
 	"filas": [
 		"JJJJJJ,JJJJJJ",
-		"JJJJJX,XJJJJJ",
-		"JJJJ..,..JJJJ",
-		"JJJ.j.,...JJJ",
-		"JO....,...jOJ",
+		"JJJJJXȞXJJJJJ",
+		"JJJJ..Ȟ..JJJJ",
+		"JJJ.j.Ȟ...JJJ",
+		"JO....Ȟ...jOJ",
 		",,,,,,,,,,,,,",
 		"JO..j.,....OJ",
 		"JJJ...,.j.JJJ",
@@ -33,24 +33,24 @@
 			"y": 5,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 12,
 			"y": 5,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		},
 		{
 			"x": 6,
 			"y": 10,
 			"a": "jaral_1",
 			"ax": 6,
-			"ay": 9,
-			"dir": "arriba"
+			"ay": 1,
+			"dir": "abajo"
 		}
 	],
 	"objetos": [

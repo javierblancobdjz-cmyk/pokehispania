@@ -25,10 +25,10 @@ FIN
 
 SALIDAS
 // columna,fila -> mapa columna,fila dirección (hacia dónde queda mirando)
-6,0 -> jaral_1 6,9 arriba
-0,5 -> jaral_1 6,9 arriba
-12,5 -> jaral_1 6,9 arriba
-6,10 -> jaral_1 6,9 arriba
+6,0 -> jaral_1 6,1 abajo
+0,5 -> jaral_1 6,1 abajo
+12,5 -> jaral_3 1,5 derecha
+6,10 -> jaral_1 6,1 abajo
 
 COSAS
 // Personas, carteles y animales. Cada una empieza con COSA columna,fila. En los textos, la barra | pasa de pantalla.
