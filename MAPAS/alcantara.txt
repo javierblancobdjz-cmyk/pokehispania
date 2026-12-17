@@ -232,24 +232,24 @@ si_no_bandera: hecha_eusebio
 texto: Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas? | Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero.
 
 // ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
-COSA 10,19
+COSA 11,20
 tipo: npc
 sprite: personas/saturio
 id: saturio_alcantara
 nombre: el tío Saturio
 guion: feria
 
-COSA 8,19
+COSA 9,20
 tipo: cartel
 sprite: casillas/carromato
 rotulo: 
 texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
 
-COSA 7,19
+COSA 8,20
 tipo: invisible
 texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
 
-COSA 9,19
+COSA 10,20
 tipo: invisible
 texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
 

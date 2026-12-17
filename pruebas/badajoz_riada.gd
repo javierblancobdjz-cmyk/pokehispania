@@ -378,7 +378,7 @@ func _correr() -> void:
 	for o in mb["objetos"]:
 		if str(o.get("tipo", "")) == "cartel":
 			etiquetas += 1
-	ok(etiquetas == 21, "los seis carteles de la maqueta y los quince rótulos de las tiendas del casco (%d)" % etiquetas)
+	ok(etiquetas == 22, "el carromato del tío Saturio, los seis carteles de la maqueta y los quince rótulos de las tiendas del casco (%d)" % etiquetas)
 	var sin_vista: Array = []
 	var r: String = await ir_a(64, 27, sin_vista)
 	ok(r == "mapa" and aqui("laboratorio", 5, 7), "de tu casa se llega andando al laboratorio (%s, %s)" % [r, donde()])
