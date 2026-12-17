@@ -266,8 +266,8 @@
 		{
 			"id": "barbona",
 			"peso": 4,
-			"nivel_min": 9,
-			"nivel_max": 11
+			"nivel_min": 8,
+			"nivel_max": 9
 		},
 		{
 			"id": "rastrojin",
@@ -299,28 +299,28 @@
 			"id": "hozon",
 			"peso": 15,
 			"nivel_min": 8,
-			"nivel_max": 10
+			"nivel_max": 9
 		},
 		{
 			"id": "barbona",
 			"peso": 4,
-			"nivel_min": 9,
-			"nivel_max": 11
+			"nivel_min": 8,
+			"nivel_max": 9
 		}
 	],
 	"parque": [
 		{
 			"id": "rayon",
 			"peso": 70,
-			"nivel_min": 11,
-			"nivel_max": 13,
+			"nivel_min": 10,
+			"nivel_max": 12,
 			"solo_noche": true
 		},
 		{
 			"id": "hozon",
 			"peso": 30,
-			"nivel_min": 12,
-			"nivel_max": 14,
+			"nivel_min": 11,
+			"nivel_max": 12,
 			"solo_noche": true
 		}
 	],

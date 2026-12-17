@@ -131,7 +131,7 @@ si_bandera: rayones_contados
 si_no_bandera: vencido_barrigon_parque
 guion: combate
 especie: hozon
-nivel: 14
+nivel: 12
 mote: Barrigón
 ataques: embestida
 entrada: jefe
@@ -156,9 +156,9 @@ si_bandera: arroyo_cerrado
 si_no_bandera: vencido_matriarca_parque
 guion: combate
 especie: rayon
-nivel: 12
+nivel: 11
 mote: Rayitas
-equipo: rayon:13:Trufa | hozon:15:La Matriarca
+equipo: rayon:12:Trufa | hozon:13:La Matriarca
 ataques: embestida
 texto_entre: Rayitas da un brinco y se esconde detrás de su madre. Sale Trufa, gruñendo muy serio. | La matriarca da un bufido que se oye hasta en la muralla. Ahora va en serio.
 perras: 150

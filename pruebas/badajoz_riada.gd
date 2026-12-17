@@ -433,7 +433,7 @@ func _correr() -> void:
 	if el_combate() == null:
 		await tocar("derecha")
 		await tocar("derecha")
-	ok(el_combate() != null and equipo_rival() == ["crotora:4", "charquera:5"], "en el camino de Mérida, la chica de la Plaza Alta te ve pasar y te reta: Crotora 4 y Charquera 5 (%s, %s)" % [r, str(equipo_rival())])
+	ok(el_combate() != null and equipo_rival() == ["crotora:3"], "en el camino de Mérida, la chica de la Plaza Alta te ve pasar y te reta: solo una Crotora 3 (%s, %s)" % [r, str(equipo_rival())])
 	await captura("08_chica_vegas")
 	res = await combatir()
 	ok(cuantos("perras") == perras + 20, "se le gana (%s) y da sus 20 perras (+%d)" % [res, cuantos("perras") - perras])

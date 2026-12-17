@@ -270,7 +270,7 @@ guion: combate
 especie: gazapin
 nivel: 9
 mote: Orejas
-equipo: pinchurro:9:Púas | anillona:10:Sombra
+equipo: pinchurro:9:Púas | anillona:9:Sombra
 texto_entre: Campeón: Eso era el calentamiento. ¡Púas! | Campeón: Vale. Ahora sí que va en serio. ¡Sombra!
 al_perder: caceres 4,4 arriba
 texto: Orejas, Púas y Sombra te cortan el paso. Detrás llega el campeón, sin resuello. | Campeón: ¡En mi barrio no me ha ganado nadie! | Campeón: Nadie del barrio, vamos.

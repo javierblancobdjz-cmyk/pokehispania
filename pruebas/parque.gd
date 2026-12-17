@@ -293,11 +293,11 @@ func _correr() -> void:
 	for k in 400:
 		var r: Dictionary = P.sortear_encuentro("parque")
 		cuenta[r["especie"]] = int(cuenta.get(r["especie"], 0)) + 1
-		if r["especie"] == "rayon" and (r["nivel"] < 11 or r["nivel"] > 13):
+		if r["especie"] == "rayon" and (r["nivel"] < 10 or r["nivel"] > 12):
 			niveles_bien = false
-		if r["especie"] == "hozon" and (r["nivel"] < 12 or r["nivel"] > 14):
+		if r["especie"] == "hozon" and (r["nivel"] < 11 or r["nivel"] > 12):
 			niveles_bien = false
-	ok(cuenta.size() == 2 and cuenta["rayon"] > cuenta["hozon"] and cuenta["hozon"] > 60 and niveles_bien, "de noche: Rayón (11 a 13) sobre todo y algún Hozón (12 a 14): %s de 400" % str(cuenta))
+	ok(cuenta.size() == 2 and cuenta["rayon"] > cuenta["hozon"] and cuenta["hozon"] > 60 and niveles_bien, "de noche: Rayón (10 a 12) sobre todo y algún Hozón (11 y 12): %s de 400" % str(cuenta))
 	Datos._noche_forzada = 0
 
 	# ---- misión 15: la señora de las migas
@@ -399,7 +399,7 @@ func _correr() -> void:
 	marca = vistos.size()
 	await hablar_desde("parque", 5, 7, "izquierda")
 	var c18 = el_combate()
-	ok(c18 != null and not c18.captura_fija and c18.rival["especie"] == "hozon" and c18.rival["nivel"] == 14 and Alimana.nombre(c18.rival) == "Barrigón" and c18.reserva.is_empty(), "Barrigón: combate fijo, Hozón de nivel 14, sin red")
+	ok(c18 != null and not c18.captura_fija and c18.rival["especie"] == "hozon" and c18.rival["nivel"] == 12 and Alimana.nombre(c18.rival) == "Barrigón" and c18.reserva.is_empty(), "Barrigón: combate fijo, Hozón de nivel 12, sin red")
 	ok(dicho("Una luz verde parpadea en su cuello.", marca) and dicho("Es Barrigón. Te reconoce. No parece que se alegre.", marca), "con su texto de antes")
 	var rd: String = await combatir()
 	ok(rd == "derrota" and M.mapa_id == "parque" and M.jx == 23 and M.jy == 7 and not Partida.bandera("vencido_barrigon_parque") and Partida.datos["equipo"][0]["vida"] > 1, "si se pierde, se despierta en la puerta del parque con las alimañas curadas (%s, %s %d,%d)" % [rd, M.mapa_id, M.jx, M.jy])
@@ -433,10 +433,10 @@ func _correr() -> void:
 	marca = vistos.size()
 	await hablar_desde("parque", 12, 13, "arriba")
 	var c19 = el_combate()
-	var bien19: bool = c19 != null and not c19.captura_fija and c19.rival["especie"] == "rayon" and c19.rival["nivel"] == 12 and c19.rival["ataques"] == ["embestida"] and Alimana.nombre(c19.rival) == "Rayitas" and c19.reserva.size() == 2
+	var bien19: bool = c19 != null and not c19.captura_fija and c19.rival["especie"] == "rayon" and c19.rival["nivel"] == 11 and c19.rival["ataques"] == ["embestida"] and Alimana.nombre(c19.rival) == "Rayitas" and c19.reserva.size() == 2
 	if bien19:
-		bien19 = c19.reserva[0]["especie"] == "rayon" and c19.reserva[0]["nivel"] == 13 and Alimana.nombre(c19.reserva[0]) == "Trufa" and c19.reserva[1]["especie"] == "hozon" and c19.reserva[1]["nivel"] == 15 and c19.reserva[1]["ataques"] == ["embestida"] and Alimana.nombre(c19.reserva[1]) == "La Matriarca"
-	ok(bien19, "la piara: Rayitas (Rayón 12), Trufa (Rayón 13) y La Matriarca (Hozón 15), solo con Embestida")
+		bien19 = c19.reserva[0]["especie"] == "rayon" and c19.reserva[0]["nivel"] == 12 and Alimana.nombre(c19.reserva[0]) == "Trufa" and c19.reserva[1]["especie"] == "hozon" and c19.reserva[1]["nivel"] == 13 and c19.reserva[1]["ataques"] == ["embestida"] and Alimana.nombre(c19.reserva[1]) == "La Matriarca"
+	ok(bien19, "la piara: Rayitas (Rayón 11), Trufa (Rayón 12) y La Matriarca (Hozón 13), solo con Embestida")
 	ok(dicho("¡La matriarca y su piara no piensan moverse del parque!", marca), "con su texto de antes")
 	var rm: String = await combatir()
 	ok(rm == "victoria" and Partida.bandera("vencido_matriarca_parque") and Partida.cuantos("perras") == perras + 150, "ganar a los tres da 150 perras (%s)" % rm)

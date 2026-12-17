@@ -111,11 +111,9 @@ guion: combate
 vista: 1
 mira: abajo
 especie: crotora
-nivel: 4
-equipo: charquera:5
+nivel: 3
 perras: 20
-texto: Chica: ¡Tú! En la Plaza Alta no me dejan retar a nadie, que dicen que en la ciudad no se pelea. | Pues aquí sí: el que pasa por este camino, combate. Es tradición desde esta mañana.
-texto_entre: Chica: ¡Charquera, te toca!
+texto: Chica: ¡Tú! En la Plaza Alta no me dejan retar a nadie, que dicen que en la ciudad no se pelea. Pues aquí sí. | Chica: ¿Es tu primer combate? Tranquilo, que te lo explico: pegamos por turnos, una vez tú y otra yo. | Chica: Toca «Luchar» y elige un ataque. Si pone «muy eficaz», ese es el bueno. | Chica: Si la tuya se queda floja, en «Mochila» tienes ungüento. Yo solo traigo una. ¡Venga!
 texto_gana: Chica: Vale. La tradición se acaba hoy.
 texto_despues: Chica: Cuando vuelvas a Badajoz, fíjate en las fachadas de la Plaza Alta: coloradas y blancas, como un tablero.
 
