@@ -401,6 +401,41 @@
 			"texto": [
 				"Placa del templo: «Templo de Diana. Siglo I.» La apuntas en el cuaderno."
 			]
+		},
+		{
+			"x": 34,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/saturio",
+			"id": "saturio_merida",
+			"nombre": "el tío Saturio",
+			"guion": "feria"
+		},
+		{
+			"x": 33,
+			"y": 17,
+			"tipo": "cartel",
+			"sprite": "casillas/carromato",
+			"rotulo": "",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 32,
+			"y": 17,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 34,
+			"y": 17,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
 		}
 	],
 	"mirar": [

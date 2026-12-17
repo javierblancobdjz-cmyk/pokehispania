@@ -231,6 +231,28 @@ si_bandera: vencido_barquero_lucio
 si_no_bandera: hecha_eusebio
 texto: Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas? | Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero.
 
+// ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
+COSA 10,19
+tipo: npc
+sprite: personas/saturio
+id: saturio_alcantara
+nombre: el tío Saturio
+guion: feria
+
+COSA 8,19
+tipo: cartel
+sprite: casillas/carromato
+rotulo: 
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 7,19
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 9,19
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 13,2-15,6: El puente de Alcántara: seis arcos de granito, obra de Cayo Julio Lácer en tiempos del emperador Trajano. | En el templete de la entrada sigue escrito su nombre. Casi dos mil años después, el puente también sigue.

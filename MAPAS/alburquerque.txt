@@ -123,6 +123,28 @@ nombre: el niño de la plaza
 // PROVISIONAL
 texto: Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada.
 
+// ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
+COSA 16,15
+tipo: npc
+sprite: personas/saturio
+id: saturio_alburquerque
+nombre: el tío Saturio
+guion: feria
+
+COSA 17,14
+tipo: cartel
+sprite: casillas/carromato
+rotulo: 
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 16,14
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 18,14
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 1,1-7,5 KAQm: El castillo de Luna. Se llama así por don Álvaro de Luna, que lo reformó en el siglo XV. | La torre del homenaje mide unos 24 metros. Desde arriba se ve Portugal.

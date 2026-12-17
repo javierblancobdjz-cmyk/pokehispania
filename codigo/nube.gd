@@ -239,3 +239,33 @@ func guardar_de_fondo() -> void:
 	if _pendiente:
 		_pendiente = false
 		guardar_de_fondo()
+
+# ---------------------------------------------------------------- la feria del tío Saturio (codigo/feria.gd)
+
+signal feria_respuesta(marca, r)  ## lo que ha contestado el servidor a una marca (null = sin conexión)
+var _mandando := false
+
+## Manda las marcas apuntadas en la partida, una a una y en orden. Va aquí, y no en la Barraca, para que siga si se cierra.
+## Lo que no llega por falta de conexión se queda en la partida y se manda la próxima vez.
+func feria_mandar() -> void:
+	if _mandando or not con_cuenta():
+		return
+	_mandando = true
+	while con_cuenta() and typeof(Partida.datos.get("feria")) == TYPE_DICTIONARY and not Partida.datos["feria"]["pendientes"].is_empty():
+		var n: Dictionary = Partida.datos["nube"]
+		var nombre := str(n["nombre"])
+		var m: Dictionary = Partida.datos["feria"]["pendientes"][0]
+		var r = await llamar("pkh_feria_marca", {"p_nombre": nombre, "p_pin": n["pin"], "p_juego": m["j"], "p_puntos": int(m["p"]), "p_segundos": int(m["s"])})
+		if not con_cuenta() or str(Partida.datos["nube"]["nombre"]) != nombre or typeof(Partida.datos.get("feria")) != TYPE_DICTIONARY:
+			break  # mientras tanto se ha cambiado de partida
+		var e := str(r.get("estado", "")) if typeof(r) == TYPE_DICTIONARY else ""
+		if e == "espera":  # el servidor pide 3 segundos entre marca y marca
+			await get_tree().create_timer(3.2).timeout
+			continue
+		if e in ["ok", "rara", "juego"]:  # apuntada, o no la va a querer nunca
+			Partida.datos["feria"]["pendientes"].erase(m)
+			Partida.guardar()
+		feria_respuesta.emit(m, r)
+		if not e in ["ok", "rara", "juego"]:
+			break
+	_mandando = false

@@ -85,6 +85,28 @@ tipo: objeto
 objeto: caldo
 oculto: si
 
+// ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
+COSA 16,18
+tipo: npc
+sprite: personas/saturio
+id: saturio_cabezuela
+nombre: el tío Saturio
+guion: feria
+
+COSA 14,18
+tipo: cartel
+sprite: casillas/carromato
+rotulo: 
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 13,18
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 15,18
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
 MIRAR
 20,9-25,11 TW: Una casa con balcón de madera. De los balcones cuelgan pimientos y ristras de ajos.
 2,18-8,20 TW: La cooperativa de la cereza. En temporada, aquí se pesan toneladas al día.

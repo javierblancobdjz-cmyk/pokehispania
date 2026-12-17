@@ -524,6 +524,41 @@
 			"texto": [
 				"Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj."
 			]
+		},
+		{
+			"x": 9,
+			"y": 16,
+			"tipo": "npc",
+			"sprite": "personas/saturio",
+			"id": "saturio_caceres",
+			"nombre": "el tío Saturio",
+			"guion": "feria"
+		},
+		{
+			"x": 8,
+			"y": 15,
+			"tipo": "cartel",
+			"sprite": "casillas/carromato",
+			"rotulo": "",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 7,
+			"y": 15,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 9,
+			"y": 15,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
 		}
 	],
 	"mirar": [

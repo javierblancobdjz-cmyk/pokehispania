@@ -814,6 +814,8 @@ func _guion_de_siempre(o: Dictionary) -> void:
 			await load("res://codigo/lince.gd").guion(self, o)
 		"cereceno", "colmena_cura":  # los claros de los niveles del cerezal (codigo/cerezal.gd)
 			await Cerezal.guion(self, o)
+		"feria":  # el tío Saturio: la Barraca con el juego de esta ciudad (codigo/feria.gd)
+			await load("res://codigo/feria.gd").visitar(principal, mapa_id)
 		"minijuego":  # un minijuego a pantalla completa (codigo/minijuegos.gd): la línea «juego: tajo» dice cuál
 			await load("res://codigo/minijuegos.gd").guion(self, o)
 		_:

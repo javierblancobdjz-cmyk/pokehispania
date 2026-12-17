@@ -175,6 +175,41 @@
 			"objeto": "caldo",
 			"oculto": "si",
 			"bandera": "cogido_cabezuela_3_22"
+		},
+		{
+			"x": 16,
+			"y": 18,
+			"tipo": "npc",
+			"sprite": "personas/saturio",
+			"id": "saturio_cabezuela",
+			"nombre": "el tío Saturio",
+			"guion": "feria"
+		},
+		{
+			"x": 14,
+			"y": 18,
+			"tipo": "cartel",
+			"sprite": "casillas/carromato",
+			"rotulo": "",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 13,
+			"y": 18,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 15,
+			"y": 18,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
 		}
 	],
 	"mirar": [

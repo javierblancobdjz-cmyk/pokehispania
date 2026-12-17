@@ -442,7 +442,9 @@ static func menu(P) -> void:
 			break
 		sel = op
 		if op == 8:
-			await load("res://codigo/minijuegos.gd").menu_prueba(P)  # los cuatro minijuegos, de prueba (15-12)
+			match await P.elegir("¿Qué minijuegos?", ["Los cuatro del camino", "La feria de Saturio", "Atrás"], true):
+				0: await load("res://codigo/minijuegos.gd").menu_prueba(P)  # los cuatro minijuegos, de prueba (15-12)
+				1: await load("res://codigo/feria.gd").visitar(P, P.mundo.mapa_id, true)  # los seis; solo cuenta el de la ciudad donde se esté
 			continue
 		match op:
 			0:

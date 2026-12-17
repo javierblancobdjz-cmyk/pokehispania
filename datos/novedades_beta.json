@@ -1,5 +1,9 @@
 {
 	"_leeme": "«Nuevo en tu beta»: lo que ve el creador al entrar tras cada subida a la beta. Clave: número de la subida (0.6.1). Cada punto: que (qué es, en una línea, 34 letras), donde (dónde probarlo, 100 letras), mirar (qué puede fallar o no se ha podido probar, 100 letras) y mapa opcional («id columna,fila») para «Llévame allí». Lo escribe el Mac en cada publicación; herramientas/publicar_web.sh no publica sin las líneas de su número. Ver codigo/novedades_beta.gd.",
+	"0.7.6": [
+		{"que": "La Barraca del tío Saturio", "donde": "Carromato en Badajoz, Mérida, Cáceres, Alburquerque, Alcántara y Cabezuela.", "mirar": "Un juego por ciudad, con pizarra de récords. ¿Se entiende? ¿Sales en ella?", "mapa": "badajoz 33,38"},
+		{"que": "Cerezas al vuelo", "donde": "Cabezuela del Valle, con el tío Saturio.", "mirar": "Corta con el dedo, tres de un trazo hacen racimo. ¿Va fino en el móvil?", "mapa": "cabezuela 17,18"}
+	],
 	"0.7.5": [
 		{"que": "Los cerezos, por niveles", "donde": "Cabezuela, salida del este: nivel 1. Farolona espera en el 5.", "mirar": "Cuatro laberintos antes, con un panal en cada uno. ¿Difíciles, largos?", "mapa": "cabezuela 30,15"},
 		{"que": "El cerezal que no se acaba", "donde": "Habla con el tío Cereceño en el claro del Cerezo Abuelo.", "mirar": "Se abre la vereda al nivel 6. ¿Hasta qué nivel llegas? Cada cinco, un claro.", "mapa": "laberinto_cerezos 24,20"}

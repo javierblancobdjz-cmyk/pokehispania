@@ -1919,6 +1919,12 @@
 			"x": 12,
 			"y": 15
 		},
+		"saturio_alburquerque": {
+			"nombre": "el tío Saturio",
+			"mapa": "alburquerque",
+			"x": 16,
+			"y": 15
+		},
 		"guardia_puente": {
 			"nombre": "el guardia civil del puente",
 			"mapa": "alcantara",
@@ -1984,6 +1990,12 @@
 			"mapa": "alcantara",
 			"x": 12,
 			"y": 1
+		},
+		"saturio_alcantara": {
+			"nombre": "el tío Saturio",
+			"mapa": "alcantara",
+			"x": 11,
+			"y": 20
 		},
 		"a11_turista_33": {
 			"nombre": "un turista",
@@ -2207,6 +2219,12 @@
 			"x": 42,
 			"y": 54
 		},
+		"saturio_badajoz": {
+			"nombre": "el tío Saturio",
+			"mapa": "badajoz",
+			"x": 33,
+			"y": 37
+		},
 		"camarera_ribera": {
 			"nombre": "la Mari Carmen",
 			"mapa": "bar_ribera",
@@ -2230,6 +2248,12 @@
 			"mapa": "cabezuela",
 			"x": 18,
 			"y": 17
+		},
+		"saturio_cabezuela": {
+			"nombre": "el tío Saturio",
+			"mapa": "cabezuela",
+			"x": 16,
+			"y": 18
 		},
 		"vecina_caceres": {
 			"nombre": "la vecina de la plaza de Cáceres",
@@ -2278,6 +2302,12 @@
 			"mapa": "caceres",
 			"x": 2,
 			"y": 13
+		},
+		"saturio_caceres": {
+			"nombre": "el tío Saturio",
+			"mapa": "caceres",
+			"x": 9,
+			"y": 16
 		},
 		"pastor_canada": {
 			"nombre": "el pastor de la cañada",
@@ -3142,6 +3172,12 @@
 			"mapa": "merida",
 			"x": 36,
 			"y": 9
+		},
+		"saturio_merida": {
+			"nombre": "el tío Saturio",
+			"mapa": "merida",
+			"x": 34,
+			"y": 18
 		},
 		"porquero_montanera": {
 			"nombre": "el porquero",

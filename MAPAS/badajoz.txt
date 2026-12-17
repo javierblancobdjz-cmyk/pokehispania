@@ -1028,6 +1028,28 @@ sprite: casillas/zapateria_jorge
 ancla: esquina
 texto: Zapatería de Jorge. En el escaparate, zapatillas de todos los colores. | Un cartelito en el cristal: «Se ponen, se atan y se sale andando. Arreglos de suelas».
 
+// ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
+COSA 33,37
+tipo: npc
+sprite: personas/saturio
+id: saturio_badajoz
+nombre: el tío Saturio
+guion: feria
+
+COSA 31,37
+tipo: cartel
+sprite: casillas/carromato
+rotulo: 
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 30,37
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 32,37
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 10,2-14,15: Puente de Palmas, el primero que cruzó el Guadiana en Badajoz. Se terminó en 1596 tras siglos de obras. | Cada riada se llevó arcos y cada siglo se volvieron a poner: hoy tiene 32 ojos y unos 600 metros.

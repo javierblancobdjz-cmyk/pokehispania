@@ -379,6 +379,41 @@
 				"Eusebio: ¿Has visto un perro rubio? Canelo. Se me escapó en la Siberia, lo encontraste tú, ¿te acuerdas?",
 				"Eusebio: Pues se me ha vuelto a escapar. Dicen que ha tirado río arriba, con más prisa que un cartero."
 			]
+		},
+		{
+			"x": 11,
+			"y": 20,
+			"tipo": "npc",
+			"sprite": "personas/saturio",
+			"id": "saturio_alcantara",
+			"nombre": "el tío Saturio",
+			"guion": "feria"
+		},
+		{
+			"x": 9,
+			"y": 20,
+			"tipo": "cartel",
+			"sprite": "casillas/carromato",
+			"rotulo": "",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 8,
+			"y": 20,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 10,
+			"y": 20,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
 		}
 	],
 	"mirar": [

@@ -347,6 +347,28 @@ sprite: personas/cadena
 si_no_bandera: llave_parque
 texto: Parque del Príncipe. Horario: de sol a sol. Los jabalíes no saben leer, pero tampoco tienen reloj.
 
+// ---- La Barraca del tío Saturio (D-POKEHISPANIA-FERIA-SATURIO, Javier 16-12; solo beta): codigo/feria.gd. El carromato ocupa tres casillas.
+COSA 9,16
+tipo: npc
+sprite: personas/saturio
+id: saturio_caceres
+nombre: el tío Saturio
+guion: feria
+
+COSA 8,15
+tipo: cartel
+sprite: casillas/carromato
+rotulo: 
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 7,15
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
+COSA 9,15
+tipo: invisible
+texto: El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar.
+
 MIRAR
 // Lo que se dice al mirar una zona con Hablar · Ver: columna,fila-columna,fila [letras]: texto | otra pantalla
 10,29: La torre de Bujaco, almohade, del siglo XII, levantada sobre sillares romanos. Vigila la Plaza Mayor junto al Arco de la Estrella.

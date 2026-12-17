@@ -228,6 +228,9 @@ func aplicar(d: Variant) -> bool:
 			datos[k] = d[k]
 	if typeof(d.get("minijuegos")) == TYPE_DICTIONARY:
 		datos["minijuegos"] = d["minijuegos"]
+	var fe = d.get("feria")  # la Barraca del tío Saturio: marcas propias y las que faltan por mandar (codigo/feria.gd)
+	if typeof(fe) == TYPE_DICTIONARY and typeof(fe.get("marcas")) == TYPE_DICTIONARY and typeof(fe.get("pendientes")) == TYPE_ARRAY:
+		datos["feria"] = fe
 	# Misiones ya miradas en el menú (globito rojo). Las partidas de antes las dan todas por vistas.
 	datos["misiones_vistas"] = d["misiones_vistas"] if typeof(d.get("misiones_vistas")) == TYPE_ARRAY else datos["misiones"].keys()
 	if bandera("inicial_elegido"):

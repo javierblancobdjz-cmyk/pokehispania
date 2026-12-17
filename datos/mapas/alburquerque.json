@@ -199,6 +199,41 @@
 			"texto": [
 				"Niño: En la sierra hay una cueva. Dicen que el lince sabe dónde está la entrada."
 			]
+		},
+		{
+			"x": 16,
+			"y": 15,
+			"tipo": "npc",
+			"sprite": "personas/saturio",
+			"id": "saturio_alburquerque",
+			"nombre": "el tío Saturio",
+			"guion": "feria"
+		},
+		{
+			"x": 17,
+			"y": 14,
+			"tipo": "cartel",
+			"sprite": "casillas/carromato",
+			"rotulo": "",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 16,
+			"y": 14,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
+		},
+		{
+			"x": 18,
+			"y": 14,
+			"tipo": "invisible",
+			"texto": [
+				"El carromato del tío Saturio. En la pizarra, con tiza, los récords de toda la feria. Habla con él para jugar."
+			]
 		}
 	],
 	"mirar": [
